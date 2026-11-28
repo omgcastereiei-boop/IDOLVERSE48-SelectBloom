@@ -76,4 +76,5 @@ const _svChrome=chrome;chrome=function(h){const w=SV.warn||SV.lastErr;return _sv
 
 // ---- startup: read IndexedDB, then resume the existing save ------------------------------------------
 (async function svBoot(){await svOpen();SV.idbMain=await svGet('main');await svSlotsLoad();SV.ready=true;
- const s=load();if(s&&ui.t&&!S){cont();return}if(!s&&SV.bad&&!S){svRecover();return}if(ui.t)render()})();
+ const s=load(); // the title screen (Continue / New Game) is always shown first; nothing is loaded automatically
+if(!s&&SV.bad&&!S){svRecover();return}if(ui.t)render()})();
