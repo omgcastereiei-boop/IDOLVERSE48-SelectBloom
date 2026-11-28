@@ -1278,3 +1278,11 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
 - **Studio UI**: Random Outfit / Undo / Redo sit on the character preview (history of the draft per design + model + screen, 80 steps, Ctrl+Z / Ctrl+Y; Random is one step); the **Equipped components** panel (under the preview on PC, its own tab on phones) lists every worn piece with Edit / Show-Hide / Bow / Remove.
 - **Waist-to-hem fit**: under every skirt / dress a layer of the garment's own fabric follows the body from the waistband to the real hem (smooth hip curve, then the thighs), so hips and thighs never bulge out beside fitted skirts and dresses; pants and shorts get the same smooth hip line. Diagonal / high-low hems keep the legs visible; bikinis and denim shorts are untouched.
 - Data: every older costume renders exactly as before except the mini skirt's improved hip line (checked on all 670 renders of the day-642 save).
+
+## Fan Community v3 & member feelings v2 (ui/community3.js)
+- Many more fan lines for every common meaning (Thai written as Thai fans type: 555, แงงง, ทัวร์ลง, โอชิ …), plus new dramatic meanings: lineup shock, favouritism, oshi tears, wallet wars, Janken luck, election rivals, fans defending the lineup.
+- Context rules: when every active member is in the lineup (a small / one-generation group) nobody posts "same faces" / "left out" / "under-used members" (comments, fan-war threads and campaigns); fans talk about the family feel, positions and wanting a 2nd generation. For an election-result single (`pj.geNext`) or a Janken single (`pj.jk`) nobody blames management for the Center or lineup — fans talk about votes, wallets and luck.
+- Big events (Senbatsu announcement, General Election, Request Hour, Janken Tournament) get ~3× the posts, longer reply threads (hype / fight / defend / comfort replies) and more likes.
+- Janken Tournament now reaches the community: live talk while it runs, then the Queen, upsets and lucky first-time Senbatsu members.
+- Fan-war threads have hotter lines; Thai text joins "น้อง" to the word before it.
+- Senbatsu reactions: ~50 more lines (more dramatic for being dropped, demoted, repeatedly left out), each with natural Thai in the member's own voice; in a group where everyone is selected, members sometimes talk about the group instead of "being chosen".
