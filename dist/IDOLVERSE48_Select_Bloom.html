@@ -20785,6 +20785,32 @@ function geCcPartsAll(){try{gsAllGE().forEach(({g,G})=>(G.list||[]).forEach(e=>{
 {const f=geMakeCc;geMakeCc=function(e){const had=geCcOf(e),C=f.apply(this,arguments);try{if(C&&!had)geCcParts(e)}catch(x){console.error(x)}return C}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);geCcPartsAll();return r}}
 {const f=V.concert;if(f)V.concert=function(){geCcPartsAll();return f.apply(this,arguments)}}
+// ---- ceremony date chosen later: produce the election single first, pick the date on the General Election page ----------
+//  · Single Production no longer requires the ceremony date (a date chosen there stays optional; an invalid one is cleared).
+//  · On the General Election page the date can be set or changed while the single is in production or during voting,
+//    until the ceremony is booked (voting close books it automatically when a date is planned; otherwise the existing
+//    after-close scheduling card is used).
+const geLaterRe=/Ranking Announcement Ceremony date|ceremony date must be|ceremony date and venue/i;
+const geCerVEnd=e=>{if(!e)return null;if(e.vEnd!=null)return e.vEnd;const p=gePj(e);return geEnd(geRelOf(e,p))};
+const geCerEditable=e=>!!e&&!e.cer&&['setup','producing','voting','open'].includes(e.st);
+const geCerOkDay=(e,d)=>{const vE=geCerVEnd(e);return vE!=null&&d>vE&&d<=vE+70&&geIsWE(d)&&d>S.day};
+function geCerClean(e){try{const P=e&&e.cerPlan;if(P&&P.day&&!geCerOkDay(e,P.day)){const C=geCcOf(e);if(C&&C.status=='plan')geCcDrop(e);delete P.day}}catch(x){console.error(x)}}
+{const f=reqs;reqs=function(p){let r=f.apply(this,arguments);try{if(p&&p.ge){geCerClean(geGet(p.ge));r=r.filter(x=>!geLaterRe.test(x))}}catch(x){console.error(x)}return r}}
+{const f=readiness;readiness=function(p){let r=f.apply(this,arguments);try{if(p&&p.ge)r=r.filter(x=>!geLaterRe.test(x))}catch(x){}return r}}
+{const f=plSaleDone;plSaleDone=function(p){if(!p||!p.ge)return f.apply(this,arguments);try{return!seErrs(p).filter(x=>!/pre-order/i.test(x)).length}catch(x){return true}}}
+geCerPick=function(v){const e=geCur();if(!e)return;if(!geCerEditable(e))return toast(g2T('The ceremony is already booked.','จองวันประกาศผลแล้ว'),'err');const d=+v||null;
+ if(d&&!geCerOkDay(e,d))return toast(g2T('Choose a Saturday or Sunday after the voting close.','เลือกวันเสาร์หรืออาทิตย์หลังปิดโหวต'),'err');
+ const C=geCcOf(e);if(C&&geCcBusy(C)&&d!=C.start)return toast(g2T('The Pre-ceremony Concert is already confirmed — its date can no longer change.','คอนเสิร์ตก่อนประกาศผลยืนยันแล้ว เปลี่ยนวันไม่ได้'),'err');
+ e.cerPlan=e.cerPlan||{};e.cerPlan.day=d;e.cerPlan.ven='cc';if(d&&geCcWanted(e)){const K=C||geMakeCc(e,d);if(K&&K.status=='plan')K.start=d}else if(!d&&C&&C.status=='plan')geCcDrop(e);
+ if(d)toast(g2T(`Ceremony date set: ${jd(d)}.`,`ตั้งวันประกาศผลแล้ว: ${jd(d)}`));render()};
+{const f=gcalOpen;gcalOpen=function(kind){if(kind=='cer'){const p=S.pj,e=p&&geGet(p.ge);if(e&&!geCerEditable(e))return toast(g2T('The ceremony is already booked.','จองวันประกาศผลแล้ว'),'err');if(e&&e.st!='setup'){const s=e.st;e.st='setup';try{return f.apply(this,arguments)}finally{e.st=s}}}return f.apply(this,arguments)}}
+{const f=gcalOk;gcalOk=function(kind,d){if(kind=='cer'){const p=S.pj,e=p&&geGet(p.ge);return!!e&&geCerOkDay(e,d)}return f.apply(this,arguments)}}
+function geCerLaterHtml(e){if(!geCerEditable(e)||e.st=='setup')return'';const vE=geCerVEnd(e),P=e.cerPlan||{},D=[];for(let d=vE+1;d<=vE+70;d++)if(geIsWE(d)&&d>S.day)D.push(d);
+ return`<div class="c gesched gelater"><h3>${g2T('Ranking Announcement Ceremony date','วันจัดงานประกาศผล')}</h3><p class="st">${g2T(`Voting closes ${jd(vE)}. Choose a Saturday or Sunday after that; it can be changed until voting closes.`,`ปิดโหวต ${jd(vE)} เลือกวันเสาร์หรืออาทิตย์หลังจากนั้น เปลี่ยนได้จนถึงวันปิดโหวต`)}${geCcWanted(e)?' '+g2T('The Pre-ceremony Concert is held the same day.','จัดคอนเสิร์ตก่อนประกาศผลในวันเดียวกัน'):''}</p>
+ <div class="row"><select onchange="geCerPick(this.value)"><option value="">${g2T('Not chosen yet','ยังไม่ได้เลือก')}</option>${D.map(d=>`<option value="${d}" ${d==P.day?'selected':''}>${jd(d)} (${dayDate(d).toLocaleDateString(typeof UIP!='undefined'&&UIP.lang=='th'?'th-TH':'en-US',{weekday:'short'})})</option>`).join('')}</select>${P.day?`<b>${jd(P.day)}</b>`:`<span class="st thwarn">${g2T('Not chosen yet — if none is chosen, schedule it after voting closes.','ยังไม่ได้เลือก ถ้าไม่เลือก จะเลือกได้หลังปิดโหวต')}</span>`}</div></div>`}
+{const f=V.ge;V.ge=function(){let h=f.apply(this,arguments);try{const e=geCur();const c=geCerLaterHtml(e);if(c){h=h.replace(/<div class="c gesched geplan">[\s\S]*?<\/label>/,m=>m.replace(/<label class="st">[\s\S]*<\/label>/,''));const t=h.indexOf('getitle'),i=h.indexOf('<div class="c',t>=0?t:0);h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(x){console.error(x)}return h}}
+// Single Production card: the date is optional here
+{const f=geSchedCardHtml;geSchedCardHtml=function(e,p){let h=f.apply(this,arguments);try{h=h.replace(/<p class="st thwarn">[^<]*(Required before production starts\.|ต้องเลือกก่อนเริ่มผลิต)[^<]*<\/p>/,`<p class="st">${g2T('Optional here — you can also choose it later on the General Election page (until voting closes).','ไม่บังคับ เลือกภายหลังได้ที่หน้าเลือกตั้ง (จนถึงวันปิดโหวต)')}</p>`).replace(/<p class="st thwarn">✗[^<]*<\/p>/,'')}catch(x){}return h}}
 
 </script>
 <script>
