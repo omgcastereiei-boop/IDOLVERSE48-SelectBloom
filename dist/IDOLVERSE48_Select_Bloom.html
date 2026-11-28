@@ -2382,6 +2382,36 @@ body.nomo .tuhole.tap{animation:none}
 .gdsec.where{background:#fff6fb}.gdsec.rules{background:#fffaf0}.gdsec.tips{background:#f3fbf5}
 @media(min-width:760px){.gdshot{max-width:420px;align-self:center}}
 #tuov .tuhole,#tuov .tudim,#tuov .tuarrow{pointer-events:none}
+/* ---- Costume Designer v3: tools beside the preview, equipped components, length / bow rows ---- */
+.czstagewrap{position:relative}
+.cz3tool{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.cz3t{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;padding:6px 4px 4px;border-radius:14px;border:1.5px solid #fff;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(80,50,110,.16);color:var(--ink);cursor:pointer;font:inherit}
+.cz3t .czic{width:20px;height:20px}.cz3t small{font-size:10.5px;font-weight:700;line-height:1.1}
+.cz3t:hover:not([disabled]){background:#fff;border-color:var(--pink,#f27aa6)}.cz3t[disabled]{opacity:.38;cursor:default;box-shadow:none}
+.czz .czzst .cz3tool{top:8px;right:8px;gap:5px}.czz .czzst .cz3t{min-width:46px;padding:5px 3px 3px;border-radius:12px}.czz .czzst .cz3t .czic{width:18px;height:18px}.czz .czzst .cz3t small{font-size:9.5px}
+.cz3eq{margin-top:10px;padding:10px 10px 6px}
+.cz3eqh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cz3eqh b{display:flex;align-items:center;gap:6px;font-size:14px}.cz3eqh .czic{width:18px;height:18px}
+.cz3row{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;border:1px solid transparent}
+.cz3row+.cz3row{border-top:1px dashed var(--line)}
+.cz3row.on{background:rgba(247,168,200,.16);border-color:rgba(242,122,166,.45)}
+.cz3row.hid .cz3nm{opacity:.5}
+.cz3nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cz3nm span{display:flex;flex-direction:column;min-width:0}.cz3nm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz3nm small{font-size:11px;color:var(--mut,#8a7f99);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz3sw{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cz3acts{flex:none;display:flex;gap:3px}
+.cz3b{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);padding:0}
+.cz3b .czic{width:17px;height:17px}.cz3b.off{background:#f1edf5;color:#9a8fab}.cz3b.on{border-color:rgba(242,122,166,.6);color:#d9497f}
+.cz3b.rm:hover:not([disabled]){border-color:#e2455f;color:#e2455f}.cz3b[disabled]{opacity:.4;cursor:default}
+.cz3hint{margin:6px 2px 0;font-size:11px}
+.cz3len,.cz3bowr{align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}.cz3len b,.cz3bowr b{min-width:56px}
+.cz3ig{margin:6px 0;padding:6px 8px;border-radius:10px;background:rgba(159,211,255,.18)}
+.cz3solid{margin:8px 0}.cz3solid .czpal button.on{outline:2px solid var(--pink,#f27aa6);outline-offset:1px}
+.czitem.cz3no{opacity:.45}.czitem.cz3no::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#c9c2d4;box-shadow:0 0 0 2px #fff}
+.czitem.cz3rep::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ffb46e;box-shadow:0 0 0 2px #fff}
+.czitem{position:relative}
+.czzpanel [data-tab="equip"] .cz3eq{margin-top:4px;box-shadow:none}
+@media(max-width:700px){.cz3b{width:34px;height:34px}}
 
 </style>
 </head><body>
@@ -5090,6 +5120,111 @@ function prOutfit(m){if(!m)return null;const ck=(m.id|0)+'|'+(m.hue|0)+'|'+(m.pr
  const t={...spec,top:[spec.top[0],hex,...spec.top.slice(2)],sleeve:spec.sleeve?[spec.sleeve[0],hex]:null};const out=prCd(t);if(!m.prac)PR_C.set(ck,out);return out}
 try{Object.assign(I18N_TH,{'Oversized hoodie':'ฮู้ดดี้โอเวอร์ไซซ์','Cropped hoodie':'ฮู้ดดี้ครอป','Crewneck sweatshirt':'สเวตเชิ้ตคอกลม','Racerback tank top':'เสื้อกล้ามหลังไขว้','Sports jersey':'เสื้อเจอร์ซีย์กีฬา','Track jacket':'แจ็กเก็ตแทร็ก','Lightweight zip-up jacket':'แจ็กเก็ตซิปบาง','Fitted athletic top':'เสื้อออกกำลังกายแนบตัว','Oversized graphic tee':'เสื้อยืดโอเวอร์ไซซ์ลายกราฟิก','Cropped practice tee':'เสื้อยืดครอปซ้อมเต้น',
  'Athletic shorts':'กางเกงขาสั้นกีฬา','Training bike shorts':'กางเกงปั่นจักรยานซ้อม','Jogger pants':'กางเกงจ็อกเกอร์','Sweatpants':'กางเกงวอร์ม','Basic leggings':'เลกกิ้ง','Flared leggings':'เลกกิ้งขาบาน','Baggy dance pants':'กางเกงเต้นทรงหลวม','Cargo pants':'กางเกงคาร์โก้','Track pants':'กางเกงแทร็ก','Casual trousers':'กางเกงขายาวลำลอง'})}catch(e){}
+
+</script>
+<script>
+// =====================================================================================
+//  Costume system v3 — renderer side (same design format, every old costume draws as before)
+//  · Lengths: mini skirt (short / standard / medium / longer) and shorts (extra-short / short /
+//    standard / longer) stored as piece.ln ('' = standard, so old pieces keep their length).
+//    The mini skirt now follows the hip line (no gap at the waist, no clipping over the hips).
+//  · Plain T-shirts: regular, slim and oversized fit, solid colour, no print (ptee / pteeslim / pteeover).
+//  · Complete garments: a top chosen in the designer carries piece.ig = 1. Its own sleeves and
+//    neckline are drawn while the sleeve / collar slots are empty; a sleeve or collar piece replaces
+//    the built-in one (never two collars). Pieces saved before this update have no ig and are unchanged.
+//  · Bow switch: piece.nb = 1 removes the bow(s) drawn by that piece only (ribbons, sashes, skirts...).
+//  · Show / hide: piece.hid = 1 keeps a piece in the costume without drawing it.
+// =====================================================================================
+const CZ3_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+
+// ---- 1. lengths ------------------------------------------------------------------------------------------------------------------
+const CZ3_LEN={mini:[['s','Short','สั้น'],['','Standard','มาตรฐาน'],['m','Medium','กลาง'],['l','Longer','ยาว']],
+ shorts:[['xs','Extra-short','สั้นพิเศษ'],['s','Short','สั้น'],['','Standard','มาตรฐาน'],['l','Longer','ยาว']]};
+const CZ3_MINI={s:81.8,'':84,m:89.4,l:95.6};
+// mini skirt: waistband at 69, follows the hips (widest around y 78), then a light A-line to the hem
+CZX_BOT.__mini3=(B,f,l)=>{const L=CZ3_MINI[B.ln||'']||84,W=11.6+(L-84)*.25,q=N2;
+ const d=`M41.1 69L58.9 69C60.3 72.4 61 75.4 61.1 78L${q(50+W)} ${L}Q50 ${q(L+2)} ${q(50-W)} ${L}L38.9 78C39 75.4 39.7 72.4 41.1 69Z`;
+ return{svg:`<path d="${d}" fill="${f}" stroke="${l}" stroke-width=".35" stroke-linejoin="round"/><path d="M41 70.6H59" stroke="${B.c2||'#ffffff'}" stroke-width="1.2"/>`,hem:L}};
+// shorts: the standard length is the original drawing; the others change the inseam (part of the leg covered)
+const CZ3_SH={xs:0,s:.1,'':.24,l:.4};
+CZX_BOT.__shorts3=(B,f,l,id)=>{const ln=B.ln||'',t1=CZ3_SH[ln]??.24,xs=ln=='xs',c2=B.c2||'#ffffff',c3=B.c3||'#f3c35c';
+ const cut=xs?'M0 69H100V79.2L61.2 79.4Q55.6 80.4 51 83H49Q44.4 80.4 38.8 79.4L0 79.2Z':'M0 69H100V82H0Z';
+ let svg=`<clipPath id="${id}p3"><path d="${cut}"/></clipPath><path d="${torsoD}" fill="${f}" stroke="${f}" stroke-width="1.1" clip-path="url(#${id}p3)"/><clipPath id="${id}p3o"><path d="${xs?cut:'M0 69H100V82H0Z'}"/></clipPath><path d="${torsoD}" fill="none" stroke="${l}" stroke-width=".35" clip-path="url(#${id}p3o)"/>`;
+ svg+=`<path d="M50 ${xs?77:78}V75" stroke="${l}" stroke-width=".35"/><path d="M41.2 70.6H58.8" stroke="${c2}" stroke-width="1.2"/><circle cx="50" cy="70.6" r=".6" fill="${c3}"/>`;
+ if(xs)svg+=`<path d="M38.8 79.4Q44.4 80.4 49 83M61.2 79.4Q55.6 80.4 51 83" stroke="${c2}" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M38.8 79.4Q44.4 80.4 49 83M61.2 79.4Q55.6 80.4 51 83" stroke="${l}" stroke-width=".2" fill="none" transform="translate(0 .45)"/>`;
+ const pf=xs?null:LJ=>LJ.map(J=>{const S=limbPts(J,t=>legProf(t)+1.2+Math.max(0,.2-t)*9,16);return`<path d="${limbPath(S,0,t1,.15,.6)}" fill="${f}" stroke="${l}" stroke-width=".35"/><path d="${limbPath(S,Math.max(0,t1-.04),t1,.4)}" fill="${c2}"/>`}).join('');
+ return{svg,hem:0,pf}};
+
+// ---- 2. plain T-shirts -------------------------------------------------------------------------------------------------------------
+// drawn over a base top (t4Base repaints the torso so nothing of the base type shows): regular = T-shirt cut,
+// slim = the closer blouse cut, oversized = T-shirt cut with a dropped, looser hem
+czxTop('ptee','tee',(T,f,l,hem)=>t4Base(T,f,hem));
+czxTop('pteeslim','blouse',(T,f,l,hem)=>t4Base(T,f,hem)+`<path d="M42.2 58Q41.4 62 42.4 66M57.8 58Q58.6 62 57.6 66" stroke="${l}" stroke-width=".25" fill="none" opacity=".35"/>`);
+czxTop('pteeover','tee',(T,f,l,hem)=>t4Base(T,f,hem)+`<path d="M38.4 47.4Q37.6 52 38.6 56M61.6 47.4Q62.4 52 61.4 56" stroke="${l}" stroke-width=".35" fill="none"/>`);
+T4X.pteeover=(T,f,l)=>({mid:`<path d="M37.6 66Q36.4 74 37.2 80.4Q50 82.4 62.8 80.4Q63.6 74 62.4 66Q50 69 37.6 66Z" fill="${f}" stroke="${l}" stroke-width=".4"/><path d="M42.6 70.4Q41.8 75 42.6 80.6M57.4 70.4Q58.2 75 57.4 80.6" stroke="${l}" stroke-width=".28" fill="none" opacity=".35"/>`});
+{const c=CZ_CATS.find(x=>x.k=='top'),i=c.items.findIndex(x=>x[0]=='tee')+1;c.items.splice(i,0,['ptee','Plain T-shirt (regular fit)'],['pteeslim','Plain T-shirt (slim fit)'],['pteeover','Plain T-shirt (oversized)'])}
+const CZ3_PTEE=new Set(['ptee','pteeslim','pteeover']);
+
+// ---- 3. complete garments ---------------------------------------------------------------------------------------------------------
+// top -> its built-in sleeves (sl) and neckline (col); cuff: which colour the sleeve cuff takes; always: integrated even without ig
+const CZ3_IG={tee:{sl:'short',col:'crew'},ptee:{sl:'short',col:'crew',always:1},pteeslim:{sl:'short',col:'crew',always:1},pteeover:{sl:'short',col:'crew',always:1},
+ teeover:{sl:'short',col:'crew'},teeknot:{sl:'short',col:'crew'},teeringer:{sl:'short',cuff:'c2'},teeraglan:{sl:'short',cuff:'c2'},graphictee:{sl:'short'},croptee:{sl:'short'},
+ shirt:{sl:'long',col:'shirtc'},resort:{sl:'short'},jersey:{sl:'short'},sweatshirt:{sl:'long'},hoodie:{sl:'long'},crophoodie:{sl:'long'},trackjkt:{sl:'long'},zipup:{sl:'long'},
+ sleeveless:{},crop:{},tube:{},cami:{},tankini:{},pracTank:{},athtop:{}};
+const cz3IsIg=T=>!!(T&&CZ3_IG[T.t]&&(T.ig||CZ3_IG[T.t].always));
+const CZ3_NCOL=['krongkho','furcollar','gothcollar'];
+const cz3HasNcol=cd=>!!(cd&&cd.ncol&&CZ3_NCOL.some(k=>cd.ncol[k]&&!cd.ncol[k].hid));
+// the pieces a complete garment adds to the drawing (only into empty slots)
+function cz3Builtin(cd){const T=cd&&cd.top,out={};if(!cz3IsIg(T)||(cd.dr&&cd.dr.t&&cd.dr.t!='none'))return out;const G=CZ3_IG[T.t];
+ if(G.sl&&(!cd.sleeve||!cd.sleeve.t||cd.sleeve.t=='none'))out.sleeve={...T,t:G.sl,v:0,c2:G.cuff?(T[G.cuff]||T.c1):T.c1,nb:0,hid:0,_ig:1};
+ if(G.col&&(!cd.collar||!cd.collar.t||cd.collar.t=='none')&&!cz3HasNcol(cd))out.collar={...T,t:G.col,v:0,nb:0,hid:0,_ig:1};
+ return out}
+
+// ---- 4. hidden pieces -------------------------------------------------------------------------------------------------------------
+function cz3HasHid(cd){if(!cd||typeof cd!='object')return false;for(const k in cd){const v=cd[k];if(!v||typeof v!='object')continue;if(v.t){if(v.hid)return true}else for(const j in v){if(v[j]&&v[j].hid)return true}}return false}
+function cz3Strip(cd){const c={};for(const k in cd){const v=cd[k];if(!v||typeof v!='object'){c[k]=v;continue}
+  if(v.t)c[k]=v.hid?(k=='top'||k=='bottom'||k=='shoes'?v:{t:'none'}):v;else{const o={};for(const j in v)if(!(v[j]&&v[j].hid))o[j]=v[j];c[k]=o}}return c}
+{const f=figBuild;figBuild=function(m,l,id){if(l&&l.cd&&cz3HasHid(l.cd))l={...l,cd:cz3Strip(l.cd)};return f.call(this,m,l,id)}}
+{const f=headParts;headParts=function(m,ex,id,opt){try{const a=opt&&opt.a;if(a&&a.cd&&cz3HasHid(a.cd))opt={...opt,a:{...a,cd:cz3Strip(a.cd)}}}catch(e){}return f.apply(this,[m,ex,id,opt||{}].concat([].slice.call(arguments,4)))}}
+
+// ---- 5. bow switch ------------------------------------------------------------------------------------------------------------------
+// While a piece is being drawn it is the "current piece"; a bow drawn then belongs to it and is left out when piece.nb is set.
+// _pb marks a probe piece: the probe counts its bows to know whether the piece has any (switch shown only then).
+let CZB_CUR=null,CZB_IN=0,CZB_SKIP1=0,CZB_N=0;
+const czbOff=()=>{if(CZB_SKIP1){CZB_SKIP1=0;return true}if(CZB_CUR){if(CZB_CUR._pb)CZB_N++;if(CZB_CUR.nb)return true}return false};
+{const f=bowS;bowS=function(){return czbOff()?'':f.apply(this,arguments)}}
+{const f=bowSvg;bowSvg=function(){return czbOff()?'':f.apply(this,arguments)}}
+{const f=czPat;czPat=function(pid,P){if(CZB_IN&&P&&typeof P=='object'&&P.t)CZB_CUR=P;return f.apply(this,arguments)}}
+const czbW=(fn,pick)=>{if(typeof fn!='function'||fn.__czb)return fn;const w=function(){const pv=CZB_CUR;const P=pick(arguments);if(P&&typeof P=='object')CZB_CUR=P;try{return fn.apply(this,arguments)}finally{CZB_CUR=pv}};Object.assign(w,fn);w.__czb=1;return w};
+let CZB_WRAPPED=0;
+function czbWrapAll(){CZB_WRAPPED=Object.keys(CZX).length+Object.keys(CZX_TOP).length+Object.keys(CZX_BOT).length;const a0=a=>a[0];
+ [CZX_TOP,CZX_BOT,CZX_COL,CZX_OUT,T4X].forEach(R=>Object.keys(R).forEach(k=>{R[k]=czbW(R[k],a0)}));
+ Object.keys(CZX_DR).forEach(k=>{const R=CZX_DR[k];if(R&&R.sk)R.sk=czbW(R.sk,a0)});
+ Object.keys(CZX).forEach(k=>{const D=CZX[k];if(!D)return;if(D.draw)D.draw=czbW(D.draw,a=>a[0]&&a[0].P);if(D.head)D.head=czbW(D.head,a=>a[0]&&a[0].P);if(D.arm)D.arm=czbW(D.arm,a=>a[3]&&a[3].P)})}
+{const f=czHeadAcc;czHeadAcc=function(cd){const H=cd&&cd.a&&cd.a.hribbon;CZB_SKIP1=H&&H.nb?1:0;try{return f.apply(this,arguments)}finally{CZB_SKIP1=0}}}
+{const f=legBuild;legBuild=function(J,sk,O,left){const s=O&&O.shoe;if(!s||!(s.nb||s._pb))return f.apply(this,arguments);const pv=CZB_CUR;CZB_CUR={nb:s.nb,_pb:s._pb};try{return f.apply(this,arguments)}finally{CZB_CUR=pv}}}
+
+// ---- 6. the outfit hook: lengths, complete garments, bow bookkeeping ---------------------------------------------------------------
+function cz3Pre(cd){if(!cd||typeof cd!='object')return cd;let c=cd;const B=cd.bottom,T=cd.top;
+ if(B&&B.t&&!(T&&T.t=='dress')){if(B.t=='mini')c={...c,bottom:{...B,t:'__mini3',_o:'mini'}};else if(B.t=='shorts'&&B.ln&&CZ3_SH[B.ln]!=null)c={...c,bottom:{...B,t:'__shorts3',_o:'shorts'}}}
+ const bi=cz3Builtin(cd);if(bi.sleeve||bi.collar)c={...c,...bi};
+ return c}
+{const f=modOutfit;modOutfit=function(cd,id,D,sk){if(CZB_WRAPPED!=Object.keys(CZX).length+Object.keys(CZX_TOP).length+Object.keys(CZX_BOT).length)czbWrapAll();
+ let c=cd;try{c=cz3Pre(cd)}catch(e){console.error(e)}const pv=CZB_CUR;CZB_IN=1;CZB_CUR=null;let O;
+ try{O=f.call(this,c,id,D,sk)}finally{CZB_IN=0;CZB_CUR=pv}
+ try{if(O&&c&&c.bottom&&c.bottom._o)O.bot=c.bottom._o;const SH=cd&&cd.shoes;if(O&&O.shoe&&SH&&(SH.nb||SH._pb))O.shoe={...O.shoe,nb:SH.nb?1:0,_pb:SH._pb?1:0}}catch(e){}
+ return O}}
+
+// does this piece draw a bow of its own? (rendered once off-screen with a probe piece; cached per type / style)
+const CZ3_BOWC={};
+function cz3BowHas(path,P){if(!P||!P.t||P.t=='none')return false;const k=path.split('.');if(k[0]=='a'&&k[1]=='hbow')return false;if(k[0]=='a'&&k[1]=='hribbon')return true;
+ const key=path+'|'+P.t+'|'+(P.v|0);if(key in CZ3_BOWC)return CZ3_BOWC[key];let r=false;
+ try{const m=typeof S!='undefined'&&S&&S.members&&S.members[0];if(!m)return false;const a=ap(m);
+  const cd={top:czPiece('ptee','#ffffff'),sleeve:{t:'none'},collar:{t:'none'},outer:{t:'none'},bottom:czPiece('pants','#7f9fcf'),over:{t:'none'},shoes:czPiece('loafers','#ffffff'),legs:{t:'none'},x:{},a:{}};
+  const Q={...czClone(P),_pb:1,nb:0,hid:0};if(k.length>1){cd[k[0]]=cd[k[0]]&&typeof cd[k[0]]=='object'&&!cd[k[0]].t?cd[k[0]]:{};cd[k[0]][k[1]]=Q}else cd[k[0]]=Q;
+  if(k[0]=='over')cd.bottom=czPiece('pleated','#7f9fcf');
+  CZB_N=0;figBuild(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd},'§pb');r=CZB_N>0}catch(e){console.error(e);r=false}
+ CZB_N=0;return CZ3_BOWC[key]=r}
 
 </script>
 <script>
@@ -28355,6 +28490,167 @@ function gdDraw(top,keepFocus){if(!GDS)return;let o=document.getElementById('gdo
 // permanent Guide button in the header (next to Next day)
 {const f=chrome;chrome=function(){let h=f.apply(this,arguments);try{h=h.replace('<div class="hdb">',`<div class="hdb"><button class="b s gdbtn" onclick="gdOpen()" title="${GD_L('Guide','คู่มือ')}" aria-label="${GD_L('Guide','คู่มือ')}">?</button>`)}catch(e){}return h}}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GDS)gdClose()});
+
+</script>
+<script>
+// =====================================================================================
+//  Costume Designer v3 — UI (an improved version of the same studio; same data, same screens)
+//  · Character preview with Random Outfit / Undo / Redo beside it (real history of the draft:
+//    pieces, colours, lengths, bows, show / hide; Random counts as one step).
+//  · Clothing categories reorganised by body area (Tops, Bottoms, Outerwear, Sleeves, Collars, Waist,
+//    Legwear, Footwear · Headwear · Accessories · Details). Storage keys never change.
+//  · Equipped Components panel: every piece worn, with Edit / Show-Hide / Bow / Remove.
+//  · Length chips (mini skirt, shorts), solid colours for plain T-shirts, complete-garment note.
+//  · Compatibility rules: pieces that cannot be worn together are blocked or replaced (with a message);
+//    nothing is ever equipped automatically.
+// =====================================================================================
+CZI.eye='<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>';
+CZI.eyeOff='<path d="M2.5 12s3.5-6.5 9.5-6.5c2 0 3.7.7 5.1 1.6M21.5 12s-3.5 6.5-9.5 6.5c-2 0-3.7-.7-5.1-1.6"/><path d="M4 20 20 4"/>';
+CZI.redo='<path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12"/>';
+CZI.layers='<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5"/>';
+CZZ_IC['Headwear']='hair';CZZ_IC['Accessories']='gem';
+
+// ---- 1. categories: one clear set by body area (display only — storage keys are unchanged) --------------------------------------
+(function(){const at=k=>CZT.findIndex(u=>u[0]==k),get=k=>CZT[at(k)];
+ CZT_SEC.splice(0,CZT_SEC.length,['cloth','Clothing'],['head','Headwear'],['acc','Accessories'],['detail','Details'],['fes','Festival & seasonal'],['trad','Traditional ornaments']);
+ const ren={u_top:'Tops',u_dr:'Dresses',u_bottom:'Bottoms',u_layer:'Skirt layers & overskirts',u_outer:'Outerwear',u_sleeve:'Sleeves & arm warmers',u_collar:'Collars & necklines',u_nck:'Neck & chest details',u_belt:'Waist',u_legs:'Legwear',u_shoes:'Footwear',u_head:'Hair accessories',u_hat:'Hats',u_hrb:'Hair ribbons (twin tails & ponytails)',u_jewel:'Jewellery',u_shd:'Gloves, arms & shoulders',u_flower:'Flowers & corsages',u_fan:'Wings & stage effects',u_bod:'Bodice details',u_bk:'Back details',u_trim:'Trims & lace',u_emb:'Embroidery'};
+ Object.keys(ren).forEach(k=>{const u=get(k);if(u)u[1]=ren[k]});
+ ['u_head','u_hat','u_hrb'].forEach(k=>{const u=get(k);if(u)u[2]='head'});
+ ['u_shd'].forEach(k=>{const u=get(k);if(u)u[2]='acc'});
+ // pieces that sat in the wrong place: summer pieces by body area, leg accessory with legwear, glasses with accessories
+ const addC=(k,cats)=>{const u=get(k);if(u)cats.forEach(c=>{if(!u[3].includes(c))u[3].push(c)})};
+ addC('u_outer',['scov']);addC('u_head',['shair','stro']);addC('u_hat',['shat']);addC('u_jewel',['sjew']);addC('u_bod',['sdet']);addC('u_trim',['slace']);
+ const legs=get('u_legs');if(legs&&!legs[4].includes('a.legacc'))legs[4].push('a.legacc');const jw=get('u_jewel');if(jw)jw[4]=jw[4].filter(x=>x!='a.legacc');
+ if(at('u_glass')<0)CZT.splice(at('u_shd')+1,0,['u_glass','Glasses & beach accessories','acc',['sbeach'],[]]);
+ // order: clothing by body area, then headwear, accessories, details
+ const order=['u_top','u_dr','u_bottom','u_layer','u_outer','u_sleeve','u_collar','u_nck','u_belt','u_legs','u_shoes','u_head','u_hat','u_hrb','u_jewel','u_shd','u_glass','u_flower','u_fan','u_bod','u_bk','u_trim','u_emb','u_fes','u_trad'];
+ CZT.sort((a,b)=>{const i=order.indexOf(a[0]),j=order.indexOf(b[0]);return(i<0?99:i)-(j<0?99:j)})})();
+try{Object.assign(I18N_TH,{'Headwear':'เครื่องประดับศีรษะ','Bottoms':'ท่อนล่าง','Skirt layers & overskirts':'ชั้นกระโปรงและกระโปรงทับ','Outerwear':'เสื้อคลุม','Sleeves & arm warmers':'แขนเสื้อและปลอกแขน','Collars & necklines':'ปกเสื้อและคอเสื้อ','Waist':'เอว','Footwear':'รองเท้า','Hair accessories':'เครื่องประดับผม','Jewellery':'เครื่องประดับ','Gloves, arms & shoulders':'ถุงมือ แขน และไหล่','Glasses & beach accessories':'แว่นตาและของใช้ชายหาด','Trims & lace':'ขอบแต่งและลูกไม้','Plain T-shirt (regular fit)':'เสื้อยืดเรียบ (ทรงปกติ)','Plain T-shirt (slim fit)':'เสื้อยืดเรียบ (ทรงเข้ารูป)','Plain T-shirt (oversized)':'เสื้อยืดเรียบ (ทรงโอเวอร์ไซซ์)'})}catch(e){}
+
+// ---- 2. compatibility -------------------------------------------------------------------------------------------------------------
+const CZ3_STRAPLESS=new Set(['tube','offshoulder','bardot','oneshtop','bikini','ruffbikini']);
+const CZ3_SLV_OK=new Set(['none','osl']);
+const CZ3_PANTS=new Set(['shorts','pants','wide','denimsh','athshorts','bikeshorts','joggers','sweatpants','leggings','flareleg','baggy','cargo','trackpants','trousers','bikinib','hwbikini','nobot']);
+const cz3IsHat=path=>path=='a.hat'||path=='a.mortar'||/^(hat|shat)\./.test(path)||/^hd\.(santahat|witchhat|miniwitch)$/.test(path);
+const cz3Name=path=>{try{const[c,k]=path.split('.'),C=CZ_CATS.find(x=>x.k==c);if(k)return czSlotName(path);const P=ui.czE&&ui.czE.p&&ui.czE.p[c];const it=C&&P&&C.items.find(i=>i[0]==P.t);return it?(c=='sleeve'?cz3Slv(it[1]):it[1]):(C?C.n:path)}catch(e){return path}};
+const cz3Slv=n=>{if(typeof UIP!='undefined'&&UIP.lang=='th'){const t=cz3Tr(n);return/แขน/.test(t)?t:'แขน'+t}return/sleeve/i.test(n)?n:n+' sleeves'};
+const cz3Tr=s=>{try{return(typeof UIP!='undefined'&&UIP.lang=='th'&&I18N_TH[s])||s}catch(e){return s}};
+const cz3On=(p,path)=>{const P=czGetSlot(p,path);return!!(P&&P.t&&P.t!='none')};
+// what happens when piece (cat,key) is put on: {block:message} or {rm:[paths to take off]}
+function cz3Check(p,cat,key){const C=CZ_CATS.find(x=>x.k==cat);if(!C||key=='none'||!p)return{rm:[]};const path=C.multi?cat+'.'+key:cat,rm=[];const T=p.top||{};
+ if(cat=='top'&&CZ3_STRAPLESS.has(key)){if(cz3On(p,'collar'))rm.push('collar');if(cz3On(p,'sleeve')&&!CZ3_SLV_OK.has(p.sleeve.t))rm.push('sleeve')}
+ if(cat=='collar'&&CZ3_STRAPLESS.has(T.t)&&!(p.dr&&p.dr.t&&p.dr.t!='none'))return{block:CZ3_T('A collar cannot sit on a strapless or off-shoulder top. Choose another top first.','ปกเสื้อใส่กับเสื้อเกาะอกหรือเปิดไหล่ไม่ได้ เปลี่ยนเสื้อก่อน')};
+ if(cat=='sleeve'&&!CZ3_SLV_OK.has(key)&&CZ3_STRAPLESS.has(T.t)&&!(p.dr&&p.dr.t&&p.dr.t!='none'))return{block:CZ3_T('These sleeves need shoulders to hang from: a strapless top only takes off-shoulder sleeves (or detached sleeves from Sleeves & arm warmers).','แขนเสื้อแบบนี้ต้องมีไหล่เสื้อ เสื้อเกาะอกใส่ได้เฉพาะแขนเปิดไหล่ (หรือแขนแยกในหมวดแขนเสื้อและปลอกแขน)')};
+ if(cat=='collar')CZ3_NCOL.forEach(k=>{if(cz3On(p,'ncol.'+k))rm.push('ncol.'+k)});
+ if(cat=='ncol'&&CZ3_NCOL.includes(key)&&cz3On(p,'collar'))rm.push('collar');
+ if(cz3IsHat(path)){const A=['a.hat','a.mortar'];Object.keys(p.hat||{}).forEach(k=>A.push('hat.'+k));Object.keys(p.shat||{}).forEach(k=>A.push('shat.'+k));['santahat','witchhat','miniwitch'].forEach(k=>A.push('hd.'+k));A.forEach(q=>{if(q!=path&&cz3On(p,q))rm.push(q)})}
+ if(cat=='over'&&key=='frillhem'&&p.bottom&&CZ3_PANTS.has(p.bottom.t)&&!(T.t=='dress'))return{block:CZ3_T('A frill hem is sewn onto a skirt: choose a skirt first.','ระบายชายกระโปรงต้องเย็บกับกระโปรง เลือกกระโปรงก่อน')};
+ if(cat=='bottom'&&CZ3_PANTS.has(key)&&p.over&&p.over.t=='frillhem')rm.push('over');
+ return{rm:[...new Set(rm)]}}
+function cz3Take(p,path){const[c,k]=path.split('.');if(k)czSetSlot(p,path,null);else p[c]={t:'none'}}
+// keep a random / imported design wearable: same rules, the later piece wins
+function cz3Resolve(p){if(!p)return p;try{const T=p.top||{};if(CZ3_STRAPLESS.has(T.t)){if(cz3On(p,'collar'))p.collar={t:'none'};if(cz3On(p,'sleeve')&&!CZ3_SLV_OK.has(p.sleeve.t))p.sleeve={t:'none'}}
+  if(cz3On(p,'collar'))CZ3_NCOL.forEach(k=>{if(p.ncol&&p.ncol[k])delete p.ncol[k]});
+  const hats=[];if(cz3On(p,'a.hat'))hats.push('a.hat');if(cz3On(p,'a.mortar'))hats.push('a.mortar');['hat','shat'].forEach(c=>Object.keys(p[c]||{}).forEach(k=>{if(p[c][k])hats.push(c+'.'+k)}));hats.slice(1).forEach(q=>cz3Take(p,q));
+  if(p.over&&p.over.t=='frillhem'&&p.bottom&&CZ3_PANTS.has(p.bottom.t)&&T.t!='dress')p.over={t:'none'};
+  if(T.t&&CZ3_IG[T.t]&&!CZ3_STRAPLESS.has(T.t))T.ig=1}catch(e){console.error(e)}return p}
+{const f=czRandom;czRandom=function(){return cz3Resolve(f.apply(this,arguments))}}
+
+// ---- 3. putting a piece on: rules first, then one render (one undo step) ---------------------------------------------------------
+function cz3Quiet(fn){const R=render;render=function(){};try{return fn()}finally{render=R}}
+{const f=czItem;czItem=function(cat,t){const E=ui.czE,a=arguments,self=this;if(!E||!E.p||(typeof czCanEdit=='function'&&!czCanEdit()))return f.apply(self,a);
+ const C=CZ_CATS.find(x=>x.k==cat),path=C&&C.multi?cat+'.'+t:cat,already=C&&C.multi?!!czGetSlot(E.p,path):((E.p[cat]||{}).t==t);let msg='';
+ if(!already&&t!='none'){const r=cz3Check(E.p,cat,t);if(r.block){toast(r.block,'err');return}
+  if(r.rm.length){const nm=r.rm.map(q=>cz3Name(q));r.rm.forEach(q=>cz3Take(E.p,q));msg=CZ3_T(`Taken off (cannot be worn together): ${nm.join(', ')}.`,`ถอดออกแล้ว (ใส่ร่วมกันไม่ได้): ${nm.map(cz3Tr).join(', ')}`)}}
+ const prev=C&&!C.multi&&E.p[cat]&&E.p[cat].t==t?{...E.p[cat]}:null;const out=cz3Quiet(()=>f.apply(self,a));
+ try{const N=E.p[cat];if(prev&&N&&N.t==t){['v','ln','nb','ig'].forEach(k=>{if(prev[k]!=null)N[k]=prev[k]});delete N.hid}}catch(e){}
+ try{const T=E.p.top;if(cat=='top'&&T&&T.t==t&&CZ3_IG[t]&&!CZ3_STRAPLESS.has(t)){T.ig=1;const G=CZ3_IG[t];/* the garment's own sleeves / neckline: a separate piece of the same kind merges into it */if(G.sl&&E.p.sleeve&&E.p.sleeve.t==G.sl){E.p.sleeve={t:'none'}}if(G.col&&E.p.collar&&E.p.collar.t==G.col){E.p.collar={t:'none'}}}if(cat=='top'&&T&&T.t==t&&CZ3_PTEE.has(t)&&!already){T.pat='solid'}}catch(e){}
+ if(msg)toast(msg);render();return out}}
+// thumbnails of tops show complete garments with their own sleeves and neckline
+let CZ3_THIG=0;
+{const f=czThumb;czThumb=function(cat){CZ3_THIG=cat=='top'?1:0;try{return f.apply(this,arguments)}finally{CZ3_THIG=0}}}
+{const f=fig;fig=function(m,l){if(CZ3_THIG&&l&&l.cd&&l.cd.top&&CZ3_IG[l.cd.top.t]&&!l.cd.top.ig&&!CZ3_STRAPLESS.has(l.cd.top.t))l={...l,cd:{...l.cd,top:{...l.cd.top,ig:1}}};return f.apply(this,[m,l].concat([].slice.call(arguments,2)))}}
+
+// ---- 4. history (undo / redo) -----------------------------------------------------------------------------------------------------
+function cz3Sig(E){return view+'|'+(E.did||'')+'|'+(E.mid==null?'':E.mid)+'|'+(E.song||'')+'|'+(E.scz?1:0)}
+function cz3Rec(){const E=ui.czE;if(!E||!E.p)return;let s;try{s=JSON.stringify({p:E.p,st:E.style||''})}catch(e){return}const g=cz3Sig(E),H=ui.cz3H;
+ if(!H||H.E!==E||H.g!==g){ui.cz3H={E,g,cur:s,u:[],r:[]};return}
+ if(s!==H.cur){H.u.push(H.cur);if(H.u.length>80)H.u.shift();H.r=[];H.cur=s}}
+const cz3H=()=>{const H=ui.cz3H,E=ui.czE;return H&&E&&H.E===E&&H.g===cz3Sig(E)?H:null};
+function cz3FixSel(E){try{const C=CZ_CATS.find(x=>x.k==E.cat);if(C&&C.multi&&!czGetSlot(E.p,E.sel)){const on=Object.keys(E.p[E.cat]||{}).find(x=>E.p[E.cat][x]);E.sel=on?E.cat+'.'+on:E.cat+'.'+C.items[0][0]}}catch(e){}}
+function cz3Go(dir){const H=cz3H(),E=ui.czE;if(!H)return;const from=dir<0?H.u:H.r,to=dir<0?H.r:H.u;if(!from.length)return;to.push(H.cur);H.cur=from.pop();const o=JSON.parse(H.cur);E.p=o.p;E.style=o.st;
+ let d=null;try{d=!E.scz&&typeof czEditing=='function'?czEditing():null}catch(e){}E.dirty=d&&d.p&&JSON.stringify(d.p)==JSON.stringify(E.p)&&(d.style||'')==(E.style||'')?0:1;cz3FixSel(E);render()}
+const cz3Undo=()=>cz3Go(-1),cz3Redo=()=>cz3Go(1);
+function cz3Rand(){const E=ui.czE;if(!E||!E.p)return;if(typeof czCanEdit=='function'&&!czCanEdit())return toast(CZ3_T('This costume cannot be edited here.','แก้ไขชุดนี้ที่หน้านี้ไม่ได้'),'err');
+ E.p=czRandom();E.dirty=1;cz3FixSel(E);toast(CZ3_T('Random outfit — Undo brings the previous one back. Nothing is saved until you press Save.','สุ่มชุดแล้ว กด ย้อนกลับ เพื่อกลับไปชุดเดิม ยังไม่บันทึกจนกว่าจะกดบันทึก'));render()}
+{const f=render;render=function(){try{cz3Rec()}catch(e){}return f.apply(this,arguments)}}
+document.addEventListener('keydown',e=>{if(!ui.czE||!(e.ctrlKey||e.metaKey))return;const el=document.activeElement;if(el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))return;if(!document.querySelector('#czstage'))return;
+ const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();cz3Undo()}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();cz3Redo()}});
+
+// ---- 5. piece actions -----------------------------------------------------------------------------------------------------------
+const CZ3_REQ=new Set(['top','bottom','shoes']);
+function cz3Edit(path){const E=ui.czE;if(!E)return;const[c,k]=path.split('.');const C=CZ_CATS.find(x=>x.k==c);if(!C)return;E.cat=c;E.sel=C.multi?path:c;
+ try{const P=czGetSlot(E.p,path),key=k||(P&&P.t),u=cztList().find(u=>u.items.some(([cc,kk])=>cc==c&&kk==key));ui.czUC=u?u.k:null}catch(e){ui.czUC=null}
+ ui.czzT='items';ui.czzG=null;render();setTimeout(()=>{const el=document.querySelector('.czedit');if(el&&!document.querySelector('.czz'))el.scrollIntoView({block:'nearest',behavior:'smooth'})},60)}
+function cz3Rm(path){const E=ui.czE;if(!E||!E.p||(typeof czCanEdit=='function'&&!czCanEdit()))return;const c=path.split('.')[0];if(CZ3_REQ.has(path))return toast(CZ3_T('Every outfit needs this piece: choose another one instead of removing it.','ชุดต้องมีชิ้นนี้ เลือกชิ้นอื่นแทนการถอดออก'),'err');
+ cz3Take(E.p,path);if(E.cat==c)cz3FixSel(E);E.dirty=1;render()}
+function cz3Hide(path){const E=ui.czE,P=E&&E.p&&czGetSlot(E.p,path);if(!P||(typeof czCanEdit=='function'&&!czCanEdit()))return;if(CZ3_REQ.has(path))return;if(P.hid)delete P.hid;else P.hid=1;E.dirty=1;render()}
+function cz3Bow(path,on){const E=ui.czE,P=E&&E.p&&czGetSlot(E.p,path);if(!P||(typeof czCanEdit=='function'&&!czCanEdit()))return;if(on)delete P.nb;else P.nb=1;E.dirty=1;render()}
+function cz3Len(v){const E=ui.czE,P=E&&E.p&&czGetSlot(E.p,E.sel);if(!P||(typeof czCanEdit=='function'&&!czCanEdit()))return;if(v)P.ln=v;else delete P.ln;E.dirty=1;render()}
+function cz3Solid(c){const E=ui.czE,P=E&&E.p&&czGetSlot(E.p,E.sel);if(!P||(typeof czCanEdit=='function'&&!czCanEdit()))return;P.c1=c;P.pat='solid';P.fab='cotton';E.dirty=1;try{czRecent(c)}catch(e){}render()}
+const CZ3_SOLID=[['#ffffff','White','ขาว'],['#1f1b24','Black','ดำ'],['#9a96a3','Grey','เทา'],['#f4ecd8','Beige','เบจ'],['#26324f','Navy','กรมท่า'],['#9fd3ff','Sky blue','ฟ้า'],['#3c9a6c','Green','เขียว'],['#9fe0c0','Mint','มิ้นต์'],['#ffd34d','Yellow','เหลือง'],['#ffb46e','Orange','ส้ม'],['#e2455f','Red','แดง'],['#f7a8c8','Pink','ชมพู'],['#c9b6ff','Lavender','ลาเวนเดอร์'],['#7a1f3d','Wine','แดงไวน์']];
+
+// ---- 6. equipped components ---------------------------------------------------------------------------------------------------
+function cz3List(p){const L=[];if(!p)return L;let U=[];try{U=cztList()}catch(e){}const ord=(c,k)=>{const i=U.findIndex(u=>u.items.some(([cc,kk])=>cc==c&&kk==k));return i<0?99:i};
+ CZ_CATS.forEach(C=>{const v=p[C.k];if(!v||typeof v!='object')return;if(C.multi){Object.keys(v).forEach(k=>{if(v[k]&&v[k].t!='none')L.push({path:C.k+'.'+k,P:v[k],C,o:ord(C.k,k)})})}else if(v.t&&v.t!='none')L.push({path:C.k,P:v,C,o:ord(C.k,v.t)})});
+ const dr=p.dr&&p.dr.t&&p.dr.t!='none';return L.filter(x=>!(dr&&(x.path=='top'||x.path=='bottom'))).sort((a,b)=>a.o-b.o)}
+function cz3ItemName(x){const C=x.C;if(C.multi)return czSlotName(x.path);const it=C.items.find(i=>i[0]==x.P.t);const n=it?it[1]:C.n;return C.k=='sleeve'?cz3Slv(n):n}
+// a brand-new design starts from a plain T-shirt (complete garment), shorts and sneakers
+const CZ3_STARTER0=czStarter;
+// BLOOM contestant outfits keep their original look (T-shirt print in the grade colour)
+if(typeof blCd=='function'){const f=blCd;blCd=function(){const s=czStarter;czStarter=CZ3_STARTER0;try{return f.apply(this,arguments)}finally{czStarter=s}}}
+czStarter=function(){const P=czPiece;return{top:P('ptee','#ffffff','#f7a8c8','#f3c35c',{ig:1}),sleeve:{t:'none'},collar:{t:'none'},outer:{t:'none'},bottom:P('shorts','#7f9fcf','#ffffff','#f3c35c'),over:{t:'none'},shoes:P('sneakers','#ffffff','#f7a8c8'),legs:{t:'none'},x:{},a:{}}};
+function cz3EqHtml(E){const p=E&&E.p;if(!p)return'';const L=cz3List(p),ed=typeof czCanEdit!='function'||czCanEdit(),ic=czIco;
+ const rows=L.map(x=>{const P=x.P,nm=cz3ItemName(x),bow=cz3BowHas(x.path,P),req=CZ3_REQ.has(x.path),sel=(x.C.multi?E.sel==x.path:E.sel==x.path&&E.cat==x.path);
+  const extra=[];if(CZ3_LEN[P.t]){const o=CZ3_LEN[P.t].find(z=>z[0]==(P.ln||''));if(o)extra.push(CZ3_T(o[1],o[2]))}
+  if(x.path=='top'&&cz3IsIg(P)){const bi=cz3Builtin(p);const inc=[bi.sleeve&&cz3Slv(czSlotName('sleeve.'+bi.sleeve.t)),bi.collar&&czSlotName('collar.'+bi.collar.t)].filter(Boolean);if(inc.length)extra.push(CZ3_T('includes ','รวม ')+inc.map(cz3Tr).join(' · '))}
+  if(P.hid)extra.push(CZ3_T('hidden','ซ่อนอยู่'));if(bow&&P.nb)extra.push(CZ3_T('bow off','ปิดโบว์'));
+  const sw=`<span class="cz3sw" style="background:${/^#[0-9a-f]{6}$/i.test(P.c1||'')?P.c1:'#ffffff'}"></span>`;
+  return`<div class="cz3row ${sel?'on':''} ${P.hid?'hid':''}"><button class="cz3nm" onclick="cz3Edit('${x.path}')" title="${CZ3_T('Edit','แก้ไข')}">${sw}<span><b>${esc(nm)}</b><small>${esc(cz3Tr(x.C.n))}${extra.length?' · '+esc(extra.join(' · ')):''}</small></span></button>
+   <span class="cz3acts"><button class="cz3b" onclick="cz3Edit('${x.path}')" aria-label="${CZ3_T('Edit','แก้ไข')}" title="${CZ3_T('Edit','แก้ไข')}">${ic('edit')}</button>${req?'':`<button class="cz3b ${P.hid?'off':''}" ${ed?'':'disabled'} onclick="cz3Hide('${x.path}')" aria-label="${P.hid?CZ3_T('Show','แสดง'):CZ3_T('Hide','ซ่อน')}" title="${P.hid?CZ3_T('Show','แสดง'):CZ3_T('Hide','ซ่อน')}">${ic(P.hid?'eyeOff':'eye')}</button>`}${bow?`<button class="cz3b ${P.nb?'off':'on'}" ${ed?'':'disabled'} onclick="cz3Bow('${x.path}',${P.nb?1:0})" aria-label="${CZ3_T('Bow on / off','เปิด/ปิดโบว์')}" title="${P.nb?CZ3_T('Bow: OFF — tap to show it','โบว์: ปิด แตะเพื่อแสดง'):CZ3_T('Bow: ON — tap to remove it','โบว์: เปิด แตะเพื่อเอาออก')}">${ic('bow')}</button>`:''}${req?'':`<button class="cz3b rm" ${ed?'':'disabled'} onclick="cz3Rm('${x.path}')" aria-label="${CZ3_T('Remove','ถอดออก')}" title="${CZ3_T('Remove','ถอดออก')}">${ic('x')}</button>`}</span></div>`}).join('');
+ return`<div class="cz3eq c"><div class="cz3eqh"><b>${ic('layers')} ${CZ3_T('Equipped components','ชิ้นที่สวมอยู่')}</b><span class="tag">${L.length}</span></div>${rows||`<p class="st">${CZ3_T('Nothing is worn yet.','ยังไม่ได้สวมอะไร')}</p>`}<p class="st cz3hint">${CZ3_T('Edit opens the piece · the eye hides it without removing it · the bow switch keeps or removes its bow.','แก้ไข = เปิดชิ้นนั้น · ไอคอนตา = ซ่อนโดยไม่ถอด · ไอคอนโบว์ = เปิด/ปิดโบว์ของชิ้นนั้น')}</p></div>`}
+
+// ---- 7. editor additions: length, bow, solid colours, complete-garment note ---------------------------------------------------
+function cz3EditorAdd(E){const P=E&&E.p&&czGetSlot(E.p,E.sel);if(!P||!P.t||P.t=='none')return'';let h='';const ed=typeof czCanEdit!='function'||czCanEdit();
+ if(CZ3_LEN[P.t]&&E.sel=='bottom')h+=`<div class="row cz3len"><b>${CZ3_T('Length','ความยาว')}</b>${CZ3_LEN[P.t].map(([v,en,th])=>`<button class="b s ${(P.ln||'')==v?'on':''}" ${ed?'':'disabled'} onclick="cz3Len('${v}')">${CZ3_T(en,th)}</button>`).join('')}</div>`;
+ if(cz3BowHas(E.sel,P))h+=`<div class="row cz3bowr"><b>${CZ3_T('Bow','โบว์')}</b><button class="b s ${P.nb?'':'on'}" ${ed?'':'disabled'} onclick="cz3Bow('${E.sel}',1)">${CZ3_T('On','เปิด')}</button><button class="b s ${P.nb?'on':''}" ${ed?'':'disabled'} onclick="cz3Bow('${E.sel}',0)">${CZ3_T('Off','ปิด')}</button><span class="st">${CZ3_T('Saved with the costume.','บันทึกไปกับชุด')}</span></div>`;
+ if(E.sel=='top'&&cz3IsIg(P)){const bi=cz3Builtin(E.p),G=CZ3_IG[P.t],inc=[G.sl&&cz3Slv(czSlotName('sleeve.'+G.sl)),G.col&&cz3Tr(czSlotName('collar.'+G.col))].filter(Boolean);
+  if(inc.length)h+=`<p class="st cz3ig">${CZ3_T(`Complete garment: comes with its own ${inc.join(' and ').toLowerCase()}. Choosing a piece in Sleeves or Collars replaces the built-in one${bi.sleeve||bi.collar?'':' (replaced now)'}.`,`เสื้อสำเร็จรูป มี${inc.join(' และ ')}ในตัว ถ้าเลือกชิ้นในหมวดแขนเสื้อหรือปกเสื้อ จะใช้แทนของเดิม${bi.sleeve||bi.collar?'':' (ตอนนี้ถูกแทนแล้ว)'}`)}</p>`}
+ if(E.sel=='top'&&CZ3_PTEE.has(P.t))h+=`<div class="cz3solid"><b>${CZ3_T('Solid colours','สีพื้น')}</b><div class="czpal">${CZ3_SOLID.map(([c,en,th])=>`<button style="background:${c}" class="${(P.c1||'').toLowerCase()==c?'on':''}" ${ed?'':'disabled'} onclick="cz3Solid('${c}')" aria-label="${CZ3_T(en,th)}" title="${CZ3_T(en,th)}"></button>`).join('')}</div><span class="st">${CZ3_T('Any other colour: use the colour picker below (plain, no print).','สีอื่น ๆ ใช้ตัวเลือกสีด้านล่างได้ (เสื้อเรียบ ไม่มีลาย)')}</span></div>`;
+ return h}
+function cz3ToolHtml(){const H=cz3H(),u=H?H.u.length:0,r=H?H.r.length:0,ed=typeof czCanEdit!='function'||czCanEdit();
+ return`<div class="cz3tool" role="toolbar" aria-label="${CZ3_T('Outfit tools','เครื่องมือชุด')}"><button class="cz3t" ${ed?'':'disabled'} onclick="cz3Rand()" title="${CZ3_T('Random outfit','สุ่มชุด')}">${czIco('dice')}<small>${CZ3_T('Random','สุ่ม')}</small></button><button class="cz3t" ${u?'':'disabled'} onclick="cz3Undo()" title="${CZ3_T('Undo','ย้อนกลับ')} (Ctrl+Z)">${czIco('undo')}<small>${CZ3_T('Undo','ย้อน')}</small></button><button class="cz3t" ${r?'':'disabled'} onclick="cz3Redo()" title="${CZ3_T('Redo','ทำซ้ำ')} (Ctrl+Y)">${czIco('redo')}<small>${CZ3_T('Redo','ทำซ้ำ')}</small></button></div>`}
+// grid: pieces that cannot be put on right now are marked (tap still explains why)
+function cz3MarkGrid(h,E){try{return h.replace(/<button class="czitem ([^"]*)" onclick="cztItem\('([\w-]+)','([\w-]+)'\)"/g,(m,cls,c,k)=>{if(/\bon\b/.test(cls))return m;const r=cz3Check(E.p,c,k);if(r.block)return`<button class="czitem ${cls} cz3no" onclick="cztItem('${c}','${k}')"`;if(r.rm&&r.rm.length)return`<button class="czitem ${cls} cz3rep" data-sw="${esc(r.rm.map(q=>cz3Name(q)).join(', '))}" onclick="cztItem('${c}','${k}')"`;return m})}catch(e){return h}}
+
+{const f=czGridHtml;czGridHtml=function(E){let h=f.apply(this,arguments);try{if(!E||!E.p)return h;
+  // tools beside the preview
+  const s=h.indexOf('<div id="czstage" class="czstage">');if(s>=0){const e=h.indexOf('</div>',s);if(e>0)h=h.slice(0,e+6)+cz3ToolHtml()+h.slice(e+6)}
+  // equipped components (desktop: under the preview; phones: its own tab, moved by the workspace)
+  const pi=h.indexOf('<div class="czpanel c">');if(pi>6&&h.slice(pi-6,pi)=='</div>')h=h.slice(0,pi-6)+cz3EqHtml(E)+h.slice(pi-6);
+  // editor additions right under the piece title
+  const add=cz3EditorAdd(E);if(add){const k=h.indexOf('<div class="czsub">Pattern</div>');if(k>=0)h=h.slice(0,k)+add+h.slice(k)}
+  h=cz3MarkGrid(h,E)}catch(e){console.error(e)}return h}}
+
+// ---- 8. phones / fullscreen workspace: tools on the preview, an "Equipped" tab -----------------------------------------------------
+{const f=czzBuild;czzBuild=function(){const g=document.querySelector('.czgrid');if(!g||!czzMob()||g.closest('.czz'))return f.apply(this,arguments);
+ const tl=g.querySelector('.cz3tool'),eq=g.querySelector('.cz3eq');if(tl)tl.remove();if(eq)eq.remove();const r=f.apply(this,arguments);
+ try{const z=document.querySelector('.czz');if(r&&z){const st=z.querySelector('.czzst');if(st&&tl)st.appendChild(tl);
+   if(eq){const pn=z.querySelector('.czzpanel'),tab=document.createElement('div');tab.dataset.tab='equip';tab.appendChild(eq);if(pn)pn.appendChild(tab);
+    const gr=z.querySelector('.czzgr');if(gr){const n=(eq.querySelector('.cz3eqh .tag')||{}).textContent||'';const b=document.createElement('button');b.className='czzx';b.dataset.t='equip';b.setAttribute('onclick',"czzTab('equip')");b.innerHTML=`<span class="czzic">${czIco('layers')}</span><small>${CZ3_T('Equipped','ที่สวมอยู่')}</small>${n?`<i>${n}</i>`:''}`;
+     const cl=gr.querySelector('.czzx[data-t="closet"]');const firstG=gr.querySelector('.czzg');if(firstG)gr.insertBefore(b,firstG);else if(cl)gr.insertBefore(b,cl);else gr.appendChild(b)}}}
+   else if(!r){if(tl&&!g.querySelector('.cz3tool')){const s=g.querySelector('#czstage');if(s)s.after(tl)}if(eq&&!g.querySelector('.cz3eq')){const w=g.querySelector('.czstagewrap');if(w)w.appendChild(eq)}}}catch(e){console.error(e)}
+ return r}}
 
 </script>
 <script>

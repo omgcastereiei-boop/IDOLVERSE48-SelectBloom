@@ -2293,3 +2293,33 @@ body.nomo .tuhole.tap{animation:none}
 .gdsec.where{background:#fff6fb}.gdsec.rules{background:#fffaf0}.gdsec.tips{background:#f3fbf5}
 @media(min-width:760px){.gdshot{max-width:420px;align-self:center}}
 #tuov .tuhole,#tuov .tudim,#tuov .tuarrow{pointer-events:none}
+/* ---- Costume Designer v3: tools beside the preview, equipped components, length / bow rows ---- */
+.czstagewrap{position:relative}
+.cz3tool{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.cz3t{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;padding:6px 4px 4px;border-radius:14px;border:1.5px solid #fff;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(80,50,110,.16);color:var(--ink);cursor:pointer;font:inherit}
+.cz3t .czic{width:20px;height:20px}.cz3t small{font-size:10.5px;font-weight:700;line-height:1.1}
+.cz3t:hover:not([disabled]){background:#fff;border-color:var(--pink,#f27aa6)}.cz3t[disabled]{opacity:.38;cursor:default;box-shadow:none}
+.czz .czzst .cz3tool{top:8px;right:8px;gap:5px}.czz .czzst .cz3t{min-width:46px;padding:5px 3px 3px;border-radius:12px}.czz .czzst .cz3t .czic{width:18px;height:18px}.czz .czzst .cz3t small{font-size:9.5px}
+.cz3eq{margin-top:10px;padding:10px 10px 6px}
+.cz3eqh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cz3eqh b{display:flex;align-items:center;gap:6px;font-size:14px}.cz3eqh .czic{width:18px;height:18px}
+.cz3row{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;border:1px solid transparent}
+.cz3row+.cz3row{border-top:1px dashed var(--line)}
+.cz3row.on{background:rgba(247,168,200,.16);border-color:rgba(242,122,166,.45)}
+.cz3row.hid .cz3nm{opacity:.5}
+.cz3nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cz3nm span{display:flex;flex-direction:column;min-width:0}.cz3nm b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz3nm small{font-size:11px;color:var(--mut,#8a7f99);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz3sw{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cz3acts{flex:none;display:flex;gap:3px}
+.cz3b{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);padding:0}
+.cz3b .czic{width:17px;height:17px}.cz3b.off{background:#f1edf5;color:#9a8fab}.cz3b.on{border-color:rgba(242,122,166,.6);color:#d9497f}
+.cz3b.rm:hover:not([disabled]){border-color:#e2455f;color:#e2455f}.cz3b[disabled]{opacity:.4;cursor:default}
+.cz3hint{margin:6px 2px 0;font-size:11px}
+.cz3len,.cz3bowr{align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}.cz3len b,.cz3bowr b{min-width:56px}
+.cz3ig{margin:6px 0;padding:6px 8px;border-radius:10px;background:rgba(159,211,255,.18)}
+.cz3solid{margin:8px 0}.cz3solid .czpal button.on{outline:2px solid var(--pink,#f27aa6);outline-offset:1px}
+.czitem.cz3no{opacity:.45}.czitem.cz3no::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#c9c2d4;box-shadow:0 0 0 2px #fff}
+.czitem.cz3rep::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ffb46e;box-shadow:0 0 0 2px #fff}
+.czitem{position:relative}
+.czzpanel [data-tab="equip"] .cz3eq{margin-top:4px;box-shadow:none}
+@media(max-width:700px){.cz3b{width:34px;height:34px}}
