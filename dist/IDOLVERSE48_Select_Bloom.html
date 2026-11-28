@@ -5226,6 +5226,27 @@ function cz3BowHas(path,P){if(!P||!P.t||P.t=='none')return false;const k=path.sp
   CZB_N=0;figBuild(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd},'§pb');r=CZB_N>0}catch(e){console.error(e);r=false}
  CZB_N=0;return CZ3_BOWC[key]=r}
 
+// ---- 7. waist-to-hem underlayer: the body never shows outside a skirt or dress --------------------------------------------------
+// Straight / fitted skirts and dresses are narrower than the hips and thighs, so the body used to bulge out at both sides
+// below the waist. A layer of the garment's own fabric now follows the body from the waistband to the real hem (under the
+// garment, over the skin): the fabric hugs the hips instead of the skin showing. Diagonal / high-low hems keep their legs
+// visible (only the hips are covered there).
+const CZ3_UL_HIPONLY=new Set(['asym','highlow','uneven']);
+const CZ3_UL_NOPANTS=new Set(['bikinib','hwbikini','nobot','denimsh']);
+function cz3Under(O,c,id){if(!O||!c)return;const T=c.top||{},D=c.dr&&c.dr.t&&c.dr.t!='none'?c.dr:null;
+ const P=D||(T.t=='dress'?T:c.bottom);if(!P||!P.t)return;let hem=O.hemY||0;if(O.skB&&O.skB.y>hem)hem=O.skB.y;
+ // pants and shorts: the same smooth hip line over the waist-to-thigh step (fabric ends at the leg openings, so only down to 88)
+ let pants=false;if(!hem&&O.pantsFn&&!CZ3_UL_NOPANTS.has(P.t)&&!(P.t=='__shorts3'&&P.ln=='xs')){hem=88.6;pants=true}
+ if(!hem||hem<74)return;
+ const r=czPat(id+'Zul',P);if(r.d)O.defs=(O.defs||'')+r.d;const f=r.f,l=czLine(P.c1||'#ffffff'),yH=Math.min(hem-.6,90),hipOnly=CZ3_UL_HIPONLY.has(P.t);
+ // one smooth line: waist (69) -> widest hip (~80) -> thigh (90); outline only on the two sides
+ const w=pants?11.9:11.2,q=N2,side=`M41.3 69C${q(50-w+1.7)} 72.4 ${q(50-w)} 76 ${q(50-w)} 80C${q(50-w)} 83.6 ${q(50-w+.4)} 86.6 ${q(50-w+1)} 90.2`;
+ const hip=`<clipPath id="${id}ulc"><rect x="0" y="69" width="100" height="${N2(yH-69)}"/></clipPath><g clip-path="url(#${id}ulc)"><path d="${side}L${q(50+w-1)} 90.2C${q(50+w-.4)} 86.6 ${q(50+w)} 83.6 ${q(50+w)} 80C${q(50+w)} 76 ${q(50+w-1.7)} 72.4 58.7 69Z" fill="${f}"/><path d="${side}" fill="none" stroke="${l}" stroke-width=".35"/><path d="${side}" fill="none" stroke="${l}" stroke-width=".35" transform="translate(100 0) scale(-1 1)"/></g>`;
+ O.skirt=hip+(O.skirt||'');if(pants)return;
+ const yL=hipOnly?90:Math.min(hem-.8,196),pf0=O.pantsFn;
+ O.pantsFn=LJ=>{let s='';try{s=LJ.map(J=>{const S=limbPts(J,t=>legProf(t)+.7,24);let t1=0;for(const q of S){if(q.p[1]<=yL)t1=q.t;else break}if(t1<=.01)return'';return`<path d="${limbPath(S,0,t1,0,.2)}" fill="${f}" stroke="${l}" stroke-width=".3"/>`}).join('')}catch(e){console.error(e)}return s+(pf0?pf0(LJ):'')}}
+{const f=modOutfit;modOutfit=function(cd,id){const O=f.apply(this,arguments);try{if(cd&&O)cz3Under(O,cz3Pre(cd),id)}catch(e){console.error(e)}return O}}
+
 </script>
 <script>
 // =====================================================================================
