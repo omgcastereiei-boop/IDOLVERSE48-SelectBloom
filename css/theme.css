@@ -2236,3 +2236,4 @@ body.nomo .gmonairb{animation:none}
 #gmpop{position:fixed;left:14px;bottom:86px;z-index:60;width:min(340px,calc(100vw - 28px));background:#fffaf3;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(80,50,110,.28);padding:10px 12px;display:flex;flex-direction:column;gap:6px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.28s}
 #gmpop.on{transform:none;opacity:1;pointer-events:auto}.gmpophd{display:flex;align-items:center}.gmpophd b{flex:1}.gmpopi{text-align:left;border:1px solid #f1e4d0;border-radius:12px;background:#fff;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer;color:inherit}
 @media(min-width:1000px){#gmpop{left:calc(var(--nav) + 20px);bottom:20px}}
+.spxrotr{gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.tag.spxrot{background:#efe7ff;color:#6a3fc4;border-color:#d8c8fb}

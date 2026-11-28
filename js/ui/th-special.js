@@ -243,3 +243,23 @@ function thUnitRefresh(){TH_UREF=0;try{if(view!='thset'||ui.thst!='mem'||ui.mod)
  if(!asked)return r;if(!u||before==u.ids.join()){render();return r}
  try{const b=document.querySelector(`#app [onclick="thUnitTog('${uid}',${mid})"]`);if(!b)throw 0;const on=u.ids.includes(mid),tx=on?'✓ In this Unit':'Add',th=typeof UIP!='undefined'&&UIP.lang=='th'&&typeof I18N_TH!='undefined';
   b.classList.toggle('on',on);const i=b.querySelector('i');if(i)i.textContent=th&&I18N_TH[tx]||tx;clearTimeout(TH_UREF);TH_UREF=setTimeout(thUnitRefresh,650)}catch(e){render()}return r}}
+// ---- lineup rotation: each performance takes the next lineup in turn (Main → Lineup 2 → Lineup 3 → Main …) ----------------
+//  A lineup that has just performed waits until every other lineup has had its turn. The order continues from the last
+//  performed show; scheduled shows (in date/time order) are re-assigned whenever shows are added, moved or cancelled.
+const spxLuOrder=s=>['',...thLus(s).map(l=>l.id)];
+const spxShowKey=x=>x.day*2+(x.sl=='a'?0:1);
+function spxLuRotSync(){if(!S||!S.th)return;const run=()=>{Object.values(thS().st).forEach(s=>{if(!s||!s.luRot||!thLus(s).length)return;const O=spxLuOrder(s),n=O.length;let T;try{T=thOf(s.k)}catch(e){return}
+  const mine=thS().sh.filter(x=>x.k==s.k&&x.st!='cancel'&&((thStageFor(T,x)||{}).id==s.id)).sort((a,b)=>spxShowKey(a)-spxShowKey(b));
+  const done=mine.filter(x=>x.st=='done'),last=done[done.length-1];let i=last?(O.indexOf(last.lu||'')+1)%n:0;if(i<0)i=0;
+  mine.filter(x=>x.st=='sched').forEach(x=>{const v=O[i%n];if(v)x.lu=v;else delete x.lu;i++})})};
+ try{typeof thAllK=='function'?thAllK(run):run()}catch(e){console.error('lineup rotation',e)}}
+function spxLuNext(s){const O=spxLuOrder(s);let T;try{T=thOf(s.k)}catch(e){return null}const nx=thS().sh.filter(x=>x.k==s.k&&x.st=='sched'&&((thStageFor(T,x)||{}).id==s.id)).sort((a,b)=>spxShowKey(a)-spxShowKey(b))[0];return nx?spxLuName(s,nx):null}
+function spxLuRotTog(sid,on){const s=thStage(sid);if(!s)return;if(on&&!thLus(s).length)return toast(SPX_T('Add at least one more lineup first.','เพิ่มไลน์อัปอย่างน้อยอีก 1 ไลน์อัปก่อน'),'err');s.luRot=!!on;spxLuRotSync();toast(on?SPX_T('Lineups now rotate: every performance takes the next lineup in turn.','เปิดการวนไลน์อัปแล้ว แต่ละรอบจะใช้ไลน์อัปถัดไปตามคิว'):SPX_T('Rotation off: choose the lineup of each performance yourself.','ปิดการวนแล้ว เลือกไลน์อัปของแต่ละรอบเองได้'));render()}
+{const f=spxShowLu;spxShowLu=function(sid,v){const x=thS().sh.find(z=>z.id==sid);if(x){let s=null;try{s=thStageFor(thOf(x.k),x)}catch(e){}if(s&&s.luRot)return toast(SPX_T('Lineup rotation is on: the lineups take turns automatically. Turn rotation off to choose by hand.','เปิดการวนไลน์อัปอยู่ ไลน์อัปจะสลับกันอัตโนมัติ ปิดการวนก่อนถ้าต้องการเลือกเอง'),'err')}return f.apply(this,arguments)}}
+{const f=spxShowRow;spxShowRow=function(x,s){let h=f.apply(this,arguments);try{if(s&&s.luRot&&x.st=='sched')h=h.replace(/<select onchange="spxShowLu\([^>]*>[\s\S]*?<\/select>/,`<span class="tag spxrot">${esc(spxLuName(s,x))} · ${SPX_T('in turn','ตามคิว')}</span>`)}catch(e){}return h}}
+{const f=spxLuCard;spxLuCard=function(s,canEdit){let h=f.apply(this,arguments);try{if(thLus(s).length){const O=spxLuOrder(s).map(id=>id?(thLus(s).find(l=>l.id==id)||{}).name:SPX_T('Main lineup','ไลน์อัปหลัก')),nx=s.luRot?spxLuNext(s):null;
+ const row=`<div class="row spxrotr"><label class="st"><input type="checkbox" ${s.luRot?'checked':''} ${canEdit?'':'disabled'} onchange="spxLuRotTog('${s.id}',this.checked)"> <b>${SPX_T('Rotate lineups','วนไลน์อัปอัตโนมัติ')}</b></label><span class="st">${O.map(esc).join(' → ')} → …</span>${nx?`<span class="tag spxrot">${SPX_T('Next','รอบถัดไป')}: ${esc(nx)}</span>`:''}</div>${s.luRot?`<p class="st">${SPX_T('Each performance takes the next lineup in the queue. A lineup that has performed waits until all the others have performed.','แต่ละรอบใช้ไลน์อัปถัดไปตามคิว ไลน์อัปที่แสดงไปแล้วต้องรอจนไลน์อัปอื่นได้แสดงครบก่อน')}</p>`:''}`;
+ const i=h.lastIndexOf('</div>');h=h.slice(0,i)+row+h.slice(i)}}catch(e){console.error(e)}return h}}
+// keep the queue up to date: when shows are booked, moved, cancelled or performed
+{const f=render;render=function(){try{if(S&&!ui.t&&/^th|^spx/.test(String(view)))spxLuRotSync()}catch(e){}return f.apply(this,arguments)}}
+{const f=tick;tick=function(){try{spxLuRotSync()}catch(e){}const r=f.apply(this,arguments);try{spxLuRotSync()}catch(e){}return r}}
