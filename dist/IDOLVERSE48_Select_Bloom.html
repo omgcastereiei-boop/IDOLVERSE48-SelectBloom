@@ -12046,7 +12046,7 @@ function ctRenew(mid){const m=get(mid);if(!m||!m.ct)return;const c=m.ct,t=c.talk
 // ---- graduation announcement ------------------------------------------------------------------------------------------
 function ctAgreeP(m){const t=m.ct&&m.ct.talk;return cl(.3+(m.age-20)*.04+(60-m.pas)/150+(60-m.mor)/250+(t&&t.int=='grad'?.4:0)+(m.req?.6:0),.05,.97)}
 function ctGradDlg(mid,why){const m=get(mid);if(!m)return;if(m.grad)return toast(`${m.name}'s graduation is already announced (${longDate(m.grad.target)}).`,'err');ctEnsure(m);const c=m.ct;
- const D=ui.ctd&&ui.ctd.mid==mid?ui.ctd:(ui.ctd={mid,why:why||(m.req?'req':c.talk&&c.talk.res!='renew'&&c.end-S.day<=90?'exp':'prop'),days:90,early:'ret'});if(why)D.why=why;
+ const D=ui.ctd&&ui.ctd.mid==mid?ui.ctd:(ui.ctd={mid,why:why||(m.req?'req':c.talk&&c.talk.res!='renew'&&c.end-S.day<=180?'exp':'prop'),days:90,early:'ret'});if(why)D.why=why;
  const target=D.why=='exp'?Math.max(S.day+14,c.end):S.day+D.days,early=target<c.end-30,mo=ctMonths(target,c.end),fee=ctFee(m,mo,D.why);
  const box=`<h2 class="ht">🎓 Graduation — ${esc(m.name)}</h2><div class="fbrow">${ptc(m,56)}<div><b>${esc(m.stage||m.name)}</b><div class="st">${ctTermTxt(c)} · contract ends ${longDate(c.end)}</div></div></div>
  <div class="row"><label class="st">Reason <select onchange="ui.ctd.why=this.value;ctGradDlg(${mid})">${['req','prop','exp'].map(k=>`<option value="${k}" ${D.why==k?'selected':''} ${k=='req'&&!m.req?'disabled':''}>${CT_GR[k]}${k=='req'&&!m.req?' (she has not asked)':''}</option>`).join('')}</select></label>
@@ -12112,7 +12112,7 @@ function ctTick(){const C=ctS(),Y=ctY(S.day);
   const c=m.ct;
   if(c.next&&S.day>=c.end){Object.assign(c,{type:c.next.type,yrs:c.next.yrs,age:c.next.age,start:c.end,end:c.next.end});c.next=null;c.talk=null;hev(m,{t:'ct_start',end:c.end});ctLog(m,'start',`New contract term started (until ${longDate(c.end)})`)}
   if(!m.grad&&!c.next){const left=c.end-S.day;
-   if(left<=90&&(!c.talk||c.talk.end!=c.end)){c.talk={day:S.day,end:c.end,int:ctIntent(m),tries:0,res:null};hev(m,{t:'ct_talk'});ctLog(m,'talk',`Contract expiring on ${longDate(c.end)}: ${CT_INT[c.talk.int]}`);CTQ.push(`<div class="ctbd">📄 <b>${esc(m.name)}</b>'s contract ends on ${longDate(c.end)} (3 months). She ${CT_INT[c.talk.int]}. <button class="b s p" onclick="ui.mod=null;ctTalkOpen(${m.id})">Talk with her</button></div>`)}
+   if(left<=180&&(!c.talk||c.talk.end!=c.end)){c.talk={day:S.day,end:c.end,int:ctIntent(m),tries:0,res:null};hev(m,{t:'ct_talk'});ctLog(m,'talk',`Contract expiring on ${longDate(c.end)}: ${CT_INT[c.talk.int]}`);CTQ.push(`<div class="ctbd">📄 <b>${esc(m.name)}</b>'s contract ends on ${longDate(c.end)} (6 months). She ${CT_INT[c.talk.int]}. <button class="b s p" onclick="ui.mod=null;ctTalkOpen(${m.id})">Talk with her</button></div>`)}
    else if(left<=60&&c.talk&&!c.talk.res){ctAnnounce(m,{reason:'exp',target:Math.max(S.day+14,c.end),quiet:1})}}
   // member requests come from the motivation system (grad3.js)
   if(m.req&&!m.grad&&S.day-m.req.day>=30)ctAnnounce(m,{reason:'req',target:S.day+90,early:S.day+90<c.end-30?'ret':null,quiet:1});
@@ -12156,7 +12156,7 @@ function ctGsTog(mid){const m=get(mid),p=S.pj;if(!m||!m.grad||!p||p.status=='rel
 {const f=showEds;showEds=function(i){f.apply(this,arguments);try{const x=S.singles[i];if(!x||!ui.mod||ui.mod.t!='html')return;const T=[];(x.gradFor||[]).forEach(id=>{const m=ctMem(id);if(m)T.push(`🎓 Graduation Single of ${esc(m.name)}`)});[x.mainId,...(x.coup||[])].forEach(s=>{const o=S.songs[s];if(o&&o.gradFor){const m=ctMem(o.gradFor);if(m)T.push(`🎓 “${esc(o.title)}” — Graduation Song of ${esc(m.name)}`)}});if(x.boy)T.push(`⚠ Sales affected by the fan boycott after ${esc(x.boy.why)}'s dismissal`);if(T.length)ui.mod.h=ui.mod.h.replace('</h2>',`</h2><div class="ctgtag">${T.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`)}catch(e){console.error(e)}}}
 // ---- audition: contract for new members ----------------------------------------------------------------------------------------
 function ctDefSet(k,v){const d=ctS().def;if(k=='type')d.type=v=='age'?'age':'fixed';if(k=='yrs')d.yrs=Math.max(1,Math.min(10,+v||5));if(k=='age')d.age=Math.max(18,Math.min(40,+v||25));render()}
-function ctDefHtml(){const d=ctS().def;return`<div class="c ctdef"><h3>📄 Contract for new members</h3><p class="st">Applied to every member recruited from an audition. 3 months before the end, the member and the Producer discuss a renewal.</p><div class="row"><label class="st">Contract type <select onchange="ctDefSet('type',this.value)"><option value="fixed" ${d.type=='fixed'?'selected':''}>Fixed-term (from the joining date)</option><option value="age" ${d.type=='age'?'selected':''}>Age-based (until a certain age)</option></select></label>${d.type=='fixed'?`<label class="st">Duration <select onchange="ctDefSet('yrs',this.value)">${[1,2,3,4,5,6,7,8,10].map(n=>`<option value="${n}" ${d.yrs==n?'selected':''}>${n} year${n>1?'s':''}</option>`).join('')}</select></label>`:`<label class="st">Until age <select onchange="ctDefSet('age',this.value)">${Array.from({length:18},(_,i)=>i+20).map(n=>`<option value="${n}" ${d.age==n?'selected':''}>${n}</option>`).join('')}</select></label>`}</div></div>`}
+function ctDefHtml(){const d=ctS().def;return`<div class="c ctdef"><h3>📄 Contract for new members</h3><p class="st">Applied to every member recruited from an audition. 6 months before the end, the member and the Producer discuss a renewal.</p><div class="row"><label class="st">Contract type <select onchange="ctDefSet('type',this.value)"><option value="fixed" ${d.type=='fixed'?'selected':''}>Fixed-term (from the joining date)</option><option value="age" ${d.type=='age'?'selected':''}>Age-based (until a certain age)</option></select></label>${d.type=='fixed'?`<label class="st">Duration <select onchange="ctDefSet('yrs',this.value)">${[1,2,3,4,5,6,7,8,10].map(n=>`<option value="${n}" ${d.yrs==n?'selected':''}>${n} year${n>1?'s':''}</option>`).join('')}</select></label>`:`<label class="st">Until age <select onchange="ctDefSet('age',this.value)">${Array.from({length:18},(_,i)=>i+20).map(n=>`<option value="${n}" ${d.age==n?'selected':''}>${n}</option>`).join('')}</select></label>`}</div></div>`}
 {const f=V.audition;V.audition=function(){const h=f.apply(this,arguments);try{return ctDefHtml()+h}catch(e){console.error(e);return h}}}
 {const f=recruitSel;recruitSel=function(){const ids=new Set(S.members.map(m=>m.id));const r=f.apply(this,arguments);try{S.members.filter(m=>!ids.has(m.id)).forEach(m=>{ctBdEnsure(m);ctSign(m)})}catch(e){console.error(e)}return r}}
 {const f=mk;mk=function(){const m=f.apply(this,arguments);try{if(m&&S&&S.day!=null)ctBdEnsure(m)}catch(e){}return m}}
@@ -12193,7 +12193,7 @@ graduateMember=function(mid){return ctGradDlg(mid)};
 function ctRow(m){const c=m.ct,k=ctStatus(m),nb=ctNextBd(m),t=teamOf(m);return`<tr><td><button class="b s ghost" onclick="ui.ptab='stats';ui.mod={t:'prof',id:${m.id}};render()">${ptc(m,28)} ${esc(m.stage||m.name)}</button></td><td>${esc(gn(m.group))} · ${t&&isAct(m)?esc(t.name):esc(TLm(m))}</td><td>${ctStTag(m)}</td><td>${ctTermTxt(c)}</td><td>${jd(c.end)}<br><small class="st">${c.end-S.day} days</small></td><td>${m.age} · ${CT_MON[m.bd.mo-1].slice(0,3)} ${m.bd.d}<br><small class="st">${nb-S.day==0?'today':'in '+(nb-S.day)+' d'}</small></td></tr>`}
 V.ctc=function(){const f=ui.ctf=ui.ctf||{st:'all',g:'all'};S.members.forEach(ctEnsure);let L=S.members.filter(m=>(f.st=='all'||ctStatus(m)==f.st)&&(f.g=='all'||m.group==+f.g)).sort((a,b)=>a.ct.end-b.ct.end);
  const G=S.members.filter(m=>m.grad),T=S.members.filter(m=>m.ct.talk&&!m.ct.talk.res&&!m.grad),Rq=S.members.filter(m=>m.req&&!m.grad);
- return`<div class="c"><h2 class="ht">Contracts &amp; Graduation</h2><p class="st">Every member's contract, status and birthday. Contract talks open 3 months before the end.</p>${Rq.length?`<h3>Graduation requests</h3>${Rq.map(m=>`<div class="fbrow">${ptc(m,32)}<b>${esc(m.name)}</b><span class="st">asked ${jd(m.req.day)}</span><button class="b s p" onclick="ui.mod={t:'html',h:ctReqHtml(get(${m.id}))};render()">Talk</button></div>`).join('')}`:''}
+ return`<div class="c"><h2 class="ht">Contracts &amp; Graduation</h2><p class="st">Every member's contract, status and birthday. Contract talks open 6 months before the end.</p>${Rq.length?`<h3>Graduation requests</h3>${Rq.map(m=>`<div class="fbrow">${ptc(m,32)}<b>${esc(m.name)}</b><span class="st">asked ${jd(m.req.day)}</span><button class="b s p" onclick="ui.mod={t:'html',h:ctReqHtml(get(${m.id}))};render()">Talk</button></div>`).join('')}`:''}
  ${T.length?`<h3>Contract talks</h3>${T.map(m=>`<div class="fbrow">${ptc(m,32)}<b>${esc(m.name)}</b><span class="st">ends ${jd(m.ct.end)} · ${CT_INT[m.ct.talk.int]}</span><button class="b s p" onclick="ctTalkOpen(${m.id})">Talk</button></div>`).join('')}`:''}
  ${G.length?`<h3>Announced graduations</h3>${G.map(m=>`<div class="fbrow">${ptc(m,32)}<div><b>${esc(m.name)}</b> <span class="st">${m.grad.kind=='dismiss'?'Dismissal':'Graduation'} by ${jd(m.grad.target)}</span>${spGradLine(m)}</div><button class="b s" onclick="ui.ptab='stats';ui.mod={t:'prof',id:${m.id}};render()">Open</button></div>`).join('')}`:''}</div>
  <div class="c"><div class="row"><label class="st">Status <select onchange="ui.ctf.st=this.value;render()"><option value="all">All</option>${['act','ann','exp','ren'].map(k=>`<option value="${k}" ${f.st==k?'selected':''}>${CT_ST[k]}</option>`).join('')}</select></label>${S.groups.length>1?`<label class="st">Group <select onchange="ui.ctf.g=this.value;render()"><option value="all">All groups</option>${S.groups.map(g=>`<option value="${g.id}" ${f.g==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`:''}<span class="st">${L.length} member(s) · sorted by contract end</span></div>
@@ -12710,7 +12710,7 @@ function oblUpdate(m){const W=oblWin(m);if(!W||m.grad.kind=='dismiss')return;m.g
 {const f=ctAnnounce;ctAnnounce=function(m,o){if(m.grad)return m.grad;const why=m.req&&m.req.why;let pre=null;try{if(!o||o.kind!='dismiss')pre=oblSnap(m)}catch(e){}m._oblPre=pre;const r=f.apply(this,arguments);try{if(m.grad&&m.grad.kind!='dismiss'){m.grad.obl=m.grad.obl||pre||{ev:[],pj:[],ge:[]};m.grad.why=why||(o&&o.reason=='exp'?'exp':m.grad.why||motPress(m).why);oblUpdate(m)}}catch(e){console.error(e)}delete m._oblPre;return r}}
 {const f=spWin;spWin=function(m,kind){if(kind=='grad'&&m.grad&&m.grad.kind!='dismiss'){oblUpdate(m);return[Math.max(S.day+1,m.grad.min||0),m.grad.target]}return f.apply(this,arguments)}}
 // the announcement dialog: ~90 days, obligations, early-graduation options
-ctGradDlg=function(mid,why){const m=get(mid);if(!m)return;if(m.grad)return toast(`${m.name}'s graduation is already announced.`,'err');ctEnsure(m);const c=m.ct;const D=ui.ctd&&ui.ctd.mid==mid?ui.ctd:(ui.ctd={mid,why:why||(m.req?'req':c.talk&&c.talk.res!='renew'&&c.end-S.day<=90?'exp':'prop'),early:'ret'});if(why)D.why=why;
+ctGradDlg=function(mid,why){const m=get(mid);if(!m)return;if(m.grad)return toast(`${m.name}'s graduation is already announced.`,'err');ctEnsure(m);const c=m.ct;const D=ui.ctd&&ui.ctd.mid==mid?ui.ctd:(ui.ctd={mid,why:why||(m.req?'req':c.talk&&c.talk.res!='renew'&&c.end-S.day<=180?'exp':'prop'),early:'ret'});if(why)D.why=why;
  const tmp={ann:S.day,reason:D.why,kind:'grad'},O=oblSnap(m),est=D.why=='exp'?Math.max(c.end-30,S.day+14):S.day+90,early=D.why!='exp'&&est<c.end-30,mo=ctMonths(est,c.end),fee=ctFee(m,mo,D.why);
  const OL=[...O.ev.map(o=>`${o.t} (${jd(o.day)})`),...O.pj.map(o=>`Release of “${o.t}” and its events`),...O.ge.map(o=>`${o.t} until its election single's Handshake Event`)];
  ui.mod={t:'html',h:`<h2 class="ht">🎓 Graduation — ${esc(m.name)}</h2><div class="fbrow">${ptc(m,56)}<div><b>${esc(m.stage||m.name)}</b><div class="st">${ctTermTxt(c)} · contract ends ${longDate(c.end)}</div></div></div>
@@ -29079,6 +29079,25 @@ V.thrank=function(){const T=thS(),N={},f=ui.thrf||'cur',gq=ui.thrg||'all',KG={};
 
 </script>
 <script>
+// General Election × contracts
+//  · A member registered in a confirmed General Election cannot graduate until its results are announced (ceremony):
+//    graduation announcements wait, an announced last day is moved after the ceremony, a contract that would end
+//    before it is extended to 30 days after the ceremony.
+//  · A member whose contract ends within 3 months (and is not renewed) cannot register.
+const GEL_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const gelCtOut=m=>!!(m&&m.ct&&!m.ct.next&&m.ct.end!=null&&m.ct.end-S.day<=90&&m.status!='graduated');
+function gelCer(e){return(e.cer&&e.cer.day)||e.cerDay||e.vEnd||S.day}
+function gelRun(mid){try{return(geS().list||[]).find(e=>e&&e.st!='done'&&e.st!='setup'&&(e.parts||[]).includes(mid))||null}catch(x){return null}}
+{const f=geTog;geTog=function(id){const m=get(id),e=geActive();if(gelCtOut(m)&&e&&!e.parts.includes(id))return toast(GEL_T(`${m.name}'s contract ends within 3 months — she cannot run in a General Election.`,`สัญญาของ ${m.name} จะหมดภายใน 3 เดือน จึงลงเลือกตั้งไม่ได้`),'err');return f.apply(this,arguments)}}
+{const f=geAll;geAll=function(on){const r=f.apply(this,arguments);try{const e=geActive();if(on&&e&&e.st=='setup'){e.parts=e.parts.filter(id=>!gelCtOut(get(id)));render()}}catch(x){}return r}}
+{const f=geSetupHtml;geSetupHtml=function(e){try{if(e&&e.st=='setup')e.parts=e.parts.filter(id=>!gelCtOut(get(id)))}catch(x){}let h=f.apply(this,arguments);
+ try{S.members.filter(gelCtOut).forEach(m=>{if(e&&e.parts.includes(m.id))return;h=h.replace(new RegExp(`(<button class="gepm[^"]*")([^>]*onclick="geTog\\(${m.id}\\)">[\\s\\S]*?)<i>[^<]*</i></button>`),`$1 disabled$2<i>${GEL_T('Contract ends soon','สัญญาใกล้หมด')}</i></button>`)})}catch(x){console.error(x)}return h}}
+{const f=ctAnnounce;ctAnnounce=function(m,o){try{const e=m&&gelRun(m.id);if(e&&!(o&&o.kind=='dismiss')){const cd=gelCer(e);if(m.ct&&m.ct.end<cd+30)m.ct.end=cd+30;
+  if(!(o&&o.quiet))toast(GEL_T(`${m.name} is running in the General Election — she can graduate only after the results (${jd(cd)}).`,`${m.name} ลงเลือกตั้งอยู่ จะแกรดได้หลังประกาศผล (${jd(cd)})`),'err');return null}}catch(x){console.error(x)}return f.apply(this,arguments)}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{(geS().list||[]).forEach(e=>{if(!e||e.st=='done'||e.st=='setup')return;const cd=gelCer(e);(e.parts||[]).forEach(id=>{const m=get(id);if(!m)return;if(m.grad&&m.status!='graduated'&&m.grad.target!=null&&m.grad.target<=cd)m.grad.target=cd+1;if(m.ct&&m.ct.end<cd+30)m.ct.end=cd+30})})}catch(x){console.error('ge-lock',x)}return r}}
+
+</script>
+<script>
 // =====================================================================================
 //  Concert v2 — Venue Progression, Dynamic Ticket Demand, Tokyo Dome Endgame & Concert Legacy
 // -------------------------------------------------------------------------------------
@@ -30530,7 +30549,7 @@ Object.assign(I18N_TH,{"Lai Kanok (Thai)":"ลายกนก (ไทย)",
 "No Music Videos yet.":"ยังไม่มีมิวสิกวิดีโอ",
 "Choose “Produce Music Video” for a song in Single Production.":"เลือก “ผลิตมิวสิกวิดีโอ” ให้เพลงในหน้าผลิตซิงเกิล",
 "Applied to every member recruited from an audition.":"ใช้กับเมมเบอร์ทุกคนที่รับเข้ามาจากออดิชัน",
-"3 months before the end, the member and the Producer discuss a renewal.":"3 เดือนก่อนหมดสัญญา เมมเบอร์จะคุยเรื่องต่อสัญญากับโปรดิวเซอร์",
+"6 months before the end, the member and the Producer discuss a renewal.":"6 เดือนก่อนหมดสัญญา เมมเบอร์จะคุยเรื่องต่อสัญญากับโปรดิวเซอร์",
 "Recruits from this audition join":"ผู้ผ่านออดิชันรอบนี้จะเข้าร่วม",
 "New audition":"ออดิชันใหม่",
 "Trend (Buzz)":"เทรนด์ (กระแส)",
@@ -30570,7 +30589,7 @@ Object.assign(I18N_TH,{"Lai Kanok (Thai)":"ลายกนก (ไทย)",
 "You confirm and can edit everything.":"คุณเป็นผู้ยืนยันและแก้ไขได้ทุกอย่าง",
 "No performance is ever created.":"ระบบจะไม่สร้างรอบการแสดงใหม่ขึ้นเอง",
 "Every member's contract, status and birthday.":"สัญญา สถานะ และวันเกิดของเมมเบอร์ทุกคน",
-"Contract talks open 3 months before the end.":"การคุยเรื่องสัญญาจะเปิดก่อนหมดสัญญา 3 เดือน",
+"Contract talks open 6 months before the end.":"การคุยเรื่องสัญญาจะเปิดก่อนหมดสัญญา 6 เดือน",
 "Graduated, Agency Retained and Dismissed members, with their contract, graduation details and career.":"เมมเบอร์ที่จบการศึกษา ยังอยู่ในสังกัด และถูกเลิกจ้าง พร้อมข้อมูลสัญญา การจบการศึกษา และเส้นทางอาชีพ",
 "Invite them to a Solo Idol career or select several to form a New Idol Group.":"ชวนกลับมาเป็นไอดอลเดี่ยว หรือเลือกหลายคนมารวมเป็นวงไอดอลใหม่",
 "No former members.":"ยังไม่มีอดีตสมาชิก",
@@ -33712,7 +33731,7 @@ I18N_TH_TPL.unshift(["Disband {0}? Its {1} member(s) become Regular Members of {
 ["{0} songs · {1} MC · used by {2} performance(s)","{0} เพลง · {1} MC · ใช้ใน {2} รอบ"],
 ["{0}: priced far above the recommendation.","{0}: ตั้งราคาสูงกว่าที่แนะนำไปไกล"],
 ["Compensation paid: {0} (Finance History).","จ่ายค่าชดเชยแล้ว: {0} (ประวัติการเงิน)"],
-["'s contract ends on {0} (3 months). She {1}.","สัญญาจะหมดวันที่ {0} (3 เดือน) เธอ{1}"],
+["'s contract ends on {0} (6 months). She {1}.","สัญญาจะหมดวันที่ {0} (6 เดือน) เธอ{1}"],
 ["All time: +{0} / −{1} Kami Oshi · +{2} / −{3} Oshi","ตลอดกาล: คามิโอชิ +{0} / −{1} · โอชิ +{2} / −{3}"],
 ["Title Track Senbatsu of {0}'s next single","เซ็มบัตสึเพลงหลักของซิงเกิลถัดไปของ {0}"],
 ["First Performance Snapshot: {0} {1} “{2}” ({3}) — {4}","สแนปช็อตการแสดงรอบแรก: {0} {1} “{2}” ({3}) — {4}"],
