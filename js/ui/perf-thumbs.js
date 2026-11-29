@@ -6,9 +6,12 @@
 //  thumbnail is converted once and reused. Look and size stay the same.
 // =====================================================================================
 const PT_URL=new Map();
-function ptImg(svg,cls,w,h){try{if(typeof svg!='string'||svg.indexOf('<svg')!=0||typeof Blob=='undefined')return svg;let u=PT_URL.get(svg);
- if(!u){let s=svg;if(!/xmlns=/.test(s.slice(0,200)))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));PT_URL.set(svg,u);
-  if(PT_URL.size>900){const k=PT_URL.keys().next().value;try{URL.revokeObjectURL(PT_URL.get(k))}catch(e){}PT_URL.delete(k)}}
+// short content key (length + FNV-1a hash) instead of keeping every SVG string in memory
+function ptKey(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return s.length+':'+(h>>>0).toString(36)}
+function ptImg(svg,cls,w,h){try{if(typeof svg!='string'||svg.indexOf('<svg')!=0||typeof Blob=='undefined')return svg;const k=ptKey(svg);let u=PT_URL.get(k);
+ if(u){PT_URL.delete(k);PT_URL.set(k,u)}else{let s=svg;if(!/xmlns=/.test(s.slice(0,200)))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));PT_URL.set(k,u);
+  // least recently used images are released a minute later (never while they may still be on screen)
+  while(PT_URL.size>1200){const k0=PT_URL.keys().next().value,u0=PT_URL.get(k0);PT_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},60000)}}
  return`<img class="${cls}" src="${u}" alt="" draggable="false" decoding="async"${w?` width="${w}"`:''}${h?` height="${h}"`:''}>`}catch(e){return svg}}
 {const f=czDesignThumb;czDesignThumb=function(d,m,w=70){const s=f.apply(this,arguments);return ptImg(s,'ptth',w,Math.round((w||70)*2.5))}}
 {const f=czThumb;czThumb=function(){const s=f.apply(this,arguments);return ptImg(s,'ptth ptsq')}}
