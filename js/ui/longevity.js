@@ -36,7 +36,7 @@ function lgSnapGC(){let n=0;try{const ctxs=[];const push=T=>{if(T&&T.snap&&typeo
 // former members (graduated / left 2+ years ago) keep their profile, history, costumes on record and statistics; the
 // day-to-day logs of their active years (pay slips, loyalty and hint logs) are dropped
 const LG_FORMER=['payH','loyLog','hints'];
-function lgMembers(){(S.members||[]).forEach(m=>{if(m&&m.status&&m.status!='active'&&m.status!='trainee'&&m.gradDay!=null&&S.day-m.gradDay>730&&!m.lgF){LG_FORMER.forEach(k=>delete m[k]);if(Array.isArray(m.czHist)&&m.czHist.length>3)m.czHist=m.czHist.slice(-3);m.lgF=1}
+function lgMembers(){(S.members||[]).forEach(m=>{if(m&&m.status&&m.status!='active'&&m.status!='trainee'&&m.gradDay!=null&&S.day-m.gradDay>730&&!m.lgF){LG_FORMER.forEach(k=>delete m[k]);m.lgF=1}
 if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_BD_IMG).forEach(b=>{if(!b)return;['img','songs','cz','setl'].forEach(k=>delete b[k])})}})}
 // External Events: finished bookings older than 1 year (Music Programs: 2 years) keep their record, result and picture
 // scene, without the costume detail of the picture and the planning notes
