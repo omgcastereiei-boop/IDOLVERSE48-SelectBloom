@@ -29305,6 +29305,8 @@ const LG_PF=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap',
 function lgTheater(gc){let n=0;const T=S.th;if(!T||!Array.isArray(T.pf))return 0;const keep=typeof thcKeep=='function'?thcKeep(T):new Set();
  T.pf.forEach(p=>{if(!p||p.cmp==2||p.day==null||S.day-p.day<=LG_TH_DAYS)return;if(keep.has(p.id)&&!(p.sp&&S.day-p.day>LG_TH_DAYS*2))return;Object.keys(p).forEach(k=>{if(!LG_PF.includes(k))delete p[k]});
   if(p.aud&&typeof p.aud=='object'){const a={};LG_AUD.forEach(k=>{if(p.aud[k]!=null)a[k]=p.aud[k]});p.aud=a}delete p.snap;p.cmp=2;n++});
+ // Birthday / Graduation Stage marker of a slimmed record: who and which Stage (the picture and setlist detail go)
+ T.pf.forEach(p=>{if(p&&p.cmp>=2&&p.sp&&typeof p.sp=='object'&&(p.sp.img||p.sp.songs||p.sp.cz||p.sp.setl)){const o={};['kind','mids','names','stage','stno','gst'].forEach(k=>{if(p.sp[k]!=null)o[k]=p.sp[k]});p.sp=o}});
  // older than 3 years: the minimum the statistics read (who performed, when, which Stage, audience, money)
  T.pf.forEach(p=>{if(!p||p.cmp!=2||p.day==null||S.day-p.day<=LG_TH_DAYS*3||keep.has(p.id))return;Object.keys(p).forEach(k=>{if(!LG_PF3.includes(k))delete p[k]});p.cmp=3;n++});
  return n}
@@ -29318,9 +29320,9 @@ function lgSnapGC(){let n=0;try{const ctxs=[];const push=T=>{if(T&&T.snap&&typeo
 const LG_FORMER=['payH','loyLog','hints'];
 function lgMembers(){(S.members||[]).forEach(m=>{if(m&&m.status&&m.status!='active'&&m.status!='trainee'&&m.gradDay!=null&&S.day-m.gradDay>730&&!m.lgF){LG_FORMER.forEach(k=>delete m[k]);if(Array.isArray(m.czHist)&&m.czHist.length>3)m.czHist=m.czHist.slice(-3);m.lgF=1}
 if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_BD_IMG).forEach(b=>{if(!b)return;['img','songs','cz','setl'].forEach(k=>delete b[k])})}})}
-// External Events: finished bookings older than 1 year keep their record and picture scene, without the costume detail
-// of the picture (Music Programs are kept in full — their history is always shown)
-function lgXe(){const X=S.xe;if(!X||!Array.isArray(X.list))return;X.list.forEach(r=>{if(!r||r.lg||r.ch=='mp'||r.cat=='mp'||r.status=='open'||r.status=='accepted')return;const end=r.end!=null?r.end:r.day;if(end==null||S.day-end<=365)return;if(r.art&&typeof r.art=='object'){r.art={...r.art,cd:[]}}delete r.selN;r.lg=1})}
+// External Events: finished bookings older than 1 year (Music Programs: 2 years) keep their record, result and picture
+// scene, without the costume detail of the picture and the planning notes
+function lgXe(){const X=S.xe;if(!X||!Array.isArray(X.list))return;X.list.forEach(r=>{if(!r||r.lg||r.status=='open'||r.status=='accepted')return;const mp=r.ch=='mp'||r.cat=='mp',end=r.end!=null?r.end:r.day;if(end==null||S.day-end<=(mp?730:365))return;if(r.art&&typeof r.art=='object'){r.art={...r.art,cd:[]}}['selN','cond','plan'].forEach(k=>delete r[k]);r.lg=1})}
 // Industry: other artists' releases older than 6 years keep title, artist, date, genre and total sales (their chart
 // summary — peak, weeks, No.1 weeks — too); the week-by-week sales and chart lines are dropped. The player's own are not touched.
 const LG_R=['id','aid','k','t','day','g','c','hue','tot','hit','dl','lg'];
