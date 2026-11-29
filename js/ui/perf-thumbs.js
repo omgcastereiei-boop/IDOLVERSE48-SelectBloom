@@ -17,3 +17,6 @@ function ptImg(svg,cls,w,h){try{if(typeof svg!='string'||svg.indexOf('<svg')!=0|
 {const f=czThumb;czThumb=function(){const s=f.apply(this,arguments);return ptImg(s,'ptth ptsq')}}
 // a screen name that no longer exists (old saved navigation, removed page) opens the home screen instead of failing
 {const f=render;render=function(){try{if(typeof S!='undefined'&&S&&!ui.t&&typeof view=='string'&&typeof V[view]!='function'){view=V.dash?'dash':Object.keys(V)[0]}}catch(e){}return f.apply(this,arguments)}}
+// concert report pictures: the big stage illustration (~1.5 MB of SVG per performance) is shown as a cached image
+function ptOuterSvg(h,start){let i=start,d=0;const re=/<svg\b|<\/svg>/g;re.lastIndex=start;let m;while((m=re.exec(h))){if(m[0]=='</svg>'){d--;if(d==0)return re.lastIndex}else d++}return-1}
+{const f=ccPicHtml;ccPicHtml=function(){const h=f.apply(this,arguments);try{const a=h.indexOf('<svg class="ccart"');if(a<0)return h;const e=ptOuterSvg(h,a);if(e<0)return h;return h.slice(0,a)+ptImg(h.slice(a,e),'ptth ccart')+h.slice(e)}catch(e){return h}}}

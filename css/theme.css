@@ -2332,3 +2332,25 @@ body.nomo .tuhole.tap{animation:none}
 .czitem img.ptth{width:100%;aspect-ratio:1;height:auto;background:linear-gradient(#fdf3f8,#eef4fd);border-radius:10px;object-fit:contain;display:block}
 .czz .czzpanel .czitem img.ptth{border-radius:8px}
 img.ptth{pointer-events:none;user-select:none}
+/* ---- Concert v2: venue tiers, progression, Tokyo Dome, legacy ---- */
+.cvvhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}.cvvhead svg.cvart{flex:0 0 auto;border-radius:10px;max-width:42%;height:auto}
+.cvtier{display:inline-block;font:700 11px/1.2 sans-serif;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:#f1e8ff;color:#5b3c8f;margin-right:6px}
+.cvtier.t1{background:#ffe6ef;color:#9b2c5a}.cvtier.t2{background:#ffeedd;color:#8a4a12}.cvtier.t3{background:#e4f5ea;color:#1f6b3c}.cvtier.t4{background:#e0f0ff;color:#1d4f86}.cvtier.t5{background:#e8e6ff;color:#3e3596}.cvtier.t6{background:#14193a;color:#e8c66a}
+.cvlock,.cvopen{display:inline-block;font:700 10px/1.2 sans-serif;padding:3px 7px;border-radius:6px;letter-spacing:.08em}.cvlock{background:#eee;color:#777}.cvopen{background:#e3f7e9;color:#1d7a40}
+.ccv.cvlocked{opacity:.78}.ccv.cvlocked .cvart{filter:grayscale(.7)}.cvreq{margin-top:6px}
+.ccv.cvdome{background:linear-gradient(160deg,#0f1630,#232a55);color:#f3ecd6;border:1px solid #e8c66a}.ccv.cvdome .st{color:#d9d2bd}.ccv.cvdome b{color:#fff}
+.cvst{display:inline-block;padding:2px 7px;border-radius:6px;font:700 11px/1.3 sans-serif}.cvst.so{background:#c2185b;color:#fff}.cvst.al{background:#ff8a65;color:#fff}.cvst.wl{background:#66bb6a;color:#fff}.cvst.md{background:#ffe082;color:#5d4300}.cvst.lo{background:#e0e0e0;color:#555}
+.cvladder{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.cvstep{border-radius:10px;padding:8px 4px;text-align:center;background:#f4f1f8;color:#888;border:1px solid transparent;min-width:0}
+.cvstep i{display:block;font:800 18px/1 serif;font-style:normal}.cvstep b{display:block;font-size:11px;margin:3px 0;overflow-wrap:anywhere}.cvstep small{font-size:10px}
+.cvstep.on{background:#fde7f1;color:#9b2c5a}.cvstep.next{border-color:#e05a8a;color:#5a2340}.cvstep.dome{background:#14193a;color:#b9b3a0}.cvstep.dome.on{color:#e8c66a;box-shadow:0 0 0 2px #e8c66a inset}
+.cvreqt tr.ok td:first-child{color:#1d7a40}.cvreqt tr.no td:first-child{color:#a33}.cvreqt td{vertical-align:top}
+.cvdomebox{background:linear-gradient(160deg,#0f1630,#262d5c);color:#f3ecd6;border:1px solid #e8c66a}.cvdomebox h3{color:#e8c66a}.cvdomebox .st,.cvdomebox td{color:#e8e2cf}.cvdomebox tr.ok td:first-child{color:#9be7b0}.cvdomebox tr.no td:first-child{color:#ffb4b4}.cvdomebox .ccg th{color:#e8c66a}
+.cvpop-k{font:700 11px/1.2 sans-serif;letter-spacing:.22em;color:#c2185b;margin-bottom:6px}.cvpop.dome,.cvdebut{background:linear-gradient(160deg,#0f1630,#2a2f62);color:#f3ecd6;border-radius:14px;padding:16px}.cvpop.dome .cvpop-k,.cvdebut .cvpop-k{color:#e8c66a}.cvpop.dome h2,.cvdebut h2{color:#fff}
+.cvdebut-t{font:700 16px/1.3 serif;color:#e8c66a;margin-bottom:10px}.cvdebut .gekg>*{background:#ffffff14;color:#fff}
+.cvline{display:flex;gap:8px;align-items:center;margin:6px 0}.cvline svg{flex:0 0 auto;border-radius:50%}.cvline div{display:flex;flex-direction:column}.cvline span{font-size:13px;opacity:.92}
+.cvprest{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 12px;border-radius:12px;margin-bottom:10px;background:#f4f1f8}.cvprest b{font:800 18px/1.1 serif}.cvprest small{flex-basis:100%;color:#777}
+.cvprest.p-leg{background:linear-gradient(120deg,#14193a,#3b2f6b);color:#e8c66a}.cvprest.p-leg small{color:#d9d2bd}.cvprest.p-exc{background:#fde7f1;color:#9b2c5a}.cvprest.p-suc{background:#e4f5ea;color:#1f6b3c}.cvprest.p-avg{background:#fff6dc;color:#6d5200}.cvprest.p-dis{background:#eee;color:#666}
+.cvach{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid #e8c66a;margin:8px 0;background:#e8c66a1a}.cvach b{letter-spacing:.14em;font-size:12px;color:#b8902a}.cvach.big b{font-size:14px}
+.cvgoal{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:#f6f4f9;margin:6px 0}.cvgoal span{font-size:12px;color:#666}.cvgoal small{font-size:11px;color:#999}.cvgoal.ok{background:#e4f5ea}.cvgoal.ok small{color:#1d7a40}
+@media (max-width:560px){.cvladder{grid-template-columns:repeat(3,1fr)}}
+.ccpicv img.ccart{display:block;width:100%;height:auto}
