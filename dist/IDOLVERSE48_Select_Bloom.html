@@ -10577,7 +10577,7 @@ if(!s&&SV.bad&&!S){svRecover();return}if(ui.t)render()})();
 // =====================================================================================
 const SVP={lsOff:false,tm:null,dirty:false,n:0};
 try{SVP.lsOff=localStorage.getItem('iv48_lsoff')=='1'}catch(e){}
-save=function(){try{moneyOk()}catch(e){}if(!S||!svValid(S)){if(S)SV.warn='The game could not be saved because part of the game state is invalid. Export a save file from Management › Save & Load and report this.';return}SVP.dirty=false;clearTimeout(SVP.tm);SVP.tm=null;SVP.at=Date.now();let j;try{S._ts=Date.now();S._sv=SAVE_V;j=JSON.stringify(S);SVP.sz=j.length}catch(e){SV.lastErr='The game state could not be saved: '+e.message;console.error(e);return}
+save=function(){try{moneyOk()}catch(e){}if(!S||!svValid(S)){if(S)SV.warn='The game could not be saved because part of the game state is invalid. Export a save file from Management › Save & Load and report this.';return}SVP.dirty=false;clearTimeout(SVP.tm);SVP.tm=null;SVP.at=Date.now();let j;try{S._ts=Date.now();S._sv=SAVE_V;j=typeof svPack=='function'?svPack(S):JSON.stringify(S);SVP.sz=j.length}catch(e){SV.lastErr='The game state could not be saved: '+e.message;console.error(e);return}
  if(!SVP.lsOff&&j.length>4.5e6&&SV.db){SVP.lsOff=true;try{localStorage.removeItem(KEY)}catch(e){}try{localStorage.setItem('iv48_lsoff','1')}catch(e){}} // bigger than the browser's localStorage limit: IndexedDB only (no slow, memory-heavy failed write)
  let ok=false;const skip=!SVP.lsOff&&SV.dbOk&&!SVP.now&&SVP.n%10!=9;if(skip)ok=true;else if(!SVP.lsOff){try{localStorage.setItem(KEY,j);ok=true}catch(e){ok=false}}
  SV.idbMain=j;SVP.n++;clearTimeout(SV.t);const put=()=>svPut('main',j).then(r=>{
@@ -17926,7 +17926,7 @@ function fdFlush(){if(!FD_DIRTY||!S||!S.fb)return;FD_DIRTY=0;fdFixAll();fdWrite(
 //  imported data gets a fresh save time so it always wins over the older copy in the browser.
 // =====================================================================================
 function svExpName(){return`IDOLVERSE48_${(S.co||'save').replace(/[^\w-]+/g,'_')}_day${S.day}.json`}
-uiExport=function(){if(!S)return;let raw;try{raw=JSON.stringify(S)}catch(e){return toast('Export failed: the game data could not be written.','err')}
+uiExport=function(){if(!S)return;let raw;try{raw=typeof svPack=='function'?svPack(S):JSON.stringify(S)}catch(e){return toast('Export failed: the game data could not be written.','err')}
  const name=svExpName(),ios=typeof PT_WK!='undefined'&&PT_WK&&/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent||'');
  try{if(ios&&navigator.canShare&&typeof File=='function'){const f=new File([raw],name,{type:'application/json'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(()=>toast('Save file exported.')).catch(e=>{if(e&&e.name!='AbortError')svDl(raw,name)});return}}}catch(e){}
  svDl(raw,name)};
@@ -29281,6 +29281,62 @@ try{Object.assign(I18N_TH,{'Venue Progression':'ความก้าวหน�
 </script>
 <script>
 // =====================================================================================
+//  Long-term play (decades of game time) — yearly archive maintenance
+// -------------------------------------------------------------------------------------
+//  A long-run test (members never graduating, Theater every day, a single every ~3 months) showed the save growing
+//  4–10 MB per game year and each day getting slower, which a phone cannot carry for decades. Most of the growth was
+//  detail nobody reads after a while. This keeps what the game and the player use, and slims the rest:
+//   · Theater: performances older than 1 year keep their summary (date, Stage, setlist name, members, audience,
+//     satisfaction, money) — the FIRST and FINAL performance of every Stage stay in full; Birthday / Graduation Stage
+//     performances stay in full for 2 years, then keep their summary (the member's Birthday Stage history keeps its own record). Song / costume snapshots no record points to any more are removed.
+//   · Member schedule bookings older than 400 days (the planner only looks around today).
+//   · Skill-growth history: the last 24 months (the screen shows months).
+//   · Birthday Stage history: every entry is kept; the stage picture is kept for the latest 3 per member.
+//   · Former members (left 2+ years ago): day-to-day logs of their active years (pay slips, loyalty and hint logs) are dropped;
+//     profile, history, statistics and the latest costumes stay.
+//   · Fan ID bookkeeping list that nothing reads.
+//  Statistics, awards, elections, legacy, discography, finance archives and profiles are not touched.
+//  Runs on load and on the 1st of every month (light), with the snapshot clean-up once a year (January 1).
+// =====================================================================================
+const LG_TH_DAYS=365,LG_RES_DAYS=400,LG_SKH_MON=24,LG_BD_IMG=3;
+const LG_PF3=['id','k','show','st','no','nm','day','mem','att','cap','rev','cost','sat','sp','cmp'];
+const LG_AUD=['live','cap','occ','liveFan','liveNew','online','onFan','lc'];
+const LG_PF=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap','price','rev','cost','online','sat','q','nf','sp','cmp','snap'];
+function lgTheater(gc){let n=0;const T=S.th;if(!T||!Array.isArray(T.pf))return 0;const keep=typeof thcKeep=='function'?thcKeep(T):new Set();
+ T.pf.forEach(p=>{if(!p||p.cmp==2||p.day==null||S.day-p.day<=LG_TH_DAYS)return;if(keep.has(p.id)&&!(p.sp&&S.day-p.day>LG_TH_DAYS*2))return;Object.keys(p).forEach(k=>{if(!LG_PF.includes(k))delete p[k]});
+  if(p.aud&&typeof p.aud=='object'){const a={};LG_AUD.forEach(k=>{if(p.aud[k]!=null)a[k]=p.aud[k]});p.aud=a}delete p.snap;p.cmp=2;n++});
+ // older than 3 years: the minimum the statistics read (who performed, when, which Stage, audience, money)
+ T.pf.forEach(p=>{if(!p||p.cmp!=2||p.day==null||S.day-p.day<=LG_TH_DAYS*3||keep.has(p.id))return;Object.keys(p).forEach(k=>{if(!LG_PF3.includes(k))delete p[k]});p.cmp=3;n++});
+ return n}
+// snapshots referenced from anywhere in the save survive (pf, recordings, DVDs, pairing, documentary, ...)
+function lgSnapGC(){let n=0;try{const ctxs=[];const push=T=>{if(T&&T.snap&&typeof T.snap=='object')ctxs.push(T)};push(S.th);(S.groups||[]).forEach(g=>{if(g.ctx&&g.ctx.th)push(g.ctx.th)});if(!ctxs.length)return 0;
+  const held=ctxs.map(T=>{const s=T.snap;T.snap=null;return s});let txt='';try{txt=JSON.stringify(S)}finally{ctxs.forEach((T,i)=>T.snap=held[i])}
+  const ref=new Set();const re=/"(sn[0-9a-z]{3,16})"/g;let m;while((m=re.exec(txt)))ref.add(m[1]);txt='';
+  ctxs.forEach(T=>{Object.keys(T.snap).forEach(id=>{if(!ref.has(id)){delete T.snap[id];n++}})})}catch(e){console.error('lgSnapGC',e)}return n}
+// former members (graduated / left 2+ years ago) keep their profile, history, costumes on record and statistics; the
+// day-to-day logs of their active years (pay slips, loyalty and hint logs) are dropped
+const LG_FORMER=['payH','loyLog','hints'];
+function lgMembers(){(S.members||[]).forEach(m=>{if(m&&m.status&&m.status!='active'&&m.status!='trainee'&&m.gradDay!=null&&S.day-m.gradDay>730&&!m.lgF){LG_FORMER.forEach(k=>delete m[k]);if(Array.isArray(m.czHist)&&m.czHist.length>3)m.czHist=m.czHist.slice(-3);m.lgF=1}
+if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_BD_IMG).forEach(b=>{if(!b)return;['img','songs','cz','setl'].forEach(k=>delete b[k])})}})}
+// External Events: finished bookings older than 1 year keep their record and picture scene, without the costume detail
+// of the picture (Music Programs are kept in full — their history is always shown)
+function lgXe(){const X=S.xe;if(!X||!Array.isArray(X.list))return;X.list.forEach(r=>{if(!r||r.lg||r.ch=='mp'||r.cat=='mp'||r.status=='open'||r.status=='accepted')return;const end=r.end!=null?r.end:r.day;if(end==null||S.day-end<=365)return;if(r.art&&typeof r.art=='object'){r.art={...r.art,cd:[]}}delete r.selN;r.lg=1})}
+// Industry: other artists' releases older than 6 years keep title, artist, date, genre and total sales (their chart
+// summary — peak, weeks, No.1 weeks — too); the week-by-week sales and chart lines are dropped. The player's own are not touched.
+const LG_R=['id','aid','k','t','day','g','c','hue','tot','hit','dl','lg'];
+function lgInd(){const I=S.ind;if(!I||!I.R||!I.H)return;Object.values(I.R).forEach(r=>{if(!r||r.lg||r.day==null||S.day-r.day<=365*6||String(r.aid||'').startsWith('P'))return;Object.keys(r).forEach(k=>{if(!LG_R.includes(k))delete r[k]});r.lg=1;
+  ['cs:','ca:'].forEach(px=>{const h=I.H[px+r.id];if(h&&Array.isArray(h.rk)&&h.rk.length>1)h.rk=[h.rk[0],h.rk[h.rk.length-1]]})})}
+function lgRes(){const R=S.sched;if(!R||!Array.isArray(R.res))return 0;const n0=R.res.length,cut=S.day-LG_RES_DAYS;R.res=R.res.filter(r=>!r||r.day==null||r.day>=cut||r.st=='hold');return n0-R.res.length}
+function lgSkh(){const H=S.skh;if(!H||!H.m||typeof H.m!='object')return;const ks=Object.keys(H.m).sort();ks.slice(0,Math.max(0,ks.length-LG_SKH_MON)).forEach(k=>delete H.m[k])}
+function lgRun(heavy){const o={pf:0,snap:0,res:0};try{if(S.fb&&Array.isArray(S.fb.fidFree)&&S.fb.fidFree.length)S.fb.fidFree=[];
+  (S.groups||[{id:null}]).forEach(g=>{const run=()=>{o.pf+=lgTheater()};if(g.id!=null&&typeof gsWith=='function')gsWith(g.id,run);else run()});
+  o.res=lgRes();lgSkh();lgMembers();lgXe();lgInd();if(heavy)o.snap=lgSnapGC();S.lgv={day:S.day,...o}}catch(e){console.error('longevity',e)}return o}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)lgRun(true)}catch(e){console.error(e)}return r}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{const d=dt();if(d.getDate()==1)lgRun(d.getMonth()==0)}catch(e){console.error(e)}return r}}
+
+</script>
+<script>
+// =====================================================================================
 //  Performance: costume thumbnails as cached images
 //  The Costume Studio drew every library design and every piece thumbnail as a full inline character
 //  SVG (≈250 elements each), so one screen held ~65,000 elements and took seconds to open on phones.
@@ -35160,6 +35216,27 @@ const ccFast=fn=>function(){const p=CC_FAST;CC_FAST=1;try{return fn.apply(this,a
 function ccFmSel(k,r){ui.ccfs=k;ui.ccfr=r;ccFast(render)()}
 // the position buttons on the stage select through the fast path
 {const f=ccFormPage;ccFormPage=function(){return f.apply(this,arguments).replace(/onclick="ui\.ccfs=([^;"]+);ui\.ccfr=(\d+);render\(\)"/g,'onclick="ccFmSel($1,$2)"')}}
+
+</script>
+<script>
+// =====================================================================================
+//  Smaller saves without losing anything: costume designs are stored once
+// -------------------------------------------------------------------------------------
+//  The same costume design is copied into many places (each member of a song, every Stage item, Theater and concert
+//  snapshots, profiles, pictures). A day-642 save held 7,193 complete designs but only 238 different ones — about a third
+//  of the file. When the game is saved (or exported), each design is written once into a pool and every place points to
+//  it; when a save is loaded, every place gets its own full copy back, exactly as before (a plain save round-trip).
+//  Older saves load as they are; this build reads both. Loaded first by migrate (this file is the last script).
+// =====================================================================================
+const SVK_IS=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.x&&typeof v.x=='object'&&v.top&&typeof v.top=='object'&&('bottom' in v)&&v.$d==null;
+function svPack(o){const M=new Map(),pool=[];const rep=function(k,v){if(SVK_IS(v)){const s=JSON.stringify(v);let i=M.get(s);if(i==null){i=pool.length;pool.push(v);M.set(s,i)}return{$d:i}}return v};
+ const j=JSON.stringify(o,rep);if(!pool.length||j[j.length-1]!='}')return j.length?j:JSON.stringify(o);return j.slice(0,-1)+(j.length>2?',':'')+'"_dp":'+JSON.stringify(pool)+'}'}
+const svClone=typeof structuredClone=='function'?x=>structuredClone(x):x=>JSON.parse(JSON.stringify(x));
+function svUnpack(s){if(!s||typeof s!='object'||!Array.isArray(s._dp))return s;const P=s._dp;delete s._dp;const tok=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.$d!=null&&Object.keys(v).length==1&&P[v.$d];
+ const st=[s];while(st.length){const o=st.pop();if(Array.isArray(o)){for(let i=0;i<o.length;i++){const v=o[i];if(v&&typeof v=='object'){if(tok(v))o[i]=svClone(P[v.$d]);else st.push(v)}}}
+  else{for(const k in o){const v=o[k];if(v&&typeof v=='object'){if(tok(v))o[k]=svClone(P[v.$d]);else st.push(v)}}}}return s}
+// every load path ends in migrate(): restore the designs before any other migration reads the save
+{const f=migrate;migrate=function(){try{if(S&&S._dp)svUnpack(S)}catch(e){console.error('svUnpack',e)}return f.apply(this,arguments)}}
 
 </script>
 </body></html>

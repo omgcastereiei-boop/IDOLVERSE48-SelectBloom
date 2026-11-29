@@ -8,7 +8,7 @@
 //  imported data gets a fresh save time so it always wins over the older copy in the browser.
 // =====================================================================================
 function svExpName(){return`IDOLVERSE48_${(S.co||'save').replace(/[^\w-]+/g,'_')}_day${S.day}.json`}
-uiExport=function(){if(!S)return;let raw;try{raw=JSON.stringify(S)}catch(e){return toast('Export failed: the game data could not be written.','err')}
+uiExport=function(){if(!S)return;let raw;try{raw=typeof svPack=='function'?svPack(S):JSON.stringify(S)}catch(e){return toast('Export failed: the game data could not be written.','err')}
  const name=svExpName(),ios=typeof PT_WK!='undefined'&&PT_WK&&/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent||'');
  try{if(ios&&navigator.canShare&&typeof File=='function'){const f=new File([raw],name,{type:'application/json'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(()=>toast('Save file exported.')).catch(e=>{if(e&&e.name!='AbortError')svDl(raw,name)});return}}}catch(e){}
  svDl(raw,name)};

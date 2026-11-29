@@ -1303,3 +1303,16 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
 - **Endgame objectives**: multiple Dome shows, a Dome anniversary concert, a National Stadium Tour and Legendary Group Status.
 - **Roadshow**: fewer travelling fans come back on day 2, and travellers are weighted by the Japanese share of the fanbase.
 - Performance: the stage picture in concert reports is a cached image (it was about 1.5 MB of SVG per show).
+
+## Long-term play (ui/longevity.js, ui/save-pack.js)
+- A long-run test on the day-642 save (nobody graduates, Theater every day, a single every ~3 months) measured save size, day time and memory year by year. It found unbounded growth and fixed the parts that are safe to slim.
+- **save-pack.js**: costume designs are written once per save into a pool, and every place that uses a design points to it. On load each place gets its own full copy back. Nothing is lost (the round trip is byte-identical). The day-642 save goes from 22.9 MB to 14.0 MB, and exports are packed too. Older saves load as before.
+- **longevity.js** runs on load and monthly, with the snapshot clean-up once a year:
+  - Theater performances: older than 1 year keep a summary; older than 3 years keep members, date, Stage, audience and money. The first and final performance of every Stage stay in full. Birthday and Graduation Stage performances stay in full for 2 years.
+  - Unreferenced setlist/costume snapshots are removed.
+  - Schedule bookings are kept for 400 days, and skill-growth history for 24 months.
+  - Birthday Stage history keeps every entry; the picture and setlist detail are kept for the latest 3 per member.
+  - External Event pictures older than 1 year drop costume detail (Music Programs are kept in full).
+  - Other artists' releases older than 6 years drop week-by-week sales and chart lines.
+  - The unused Fan ID free-list is cleared.
+- Statistics, awards, elections, legacy, discography, finance archives and profiles are not changed.
