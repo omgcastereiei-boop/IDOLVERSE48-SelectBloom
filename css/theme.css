@@ -2327,3 +2327,8 @@ body.nomo .tuhole.tap{animation:none}
 .tcast svg.chf:only-child{height:clamp(320px,62vh,680px);margin:0;animation-delay:0s;opacity:1}
 @media(max-width:600px){.tcast svg.chf:only-child{height:clamp(300px,50vh,520px)}}
 @media(min-width:900px){.tcast:has(svg.chf:only-child){left:auto;right:4vw;transform:none;width:auto;bottom:6vh;z-index:1}.tcast svg.chf:only-child{height:clamp(420px,80vh,860px)}}
+/* costume thumbnails drawn as cached images (perf-thumbs.js) */
+.czcardb img.ptth{height:120px;width:auto;background:linear-gradient(#fdf3f8,#eef4fd);border-radius:10px}
+.czitem img.ptth{width:100%;aspect-ratio:1;height:auto;background:linear-gradient(#fdf3f8,#eef4fd);border-radius:10px;object-fit:contain;display:block}
+.czz .czzpanel .czitem img.ptth{border-radius:8px}
+img.ptth{pointer-events:none;user-select:none}
