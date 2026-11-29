@@ -29425,9 +29425,11 @@ const PT_URL=new Map();
 // short content key (length + FNV-1a hash) instead of keeping every SVG string in memory
 function ptKey(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return s.length+':'+(h>>>0).toString(36)}
 function ptImg(svg,cls,w,h){try{if(typeof svg!='string'||svg.indexOf('<svg')!=0||typeof Blob=='undefined')return svg;const k=ptKey(svg);let u=PT_URL.get(k);
- if(u){PT_URL.delete(k);PT_URL.set(k,u)}else{let s=svg;if(!/xmlns=/.test(s.slice(0,200)))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));PT_URL.set(k,u);
-  // least recently used images are released a minute later (never while they may still be on screen)
-  while(PT_URL.size>1200){const k0=PT_URL.keys().next().value,u0=PT_URL.get(k0);PT_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},60000)}}
+ if(u){PT_URL.delete(k);PT_URL.set(k,u)}else{let s=svg;if(!/xmlns=/.test(s.slice(0,200)))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);PT_URL.set(k,u);
+  // a data: URL (not a blob URL): phones drop decoded images that are off screen and load them again when scrolled
+  // back — a released blob URL then showed an empty box. A data: URL can always be loaded again; the cache only
+  // forgets old entries (images on screen keep their own copy).
+  while(PT_URL.size>800){PT_URL.delete(PT_URL.keys().next().value)}}
  return`<img class="${cls}" src="${u}" alt="" draggable="false" decoding="async"${w?` width="${w}"`:''}${h?` height="${h}"`:''}>`}catch(e){return svg}}
 {const f=czDesignThumb;czDesignThumb=function(d,m,w=70){const s=f.apply(this,arguments);return ptImg(s,'ptth',w,Math.round((w||70)*2.5))}}
 {const f=czThumb;czThumb=function(){const s=f.apply(this,arguments);return ptImg(s,'ptth ptsq')}}
