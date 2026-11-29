@@ -1286,3 +1286,7 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
 - Janken Tournament now reaches the community: live talk while it runs, then the Queen, upsets and lucky first-time Senbatsu members.
 - Fan-war threads have hotter lines; Thai text joins "น้อง" to the word before it.
 - Senbatsu reactions: ~50 more lines (more dramatic for being dropped, demoted, repeatedly left out), each with natural Thai in the member's own voice; in a group where everyone is selected, members sometimes talk about the group instead of "being chosen".
+
+## Naevis signature look (ui/naevis.js)
+- Naevis (OMG4ki Ace) has one fixed appearance everywhere: long pink hair in twin tails with a crown braid (new back-hair style "Crown-braid twin tails", also in the Character Creator), pink eyes, straight bangs, ahoge, and a signature classic pink Japanese idol outfit (frilled blouse, puff sleeves, chest ribbon, layered polka-dot skirt with frill hem, white frilled knee socks, pink Mary Janes, hair bow). Applied to the saved rival roster and to every drawing of her.
+- Title screen shows Naevis alone (center stage on phones, standing at the right of the stage on PC).
