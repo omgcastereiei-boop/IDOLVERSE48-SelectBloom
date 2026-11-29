@@ -1316,3 +1316,9 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
   - Other artists' releases older than 6 years drop week-by-week sales and chart lines.
   - The unused Fan ID free-list is cleared.
 - Statistics, awards, elections, legacy, discography, finance archives and profiles are not changed.
+- **Era Archive (ui/era.js)** is in Management › Save & Load › Era Archive. It moves the detail of things that finished more than 5, 10 or 20 years ago into a separate era file. The file is downloaded and a copy is kept in the browser.
+  - Archived: concert setlists, pictures and per-song tables; single promotion records; old calendar, roadshow and External Event records; debut pictures of retired Stages.
+  - Kept in the save: concert reports and legacy, members, songs, Stages, elections, awards, finance and statistics.
+  - Retired Stages keep their setlists, Units, formations and every costume, so a Revival Stage works exactly as before (tested).
+  - An era can be restored from the file or the browser copy, and everything goes back where it was.
+  - Identical costume designs of retired Stages share one object in memory. Retired Stages are read-only, and a revival copies the designs.
