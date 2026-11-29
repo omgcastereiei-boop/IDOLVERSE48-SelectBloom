@@ -1322,3 +1322,12 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
   - Retired Stages keep their setlists, Units, formations and every costume, so a Revival Stage works exactly as before (tested).
   - An era can be restored from the file or the browser copy, and everything goes back where it was.
   - Identical costume designs of retired Stages share one object in memory. Retired Stages are read-only, and a revival copies the designs.
+
+## Rival looks & yearly uniforms (ui/rivals-look.js)
+- WINÉR4's top member is renamed from "Center" to **Cara**. The former Main Vocal "Cara" becomes **Fuyuka**. Old saves are renamed once.
+- Every rival idol has fair skin. Yuki (SUMÉR4) has long black hair, Cara (WINÉR4) dark brown hair, Riko (OMG4ki) cute yellow twin tails, and Layla (Sefira) a blonde ponytail.
+- Each year OMG4ki, WINÉR4 and SUMÉR4 get one uniform that every member wears, and it is the same in portraits and award ceremonies:
+  - OMG4ki: an original Japanese idol outfit in pink.
+  - WINÉR4: winter elegance with a long navy skirt.
+  - SUMÉR4: a summer idol outfit in light blue and yellow.
+- Sefira (K-pop) gets an individual, cool outfit per member, new every year.

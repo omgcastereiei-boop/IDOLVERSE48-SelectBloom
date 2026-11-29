@@ -26,11 +26,11 @@
 // =====================================================================================
 const RV_STARS={
  omg4ki:[['Naevis','Ace · Center','Legendary',92,91,88,1],['Riko','Main Vocal','Graceful',90,74,68],['NuMinnie','Main Dancer','Cute',74,92,78],['Sherbelle','Visual · Variety','Elegant',76,78,88]],
- winer4:[['Center','Center','Cool',82,80,60],['Midorin','Main Dancer','Mysterious',70,93,58],['Cara','Main Vocal','Elegant',92,66,56],['Lovetan','Visual','Calm',72,74,70]],
+ winer4:[['Cara','Center','Cool',82,80,60],['Midorin','Main Dancer','Mysterious',70,93,58],['Fuyuka','Main Vocal','Elegant',92,66,56],['Lovetan','Visual','Calm',72,74,70]],
  sumer4:[['Yuki','Center','Energetic',78,84,80],['Sunny','Variety','Cheerful',68,74,94],['Ranran','Main Dancer','Genki',70,91,76]],
  sefira:[['Layla','Leader · Main Dancer','Charismatic',76,94,72],['Miso','Main Vocal','Warm',95,72,70],['Sunji','Main Rapper','Bold',80,86,82],['Riel','Visual · Sub Vocal','Elegant',76,76,72],['Mirae','Maknae · Lead Dancer','Playful',72,88,84]]};
 // old star names of earlier versions → the established members (one-time rename)
-const RV_REN={'Shion Amagi':'Riko','Rina Kurosaki':'NuMinnie','Momoka Sakuraba':'Sherbelle','Yukino Shiraishi':'Center','Sayuri Hyodo':'Midorin','Rei Fuyutsuki':'Cara','Mafuyu Kagami':'Lovetan','Natsumi Hinata':'Yuki','Kaho Minazuki':'Sunny','Hikari Asahi':'Ranran','Seoa':'Layla','Hayul':'Miso','Dain':'Sunji'};
+const RV_REN={'Shion Amagi':'Riko','Rina Kurosaki':'NuMinnie','Momoka Sakuraba':'Sherbelle','Yukino Shiraishi':'Cara','Sayuri Hyodo':'Midorin','Rei Fuyutsuki':'Fuyuka','Mafuyu Kagami':'Lovetan','Natsumi Hinata':'Yuki','Kaho Minazuki':'Sunny','Hikari Asahi':'Ranran','Seoa':'Layla','Hayul':'Miso','Dain':'Sunji'};
 const RV_NAMED=new Set(Object.values(RV_STARS).flat().map(x=>x[0]));
 // identity & market position of the established acts (fans = Japanese fanbase, br = share that buys, cp = copies per buyer)
 const RV_PROF={omg4ki:{fans:10000000,mix:{r:.4,d:.25,h:.15},sp:70,types:4,hs:1,q:.9,loy:88,size:24,img:"Japan's No.1 · pink & yellow idol elegance"},winer4:{fans:3500000,mix:{r:.4,d:.25,h:.15},sp:65,types:3,hs:1,q:.82,loy:80,size:16},sumer4:{fans:3500000,mix:{r:.4,d:.25,h:.15},sp:65,types:3,hs:1,q:.8,loy:78,size:16},sefira:{fans:1500000,mix:{r:.4,d:.25,h:.15},sp:55,types:2,hs:0,q:.86,loy:74,size:5}};
