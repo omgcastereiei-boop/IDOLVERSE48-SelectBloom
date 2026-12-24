@@ -2372,3 +2372,9 @@ img.ptth{pointer-events:none;user-select:none}
 .cldes .tb svg{display:block;margin:2px auto}
 .dcmode{gap:14px;margin:6px 0;flex-wrap:wrap}.ceo .ceobars{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}.ceob{display:flex;align-items:center;gap:6px;font-size:12px}.ceob i{display:inline-block;width:90px;height:7px;border-radius:4px;background:#0001;overflow:hidden}.ceob i b{display:block;height:100%;background:linear-gradient(90deg,#e86aa8,#8a7ae0)}
 .ceoop{border-top:1px dashed #0002;margin-top:8px;padding-top:8px}.ceoch{display:grid;gap:6px;margin-top:6px}.ceoc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;gap:2px;padding:8px 10px}.ceoc span{font-size:12.5px;line-height:1.45;font-weight:400}.ceon{opacity:.85}.ceorp{background:#fff4fa;border-left:3px solid #e86aa8;border-radius:6px}
+/* costume layers */
+.czladj{display:grid;gap:6px;padding:8px 10px;margin:2px 0 8px;border-radius:12px;background:rgba(255,255,255,.7);border:1px dashed #e3cfe6}
+.czlrg{display:grid;grid-template-columns:84px 1fr 48px;align-items:center;gap:6px;font-size:12px}.czlrg input{width:100%}.czlrg b{text-align:right;font-size:11px}
+.czlcol{display:flex;gap:8px;align-items:center;font-size:12px}.czlcol input{width:34px;height:28px;border:none;background:none;padding:0}
+.czlsub{font-size:11px;opacity:.7;margin:10px 0 4px}.czlarms{opacity:.8;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(200,170,220,.12) 6px 12px)}.czlsk{background:#f6d6c4!important}
+.cz3acts{flex-wrap:wrap;justify-content:flex-end}
