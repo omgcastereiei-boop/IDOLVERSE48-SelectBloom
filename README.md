@@ -126,9 +126,11 @@ card, the modal frame) and every control calls the original game functions.
   offsets), *Eyebrow Position* (size, horizontal, vertical, spacing, mirrored angle), *Mouth Position* (size,
   horizontal, vertical, width, height), each slider −10..+10 with live preview, per-tab Reset, Reset all, Undo/Redo.
   Eye size/spacing and iris size feed the real eye geometry; brows and mouth are moved/scaled as shapes.
-  *Contact Lenses*: 9 natural + 10 idol colours, 8 special iris designs (gradient, two-tone, star, heart, galaxy,
-  crystal, ring, multi-colour) that combine with any colour, plus brightness, intensity and iris size. Shared by all
-  genders. Applicants get small natural random offsets and ~1 in 3 wear lenses (a few with patterns).
+  *Contact Lenses* (`js/art/lens-design.js`) are iris **designs**, not colours: 9 natural, 10 fantasy and 8 idol designs
+  (rings, radial, sunburst, stars, hearts, galaxy, crystal, diamond, flower, snowflake, butterfly, moon, glitter, twinkle,
+  jewel, holographic, prism, shimmer, magical girl, sparkling idol, dreamy) + 8 pupil shapes, with pattern intensity,
+  iris detail, decorative effect and iris size. Colour always comes from the Eye Color tab (independent).
+  Eye tabs: Eye Shape → Eye Adjustment → Eye Color → Contact Lenses. Applicants: ~27% wear a design.
 * **Male outfit collection** — 19 presets in the costume library (style *Boys · Everyday / Japanese idol /
   Performance / Formal*): tees, jeans, hoodies, cardigans, denim jacket, group uniform, military, school blazer,
   prince, waistcoat, black & silver, white & gold, rock, dance, pop, suit, tuxedo, three-piece; new **Bow tie** piece.

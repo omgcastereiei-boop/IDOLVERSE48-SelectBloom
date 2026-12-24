@@ -38,12 +38,12 @@ function clPattern(p,cx,cy,rx,ry,ec,id,k){const c1=ec[1],c2=ec[2],lt=mixc(c2,'#f
  if(!s)return'';return s+`<ellipse cx="${q(cx-rx*.36)}" cy="${q(cy-ry*.42)}" rx="${q(rx*.26)}" ry="${q(ry*.2)}" fill="#fff" opacity=".9"/>`}
 
 // ---- eyes -------------------------------------------------------------------------------------------------------------------------
-{const f=eyes;eyes=function(a,D,X,ec,id,hb){const has=FA_K.eyes.some(k=>a&&a[k])||(a&&(a.lensS||a.lensP));if(!has)return f.apply(this,arguments);
+{const f=eyes;eyes=function(a,D,X,ec,id,hb){const has=FA_K.eyes.some(k=>a&&a[k])||(a&&(a.lensS||a.lensP||a.lensD!=null||a.lensPu));if(!has)return f.apply(this,arguments);
  const es=D.es*(1+faV(a,'feS')*.03),sp=D.sp+faV(a,'feSp')*.32,D2={...D,es,sp},k=a.ey,g0=EYG[k]||EYG[0],ls=faV(a,'lensS',-5,5);
  if(ls&&EYG[k]){EYG[k]=g0.slice();EYG[k][3]=g0[3]*(1+ls*.04)}
  let s;try{s=f.call(this,a,D2,X,ec,id,hb)}finally{if(EYG[k]!==g0&&k!=null)EYG[k]=g0}
  const g=EYG[k]||EYG[0],w=g[0]*es,h=g[1]*es,ir=g[3]*(1+ls*.04),p=faV(a,'lensP',0,8),q=N2;
- const pat=(c,d,kk)=>p&&s.includes(`id="${id}c${kk}"`)?`<g clip-path="url(#${id}c${kk})">${clPattern(p,c+d*w*.04,61.5+h*.04+(g[7]||0)*0,w*.8*ir,h*.66*ir,ec,id,kk)}</g>`:'';
+ const pat=(c,d,kk)=>(a.lensD!=null||a.lensPu)&&s.includes(`id="${id}c${kk}"`)?`<g clip-path="url(#${id}c${kk})">${clDesign(a,c+d*w*.04,61.5+h*.04,w*.8*ir,h*.66*ir,ec,id+'k'+kk)}</g>`:p&&s.includes(`id="${id}c${kk}"`)?`<g clip-path="url(#${id}c${kk})">${clPattern(p,c+d*w*.04,61.5+h*.04+(g[7]||0)*0,w*.8*ir,h*.66*ir,ec,id,kk)}</g>`:'';
  const gx=faV(a,'feX')*.3,gy=faV(a,'feY')*.3,cut=s.indexOf(`<clipPath id="${id}c1"`);
  let L=cut>0?s.slice(0,cut):s,R=cut>0?s.slice(cut):'';L+=pat(35.4-sp,-1,0);R+=R?pat(64.6+sp,1,1):'';
  const tr=(x,y)=>x||y?` transform="translate(${q(x)} ${q(y)})"`:'';
@@ -65,7 +65,7 @@ try{APMT.forEach(x=>{const f=x[1];x[1]=function(){return faMouth(f.apply(this,ar
 // ---- random applicants: small, natural variation + some lenses -------------------------------------------------------------------
 const faR=(n)=>Math.round((Math.random()*2-1)*n);
 function faRand(a){a.feS=faR(2);a.feSp=faR(2);a.feY=faR(1);a.fbS=faR(2);a.fbY=faR(1);a.fbA=faR(1);a.fmS=faR(2);a.fmW=faR(2);a.fmY=faR(1);
- const r=Math.random();if(r<.22){a.lens=Math.floor(Math.random()*9)}else if(r<.3){a.lens=9+Math.floor(Math.random()*10)}else if(r<.34){a.lens=Math.floor(Math.random()*CL_LIST.length);a.lensP=1+Math.floor(Math.random()*8)}
+ const r=Math.random();if(r<.2)a.lensD=Math.floor(Math.random()*9);else if(r<.27)a.lensD=9+Math.floor(Math.random()*18);if(a.lensD>=9&&Math.random()<.25)a.lensPu=1+Math.floor(Math.random()*8);
  Object.keys(a).forEach(k=>{if(a[k]===0&&/^(fe|fb|fm)[A-Z]/.test(k))delete a[k]});return a}
 {const f=rapp;rapp=function(){const a=f.apply(this,arguments);try{faRand(a)}catch(e){}return a}}
 // ---- appearance editor: Eye / Brow / Mouth position & Contact Lenses ---------------------------------------------------------------
