@@ -2378,3 +2378,12 @@ img.ptth{pointer-events:none;user-select:none}
 .czlcol{display:flex;gap:8px;align-items:center;font-size:12px}.czlcol input{width:34px;height:28px;border:none;background:none;padding:0}
 .czlsub{font-size:11px;opacity:.7;margin:10px 0 4px}.czlarms{opacity:.8;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(200,170,220,.12) 6px 12px)}.czlsk{background:#f6d6c4!important}
 .cz3acts{flex-wrap:wrap;justify-content:flex-end}
+/* interactive news */
+.nzbox{margin:10px 0}.nzbh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.nzcard{border-radius:14px;padding:12px 14px;margin:8px 0;background:#fff;border:1px solid #eadcf0;box-shadow:0 2px 8px rgba(120,80,140,.08)}
+.nzcard.nz-neg{border-left:4px solid #e2455f}.nzcard.nz-pos{border-left:4px solid #3c9a6c}.nzcard.nz-neu{border-left:4px solid #9fb3e0}
+.nzhd{display:flex;gap:6px;align-items:center;font-size:11px;opacity:.85}.nzcat{background:#f4e8f7;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700}.nzsev{background:#fde2e6;color:#b3243c;border-radius:8px;padding:2px 8px}.nzd{margin-left:auto}
+.nzhl{font-size:17px;line-height:1.35;margin:8px 0 6px}.nzwho{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}.nzwho small{opacity:.7}
+.nzb{font-size:14px;line-height:1.6;margin:8px 0}.nzq{font-size:14px;margin:8px 0}.nzopts{display:grid;gap:6px}.nzopt{text-align:left;white-space:normal;line-height:1.4}
+.nzres{font-size:14px;margin-top:6px}.nzfxs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.nzfx{font-size:11px;border-radius:8px;padding:2px 7px;background:#f1eef5}.nzfx.up{background:#e2f5ea;color:#22714a}.nzfx.dn{background:#fde8eb;color:#a3283e}
+.nzhist summary{cursor:pointer;font-size:13px;margin-top:6px}.nzhrow{padding:8px 0;border-top:1px dashed #eadcf0;cursor:pointer;font-size:13px}.nzhrow b{display:block;margin:4px 0}
