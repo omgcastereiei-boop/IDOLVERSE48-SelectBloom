@@ -121,6 +121,14 @@ card, the modal frame) and every control calls the original game functions.
   temples stay fixed so every hairstyle fits. 12 new eyebrow shapes plus symmetric adjustments in Appearance ›
   Eyebrows: thickness (5 steps), length (3), height, angle and spacing (−3..+3). Applicants get a random face,
   brow shape, thickness, length and small brow offsets from the pool matching their gender.
+* **Facial adjustment & Contact Lenses** (`js/art/face-adj.js`) — new Character Creator tabs:
+  *Eye Position* (size, horizontal, vertical, spacing, depth = eyes over the front hair, optional left/right
+  offsets), *Eyebrow Position* (size, horizontal, vertical, spacing, mirrored angle), *Mouth Position* (size,
+  horizontal, vertical, width, height), each slider −10..+10 with live preview, per-tab Reset, Reset all, Undo/Redo.
+  Eye size/spacing and iris size feed the real eye geometry; brows and mouth are moved/scaled as shapes.
+  *Contact Lenses*: 9 natural + 10 idol colours, 8 special iris designs (gradient, two-tone, star, heart, galaxy,
+  crystal, ring, multi-colour) that combine with any colour, plus brightness, intensity and iris size. Shared by all
+  genders. Applicants get small natural random offsets and ~1 in 3 wear lenses (a few with patterns).
 * **Male outfit collection** — 19 presets in the costume library (style *Boys · Everyday / Japanese idol /
   Performance / Formal*): tees, jeans, hoodies, cardigans, denim jacket, group uniform, military, school blazer,
   prince, waistcoat, black & silver, white & gold, rock, dance, pop, suit, tuxedo, three-piece; new **Bow tie** piece.
