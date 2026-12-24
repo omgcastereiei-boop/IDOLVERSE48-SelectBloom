@@ -25,15 +25,15 @@ const GDR_IDX=(L,names)=>names.map(n=>L.indexOf(n)).filter(i=>i>=0);
 function gdrMalePools(){return{
  bk:MH_ALL,
  ft:[ML_FT0,ML_FT0,ML_FT0+1,ML_FT0+1,ML_FT0+2,ML_FT0+2,ML_FT0+3,...GDR_IDX(FTN,['Middle part','Side part (L)','Side part (R)','Short fringe','Curtain bangs','Side-swept'])],
- br:[APBR.length-3,APBR.length-2,APBR.length-1,0,3,5],
+ br:[FB_B0-3,FB_B0-2,FB_B0-1,0,3,5],
  ey:[...Array(12).keys()].map(i=>ME0+i).concat(GDR_IDX(EYN,['Almond','Narrow','Sharp','Mature','Sleepy'])),
  hc:GDR_IDX(HC.map(h=>h[0]),['Black','Black','Black','Black','Dark brown','Dark brown','Dark brown','Dark brown','Chestnut','Light brown','Light brown','Ash gray','Blonde','Silver','Navy','Chestnut','Ash blonde','Blue','Red','White'])}}
 const gdrPick=L=>L[Math.floor(Math.random()*L.length)];
 function gdrMaleAp(a0){const P=gdrMalePools(),a={...(a0||{})};a.gd='m';a.bk=gdrPick(P.bk);a.ft=gdrPick(P.ft);a.br=gdrPick(P.br);if(P.ey.length)a.ey=gdrPick(P.ey);
- if(P.hc.length){a.hc=gdrPick(P.hc);delete a.hcx;delete a.hc2x}delete a.bkx;a.ah=Math.random()<.25?1:0;a.ac=Math.random()<.12?6:0;a.mo=gdrPick([0,0,2,2,4]);a.fc=gdrPick([MF0,MF0,MF0+1,MF0+1,1,2]);a.bt=gdrPick([0,1,1,2,2,2,3,3,4]);delete a.fs;
+ if(P.hc.length){a.hc=gdrPick(P.hc);delete a.hcx;delete a.hc2x}delete a.bkx;a.ah=Math.random()<.25?1:0;a.ac=Math.random()<.12?6:0;a.mo=gdrPick([0,0,2,2,4]);fbRandFace(a,true);a.bt=gdrPick([0,1,1,2,2,2,3,3,4]);delete a.fs;
  if(!a.cd)a.cd=gdrCasual();return a}
 // female applicants keep the feminine part of the shared library (the short crops and full brows stay available in the editor)
-{const f=rapp;rapp=function(){const a=f.apply(this,arguments);try{if(MH_IDX[a.bk])a.bk=rnd(0,ML_BK0-1);if(a.ey>=ME0)a.ey=rnd(0,ME0-1);if(a.fc>=MF0)a.fc=rnd(0,MF0-1);if(a.br>=APBR.length-3)a.br=rnd(0,3);if(a.ft>=ML_FT0&&a.ft<ML_FT0+4)a.ft=rnd(0,ML_FT0-1)}catch(e){}return a}}
+{const f=rapp;rapp=function(){const a=f.apply(this,arguments);try{if(MH_IDX[a.bk])a.bk=rnd(0,ML_BK0-1);if(a.ey>=ME0)a.ey=rnd(0,ME0-1);if(a.ft>=ML_FT0&&a.ft<ML_FT0+4)a.ft=rnd(0,ML_FT0-1)}catch(e){}return a}}
 
 // ---- male names ---------------------------------------------------------------------------------------------------------------
 const GDR_MN={JP:['Ren','Haruto','Sota','Yuki','Kaito','Riku','Hayato','Takumi','Ryo','Shun','Kei','Daiki','Yuto','Itsuki','Minato','Arata','Sora','Hinata','Asahi','Kanata','Ritsu','Tsubasa','Hiroto','Yamato','Shota','Kazuki','Naoki','Rei','Toma','Aoi'],

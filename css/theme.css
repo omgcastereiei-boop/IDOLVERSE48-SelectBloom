@@ -2366,3 +2366,4 @@ img.ptth{pointer-events:none;user-select:none}
 .gdprdcv svg{width:56px;height:auto;border-radius:12px}
 .gdprof{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
 .gdaud,.gdgrp{gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fbadjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px 10px}.fbadjg label{display:flex;flex-direction:column;gap:2px}

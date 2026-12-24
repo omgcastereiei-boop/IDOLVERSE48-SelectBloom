@@ -113,6 +113,14 @@ card, the modal frame) and every control calls the original game functions.
   * 12 new eye shapes (sharp narrow, soft almond, slim sleepy, downturned, upturned, puppy, cool, elegant mature,
     playful, fierce, youthful, prince) and 2 jaw shapes (Defined jaw, Sharp V jaw), shared with everyone.
   * Male applicants draw from these hairstyles, eyes, jaws and body types; female applicants keep the existing pools.
+* **Face shapes & eyebrows** (`js/art/face-brow.js`): 27 new face silhouettes in the shared Face Shape list
+  (12 shared: oval, round, soft/sharp V-line, square, heart, long, short, slim, broad, defined / soft jawline;
+  8 male-leaning: wider jaw, defined jaw, broader chin, narrow chin, longer, softer youthful, mature angular,
+  delicate refined; 7 female-leaning: soft oval, rounded youthful, slim V-line, short, slightly angular, defined
+  cheekbones, fuller cheeks). Each changes the real outline (cheeks, jaw width, jaw corner, chin width and length);
+  temples stay fixed so every hairstyle fits. 12 new eyebrow shapes plus symmetric adjustments in Appearance ›
+  Eyebrows: thickness (5 steps), length (3), height, angle and spacing (−3..+3). Applicants get a random face,
+  brow shape, thickness, length and small brow offsets from the pool matching their gender.
 * **Male outfit collection** — 19 presets in the costume library (style *Boys · Everyday / Japanese idol /
   Performance / Formal*): tees, jeans, hoodies, cardigans, denim jacket, group uniform, military, school blazer,
   prince, waistcoat, black & silver, white & gold, rock, dance, pop, suit, tuxedo, three-piece; new **Bow tie** piece.
