@@ -1381,3 +1381,20 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
   - WINÉR4: winter elegance with a long navy skirt.
   - SUMÉR4: a summer idol outfit in light blue and yellow.
 - Sefira (K-pop) gets an individual, cool outfit per member, new every year.
+
+## Dynamic popularity (`js/ui/pop-dyn.js`)
+
+Extends the v3 fan database (same Fan IDs, categories, Kami Oshi / Oshi rules, purchases and CD sales).
+* **Current popularity** = active supporters (Kami Oshi > Oshi > other supporters; dormant fans count very little)
+  + buzz + *recent attention* (heat, 0–100). Heat comes from the activity signals that already exist (releases,
+  center / senbatsu, theater incl. Breakthroughs, concerts, variety, MV, drama, documentaries…), measured against the
+  member's own fanbase, and fades daily, so old achievements lose weight. The top of the scale is soft (no flat 100s).
+* **Growth**: diminishing returns on the member's own supporter count; new fans choosing a Kami Oshi lean toward
+  members with recent attention. No free supporters.
+* **Lifecycle**: fans of members without attention lose activity (existing Active → Dormant → Former path); members in
+  the spotlight keep fans active and win dormant fans back. Fan ID status: Active / Cooling / Inactive / Reactivated.
+* **Migration**: fans move their Kami Oshi to a member they already like who is clearly hotter (old one usually stays
+  Oshi), add / drop Oshi; casual fans move far more easily than hardcore. IDs are kept, never counted as new fans,
+  max ~2% of active fans per month.
+* **Momentum** from the monthly popularity history: Breakthrough / Rising / Stable / Declining (profile → supporters).
+* No generation, debut date or seniority is used anywhere. Election rules are unchanged.
