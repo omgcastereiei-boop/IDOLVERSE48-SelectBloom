@@ -85,6 +85,30 @@ card, the modal frame) and every control calls the original game functions.
 * Appearance editing (Members → Appearance) and existing saves keep working because
   the record format is unchanged.
 
+## Male, female & mixed-gender groups
+
+* **Producer character** — New Game asks for the Producer's gender, hairstyle, fringe, hair/eye colour, eye shape,
+  eyebrows, skin tone, expression and outfit (live preview). Edit it later from the Producer card on Home.
+* **Group type** — Female, Male or Mixed group, chosen for the first group (New Game) and for every Sister Group
+  (Company › Create). It can be changed from the group roster while no member conflicts with it.
+* **Audition gender filter** — every audition type has *Female only / Male only / All genders*; it defaults to the
+  destination group's type. Costs, rarity rolls, candidate limits and all other audition rules are unchanged.
+  Recruiting and transfers only accept members that match the group type (Mixed groups accept everyone; Non-binary
+  idols can join any group).
+* **Member gender** — `m.gender` = Female / Male / Non-binary, shown and editable in the profile. It never changes
+  stats, personality, rarity or popularity. Non-binary idols can use either body base.
+* **Male body base** (`js/art/male.js`, `ap.gd='m'`) — wider shoulders and straighter torso, stronger arms and legs,
+  thicker neck, no lash wings, smaller eyes, full eyebrows, short side hair. Clothes are drawn on the body outline,
+  so every top, jacket, trousers and shoe in the Costume Designer fits the male body without stretching.
+* **Shared hair library** additions: Short crop, Two-block, Fluffy short, Messy textured, Soft layered short, and
+  short fringes (soft middle part, spiky, side part, swept back). Male applicants also draw from Wolf cut, Layered,
+  Low ponytail, Half-up and other existing styles.
+* **Male outfit collection** — 19 presets in the costume library (style *Boys · Everyday / Japanese idol /
+  Performance / Formal*): tees, jeans, hoodies, cardigans, denim jacket, group uniform, military, school blazer,
+  prince, waistcoat, black & silver, white & gold, rock, dance, pop, suit, tuxedo, three-piece; new **Bow tie** piece.
+  Male applicants start in a random everyday outfit.
+* Existing saves: all current members stay Female with the female base, and all groups stay Female groups.
+
 ## Navigation
 
 Producer Office · Members · Group & Team · Training · Music Production · Events & Concerts ·

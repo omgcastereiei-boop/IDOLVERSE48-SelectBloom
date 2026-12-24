@@ -2354,3 +2354,15 @@ img.ptth{pointer-events:none;user-select:none}
 .cvgoal{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:#f6f4f9;margin:6px 0}.cvgoal span{font-size:12px;color:#666}.cvgoal small{font-size:11px;color:#999}.cvgoal.ok{background:#e4f5ea}.cvgoal.ok small{color:#1d7a40}
 @media (max-width:560px){.cvladder{grid-template-columns:repeat(3,1fr)}}
 .ccpicv img.ccart{display:block;width:100%;height:auto}
+/* ---- gender expansion: producer character, audition gender, profile ---- */
+.gdprd{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px;border:1px dashed var(--line,#e5d6e6);border-radius:14px;margin:8px 0;background:#fff8}
+.gdprdv svg{width:100%;height:auto}
+.gdprdf{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.gdprdf>b,.gdprdf>.row{grid-column:1/-1}
+.gdprdf label{display:flex;flex-direction:column;gap:2px;font-size:11px;min-width:0}
+.gdprdf select{width:100%;min-width:0}
+@media(max-width:520px){.gdprd{grid-template-columns:84px 1fr}.gdprdf{grid-template-columns:1fr}}
+.gdprdc{display:flex;align-items:center;gap:10px}.gdprdc>div:nth-child(2){flex:1;display:flex;flex-direction:column}
+.gdprdcv svg{width:56px;height:auto;border-radius:12px}
+.gdprof{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.gdaud,.gdgrp{gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
