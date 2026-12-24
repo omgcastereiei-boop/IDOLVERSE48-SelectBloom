@@ -55,7 +55,7 @@ const CM_I={
   th:["ขอ MV {s} แบบมีเวอร์ชันเต้นด้วยนะ ขอร้อง","อยากให้ MV {s} รอบนี้มีเนื้อเรื่องหน่อย"]},
  // ---- speculation before the next single ----
  centerGuess:{tone:'u',who:'any',en:["Next single center prediction: {m}. Her momentum lately is real","If {m} doesn't get a center soon I'll be shocked","My bet for the next center is {m}. Look at her theater numbers"],
-  th:["เดาเซ็นเตอร์ซิงหน้า: {m} ช่วงนี้กระแสแรงจริง","ถ้าซิงหน้า {m} ยังไม่ได้เซ็นเตอร์ จะงงมาก","ลงขันว่าเซ็นเตอร์ซิงหน้าคือ {m} ดูกระแสช่วงนี้สิ"]},
+  th:["เดาเซ็นเตอร์ซิงหน้า: {m} ช่วงนี้กระแสแรงจริง","ถ้าซิงหน้า {m} ยังไม่ได้เซ็นเตอร์ จะงงมาก","ขอเดาไว้ก่อนเลย เซ็นเตอร์ซิงหน้าต้องเป็น {m} ดูกระแสช่วงนี้สิ"]},
  overdue:{tone:'n',who:'oshi',en:["Please let {m} into the next senbatsu. It's been {k} singles","Next single, give {m} a spot. {k} lineups without her is enough"],
   th:["ซิงหน้าขอ {m} ติดเซ็มเถอะนะ หายไป {k} ซิงแล้ว","ซิงหน้าเว้นที่ให้ {m} สักที่เถอะ ผ่านมา {k} ไลน์อัปแล้วที่ไม่มีน้อง"]},
  newFaces:{tone:'u',who:'any',en:["Hoping the next single gives a few newer members a chance up front","Next lineup, let's see some fresh faces. The theater kids are ready"],

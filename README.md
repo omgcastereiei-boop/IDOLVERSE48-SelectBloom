@@ -1400,3 +1400,14 @@ Extends the v3 fan database (same Fan IDs, categories, Kami Oshi / Oshi rules, p
   max ~2% of active fans per month.
 * **Momentum** from the monthly popularity history: Breakthrough / Rising / Stable / Declining (profile → supporters).
 * No generation, debut date or seniority is used anywhere. Election rules are unchanged.
+
+## Debut conditions, Theater Debut & CEO account (`js/ui/debut-ceo.js`)
+* Official debut = the first qualifying event, written once in `g.debut1` (`via:'single'|'theater'`): the first single's
+  release (default) or, with **Theater Debut** chosen on the group card, the first theater performance that actually
+  takes place. A later single is the first single, not the debut; single history/statistics are untouched.
+* Before the official debut the Fan Community is silent for that group (posts, replies, drama, campaigns, CEO).
+* **CEO account**: about once a week, when a real discussion heats up (favouritism, lineup, songs, sales, member
+  opportunities, fan wars, election disputes, big successes), the player can answer with one of 3 written replies in
+  different styles or stay silent (auto after 5 days). Effects are mixed and proportional: fan trust, company
+  reputation, community mood (shifts the tone of later posts), media attention, the related member's supporters and
+  casual fans (through the fan system). CEO replies and fan reactions appear in the thread.
