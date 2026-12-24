@@ -23,17 +23,17 @@ try{Object.assign(I18N_TH,{'Gender':'เพศ','Group type':'ประเภท
 // ---- appearance pools ---------------------------------------------------------------------------------------------------------
 const GDR_IDX=(L,names)=>names.map(n=>L.indexOf(n)).filter(i=>i>=0);
 function gdrMalePools(){return{
- bk:[ML_BK0,ML_BK0,ML_BK0+1,ML_BK0+1,ML_BK0+2,ML_BK0+2,ML_BK0+3,ML_BK0+3,ML_BK0+4,ML_BK0+4,...GDR_IDX(BKN,['Wolf cut','Layered','Pixie','Short bob','Low ponytail','Half-up','Shaggy'])],
+ bk:MH_ALL,
  ft:[ML_FT0,ML_FT0,ML_FT0+1,ML_FT0+1,ML_FT0+2,ML_FT0+2,ML_FT0+3,...GDR_IDX(FTN,['Middle part','Side part (L)','Side part (R)','Short fringe','Curtain bangs','Side-swept'])],
  br:[APBR.length-3,APBR.length-2,APBR.length-1,0,3,5],
- ey:GDR_IDX(EYN,['Almond','Narrow','Sharp','Mature','Gentle','Sleepy','Cat-like','Soft']),
- hc:GDR_IDX(HC.map(h=>h[0]),['Black','Black','Dark brown','Dark brown','Light brown','Ash gray','Blonde','Silver','Navy','Chestnut','Ash blonde','Blue','Red','White'])}}
+ ey:[...Array(12).keys()].map(i=>ME0+i).concat(GDR_IDX(EYN,['Almond','Narrow','Sharp','Mature','Sleepy'])),
+ hc:GDR_IDX(HC.map(h=>h[0]),['Black','Black','Black','Black','Dark brown','Dark brown','Dark brown','Dark brown','Chestnut','Light brown','Light brown','Ash gray','Blonde','Silver','Navy','Chestnut','Ash blonde','Blue','Red','White'])}}
 const gdrPick=L=>L[Math.floor(Math.random()*L.length)];
 function gdrMaleAp(a0){const P=gdrMalePools(),a={...(a0||{})};a.gd='m';a.bk=gdrPick(P.bk);a.ft=gdrPick(P.ft);a.br=gdrPick(P.br);if(P.ey.length)a.ey=gdrPick(P.ey);
- if(P.hc.length){a.hc=gdrPick(P.hc);delete a.hcx;delete a.hc2x}delete a.bkx;a.ah=Math.random()<.25?1:0;a.ac=Math.random()<.12?6:0;a.mo=gdrPick([0,0,2,2,4]);delete a.fs;
+ if(P.hc.length){a.hc=gdrPick(P.hc);delete a.hcx;delete a.hc2x}delete a.bkx;a.ah=Math.random()<.25?1:0;a.ac=Math.random()<.12?6:0;a.mo=gdrPick([0,0,2,2,4]);a.fc=gdrPick([MF0,MF0,MF0+1,MF0+1,1,2]);a.bt=gdrPick([0,1,1,2,2,2,3,3,4]);delete a.fs;
  if(!a.cd)a.cd=gdrCasual();return a}
 // female applicants keep the feminine part of the shared library (the short crops and full brows stay available in the editor)
-{const f=rapp;rapp=function(){const a=f.apply(this,arguments);try{if(a.bk>=ML_BK0&&a.bk<=ML_BK0+4)a.bk=rnd(0,ML_BK0-1);if(a.br>=APBR.length-3)a.br=rnd(0,3);if(a.ft>=ML_FT0&&a.ft<ML_FT0+4)a.ft=rnd(0,ML_FT0-1)}catch(e){}return a}}
+{const f=rapp;rapp=function(){const a=f.apply(this,arguments);try{if(MH_IDX[a.bk])a.bk=rnd(0,ML_BK0-1);if(a.ey>=ME0)a.ey=rnd(0,ME0-1);if(a.fc>=MF0)a.fc=rnd(0,MF0-1);if(a.br>=APBR.length-3)a.br=rnd(0,3);if(a.ft>=ML_FT0&&a.ft<ML_FT0+4)a.ft=rnd(0,ML_FT0-1)}catch(e){}return a}}
 
 // ---- male names ---------------------------------------------------------------------------------------------------------------
 const GDR_MN={JP:['Ren','Haruto','Sota','Yuki','Kaito','Riku','Hayato','Takumi','Ryo','Shun','Kei','Daiki','Yuto','Itsuki','Minato','Arata','Sora','Hinata','Asahi','Kanata','Ritsu','Tsubasa','Hiroto','Yamato','Shota','Kazuki','Naoki','Rei','Toma','Aoi'],
@@ -70,7 +70,9 @@ if(typeof V.gsroster=='function'){const f=V.gsroster;V.gsroster=function(){let h
 function gdrSetM(id,v){const m=get(id);if(!m||!GDR_N[v])return;const g=grp(m.group);if(g&&!gdrOk(g,{gender:v}))return toast(GDR_T(`${g.name} is a ${ggName(gGd(g))}.`,`${g.name} เป็น${ggName(gGd(g))}`),'err');const was=mGd(m);m.gender=v;
  if(v=='m'&&was!='m')m.ap=gdrMaleAp({...m.ap,cd:m.ap&&m.ap.cd});else if(v=='f'&&m.ap&&m.ap.gd=='m'){m.ap={...m.ap};delete m.ap.gd}render()}
 function gdrSetBase(id,v){const m=get(id);if(!m||!m.ap)return;m.ap={...m.ap};if(v=='m')m.ap.gd='m';else delete m.ap.gd;render()}
-function gdrProfRow(m){const g=mGd(m),b=m.ap&&m.ap.gd=='m'?'m':'f';return`<div class="row gdprof"><b>${GDR_T('Gender','เพศ')}</b><select onchange="gdrSetM(${m.id},this.value)">${['f','m','x'].map(k=>`<option value="${k}" ${g==k?'selected':''}>${gdrName(k)}</option>`).join('')}</select>${g=='x'?`<label class="st">${GDR_T('Body base','รูปร่าง')} <select onchange="gdrSetBase(${m.id},this.value)"><option value="f" ${b=='f'?'selected':''}>${GDR_T('Female base','แบบหญิง')}</option><option value="m" ${b=='m'?'selected':''}>${GDR_T('Male base','แบบชาย')}</option></select></label>`:''}</div>`}
+function gdrSetBt(id,v){const m=get(id);if(!m||!m.ap)return;m.ap={...m.ap,bt:+v};render()}
+const gdrBtSel=(v,on)=>`<label class="st">${GDR_T('Body type','รูปร่าง')} <select onchange="${on}">${MB_N.map((n,i)=>`<option value="${i}" ${mbBt({bt:v})==i?'selected':''}>${GDR_T(n[0],n[1])}</option>`).join('')}</select></label>`;
+function gdrProfRow(m){const g=mGd(m),b=m.ap&&m.ap.gd=='m'?'m':'f';return`<div class="row gdprof"><b>${GDR_T('Gender','เพศ')}</b><select onchange="gdrSetM(${m.id},this.value)">${['f','m','x'].map(k=>`<option value="${k}" ${g==k?'selected':''}>${gdrName(k)}</option>`).join('')}</select>${g=='x'?`<label class="st">${GDR_T('Body base','รูปร่าง')} <select onchange="gdrSetBase(${m.id},this.value)"><option value="f" ${b=='f'?'selected':''}>${GDR_T('Female base','แบบหญิง')}</option><option value="m" ${b=='m'?'selected':''}>${GDR_T('Male base','แบบชาย')}</option></select></label>`:''}${b=='m'?gdrBtSel(m.ap.bt,`gdrSetBt(${m.id},this.value)`):''}</div>`}
 {const f=profHtml;profHtml=function(m,cand){const h=f.apply(this,arguments);try{if(!m)return h;if(cand||!S.members.includes(m))return h.replace(/(<\/h2>)/,`$1<div class="st gdprof">${GDR_T('Gender','เพศ')}: ${gdrName(mGd(m))}</div>`);return h.replace(/(<\/h2>)/,'$1'+gdrProfRow(m))}catch(e){}return h}}
 
 // ---- producer character -------------------------------------------------------------------------------------------------------------
@@ -78,14 +80,14 @@ const GDR_PRD_CD={m:()=>{const P=czPiece;return{top:P('shirt','#ffffff'),sleeve:
  f:()=>{const P=czPiece;return{top:P('blouse','#ffffff'),sleeve:P('long','#2b2f3d'),collar:P('shirtc','#ffffff'),outer:P('jacket','#2b2f3d','#c9ced8','#e8c66a'),bottom:P('pleated','#2b2f3d'),over:{t:'none'},shoes:P('heels','#2b2f3d'),legs:P('stockings','#e9dfd6'),x:{},a:{earrings:P('earrings','#e8c66a')}}}};
 const GDR_PRD_OUT=[['suit','Business suit','สูทธุรกิจ'],['smart','Smart casual','สมาร์ทแคชวล'],['casual','Casual','แคชวล']];
 function gdrPrdCd(g,o){const P=czPiece,b=GDR_PRD_CD[g=='m'?'m':'f']();if(o=='smart'){b.outer=P('cardigan','#d9c7a8');b.nck={};b.bottom=g=='m'?P('pants','#3a4256'):P('flared','#3a4256')}if(o=='casual'){b.outer={t:'none'};b.top=P('ptee','#f2f2f2');b.collar={t:'none'};b.sleeve=P('short','#f2f2f2');b.nck={};b.bottom=P('pants','#4a5a7a');b.shoes=P('sneakers','#ffffff');b.legs={t:'none'}}return b}
-function gdrPrdDef(g){const a=g=='m'?{...gdrMaleAp({hc:0,ec:0,sk:1}),bk:ML_BK0+rnd(0,4),hc:0}:{bk:1,ft:1,hc:1,ec:0,ey:1,br:1,bc:-1,mo:0,sk:1};a.cd=gdrPrdCd(g,'suit');a.out='suit';return{gender:g,ap:a}}
+function gdrPrdDef(g){const a=g=='m'?{...gdrMaleAp({hc:0,ec:0,sk:1}),bk:gdrPick(MH_ALL.slice(0,10)),hc:0,bt:2}:{bk:1,ft:1,hc:1,ec:0,ey:1,br:1,bc:-1,mo:0,sk:1};a.cd=gdrPrdCd(g,'suit');a.out='suit';return{gender:g,ap:a}}
 function gdrPrd(){const f=ui.ng=ui.ng||{};if(!f.prd)f.prd=gdrPrdDef('m');return f.prd}
 function gdrPrdSet(k,v){const P=S&&!ui.t&&ui.mod&&ui.mod.prd?S.prod:gdrPrd();if(!P)return;if(k=='gender'){const n=gdrPrdDef(v);P.gender=v;P.ap=n.ap}else if(k=='out'){P.ap.out=v;P.ap.cd=gdrPrdCd(P.gender,v)}else P.ap[k]=+v;if(S&&ui.mod&&ui.mod.prd)ui.mod.h=gdrPrdEdit(S.prod,1);render()}
 function gdrPrdEdit(P,inGame){const a=P.ap,sel=(k,L,lab)=>`<label class="st">${lab}<select onchange="gdrPrdSet('${k}',this.value)">${L.map((n,i)=>`<option value="${i}" ${a[k]==i?'selected':''}>${esc(typeof n=='string'?n:n[0])}</option>`).join('')}</select></label>`;
  const m={id:770001,hue:210,name:'Producer',ap:a,_x:1};
  return`<div class="gdprd ${inGame?'':'ttfld'}"><div class="gdprdv">${chFull(m,2,3)}</div><div class="gdprdf"><b>${GDR_T('Producer character','ตัวละครโปรดิวเซอร์')}</b>
  <label class="st">${GDR_T('Gender','เพศ')}<select onchange="gdrPrdSet('gender',this.value)"><option value="m" ${P.gender=='m'?'selected':''}>${gdrName('m')}</option><option value="f" ${P.gender!='m'?'selected':''}>${gdrName('f')}</option></select></label>
- ${sel('bk',BKN,GDR_T('Hairstyle','ทรงผม'))}${sel('ft',FTN,GDR_T('Fringe','หน้าม้า'))}${sel('hc',HC,GDR_T('Hair color','สีผม'))}${sel('ey',EYN,GDR_T('Eye shape','รูปตา'))}${sel('ec',EC,GDR_T('Eye color','สีตา'))}${sel('br',BRN,GDR_T('Eyebrows','คิ้ว'))}${sel('sk',['Fair','Light','Medium','Tan','Deep'],GDR_T('Skin tone','สีผิว'))}${sel('mo',['Gentle smile','Happy (eyes closed)','Calm','Pout','Sparkle'],GDR_T('Expression','สีหน้า'))}
+ ${P.gender=='m'?gdrBtSel(a.bt,"gdrPrdSet('bt',this.value)"):''}${sel('fc',AP_FCN,GDR_T('Face shape','รูปหน้า'))}${sel('bk',BKN,GDR_T('Hairstyle','ทรงผม'))}${sel('ft',FTN,GDR_T('Fringe','หน้าม้า'))}${sel('hc',HC,GDR_T('Hair color','สีผม'))}${sel('ey',EYN,GDR_T('Eye shape','รูปตา'))}${sel('ec',EC,GDR_T('Eye color','สีตา'))}${sel('br',BRN,GDR_T('Eyebrows','คิ้ว'))}${sel('sk',['Fair','Light','Medium','Tan','Deep'],GDR_T('Skin tone','สีผิว'))}${sel('mo',['Gentle smile','Happy (eyes closed)','Calm','Pout','Sparkle'],GDR_T('Expression','สีหน้า'))}
  <label class="st">${GDR_T('Outfit','ชุด')}<select onchange="gdrPrdSet('out',this.value)">${GDR_PRD_OUT.map(([k,en,th])=>`<option value="${k}" ${a.out==k?'selected':''}>${GDR_T(en,th)}</option>`).join('')}</select></label>
  ${inGame?`<div class="row"><button class="b p" onclick="ui.mod=null;render()">${GDR_T('Done','เสร็จ')}</button></div>`:''}</div></div>`}
 if(typeof ttNewHtml=='function'){const f=ttNewHtml;ttNewHtml=function(pg){let h=f.apply(this,arguments);try{const ng=ui.ng=ui.ng||{};

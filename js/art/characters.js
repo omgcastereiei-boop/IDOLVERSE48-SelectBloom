@@ -116,7 +116,7 @@ const BANGS=[
  /*10 Framing*/   {e:[[85,72,'t'],[80,42],[75,76,'t'],[70,34],[62,40,'t'],[56,25],[50,28],[44,25],[38,40,'t'],[30,34],[25,76,'t'],[20,42],[15,72,'t']],part:1}];
 BANGS[3]={...BANGS[2],flip:1};
 const CROWN='M50 6.6C73 6.6 88.6 21 87.6 46C87.4 54 86.4 60 85 66';
-const bangD=F=>CROWN+clumpEdge(F.e)+'C13.6 60 12.6 54 12.4 46C11.4 21 27 6.6 50 6.6Z';
+let bangD=F=>CROWN+clumpEdge(F.e)+'C13.6 60 12.6 54 12.4 46C11.4 21 27 6.6 50 6.6Z';
 
 // ---- expressions ------------------------------------------------------------------
 const EXS={0:{e:'o',bi:0,bo:0,mo:'flat',bl:0},1:{e:'h',bi:-1,bo:-1,mo:'open',bl:1},2:{e:'o',bi:-.6,bo:-.6,mo:'smile',bl:1},3:{e:'w',bi:-2,bo:-2,mo:'big',bl:1,x:'spark'},4:{e:'d',bi:-1.4,bo:1.2,mo:'shy',bl:2},5:{e:'s',bi:-3.4,bo:-3,mo:'o',bl:0,x:'exc'},6:{e:'sad',bi:-3,bo:2.2,mo:'sad',bl:0,x:'tear'},7:{e:'f',bi:2.2,bo:-1.4,mo:'firm',bl:0,x:'fire'},8:{e:'half',bi:.4,bo:-1.4,mo:'smirk',bl:1,x:'wink'},9:{e:'d',bi:-2,bo:1.6,mo:'wavy',bl:2,x:'sweat'},10:{e:'o',bi:1.2,bo:-.6,mo:'pout',bl:1,x:'puff'},11:{e:'h',bi:-1.4,bo:-1.4,mo:'big',bl:1,x:'note'}};

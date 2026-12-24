@@ -100,9 +100,19 @@ card, the modal frame) and every control calls the original game functions.
 * **Male body base** (`js/art/male.js`, `ap.gd='m'`) — wider shoulders and straighter torso, stronger arms and legs,
   thicker neck, no lash wings, smaller eyes, full eyebrows, short side hair. Clothes are drawn on the body outline,
   so every top, jacket, trousers and shoe in the Costume Designer fits the male body without stretching.
-* **Shared hair library** additions: Short crop, Two-block, Fluffy short, Messy textured, Soft layered short, and
-  short fringes (soft middle part, spiky, side part, swept back). Male applicants also draw from Wolf cut, Layered,
-  Low ponytail, Half-up and other existing styles.
+* **Male visual pass** (`js/art/male-hair.js`):
+  * 5 body types for the male base (`ap.bt`): Slim / Delicate, Slim Athletic, Average, Athletic, Broad — shoulder
+    width, shoulder-to-waist ratio, arms, legs and neck change; the head is drawn ~7% smaller on male figures.
+  * 32 complete male idol hairstyles in the shared hairstyle list (each brings its own crown, fringe, sides and
+    back, sized for a male head): short (Korean Two-Block, Textured Crop, Soft Short Layer, Classic Side Part, Short
+    Fringe, Messy Short, Spiky Layered, Clean Idol Cut), medium (Korean Middle Part, Comma, Fluffy Layered, Soft Wolf,
+    Curtain, Airy Fringe, Shaggy, Messy Perm, Natural Wavy, Side-Swept), long (Medium Wolf, Long Layered, Soft
+    Mullet, Shoulder-Length, Long Side Part, Half-Up, Low Ponytail) and stage (Voluminous Idol, Styled Middle Part,
+    Wet-Look, Textured Spiky, Elegant Swept-Back, Dramatic Layered, Styled Wavy). The five earlier short styles keep
+    their save indices and use the new drawings.
+  * 12 new eye shapes (sharp narrow, soft almond, slim sleepy, downturned, upturned, puppy, cool, elegant mature,
+    playful, fierce, youthful, prince) and 2 jaw shapes (Defined jaw, Sharp V jaw), shared with everyone.
+  * Male applicants draw from these hairstyles, eyes, jaws and body types; female applicants keep the existing pools.
 * **Male outfit collection** — 19 presets in the costume library (style *Boys · Everyday / Japanese idol /
   Performance / Formal*): tees, jeans, hoodies, cardigans, denim jacket, group uniform, military, school blazer,
   prince, waistcoat, black & silver, white & gold, rock, dance, pop, suit, tuxedo, three-piece; new **Bow tie** piece.
