@@ -2415,7 +2415,6 @@ img.ptth{pointer-events:none;user-select:none}
 /* ---- Costume Studio · clothing text ---- */
 .cztxvw{position:absolute;left:8px;top:8px;z-index:4;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .cztxvw button{min-height:34px;padding:5px 11px;border:1.5px solid #fff;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(80,50,110,.14);font:700 12px/1.1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
-.cztxvw span{display:inline-flex}.cztxvw span button:first-child{border-radius:12px 0 0 12px}.cztxvw span button:last-child{border-radius:0 12px 12px 0}
 .cztxvw button.on{background:var(--pink,#f27aa6);color:#fff}
 .cz3t.on{border-color:var(--pink,#f27aa6);color:#d9497f}
 .czpanel.cztxon>:not(.cztxp){display:none}

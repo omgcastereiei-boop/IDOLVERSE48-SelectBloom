@@ -23,7 +23,7 @@ const ZTX_FONTS=[
  ['college','College','คอลเลจ',['Graduate','Prompt','RocknRoll One','Do Hyeon'],['Graduate','Prompt:wght@700;800','RocknRoll+One','Do+Hyeon'],400],
  ['brush','Street brush','พู่กันสตรีท',['Permanent Marker','Charmonman','Reggae One','East Sea Dokdo'],['Permanent+Marker','Charmonman:wght@700','Reggae+One','East+Sea+Dokdo'],400]];
 const ztxFont=k=>ZTX_FONTS.find(f=>f[0]==k)||ZTX_FONTS[0];
-// printing areas: key, English, Thai, garment, side ('b' = back view), widest text, default size, default rotation
+// printing areas: key, English, Thai, garment, side ('b' = printed on the back: not shown and not offered any more, kept so older outfits load), widest text, default size, default rotation
 const ZTX_ZONES={
  front:['Front','ด้านหน้า','top','',19,4.4,0],chl:['Chest (left in picture)','อกซ้ายในภาพ','top','',7.4,1.8,0],chr:['Chest (right in picture)','อกขวาในภาพ','top','',7.4,1.8,0],back:['Back','ด้านหลัง','top','b',19,4.4,0],
  sll:['Sleeve (left in picture)','แขนซ้ายในภาพ','sleeve','',10,2.6,90],slr:['Sleeve (right in picture)','แขนขวาในภาพ','sleeve','',10,2.6,90],
@@ -119,15 +119,13 @@ function ztxPrint(L,F,id,g,box,after=''){let s='';L.forEach((X,i)=>{s+=ztxOne(X,
  return{g:`<g id="${id}g">${g}</g>`,s:`<mask id="${id}m" maskUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" style="mask-type:alpha"><use href="#${id}g"/></mask><g mask="url(#${id}m)">${s}${after}</g>`}}
 
 // ---- into the outfit --------------------------------------------------------------------------------------------------
-const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z]&&ZTX_ZONES[X.z][2]==gm&&(!ZTX_ZONES[X.z][3]==!(cd&&cd._bk)));
+const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z]&&ZTX_ZONES[X.z][2]==gm&&!ZTX_ZONES[X.z][3]);
 {const f=modOutfit;modOutfit=function(cd,id,D,sk){const O=f.apply(this,arguments);if(!cd||!O)return O;try{
-  if(cd._bk){O.collar='';O.mid='';const U=cd.outer;if(U&&U.t&&U.t!='none'){const P=czPat(id+'ZobK',U),l=czLine(U.c1),yb={cardigan:84,bolero:57}[U.t]||72.5;O.defs=(O.defs||'')+P.d;
-    const bk=O.back||'';O.back='';O.outer=bk+`<clipPath id="${id}bko"><path d="${torsoD}" transform="translate(50 0) scale(1.14 1) translate(-50 0)"/></clipPath><g clip-path="url(#${id}bko)"><path d="M20 38H80V${yb-1}Q50 ${yb+1.4} 20 ${yb-1}Z" fill="${P.f}" stroke="${l}" stroke-width=".4"/><path d="${torsoD}" transform="translate(50 0) scale(1.14 1) translate(-50 0)" fill="none" stroke="${l}" stroke-width=".8" clip-path="url(#${id}bkp)"/></g><clipPath id="${id}bkp"><rect x="0" y="0" width="100" height="${yb-.6}"/></clipPath><path d="M50 49V${yb}" stroke="${l}" stroke-width=".25" opacity=".4"/><path d="M45 45.4Q50 48 55 45.4" stroke="${l}" stroke-width=".5" fill="none"/>`}}
   if(!ztxArr(cd.TX).length)return O;const w=SHR[0]-50;
   const fy=typeof czFy=='function'?czFy(cd.top||{}):46,hem=O.topHem||71,yc=(Math.max(47,fy)+hem)/2,area=(z,y)=>/l$/.test(z)&&z!='sll'?{x:50-w*.5,y,R:w*.9,k:0}:/r$/.test(z)&&z!='ofr'?{x:50+w*.5,y,R:w*.9,k:0}:{x:50,y,R:w+.8,k:.004};
   let L=ztxList(cd,'top');if(L.length&&O.top&&!(cd.top&&cd.top.t=='none'&&!cd.dr)){const skin=(O.top.match(/<path[^>]*\/>/g)||[]).filter(q=>q.includes(`fill="${sk[0]}"`)).join(''),lite=`<path d="M54 45H68V${hem}H54Z" fill="#2e2038" opacity=".06"/>`;
-   const r=ztxPrint(L,X=>area(X.z,X.z=='front'||X.z=='back'?yc:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
-  L=ztxList(cd,'outer');if(L.length&&O.outer){const r=ztxPrint(L,X=>area(X.z=='ocl'?'l':X.z=='ocr'?'r':X.z,X.z=='ofr'||X.z=='obk'?60:54),id+'tB',O.outer,[8,34,84,130]);O.outer=r.g+r.s}
+   const r=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
+  L=ztxList(cd,'outer');if(L.length&&O.outer){const r=ztxPrint(L,X=>area(X.z=='ocl'?'l':X.z=='ocr'?'r':X.z,X.z=='ofr'?60:54),id+'tB',O.outer,[8,34,84,130]);O.outer=r.g+r.s}
   L=ztxList(cd,'skirt');const tr=O.pantsFn&&!O.hemY;if(L.length&&O.skirt&&!tr){const h=Math.max(80,O.skB&&O.skB.y>74?O.skB.y:O.hemY||90),y=71+(h-71)*.56,r=ztxPrint(L,()=>({x:50,y,R:11+(y-69)*.5,k:.006,b:[-40,-40,80,130]}),id+'tC',O.skirt,[4,64,92,136]);O.skirt=r.g+r.s}
   L=ztxList(cd,'pants');if(L.length&&tr){const Lp=L,f0=O.pantsFn,sh=/short/.test((cd.bottom||{}).t||'');O.pantsFn=LJ=>{const g=f0(LJ);try{const r=ztxPrint(Lp,X=>{const J=LJ[X.z=='lgl'?0:1],S2=limbPts(J,legProf,32),t0=sh?.155:.27,q=S2.reduce((a,b)=>Math.abs(b.t-t0)<Math.abs(a.t-t0)?b:a),i=t0<.5?0:1,an=Math.atan2(J[i+1][1]-J[i][1],J[i+1][0]-J[i][0])-Math.PI/2;return{x:q.p[0],y:q.p[1],a:an,R:q.w/2+1,k:0,b:[-9,-40,18,110]}},id+'tD',g,[0,64,100,136]);return r.g+r.s}catch(e){console.error(e);return g}}}
   L=ztxList(cd,'sleeve');if(L.length&&O.sleeve&&O.sleeve!='none')O.tx={L,id:id+'tE'}
@@ -141,13 +139,5 @@ const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z
 // designs using layers are drawn piece by piece: each piece brings its own texts
 {const f=czlSub;czlSub=function(cd,path){const c=f.apply(this,arguments);if(c&&cd&&cd.TX){const g={top:['top'],dr:['top','skirt'],outer:['outer'],bottom:['skirt']}[path];if(g){const L=ztxArr(cd.TX).filter(X=>X&&ZTX_ZONES[X.z]&&g.includes(ZTX_ZONES[X.z][2]));if(L.length)c.TX=L}}return c}}
 
-// ---- the same outfit seen from behind (Costume Studio preview) ----------------------------------------------------------
-function ztxBack(p){const T=p.top||{},t=T.t||'blouse',keep=['tube','offshoulder','cami','sleeveless'],bt=/crop/.test(t)?'croptee':keep.includes(t)?t:/hood|sweat|over|zip|track/.test(t)?'pteeover':'pteeslim',dr=p.dr&&p.dr.t&&p.dr.t!='none',bi=typeof cz3Builtin=='function'?cz3Builtin(p):{},n={t:'none'};
- const c={top:{...T,t:bt,v:0,ig:0},sleeve:p.sleeve&&p.sleeve.t&&p.sleeve.t!='none'?p.sleeve:bi.sleeve||n,collar:n,outer:p.outer||n,bottom:p.bottom||n,over:p.over||n,shoes:p.shoes||n,legs:p.legs||n,x:{},a:{},_bk:1};if(bt=='croptee')c.collar=n;if(dr)c.dr=p.dr;
- c.TX=ztxArr(p.TX);return c}
-{const f=figBuild;figBuild=function(m,l,id){if(!l||!l.cd||!l.cd._bk)return f.apply(this,arguments);const a={...ap(m),cd:l.cd},go=()=>{const mm={...m,_x:1,ap:a},D=dz(m),sk=apSkinC(a,D),H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,0,id,D,sk),hb=apHairC(a),ln=mixc(hb[1],'#1e1430',.45),G=s=>`<g transform="translate(${N2(HTX)} ${HTY}) scale(${HK})">${s}</g>`;
-  const cap=`<path d="M12.4 46C11.4 21 27 6.6 50 6.6C73 6.6 88.6 21 87.6 46C88 66 78 84 66 87Q50 92 34 87C22 84 12 66 12.4 46Z" fill="${hb[1]}" stroke="${ln}" stroke-width=".9"/><path d="M50 8Q30 30 28 84M50 8Q42 40 42 88M50 8Q58 40 58 88M50 8Q70 30 72 84M44 9Q18 26 18 66M56 9Q82 26 82 66" stroke="${ln}" stroke-width=".7" fill="none" opacity=".35"/><path d="M22 34Q34 24 50 24Q66 24 78 34Q66 29 50 29Q34 29 22 34Z" fill="#fff" opacity=".22"/>`;
-  return`<defs>${H.defs}<clipPath id="${id}bkh"><rect x="-120" y="-80" width="340" height="184"/></clipPath></defs>${B.back}${B.legs}${B.neck}${B.torso}${B.arms}${(B.O&&B.O.over)||''}${G(`<g clip-path="url(#${id}bkh)">${H.back}</g>`+cap)}`};
- return typeof mlIs=='function'&&mlIs(a)?mlNeck(mlWith(true,go)):go()}}
 // imported designs: texts keep every language but only known, safe values
 if(typeof mcolClean=='function'){const f=mcolClean;mcolClean=function(v){const r=f.apply(this,arguments);if(v&&typeof v=='object'&&!Array.isArray(v)&&v.TX&&r&&typeof r=='object'){const L=ztxClean(v.TX);if(L.length)r.TX=L;else delete r.TX}return r}}
