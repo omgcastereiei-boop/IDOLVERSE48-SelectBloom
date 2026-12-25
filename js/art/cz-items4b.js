@@ -154,7 +154,7 @@ const h4Band=(S,t,c)=>{const q=h4At(S,t);return`<path d="M${N2(q.p[0]-q.w/2-.3)}
 
 // ---- hooking the new tops (outside parts) and shoes into the outfit -------------------------------------------------------------
 {const f=modOutfit;modOutfit=function(cd,id,D,sk){const O=f.apply(this,arguments);try{if(!cd)return O;const T=cd.top;
-  if(T&&T4X[T.t]){const r=czPat(id+'Z4t',T);if(r.d)O.defs=(O.defs||'')+r.d;const X=T4X[T.t](T,r.f,czLine(T.c1),O);if(X.mid)O.mid=X.mid+(O.mid||'')}
+  if(T&&T4X[T.t]){const r=czPat(id+'Z4t',T);if(r.d)O.defs=(O.defs||'')+r.d;const X=T4X[T.t](T,r.f,czLine(T.c1),O);if(X.mid){O.mid=X.mid+(O.mid||'');O.midT=X.mid}}
   const SH=cd.shoes;if(SH&&SH4[SH.t]){const R=SH4[SH.t],c=SH.c1||'#ffffff',a=SH.c2||'#ffffff';O.shoe={t:'sneaker',c,a,x4:SH.t,c3:SH.c3||'#f27aa6',deco:O.shoe&&O.shoe.deco};
    if(R.from!=null){const bt={t:'boot',c,from:R.from,lace:null};O.leg=O.leg&&O.leg.t?{...O.leg,over:bt}:bt}}}catch(e){console.error(e)}return O}}
 {const f=legBuild;legBuild=function(J,sk,O,left){const sh=O&&O.shoe;if(!sh||!sh.x4||!SH4[sh.x4])return f.apply(this,arguments);

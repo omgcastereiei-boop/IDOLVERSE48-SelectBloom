@@ -237,7 +237,7 @@ const ahk=a.ah!=null?a.ah:D.ahoge;if(ahk)bangs+=apAhoge(ahk,hb,hl,hlite);
 const HK=.42,HTX=50-50*HK,HTY=3;
 const SHL=[37.4,49.4],SHR=[62.6,49.4];
 const TORSO_L=[[47.6,44.8],[43.6,46],[40,47.2],[38,49],[37.8,52],[38.6,55.6],[39.2,59.6],[41,63.6],[42.8,67.8],[42.4,71.4],[41.2,75.4],[40.8,79.4],[41.6,83.4]];
-let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));
+let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));const torsoD0=torsoD;
 let armProf=t=>t<.5?5.4-t*2.6:t<.85?4.1-(t-.5)*1.4:3.6-(t-.85)*3.4;
 let legProf=t=>t<.45?12.2-t*13:t<.52?6.2:t<.66?6.2+(t-.52)*8:t<.92?7.3-(t-.66)*12:4.1;
 function legJ(st,lf){const k=v=>80+(v-80)*lf;switch(st){
@@ -259,7 +259,7 @@ function outfit(o,C,id,D){const ln=C.ln,LN=`stroke="${ln}" stroke-width=".35" st
  const clipTop=(sx=1.05)=>`<clipPath id="${id}tc"><path d="${torsoD}" transform="translate(50 0) scale(${sx} 1) translate(-50 0)"/></clipPath>`;
  const top=(fill,hem,inner='',sx=1.05)=>clipTop(sx)+`<g clip-path="url(#${id}tc)"><rect x="20" y="38" width="60" height="${hem-38}" fill="${fill}"/><path d="M57 44L66 48L64 ${hem}L57 ${hem}Z" fill="#3a2a4a" opacity=".07"/>${inner}<path d="${torsoD}" transform="translate(50 0) scale(${sx} 1) translate(-50 0)" fill="none" stroke="${ln}" stroke-width=".7" clip-path="url(#${id}hm)"/></g><clipPath id="${id}hm"><rect width="100" height="${hem}"/></clipPath><path d="M${N2(50-(hem>74?9.6:7.6)*sx)} ${hem}Q50 ${hem+1.2} ${N2(50+(hem>74?9.6:7.6)*sx)} ${hem}" stroke="${ln}" stroke-width=".35" fill="none"/>`;
  const blouse=(hem=72,sx=1.04)=>top(W,hem,`<path d="M50 46V${hem}" stroke="${WL}" stroke-width=".35"/>${[52,57,62,67].map(y=>`<circle cx="50.8" cy="${y}" r=".45" fill="${WL}"/>`).join('')}`,sx);
- const collar=(c=W,l=WL)=>`<path d="M45.2 45.2L50 48.6L46.6 51.4L43.6 47.2ZM54.8 45.2L50 48.6L53.4 51.4L56.4 47.2Z" fill="${c}" stroke="${l}" stroke-width=".35" stroke-linejoin="round"/>`;
+ const collar=(c=W,l=WL)=>typeof nkOpen=='function'?nkOpen(50.4,['§sk0','','§sk2'],c,l)+nkWing(1,50.4,c,l,{ty:52})+nkWing(-1,50.4,c,l,{ty:52}):'';
  const vest=(f,l,hem=71,deco='')=>`<g clip-path="url(#${id}tc)"><path d="M41 44L47.6 46.4L50 58L52.4 46.4L59 44L64 50L62 ${hem}Q56 ${hem+2.4} 50 ${hem+3.4}Q44 ${hem+2.4} 38 ${hem}L36 50Z" fill="${f}" stroke="${l}" stroke-width=".4" stroke-linejoin="round"/>${deco}${[61,64.6,68].map(y=>`<circle cx="48.4" cy="${y}" r=".55" fill="${C.g}" stroke="${C.gl}" stroke-width=".2"/><circle cx="51.6" cy="${y}" r=".55" fill="${C.g}" stroke="${C.gl}" stroke-width=".2"/>`).join('')}</g>`;
  const frillBand=(y,w,n,f=W,l=WL,dp=1.5)=>`<path d="${skirtD(y-2.2,w*.97,y,w,n,dp,2.2)}" fill="${f}" stroke="${l}" stroke-width=".3"/>`;
  switch(o){
@@ -352,7 +352,7 @@ function bodyParts(m,a,pose,id,D,sk){const Pz=(z=>typeof z=='function'?z():z)(NP
  if(Pz[4]=='heart')g=`<path d="M50 66C45 61 46 57 50 60C54 57 55 61 50 66Z" fill="#ff7eaa" stroke="#fff" stroke-width=".6"/>`;
  if(Pz[4]=='point')g=`<path d="M${N2(hR[0])} ${N2(hR[1])}l4.6 -1" stroke="${O.glove||sk[0]}" stroke-width="1.3" stroke-linecap="round"/>`;
  if(Pz[4]=='kiss')g=`<path d="M${N2(hR[0]+6)} ${N2(hR[1]-6)}c-3 -3 -1 -5 1 -3c2 -2 4 0 1 3l-1 1z" fill="#ff8fb7"/><path d="M${N2(hR[0]+11)} ${N2(hR[1]-12)}c-2 -2 -.6 -3.4.7 -2c1.4 -1.4 2.8 0 .7 2l-.7.7z" fill="#ffc2da"/>`;
- return{Pz,O,C,legs,neck,torso:body,collar:O.collar||'',back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,aL:L.s,aR:R.s,g,hR}}
+ return{Pz,O,C,legs,neck,torso:body,collar:(O.collar||'').split('§sk0').join(sk[0]).split('§sk2').join(sk[2]),back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,aL:L.s,aR:R.s,g,hR}}
 function figBuild(m,l,id){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{})},mm={...m,_x:1,ap:a},D=dz(m),sk=apSkinC(a,D);
  const H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,l.pose,id,D,sk),tilt=B.Pz[0],HT=`translate(${N2(HTX)} ${HTY}) scale(${HK})`,G=s=>`<g transform="rotate(${tilt} 50 40)"><g transform="${HT}">${s}</g></g>`;
  const PR=l._pp&&typeof ppFig=='function'?ppFig(a.cd,B,D,sk,id):null;

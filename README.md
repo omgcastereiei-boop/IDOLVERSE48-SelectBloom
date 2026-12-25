@@ -1466,3 +1466,7 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - Musketeers `mk…` (4 looks), skeleton `bn…` (1 look), toy-box fairy tale `ft…` (6 looks). Every piece can be recoloured and mixed.
 - `S3_OV` draws collars and shoulder boards above the arms; `S3_LEGS` adds legwear, including legwear that covers the shoe.
 - Hand-held props `ph…` (leek, bowling pin, ladle, pillow, duster, magic wand) are stored in `design.prop`. One at a time; not together with an instrument; they work with the hand mic and with mic stands. Variant 0 lifts the arm (poses 60+), variant 1 follows the pose.
+
+## Open shirt necks
+
+`js/art/cz-neck.js`: every shirt-type collar (`shirtc`, `ppcol`, `longpoint`, the built-in collar of `shirt`, dresses with a shirt collar) is drawn with the top button undone: skin in a V (`nkOpen`), wings folding out from the sides of the neck (`nkWing`), ties and bows at the bottom of the V (`NK_PC`). `NK_ON` is the depth of the V while an outfit is being drawn, 0 = closed. The opening is placed directly after the shirt in `O.mid`, so jackets, ties and necklaces stay above it. The "Buttoned to the top" variant keeps the closed neck. Old designs change automatically; nothing is stored.

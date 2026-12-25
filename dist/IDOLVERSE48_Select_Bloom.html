@@ -3187,7 +3187,7 @@ const ahk=a.ah!=null?a.ah:D.ahoge;if(ahk)bangs+=apAhoge(ahk,hb,hl,hlite);
 const HK=.42,HTX=50-50*HK,HTY=3;
 const SHL=[37.4,49.4],SHR=[62.6,49.4];
 const TORSO_L=[[47.6,44.8],[43.6,46],[40,47.2],[38,49],[37.8,52],[38.6,55.6],[39.2,59.6],[41,63.6],[42.8,67.8],[42.4,71.4],[41.2,75.4],[40.8,79.4],[41.6,83.4]];
-let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));
+let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));const torsoD0=torsoD;
 let armProf=t=>t<.5?5.4-t*2.6:t<.85?4.1-(t-.5)*1.4:3.6-(t-.85)*3.4;
 let legProf=t=>t<.45?12.2-t*13:t<.52?6.2:t<.66?6.2+(t-.52)*8:t<.92?7.3-(t-.66)*12:4.1;
 function legJ(st,lf){const k=v=>80+(v-80)*lf;switch(st){
@@ -3209,7 +3209,7 @@ function outfit(o,C,id,D){const ln=C.ln,LN=`stroke="${ln}" stroke-width=".35" st
  const clipTop=(sx=1.05)=>`<clipPath id="${id}tc"><path d="${torsoD}" transform="translate(50 0) scale(${sx} 1) translate(-50 0)"/></clipPath>`;
  const top=(fill,hem,inner='',sx=1.05)=>clipTop(sx)+`<g clip-path="url(#${id}tc)"><rect x="20" y="38" width="60" height="${hem-38}" fill="${fill}"/><path d="M57 44L66 48L64 ${hem}L57 ${hem}Z" fill="#3a2a4a" opacity=".07"/>${inner}<path d="${torsoD}" transform="translate(50 0) scale(${sx} 1) translate(-50 0)" fill="none" stroke="${ln}" stroke-width=".7" clip-path="url(#${id}hm)"/></g><clipPath id="${id}hm"><rect width="100" height="${hem}"/></clipPath><path d="M${N2(50-(hem>74?9.6:7.6)*sx)} ${hem}Q50 ${hem+1.2} ${N2(50+(hem>74?9.6:7.6)*sx)} ${hem}" stroke="${ln}" stroke-width=".35" fill="none"/>`;
  const blouse=(hem=72,sx=1.04)=>top(W,hem,`<path d="M50 46V${hem}" stroke="${WL}" stroke-width=".35"/>${[52,57,62,67].map(y=>`<circle cx="50.8" cy="${y}" r=".45" fill="${WL}"/>`).join('')}`,sx);
- const collar=(c=W,l=WL)=>`<path d="M45.2 45.2L50 48.6L46.6 51.4L43.6 47.2ZM54.8 45.2L50 48.6L53.4 51.4L56.4 47.2Z" fill="${c}" stroke="${l}" stroke-width=".35" stroke-linejoin="round"/>`;
+ const collar=(c=W,l=WL)=>typeof nkOpen=='function'?nkOpen(50.4,['§sk0','','§sk2'],c,l)+nkWing(1,50.4,c,l,{ty:52})+nkWing(-1,50.4,c,l,{ty:52}):'';
  const vest=(f,l,hem=71,deco='')=>`<g clip-path="url(#${id}tc)"><path d="M41 44L47.6 46.4L50 58L52.4 46.4L59 44L64 50L62 ${hem}Q56 ${hem+2.4} 50 ${hem+3.4}Q44 ${hem+2.4} 38 ${hem}L36 50Z" fill="${f}" stroke="${l}" stroke-width=".4" stroke-linejoin="round"/>${deco}${[61,64.6,68].map(y=>`<circle cx="48.4" cy="${y}" r=".55" fill="${C.g}" stroke="${C.gl}" stroke-width=".2"/><circle cx="51.6" cy="${y}" r=".55" fill="${C.g}" stroke="${C.gl}" stroke-width=".2"/>`).join('')}</g>`;
  const frillBand=(y,w,n,f=W,l=WL,dp=1.5)=>`<path d="${skirtD(y-2.2,w*.97,y,w,n,dp,2.2)}" fill="${f}" stroke="${l}" stroke-width=".3"/>`;
  switch(o){
@@ -3302,7 +3302,7 @@ function bodyParts(m,a,pose,id,D,sk){const Pz=(z=>typeof z=='function'?z():z)(NP
  if(Pz[4]=='heart')g=`<path d="M50 66C45 61 46 57 50 60C54 57 55 61 50 66Z" fill="#ff7eaa" stroke="#fff" stroke-width=".6"/>`;
  if(Pz[4]=='point')g=`<path d="M${N2(hR[0])} ${N2(hR[1])}l4.6 -1" stroke="${O.glove||sk[0]}" stroke-width="1.3" stroke-linecap="round"/>`;
  if(Pz[4]=='kiss')g=`<path d="M${N2(hR[0]+6)} ${N2(hR[1]-6)}c-3 -3 -1 -5 1 -3c2 -2 4 0 1 3l-1 1z" fill="#ff8fb7"/><path d="M${N2(hR[0]+11)} ${N2(hR[1]-12)}c-2 -2 -.6 -3.4.7 -2c1.4 -1.4 2.8 0 .7 2l-.7.7z" fill="#ffc2da"/>`;
- return{Pz,O,C,legs,neck,torso:body,collar:O.collar||'',back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,aL:L.s,aR:R.s,g,hR}}
+ return{Pz,O,C,legs,neck,torso:body,collar:(O.collar||'').split('§sk0').join(sk[0]).split('§sk2').join(sk[2]),back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,aL:L.s,aR:R.s,g,hR}}
 function figBuild(m,l,id){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{})},mm={...m,_x:1,ap:a},D=dz(m),sk=apSkinC(a,D);
  const H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,l.pose,id,D,sk),tilt=B.Pz[0],HT=`translate(${N2(HTX)} ${HTY}) scale(${HK})`,G=s=>`<g transform="rotate(${tilt} 50 40)"><g transform="${HT}">${s}</g></g>`;
  const PR=l._pp&&typeof ppFig=='function'?ppFig(a.cd,B,D,sk,id):null;
@@ -4022,7 +4022,7 @@ function modOutfit(cd,id,D,sk){const W='#fffefc';let defs='';const F={},pat=(k,P
   if(CO.t=='high')collar+=`<path d="M46.6 42.4H53.4L54 46.6Q50 47.6 46 46.6Z" fill="${f}" stroke="${l}" stroke-width=".35"/><circle cx="50" cy="45" r=".55" fill="${CO.c3}"/>`;
   if(CO.t=='vneck'){const fy=czFy(T),lo=fy>46,y0=lo?fy+.3:44.4,y1=lo?fy+6.8:53.6,xa=lo?46.4:45.2,xb=lo?53.6:54.8,V=`M${xa} ${y0}L50 ${y1}L${xb} ${y0}`;collar+=`<path d="${V}Z" fill="${sk[0]}"/><path d="${V}" fill="none" stroke="${CO.c1}" stroke-width=".9" stroke-linejoin="round"/><path d="${V}" fill="none" stroke="${l}" stroke-width=".25"/>`}
   if(CO.t=='boat')collar+=`<path d="M41.6 44.2H58.4V45.6Q50 49.8 41.6 45.6Z" fill="${sk[0]}"/><path d="M41.6 45.6Q50 49.8 58.4 45.6" stroke="${CO.c1}" stroke-width="1" fill="none"/><path d="M41.6 46.3Q50 50.5 58.4 46.3" stroke="${l}" stroke-width=".25" fill="none"/>`;
-  if(CO.t=='shirtc')collar+=`<path d="M45.6 44.2L50 48L47 51.6L43.2 46.6ZM54.4 44.2L50 48L53 51.6L56.8 46.6Z" fill="${f}" stroke="${l}" stroke-width=".35" stroke-linejoin="round"/><circle cx="50" cy="49.6" r=".5" fill="${CO.c3}"/>`;
+  if(CO.t=='shirtc'&&!(typeof NK_ON!='undefined'&&NK_ON))collar+=`<path d="M45.6 44.2L50 48L47 51.6L43.2 46.6ZM54.4 44.2L50 48L53 51.6L56.8 46.6Z" fill="${f}" stroke="${l}" stroke-width=".35" stroke-linejoin="round"/><circle cx="50" cy="49.6" r=".5" fill="${CO.c3}"/>`;
   if(CO.t=='crew')collar+=`<path d="M45.4 44.4Q50 48.6 54.6 44.4" stroke="${CO.c1}" stroke-width="1.5" fill="none"/><path d="M45.2 45.4Q50 49.6 54.8 45.4" stroke="${l}" stroke-width=".25" fill="none"/>`;
  if(CO.t=='wide')collar+=`<path d="${skirtD(45.2,6.6,54,14.4,13,1.6,2.4)}" fill="${f}" stroke="${l}" stroke-width=".3"/><path d="${skirtD(52,13.2,54,14.4,13,1.2,2.4)}" fill="none" stroke="${CO.dc}" stroke-width=".4"/>`}
  if(A.choker){const P=A.choker;collar+=`<path d="M47.2 40.6Q50 42 52.8 40.6V42Q50 43.4 47.2 42Z" fill="${P.c1}"/><circle cx="50" cy="43.6" r=".8" fill="${P.c3}"/>`}
@@ -5017,7 +5017,7 @@ const h4Band=(S,t,c)=>{const q=h4At(S,t);return`<path d="M${N2(q.p[0]-q.w/2-.3)}
 
 // ---- hooking the new tops (outside parts) and shoes into the outfit -------------------------------------------------------------
 {const f=modOutfit;modOutfit=function(cd,id,D,sk){const O=f.apply(this,arguments);try{if(!cd)return O;const T=cd.top;
-  if(T&&T4X[T.t]){const r=czPat(id+'Z4t',T);if(r.d)O.defs=(O.defs||'')+r.d;const X=T4X[T.t](T,r.f,czLine(T.c1),O);if(X.mid)O.mid=X.mid+(O.mid||'')}
+  if(T&&T4X[T.t]){const r=czPat(id+'Z4t',T);if(r.d)O.defs=(O.defs||'')+r.d;const X=T4X[T.t](T,r.f,czLine(T.c1),O);if(X.mid){O.mid=X.mid+(O.mid||'');O.midT=X.mid}}
   const SH=cd.shoes;if(SH&&SH4[SH.t]){const R=SH4[SH.t],c=SH.c1||'#ffffff',a=SH.c2||'#ffffff';O.shoe={t:'sneaker',c,a,x4:SH.t,c3:SH.c3||'#f27aa6',deco:O.shoe&&O.shoe.deco};
    if(R.from!=null){const bt={t:'boot',c,from:R.from,lace:null};O.leg=O.leg&&O.leg.t?{...O.leg,over:bt}:bt}}}catch(e){console.error(e)}return O}}
 {const f=legBuild;legBuild=function(J,sk,O,left){const sh=O&&O.shoe;if(!sh||!sh.x4||!SH4[sh.x4])return f.apply(this,arguments);
@@ -6010,7 +6010,7 @@ k2Def('sleeve','ppfrill','Cap sleeves with tartan frill','#ffffff',PP_RED,'#f3c3
 const PP_ND={pat:'pptart',pc:PP_NV,dc:PP_YL,pd:1,ps:.66};
 k2A('nck','pptie','Tartan necktie',{ay:52,z:'mid',zs:['mid','front','over','back'],vars:['Long, over the shirt','Loose, under a blazer','Long, swung to the side'],...PP_ND},[PP_RED,PP_NV,PP_YL],E=>{const l=k2D(E.c1,.55),f=E.f;
  if(E.v==1)return[1,-1].map(k=>k2P(`M${50-k*7} 47L${50-k*4.6} 46L${50+k*.6} 55.4L${50-k*1.8} 57Z`,f,l,.32)).join('')+k2P('M48.6 58L47.4 66L49.4 67.4L50.8 58Z',f,l,.3)+k2P('M49.4 57L52.4 57L53.6 67.6L51.2 69.6L49.8 67.4Z',f,l,.34)+k2P('M47.9 54.4L52.1 54.4L51.6 58.4L48.6 58.4Z',f,l,.34);
- const s=E.v==2;return k2P('M46.4 45.6L48.4 44.8L51 49.6L48.8 50.8ZM53.6 45.6L51.6 44.8L49 49.6L51.2 50.8Z',f,l,.3)+k2P(s?'M49 51.6L51.2 51.6Q50 62 46 71.6L42.8 73.6L42 70Q46.6 61 49 51.6Z':'M49 51.6H51L52.7 71.2L50.4 74.8L47.6 71.4Z',f,l,.36)+k2S(s?'M49.6 53Q48.6 62 44.6 70':'M49.7 53L49.2 70',k2W(E.c1,.4),.26,'opacity=".6"')+k2P('M48.2 48.8H51.8L51.3 52.4H48.7Z',f,l,.34)});
+ const s=E.v==2,op=typeof NK_ON!='undefined'&&NK_ON;return(op?`<g transform="translate(0 ${Q(op-.6)}) scale(1 .86) translate(0 -48.8)">`:k2P('M46.4 45.6L48.4 44.8L51 49.6L48.8 50.8ZM53.6 45.6L51.6 44.8L49 49.6L51.2 50.8Z',f,l,.3))+k2P(s?'M49 51.6L51.2 51.6Q50 62 46 71.6L42.8 73.6L42 70Q46.6 61 49 51.6Z':'M49 51.6H51L52.7 71.2L50.4 74.8L47.6 71.4Z',f,l,.36)+k2S(s?'M49.6 53Q48.6 62 44.6 70':'M49.7 53L49.2 70',k2W(E.c1,.4),.26,'opacity=".6"')+k2P('M48.2 48.8H51.8L51.3 52.4H48.7Z',f,l,.34)+(op?'</g>':'')});
 k2A('nck','ppribbon','Long tartan ribbon bow',{ay:51,z:'front',vars:['Bow with long tails','Short tails','Untied, hanging loose'],...PP_ND},[PP_RED,PP_NV,PP_YL],E=>{const l=k2D(E.c1,.55),f=E.f,t=(d)=>k2P(d,f,l,.3);
  if(E.v==2)return t('M45.6 45.4L47.4 44.8Q50 49.6 48.2 56Q46.6 62 48.4 69L46.6 70.2Q44.8 62 46.4 55Q47.6 50 45.6 45.4Z')+t('M54.4 45.4L52.6 44.8Q50.4 49.4 51.4 57Q53.4 64 51.6 73L53.6 73.6Q55.4 64 53.2 56.4Q52 50 54.4 45.4Z');
  const z=E.v==1?.52:1,y=v=>Q(51+(v-51)*z);return t(`M49.4 51Q47 ${y(57)} 48.4 ${y(63)}Q49 ${y(67)} 47.6 ${y(70.6)}L49.8 ${y(71.6)}Q51 ${y(66)} 50 ${y(62)}Q49.4 ${y(57)} 50.8 51.4Z`)+t(`M50 51Q53.4 ${y(57)} 51.8 ${y(63)}Q50.8 ${y(69)} 52 ${y(74.4)}L54 ${y(73.6)}Q52.8 ${y(68)} 53.8 ${y(63)}Q54.6 ${y(56)} 51 51Z`)
@@ -6481,6 +6481,47 @@ function ftTulle(c){const P=[[0,-28,6],[-5.6,-25,5.6],[5.6,-25.4,5.6],[-7,-19.4,
  return k2P(d+'Z',f,k2D(c,.24),.3)+L.map((p,j)=>k2S(`M${Q(p[0])} ${Q(p[1])}Q${Q((p[0]+x)/2+(j%2?.7:-.7))} ${Q((p[1]+y)/2)} ${Q(x+(p[0]-x)*.22)} ${Q(y+(p[1]-y)*.22)}`,j%2?k2W(c,.62):k2D(c,.17),j%2?.7:.34,'opacity=".75"')).join('')}).join('')}
 ppHandAdd('phduster','Fluffy duster',['#f58fc4','#8a5a3a','#ffffff'],E=>{const l=k2D(E.c2,.45);return k2P('M-.9 10.4L-.6 -13H.6L.9 10.4Q0 11.600 -.9 10.4Z',E.c2,l,.32)+k2S('M-.2 8V-12',k2W(E.c2,.4),.3)+k2S('M0 11v1.8',l,.4)+ftTulle(E.c1)+k2P('M-1.300 -9.400H1.300L1.700 -12H-1.700Z',k2D(E.c1,.2),k2D(E.c1,.5),.3)},{a:-30});
 ppHandAdd('phwand','Magic wand',['#a5522f','#cdd2dc','#f8d777'],E=>{const l=k2D(E.c1,.5);let r='';for(let y=5;y>-15;y-=1.700)r+=`M-1.700 ${Q(y)}Q0 ${Q(y+.7)} 1.700 ${Q(y)}`;return k2P('M-1.900 7.600L-1.700 -16H1.700L1.900 7.600Q0 8.800 -1.900 7.600Z',E.f,l,.36)+k2S(r,k2D(E.c1,.3),.42)+k2S('M-.9 6V-15',k2W(E.c1,.4),.5,'opacity=".7"')+k2P('M-1.800 -15.600H1.800L1.600 -20.4Q0 -21.4 -1.600 -20.4Z',E.c2,k2D(E.c2,.45),.34)+k2S('M-.8 -16.400V-20','#fff',.5)+[[-5,-22,1.500],[4.600,-24.600,1.900],[5,-16.600,1.100],[-3.6,-27,1]].map(([x,y,s])=>k2P(`M${x} ${y-s*1.7}Q${x+s*.2} ${y-s*.2} ${x+s*1.5} ${y}Q${x+s*.2} ${y+s*.2} ${x} ${y+s*1.7}Q${x-s*.2} ${y+s*.2} ${x-s*1.5} ${y}Q${x-s*.2} ${y-s*.2} ${x} ${y-s*1.7}Z`,E.c3,k2D(E.c3,.3),.2)).join('')},{a:-30});
+
+</script>
+<script>
+// =====================================================================================
+//  Open shirt necks: a shirt collar is part of the shirt. The top button is undone, skin shows in a V down the
+//  neck, and the collar wings fold out from the sides of the neck. Ties and bows sit at the bottom of the V.
+//  Used by every shirt-type collar (shirtc, ppcol, longpoint), built-in collars and dresses with a shirt collar.
+//  Variant "Buttoned to the top" keeps the closed neck.
+// =====================================================================================
+const NK_SHUT={shirtc:1,longpoint:1,ppcol:2};                                      // variant index of the closed neck
+{const C=CZ_CATS.find(c=>c.k=='collar');C.vars=C.vars||{};C.vars.shirtc=['Open neck','Buttoned to the top'];C.vars.longpoint=['Open neck','Buttoned to the top'];C.vars.ppcol=['Plain','Striped edge','Buttoned to the top']}
+// neck pieces that sit at the bottom of the V: [depth of the V, how far the piece moves down, tie band around the neck]
+const NK_PC={pptie:[54.4,0,1],ppribbon:[52.4,2.4,1],necktie:[51.6,5,1],k2tie:[51.6,5,1],stbow:[50.8,1.8,0],bowtie:[50.4,2.2,0],layrib:[50.8,1.8,1],fwbow:[50.8,1.4,0],ftbow:[50.8,1.6,1],jabot:[50,1,0],k2jabot:[50,1,0],mkjab:[50,1.4,0],chestbow:[53,0,0],rosette:[53,0,0]};
+let NK_ON=0,NK_W=0;                                                                 // depth of the V while an outfit is drawn; extra neck width (male)
+const nkX=(y,D)=>(4+NK_W)*Math.pow(Math.max(0,(D-y)/(D-44)),.92);                    // half width of the opening at height y
+const nkOn=P=>!!(P&&P.t&&P.t!='none'&&!P.hid);
+function nkCollar(cd){if(!cd)return null;if(nkOn(cd.collar))return cd.collar;try{const d=cd.dr;if(nkOn(d)&&CZX_DR[d.t]){const R=CZX_DR[d.t];return R.col?{...d,t:R.col,c1:R.colC?d[R.colC]:d.c1,v:0}:null}return cz3Builtin(cd).collar||null}catch(e){return null}}
+function nkDepth(cd){const C=nkCollar(cd);if(!C||NK_SHUT[C.t]==null||(C.v|0)==NK_SHUT[C.t])return 0;let D=54.6;if(cd.nck)for(const k in cd.nck)if(NK_PC[k]&&cd.nck[k]&&!cd.nck[k].hid)D=Math.min(D,NK_PC[k][0]);if(cd.x&&nkOn(cd.x.ribbon))D=Math.min(D,50.4);return D}
+// the opening: skin, shadow of the collar, hints of the collarbones, shirt edges
+function nkOpen(D,sk,f,l){const X=y=>nkX(y,D),E=k=>[44,46.4,48.8,51].filter(y=>y<D-.8).map(y=>`${Q(50-k*X(y))} ${y}`),a=E(1),b=E(-1).reverse(),n=3+NK_W*.6;
+ return`<path d="M${Q(50-n)} 43.6L${Q(50+n)} 43.6L${b.slice().reverse().join('L')}L50 ${D}L${a.slice().reverse().join('L')}Z" fill="${sk[0]}"/><path d="M${Q(50-n)} 42.2Q${Q(50-n-.2)} 44.600 ${Q(50-X(46))} 46M${Q(50+n)} 42.2Q${Q(50+n+.2)} 44.600 ${Q(50+X(46))} 46" stroke="${sk[2]}" stroke-width=".26" fill="none" opacity=".6"/>`
+ +(D>51?`<path d="M49.4 48.400Q48.200 47.500 ${Q(50-X(47.2)+.3)} 47.2M50.600 48.400Q51.800 47.500 ${Q(50+X(47.2)-.3)} 47.2" stroke="${sk[2]}" stroke-width=".34" fill="none" stroke-linecap="round" opacity=".55"/>`:'')
+ +`<path d="M${a.join('L')}L50 ${D}L${b.join('L')}" fill="none" stroke="${l}" stroke-width=".36" stroke-linejoin="round"/>`
+ +`<path d="M50 ${D}V${Q(D+2.6)}" stroke="${l}" stroke-width=".28"/>`}
+// tie band: follows both edges of the V and goes under the collar
+const nkBand=(D,f,l)=>[1,-1].map(k=>{const X=y=>nkX(y,D);return`<path d="M${Q(50-k*(X(46)-.2))} 46L${Q(50-k*(X(49)-.1))} 49L50 ${Q(D-.3)}L${Q(50-k*.9)} ${Q(D+1.300)}L${Q(50-k*(X(49)+1.700))} 49.6L${Q(50-k*(X(46)+1.700))} 46Z" fill="${f}" stroke="${l}" stroke-width=".3" stroke-linejoin="round"/>`}).join('');
+// one wing: from the side of the neck out over the shoulder line, down to the point, back along the V
+function nkWing(k,D,f,l,o={}){const X=y=>nkX(y,D),yi=Math.min(o.yi||50,D-1.2),n=2.900+NK_W*.7,tx=o.tx||6.900,ty=o.ty||53,p=x=>Q(50-k*x);
+ return`<path d="M${p(n)} 41.8Q${p(6.200+NK_W)} 42.900 ${p(7.700+NK_W)} 46.2L${p(tx+NK_W*.6)} ${ty}L${p(X(yi)+.1)} ${Q(yi)}Q${p(X(46)-.1)} 46.4 ${p(n)} 41.8Z" fill="${f}" stroke="${l}" stroke-width=".36" stroke-linejoin="round"/><path d="M${p(n+.9)} 43Q${p(5.400+NK_W)} 43.800 ${p(6.500+NK_W)} 46.2" stroke="${l}" stroke-width=".2" fill="none" opacity=".55"/>`}
+const nkEdge=(k,D,c,w,m,o={})=>{const yi=Math.min(o.yi||50,D-1.2),tx=(o.tx||6.900)+NK_W*.6,ty=o.ty||53,x=nkX(yi,D),p=v=>Q(50-k*v);return`<path d="M${p(7.700+NK_W-m*.9)} 46.4L${p(tx-m*.55)} ${Q(ty-m*1.500)}L${p(x+m*.7)} ${Q(yi-m*.8)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`};
+CZX_COL.shirtc=(C,f,l)=>NK_ON?nkWing(1,NK_ON,f,l,{ty:52.4})+nkWing(-1,NK_ON,f,l,{ty:52.4}):'';
+{const f0=CZX_COL.ppcol;CZX_COL.ppcol=(C,f,l,sk)=>NK_ON?[1,-1].map(k=>nkWing(k,NK_ON,f,l)+(C.v==1?nkEdge(k,NK_ON,C.c2,.42,.8)+nkEdge(k,NK_ON,C.c3,.36,1.7):'')).join(''):f0(C,f,l,sk)}
+{const f0=CZX_COL.longpoint,o={tx:6.200,ty:61};CZX_COL.longpoint=(C,f,l,sk)=>NK_ON?[1,-1].map(k=>nkWing(k,NK_ON,f,l,o)+`<path d="M${Q(50-k*(7.300+NK_W))} 47L${Q(50-k*(6.300+NK_W*.6))} 59" stroke="${C.c2}" stroke-width=".9" stroke-linecap="round"/>`).join(''):f0(C,f,l,sk)}
+Object.keys(NK_PC).forEach(k=>{const D=CZX[k];if(!D||!D.draw)return;const f=D.draw,dy=NK_PC[k][1];if(dy)D.draw=function(){const s=f.apply(this,arguments);return NK_ON&&s?`<g transform="translate(0 ${dy})">${s}</g>`:s}});
+{const f=modOutfit;modOutfit=function(cd,id,D,sk){const p0=NK_ON,w0=NK_W;let d=0;try{d=nkDepth(cd)}catch(e){console.error(e)}NK_ON=d;NK_W=torsoD===torsoD0?0:.9;
+ try{const O=f.apply(this,arguments);if(!d||!O)return O;const T=nkOn(cd.dr)?cd.dr:cd.top||{},l=czLine(T.c1||'#ffffff');let s=nkOpen(d,sk,O.sc,l);
+  if(cd.nck)for(const k in cd.nck){const P=cd.nck[k],q=NK_PC[k];if(P&&!P.hid&&q&&q[2]&&!(k=='pptie'&&P.v==1)){const r=czPat(id+'nkb',P);if(r.d)O.defs=(O.defs||'')+r.d;s+=nkBand(d,r.f,k2D(P.c1||'#444444',.5));break}}
+  // above the shirt itself, below everything worn on it
+  const m=O.mid||'',i=O.midT?m.indexOf(O.midT):-1,j=i<0?0:i+O.midT.length;O.mid=m.slice(0,j)+s+m.slice(j);return O}
+ finally{NK_ON=p0;NK_W=w0}}}
+Object.assign(typeof I18N_TH!='undefined'?I18N_TH:{},{'Open neck':'เปิดคอ','Buttoned to the top':'ติดกระดุมถึงคอ'});
 
 </script>
 <script>
