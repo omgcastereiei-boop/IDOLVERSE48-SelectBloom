@@ -246,3 +246,10 @@ function nzBoxHtml(){const Z=nzS();if(!Z)return'';const q=Z.q,h=Z.h.slice(0,8);i
 {const f=adv;adv=function(){ui.nzNew=[];const r=f.apply(this,arguments);try{const L=(ui.nzNew||[]).filter(id=>nzS().q.some(n=>n.id==id));ui.nzNew=[];if(L.length){toast(NZ_T(`${L.length} news event(s) need your response`,`มีข่าว ${L.length} เรื่องที่รอการตัดสินใจของคุณ`));if(!ui.mod)setTimeout(()=>{if(!ui.mod){nzOpen(L[0])}},400)}}catch(e){console.error(e)}return r}}
 // saves: an old save simply starts with no news; members who left are removed from waiting news
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S){const Z=nzS();Z.q=Z.q.filter(n=>n.mid==null?!!grp(n.gid):(get(n.mid)&&get(n.mid).status!='graduated'))}}catch(e){console.error(e)}return r}}
+// ---- Senbatsu check: members already in a lineup stay valid (fix) ---------------------------------------------------------------------
+//  The size limit was "eligible members now", so a lineup of 14 failed (max 10) once some of its members went on leave or the
+//  active group changed, while production was already locked and the lineup could not be edited. The limit now also counts the
+//  lineup's own members who are still active in the company.
+{const f=fmCheck;fmCheck=function(o){const r=f.apply(this,arguments);try{if(!o||!o.fm||!r.length)return r;const F=o.fm,E=elig(o),ids=new Set(E.map(m=>m.id));
+ F.sl.forEach(x=>{const m=x.m!=null?get(x.m):null;if(m&&m.status!='graduated'&&m.status!='retired')ids.add(m.id)});const ms=Math.min(CFG.maxSen,ids.size);
+ return r.filter(x=>{if(/^Invalid Senbatsu size/.test(x))return F.size<1||F.size>ms;if(x=='Invalid number of centers.')return F.nc<1||F.nc>Math.min(CFG.maxCenters,F.size,ids.size);return true})}catch(e){return r}}}
