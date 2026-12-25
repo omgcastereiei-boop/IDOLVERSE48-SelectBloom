@@ -340,7 +340,7 @@ function legBuild(J,sk,O,left){const S=limbPts(J,legProf,16),L=O.leg||{};
  if(sh.deco)shoe+=bowS(0,1.2,.32,sh.deco,mixc(sh.deco,'#3a2a4a',.4),0);
  return s+`<g transform="translate(${N2(A[0])} ${N2(A[1]-.6)}) rotate(${N2(dir*.6)}) scale(1.4)">${shoe}</g>`}
 
-function bodyParts(m,a,pose,id,D,sk){const Pz=NPOSE[pose|0]||NPOSE[0],C=ocol(a),o=a.of|0,O=a.cd?modOutfit(a.cd,id,D,sk):outfit(o,C,id,D);
+function bodyParts(m,a,pose,id,D,sk){const Pz=(z=>typeof z=='function'?z():z)(NPOSE[pose|0]||NPOSE[0]),C=ocol(a),o=a.of|0,O=a.cd?modOutfit(a.cd,id,D,sk):outfit(o,C,id,D);
  const LJ=legJ(Pz[3],D.lf),legs=legBuild(LJ[0],sk,O,1)+legBuild(LJ[1],sk,O,0)+(O.pantsFn?O.pantsFn(LJ):'');
  const neck=`<path d="M47.6 34L52.4 34L53 46L47 46Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".28"/><path d="M47.4 37Q50 41.6 52.6 37L52.8 41Q50 44 47.2 41Z" fill="${sk[1]}"/>`;
  const torsoSkin=`<path d="${torsoD}" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".32"/>`;
@@ -352,12 +352,13 @@ function bodyParts(m,a,pose,id,D,sk){const Pz=NPOSE[pose|0]||NPOSE[0],C=ocol(a),
  if(Pz[4]=='heart')g=`<path d="M50 66C45 61 46 57 50 60C54 57 55 61 50 66Z" fill="#ff7eaa" stroke="#fff" stroke-width=".6"/>`;
  if(Pz[4]=='point')g=`<path d="M${N2(hR[0])} ${N2(hR[1])}l4.6 -1" stroke="${O.glove||sk[0]}" stroke-width="1.3" stroke-linecap="round"/>`;
  if(Pz[4]=='kiss')g=`<path d="M${N2(hR[0]+6)} ${N2(hR[1]-6)}c-3 -3 -1 -5 1 -3c2 -2 4 0 1 3l-1 1z" fill="#ff8fb7"/><path d="M${N2(hR[0]+11)} ${N2(hR[1]-12)}c-2 -2 -.6 -3.4.7 -2c1.4 -1.4 2.8 0 .7 2l-.7.7z" fill="#ffc2da"/>`;
- return{Pz,O,C,legs,neck,torso:body,collar:O.collar||'',back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,g,hR}}
+ return{Pz,O,C,legs,neck,torso:body,collar:O.collar||'',back:(O.defs?`<defs>${O.defs}</defs>`:'')+(O.back||''),arms:L.s+R.s,aL:L.s,aR:R.s,g,hR}}
 function figBuild(m,l,id){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{})},mm={...m,_x:1,ap:a},D=dz(m),sk=apSkinC(a,D);
  const H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,l.pose,id,D,sk),tilt=B.Pz[0],HT=`translate(${N2(HTX)} ${HTY}) scale(${HK})`,G=s=>`<g transform="rotate(${tilt} 50 40)"><g transform="${HT}">${s}</g></g>`;
- const pr=(l.prop==1||B.Pz[5]==1)?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-20)"><rect x="-1.2" y="-8.6" width="2.4" height="9.6" rx="1" fill="#3b3346"/><circle cy="-10" r="2.8" fill="#d6dbe4" stroke="#8a8f9a" stroke-width=".45"/><path d="M-2 -11h4M-2 -9.2h4" stroke="#a7acb6" stroke-width=".35"/></g>`:l.prop==2?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-12)"><rect x="-.9" y="-20" width="1.8" height="21" rx=".9" fill="#ff9ec4"/><rect x="-1.4" y="-2" width="2.8" height="5" rx="1" fill="#555"/><circle cy="-20" r="2.2" fill="#fff6c0" opacity=".9"/></g>`:'';
+ const PR=l._pp&&typeof ppFig=='function'?ppFig(a.cd,B,D,sk,id):null;
+ const pr=(l.prop==1||(B.Pz[5]==1&&!l._pp))?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-20)"><rect x="-1.2" y="-8.6" width="2.4" height="9.6" rx="1" fill="#3b3346"/><circle cy="-10" r="2.8" fill="#d6dbe4" stroke="#8a8f9a" stroke-width=".45"/><path d="M-2 -11h4M-2 -9.2h4" stroke="#a7acb6" stroke-width=".35"/></g>`:l.prop==2?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-12)"><rect x="-.9" y="-20" width="1.8" height="21" rx=".9" fill="#ff9ec4"/><rect x="-1.4" y="-2" width="2.8" height="5" rx="1" fill="#555"/><circle cy="-20" r="2.2" fill="#fff6c0" opacity=".9"/></g>`:'';
  const ear=l.ear?`<circle cx="20.4" cy="69" r="1.8" fill="#ffd966"/><circle cx="79.6" cy="69" r="1.8" fill="#ffd966"/>`:'',nk=l.neck?`<path d="M46.6 45.6Q50 50 53.4 45.6" stroke="#ffd966" stroke-width=".7" fill="none"/><circle cx="50" cy="48.6" r="1.1" fill="#ff7eb6"/>`:'';
- return`<defs>${H.defs}</defs>${G(H.back)}${B.back}${B.legs}${B.neck}${B.torso}${B.collar}${nk}${G(H.face+H.feat+H.brow+H.bangs+H.acc+H.ties+ear)}${B.arms}${(B.O&&B.O.over)||''}${G(H.sl+H.over+(H.top||''))}${B.g}${pr}`}
+ return`<defs>${H.defs}${PR?PR.defs:''}</defs>${PR?PR.open:''}${G(H.back)}${B.back}${B.legs}${B.neck}${B.torso}${B.collar}${nk}${G(H.face+H.feat+H.brow+H.bangs+H.acc+H.ties+ear)}${PR?PR.arms:B.arms}${(B.O&&B.O.over)||''}${G(H.sl+H.over+(H.top||''))}${B.g}${pr}${PR?PR.close+PR.front:''}`}
 function fig(m,l){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{})},k=JSON.stringify(['f4',m.id|0,m.hue|0,a,l.pose|0,l.prop|0,l.ear|0,l.neck|0,l.ex==null?'':l.ex]);let t=ART.cache.get(k);if(!t){t=figBuild(m,l,'§');if(ART.cache.size>3000)ART.cache.clear();ART.cache.set(k,t)}return t.split('§').join('f'+(++PTC[0]))}
 
 // ---- portrait (bust): same head + same costume, magnified ------------------------------

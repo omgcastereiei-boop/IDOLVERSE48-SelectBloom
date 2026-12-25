@@ -1444,3 +1444,13 @@ Events › Concerts › **Domestic Tour**. Code: `js/ui/dtour.js` (rules) and `j
 - Regional demand reads and writes the Regional Fanbase Growth in `S.rs.loc`; awareness and local concert history sit next to it.
 - Every tour posting goes through `finPost`, and a tour's net result equals the sum of its postings.
 - Travel, hotel, campaign and goods prices are in-game estimates. Venue data and price sources come from the Japan venue database.
+
+## Costume props & band uniforms
+
+Costume Studio › **Props**. Code: `js/art/cz-props.js` (drawing, garments) and `js/ui/cz-props-ui.js` (category, pose lock, looks, Thai).
+
+- Props are stored in `design.prop = { key: piece }`. One instrument and one mic stand at most; both can be worn together.
+- An instrument (electric / acoustic guitar, bass, drum kit, keyboard) decides the pose: `figBuild` replaces the requested pose with `NPOSE[40..45]`, whose arms are placed on the instrument by a small two-link solver, so it works for every body base and every screen. Pose pickers are disabled while one is worn.
+- A mic stand stays in front of the member and leaves the pose free. With any prop, no hand mic is drawn.
+- Portraits, other pieces' pictures and text editing show the costume without props; random outfits never add them.
+- Garments: buttoned blazer, bib / striped shirts, tartan-trimmed sleeves, collar, tie, ribbon and a gathered tartan mini whose check follows each fold.
