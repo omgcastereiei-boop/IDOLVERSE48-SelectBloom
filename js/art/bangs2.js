@@ -110,7 +110,8 @@ function bgAhogeSvg(k,F,C,id){const A=BG_AH[k];if(!A)return'';const ax=F.ax??50,
   const q=limbPts(p,()=>0,8);line+=`<path d="${crPath([q[3].p,q[5].p,q[7].p].map(([x,y])=>[x-.5,y]))}" fill="none" stroke="${C.hlite}" stroke-width=".7" opacity=".5" stroke-linecap="round"/>`});
  // the strand the ahoge grows from: root inside the crown, running into the bangs
  const root=`<path d="M${N2(ax)} ${N2(ay+2)}Q${N2(ax+(ax<50?-2:2))} ${N2(ay+8)} ${N2(ax+(ax-50)*.4+(ax<50?-3:3))} ${N2(ay+14)}" fill="none" stroke="${C.hl}" stroke-width=".5" opacity=".45" stroke-linecap="round"/>`;
- return`<mask id="${id}am" maskUnits="userSpaceOnUse" x="-20" y="-40" width="140" height="120"><rect x="-20" y="-40" width="140" height="120" fill="#fff"/><path d="${BG_CAPD}" fill="#000"/></mask>${fill}<g mask="url(#${id}am)">${line}</g>${root}`}
+ // clip (not mask): masks inside reused <symbol> portraits break rendering on Android Chrome
+ return`<clipPath id="${id}am"><path clip-rule="evenodd" d="M-20 -40H120V80H-20Z ${BG_CAPD}"/></clipPath>${fill}<g clip-path="url(#${id}am)">${line}</g>${root}`}
 function bgBangs(F,a,D,id,hb,ex){const hl=mixc(hb[2],'#22121e',.4),hlite=mixc(hb[1],'#ffffff',.6),C={HU:`url(#${id}hu)`,HD:`url(#${id}hd)`,hl,hlite};
  const L=bgLocksOf(F,a),back=L.filter(z=>!z.f),front=L.filter(z=>z.f);
  let s=`<path d="${BG_BASE}" fill="${C.HD}" stroke="${hl}" stroke-width=".7" stroke-linejoin="round"/>`;
