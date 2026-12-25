@@ -1486,3 +1486,9 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/ui/time-stop.js`: +7 and "Go to a date" stop on the day something new needs a decision (graduation request, contract talk, election ceremony, BLOOM application, festival invitation, blocked release or filming, scandal). `dcnList()` reads the existing systems; each item has a fixed key, and only new keys stop the days. The kinds are settings in "Go to a date" (`UIP.dcn`). The Office lists what is still waiting.
 - `js/ui/time-back.js`: a restore point is kept before the days move (packed save, gzip, IndexedDB `tmb:*`, index `tmbix`): the 14 newest days, then one per month for a year. Going back keeps "now" first, so it can be undone. Points are not part of exported saves.
 - The producer character is `S.prdc` (it used to share `S.prod` with the production timeline, which made an untitled single after a load).
+
+## Old songs on a new single
+
+- `js/ui/old-songs.js`: step 2 of Single Production has "Add an old song". **Original lineup** puts the released recording itself on the tracklist (`p.reu`, `single.reu`): members, Center, costumes and video stay as released, no costume or video cost, no second Senbatsu / Center record, never the title track; later singles are kept in `song.sg`. **New Version** makes a new song (`song.ver`) with the old title, genre, concept, lyrics and formation, free to edit.
+- Election songs: genre, concept and lyrics can be chosen; lineup, formation and Center stay locked.
+- Song descriptions follow the select at once in pop-up forms too (`music2.js`).

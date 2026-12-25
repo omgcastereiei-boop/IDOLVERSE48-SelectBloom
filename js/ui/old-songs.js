@@ -1,0 +1,38 @@
+// =====================================================================================
+//  Old songs on a new single (or album)
+// -------------------------------------------------------------------------------------
+//  · Original lineup: the released recording itself is put on the tracklist (referenced, never copied). Its members,
+//    Center, costumes and video stay as released, former members included. p.reu / single.reu hold the song ids. It is not
+//    counted again in Senbatsu / Center records, and its own release data is untouched; song.sg lists the later singles.
+//  · New Version: a new song with the title, genre, concept, lyrics and formation of the old one (song.ver points to it).
+//    Members who are still available keep their places as a start; everything can be changed like in any new song.
+// =====================================================================================
+const OS_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const osStage=o=>!!(o.th&&o.th.deb!=null&&!o.rel);
+const osList=()=>Object.values(S.songs||{}).filter(o=>o&&(o.rel||osStage(o))).sort((a,b)=>(b.relDay??b.th?.deb??0)-(a.relDay??a.th?.deb??0));
+const osRel=o=>o.rel?String(o.rel):OS_T('Theater stage song','เพลงจากสเตจเธียเตอร์');
+const osBtn=()=>`<button class="b" data-notr onclick="osOpen()">♫ ${OS_T('Add an old song','ใส่เพลงเก่า')}</button>`;
+const osTag=o=>o&&o.ver?`<span class="tag" data-notr>${OS_T('New Version of','เวอร์ชันใหม่ของ')} “${esc(o.ver.t)}”</span>`:'';
+function osOpen(){if(guard())return;ui.osq='';ui.mod={t:'html',h:osHtml()};render()}
+function osRows(){const p=S.pj,q=String(ui.osq||'').trim().toLowerCase(),L=osList().filter(o=>!q||`${o.title} ${osRel(o)}`.toLowerCase().includes(q)),N=60;
+ return L.slice(0,N).map(o=>{const mem=(o.slots||[]).filter(Boolean),gone=mem.filter(i=>{const m=get(i);return!m||m.status=='graduated'}).length,cen=(o.centers||[]).map(i=>(ctMem(i)||{}).name).filter(Boolean),inn=plIn(o.id);
+  return`<div class="osr"><b>${esc(o.title)}</b><small>${esc(osRel(o))}${o.relDay!=null?' · '+jmpFmt(o.relDay,{day:'numeric',month:'short',year:'numeric'}):''}${mem.length?` · ${mem.length} ${OS_T('members','คน')}${gone?` (${OS_T(`${gone} former`,`ออกจากวงแล้ว ${gone}`)})`:''}`:''}${cen.length?` · ${OS_T('Center','เซ็นเตอร์')} ${cen.map(esc).join(', ')}`:''}</small><div class="row">${o.rel?`<button class="b s p" ${inn?'disabled':''} onclick="osAdd('${o.id}')">${inn?OS_T('On this release','อยู่ในงานนี้แล้ว'):OS_T('Original lineup','ออริจินอลไลน์อัป')}</button>`:''}<button class="b s" onclick="osNew('${o.id}')">New Version</button></div></div>`}).join('')+(L.length>N?`<p class="st">${OS_T(`${L.length-N} more. Search to find them.`,`ยังมีอีก ${L.length-N} เพลง พิมพ์ค้นหาได้`)}</p>`:'')||emptyBox(q?OS_T('No song matches.','ไม่พบเพลงที่ค้นหา'):OS_T('This group has no released songs yet.','วงนี้ยังไม่มีเพลงที่ปล่อยแล้ว'))}
+function osHtml(){return`<div data-notr><h2 class="ht">${OS_T('Add an old song','ใส่เพลงเก่า')}</h2><p class="st"><b>${OS_T('Original lineup','ออริจินอลไลน์อัป')}</b>: ${OS_T('the released recording with its original members and costumes','ใช้เพลงเดิม สมาชิกและชุดเดิมทั้งหมด')} (${yen(CFG.albReuse)})<br><b>New Version</b>: ${OS_T('record it again with a new lineup, costumes and video','อัดใหม่ เลือกสมาชิก ชุด และ MV ใหม่ได้')} (${yen(plAlb(S.pj)?CFG.albNew:CFG.song)})</p><input class="osq" type="search" placeholder="${OS_T('Search song or single','ค้นหาชื่อเพลงหรือซิงเกิล')}" value="${esc(ui.osq||'')}" oninput="ui.osq=this.value;document.getElementById('osl').innerHTML=osRows()"><div class="osl" id="osl">${osRows()}</div></div>`}
+function osRoom(){const p=S.pj;if(p.coup.length>=CFG.maxTypes*(CFG.maxPerType-1)){toast('Coupling song limit reached.','err');return false}return true}
+function osPut(id){const p=S.pj;p.coup.push(id);const t=p.types.find(t=>t.songs.length<CFG.maxPerType);if(t)t.songs.push(id);ui.mod=null;view='music';ui.psong=id;return!!t}
+const osNoEd=ok=>ok?'':' '+OS_T('Every edition is full: add it to an edition below.','ทุก Type เต็มแล้ว เลือกใส่ Type เองด้านล่าง');
+function osAdd(id){if(guard())return;const p=S.pj,o=S.songs[id];if(!o||!o.rel)return;if(plIn(id))return toast(OS_T('That song is already on this release.','เพลงนี้อยู่ในงานนี้แล้ว'),'err');if(!osRoom())return;p.reu=[...(p.reu||[]),id];const ok=osPut(id);toast(OS_T(`“${o.title}” added with its original lineup.`,`ใส่ “${o.title}” แบบออริจินอลไลน์อัปแล้ว`)+osNoEd(ok));render()}
+function osNew(id){if(guard())return;const s=S.songs[id];if(!s||!osRoom())return;const T=new Set(Object.values(S.songs).map(x=>x.title));let t=`${s.title} (New Version)`,k=2;while(T.has(t))t=`${s.title} (New Version ${k++})`;
+ const o=mkSong('Coupling',{title:t,genre:s.genre,concept:s.concept});if(s.lyT)o.lyT=s.lyT;o.ver={of:s.id,t:s.title,rel:s.rel||null,day:S.day};
+ try{if(s.fm&&Array.isArray(s.fm.sl)&&s.fm.sl.length&&s.fm.sl.some(x=>x.m)){const E=new Set(elig(o).map(m=>m.id));o.fm=JSON.parse(JSON.stringify(s.fm));o.fm.sl.forEach(x=>{if(x.m!=null&&!E.has(x.m))x.m=null});fmSync(o,false)}}catch(e){console.error('new version',e)}
+ const ok=osPut(o.id);toast(OS_T(`“${t}” added. Choose its Senbatsu next.`,`ใส่ “${t}” แล้ว เลือกเซ็มบัตสึต่อได้เลย`)+osNoEd(ok));render()}
+{const f=rmCoup;rmCoup=function(id){const p=S.pj,o=S.songs[id];if(p&&o&&plReused(p,o)){if(guard())return;p.coup=p.coup.filter(x=>x!=id);p.types.forEach(t=>t.songs=t.songs.filter(x=>x!=id));p.reu=(p.reu||[]).filter(x=>x!=id);toast(OS_T(`“${o.title}” taken off this release.`,`นำ “${o.title}” ออกจากงานนี้แล้ว`));return render()}return f.apply(this,arguments)}}
+// two songs with the same name cannot be told apart in the checks and on the cover
+{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&(p.reu||[]).length){const L=plTracks(p).map(i=>String(S.songs[i].title||'').trim()),d=L.find((t,i)=>t&&L.indexOf(t)!=i);if(d)r.push(OS_T(`Two songs are named "${d}". Rename the new one.`,`มีเพลงชื่อ "${d}" ซ้ำกัน กรุณาเปลี่ยนชื่อเพลงใหม่`))}}catch(e){}return r}}
+// production does not make costumes or a video again for the old recording
+{const f=startSingle;startSingle=function(){const p=S.pj,K=p&&p.status=='draft'?plTracks(p).map(i=>S.songs[i]).filter(o=>plReused(p,o)).map(o=>[o,o.cosProd,o.videoDone]):[];const r=f.apply(this,arguments);K.forEach(([o,c,v])=>{o.cosProd=c;o.videoDone=v});return r}}
+// the release writes its data into every song of the tracklist; old recordings get theirs back
+let OS_X=null;{const f=recordHist;recordHist=function(r){OS_X=r;return f.apply(this,arguments)}}
+{const f=doRelease;doRelease=function(){const p=S.pj,K=p&&p.status=='producing'&&!plAlb(p)?plTracks(p).filter(i=>plReused(p,S.songs[i])).map(i=>[i,JSON.stringify(S.songs[i]),S.songs]):[];if(!K.length)return f.apply(this,arguments);OS_X=null;const tr=plTracks(p);
+ try{return f.apply(this,arguments)}finally{const x=OS_X;if(p.status=='released')K.forEach(([i,j,C])=>{const o=C[i];if(!o)return;Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(j));if(x){o.sg=(o.sg||[]).filter(z=>z.rid!=x.rid);o.sg.push({rid:x.rid,title:x.title,pos:tr.indexOf(i)+1,day:S.day})}})}}}
+function osHist(o){const V=Object.values(S.songs||{}).filter(x=>x.ver&&x.ver.of==o.id&&x.rel);return[...(o.ver?[OS_T(`New Version of “${o.ver.t}”`,`เวอร์ชันใหม่ของ “${o.ver.t}”`)]:[]),...(o.sg||[]).map(z=>OS_T(`Original recording also on “${z.title}”`,`เวอร์ชันเดิมอยู่ใน “${z.title}” ด้วย`)+' · '+jmpFmt(z.day,{day:'numeric',month:'short',year:'numeric'})),...V.map(x=>OS_T(`New Version “${x.title}” on “${x.rel}”`,`เวอร์ชันใหม่ “${x.title}” ใน “${x.rel}”`))].map(t=>`<li data-notr>${esc(t)}</li>`).join('')}

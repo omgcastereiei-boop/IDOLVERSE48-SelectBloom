@@ -38,6 +38,8 @@ function muKindOf(sel){const n=sel.options.length;if(n<40)return null;let c={g:0
  const t=el.querySelector('.gphd b');if(t)t.textContent={g:'Genre library',c:'Concept library',l:'Lyrics library'}[k]+` (${sel.options.length})`;try{if(typeof i18nApply=='function')i18nApply(el)}catch(e){}}catch(e){console.error(e)}return r}}
 function muDecorate(){try{document.querySelectorAll('select').forEach(sel=>{const k=muKindOf(sel);if(!k)return;const host=sel.closest('label')||sel;let d=host.nextElementSibling;if(!d||!d.classList||!d.classList.contains('mudesc')){d=document.createElement('small');d.className='mudesc';host.after(d)}d.textContent=typeof tr=='function'?tr(muDesc(k,sel.value)):muDesc(k,sel.value)})}catch(e){}}
 {const f=render;render=function(){const r=f.apply(this,arguments);try{muDecorate()}catch(e){}return r}}
+// a select changed without a new render (pop-up forms): its description follows at once
+document.addEventListener('change',e=>{if(e.target&&e.target.tagName=='SELECT'&&e.target.options.length>=40)setTimeout(muDecorate,0)});
 // ---- fan music tastes (stored on the existing fan cohorts) ------------------------------------------------------------------
 const MU_FAMS={g:Object.keys(MU_GF),c:Object.keys(MU_CF),l:Object.keys(MU_LF)},MU_LIB={g:MU_G,c:MU_C,l:MU_L};
 function muTaste(s){if(s.mt)return s.mt;const T={g:{},c:{},l:{},f:{g:[],c:[],l:[]}};['g','c','l'].forEach(k=>{const F=MU_FAMS[k],like=[...F].sort(()=>Math.random()-.5),hi=like.slice(0,2+(Math.random()<.4?1:0)),lo=like.slice(-2);F.forEach(f=>{T[k][f]=Math.round(hi.includes(f)?68+Math.random()*27:lo.includes(f)?8+Math.random()*24:30+Math.random()*38)});

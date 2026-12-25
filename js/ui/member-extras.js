@@ -29,7 +29,7 @@ const _mxCover=V.cover;V.cover=function(){const h=_mxCover.call(V),i=h.indexOf('
 
 // ---- 3. profile outfit follows the latest released single ------------------------------------------
 function profSync(x){if(!x||!x.mainId)return 0;const mn=S.songs[x.mainId];if(!mn)return 0;const tt=new Set((x.tt&&x.tt.members)||(mn.slots||[]).filter(Boolean)),sc=(x.scz&&x.scz.cdz&&x.scz.cdz.mem)||{},any=Object.values(sc).find(v=>v&&v.own&&v.own.p&&v.ok);let n=0;
- const rd=x.relDay??x.day??S.day,oth=[...(x.coup||[]),...((x.types||[]).flatMap(t=>t.songs||[]))].filter(i=>i!=x.mainId&&S.songs[i]);
+ const rd=x.relDay??x.day??S.day,oth=[...(x.coup||[]),...((x.types||[]).flatMap(t=>t.songs||[]))].filter(i=>i!=x.mainId&&S.songs[i]&&!(x.reu||[]).includes(i));
  S.members.forEach(m=>{if(m.profCz&&m.profCz.rid==x.rid)return;if(m.profCz&&(m.profCz.kind=='grad'||m.profCz.kind=='hon'))return;let p=null,kind;if(tt.has(m.id)){p=(typeof hzStrip=='function'?hzStrip(czFor(mn,m.id)):czFor(mn,m.id));kind='title'}else{const v=sc[m.id];if(v&&v.own&&v.ok)p=v.own.p;
   // no Single Costume (Under Girls) of her own: her costume in another song of this single she sings (e.g. an election single's ranking-group song)
   if(!p)for(const i of oth){const o=S.songs[i];if((o.slots||[]).includes(m.id)){try{const q=czFor(o,m.id);if(q){p=typeof hzStrip=='function'?hzStrip(q):q;break}}catch(e){}}}

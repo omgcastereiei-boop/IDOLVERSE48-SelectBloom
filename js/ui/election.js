@@ -117,7 +117,7 @@ const _geRel=doRelease;doRelease=function(){const p=S.pj;const r=_geRel.apply(th
 const _gePlSet=typeof plSetKind=='function'?plSetKind:null;if(_gePlSet)plSetKind=function(k){if(S.pj&&(S.pj.ge||S.pj.geNext)&&k=='album')return toast('This single is tied to a General Election and must stay a single.','err');return _gePlSet.apply(this,arguments)};
 
 // ---- final ranking groups → next single (locked lineups) ----------------------------------------
-const geSong=id=>{const o=S.songs[id];return o&&o.ge?o:null};
+const geSong=id=>{const o=S.songs[id];return o&&o.ge&&!(S.pj&&plReused(S.pj,o))?o:null}; // an old election song put on a new single is an ordinary old song
 function geLineups(e){return e.groups.map((g,gi)=>({gi,name:g.name,ids:e.final.rows.filter(r=>r.gi==gi&&r.rank).sort((a,b)=>a.rank-b.rank).map(r=>r.id)})).filter(L=>L.ids.length)}
 function geSetLine(o,ids,e,L){const n=ids.length;o.fm.size=n;o.fm.nc=1;o.fm.sl=genForm(n,1);const ord=slotOrder(o.fm);ids.forEach((id,k)=>{o.fm.sl[ord[k]].m=id});fmSync(o,true);o.sname=L.name;o.tm=null;o.ge={eid:e.id,gi:L.gi,name:L.name,ed:e.name}}
 function geApplyNext(){const e=geS().list.find(z=>z.st=='done'&&z.next&&!z.next.applied);if(!e)return false;const p=S.pj;if(!p||p.status!='draft'||p.ge||p.geNext)return false;
@@ -323,7 +323,7 @@ const _geProf=profHtml;profHtml=function(m,cand){let h=_geProf.apply(this,argume
 // ---- Single Production banners -------------------------------------------------------------------
 const _geMusic=V.music;V.music=function(){try{geApplyNext()}catch(x){console.error(x)}const h=_geMusic.apply(this,arguments),p=S.pj;let b='';
  if(p&&p.ge){const e=geGet(p.ge);if(e)b=`<div class="c gebanner"><span class="geprb">GENERAL ELECTION SINGLE</span><b>${esc(e.name)}</b><span class="st">Every CD sold becomes a voting token. Voting runs for 2 months from Release Day${p.releaseDay!=null?` (${longDate(p.releaseDay)} – ${longDate(geEnd(p.releaseDay))})`:''}.</span>${p.status=='draft'?'<button class="b s" onclick="goView(\'ge\')">Election settings</button>':''}</div>`}
- if(p&&p.geNext){const e=geGet(p.geNext),G=[p.mainId,...p.coup].map(id=>S.songs[id]).filter(o=>o&&o.ge);if(e)b+=`<div class="c gebanner lock"><span class="geprb">ELECTION LINEUPS</span><b>${esc(e.name)}</b><span class="st">${G.map(o=>`${esc(o.ge.name)} → “${esc(o.title)}” (Center ${esc((get(o.center)||{}).name||'—')})`).join(' · ')}. These members and Centers come from the final results and cannot be changed. Other songs use the normal Senbatsu system.</span></div>`}
+ if(p&&p.geNext){const e=geGet(p.geNext),G=[p.mainId,...p.coup].map(geSong).filter(Boolean);if(e)b+=`<div class="c gebanner lock"><span class="geprb">ELECTION LINEUPS</span><b>${esc(e.name)}</b><span class="st">${G.map(o=>`${esc(o.ge.name)} → “${esc(o.title)}” (Center ${esc((get(o.center)||{}).name||'—')})`).join(' · ')}. These members and Centers come from the final results and cannot be changed. Other songs use the normal Senbatsu system.</span></div>`}
  return b+h};
 
 // ---- navigation, notices, overlay, migration ------------------------------------------------------

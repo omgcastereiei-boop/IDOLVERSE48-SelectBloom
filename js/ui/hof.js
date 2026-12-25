@@ -30,7 +30,7 @@ function hfSongLine(o){if(!o)return[];if(o.fm&&Array.isArray(o.fm.sl)&&o.fm.sl.s
 function hfIndex(){const sp=hfS().sp,R=[],seen=new Set(),G=(S.groups&&S.groups.length?S.groups:[{id:null,name:''}]);
  G.forEach(g=>{const SG=(g.id==null?S.singles:gsCtx(g.id,'singles'))||[],SO=(g.id==null?S.songs:gsCtx(g.id,'songs'))||{};
   SG.forEach(x=>{if(!x||(!sp&&x.sp))return;const ids=[x.mainId,...new Set((x.types||[]).flatMap(t=>t.songs||[]))].filter((v,i,A)=>v&&A.indexOf(v)==i);
-   ids.forEach(sid=>{const o=SO[sid];if(!o)return;const L=hfSongLine(o),main=sid==x.mainId,nc=L.filter(s=>s.c).length,under=!main&&/under/i.test(o.sname||'');
+   ids.forEach(sid=>{const o=SO[sid];if(!o||(x.reu||[]).includes(sid))return;const L=hfSongLine(o),main=sid==x.mainId,nc=L.filter(s=>s.c).length,under=!main&&/under/i.test(o.sname||'');
     L.forEach(s=>{const k=x.rid+'|'+sid+'|'+s.m;if(seen.has(k))return;seen.add(k);
      R.push({gid:g.id,rid:x.rid,num:x.num,sp:!!x.sp,rel:x.title,day:x.relDay??x.day,sid,song:o.title||'',main,under,mid:s.m,c:s.c,nc,pos:s.pos,row:s.row,size:L.length})})})})});
  return R}
