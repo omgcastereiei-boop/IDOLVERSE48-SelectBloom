@@ -1435,3 +1435,12 @@ concert venue list `CC_V`. Concert, ticket, demand, tier, finance and save syste
 * **Unverified** operation or capacity: the venue is listed but cannot be booked.
 * **Unpublished fee**: shown as "Contact Venue"; the game charges a labelled in-game quotation, never ¥0.
 * Checked sources, merged duplicates and everything still missing: `docs/japan-venues-report.md`.
+
+## Domestic Concert Tour
+
+Events › Concerts › **Domestic Tour**. Code: `js/ui/dtour.js` (rules) and `js/ui/dtour-ui.js` (screens).
+
+- A tour stop is a normal concert, so venues, tickets, sales, performance, results and finance reuse the existing engine. `S.tour` keeps only the route, travel, campaigns, goods and the permanent record.
+- Regional demand reads and writes the Regional Fanbase Growth in `S.rs.loc`; awareness and local concert history sit next to it.
+- Every tour posting goes through `finPost`, and a tour's net result equals the sum of its postings.
+- Travel, hotel, campaign and goods prices are in-game estimates. Venue data and price sources come from the Japan venue database.
