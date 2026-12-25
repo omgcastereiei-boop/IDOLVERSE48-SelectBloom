@@ -101,7 +101,7 @@ function sr2Record(m,p,X){const r=srOf(m),cp=r.cp=r.cp||{sel:0,cen:0,firstCen:nu
  try{out=f.apply(this,arguments)}finally{SR2_CX=null;toast=t0}
  try{if(C&&Array.isArray(out))out.forEach(x=>{const X=C.get(x.m.id);if(!X||!X.cps.length)return;const base=x.sitTxt||(WL.posN[x.pos]||'');x.sitTxt=sr2Txt(X,x.sit,base);x.cp=X;sr2Record(x.m,p,X);
    if(X.firstEver&&(x.sit=='cpFirstCenterNoMain'||x.sit=='mainCpFirstCenter'))try{hev(x.m,{t:'first_center',title:X.cen[0]})}catch(e){}
-   const w=wlOf(x.m),L=w.emo[w.emo.length-1];if(L&&L.t=='sen'&&L.title==p.title.trim()){L.sit=x.sit;L.txt=`“${p.title.trim()}”: ${x.sitTxt} — felt ${x.em}.`}});
+   const w=wlOf(x.m),L=w.emo[w.emo.length-1];if(L&&L.t=='sen'&&L.title==String(p.title||'').trim()){L.sit=x.sit;L.txt=`“${String(p.title||'').trim()}”: ${x.sitTxt} — felt ${x.em}.`}});
   if(held&&Array.isArray(out)){const imp=out.filter(x=>!['notSel','trainee','mid','back','front'].includes(x.sit)).map(x=>x.m.name+': '+x.sitTxt);if(imp.length)toast('Senbatsu reactions — '+imp.slice(0,2).join(' · '))}
   // members only in Coupling Songs and not in this group's list (e.g. from another team) get nothing extra: one reaction per member is kept
  }catch(e){console.error(e)}return out}}

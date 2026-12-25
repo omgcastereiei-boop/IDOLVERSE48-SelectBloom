@@ -47,7 +47,7 @@ function plLibBackfill(){(S.singles||[]).forEach(x=>{const T=plTracksX(x);T.forE
 // ---- production calendar milestones (existing calendar, no separate clock) -----------
 const PL_MS=[['w1',0,'Week 1 — Song Production begins'],['w2',7,'Week 2 — Rehearsal begins'],['cos',null,'Costumes manufactured'],['w3',14,'Week 3 — Production begins'],['w4',21,'Week 4 — Final Preparation begins']];
 function plCalSync(){const p=S&&S.pj;if(!p||p.status!='producing'||p.startDay==null||!p.id)return;S.cal=S.cal||[];
- PL_MS.forEach(([k,off,t])=>{if(S.cal.some(e=>e.pid==p.id&&e.type=='prod'&&e.k==k))return;const day=p.startDay+(off==null?CFG.costumeDays:off);S.cal.push({id:'e'+(++S.sid),pid:p.id,type:'prod',k,day,title:`${t} — ${p.title.trim()}`,done:S.day>=day})})}
+ PL_MS.forEach(([k,off,t])=>{if(S.cal.some(e=>e.pid==p.id&&e.type=='prod'&&e.k==k))return;const day=p.startDay+(off==null?CFG.costumeDays:off);S.cal.push({id:'e'+(++S.sid),pid:p.id,type:'prod',k,day,title:`${t} — ${String(p.title||'').trim()}`,done:S.day>=day})})}
 function plCalTick(){(S.cal||[]).forEach(e=>{if(e.type=='prod'&&!e.done&&S.day>=e.day)e.done=true})}
 
 // ---- Release Day: automatic check & release ----------------------------------------

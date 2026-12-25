@@ -56,7 +56,7 @@ const _rpReqs=reqs;reqs=function(p){if(!p)return _rpReqs.apply(this,arguments);p
  plNewSongs(p).forEach(i=>{const o=S.songs[i],D=plCzDone(o),miss=D.filter(x=>!x[1]).length;if(D.length&&miss)r.push(`"${o.title}" (${i==p.mainId?'main song':'coupling song'}): design costumes for ${miss} member(s).`)});return r};
 const _rpReady=readiness;readiness=function(p){const reused=plTracks(p).filter(i=>plReused(p,S.songs[i])).map(i=>S.songs[i].title);return _rpReady.apply(this,arguments).filter(x=>!reused.some(t=>x.startsWith(`Senbatsu of "${t}"`)))};
 const _rpStart=startSingle;startSingle=function(){const p=S.pj;if(p&&p.status=='draft')plTracks(p).forEach(i=>{const o=S.songs[i];if(o&&o.cid==null)o.cid=CZ_COS;if(o&&!o.video)o.video='none'});return _rpStart.apply(this,arguments)};
-const _rpSched=scheduleSingle;scheduleSingle=function(p){const r=_rpSched.apply(this,arguments);if(plAlb(p)){S.cal=(S.cal||[]).filter(e=>!(e.pid==p.id&&e.type=='concert'&&!e.done));(S.cal||[]).forEach(e=>{if(e.pid==p.id&&e.type=='release')e.title='Album Release Day — '+p.title.trim()})}return r};
+const _rpSched=scheduleSingle;scheduleSingle=function(p){const r=_rpSched.apply(this,arguments);if(plAlb(p)){S.cal=(S.cal||[]).filter(e=>!(e.pid==p.id&&e.type=='concert'&&!e.done));(S.cal||[]).forEach(e=>{if(e.pid==p.id&&e.type=='release')e.title='Album Release Day — '+String(p.title||'').trim()})}return r};
 
 // ---- album release --------------------------------------------------------------------------
 function plAlbumRelease(){const p=S.pj;if(!p||p.status!='producing'||!plAlb(p))return;const ids=plTracks(p),reu=new Set(ids.filter(i=>S.songs[i].rel)),nw=ids.filter(i=>!reu.has(i));p.status='released';
@@ -65,7 +65,7 @@ function plAlbumRelease(){const p=S.pj;if(!p||p.status!='producing'||!plAlb(p))r
  const rev=sales*250,fans=Math.round(sales*.15);earn(rev,'Album sales: '+p.title);S.fans+=fans;const rl=[];
  nw.forEach(i=>{const o=S.songs[i];rl.push(...grantRep(o,2+sales/3000));o.rel='Album: '+p.title;o.relDay=S.day});
  const covers={};p.types.forEach(t=>{covers[t.name]=JSON.parse(JSON.stringify(S.cov[t.name]));delete S.cov[t.name]});covers['Album Cover']=covers['Album Cover']||covers[p.types[0].name];
- const r={id:'a'+(++S.sid),kind:'album',title:p.title.trim(),num:p.num,pid:p.id,concept:S.songs[p.mainId].concept,tracks:ids.slice(),mainId:p.mainId,types:JSON.parse(JSON.stringify(p.types)),trk:ids.map((i,k)=>({id:i,pos:k+1,reused:reu.has(i),types:p.types.filter(t=>t.songs.includes(i)).map(t=>t.name)})),covers,cost:p.paid,sales,rev,fans,day:S.day,relDay:S.day,ann:p.ann||null,repLog:rl};
+ const r={id:'a'+(++S.sid),kind:'album',title:String(p.title||'').trim(),num:p.num,pid:p.id,concept:S.songs[p.mainId].concept,tracks:ids.slice(),mainId:p.mainId,types:JSON.parse(JSON.stringify(p.types)),trk:ids.map((i,k)=>({id:i,pos:k+1,reused:reu.has(i),types:p.types.filter(t=>t.songs.includes(i)).map(t=>t.name)})),covers,cost:p.paid,sales,rev,fans,day:S.day,relDay:S.day,ann:p.ann||null,repLog:rl};
  S.albums=S.albums||[];S.albums.push(r);recordHistAlbum(r,nw);
  const X={rid:r.id,num:r.num,title:'Album: '+r.title,mainId:r.mainId,types:r.types,relDay:S.day};nw.forEach(i=>{const o=S.songs[i];plStamp(o,X,ids.indexOf(i)+1);if(o.lib)o.lib.kind='album'});
  reu.forEach(i=>{const o=S.songs[i];o.albums=(o.albums||[]).filter(a=>a.id!=r.id);o.albums.push({id:r.id,title:r.title,pos:ids.indexOf(i)+1,types:r.trk.find(t=>t.id==i).types,day:S.day})});
@@ -77,7 +77,7 @@ const _rpRelease=doRelease;doRelease=function(){const p=S.pj;if(p&&p.status=='pr
 // Albums are released through the same pipeline as singles (sales, chart, MV, Handshake Event, Roadshow,
 // profile costumes, Senbatsu history). The release is stored in S.singles with kind:'album' and mirrored
 // in S.albums (same id, sx:1) for the album views. Album numbers stay separate from single numbers.
-function plAlbumRelease2(){const p=S.pj;const ids=plTracks(p),reu=ids.filter(i=>S.songs[i]&&S.songs[i].rel),nw=ids.filter(i=>!reu.includes(i)),title=p.title.trim(),anum=p.num;
+function plAlbumRelease2(){const p=S.pj;const ids=plTracks(p),reu=ids.filter(i=>S.songs[i]&&S.songs[i].rel),nw=ids.filter(i=>!reu.includes(i)),title=String(p.title||'').trim(),anum=p.num;
  const keep=reu.map(i=>{const o=S.songs[i];return[i,{rel:o.rel,relDay:o.relDay,videoPub:o.videoPub,lib:o.lib}]});
  const n=S.singles.length;const r=_rpRelease.apply(this,arguments);const x=S.singles[n];if(!x||S.singles.length<=n)return r;
  try{keep.forEach(([i,k])=>{const o=S.songs[i];Object.assign(o,k);if(k.videoPub===undefined)delete o.videoPub});
@@ -171,7 +171,7 @@ V.music=function(){if(ui.cvCtx){ui.cvCtx=null;ui.cd=null}if(!S.pj)newPj();plMigr
  const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}" ${x==v?'selected':''}>${esc(x)}</option>`).join(''),tag=(id)=>`<span class="tag ${id==p.mainId?'tmain':'tcoup'}">${PL_ROLE(p,id)}</span>`;
  const sum=o=>{const L=o.slots.filter(x=>x).map(get).filter(Boolean);return`<div class="row lnp">${L.map(m=>`<span class="lpi">${ptc(m,34)}${(o.centers||[]).includes(m.id)?'<b class="ctrs">★</b>':''}</span>`).join('')||'<span class="st">No members yet</span>'}</div><div class="st"><b>${esc(o.sname||'Senbatsu')}</b> · ${L.length}/${o.fm.size} members · rows ${rowsOf(o.fm.sl).join('-')} (front first) · Center: ${(o.centers||[]).map(i=>get(i)?.name).filter(Boolean).map(esc).join(', ')||'none'} · ${o.fm.saved&&!fmCheck(o).length?'✔ saved':'⚠ not saved'}</div>`};
  const okSen=o=>plReused(p,o)||(o.fm.saved&&!fmCheck(o).length),okCz=o=>plReused(p,o)||(()=>{const D=plCzDone(o);return D.length>0&&D.every(x=>x[1])})();
- const done=[!!p.title.trim(),all.every(i=>S.songs[i].title.trim()&&GENRES.includes(S.songs[i].genre)&&CONCEPTS.includes(S.songs[i].concept)&&okSen(S.songs[i])),all.every(i=>okCz(S.songs[i])),plMvDone(p,all),plSaleDone(p),p.types.every(t=>S.cov[t.name]&&S.cov[t.name].status=='confirmed')&&plLimCovDone(p),lk];
+ const done=[!!String(p.title||'').trim(),all.every(i=>String(S.songs[i].title||"").trim()&&GENRES.includes(S.songs[i].genre)&&CONCEPTS.includes(S.songs[i].concept)&&okSen(S.songs[i])),all.every(i=>okCz(S.songs[i])),plMvDone(p,all),plSaleDone(p),p.types.every(t=>S.cov[t.name]&&S.cov[t.name].status=='confirmed')&&plLimCovDone(p),lk];
  const bar=`<div class="msteps" role="tablist">${MSTEPS2.map(([n,j],i)=>`<button role="tab" aria-selected="${st==i+1}" class="${st==i+1?'on':''} ${done[i]?'dn':''}" onclick="mStep(${i+1})"><b>${done[i]?'✔':i+1}</b><span>${n}<small>${j}</small></span></button>`).join('')}<button class="all ${st==0?'on':''}" onclick="mStep(0)"><b>☰</b><span>All steps<small>一覧</small></span></button></div>`;
  const navb=st?`<div class="mnav">${st>1?`<button class="b" onclick="mStep(${st-1})">◀ ${MSTEPS2[st-2][0]}</button>`:'<span></span>'}${st<MSTEPS2.length?`<button class="b p" onclick="mStep(${st+1})">${MSTEPS2[st][0]} ▶</button>`:''}</div>`:'';
  // 1 · release information

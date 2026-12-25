@@ -164,7 +164,7 @@ function wlRecord(m,pos,key,title,day){const r=srOf(m);if(r.keys.includes(key))r
  if(pos=='none'){r.none++;r.consNone++;r.cons=0}else{r.sel++;r[pos=='center'?'cen':pos]++;if(pos=='center'){r.lastCen={day,title};if(r.firstCen==null)r.firstCen={day,title}}if(r.firstSen==null)r.firstSen={day,title};r.cons++;r.consNone=0;r.bestCons=Math.max(r.bestCons,r.cons)}
  r.prev=pos;r.log.push({day,title,pos,key});if(r.log.length>30)r.log.shift();return true}
 function wlReact(p){if(!p||!p.id||!p.ann)return[];S.wlAnn=S.wlAnn||[];if(S.wlAnn.includes(p.id))return[];S.wlAnn.push(p.id);if(S.wlAnn.length>200)S.wlAnn.shift();
- const M=wlPositions(p);if(!M)return[];const title=p.title.trim(),out=[];
+ const M=wlPositions(p);if(!M)return[];const title=String(p.title||'').trim(),out=[];
  // a single whose lineups come from the General Election: members already reacted at the ceremony,
  // so only the Senbatsu record is updated (no second mood / emotional effect)
  if(p.geNext){M.forEach((pos,id)=>{const m=get(id);if(m)wlRecord(m,pos,p.id,title,S.day)});return[]}

@@ -15,7 +15,7 @@
 function relMoveTo(v){const p=S.pj;if(!p||p.status!='producing'||p.releaseDay==null)return;const d=dateDay(new Date(v+'T00:00:00'));if(!Number.isFinite(d))return render();
  if(d<=S.day){toast(`Choose a day after today (${jd(S.day)}).`,'err');return render()}if(d==p.releaseDay)return;
  const go=()=>{const old=p.releaseDay,dd=d-old;p.releaseDay=d;(S.cal||[]).forEach(e=>{if(e.pid==p.id&&!e.done&&(e.type=='release'||e.type=='concert')){e.day=d;if(e.day2!=null)e.day2+=dd}});
-  try{if(hsLegacy(p))scheduleHS({base:p.releaseDay,members:singleMembersP(p),title:p.title.trim(),pid:p.id});else if(hsOn(p))hsSched2(p,null)}catch(e){console.error(e)}
+  try{if(hsLegacy(p))scheduleHS({base:p.releaseDay,members:singleMembersP(p),title:String(p.title||'').trim(),pid:p.id});else if(hsOn(p))hsSched2(p,null)}catch(e){console.error(e)}
   if(S.prod)S.prod.left=Math.max(0,d-S.day);ui.mod=null;toast(`Release date set to ${jd(d)}. Completed work is kept.`);render()};
  let C=[];try{C=typeof seRelConf=='function'?seRelConf(p,d):[]}catch(e){}
  if(C.length)ask(`Members are busy on ${jd(d)}:\n${C.slice(0,6).join('\n')}\nMove the release there anyway?`,go,'Move release');else go()}
