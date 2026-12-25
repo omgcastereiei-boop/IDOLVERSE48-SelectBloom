@@ -2538,6 +2538,12 @@ img.ptth{pointer-events:none;user-select:none}
 .jmpbtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){.hdb{gap:4px}.hdb .b{padding-left:9px;padding-right:9px;min-width:40px}.hd .logo{min-width:0;flex:1 1 0;overflow:hidden}.hd .logo .lg1{font-size:clamp(12px,3.9vw,19px)}}
 @media(max-width:380px){.hd .logo .lg1{font-size:3.2vw}}
+/* Japan venue database */
+.jvq{width:100%;box-sizing:border-box;margin-bottom:8px}.jvfil{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}.jvfil label{display:flex;flex-direction:column;gap:3px;min-width:0}.jvfil select{width:100%;min-width:0;max-width:100%}
+.jvbar{scroll-margin-top:70px}.jvja{font-size:.85em;opacity:.8;flex-basis:100%;overflow-wrap:anywhere}.jvst.A{background:#d9f2e3}.jvst.N{background:#e6e6ee}.jvst.R,.jvst.T{background:#ffe3a8}.jvst.P{background:#f3c9c9}.ccsrc.quo{background:#e9ddff}
+.ccv.jvoff .cvart{filter:grayscale(1)}.jvact{margin-top:8px}.jvpg{justify-content:center;align-items:center;margin:12px 0;gap:14px}.jvtab td:first-child{white-space:normal;min-width:96px;opacity:.8}.jvtab td{overflow-wrap:anywhere;vertical-align:top}.jvtab a{color:inherit;text-decoration:underline}.jvh{overflow-wrap:anywhere}.jvcmp th{text-align:left;min-width:84px}.jvcmp td{min-width:120px;vertical-align:top}
+@media(max-width:480px){.jvfil{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#toast{width:max-content;border-radius:22px;box-sizing:border-box}}
 
 </style>
 </head><body>
@@ -20537,14 +20543,14 @@ CC_TYPE.rh='Request Hour';
 {const f=ccTypeF;ccTypeF=function(C){return C&&C.type=='rh'?1.12:f.apply(this,arguments)}}
 const rhOfC=C=>C&&C.rh?rhGet(C.rh):null;
 const RH_SLOTS={1:[[0,'e']],2:[[0,'e'],[1,'e']],3:[[0,'e'],[1,'e'],[2,'e']],4:[[0,'e'],[1,'a'],[1,'e'],[2,'e']],5:[[0,'e'],[1,'a'],[1,'e'],[2,'a'],[2,'e']]};
-function rhVenue(){const L=Object.values(CC_V||{});const pick=c=>L.filter(v=>v.cat==c).sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0))[0];return pick('arena')||pick('lhall')||pick('dome')||L[0]||null}
+function rhVenue(day){const L=Object.values(CC_V||{}).filter(v=>typeof jvSel!='function'||jvSel(v,day));const pick=c=>L.filter(v=>v.cat==c).sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0))[0];return pick('arena')||pick('lhall')||pick('dome')||L[0]||null}
 // a current member for an empty original place: Revival performer → original team → popularity
 function rhFill(C,it,M){const used=new Set(it.pos.map(z=>z.m).filter(x=>x!=null)),P=new Set(C.parts),ok=id=>{const m=get(id);return m&&P.has(id)&&m.status!='graduated'&&!used.has(id)};
  const rev=[];try{rhRevivals(it.gid+':'+it.song).forEach(R=>R.mem.forEach(id=>rev.push(id)))}catch(e){}
  const team=M&&M.team?S.members.filter(m=>m.tid==M.team).map(m=>m.id):[],grp=S.members.filter(m=>(m.group==it.gid||(typeof gsGid=='function'&&gsGid(m)==it.gid))).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id);
  const Q=[...rev,...team,...grp].filter((id,i,a)=>a.indexOf(id)==i);
  it.pos.forEach(z=>{if(z.m!=null)return;const id=Q.find(ok);if(id==null)return;z.m=id;z.rf=1;used.add(id)})}
-function rhMakeConcert(E){if(!E||E.cc||!E.rank||!E.rank.length)return null;const X=ccS(),id='cc'+(++X.seq),V=rhVenue(),G=rhGroups(E),gids=new Set(G.map(g=>g.id));
+function rhMakeConcert(E){if(!E||E.cc||!E.rank||!E.rank.length)return null;const X=ccS(),id='cc'+(++X.seq),V=rhVenue(Math.max(E.date,S.day+21)),G=rhGroups(E),gids=new Set(G.map(g=>g.id));
  const C={id,name:E.name,type:'rh',host:E.gid,anni:null,grad:[],vid:V?V.id:null,vcfg:'seat',start:Math.max(E.date,S.day+21),pf:[],parts:[],sets:{},snap:{},status:'plan',created:S.day,log:[],rh:E.id};
  C.parts=S.members.filter(m=>m.status!='graduated'&&(isAct(m)||m.status=='trainee')&&gids.has(typeof gsGid=='function'?gsGid(m):m.group)).map(m=>m.id);
  const PR=rhPerfRanks(E.rank.length,E.nperf);
@@ -21547,7 +21553,7 @@ function geCcCardHtml(e){const fix=e.st!='setup',C=geCcOf(e),V=geCcVen(C),on=geC
  const L=(typeof CC_V!='undefined'?CC_V:[]).slice().sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0));let rent='';try{if(C&&V)rent=yen(ccCost(C).rent.total)}catch(x){}
  return`<div class="c geccc"><div class="row"><span class="geprb">CONCERT</span><b>${g2T('Pre-ceremony Concert','คอนเสิร์ตก่อนประกาศผล')}</b></div>
  <div class="row"><label class="plnm"><input type="radio" name="gecc${e.id}" ${on?'checked':''} ${dis} onchange="geCcTog(1)"> ${g2T('Hold a concert','จัดคอนเสิร์ต')}</label><label class="plnm"><input type="radio" name="gecc${e.id}" ${on?'':'checked'} ${dis} onchange="geCcTog(0)"> ${g2T('No concert','ไม่จัด')}</label></div>
- ${on?(C?`<label class="st">${g2T('Venue (the ceremony is held here too)','สถานที่ (ใช้จัดงานประกาศผลด้วย)')} <select ${C.status!='plan'?'disabled':''} onchange="geCcVenueSet(this.value)"><option value="">${g2T('Choose…','เลือก…')}</option>${L.map(v=>`<option value="${v.id}" ${v.id==C.vid?'selected':''}>${esc(v.n)} · ${(v.cap.seat||v.cap.stand||0).toLocaleString()} · ${esc(CC_CAT[v.cat]||'')}</option>`).join('')}</select></label>
+ ${on?(C?`<label class="st">${g2T('Venue (the ceremony is held here too)','สถานที่ (ใช้จัดงานประกาศผลด้วย)')} <select ${C.status!='plan'?'disabled':''} onchange="geCcVenueSet(this.value)"><option value="">${g2T('Choose…','เลือก…')}</option>${typeof jvGeOpts=='function'?jvGeOpts(C):L.map(v=>`<option value="${v.id}" ${v.id==C.vid?'selected':''}>${esc(v.n)} · ${(v.cap.seat||v.cap.stand||0).toLocaleString()} · ${esc(CC_CAT[v.cat]||'')}</option>`).join('')}</select></label>
   <p class="st">${jd(C.start)} · ${g2T('one Afternoon Performance, then the ceremony','รอบบ่ายรอบเดียว แล้วต่อด้วยงานประกาศผล')}${V?` · ${(ccCap(C)||0).toLocaleString()} ${g2T('seats','ที่นั่ง')}${rent?` · ${g2T('venue rental','ค่าเช่าสถานที่')} ${rent}`:''}`:''}</p>
   ${!V?`<p class="st thwarn">${g2T('Choose the venue before production starts.','เลือกสถานที่ก่อนเริ่มผลิต')}</p>`:''}
   <p class="st">${C.status=='plan'?g2T('Confirmed automatically when the election single goes into production (the venue rental is paid then). Members, setlist and tickets can be planned in Concert — the setlist can wait until the show.','ยืนยันอัตโนมัติเมื่อเริ่มผลิตซิงเกิลเลือกตั้ง (จ่ายค่าเช่าตอนนั้น) วางเมมเบอร์ เซ็ตลิสต์ และบัตรได้ที่หน้าคอนเสิร์ต เซ็ตลิสต์ทำทีหลังได้'):g2T('Confirmed with the election single. The setlist can still be edited until the show.','ยืนยันพร้อมซิงเกิลเลือกตั้งแล้ว แก้เซ็ตลิสต์ได้จนถึงวันแสดง')} ${typeof ccBadge=='function'?ccBadge(C):''}</p>
@@ -39969,6 +39975,694 @@ function jmpView(i){const x=ui.jmpR&&ui.jmpR.mods[i];if(!x)return;ui.modNext={t:
 // the Community pop-up does not cover the progress screen or the summary (new posts stay marked in Community)
 if(typeof nvCmPop=='function'){const f=nvCmPop;nvCmPop=function(){if(JMP||(ui.mod&&ui.mod.jmp))return;return f.apply(this,arguments)}}
 {const f=jmpGo;jmpGo=function(){try{nvCmPopClose()}catch(e){}return f.apply(this,arguments)}}
+
+</script>
+<script>
+// =====================================================================================
+// JAPAN VENUE DATABASE — data (generated; checked 25 December 2026). Real venues of all 47 prefectures.
+// Row: [id, English name, Japanese name, prefecture, city, category, standing, seated, operating evidence (1) or not (0), extras]
+// extras: ap approximate capacity · df the sources differ [low, high] · cn capacity note · k capacity source (l listing, b tour brief, x differ)
+//   sn why the status is unverified · cl closure [from, to (0 = unknown / never), r renovation · t temporary · p permanent, note] · cs closure source
+//   fac parent facility · url official website · tj ticket-listing page · ev evidence (t dated events, o official site, p promoter schedule)
+//   fee published fee [weekday, weekend, setup weekday, setup weekend], fn fee note [en, th], fs fee source
+// 0 capacity = not verified. A missing fee = the venue publishes none we could verify (never ¥0).
+// =====================================================================================
+const JV_CHECK='2026-12-25';
+const JV_PREF=["Hokkaido", "Aomori", "Iwate", "Miyagi", "Akita", "Yamagata", "Fukushima", "Tokyo", "Kanagawa", "Chiba", "Saitama", "Ibaraki", "Tochigi", "Gunma", "Niigata", "Toyama", "Ishikawa", "Fukui", "Yamanashi", "Nagano", "Gifu", "Shizuoka", "Aichi", "Osaka", "Kyoto", "Hyogo", "Nara", "Shiga", "Wakayama", "Mie", "Hiroshima", "Okayama", "Tottori", "Shimane", "Yamaguchi", "Kagawa", "Tokushima", "Ehime", "Kochi", "Fukuoka", "Saga", "Nagasaki", "Kumamoto", "Oita", "Miyazaki", "Kagoshima", "Okinawa"];
+const JV_VC=["Dome", "Stadium", "Arena", "Convention Center", "Exhibition Hall", "Concert Hall", "Cultural Hall", "Theater", "Live Hall", "Live House", "Outdoor Event Venue", "Multipurpose Event Hall"];
+const JV_NOTE=[["Renovation closure planned from September 2028 to around June 2030.","มีแผนปิดปรับปรุงกันยายน 2028 ถึงราวมิถุนายน 2030"],["No dated 2026–2027 event or current official information was found.","ไม่พบงานที่ระบุวันในปี 2026–2027 หรือข้อมูลทางการล่าสุด"],["Open until 25 December 2028, then closes.","เปิดถึง 25 ธันวาคม 2028 แล้วจะปิด"],["Closure planned in fiscal 2027; dates not verified.","มีแผนปิดในปีงบประมาณ 2027 ยังไม่ยืนยันช่วงวันที่"],["Closes from 4 January 2027 for the Bunkamura renovation; reopening planned in 2030 (exact date not verified).","ปิดตั้งแต่ 4 มกราคม 2027 เพื่อปรับปรุง Bunkamura มีแผนเปิดในปี 2030 (ยังไม่ยืนยันวันแน่นอน)"],["Standing layout; the seated figure is not verified.","แบบยืน ตัวเลขแบบนั่งยังไม่ยืนยัน"],["Closed on 30 September 2026.","ปิดกิจการเมื่อ 30 กันยายน 2026"],["Closed at the end of March 2026; rebuilding plan on hold.","ปิดเมื่อสิ้นเดือนมีนาคม 2026 แผนสร้างใหม่ถูกพักไว้"],["Closed for major renovation until around the end of March 2027.","ปิดปรับปรุงใหญ่ถึงราวสิ้นเดือนมีนาคม 2027"],["Closed in March 2020.","ปิดเมื่อมีนาคม 2020"],["Closed for major renovation since 1 April 2026; reopening date not verified.","ปิดปรับปรุงใหญ่ตั้งแต่ 1 เมษายน 2026 ยังไม่ยืนยันวันเปิด"],["The ticket listing is for another hall of the same name (VJ-2).","ข้อมูลที่พบเป็นของอีกฮอลล์ชื่อเดียวกัน (VJ-2)"],["Main Hall closed from 17 November 2025 for about two years.","ฮอลล์ใหญ่ปิดตั้งแต่ 17 พฤศจิกายน 2025 ราวสองปี"],["Works notice on the official site; dates not verified.","เว็บทางการมีประกาศงานปรับปรุง ยังไม่ยืนยันช่วงวันที่"],["The listing (70 people) does not match a concert hall.","ข้อมูลที่พบ (70 คน) ไม่ตรงกับฮอลล์คอนเสิร์ต"],["Renovation closure notice on the official site; dates not verified.","เว็บทางการมีประกาศปิดปรับปรุง ยังไม่ยืนยันช่วงวันที่"],["Renovation notice on the official site; dates not verified.","เว็บทางการมีประกาศปรับปรุง ยังไม่ยืนยันช่วงวันที่"],["Closed for renovation; partial reopening planned for January 2028.","ปิดปรับปรุง มีแผนเปิดบางส่วนในเดือนมกราคม 2028"],["Closed for renovation until 31 March 2027.","ปิดปรับปรุงถึง 31 มีนาคม 2027"],["1st Arena, fixed-seat figure of the listing.","อารีน่า 1 ใช้ตัวเลขที่นั่งตามแหล่งข้อมูล"],["Closed on 31 October 2024.","ปิดกิจการเมื่อ 31 ตุลาคม 2024"],["Closed for major renovation; reopening planned from March 2028.","ปิดปรับปรุงใหญ่ มีแผนเปิดตั้งแต่มีนาคม 2028"],["Closed; replaced by Wakayamajo Hall (opened October 2021).","ปิดแล้ว แทนที่ด้วย Wakayamajo Hall (เปิดตุลาคม 2021)"],["Closed for major renovation since 1 June 2026; reopening date not verified.","ปิดปรับปรุงใหญ่ตั้งแต่ 1 มิถุนายน 2026 ยังไม่ยืนยันวันเปิด"],["Fixed seats 5,024; up to 10,578 with floor seating.","ที่นั่งถาวร 5,024 สูงสุด 10,578 เมื่อเสริมที่นั่งพื้น"],["Out of use since fiscal 2015.","หยุดใช้งานตั้งแต่ปีงบประมาณ 2015"],["Closed for works, expected until around February 2028 (start date not verified).","ปิดปรับปรุง คาดว่าถึงราวกุมภาพันธ์ 2028 (ยังไม่ยืนยันวันเริ่มปิด)"],["Figure of the largest hall (listing).","ตัวเลขของฮอลล์ใหญ่ที่สุด"],["Closed; the site is now OITA PORT HALL (opened September 2026). Exact closing date not verified.","ปิดแล้ว ที่เดิมกลายเป็น OITA PORT HALL (เปิดกันยายน 2026) ยังไม่ยืนยันวันปิดแน่นอน"],["Closed for ceiling works; the operator plans to reopen in January 2028 (start date not verified).","ปิดปรับปรุงเพดาน ผู้ดูแลมีแผนเปิดในมกราคม 2028 (ยังไม่ยืนยันวันเริ่มปิด)"],["No longer in use; replaced by the Naha Cultural Arts Theater NAHArt.","เลิกใช้แล้ว แทนที่ด้วยโรงละคร NAHArt"],["Hall renovation closure notice on the official site; dates not verified.","เว็บทางการมีประกาศปิดปรับปรุงฮอลล์ ยังไม่ยืนยันช่วงวันที่"],["Closed since April 2025; no reopening date.","ปิดตั้งแต่เมษายน 2025 ยังไม่มีกำหนดเปิด"]];
+const JV_ROWS=[
+["jp000","Sapporo Dome / Daiwa House PREMIST DOME","大和ハウス プレミストドーム",0,"Sapporo",0,0,53000,1,{ap:1,url:"https://www.sapporo-dome.co.jp/",tj:2017,ev:"t",k:"l"}],
+["jp001","Makomanai Sekisui Heim Ice Arena","真駒内セキスイハイムアイスアリーナ",0,"Sapporo",2,0,10770,1,{ap:1,url:"http://www.makomanai.com/icearena/",tj:2016,ev:"t",k:"l"}],
+["jp002","Hokkaido Prefectural Sports Center (Hokkai Kitayell)","北海きたえーる",0,"Sapporo",2,0,10000,1,{ap:1,url:"http://www.kitayell.jp/",tj:2290,ev:"t",k:"l"}],
+["zsap","Zepp Sapporo","Zepp札幌",0,"Sapporo",8,2009,0,1,{url:"https://www.zepp.co.jp/hall/sapporo/",tj:2021,ev:"t",k:"l"}],
+["jp004","Sapporo Cultural Arts Theater hitaru","札幌文化芸術劇場 hitaru",0,"Sapporo",7,0,2320,1,{fac:"Sapporo Community Plaza",url:"https://www.sapporo-community-plaza.jp/",tj:9233,ev:"t",k:"l"}],
+["jp005","Sapporo Concert Hall Kitara","札幌コンサートホール Kitara",0,"Sapporo",5,0,2008,1,{cl:["2028-09-11","2030-06-30","r",0],cs:"https://www.city.sapporo.jp/s380/204510.html",tj:14808,ev:"t",k:"l"}],
+["jp007","Sapporo Factory Hall","サッポロファクトリーホール",0,"Sapporo",11,0,1000,1,{url:"https://sapporofactory.jp/hall/",tj:2052,ev:"t",k:"l"}],
+["jp008","PENNY LANE 24","ペニーレーン24",0,"Sapporo",9,500,0,1,{ap:1,url:"http://www.pl24.jp/index.html",tj:2059,ev:"t",k:"l"}],
+["jp009","cube garden","キューブガーデン",0,"Sapporo",9,350,0,1,{ap:1,url:"https://www.cube-garden.com/pc/",tj:2057,ev:"t",k:"l"}],
+["jp010","Sound Lab mole","SOUND LAB mole",0,"Sapporo",9,250,0,0,{ap:1,df:[250,450],sn:1,url:"https://mole-sapporo.jp/",tj:2053,k:"x"}],
+["jp011","BESSIE HALL","ベッシーホール",0,"Sapporo",9,200,0,1,{ap:1,df:[200,250],url:"https://bessiehall.jp/",tj:2063,ev:"t",k:"x"}],
+["jp012","KRAPS HALL","クラップスホール",0,"Sapporo",9,200,0,0,{ap:1,df:[200,300],sn:1,url:"https://www.kraps.jp/",tj:2094,k:"x"}],
+["jp013","SPiCE","",0,"Sapporo",9,200,0,1,{ap:1,url:"https://spice-sapporo.jp/",ev:"o",k:"b"}],
+["jp014","Asahikawa Civic Cultural Hall","旭川市民文化会館",0,"Asahikawa",6,0,1546,1,{url:"https://www1.city.asahikawa.hokkaido.jp/files/bunkashinko/siminbunka/",tj:2046,ev:"t",k:"l"}],
+["jp015","CASINO DRIVE","カジノドライブ",0,"Asahikawa",9,250,0,1,{ap:1,url:"https://www.drive-tribe.net/",tj:2080,ev:"t",k:"l"}],
+["jp016","Hakodate Arena","函館サーモン・まるなまアリーナ",0,"Hakodate",2,0,5000,1,{ap:1,url:"https://www.zaidan-hakodate.com/arena/index.html",tj:2158,ev:"t",k:"l"}],
+["jp017","Hakodate Civic Hall","函館市民会館",0,"Hakodate",6,0,0,1,{url:"https://www.zaidan-hakodate.com/kaikan/",ev:"p"}],
+["jp018","Otaru Goldstone","小樽GOLDSTONE",0,"Otaru",9,300,0,1,{ap:1,df:[300,500],url:"https://www.goldstone.co.jp/",tj:2070,ev:"t",k:"x"}],
+["jp019","Obihiro Civic Cultural Hall","帯広市民文化ホール",0,"Obihiro",6,0,1546,1,{url:"https://obihiro-foundation.jp/shisetsu/bunkahall",tj:2344,ev:"t",k:"l"}],
+["jp020","Kushiro Civic Cultural Hall","釧路市民文化会館",0,"Kushiro",6,0,1524,1,{url:"https://www.kushiro-bunka.or.jp/hall/",tj:2286,ev:"p",k:"l"}],
+["jp021","Tomakomai Civic Cultural Hall","苫小牧市民文化ホール",0,"Tomakomai",6,0,0,1,{url:"https://www.tomakomai-hall.jp/",tj:16411,ev:"t"}],
+["jp022","Link Station Hall Aomori","リンクステーションホール青森",1,"Aomori",6,0,2031,1,{url:"https://www.aobun-sogei.com/facility/linkstationhall/",tj:571,ev:"t",k:"l"}],
+["jp023","Aomori Quarter","青森Quarter",1,"Aomori",9,350,0,1,{ap:1,url:"https://www.aomoriquarter.com/",tj:580,ev:"t",k:"l"}],
+["jp024","Aomori Civic Hall","青森市民ホール",1,"Aomori",6,0,989,1,{url:"https://aobunkanko.com/facility/shiminhall/",tj:577,ev:"t",k:"l"}],
+["jp025","Hirosaki Civic Hall","弘前市民会館",1,"Hirosaki",6,0,1343,1,{url:"https://www.hirosaki-kaikan.jp/",tj:594,ev:"t",k:"l"}],
+["jp026","Hirosaki KEEP THE BEAT","弘前KEEP THE BEAT",1,"Hirosaki",9,0,0,1,{url:"https://keepthebeat.jp/",tj:10896,ev:"t"}],
+["jp027","Hachinohe City Public Hall","八戸市公会堂",1,"Hachinohe",6,0,0,1,{url:"https://hachi-kokaido.com/",ev:"p"}],
+["jp028","Hachinohe ROXX","八戸ROXX",1,"Hachinohe",9,200,0,1,{ap:1,url:"https://www.roxx.jp/",tj:582,ev:"t",k:"b"}],
+["jp029","Morioka Civic Cultural Hall","盛岡市民文化ホール",2,"Morioka",6,0,1510,1,{url:"https://www.mfca.jp/shiminbunka/",tj:13098,ev:"t",k:"b"}],
+["jp030","Morioka CLUB CHANGE WAVE","盛岡CLUB CHANGE WAVE",2,"Morioka",9,350,0,1,{ap:1,url:"https://clubchange.com/?id=wave",tj:3113,ev:"t",k:"l"}],
+["jp031","Morioka Club Change","盛岡Club Change",2,"Morioka",9,150,0,1,{ap:1,df:[150,200],url:"https://clubchange.com/",tj:3127,ev:"t",k:"x"}],
+["jp032","Kitakami Sakura Hall","北上さくらホール feat.ツガワ",2,"Kitakami",6,0,1406,1,{url:"https://www.sakurahall.jp/",tj:3032,ev:"t",k:"l"}],
+["jp033","Ichinoseki Cultural Center","SWS東日本シビックホール一関",2,"Ichinoseki",6,0,1205,1,{url:"https://ichi-bun.com/",tj:3035,ev:"t",k:"l"}],
+["jp034","Oshu City Cultural Center Z Hall","奥州市文化会館 Zホール",2,"Oshu",6,0,1500,1,{url:"https://www.oshu-bunka.or.jp/zhall/",tj:3064,ev:"t",k:"l"}],
+["jp035","Sekisui Heim Super Arena","セキスイハイムスーパーアリーナ",3,"Rifu",2,0,7051,1,{ap:1,url:"https://www.mspf.jp/grande21/index.php?action=sisetu_shoukai_arena",tj:4381,ev:"t",k:"l"}],
+["jp036","Sendai Sun Plaza Hall","仙台サンプラザホール",3,"Sendai",5,0,2054,1,{df:[2054,2710],url:"https://www.sendai-sunplaza.com/hall/",tj:4407,ev:"t",k:"x"}],
+["jp037","Tokyo Electron Hall Miyagi","東京エレクトロンホール宮城",3,"Sendai",6,0,1590,1,{cl:["2028-12-26",0,"p",2],cs:"https://www.pref.miyagi.jp/soshiki/syoubun/kenminkaikan-closure.html",url:"https://miyagi-hall.jp/",tj:4211,ev:"t",k:"l"}],
+["jp038","Sendai GIGS","仙台GIGS",3,"Sendai",8,1500,0,1,{url:"https://www.sendaigigs.com/",tj:4318,ev:"t",k:"l"}],
+["jp039","SENDAI PIT","仙台PIT",3,"Sendai",8,1200,0,1,{url:"https://sendai-pit.team-smile.org/",tj:4351,ev:"t",k:"l"}],
+["jp040","Rensa","",3,"Sendai",9,700,0,1,{ap:1,url:"https://www.rensa.jp/",tj:4215,ev:"t",k:"l"}],
+["jp041","Sendai darwin","仙台darwin",3,"Sendai",9,367,0,1,{ap:1,url:"https://www.darwin-sendai.com/",tj:4391,ev:"t",k:"l"}],
+["jp042","MACANA","",3,"Sendai",9,250,0,1,{ap:1,url:"https://www.macana.net/",tj:4397,ev:"t",k:"l"}],
+["jp043","enn 2nd","",3,"Sendai",9,250,0,1,{ap:1,fac:"LIVE HOUSE enn",url:"http://livehouseenn.com/index.html",tj:11555,ev:"t",k:"l"}],
+["jp044","enn 3rd","",3,"Sendai",9,100,0,1,{ap:1,df:[100,200],fac:"LIVE HOUSE enn",url:"http://livehouseenn.com/",tj:11656,ev:"t",k:"x"}],
+["jp045","Ishinomaki Blue Resistance","石巻BLUE RESISTANCE",3,"Ishinomaki",9,200,0,1,{ap:1,url:"https://blueresistance.com/",tj:4388,ev:"t",k:"l"}],
+["jp046","Kesennuma Civic Hall","気仙沼市民会館",3,"Kesennuma",6,0,1057,1,{url:"https://www.kesennuma.miyagi.jp/edu/s168/010/020/030/070/1211867102255.html",tj:4225,ev:"p",k:"l"}],
+["jp047","Shiroishi Civic Cultural Center","白石市文化体育活動センター",3,"Shiroishi",6,0,610,1,{url:"https://www.shiro-f.jp/whitecube/",tj:4411,ev:"t",k:"l"}],
+["jp048","Akita Arts Theatre Mille Has","あきた芸術劇場ミルハス",4,"Akita",6,0,2007,1,{tj:12079,ev:"t",k:"b"}],
+["jp049","Akita Club SWINDLE","秋田Club SWINDLE",4,"Akita",9,350,0,1,{ap:1,url:"https://www.cna.ne.jp/~swindle-/top.htm",tj:500,ev:"t",k:"l"}],
+["jp050","Akita Club GEL","秋田Club GEL",4,"Akita",9,150,0,1,{url:"https://24.xmbs.jp/clubgel/",tj:533,ev:"p",k:"l"}],
+["jp051","Yokote Civic Hall","横手市民会館",4,"Yokote",6,0,928,1,{url:"https://www.city.yokote.lg.jp/koho/page000138.html",tj:569,ev:"p",k:"l"}],
+["jp052","Odate Civic Cultural Hall","大館市民文化会館",4,"Odate",6,0,1198,1,{url:"https://odate-bunka.com/",tj:503,ev:"p",k:"l"}],
+["jp053","Yurihonjo Cultural Center","由利本荘市文化交流館 カダーレ",4,"Yurihonjo",6,0,1110,1,{url:"https://kadare.net/wpress/",tj:504,ev:"t",k:"l"}],
+["jp054","Yamagata Terrsa","山形テルサ",5,"Yamagata",6,0,806,1,{url:"https://www.yamagataterrsa.or.jp/",tj:8956,ev:"t",k:"l"}],
+["jp055","Yamagata Civic Hall","山形市民会館",5,"Yamagata",6,0,1202,1,{url:"https://www.shanshanshan.jp/",tj:8997,ev:"t",k:"l"}],
+["jp056","Sandinista","",5,"Yamagata",9,0,0,1,{url:"https://www.sandinista.jp/",tj:8984,ev:"p"}],
+["jp057","Yonezawa Civic Cultural Hall","米沢市市民文化会館",5,"Yonezawa",6,0,1005,0,{sn:3,url:"https://www.yonebunka.jp/",tj:9004,ev:"p",k:"l"}],
+["jp058","Tsuruoka City Cultural Hall","荘銀タクト鶴岡",5,"Tsuruoka",6,0,1247,1,{url:"https://tact-tsuruoka.jp/",tj:8971,ev:"t",k:"l"}],
+["jp059","Sakata City Cultural Center","酒田市民会館 希望ホール",5,"Sakata",6,0,1287,1,{url:"https://www.kibou-hall.sakata.yamagata.jp/",tj:8970,ev:"t",k:"l"}],
+["jp060","Fukushima City Concert Hall","ふくしん夢の音楽堂",6,"Fukushima",5,0,1002,1,{url:"https://www.f-shinkoukousha.or.jp/ongakudou/",tj:1577,ev:"t",k:"l"}],
+["jp061","Fukushima Out Line","福島Out Line",6,"Fukushima",9,200,0,1,{ap:1,url:"https://www.uone-m.com/outline",tj:1595,ev:"t",k:"l"}],
+["jp062","Koriyama HIP SHOT JAPAN","郡山HIP SHOT JAPAN",6,"Koriyama",9,500,0,1,{ap:1,url:"https://www.hip-shot.com/",tj:1541,ev:"t",k:"l"}],
+["jp063","Koriyama Civic Cultural Center","けんしん郡山文化センター",6,"Koriyama",6,0,2004,1,{url:"https://bunka-manabi.or.jp/kc-center/",tj:1588,ev:"t",k:"b"}],
+["jp064","Iwaki Performing Arts Center Alios","いわき芸術文化交流館アリオス",6,"Iwaki",6,0,1705,1,{url:"https://iwaki-alios.jp/",tj:1492,ev:"t",k:"l"}],
+["jp065","Iwaki SONIC","いわきSONIC",6,"Iwaki",9,300,0,1,{ap:1,url:"https://www.sonic-project.com/~sonic-iwaki/index.html",tj:1582,ev:"t",k:"b"}],
+["jp066","Aizuwakamatsu Civic Cultural Center","會津風雅堂",6,"Aizuwakamatsu",6,0,1758,1,{url:"https://www.aizu-bunka.jp/fugado/",tj:1565,ev:"t",k:"l"}],
+["jp067","Shirakawa Cultural Exchange Center Cominess","白河文化交流館コミネス",6,"Shirakawa",6,0,1104,1,{url:"http://cominess.jp/",tj:1546,ev:"t",k:"l"}],
+["tdome","Tokyo Dome","東京ドーム",7,"Bunkyo",0,0,55000,1,{ap:1,url:"https://www.tokyo-dome.co.jp/dome/events/",tj:6824,ev:"t",k:"l"}],
+["jp069","Japan National Stadium","MUFGスタジアム（国立競技場）",7,"Shinjuku",1,0,68000,1,{url:"https://jns-e.com/",tj:6834,ev:"t",k:"l"}],
+["jp070","Ajinomoto Stadium","味の素スタジアム",7,"Chofu",1,0,49970,1,{url:"https://www.ajinomotostadium.com/",tj:6816,ev:"t",k:"l"}],
+["jp071","Meiji Jingu Stadium","明治神宮野球場",7,"Shinjuku",1,0,30969,1,{url:"https://www.jingu-stadium.com/",ev:"o",k:"b"}],
+["jp072","Ariake Arena","有明アリーナ",7,"Koto",2,0,15000,1,{url:"https://ariake-arena.tokyo/",tj:10056,ev:"t",k:"l"}],
+["jp073","Yoyogi National Gymnasium – First Gymnasium","国立代々木競技場 第一体育館",7,"Shibuya",2,0,13243,1,{fac:"Yoyogi National Gymnasium",url:"https://www.jpnsport.go.jp/yoyogi/tabid/70/Default.aspx",tj:6812,ev:"t",k:"l"}],
+["jp074","Yoyogi National Gymnasium – Second Gymnasium","国立代々木競技場 第二体育館",7,"Shibuya",2,0,4037,1,{fac:"Yoyogi National Gymnasium",url:"https://www.jpnsport.go.jp/yoyogi/sisetu/tabid/76/Default.aspx",tj:6850,ev:"t",k:"l"}],
+["budo","Nippon Budokan","日本武道館",7,"Chiyoda",2,0,14501,1,{url:"https://www.nipponbudokan.or.jp/",tj:6821,ev:"t",k:"l"}],
+["jp076","Tokyo Metropolitan Gymnasium","東京体育館",7,"Shibuya",2,0,10000,1,{ap:1,url:"https://www.tef.or.jp/tmg/",tj:7028,ev:"t",k:"l"}],
+["jp077","Keio Arena TOKYO (Musashino Forest Sport Plaza)","京王アリーナTOKYO（武蔵野の森総合スポーツプラザ）",7,"Chofu",2,0,10000,1,{ap:1,url:"https://keio-arena.tokyo/",tj:7339,ev:"t",k:"b"}],
+["jp078","Ota City General Gymnasium","EBARA WAVE アリーナおおた（大田区総合体育館）",7,"Ota",2,0,4012,1,{url:"https://www.ota.esforta.jp/",tj:7026,ev:"t",k:"l"}],
+["jp079","Tachikawa Stage Garden","立川ステージガーデン",7,"Tachikawa",5,0,3018,1,{url:"https://www.t-sg.jp/",tj:9917,ev:"t",k:"l"}],
+["jp080","Kanadevia Hall","",7,"Bunkyo",6,3000,2471,1,{url:"https://www.meetsport.jp/hall/",tj:6847,ev:"t",k:"l"}],
+["nhk","NHK Hall","NHKホール",7,"Shibuya",5,0,3601,1,{url:"https://www.nhk-sc.or.jp/nhk_hall/",tj:6813,ev:"t",k:"l"}],
+["tifa","Tokyo International Forum – Hall A","東京国際フォーラム ホールA",7,"Chiyoda",5,0,5012,1,{fac:"Tokyo International Forum",url:"https://www.t-i-forum.co.jp/",tj:6811,ev:"t",k:"l"}],
+["tifc","Tokyo International Forum – Hall C","東京国際フォーラム ホールC",7,"Chiyoda",5,0,1500,1,{ap:1,fac:"Tokyo International Forum",url:"https://www.t-i-forum.co.jp/organizer/facilities/c/",tj:15621,ev:"t",k:"l"}],
+["jp084","Tokyo Opera City Concert Hall","東京オペラシティ コンサートホール",7,"Shinjuku",5,0,1632,1,{url:"https://www.operacity.jp/concert/",tj:6941,ev:"t",k:"l"}],
+["jp085","LINE CUBE SHIBUYA","",7,"Shibuya",5,0,2084,1,{url:"https://linecubeshibuya.com/",tj:6822,ev:"t",k:"l"}],
+["jp086","Bunkamura Orchard Hall","Bunkamura オーチャードホール",7,"Shibuya",5,0,2150,1,{cl:["2027-01-04","2030-12-31","r",4],cs:"https://fashionsnap.com/article/2026-12-15/bunkamura-close-renovation/",url:"https://www.bunkamura.co.jp/orchard/",tj:6837,ev:"t",k:"l"}],
+["jp087","Showa Women's University Hitomi Memorial Hall","昭和女子大学 人見記念講堂",7,"Setagaya",5,0,2008,1,{url:"https://hall.swu.ac.jp/",tj:6849,ev:"t",k:"l"}],
+["jp088","Sumida Triphony Hall","すみだトリフォニーホール",7,"Sumida",5,0,1801,1,{url:"https://www.triphony.com/",tj:6912,ev:"t",k:"l"}],
+["jp089","Hachioji J:COM Hall","J:COMホール八王子",7,"Hachioji",5,0,2021,1,{url:"https://jcom.hall-info.jp/index.html",tj:7008,ev:"t",k:"l"}],
+["jp090","Fuchu no Mori Arts Theatre Dream Hall","府中の森芸術劇場 どりーむホール",7,"Fuchu",7,0,2027,1,{url:"https://www.fuchu-cpf.or.jp/theater/",tj:17204,ev:"t",k:"l"}],
+["jp091","Ota City Hall Aprico – Large Hall","大田区民ホール・アプリコ 大ホール",7,"Ota",6,0,1477,1,{url:"https://www.city.ota.tokyo.jp/shisetsu/aprico/",tj:6957,ev:"t",k:"l"}],
+["jp092","Akishima Civic Hall (FOSTER Hall)","FOSTERホール（昭島市民会館）",7,"Akishima",6,0,1261,1,{url:"https://www.city.akishima.lg.jp/180/",tj:8100,ev:"t",k:"l"}],
+["jp093","Korakuen Hall","後楽園ホール",7,"Bunkyo",11,0,1403,1,{df:[1403,2005],url:"https://www.tokyo-dome.co.jp/hall/",tj:6853,ev:"t",k:"x"}],
+["zdc","Zepp DiverCity Tokyo","Zepp DiverCity TOKYO",7,"Koto",8,2473,0,1,{url:"https://www.zepp.co.jp/hall/divercity/",tj:6845,ev:"t",k:"l"}],
+["zhnd","Zepp Haneda","Zepp Haneda (TOKYO)",7,"Ota",8,2925,0,1,{url:"https://www.zepp.co.jp/hall/haneda/",tj:10073,ev:"t",k:"l"}],
+["jp096","Zepp Shinjuku","Zepp Shinjuku (TOKYO)",7,"Shinjuku",8,1500,0,1,{url:"https://www.zepp.co.jp/news/zepp-hall/5031/",tj:7944,ev:"t",k:"l"}],
+["jp097","Zepp Shibuya","",7,"Shibuya",8,1500,0,0,{sn:1,k:"b"}],
+["jp098","Toyosu PIT","豊洲PIT",7,"Koto",8,3103,0,1,{url:"https://toyosu.pia-pit.jp/",tj:6827,ev:"t",k:"l"}],
+["jp099","EX THEATER ROPPONGI","",7,"Minato",8,1746,0,1,{cn:5,ev:"o",k:"b"}],
+["jp100","Spotify O-EAST","",7,"Shibuya",9,1300,0,1,{url:"https://shibuya-o.com/",tj:6818,ev:"t",k:"l"}],
+["jp101","Spotify O-WEST","",7,"Shibuya",9,600,0,1,{url:"https://shibuya-o.com/west/",tj:6857,ev:"t",k:"l"}],
+["jp102","Spotify O-nest","",7,"Shibuya",9,200,0,1,{df:[200,250],url:"https://shibuya-o.com/nest/",tj:6882,ev:"t",k:"x"}],
+["jp103","Spotify O-Crest","",7,"Shibuya",9,250,0,1,{url:"https://shibuya-o.com/crest/",tj:6894,ev:"t",k:"l"}],
+["jp104","WWW X","",7,"Shibuya",9,500,0,1,{fac:"WWW / WWW X",url:"https://www-shibuya.jp/schedule/#wwwx",tj:7245,ev:"t",k:"l"}],
+["jp105","WWW","",7,"Shibuya",9,450,0,1,{fac:"WWW / WWW X",url:"https://www-shibuya.jp/index.html",tj:6881,ev:"t",k:"l"}],
+["jp106","Shibuya CLUB QUATTRO","渋谷CLUB QUATTRO",7,"Shibuya",9,750,0,1,{url:"https://www.club-quattro.com/index.php",tj:6817,ev:"t",k:"l"}],
+["jp107","LIQUIDROOM","",7,"Shibuya",9,900,0,1,{url:"https://www.liquidroom.net/about/",tj:6846,ev:"t",k:"l"}],
+["jp108","duo MUSIC EXCHANGE","",7,"Shibuya",9,700,0,1,{url:"https://www.duomusicexchange.com/index.html",tj:6875,ev:"t",k:"l"}],
+["jp109","UNIT","",7,"Shibuya",9,600,0,1,{url:"https://www.unit-tokyo.com/",tj:6848,ev:"t",k:"l"}],
+["jp110","GRIT at Shibuya","",7,"Shibuya",9,200,0,1,{df:[200,350],url:"https://grit-live.jp/",tj:8482,ev:"t",k:"x"}],
+["jp111","Shinjuku LOFT","新宿LOFT",7,"Shinjuku",9,500,0,1,{url:"https://www.loft-prj.co.jp/LOFT/",tj:6901,ev:"t",k:"l"}],
+["jp112","Shinjuku MARZ","新宿MARZ",7,"Shinjuku",9,300,0,1,{url:"https://www.marz.jp/",tj:7706,ev:"t",k:"l"}],
+["jp113","Shinjuku ReNY","新宿ReNY",7,"Shinjuku",9,800,0,1,{url:"https://ruido.org/reny/",tj:7211,ev:"t",k:"l"}],
+["jp114","Ikebukuro harevutai","池袋harevutai",7,"Toshima",9,500,0,1,{tj:9895,ev:"t",k:"b"}],
+["jp115","Ikebukuro EDGE","池袋EDGE",7,"Toshima",9,250,0,1,{url:"https://xxxrecords.jp/edge/",tj:7669,ev:"t",k:"l"}],
+["jp116","Akabane ReNY alpha","赤羽ReNY alpha",7,"Kita",9,600,0,1,{url:"https://ruido.org/akabane_reny/",tj:9736,ev:"t",k:"b"}],
+["jp117","Kichijoji CLUB SEATA","吉祥寺CLUB SEATA",7,"Musashino",9,300,0,1,{df:[300,500],url:"https://seata.jp/",tj:7020,ev:"t",k:"x"}],
+["jp118","Kichijoji STAR PINE'S CAFE","吉祥寺STAR PINE'S CAFE",7,"Musashino",9,150,0,1,{url:"https://mandala.gr.jp/SPC/news/",tj:11203,ev:"t",k:"b"}],
+["jp119","Shimokitazawa SHELTER","下北沢SHELTER",7,"Setagaya",9,250,0,1,{url:"https://www.loft-prj.co.jp/SHELTER/",tj:6860,ev:"t",k:"l"}],
+["jp120","Shimokitazawa ERA","下北沢ERA",7,"Setagaya",9,250,0,1,{url:"https://s-era.jp/",tj:7529,ev:"t",k:"b"}],
+["jp121","Koenji HIGH","高円寺HIGH",7,"Suginami",9,250,0,1,{url:"https://koenji-high.com/",tj:7004,ev:"t",k:"b"}],
+["jp122","Machida CLASSIX","町田CLASSIX",7,"Machida",9,200,0,1,{df:[200,250],url:"https://classix-machida.com/",tj:9169,ev:"t",k:"x"}],
+["karena","K-Arena Yokohama","Kアリーナ横浜",8,"Yokohama",2,0,20033,1,{url:"https://k-arena.com/",tj:11387,ev:"t",k:"l"}],
+["yarena","Yokohama Arena","横浜アリーナ",8,"Yokohama",2,0,17000,1,{url:"https://www.yokohama-arena.co.jp/",tj:3315,ev:"t",k:"l"}],
+["jp126","Pia Arena MM","ぴあアリーナMM",8,"Yokohama",2,0,10000,1,{url:"https://pia-arena-mm.jp/",tj:9794,ev:"t",k:"l"}],
+["jp127","Pacifico Yokohama National Convention Hall","パシフィコ横浜 国立大ホール",8,"Yokohama",3,0,5000,1,{url:"https://www.pacifico.co.jp/guide/convention",tj:12882,ev:"t",k:"l"}],
+["jp128","Yokohama BUNTAI","横浜BUNTAI",8,"Yokohama",2,0,5000,1,{url:"https://yokohama-buntai.jp/",tj:12572,ev:"t",k:"l"}],
+["jp129","Yokohama Budokan","横浜武道館",8,"Yokohama",2,0,5000,1,{tj:10154,ev:"t",k:"b"}],
+["zyok","KT Zepp Yokohama","",8,"Yokohama",8,2146,1251,1,{url:"https://www.zepp.co.jp/hall/yokohama/",tj:9890,ev:"t",k:"l"}],
+["jp131","Yokohama Bay Hall","横浜ベイホール",8,"Yokohama",8,1100,0,1,{url:"https://www.bayhall.jp/",tj:3328,ev:"t",k:"l"}],
+["jp132","YOKOHAMA COAST","",8,"Yokohama",8,800,0,1,{ap:1,df:[800,2035],url:"https://gp.yokohama-coast.com/",tj:11812,ev:"p",k:"x"}],
+["jp133","Yokohama Landmark Hall","横浜ランドマークホール",8,"Yokohama",8,750,510,1,{url:"https://landmarkhall.jp/",tj:11036,ev:"t",k:"x"}],
+["jp134","Yokohama Mint Hall","横浜Mint Hall",8,"Yokohama",9,184,0,1,{df:[184,300],cl:["2026-10-01",0,"p",6],url:"https://minthall.com/",tj:3691,k:"x"}],
+["jp135","F.A.D YOKOHAMA","",8,"Yokohama",9,380,0,1,{url:"https://www.fad-music.com/",tj:3355,ev:"t",k:"l"}],
+["jp136","BAYSIS","",8,"Yokohama",9,300,0,1,{url:"https://www.yokohamabaysis.com/",tj:3345,ev:"t",k:"l"}],
+["jp137","1000 CLUB","",8,"Yokohama",9,1000,0,1,{url:"https://1000club.jp/",tj:10124,ev:"o",k:"l"}],
+["jp138","Yokohama ReNY beta","横浜ReNY beta",8,"Yokohama",9,400,0,1,{url:"https://ruido.org/yokohama_reny/",tj:13109,ev:"t",k:"l"}],
+["jp139","Kawasaki Todoroki Arena","東急ドレッセとどろきアリーナ",8,"Kawasaki",2,0,6500,1,{ap:1,url:"https://todoroki-arena.com/",tj:3476,ev:"t",k:"l"}],
+["jp140","MUZA Kawasaki Symphony Hall","ミューザ川崎シンフォニーホール",8,"Kawasaki",5,0,1997,1,{url:"https://www.kawasaki-sym-hall.jp/",tj:3356,ev:"t",k:"l"}],
+["jp141","Club Citta'","CLUB CITTA'",8,"Kawasaki",8,1300,601,1,{url:"https://clubcitta.co.jp/",tj:3321,ev:"t",k:"l"}],
+["jp142","Serbian Night","セルビアンナイト",8,"Kawasaki",9,200,0,1,{url:"https://www.serbian-night.tv/",tj:3635,ev:"t",k:"b"}],
+["jp143","Yokosuka Arts Theatre","よこすか芸術劇場",8,"Yokosuka",7,0,2000,1,{url:"https://www.yokosuka-arts.or.jp/",tj:3332,ev:"t",k:"l"}],
+["jp144","Sagamihara Civic Hall","相模原市民会館",8,"Sagamihara",6,0,1270,1,{df:[1270,1790],url:"https://sagamiharashimin-k.jp/",tj:3472,ev:"t",k:"x"}],
+["jp145","Odawara Arena","小田原アリーナ",8,"Odawara",2,0,6000,1,{url:"https://odawaraarena.main.jp/main_arena.htm",tj:3651,ev:"t",k:"l"}],
+["jp146","Atsugi City Cultural Hall","厚木市文化会館",8,"Atsugi",6,0,1400,1,{url:"https://atsugi-bunka.jp/",tj:3336,ev:"t",k:"l"}],
+["jp147","Fujisawa Civic Hall","藤沢市民会館",8,"Fujisawa",6,0,1380,1,{cl:["2026-04-01",0,"p",7],url:"https://f-mirai.jp/arts/hall",tj:3464,k:"l"}],
+["jp148","Chigasaki Civic Cultural Hall","茅ヶ崎市民文化会館",8,"Chigasaki",6,0,1412,1,{url:"https://www.chigasaki-hall.jp/",tj:3329,ev:"t",k:"l"}],
+["jp149","LaLa arena TOKYO-BAY","",9,"Funabashi",2,0,10000,1,{ap:1,url:"https://lalaarenatokyo-bay.com/",tj:12635,ev:"t",k:"l"}],
+["jp150","Makuhari Event Hall","幕張イベントホール",9,"Chiba",11,0,7860,1,{url:"https://www.m-messe.co.jp/index.html",tj:10168,ev:"t",k:"b"}],
+["jp151","ZOZO Marine Stadium","ZOZOマリンスタジアム",9,"Chiba",1,0,30000,1,{ap:1,url:"https://www.marines.co.jp/stadium/",tj:764,ev:"t",k:"l"}],
+["jp152","Chiba Port Arena","千葉ポートアリーナ",9,"Chiba",2,0,7500,1,{ap:1,url:"https://chibacity.spo-sin.or.jp/",ev:"o",k:"b"}],
+["jp153","Funabashi Arena","船橋アリーナ",9,"Funabashi",2,0,6000,0,{sn:1,tj:755,k:"l"}],
+["jp154","Ichikawa City Cultural Hall","市川市文化会館",9,"Ichikawa",6,0,1945,1,{url:"https://www.tekona.net/index.php",tj:833,ev:"t",k:"l"}],
+["jp155","Matsudo Forest Hall","森のホール21",9,"Matsudo",6,0,1955,1,{url:"https://www.morinohall21.com/hall21/",tj:836,ev:"t",k:"l"}],
+["jp156","Kashiwa PALOOZA","柏PALOOZA",9,"Kashiwa",9,450,0,1,{url:"https://www.kashiwa-palooza.com/pc/index2.html",tj:813,ev:"t",k:"l"}],
+["jp157","Kashiwa DOMe","柏DOMe",9,"Kashiwa",9,200,0,1,{df:[200,250],url:"https://www.kcdo.me/",tj:831,ev:"t",k:"x"}],
+["jp158","Chiba LOOK","千葉LOOK",9,"Chiba",9,200,0,1,{url:"https://chibalook.com/",tj:794,ev:"t",k:"l"}],
+["jp159","Kashiwa ALIVE","柏ALIVE",9,"Kashiwa",9,150,0,1,{df:[150,200],url:"https://sound.jp/alive/",tj:787,ev:"t",k:"x"}],
+["gmoa","GMO ARENA saitama (Saitama Super Arena)","GMOアリーナさいたま",10,"Saitama",2,0,37000,1,{cl:["2026-01-13","2027-03-31","r",8],cs:"https://www.pref.saitama.lg.jp/a1101/superarena-r78daikibo.html",fac:"GMO ARENA saitama",url:"https://www.saitama-arena.co.jp/",tj:6075,ev:"t",k:"l"}],
+["jp161","Belluna Dome","ベルーナドーム",10,"Tokorozawa",1,0,33556,1,{url:"https://www.seibulions.jp/stadium/",tj:6077,ev:"t",k:"l"}],
+["jp162","NACK5 Stadium Omiya","NACK5スタジアム大宮",10,"Saitama",1,0,15600,1,{url:"https://stadium.nack5.co.jp/",tj:6087,ev:"t",k:"l"}],
+["jp163","Saitama Stadium 2002","埼玉スタジアム2002",10,"Saitama",1,0,63700,1,{url:"https://www.stadium2002.com/",tj:6074,ev:"t",k:"l"}],
+["jp164","Sonic City Large Hall","ソニックシティ 大ホール",10,"Saitama",5,0,2505,1,{fac:"Omiya Sonic City",url:"https://www.sonic-city.or.jp/",tj:6078,ev:"t",k:"l"}],
+["jp165","Kawaguchi Lilia","川口総合文化センター・リリア",10,"Kawaguchi",6,0,2002,1,{url:"https://www.lilia.or.jp/",tj:6076,ev:"t",k:"l"}],
+["jp167","HEAVEN'S ROCK Saitama Shintoshin","HEAVEN'S ROCK さいたま新都心",10,"Saitama",9,350,0,1,{ap:1,url:"https://www.heavensrock.com/index.html",tj:6081,ev:"t",k:"l"}],
+["jp168","HEAVEN'S ROCK Kumagaya","HEAVEN'S ROCK 熊谷",10,"Kumagaya",9,380,0,1,{ap:1,url:"https://www.heavensrock.com/vj1/vj1_access.html",tj:6082,ev:"t",k:"l"}],
+["jp169","Urawa Narciss","浦和ナルシス",10,"Saitama",9,250,115,1,{ap:1,url:"http://zmf.co.jp/",tj:12709,ev:"t",k:"l"}],
+["jp170","Omiya Sonic City Small Hall","ソニックシティ 小ホール",10,"Saitama",6,0,496,1,{fac:"Omiya Sonic City",url:"https://www.sonic-city.or.jp/organizer/floorguide.html",tj:15656,ev:"p",k:"b"}],
+["jp171","Ibaraki Prefectural Culture Center","ザ・ヒロサワ・シティ会館",11,"Mito",6,0,1500,1,{ap:1,tj:2839,ev:"t",k:"l"}],
+["jp172","Mito Civic Hall","水戸市民会館",11,"Mito",6,0,2000,1,{url:"https://www.mito-hall.jp/",tj:11139,ev:"t",k:"l"}],
+["jp173","Tsukuba Civic Hall","つくば市民ホール",11,"Tsukuba",6,0,0,0,{sn:1}],
+["jp174","Tsukuba NOVA HALL","つくばカピオ",11,"Tsukuba",6,0,384,1,{url:"https://www.tcf.or.jp/capio/",tj:2868,ev:"t",k:"l"}],
+["jp175","Ishioka Civic Hall","石岡市民会館",11,"Ishioka",6,0,968,1,{cl:["2020-04-01",0,"p",9],url:"https://www.city.ishioka.lg.jp/page/page001024.html",tj:2922,k:"l"}],
+["jp176","Kashima Civic Cultural Center","鹿嶋勤労文化会館",11,"Kashima",6,0,754,0,{sn:1,url:"https://cs-kashima.jp/kinbun/",tj:2848,k:"l"}],
+["jp177","LIGHT HOUSE","mito LIGHT HOUSE",11,"Mito",9,350,0,1,{ap:1,url:"https://www.mitolighthouse.com/pctop.htm",tj:2843,ev:"t",k:"l"}],
+["jp178","club SONIC mito","",11,"Mito",9,280,0,1,{ap:1,url:"https://www.sonic-project.com/mitohp/top.html",tj:2800,ev:"t",k:"l"}],
+["jp180","Brex Arena Utsunomiya","ブレックスアリーナ宇都宮",12,"Utsunomiya",2,0,2900,1,{ap:1,url:"https://www.tochigibrex.jp/",tj:6729,ev:"t",k:"l"}],
+["jp181","Tochigi Prefectural Cultural Center","栃木県総合文化センター",12,"Utsunomiya",6,0,1604,1,{url:"https://www.sobun-tochigi.jp/",tj:17165,ev:"t",k:"b"}],
+["jp182","Utsunomiya Civic Cultural Hall","宇都宮市文化会館",12,"Utsunomiya",6,0,2000,1,{url:"http://www.bunkakaikan.com/",tj:6699,ev:"t",k:"l"}],
+["jp183","Tochigi City Cultural Center","とちぎ岩下の新生姜ホール",12,"Tochigi",6,0,1204,1,{cl:["2026-04-01",0,"r",10],url:"https://www.tochigi-bunka.jp/tochigi/",tj:6747,k:"l"}],
+["jp184","Ashikaga Civic Cultural Hall","あしかがフラワーパークプラザ",12,"Ashikaga",6,0,826,1,{url:"https://shimin-plaza.ashikaga-mbs.or.jp/",tj:6704,ev:"t",k:"l"}],
+["jp185","HEAVEN'S ROCK Utsunomiya","HEAVEN'S ROCK 宇都宮",12,"Utsunomiya",9,0,0,0,{ap:1,sn:11,url:"https://www.heavensrock.com/utsunomiya/access/",tj:12917,ev:"t"}],
+["jp186","KENT","",12,"Utsunomiya",9,0,0,0,{sn:1}],
+["jp187","Takasaki Arena","高崎アリーナ",13,"Takasaki",2,0,6015,1,{ap:1,url:"https://www.takasaki-foundation.or.jp/arena/",tj:1740,ev:"t",k:"l"}],
+["jp188","Takasaki City Theatre","高崎芸術劇場",13,"Takasaki",5,0,2026,1,{url:"https://takasaki-foundation.or.jp/gekijo/lp.php#s1",tj:9685,ev:"t",k:"l"}],
+["jp189","Gunma Music Center","群馬音楽センター",13,"Takasaki",5,0,1935,1,{url:"https://www.takasaki-bs.jp/center/",tj:1755,ev:"t",k:"l"}],
+["jp190","Maebashi Civic Cultural Hall","昌賢学園まえばしホール",13,"Maebashi",6,0,1268,1,{url:"https://maebashishibun.maebashi-cc.or.jp/lhall",tj:1764,ev:"t",k:"l"}],
+["jp191","Ota Civic Hall","太田市民会館",13,"Ota",6,0,1501,1,{url:"https://www.otacivichall.net/",tj:1769,ev:"t",k:"l"}],
+["jp192","Kiryu Civic Cultural Center","美喜仁桐生文化会館",13,"Kiryu",6,0,0,0,{sn:1,url:"https://www.kiryu-piif.jp/index.html",tj:18506}],
+["jp193","CLUB FLEEZ","高崎CLUB FLEEZ",13,"Takasaki",9,500,0,0,{sn:1,url:"https://clubfleez.syncl.jp/",tj:1749,k:"l"}],
+["jp194","Takasaki TRUST","高崎TRUST",13,"Takasaki",9,200,0,0,{ap:1,sn:1,tj:1727,k:"b"}],
+["jp195","Maebashi DYVER","前橋DYVER",13,"Maebashi",9,200,0,1,{ap:1,df:[200,250],url:"https://dyver.jp/",tj:1737,ev:"t",k:"x"}],
+["jp196","Toki Messe – Niigata Convention Center","朱鷺メッセ 新潟コンベンションセンター",14,"Niigata",3,0,10000,1,{ap:1,url:"https://www.tokimesse.com/",tj:4831,ev:"t",k:"l"}],
+["jp197","Niigata Prefectural Civic Center","新潟県民会館",14,"Niigata",6,0,1730,1,{url:"https://www.niigata-kenminkaikan.jp/",tj:4869,ev:"t",k:"l"}],
+["jp198","Niigata City Performing Arts Center Ryutopia","りゅーとぴあ 新潟市民芸術文化会館",14,"Niigata",6,0,1884,1,{tj:15171,ev:"o",k:"x"}],
+["jp199","Niigata LOTS","新潟LOTS",14,"Niigata",8,700,0,1,{ap:1,url:"https://www.fmniigata.com/lots/about/",tj:4832,ev:"t",k:"l"}],
+["jp200","NIIGATA GOLDEN PIGS RED STAGE","GOLDEN PIGS RED STAGE",14,"Niigata",9,300,0,1,{ap:1,fac:"GOLDEN PIGS",url:"http://www.goldenpigs.com/red/aboutus.html#access",tj:13247,ev:"t",k:"l"}],
+["jp201","NIIGATA GOLDEN PIGS BLACK STAGE","GOLDEN PIGS BLACK STAGE",14,"Niigata",9,150,0,1,{ap:1,df:[150,200],fac:"GOLDEN PIGS",url:"http://www.goldenpigs.com/black.html",tj:12829,ev:"t",k:"x"}],
+["jp202","CLUB RIVERST","",14,"Niigata",9,180,0,1,{ap:1,url:"https://clubriverst.org/",tj:4913,ev:"t",k:"l"}],
+["jp203","NEXS NIIGATA","",14,"Niigata",9,400,0,1,{ap:1,df:[400,500],url:"https://nexs-niigata.com/",tj:4930,ev:"p",k:"x"}],
+["jp204","Nagaoka Civic Hall","長岡市立劇場",14,"Nagaoka",6,0,1500,1,{url:"https://www.nagaoka-caf.or.jp/floor/floor_gekijo",tj:4870,ev:"t",k:"l"}],
+["jp205","Nagaoka Lyric Hall","長岡リリックホール",14,"Nagaoka",6,0,700,1,{url:"https://www.nagaoka-caf.or.jp/floor",tj:4965,ev:"p",k:"l"}],
+["jp206","Joetsu Cultural Hall","上越文化会館",14,"Joetsu",6,0,1504,1,{url:"https://www.joetsu-bunkakaikan.com/",tj:4916,ev:"t",k:"l"}],
+["jp207","Tsubame-Sanjo Regional Industry Promotion Center","燕三条地場産業振興センター",14,"Sanjo",3,0,0,0,{sn:1,url:"https://www.tsjiba.or.jp/",tj:16307}],
+["jp208","Kashiwazaki Civic Hall","柏崎市文化会館アルフォーレ",14,"Kashiwazaki",6,0,1102,1,{url:"https://www.artforet.jp/",tj:4941,ev:"t",k:"l"}],
+["jp209","Toyama Aubade Hall","オーバード・ホール",15,"Toyama",5,0,2196,1,{cl:["2025-11-17","2027-11-30","r",12],cs:"https://www.aubade.or.jp/",url:"https://www.aubade.or.jp/",tj:8788,ev:"t",k:"l"}],
+["jp210","Toyama Prefectural Civic Center","富山県民会館",15,"Toyama",6,0,1105,1,{url:"https://www.bunka-toyama.jp/kenminkaikan/",tj:8781,ev:"t",k:"l"}],
+["jp212","MAIRO","",15,"Toyama",9,500,0,1,{ap:1,url:"https://mairo.com/",tj:8817,ev:"t",k:"l"}],
+["jp213","Soul Power","SOUL POWER",15,"Toyama",9,200,0,1,{ap:1,df:[200,300],url:"https://toyamasoulpower.web.fc2.com/index.html",tj:8792,ev:"t",k:"x"}],
+["jp214","Takaoka Cultural Hall","高岡市民会館",15,"Takaoka",6,0,1613,0,{sn:1,url:"https://www.shimin-kaikan.com/",tj:8832,k:"l"}],
+["jp216","Tonami Cultural Hall","砺波市文化会館",15,"Tonami",6,0,0,1,{url:"https://tonamibunka.or.jp/bunka/",tj:8858,ev:"t"}],
+["jp217","Uozu Music Hall","新川文化ホール",15,"Uozu",6,0,1186,1,{url:"https://www.miragehall.jp/",tj:8775,ev:"t",k:"l"}],
+["jp218","Ishikawa Ongakudo – Concert Hall","石川県立音楽堂 コンサートホール",16,"Kanazawa",5,0,1560,1,{fac:"Ishikawa Ongakudo",url:"https://ongakudo.jp/",tj:17169,ev:"t",k:"l"}],
+["jp219","Ishikawa Ongakudo – Koryu Hall","石川県立音楽堂 邦楽ホール",16,"Kanazawa",6,0,727,1,{fac:"Ishikawa Ongakudo",url:"https://ongakudo.jp/",tj:17170,ev:"t",k:"l"}],
+["jp220","Honda no Mori Hokuden Hall","本多の森 北電ホール",16,"Kanazawa",5,0,1707,1,{url:"http://www.hondanomori-hall.com/",tj:3011,ev:"t",k:"l"}],
+["jp221","Kanazawa Kagekiza","金沢歌劇座",16,"Kanazawa",6,0,1919,1,{url:"https://www.kagekiza.gr.jp/",tj:3022,ev:"t",k:"l"}],
+["jp222","Kanazawa Bunka Hall","金沢市文化ホール",16,"Kanazawa",6,0,899,1,{url:"https://www.bunka-h.gr.jp/",tj:2942,ev:"t",k:"l"}],
+["jp223","Eight Hall","EIGHT HALL",16,"Kanazawa",9,400,0,1,{ap:1,df:[400,500],url:"https://www.eighthall.com/",tj:2974,ev:"t",k:"x"}],
+["jp224","AZ","",16,"Kanazawa",9,200,0,1,{ap:1,df:[200,300],url:"https://www.kanazawa-az.com/",tj:2962,ev:"t",k:"x"}],
+["jp225","Kanazawa GOLD CREEK","金沢GOLD CREEK",16,"Kanazawa",9,200,0,1,{ap:1,df:[200,250],url:"https://www.gold-creek.live/",tj:2935,ev:"t",k:"x"}],
+["jp226","vanvanV4","",16,"Kanazawa",9,200,0,1,{ap:1,url:"https://vanvanv4.jp/",tj:2967,ev:"t",k:"l"}],
+["jp227","Komatsu Civic Center","小松市團十郎芸術劇場うらら",16,"Komatsu",6,0,851,0,{sn:13,url:"https://komatsu-urara.com/",tj:2989,k:"l"}],
+["jp228","Hakusan Civic Hall","白山市松任文化会館ピーノ",16,"Hakusan",6,0,1200,1,{url:"https://culture.city-hakusan.com/matto_culture_hall/",tj:3012,ev:"t",k:"l"}],
+["jp229","Nanao Civic Hall","七尾市文化ホール",16,"Nanao",6,0,0,1,{tj:12561,ev:"p"}],
+["jp230","Phoenix Plaza","フェニックス・プラザ",17,"Fukui",6,0,2000,1,{url:"https://fukui-phoenixplaza.jp/",tj:1012,ev:"t",k:"l"}],
+["jp231","Harmony Hall Fukui","ハーモニーホールふくい",17,"Fukui",5,0,1456,1,{url:"https://www.hhf.jp/",tj:1010,ev:"t",k:"l"}],
+["jp232","Fukui Prefectural Culture Center","福井県県民ホール",17,"Fukui",6,0,570,1,{url:"https://kenminhall-fukui.jp/",tj:1056,ev:"t",k:"l"}],
+["jp233","Fukui CHOP","福井CHOP",17,"Fukui",9,200,0,1,{ap:1,df:[200,300],url:"https://www.fukui-chop.com/",tj:1038,ev:"t",k:"x"}],
+["jp234","Fukui Hall B","福井Hall B",17,"Fukui",9,0,0,0,{sn:14,url:"https://www.hallbee.jp/",tj:1048,ev:"t"}],
+["jp235","Tsuruga Civic Cultural Center","敦賀市民文化センター",17,"Tsuruga",6,0,1184,1,{url:"https://www.city.tsuruga.lg.jp/about_city/news_from_facility/gaibu_shisetsu/shiminbunka_senter/in...",tj:1042,ev:"t",k:"l"}],
+["jp236","Sabae Community Center","鯖江市文化センター",17,"Sabae",6,0,1020,1,{url:"https://comfort-sabae.com/",tj:1036,ev:"t",k:"l"}],
+["jp237","Echizen City Cultural Center","越前市文化センター",17,"Echizen",6,0,1062,1,{url:"https://www.jigyodan-city-echizen.jp/index.php?id=70",tj:1030,ev:"t",k:"l"}],
+["jp238","YCC Prefectural Civic Hall","YCC県民文化ホール",18,"Kofu",6,0,1989,1,{url:"https://www.yamanashi-kbh.jp/",tj:9108,ev:"t",k:"l"}],
+["jp239","Kofu CONVICTION","甲府CONVICTION",18,"Kofu",9,250,0,1,{ap:1,df:[250,350],url:"https://kofuconviction.com/",tj:9126,ev:"t",k:"x"}],
+["jp240","Kofu Kazoo Hall","甲府KAZOO HALL",18,"Kofu",9,200,0,1,{ap:1,df:[200,300],url:"https://www.kazoohall.com/pc/",tj:9127,ev:"t",k:"x"}],
+["jp241","Kawaguchiko Stellar Theater","河口湖ステラシアター",18,"Fujikawaguchiko",10,0,3000,1,{ap:1,url:"https://stellartheater.jp/",tj:9135,ev:"t",k:"l"}],
+["jp243","Fuji Five Lakes Cultural Center","富士五湖文化センター",18,"Fujiyoshida",6,0,802,0,{sn:1,url:"https://www.mfi.or.jp/fcpa/index.htm",tj:9132,k:"l"}],
+["jp244","Fuefuki Kasugai General Hall","笛吹市スコレーセンター",18,"Fuefuki",6,0,400,0,{sn:15,url:"https://fuefuki-zaidan.jp/faciinfo/20/",tj:9106,k:"l"}],
+["jp245","Big Hat","ビッグハット",19,"Nagano",2,0,8000,1,{ap:1,url:"https://www.nagano-mwave.co.jp/bighat/",tj:4638,ev:"t",k:"l"}],
+["jp246","M-Wave","エムウェーブ",19,"Nagano",2,0,20000,1,{url:"https://www.nagano-mwave.co.jp/m_wave/",tj:4647,ev:"t",k:"l"}],
+["jp247","Hokuto Bunka Hall","ホクト文化ホール",19,"Nagano",6,0,2173,1,{url:"https://www.n-bunka.jp/",tj:4523,ev:"t",k:"l"}],
+["jp248","Nagano CLUB JUNK BOX","長野CLUB JUNK BOX",19,"Nagano",9,300,0,1,{ap:1,df:[300,400],url:"https://www.junkbox.co.jp/nagano/",tj:4524,ev:"t",k:"x"}],
+["jp249","Nagano LIVE HOUSE J","長野LIVE HOUSE J",19,"Nagano",9,200,0,1,{ap:1,df:[200,300],url:"https://livehousej.com/",tj:4531,ev:"t",k:"x"}],
+["jp250","Matsumoto Performing Arts Centre","まつもと市民芸術館",19,"Matsumoto",6,0,1800,1,{url:"https://www.mpac.jp/",tj:4522,ev:"t",k:"l"}],
+["jp251","Matsumoto Kissei Bunka Hall","キッセイ文化ホール",19,"Matsumoto",6,0,2000,1,{url:"https://www.matsubun.jp/",tj:4631,ev:"t",k:"l"}],
+["jp252","ALECX","",19,"Matsumoto",9,300,0,1,{ap:1,url:"https://r.goope.jp/regulus",tj:4527,ev:"t",k:"l"}],
+["jp253","Sound Hall a.C","",19,"Matsumoto",9,0,0,1,{ev:"p"}],
+["jp254","Ueda Cultural Hall","サントミューゼ",19,"Ueda",6,0,1650,1,{url:"https://www.santomyuze.com/theater-hall/",tj:4511,ev:"t",k:"l"}],
+["jp255","Suwa Cultural Hall","岡谷市文化会館 カノラホール",19,"Okaya",6,0,1446,1,{url:"https://canora.or.jp/",tj:4550,ev:"t",k:"l"}],
+["jp256","Iida Cultural Hall","飯田文化会館",19,"Iida",6,0,1288,0,{sn:16,url:"https://www.city.iida.lg.jp/site/bunkakaikan/",tj:4536,ev:"p",k:"l"}],
+["jp257","Komoro Civic Hall","小諸市文化センター",19,"Komoro",6,0,712,0,{sn:1,url:"https://www.city.komoro.lg.jp/category/institution/bunka-kyouyo/bunka-center/",tj:4557,k:"l"}],
+["jp258","Nagaragawa International Conference Center","長良川国際会議場",20,"Gifu",3,0,1684,1,{url:"http://www.g-ncc.jp/",tj:13578,ev:"t",k:"l"}],
+["jp259","Gifu Civic Hall","ぎふしんフォーラム（岐阜市民会館）",20,"Gifu",6,0,1501,1,{url:"https://gifu-civic.info/",tj:1636,ev:"t",k:"l"}],
+["jp260","Club-G","",20,"Gifu",9,300,0,1,{ap:1,df:[300,600],url:"https://www.club-g.org/flame_index.html",tj:1626,ev:"t",k:"x"}],
+["jp261","Yanagase ants","柳ヶ瀬ants",20,"Gifu",9,200,0,1,{ap:1,url:"https://www.ants69.com/",tj:1645,ev:"t",k:"l"}],
+["jp262","Tajimi Civic Cultural Hall","バロー文化ホール",20,"Tajimi",6,0,1298,1,{url:"https://www.tajimi-bunka.or.jp/bunka/index.html",tj:1686,ev:"t",k:"l"}],
+["jp263","Kakamigahara Civic Hall","各務原市民会館",20,"Kakamigahara",6,0,1062,0,{sn:1,tj:1650,k:"l"}],
+["jp264","Ogaki Civic Hall","大垣市民会館",20,"Ogaki",6,0,1394,0,{sn:1,url:"https://www2.og-bunka.or.jp/bunka/manage/shimin.html",tj:1665,k:"l"}],
+["jp265","Takayama Civic Cultural Hall","高山市民文化会館",20,"Takayama",6,0,1272,1,{url:"https://www.takayama-bunka.org/newpage/kaikan/",tj:1630,ev:"t",k:"l"}],
+["jp266","Minokamo Cultural Center","かも〜る",20,"Minokamo",6,0,800,1,{url:"https://www.forest.minokamo.gifu.jp/bunkakaikan/",tj:1605,ev:"o",k:"l"}],
+["jp267","Shizuoka Ecopa Arena","エコパアリーナ",21,"Fukuroi",2,0,10000,1,{url:"https://www.ecopa.jp/facilities/arena/",tj:6435,ev:"t",k:"l"}],
+["jp268","Shizuoka Civic Cultural Hall – Large Hall","静岡市民文化会館 大ホール",21,"Shizuoka",6,0,1968,1,{cl:["2025-04-01","2027-12-31","r",17],cs:"https://www.city.shizuoka.lg.jp/s9635/s012509.html",url:"https://www.scch.shizuoka-city.or.jp/facility/fac_hall.html",tj:13229,k:"l"}],
+["jp269","Shizuoka Convention & Arts Center Granship","グランシップ",21,"Shizuoka",6,0,4600,1,{url:"https://www.granship.or.jp/",tj:6584,ev:"t",k:"b"}],
+["jp270","SOUND SHOWER ark","",21,"Shizuoka",9,400,0,1,{ap:1,df:[400,600],url:"https://www.ark-soundshower.jp",tj:6496,ev:"t",k:"x"}],
+["jp271","Shizuoka UMBER","静岡UMBER",21,"Shizuoka",9,200,0,1,{ap:1,url:"https://www.umber.jp/index.html",tj:6519,ev:"t",k:"l"}],
+["jp272","Act City Hamamatsu – Main Hall","アクトシティ浜松 大ホール",21,"Hamamatsu",5,0,2336,1,{fac:"Act City Hamamatsu",tj:14748,ev:"t",k:"l"}],
+["jp273","Act City Hamamatsu – Exhibition Event Hall","アクトシティ浜松 展示イベントホール",21,"Hamamatsu",11,0,0,1,{fac:"Act City Hamamatsu",tj:11937,ev:"t"}],
+["jp274","Hamamatsu Arena","浜松アリーナ",21,"Hamamatsu",2,0,8000,1,{ap:1,url:"https://hamamatsu-arena.jp/",tj:6605,ev:"t",k:"l"}],
+["jp275","Hamamatsu Madowaku","浜松窓枠",21,"Hamamatsu",9,300,0,1,{ap:1,df:[300,500],url:"https://madowaku.com/",tj:6439,ev:"t",k:"x"}],
+["jp276","FORCE","",21,"Hamamatsu",9,200,0,1,{ap:1,df:[200,250],url:"https://www.questmusic.co.jp/force/index.html",tj:6517,ev:"t",k:"x"}],
+["jp277","Fuji City Cultural Hall Rose Theater","富士市文化会館ロゼシアター",21,"Fuji",6,0,1632,1,{url:"https://rose-theatre.jp/",tj:6600,ev:"t",k:"l"}],
+["jp278","Mishima Civic Cultural Hall","三島市民文化会館",21,"Mishima",6,0,1202,1,{url:"https://www.mishima-youyouhall.com/",tj:6434,ev:"t",k:"l"}],
+["jp279","Numazu Civic Cultural Center","沼津市民文化センター",21,"Numazu",6,0,1516,1,{url:"https://numazu-kousya.jp/culture/index.html",tj:6511,ev:"t",k:"l"}],
+["jp280","Kakegawa Civic Hall","掛川市生涯学習センター",21,"Kakegawa",6,0,1069,1,{url:"https://k-kousya.or.jp/center/",tj:6597,ev:"t",k:"l"}],
+["vdome","Vantelin Dome Nagoya","バンテリンドーム ナゴヤ",22,"Nagoya",0,0,40500,1,{df:[40500,50619],url:"https://www.nagoya-dome.co.jp/",tj:2,ev:"t",k:"x"}],
+["gaishi","Nippon Gaishi Hall","クロコくんホール（NGKスポーツプラザ）",22,"Nagoya",2,0,10000,1,{ap:1,url:"https://www.nespa.or.jp/hall/",tj:8,ev:"t",k:"l"}],
+["jp284","IG Arena","IGアリーナ",22,"Nagoya",2,0,17000,1,{ap:1,url:"https://www.ig-arena.jp/",tj:15279,ev:"t",k:"b"}],
+["jp285","Aichi Sky Expo – Exhibition Hall A","Aichi Sky Expo",22,"Tokoname",4,0,6500,1,{ap:1,url:"https://www.aichiskyexpo.com",tj:9796,ev:"t",k:"b"}],
+["jp286","Port Messe Nagoya","ポートメッセなごや",22,"Nagoya",3,0,10000,1,{url:"https://portmesse.com/",tj:437,ev:"t",k:"l"}],
+["jp287","Nagoya Congress Center – Century Hall","名古屋国際会議場 センチュリーホール",22,"Nagoya",5,0,3000,1,{cl:["2025-02-01","2027-03-31","r",18],cs:"https://www.city.nagoya.jp/jigyou/sangyou/1026688/1026764/1026771/1016031.html",url:"https://www.nagoya-congress-center.jp/",tj:9,ev:"t",k:"l"}],
+["jp288","Aichi Prefectural Arts Theater – Main Hall","愛知県芸術劇場 大ホール",22,"Nagoya",7,0,2500,1,{url:"https://www-stage.aac.pref.aichi.jp/",tj:12,ev:"t",k:"l"}],
+["jp289","Nagoya Civic Assembly Hall (Okaya & Co. Hall)","岡谷鋼機名古屋公会堂",22,"Nagoya",6,0,1994,1,{url:"https://www.nagoyashi-kokaido.hall-info.jp/",tj:3,ev:"t",k:"l"}],
+["zngy","Zepp Nagoya","",22,"Nagoya",8,1864,0,1,{url:"https://www.zepp.co.jp/hall/nagoya/",tj:54,ev:"t",k:"l"}],
+["jp292","DIAMOND HALL","ダイアモンドホール",22,"Nagoya",9,1000,0,1,{ap:1,url:"https://diamond.sflag.co.jp/",tj:30,ev:"t",k:"l"}],
+["jp293","ElectricLadyLand","",22,"Nagoya",9,750,0,1,{ap:1,url:"http://www.ell.co.jp/",tj:19,ev:"t",k:"b"}],
+["jp294","CLUB QUATTRO Nagoya","名古屋CLUB QUATTRO",22,"Nagoya",9,550,0,1,{ap:1,url:"https://www.club-quattro.com/nagoya/",tj:35,ev:"t",k:"l"}],
+["jp295","ReNY limited","",22,"Nagoya",9,780,0,1,{ap:1,url:"https://ruido.org/nagoya_reny/",tj:458,ev:"t",k:"b"}],
+["jp296","Bottom Line","ボトムライン",22,"Nagoya",9,750,0,1,{ap:1,url:"https://www.bottomline.co.jp/",tj:49,ev:"t",k:"l"}],
+["jp297","ell.FITS ALL","",22,"Nagoya",9,300,0,1,{ap:1,url:"http://www.ell.co.jp/",tj:11310,ev:"t",k:"b"}],
+["jp298","ell.SIZE","",22,"Nagoya",9,250,0,1,{ap:1,url:"http://www.ell.co.jp/",tj:11311,ev:"t",k:"b"}],
+["jp299","SPADE BOX","",22,"Nagoya",9,250,0,1,{ap:1,fac:"SPADE BOX / HeartLand",url:"https://www.heartlandstudio.co.jp",tj:23,ev:"t",k:"x"}],
+["jp300","HOLIDAY NEXT NAGOYA","",22,"Nagoya",9,250,0,1,{ap:1,url:"https://live-ban.com/next/",tj:7,ev:"t",k:"l"}],
+["jp301","RAD HALL","",22,"Nagoya",9,200,0,1,{ap:1,df:[200,300],url:"https://radhall.radcreation.jp/",tj:413,ev:"t",k:"x"}],
+["jp302","HeartLand","ハートランド",22,"Nagoya",9,200,0,1,{ap:1,fac:"SPADE BOX / HeartLand",url:"https://www.heartlandstudio.co.jp",tj:23,ev:"t",k:"x"}],
+["jp303","Toyota Stadium","豊田スタジアム",22,"Toyota",1,0,45000,1,{url:"https://www.toyota-stadium.co.jp/index2.html",tj:16,ev:"t",k:"l"}],
+["jp304","Toyota Civic Cultural Hall","豊田市民文化会館",22,"Toyota",6,0,0,1,{url:"https://cul-toyota.or.jp/shimin_bunka/",tj:4,ev:"t"}],
+["jp305","Okazaki Civic Hall","岡崎市民会館",22,"Okazaki",6,0,1100,1,{url:"https://shiminkaikan.com/index.html",tj:50,ev:"t",k:"l"}],
+["jp306","Toyohashi Arts Theatre PLAT","穂の国とよはし芸術劇場PLAT",22,"Toyohashi",6,0,796,1,{url:"https://www.toyohashi-at.jp/",tj:57,ev:"t",k:"l"}],
+["jp307","Kariya Cultural Center","刈谷市総合文化センター",22,"Kariya",6,0,1541,1,{url:"https://www.kariya.hall-info.jp/",tj:27,ev:"t",k:"l"}],
+["jp308","Ichinomiya Civic Hall","一宮市民会館",22,"Ichinomiya",6,0,1588,1,{url:"https://www.ichinomiya.hall-info.jp",tj:13,ev:"t",k:"l"}],
+["kdome","Kyocera Dome Osaka","京セラドーム大阪",23,"Osaka",0,0,55000,1,{ap:1,url:"https://www.kyoceradome-osaka.jp/",tj:5336,ev:"t",k:"l"}],
+["jp310","Yanmar Stadium Nagai","ヤンマースタジアム長居",23,"Osaka",1,0,50000,1,{ap:1,url:"https://www.nagaipark.com/stadium/",tj:5339,ev:"t",k:"l"}],
+["jp311","Panasonic Stadium Suita","パナソニックスタジアム吹田",23,"Suita",1,0,40000,1,{ap:1,url:"https://www2.suitacityfootballstadium.jp/c/access/index.html",tj:10451,ev:"t",k:"b"}],
+["osakajo","Osaka-jō Hall","大阪城ホール",23,"Osaka",2,0,16000,1,{url:"https://www.osaka-johall.com/",tj:5344,ev:"t",k:"l"}],
+["jp313","EDION Arena Osaka","エディオンアリーナ大阪",23,"Osaka",2,0,3131,1,{cn:19,url:"https://www.furitutaiikukaikan.ne.jp/",tj:5543,ev:"t",k:"l"}],
+["jp314","Asue Arena Osaka","Asueアリーナ大阪",23,"Osaka",2,0,10000,1,{ap:1,url:"https://www.yahataya-park.jp/osaka_arena/index.html",tj:5399,ev:"t",k:"l"}],
+["jp315","Ookini Arena Maishima","おおきにアリーナ舞洲",23,"Osaka",2,0,7056,1,{ap:1,url:"https://human-arena.com/",tj:5613,ev:"t",k:"b"}],
+["jp316","RACTAB Dome","ラクタブドーム",23,"Kadoma",2,0,10000,1,{url:"https://www.namihayadome.gr.jp/",tj:5517,ev:"t",k:"l"}],
+["jp317","Festival Hall","フェスティバルホール",23,"Osaka",5,0,2700,1,{url:"https://www.festivalhall.jp/",tj:5346,ev:"t",k:"l"}],
+["jp318","Grand Cube Osaka – Main Hall","グランキューブ大阪 メインホール",23,"Osaka",3,0,2754,1,{url:"https://www.gco.co.jp/",tj:5347,ev:"t",k:"l"}],
+["jp319","NHK Osaka Hall","NHK大阪ホール",23,"Osaka",5,0,1417,1,{url:"https://www.nhk-osakahall.jp/index.html",tj:5355,ev:"t",k:"l"}],
+["jp320","Orix Theater","オリックス劇場",23,"Osaka",7,0,2400,1,{url:"https://www.orixtheater.jp/",tj:5360,ev:"t",k:"l"}],
+["jp321","Umeda Arts Theater – Main Hall","梅田芸術劇場 メインホール",23,"Osaka",7,0,1905,1,{fac:"Umeda Arts Theater",url:"https://www.umegei.com/",tj:5342,ev:"t",k:"l"}],
+["jp322","Umeda Arts Theater – Theater Drama City","梅田芸術劇場 シアター・ドラマシティ",23,"Osaka",7,0,898,1,{fac:"Umeda Arts Theater",url:"https://www.umegei.com/",tj:10663,ev:"t",k:"l"}],
+["jp323","Morinomiya Piloti Hall","森ノ宮ピロティホール",23,"Osaka",7,0,1030,1,{url:"https://www.piloti-hall.jp/",tj:5438,ev:"t",k:"l"}],
+["jp324","Sankei Hall Breeze","サンケイホールブリーゼ",23,"Osaka",7,0,912,1,{url:"https://www.sankeihallbreeze.com/",tj:5390,ev:"t",k:"l"}],
+["jp325","Osaka International House Foundation","大阪国際交流センター",23,"Osaka",11,0,1006,1,{url:"https://www.ih-osaka.jp/index.html",tj:5383,ev:"t",k:"l"}],
+["jp326","Izumi Hall","いずみホール",23,"Osaka",5,0,821,1,{url:"http://www.izumihall.jp/",tj:10593,ev:"t",k:"b"}],
+["jp327","Suminoe Cultural Center","住之江区民ホール",23,"Osaka",6,0,0,0,{sn:1}],
+["znmb","Zepp Namba","Zepp Namba (OSAKA)",23,"Osaka",8,2513,0,1,{url:"https://www.zepp.co.jp/hall/namba/",tj:5382,ev:"t",k:"l"}],
+["zbay","Zepp Osaka Bayside","",23,"Osaka",8,2801,1198,1,{url:"https://www.zepp.co.jp/hall/osakabayside/",tj:5836,ev:"t",k:"l"}],
+["jp330","Namba Hatch","なんばHatch",23,"Osaka",8,1347,0,1,{df:[1347,1931],url:"https://www.namba-hatch.com/",tj:5350,ev:"t",k:"x"}],
+["jp331","BIGCAT","",23,"Osaka",9,850,0,1,{ap:1,url:"https://bigcat-live.com/",tj:5426,ev:"t",k:"l"}],
+["jp332","Umeda CLUB QUATTRO","梅田CLUB QUATTRO",23,"Osaka",9,700,0,1,{ap:1,url:"https://www.club-quattro.com/umeda/",tj:5357,ev:"t",k:"l"}],
+["jp333","BananaHall","",23,"Osaka",9,500,0,1,{ap:1,url:"https://www.banana-hall.com/",tj:5558,ev:"t",k:"b"}],
+["jp334","Shangri-La","",23,"Osaka",9,200,0,1,{ap:1,df:[200,400],url:"https://www.shan-gri-la.jp/",tj:5385,ev:"t",k:"x"}],
+["jp335","Music Club JANUS","",23,"Osaka",9,400,200,1,{ap:1,url:"https://janusosaka.com/",tj:12860,ev:"t",k:"l"}],
+["jp336","ESAKA MUSE","",23,"Suita",9,350,0,1,{ap:1,df:[350,450],url:"https://www.arm-live.com/muse/esaka/index.html",tj:5422,ev:"t",k:"x"}],
+["jp337","OSAKA MUSE","",23,"Osaka",9,350,0,1,{ap:1,url:"https://www.arm-live.com/muse/osaka/",tj:5421,ev:"t",k:"l"}],
+["jp338","DROP","",23,"Osaka",9,300,0,1,{ap:1,url:"https://clubdrop.jp/",tj:5384,ev:"t",k:"l"}],
+["jp339","FANJ twice","",23,"Osaka",9,360,0,1,{ap:1,url:"https://www.fanj-twice.com/",tj:5432,ev:"p",k:"l"}],
+["jp340","Pangea","",23,"Osaka",9,200,0,1,{ap:1,url:"https://livepangea.com/?page_id=5",tj:5428,ev:"t",k:"l"}],
+["jp341","ANIMA","",23,"Osaka",9,350,0,1,{ap:1,url:"https://liveanima.jp/",tj:9863,ev:"t",k:"b"}],
+["jp342","SUNHALL","",23,"Osaka",9,400,0,1,{ap:1,df:[400,500],url:"https://sunhall.jp/",tj:5362,ev:"t",k:"x"}],
+["jp343","ROCKTOWN","",23,"Osaka",9,300,0,1,{ap:1,url:"https://www.rocktown.jp/",tj:5424,ev:"t",k:"l"}],
+["jp344","Umeda TRAD","梅田TRAD",23,"Osaka",9,700,0,1,{ap:1,cl:["2024-11-01",0,"p",20],url:"https://www.akaso.jp/",tj:5420,k:"l"}],
+["jp345","ROHM Theatre Kyoto – Main Hall","ロームシアター京都 メインホール",24,"Kyoto",5,0,2000,1,{ap:1,tj:14747,fee:[809500,1206800,566700,844800],fn:["Published fee with admission above ¥3,000, all seats, 09:00–22:00 (2025 rental guide). Setup days use the practice/preparation fee. Equipment is charged separately.","ค่าเช่าที่ประกาศเมื่อบัตรเกิน ¥3,000 ใช้ทุกที่นั่ง 09:00–22:00 (คู่มือเช่าปี 2025) วันเตรียมงานใช้ค่าเช่าซ้อม/เตรียม อุปกรณ์คิดแยก"],fs:"https://rohmtheatrekyoto.jp/wp-content/uploads/rentalguide_web_20251113.pdf",ev:"t",k:"l"}],
+["jp346","Kyoto Concert Hall – Main Hall","京都コンサートホール 大ホール",24,"Kyoto",5,0,1833,1,{url:"https://www.kyotoconcerthall.org/",tj:4019,ev:"t",k:"l"}],
+["jp347","Kyoto Theater","京都劇場",24,"Kyoto",7,0,941,1,{url:"https://www.kyoto-gekijo.com/",tj:3990,ev:"t",k:"l"}],
+["jp348","Kyoto International Conference Center – Main Hall","国立京都国際会館 メインホール",24,"Kyoto",3,0,2000,1,{url:"https://www.icckyoto.or.jp/",tj:3922,ev:"o",k:"l"}],
+["jp349","Kyoto KBS Hall","京都KBSホール",24,"Kyoto",11,0,700,1,{url:"https://www.kbs-c.co.jp/kbs_h/",tj:3877,ev:"t",k:"l"}],
+["jp350","Kyoto Prefectural Culture Hall","京都府立文化芸術会館",24,"Kyoto",6,0,400,0,{df:[400,500],sn:1,url:"https://www.bungei.jp/index.shtml",tj:3930,k:"x"}],
+["jp351","Kyoto City West Cultural Center","京都市西文化会館ウエスティ",24,"Kyoto",6,0,448,1,{url:"https://www.kyoto-ongeibun.jp/westy/",tj:4026,ev:"o",k:"l"}],
+["jp352","Uji Cultural Center","宇治市文化センター",24,"Uji",6,0,1308,1,{url:"https://ujibunka.or.jp/",tj:3991,ev:"t",k:"l"}],
+["jp353","KYOTO MUSE","",24,"Kyoto",9,350,0,1,{ap:1,tj:4089,ev:"t",k:"l"}],
+["jp354","Takutaku","磔磔",24,"Kyoto",9,200,0,1,{ap:1,df:[200,350],url:"https://www.geisya.or.jp/~takutaku/",tj:4091,ev:"t",k:"x"}],
+["jp355","Kyoto FANJ","京都FANJ",24,"Kyoto",9,200,0,1,{ap:1,df:[200,400],url:"https://kyoto-fanj.com/index.html",tj:3884,ev:"t",k:"x"}],
+["jp357","METRO","",24,"Kyoto",9,300,0,1,{ap:1,url:"https://www.metro.ne.jp/",tj:4074,ev:"t",k:"l"}],
+["jp358","GATTACA","",24,"Kyoto",9,180,0,1,{ap:1,url:"https://kyoto-gattaca.jp/",tj:4038,ev:"t",k:"l"}],
+["jp359","Live House DEWEY","",24,"Kyoto",9,100,0,1,{ap:1,url:"https://kiyamachi-dewey.com/",tj:12988,ev:"t",k:"b"}],
+["jp360","RAG","",24,"Kyoto",9,100,0,1,{ap:1,url:"https://www.ragnet.co.jp/live_spot_top.html",tj:3902,ev:"t",k:"l"}],
+["jp361","MUSEUM","",24,"Kyoto",9,0,0,0,{sn:1}],
+["jp362","GLION ARENA KOBE","",25,"Kobe",2,0,10000,1,{ap:1,url:"https://www.totteikobe.jp/",tj:14135,ev:"t",k:"l"}],
+["jp363","Kobe World Memorial Hall","神戸ワールド記念ホール",25,"Kobe",2,0,8000,1,{ap:1,url:"https://www.kobe-spokyo.jp/world-kobe/",tj:2480,ev:"t",k:"l"}],
+["jp364","Kobe International House – Kokusai Hall","神戸国際会館 こくさいホール",25,"Kobe",5,0,2112,1,{url:"https://www.kih.co.jp/kokusaihall/",tj:12901,ev:"t",k:"l"}],
+["jp365","Kobe International Conference Center","神戸国際会議場",25,"Kobe",3,0,692,1,{url:"https://kobe-cc.jp/kaigi/",tj:2700,ev:"t",k:"b"}],
+["jp366","Kobe Cultural Hall – Main Hall","神戸文化ホール 大ホール",25,"Kobe",6,0,2043,1,{url:"https://www.kobe-bunka.jp/hall/",tj:13231,ev:"t",k:"l"}],
+["jp367","Kobe Portopia Hall","神戸ポートピアホテル ポートピアホール",25,"Kobe",11,0,1702,1,{ap:1,url:"https://www.portopia.co.jp/convention/banquet/piahall.html",tj:2658,ev:"t",k:"l"}],
+["jp368","Harbor Studio","",25,"Kobe",8,600,0,1,{ap:1,url:"https://harbor-studio.net/",tj:2685,ev:"t",k:"l"}],
+["jp369","VARIT.","神戸VARIT.",25,"Kobe",9,300,0,1,{ap:1,url:"https://www.varit.jp/index.html",tj:2655,ev:"t",k:"l"}],
+["jp370","Taiyo to Tora","太陽と虎",25,"Kobe",9,200,0,1,{ap:1,df:[200,250],url:"https://taitora.com/",tj:2482,ev:"t",k:"x"}],
+["jp371","Chicken George","チキンジョージ",25,"Kobe",9,300,0,1,{ap:1,df:[300,500],url:"https://www.chicken-george.co.jp/",tj:2776,ev:"t",k:"x"}],
+["jp372","Himeji Castle Convention Center","アクリエひめじ",25,"Himeji",6,0,2010,1,{url:"https://www.himeji-ccc.jp/",tj:10597,ev:"t",k:"l"}],
+["jp373","Himeji Civic Hall","姫路市市民会館",25,"Himeji",6,0,0,1,{url:"https://www.city.himeji.lg.jp/s30/2842800.html",tj:9793,ev:"t"}],
+["jp374","Amagasaki Archaic Hall","あましんアルカイックホール",25,"Amagasaki",6,0,1820,1,{url:"https://www.archaic.or.jp/center/arc/",tj:2735,ev:"t",k:"l"}],
+["jp375","Nishinomiya Arts and Culture Center","兵庫県立芸術文化センター",25,"Nishinomiya",6,0,2000,1,{url:"https://www.gcenter-hyogo.jp/",tj:2478,ev:"t",k:"l"}],
+["jp376","Akashi Civic Hall","明石市民会館",25,"Akashi",6,0,1280,1,{url:"https://akashi.hall-info.jp/akashi/",tj:2566,ev:"t",k:"l"}],
+["jp377","Kakogawa Civic Hall","SHOWAグループ市民会館（加古川市民会館）",25,"Kakogawa",6,0,1524,1,{url:"https://www.kakogawa-shimin.jp/",tj:2635,ev:"t",k:"l"}],
+["jp378","Nara Centennial Hall","なら100年会館",26,"Nara",6,0,1476,1,{url:"http://www.nara100.com/",tj:13119,ev:"t",k:"b"}],
+["jp379","Nara Prefectural Convention Center","奈良県コンベンションセンター",26,"Nara",3,0,2046,0,{sn:1,tj:10653,k:"b"}],
+["jp380","Kashihara Cultural Center","かしはら万葉ホール",26,"Kashihara",6,0,843,1,{url:"https://www.city.kashihara.nara.jp/manyo/bunkahall/floor/1f-romantopia-hall-details.html",tj:4752,ev:"t",k:"l"}],
+["jp381","Yamato Koriyama Castle Hall","DMG MORI やまと郡山城ホール",26,"Yamatokoriyama",6,0,1013,1,{url:"https://www.ykjohall.jp/",tj:4772,ev:"t",k:"l"}],
+["jp382","Nara NEVER LAND","NEVER LAND",26,"Nara",9,200,0,1,{ap:1,df:[200,250],url:"https://nara-neverland.com/",tj:4746,ev:"t",k:"x"}],
+["jp383","Nara Vanda Melilie","Vanda Melilie",26,"Nara",9,0,0,0,{sn:1,url:"https://www.naralivekurabu-z.com/",tj:10363}],
+["jp384","Biwako Hall – Large Hall","滋賀県立芸術劇場びわ湖ホール 大ホール",27,"Otsu",5,0,1848,1,{cl:["2026-07-01","2028-02-29","r",21],cs:"https://www.pref.shiga.lg.jp/ippan/bunakasports/bunkageizyutsu/343117.html",url:"https://www.biwako-hall.or.jp/",tj:6339,k:"l"}],
+["jp385","Otsu Civic Hall","大津市民会館",27,"Otsu",6,0,1300,1,{url:"https://www.otsu-civic-hall.jp/index.html",tj:6362,ev:"t",k:"l"}],
+["jp386","Hikone Civic Hall","ひこね市文化プラザ",27,"Hikone",6,0,1480,1,{url:"https://www.bunpla.jp/",tj:6331,ev:"t",k:"l"}],
+["jp387","Ritto Arts and Culture Center Sakura","栗東芸術文化会館さきら",27,"Ritto",6,0,810,1,{url:"https://www.sakira-ritto.net/",tj:6332,ev:"t",k:"b"}],
+["jp388","Moriyama Civic Hall","守山市民ホール",27,"Moriyama",6,0,1300,1,{url:"https://moriyamabuntai.com/wp/",tj:6338,ev:"t",k:"l"}],
+["jp389","Shiga U-STONE","滋賀U-STONE",27,"Otsu",9,400,0,1,{ap:1,url:"https://www.ustone.space/",tj:6373,ev:"t",k:"l"}],
+["jp390","B-FLAT","",27,"Otsu",9,200,0,1,{ap:1,df:[200,300],url:"https://www.livehouse-b-flat.jp/",tj:6302,ev:"t",k:"x"}],
+["jp391","Shiga BARI-HARI","滋賀BARI-HARI",27,"Yasu",9,170,0,1,{ap:1,df:[170,250],url:"https://ks-house7.moo.jp/home.html",tj:6359,ev:"t",k:"x"}],
+["jp392","Wakayama Prefectural Cultural Hall","和歌山県民文化会館",28,"Wakayama",6,0,2000,1,{url:"https://www.wacaf.or.jp/culturehall/index.html",tj:8859,ev:"t",k:"l"}],
+["jp393","Wakayama Civic Hall","和歌山市民会館",28,"Wakayama",6,0,1406,1,{cl:["2021-10-01",0,"p",22],cs:"https://www.watch.impress.co.jp/docs/news/1559865.html",url:"https://www.qualia.ne.jp/civic-hall/",tj:8906,k:"l"}],
+["jp394","Wakayama Big Whale","和歌山ビッグホエール",28,"Wakayama",2,0,8500,1,{ap:1,url:"https://www.wakayamasposhin.or.jp/big-whale/",tj:8905,ev:"t",k:"l"}],
+["jp395","Wakayama SHELTER","和歌山SHELTER",28,"Wakayama",9,200,0,1,{ap:1,df:[200,400],url:"https://wakayama-shelter.com/",tj:8903,ev:"t",k:"x"}],
+["jp396","GATE","",28,"Wakayama",9,200,0,1,{ap:1,df:[200,250],url:"https://www.club-gate.com/",tj:8908,ev:"t",k:"x"}],
+["jp397","OLDTIME","",28,"Wakayama",9,180,0,1,{ap:1,url:"https://www.first-take.co.jp/oldtime/main.cgi",tj:8907,ev:"p",k:"l"}],
+["jp398","Kainan Civic Hall","海南市民交流センター",28,"Kainan",6,0,601,0,{sn:1,url:"https://www.city.kainan.lg.jp/shiyakusho/sisetusyosai/kouryuusennta/index.html",tj:8897,k:"l"}],
+["jp399","Tanabe Cultural Hall","紀南文化会館",28,"Tanabe",6,0,1224,1,{url:"https://www.kinanbunkakaikan.jp/",tj:8861,ev:"o",k:"l"}],
+["jp400","Mie Prefectural Cultural Center","三重県総合文化センター",29,"Tsu",6,0,1903,1,{url:"https://www.center-mie.or.jp/",tj:4187,ev:"t",k:"l"}],
+["jp401","Mie Center Palace","三重センターパレス",29,"Tsu",11,0,0,0,{sn:1}],
+["jp402","Yokkaichi Civic Hall","四日市市文化会館",29,"Yokkaichi",6,0,1786,1,{url:"https://yonbun.com/",tj:4113,ev:"t",k:"l"}],
+["jp403","Kuwana Civic Hall","柿安シティホール（桑名市民会館）",29,"Kuwana",6,0,1388,1,{url:"https://www.city.kuwana.lg.jp/index.cfm/24,0,235,415,html",tj:4141,ev:"t",k:"l"}],
+["jp404","Suzuka Civic Hall","鈴鹿市文化会館",29,"Suzuka",6,0,506,0,{sn:1,url:"https://www.city.suzuka.lg.jp/life/shisetsu/9202.html",tj:4182,k:"l"}],
+["jp405","Matsusaka Civic Cultural Hall","農業屋コミュニティ文化センター",29,"Matsusaka",6,0,501,0,{sn:1,tj:4180,k:"l"}],
+["jp406","M'AXA","",29,"Matsusaka",9,150,0,1,{ap:1,df:[150,300],url:"https://www.maxa.jp/",tj:4115,ev:"t",k:"x"}],
+["jp407","Club Chaos","CLUB CHAOS",29,"Yokkaichi",9,135,0,1,{ap:1,df:[135,200],url:"https://www.clubchaos.jp/",tj:4122,ev:"t",k:"x"}],
+["jp408","Hiroshima Green Arena","広島県立総合体育館",30,"Hiroshima",2,0,10000,1,{url:"https://h-jigyoudan.or.jp/sports-center/",tj:1812,ev:"t",k:"l"}],
+["jp409","Hiroshima Sun Plaza Hall","広島サンプラザ",30,"Hiroshima",11,0,6052,1,{url:"https://www.hiroshima-sunplaza.or.jp/",tj:2007,ev:"t",k:"l"}],
+["jp410","Hiroshima Bunka Gakuen HBG Hall","広島文化学園HBGホール",30,"Hiroshima",6,0,2001,1,{url:"https://h-bkk.jp/hall.php",tj:1815,ev:"t",k:"l"}],
+["jp411","JMS Aster Plaza","JMSアステールプラザ",30,"Hiroshima",6,0,0,1,{url:"http://h-culture.jp/",tj:14450,ev:"t"}],
+["jp412","Fukuyama Reed & Rose","ふくやま芸術文化ホール",30,"Fukuyama",6,0,2003,1,{url:"https://www.fukuyamabunkahall.jp/r-rose/",tj:1939,ev:"t",k:"l"}],
+["jp413","Kure Shinkin Hall","呉信用金庫ホール",30,"Kure",6,0,1802,1,{url:"https://kure-bunka.jp/",tj:1827,ev:"t",k:"l"}],
+["jp414","Okayama Convention Center (Mamakari Forum)","岡山コンベンションセンター",31,"Okayama",3,0,0,1,{url:"https://www.mamakari.net/",tj:5185,ev:"t"}],
+["jp415","Okayama Symphony Hall","岡山シンフォニーホール",31,"Okayama",5,0,2001,0,{sn:1,url:"https://www.okayama-symphonyhall.or.jp/",tj:5096,k:"l"}],
+["jp416","Convex Okayama","コンベックス岡山",31,"Okayama",4,0,4300,1,{url:"https://www.convex-okayama.co.jp/",tj:5143,ev:"t",k:"l"}],
+["jp417","Kurashiki Civic Hall","倉敷市民会館",31,"Kurashiki",6,0,1979,1,{url:"https://arsk.jp/shimin/",tj:5156,ev:"t",k:"l"}],
+["jp418","Kurashiki Geibunkan","倉敷市芸文館",31,"Kurashiki",6,0,885,1,{url:"https://arsk.jp/geibun/",tj:5109,ev:"t",k:"l"}],
+["jp419","Tsuyama Culture Center","津山文化センター",31,"Tsuyama",6,0,1003,1,{url:"https://www.t-arts.or.jp/untitled.html",tj:5118,ev:"t",k:"l"}],
+["jp420","Tottori Prefectural Culture Hall (Toriggin Bunka Kaikan)","とりぎん文化会館",32,"Tottori",6,0,2000,1,{url:"https://torikenmin.japro.jp/",tj:8760,ev:"t",k:"l"}],
+["jp421","Tottori Civic Hall","鳥取市民会館",32,"Tottori",6,0,930,0,{sn:1,url:"https://www.tottori-shinkoukai.or.jp/shimin.html",tj:8761,k:"l"}],
+["jp422","Yonago Convention Center (BIG SHIP)","米子コンベンションセンター",32,"Yonago",3,0,2004,1,{url:"https://www.bigship.or.jp/",tj:8769,ev:"t",k:"l"}],
+["jp423","Yonago City Public Hall","米子市公会堂",32,"Yonago",6,0,1120,1,{url:"https://www.yonagobunka.net/publichall/",tj:8729,ev:"t",k:"l"}],
+["jp424","Yonago City Culture Hall","米子市文化ホール",32,"Yonago",6,0,674,1,{url:"https://www.yonagobunka.net/culturehall/",tj:8768,ev:"o",k:"l"}],
+["jp425","Tottori Prefectural Gymnasium (Yamata Sports Park)","鳥取県立鳥取産業体育館",32,"Tottori",2,0,1940,0,{sn:1,url:"https://www.k4.dion.ne.jp/~t-santai/",tj:8744,k:"l"}],
+["jp426","Shimane Prefectural Convention Center (Kunibiki Messe)","島根県立産業交流会館",33,"Matsue",4,0,5000,0,{sn:1,url:"https://www.kunibikimesse.jp/",tj:6391,k:"l"}],
+["jp427","Shimane Prefectural Assembly Hall","島根県民会館",33,"Matsue",6,0,1722,1,{cl:["2026-06-01",0,"r",23],cs:"https://www.cul-shimane.jp/hall/",url:"https://www.cul-shimane.jp/hall/",tj:6423,k:"l"}],
+["jp428","Matsue Terrsa","松江テルサ",33,"Matsue",5,0,580,0,{sn:1,url:"https://www.sanbg.com/terrsa/floor/hall.html",tj:6392,k:"l"}],
+["jp429","Matsue City General Culture Center (Plover Hall)","さんびる文化センタープラバホール",33,"Matsue",6,0,744,1,{url:"https://www.ploverhall.jp/",tj:6402,ev:"t",k:"l"}],
+["jp430","Izumo Civic Hall","出雲市民会館",33,"Izumo",6,0,1210,1,{url:"https://izumo-zaidan.jp/tag/izumoshiminkaikan/",tj:6425,ev:"t",k:"l"}],
+["jp431","Shimane Arts Center (Grand Toit)","島根県芸術文化センター",33,"Masuda",6,0,1585,1,{url:"https://www.grandtoit.jp/",tj:6432,ev:"t",k:"l"}],
+["jp432","KDDI Ishin Hall","山口市民会館",34,"Yamaguchi",6,0,1500,1,{url:"https://yamaguchi-civichall.com/",tj:9035,ev:"t",k:"l"}],
+["jp433","Shunan City Bunka Kaikan","周南市文化会館",34,"Shunan",6,0,1800,0,{sn:1,url:"http://s-bunka.jp/bunka/",tj:9066,k:"l"}],
+["jp434","Ube City Watanabe Memorial Hall","宇部市渡辺翁記念会館",34,"Ube",6,0,1353,1,{url:"https://www.city.ube.yamaguchi.jp/koukyouannai/bunkakyouiku/watanabeokinakinen/",tj:9015,ev:"t",k:"l"}],
+["jp435","Shimonoseki Civic Hall","下関市民会館",34,"Shimonoseki",6,0,1469,1,{url:"https://www.scpf.jp/top.html",tj:9077,ev:"t",k:"l"}],
+["jp436","Hofu Civic Hall","三友サルビアホール（防府市公会堂）",34,"Hofu",6,0,1388,1,{url:"https://hcpf.sakura.ne.jp/",tj:9075,ev:"t",k:"l"}],
+["jp437","Yamaguchi Prefectural General Gymnasium","維新百年記念公園",34,"Yamaguchi",2,0,0,0,{sn:1}],
+["jp438","Anabuki Arena Kagawa","あなぶきアリーナ香川",35,"Takamatsu",2,0,5024,1,{cn:24,url:"https://kagawa-arena.com/",tj:14204,ev:"t",k:"l"}],
+["jp439","Sunport Hall Takamatsu","サンポートホール高松",35,"Takamatsu",6,0,1500,1,{url:"https://www.sunport-hall.jp/",tj:3197,ev:"t",k:"l"}],
+["jp440","Reoma Hall","レオマホール",35,"Marugame",6,0,0,0,{sn:1,url:"https://www.newreomaworld.com/"}],
+["jp441","Marugame Civic Hall","丸亀市民会館",35,"Marugame",6,0,1500,1,{url:"https://www.marugame-hall.org/",tj:3193,ev:"t",k:"l"}],
+["jp442","Kagawa Prefectural Hall","レクザムホール（香川県県民ホール）",35,"Takamatsu",6,0,2001,1,{url:"https://kenminhall.com/",tj:3153,ev:"t",k:"l"}],
+["jp443","Kagawa Prefectural Gymnasium","香川県立体育館",35,"Takamatsu",2,0,0,0,{sn:1}],
+["jp444","Asty Tokushima","アスティとくしま",36,"Tokushima",11,0,5000,1,{url:"https://www.asty-tokushima.jp/",tj:6750,ev:"t",k:"l"}],
+["jp445","Awa Odori Kaikan","阿波おどり会館",36,"Tokushima",11,0,0,0,{sn:1}],
+["jp446","Tokushima Civic Hall","徳島市立文化センター",36,"Tokushima",6,0,1151,1,{cl:["2016-04-01",0,"p",25],cs:"https://www.pref.tokushima.lg.jp/file/attachment/608990.pdf",url:"https://www.city.tokushima.tokushima.jp/bunka_center/",tj:6771,k:"l"}],
+["jp447","Naruto Civic Hall","鳴門市文化会館",36,"Naruto",6,0,1600,1,{url:"https://www.narutoshi-bunkakaikan.jp/",tj:6793,ev:"t",k:"l"}],
+["jp448","Anan City Culture Hall","阿南市文化会館",36,"Anan",6,0,0,1,{tj:6798,ev:"t"}],
+["jp449","Ehime Prefectural Budokan","愛媛県武道館",37,"Matsuyama",2,0,2896,1,{url:"https://www.ehimekenbudoukan.or.jp/",tj:982,ev:"o",k:"l"}],
+["jp450","Matsuyama Civic Hall","松山市民会館",37,"Matsuyama",6,0,1999,1,{url:"https://www.cul-spo.or.jp/mcph/",tj:932,ev:"t",k:"l"}],
+["jp451","Ehime Prefectural Culture Hall (Himegin Hall)","愛媛県県民文化会館",37,"Matsuyama",6,0,0,1,{url:"https://www.ecf.or.jp/e_kenbun/",tj:9893,ev:"t"}],
+["jp452","Matsuyama City General Community Center","松山市総合コミュニティセンター",37,"Matsuyama",6,0,988,1,{url:"https://www.cul-spo.or.jp/comcen",tj:946,ev:"t",k:"l"}],
+["jp453","Imabari City Public Hall","今治市公会堂",37,"Imabari",6,0,1002,1,{url:"https://map.city.imabari.ehime.jp/map/927-im-koukai.html",tj:962,ev:"t",k:"l"}],
+["jp454","Shikoku Chuo City Civic Cultural Hall","しこちゅ～ホール",37,"Shikokuchuo",6,0,0,0,{sn:1,url:"https://shikochuhall.jp/",tj:9804}],
+["jp455","Kochi Prefectural Culture Hall","高知県立県民文化ホール",38,"Kochi",6,0,1507,1,{url:"https://kkb-hall.jp/index.html",tj:3736,ev:"t",k:"l"}],
+["jp456","Kochi Prefectural Gymnasium","高知県立県民体育館",38,"Kochi",2,0,4644,0,{sn:1,url:"https://www.kochi-kenmin.org/",tj:3712,k:"l"}],
+["jp457","Kochi City Culture Plaza Cul-Port","高知市文化プラザかるぽーと",38,"Kochi",6,0,1085,1,{url:"https://www.bunkaplaza.or.jp/",tj:3702,ev:"t",k:"l"}],
+["jp458","Kochi City Culture Hall","高知市文化ホール",38,"Kochi",6,0,0,0,{sn:1}],
+["jp459","Susaki City Culture Hall","須崎市立市民文化会館",38,"Susaki",6,0,964,1,{url:"https://www.cciweb.or.jp/susaki/bunka/",tj:3744,ev:"t",k:"l"}],
+["fdome","Mizuho PayPay Dome Fukuoka","みずほPayPayドーム福岡",39,"Fukuoka",0,0,38561,1,{ap:1,url:"https://www.softbankhawks.co.jp/stadium/index.html",tj:1058,ev:"t",k:"l"}],
+["jp461","Marine Messe Fukuoka Hall A","マリンメッセ福岡A館",39,"Fukuoka",11,0,15000,1,{fac:"Fukuoka Convention Center",url:"https://www.marinemesse.or.jp/messe/",tj:1057,fee:[2750000,3025000,1925000,2117500],fn:["Published basic fee of the hall for events, 08:00–21:00 (notice of 25 Apr 2024). Concerts are not a separate class; extra hours and equipment are charged separately.","ค่าเช่าพื้นฐานที่ประกาศสำหรับงานอีเวนต์ 08:00–21:00 (ประกาศ 25 เม.ย. 2024) ไม่มีหมวดคอนเสิร์ตแยก ค่าล่วงเวลาและอุปกรณ์คิดแยก"],fs:"https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001474.html",ev:"t",k:"l"}],
+["jp462","Marine Messe Fukuoka Hall B","マリンメッセ福岡B館",39,"Fukuoka",11,0,6000,1,{fac:"Fukuoka Convention Center",url:"https://www.marinemesse.or.jp/messe/",tj:11386,fee:[1719300,1892000,1203510,1324400],fn:["Published basic fee of the hall for events, 08:00–21:00 (notice of 25 Apr 2024). Concerts are not a separate class; extra hours and equipment are charged separately.","ค่าเช่าพื้นฐานที่ประกาศสำหรับงานอีเวนต์ 08:00–21:00 (ประกาศ 25 เม.ย. 2024) ไม่มีหมวดคอนเสิร์ตแยก ค่าล่วงเวลาและอุปกรณ์คิดแยก"],fs:"https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001475.html",ev:"t",k:"l"}],
+["jp463","Fukuoka International Center","福岡国際センター",39,"Fukuoka",11,0,10000,1,{ap:1,fac:"Fukuoka Convention Center",url:"https://www.marinemesse.or.jp/kokusai/",tj:1074,ev:"t",k:"l"}],
+["jp464","Fukuoka International Congress Center","福岡国際会議場",39,"Fukuoka",3,0,3000,1,{fac:"Fukuoka Convention Center",url:"https://www.marinemesse.or.jp/congress/",tj:1081,fee:[537108,644644,537108,644644],fn:["Published fee for combined use of the Main Hall and Multipurpose Hall, 09:00–21:00, with the 30% surcharge for admission above ¥3,000 (notice of 25 Apr 2024). Equipment is charged separately.","ค่าเช่าที่ประกาศสำหรับใช้ Main Hall ร่วมกับ Multipurpose Hall 09:00–21:00 รวมส่วนเพิ่ม 30% เมื่อบัตรเกิน ¥3,000 (ประกาศ 25 เม.ย. 2024) อุปกรณ์คิดแยก"],fs:"https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001476.html",ev:"t",k:"l"}],
+["jp466","Fukuoka Sunpalace","福岡サンパレス",39,"Fukuoka",5,0,2316,1,{url:"https://www.f-sunpalace.com/hall/",tj:1098,ev:"t",k:"l"}],
+["jp468","Fukuoka Civic Hall","福岡市民ホール",39,"Fukuoka",6,0,2000,1,{url:"https://www.fukuoka-civic-hall.jp/",tj:16997,fee:[568000,682000,397600,477400],fn:["Published commercial-event fee of the Large Hall, 09:00–22:00; setup days use the practice/preparation fee. Equipment is charged separately.","ค่าเช่าเชิงพาณิชย์ที่ประกาศของฮอลล์ใหญ่ 09:00–22:00 วันเตรียมงานใช้ค่าเช่าซ้อม/เตรียม อุปกรณ์คิดแยก"],fs:"https://www.city.fukuoka.lg.jp/d1w_reiki/reiki_honbun/q003RG00001495.html",ev:"t",k:"b"}],
+["zfuk","Zepp Fukuoka","",39,"Fukuoka",8,1526,0,1,{url:"https://www.zepp.co.jp/hall/fukuoka/",tj:1073,ev:"t",k:"l"}],
+["jp471","DRUM LOGOS","",39,"Fukuoka",9,1000,0,1,{ap:1,url:"https://www.live-drum.com/",tj:1064,ev:"t",k:"l"}],
+["jp472","DRUM Be-1","",39,"Fukuoka",9,300,0,1,{ap:1,url:"https://www.live-drum.com/sche_b1.cgi",tj:1076,ev:"t",k:"l"}],
+["jp473","DRUM SON","",39,"Fukuoka",9,200,0,1,{ap:1,url:"https://www.live-drum.com/",tj:1102,ev:"t",k:"l"}],
+["jp474","BEAT STATION","",39,"Fukuoka",9,400,0,1,{ap:1,url:"https://heartbeatstation.web.fc2.com/BS/bstop.html",tj:1078,ev:"t",k:"l"}],
+["jp475","Fukuoka Gate's 7","Gate's7",39,"Fukuoka",9,150,0,1,{ap:1,df:[150,200],url:"https://www.gates7.com/",tj:1082,ev:"t",k:"x"}],
+["jp476","UNITEDLAB","",39,"Fukuoka",8,0,0,1,{url:"https://unitedlab.jp/",tj:10224,ev:"t"}],
+["jp477","INSA","",39,"Fukuoka",9,200,0,1,{ap:1,df:[200,250],url:"https://insa13.com/",tj:1398,ev:"t",k:"x"}],
+["jp478","Queblick","",39,"Fukuoka",9,200,0,1,{ap:1,url:"https://www.queblick.com/",tj:1393,ev:"t",k:"b"}],
+["jp479","LIVE HOUSE CB","",39,"Fukuoka",9,250,0,1,{ap:1,url:"https://www.livehouse-cb.com/cb-top.html",tj:1083,ev:"t",k:"l"}],
+["jp480","The Voodoo Lounge","",39,"Fukuoka",9,200,0,1,{ap:1,df:[200,300],url:"https://voodoolounge.jp/",tj:1265,ev:"t",k:"x"}],
+["jp481","graf","",39,"Fukuoka",9,150,0,1,{ap:1,url:"https://www.fukuoka-graf.com/",tj:1106,ev:"t",k:"b"}],
+["jp482","Kitakyushu Messe (West Japan General Exhibition Center)","西日本総合展示場",39,"Kitakyushu",4,0,0,1,{fac:"Kitakyushu Messe",url:"https://www.convention-a.jp/",tj:1309,ev:"t"}],
+["jp484","Kitakyushu Soleil Hall","アルモニーサンク 北九州ソレイユホール",39,"Kitakyushu",5,0,2008,0,{sn:1,url:"https://www.soleil-hall.jp/index.html",tj:1072,k:"l"}],
+["jp485","Kitakyushu Performing Arts Center","北九州芸術劇場",39,"Kitakyushu",7,0,1269,1,{url:"https://q-geki.jp/",tj:1061,ev:"t",k:"l"}],
+["jp486","Kitakyushu Hibiki Hall","北九州市立響ホール",39,"Kitakyushu",5,0,720,1,{url:"https://www.hibiki-hall.jp/",tj:1088,ev:"t",k:"l"}],
+["jp487","Kokura FUSE","小倉FUSE",39,"Kitakyushu",9,300,0,1,{ap:1,url:"https://sv54.wadax.ne.jp/~east-w-co-jp/fuse/",tj:1084,ev:"t",k:"l"}],
+["jp488","Kokura WOW!","小倉WOW!",39,"Kitakyushu",9,300,0,0,{sn:1,url:"https://www.livewow.com/",tj:9287,k:"l"}],
+["jp489","Kurume City Plaza","久留米シティプラザ",39,"Kurume",6,0,1514,1,{url:"https://kurumecityplaza.jp/",tj:1425,ev:"o",k:"b"}],
+["jp490","Kurume Civic Hall","久留米市民文化会館",39,"Kurume",6,0,0,0,{sn:1}],
+["jp491","Omuta Bunka Kaikan","大牟田文化会館",39,"Omuta",6,0,1512,1,{url:"https://www.omuta-bunka-kaikan.or.jp/",tj:1332,ev:"t",k:"l"}],
+["jp492","Chikugo Civic Cultural Center","サザンクス筑後",39,"Chikugo",6,0,1311,1,{url:"https://www.sathankusu-chikugo.or.jp/",tj:1104,ev:"o",k:"l"}],
+["jp493","Munakata Yurix","宗像ユリックス",39,"Munakata",6,0,1095,1,{df:[1095,2309],url:"https://yurix.munakata.com/sisetu/sisetu_eventh.html",tj:1362,ev:"t",k:"x"}],
+["jp494","Iizuka Cosmos Common","イイヅカコスモスコモン",39,"Iizuka",6,0,1484,1,{url:"https://www.cosmoscommon.net/",tj:1297,ev:"t",k:"l"}],
+["jp495","SAGA Arena","SAGAアリーナ",40,"Saga",2,0,8400,1,{ap:1,url:"https://saga-sunrisepark.com/arena/",tj:11144,ev:"t",k:"l"}],
+["jp496","Saga Civic Hall","ミズ ウェルビーホール（佐賀市文化会館）",40,"Saga",6,0,1811,1,{url:"https://www.shinpoo.jp/",ev:"o",k:"b"}],
+["jp497","Tosu Civic Center","鳥栖市民文化会館",40,"Tosu",6,0,1518,1,{url:"https://www.city.tosu.lg.jp/907.htm",tj:6048,ev:"t",k:"l"}],
+["jp498","Karatsu Civic Hall","唐津市民会館",40,"Karatsu",6,0,1202,0,{sn:1,url:"https://www.karatsu-bunka.or.jp/kaikan.html",tj:6034,k:"l"}],
+["jp499","Takeo Civic Cultural Center","武雄市文化会館",40,"Takeo",6,0,1585,0,{sn:1,url:"https://www.city.takeo.lg.jp/kyouiku/cat29/",tj:6042,k:"l"}],
+["jp500","Kanzaki City Chuo Community Hall","神埼市中央公民館",40,"Kanzaki",6,0,0,0,{sn:1,url:"https://www.city.kanzaki.saga.jp/main/456.html",tj:6059}],
+["jp501","GEILS","佐賀GEILS",40,"Saga",9,200,0,1,{ap:1,df:[200,350],url:"https://sound-spirits.com/geils/top/index.htm",tj:6050,ev:"t",k:"x"}],
+["jp502","RAG-G","",40,"Saga",9,350,0,0,{sn:1,url:"https://ameblo.jp/t-a-music/",tj:6062,k:"l"}],
+["jp503","Nagasaki Stadium City HAPPINESS ARENA","長崎スタジアムシティ HAPPINESS ARENA",41,"Nagasaki",2,0,6000,1,{ap:1,url:"https://www.nagasakistadiumcity.com/",tj:13891,ev:"t",k:"b"}],
+["jp504","Nagasaki Brick Hall","長崎ブリックホール",41,"Nagasaki",6,0,2002,1,{url:"http://www.brickhall.jp/",tj:4706,ev:"t",k:"b"}],
+["jp505","Nagasaki Civic Hall","長崎市民会館",41,"Nagasaki",6,0,974,1,{url:"https://ngs-shiminkaikan.jp/",tj:4673,ev:"t",k:"l"}],
+["jp506","Nagasaki Prefectural General Gymnasium","長崎県立総合体育館",41,"Nagasaki",2,0,0,0,{sn:1,url:"https://www.pref.nagasaki.jp/nsfinder/sougou/so_main.html",tj:4694}],
+["jp507","DRUM Be-7","",41,"Nagasaki",9,300,0,1,{ap:1,df:[300,400],url:"https://www.live-drum.com/be7/index1.shtml",tj:4701,ev:"t",k:"x"}],
+["jp508","Studio Do!","",41,"Nagasaki",9,70,0,1,{ap:1,df:[70,200],url:"https://www.studiodo095.com/",tj:4728,ev:"t",k:"x"}],
+["jp509","Sasebo Civic Hall","アルカスSASEBO",41,"Sasebo",6,0,2000,0,{sn:1,url:"https://www.arkas.or.jp/",tj:13437,k:"b"}],
+["jp510","Sasebo City Community Center","佐世保市体育文化館",41,"Sasebo",6,0,600,0,{sn:1,url:"https://www.city.sasebo.lg.jp/benrimap/shisetsu/undo/074.html",tj:4735,k:"l"}],
+["jp511","Shimabara Cultural Hall","島原文化会館",41,"Shimabara",6,0,1202,1,{url:"https://bunnkakaikann622111.blog28.fc2.com/",tj:4727,ev:"t",k:"l"}],
+["jp512","Isahaya Cultural Hall","諫早文化会館",41,"Isahaya",6,0,1283,1,{url:"https://isahayaculturehall.com/",tj:4687,ev:"t",k:"l"}],
+["jp513","Omura Civic Hall","シーハットおおむら",41,"Omura",6,0,500,0,{sn:1,url:"https://www.seahat.jp/index.html",tj:4680,k:"l"}],
+["jp514","Iki Cultural Hall","壱岐の島ホール",41,"Iki",6,0,1025,0,{sn:1,url:"https://www.iki-bunkahall.com/",tj:4670,k:"l"}],
+["jp515","Grandmesse Kumamoto","グランメッセ熊本",42,"Mashiki",4,0,1318,1,{url:"https://www.grandmesse.jp/",tj:3860,ev:"t",k:"l"}],
+["jp516","Kumamoto Castle Hall – Main Hall","熊本城ホール メインホール",42,"Kumamoto",5,0,2304,1,{url:"https://www.kumamoto-jo-hall.jp/",tj:9892,ev:"t",k:"b"}],
+["jp517","Kumamoto Prefectural Theater – Concert Hall","熊本県立劇場 コンサートホール",42,"Kumamoto",5,0,1810,1,{cl:["2026-04-01","2028-02-29","r",26],fac:"Kumamoto Prefectural Theater",url:"https://www.kengeki.or.jp/",tj:3796,k:"b"}],
+["jp518","Kumamoto Prefectural Theater – Theater Hall","熊本県立劇場 演劇ホール",42,"Kumamoto",7,0,0,1,{cl:["2026-04-01","2028-02-29","r",26],fac:"Kumamoto Prefectural Theater",url:"https://www.kengeki.or.jp/access",tj:15979}],
+["jp519","Kumamoto Civic Hall","市民会館シアーズホーム夢ホール（熊本市民会館）",42,"Kumamoto",6,0,1591,1,{url:"https://www.city.kumamoto.jp/hpkiji/pub/detail.aspx?c_id=5&id=751",tj:3814,ev:"t",k:"l"}],
+["jp520","Kumamoto B.9 V1","熊本B.9 V1",42,"Kumamoto",9,700,0,1,{ap:1,ev:"o",k:"b"}],
+["jp521","Kumamoto B.9 V2","熊本B.9 V2",42,"Kumamoto",9,300,0,1,{ap:1,url:"http://www.live-drum.com/be9/index1.shtml",tj:12001,ev:"t",k:"b"}],
+["jp522","Django","",42,"Kumamoto",9,200,0,1,{ap:1,df:[200,300],url:"https://www.k-django.jp/",tj:3831,ev:"t",k:"x"}],
+["jp523","NAVARO","",42,"Kumamoto",9,200,0,1,{ap:1,url:"https://navaro.info/home/",tj:3827,ev:"t",k:"b"}],
+["jp524","Yatsushiro Civic Hall","八代市民ホール",42,"Yatsushiro",6,0,0,0,{sn:1}],
+["jp525","Arao Civic Hall","荒尾総合文化センター",42,"Arao",6,0,1204,0,{sn:1,url:"https://www.city.arao.lg.jp/q/aview/478/324.html",tj:3842,k:"l"}],
+["jp526","Hitoyoshi Culture Hall","人吉カルチャーパレス",42,"Hitoyoshi",6,0,1332,0,{sn:1,url:"https://www.city.hitoyoshi.lg.jp/q/aview/15/244.html",tj:3830,k:"l"}],
+["jp527","Kikuyo Town Multipurpose Hall","菊陽町図書館ホール",42,"Kikuyo",6,0,500,0,{sn:1,url:"https://www.kikuyo-lib.jp/hp/12_menu.htm",tj:3765,k:"l"}],
+["jp528","Uki City Culture Hall","ウイングまつばせ",42,"Uki",6,0,800,1,{url:"https://www.uki-wing.jp/",tj:3810,ev:"t",k:"l"}],
+["jp529","B-Con Plaza","ビーコンプラザ",43,"Beppu",3,0,8000,1,{cn:27,url:"https://www.b-conplaza.jp/",tj:5020,ev:"t",k:"l"}],
+["jp530","Oita iichiko Grand Theater","iichikoグランシアタ",43,"Oita",7,0,1966,1,{fac:"Oita Prefectural General Culture Center (iichiko)",url:"https://www.emo.or.jp/",tj:5040,ev:"t",k:"l"}],
+["jp531","J:COM Horuto Hall Oita","J:COMホルトホール大分",43,"Oita",6,0,1201,1,{url:"https://www.horutohall-oita.jp/",tj:5023,ev:"t",k:"l"}],
+["jp533","Oita T.O.P.S Bitts HALL","T.O.P.S Bitts HALL",43,"Oita",9,300,0,1,{ap:1,df:[300,600],cl:["2026-04-01",0,"p",28],cs:"https://koubo.jp/article/103258",url:"https://www.oita-tops.com/bittshall/",tj:5048,ev:"o",k:"x"}],
+["jp534","Oita DRUM Be-0","DRUM Be-0",43,"Oita",9,350,0,1,{ap:1,url:"https://www.live-drum.com/be0/index1.shtml",tj:5035,ev:"t",k:"l"}],
+["jp535","Beppu Civic Hall","別府市公会堂",43,"Beppu",6,0,557,1,{url:"https://www.city.beppu.oita.jp/sisetu/kouminkan/05kouminkan_05-01tyuou.html",tj:9712,ev:"o",k:"l"}],
+["jp536","Nakatsu Cultural Hall","中津文化会館",43,"Nakatsu",6,0,898,0,{sn:1,url:"https://xn--fiq7vt9gs9ytwiur0e.net/",tj:5063,k:"l"}],
+["jp537","Saiki Civic Hall","さいき城山桜ホール",43,"Saiki",6,0,0,1,{url:"https://sakura-hall-saiki.com/",tj:9185,ev:"t"}],
+["jp538","Hita Civic Hall","日田市民文化会館 パトリア日田",43,"Hita",6,0,1008,1,{url:"https://www.patria-hita.jp/",tj:5015,ev:"o",k:"l"}],
+["jp539","Miyazaki Civic Cultural Hall","宮崎市民文化ホール",44,"Miyazaki",6,0,1867,1,{url:"https://www.miyazakibunkahall.jp/index.php",tj:4455,ev:"t",k:"l"}],
+["jp540","Miyazaki Prefectural Art Theater","メディキット県民文化センター",44,"Miyazaki",6,0,1818,1,{url:"https://www.miyazaki-ac.jp/",tj:4459,ev:"t",k:"l"}],
+["jp541","Miyazaki Prefectural Gymnasium","宮崎県体育館",44,"Miyazaki",2,0,2445,1,{url:"https://www.miyazaki-spokyo.jp/gymnasium/",tj:4452,ev:"o",k:"l"}],
+["jp542","New Wel City Miyazaki – Main Hall","ニューウェルシティ宮崎 大ホール",44,"Miyazaki",11,0,700,1,{url:"https://www.nwc-miyazaki.co.jp/",tj:13255,ev:"o",k:"b"}],
+["jp543","Miyazaki WEATHER KING","WEATHER KING",44,"Miyazaki",9,400,0,0,{ap:1,df:[400,500],sn:1,tj:4456,k:"x"}],
+["jp544","FLOOR","",44,"Miyazaki",9,400,0,1,{url:"https://www.floor2009.com/",tj:4480,ev:"t",k:"l"}],
+["jp545","Miyazaki SR BOX","SR BOX",44,"Miyazaki",9,200,0,0,{ap:1,df:[200,250],sn:1,url:"https://www.caparvo.co.jp/sr-box/",tj:4472,k:"x"}],
+["jp546","Nobeoka Civic Cultural Hall","延岡総合文化センター",44,"Nobeoka",6,0,1500,1,{url:"https://www.nobeoka-bunka.com/",tj:4467,ev:"t",k:"l"}],
+["jp547","Miyakonojo Civic Hall","都城市総合文化ホール",44,"Miyakonojo",6,0,1461,1,{url:"https://mj-hall.jp/",tj:4477,ev:"t",k:"l"}],
+["jp548","Nichinan Civic Hall","日南市文化センター",44,"Nichinan",6,0,0,0,{sn:1,url:"https://www.city.nichinan.lg.jp/soshikikarasagasu/shogaigakushuka/1/3/2/749.html",tj:18186}],
+["jp549","Kagoshima Arena","西原商会アリーナ",45,"Kagoshima",2,0,5700,1,{ap:1,url:"https://kagoshima-arena.jp/",tj:3209,ev:"t",k:"l"}],
+["jp550","Kagoshima Citizens' Culture Hall – First Hall","川商ホール 第1ホール",45,"Kagoshima",6,0,1990,1,{cl:["2026-04-01","2027-12-31","r",29],cs:"https://www.k-kb.or.jp/",fac:"Kawasho Hall (Kagoshima Citizens' Culture Hall)",url:"https://www.k-kb.or.jp/shibunsys/news0.cgi?sid=1",tj:3227,k:"l"}],
+["jp551","Kagoshima Citizens' Culture Hall – Second Hall","川商ホール 第2ホール",45,"Kagoshima",6,0,0,1,{cl:["2026-04-01","2027-12-31","r",29],cs:"https://www.k-kb.or.jp/",fac:"Kawasho Hall (Kagoshima Citizens' Culture Hall)",url:"https://www.k-kb.or.jp/shibunsys/news0.cgi?sid=1",tj:3227}],
+["jp552","Kagoshima Prefectural Culture Center (HOREI Hall)","宝山ホール",45,"Kagoshima",6,0,1502,1,{url:"https://www.houzanhall.com/",tj:3246,ev:"t",k:"l"}],
+["jp554","CAPARVO HALL","",45,"Kagoshima",9,450,200,1,{ap:1,fac:"SR Factory",url:"https://www.kagoshima-sr.jp/live-hall/caparvo-hall/",tj:3256,ev:"t",k:"x"}],
+["jp555","SR HALL","",45,"Kagoshima",9,180,80,1,{ap:1,fac:"SR Factory",url:"https://www.kagoshima-sr.jp/live-hall/sr-hall/",tj:3268,ev:"t",k:"l"}],
+["jp556","Kagoshima SPEED KING","SPEED KING",45,"Kagoshima",9,0,0,0,{sn:1,url:"https://www.spikin.com/",tj:3267}],
+["jp557","Kanoya Civic Cultural Hall","鹿屋市文化会館",45,"Kanoya",6,0,1002,1,{url:"https://www.omega.ne.jp/rosy-town/kch/",tj:3271,ev:"t",k:"l"}],
+["jp558","Kirishima International Concert Hall","霧島国際音楽ホール みやまコンセール",45,"Kirishima",5,0,770,1,{url:"https://miyama-conseru.or.jp/",tj:3247,ev:"o",k:"l"}],
+["jp559","Satsumasendai Civic Center","SSプラザせんだい",45,"Satsumasendai",6,0,0,1,{url:"https://www.sendai-sta-cvp.jp/",tj:11428,ev:"t"}],
+["jp560","Amami Cultural Center","奄美川商ホール（奄美文化センター）",45,"Amami",6,0,1438,0,{sn:1,url:"https://www.city.amami.lg.jp/kyoiku/shogai/bunka-center.html",tj:3224,k:"l"}],
+["jp561","Izumi Civic Hall","出水市文化会館",45,"Izumi",6,0,1006,0,{sn:1,url:"https://www.toshihiro.co.jp/izumibunka/bunkakaikan",tj:3295,k:"l"}],
+["jp562","Naha Cultural Arts Theater NAHArt","那覇文化芸術劇場なはーと",46,"Naha",6,0,1594,1,{url:"https://www.nahart.jp/",tj:10721,ev:"t",k:"l"}],
+["jp563","Okinawa Prefectural Budokan","沖縄県立武道館",46,"Naha",2,0,3500,1,{url:"https://ounoyama.jp/",tj:5247,ev:"t",k:"l"}],
+["jp564","Naha Civic Hall","那覇市民会館",46,"Naha",6,0,1372,1,{cl:["2020-01-01",0,"p",30],url:"https://www.city.naha.okinawa.jp/kakuka/bunka/kaikan/index.html",tj:5237,k:"l"}],
+["jp565","Sakurazaka Central","桜坂セントラル",46,"Naha",9,360,0,1,{ap:1,url:"https://nahacentral.com/top.html",tj:5248,ev:"t",k:"l"}],
+["jp566","Output","",46,"Naha",9,250,0,1,{ap:1,url:"https://outputop.com/index.html",tj:5259,ev:"t",k:"b"}],
+["jp567","Cyber-Box","",46,"Naha",9,200,0,1,{ap:1,df:[200,250],tj:5286,ev:"t",k:"x"}],
+["jp568","Okinawa Arena","沖縄アリーナ",46,"Okinawa City",2,0,10000,1,{url:"https://www.okinawa-arena.jp/",tj:10391,ev:"t",k:"b"}],
+["jp569","Music Town Otoichiba","ミュージックタウン音市場",46,"Okinawa City",8,1100,0,0,{ap:1,sn:31,fac:"Koza Music Town",url:"https://www.otoichiba.jp/",tj:5287,ev:"t",k:"l"}],
+["jp571","Okinawa Convention Center – Exhibition Hall","沖縄コンベンションセンター 展示棟",46,"Ginowan",4,0,0,1,{fac:"Okinawa Convention Center",url:"https://www.oki-conven.jp/",tj:5266,ev:"t"}],
+["jp572","Okinawa Convention Center – Theater","沖縄コンベンションセンター 劇場棟",46,"Ginowan",7,0,1709,1,{fac:"Okinawa Convention Center",url:"https://www.oki-conven.jp/",tj:5266,ev:"t",k:"l"}],
+["jp573","Okinawa City Civic Hall","沖縄市民会館",46,"Okinawa City",6,0,1545,1,{cl:["2025-04-01",0,"t",32],cs:"https://ryukyushimpo.jp/region/entry-5648435.html",url:"https://okinawashiminkaikan.com/",tj:5258,k:"l"}],
+["jp574","Ginowan Civic Hall","宜野湾市民会館",46,"Ginowan",6,0,0,1,{url:"https://www.city.ginowan.lg.jp/soshiki/kyoiku/1/3/2/3/1/index.html",tj:10647,ev:"t"}],
+["jp575","Ishikawa Civic Hall","うるま市石川会館",46,"Uruma",6,0,973,0,{sn:1,tj:10212,k:"l"}],
+["jp576","Urasoe Civic Hall","アイム・ユニバース てだこホール",46,"Urasoe",6,0,1001,1,{url:"https://www.tedakohall.jp/",tj:5291,ev:"t",k:"l"}],
+["jp577","Nanjo Cultural Center","南城市文化センター シュガーホール",46,"Nanjo",6,0,510,0,{sn:1,url:"https://sugarhall.jp/index.html",tj:5325,k:"l"}],
+["jp578","Ishigaki Civic Hall","石垣市民会館",46,"Ishigaki",6,0,1010,0,{sn:1,url:"https://www.city.ishigaki.okinawa.jp/400000/410000/cityhall/city_hall.htm",tj:5327,k:"l"}],
+["jp579","Miyakojima Civic Hall","マティダ市民劇場",46,"Miyakojima",7,0,747,1,{url:"https://www.city.miyakojima.lg.jp/kurashi/syougaigakusyu/matidashimingekijyo/",tj:5271,ev:"t",k:"l"}],
+["jp1000","OITA PORT HALL","",43,"Oita",9,700,0,1,{url:"https://port-hall.com/",tj:18348,ev:"t",k:"l"}],
+["jp1001","Wakayamajo Hall – Main Hall","和歌山城ホール 大ホール",28,"Wakayama",6,0,948,1,{url:"https://www.wakayama-johall.jp/",tj:10940,ev:"t",k:"l"}]
+];
+
+</script>
+<script>
+// =====================================================================================
+// JAPAN DOMESTIC VENUES — adds the real venues of js/ui/jp-venues-data.js to the existing concert venue database (CC_V).
+// The concert, ticket, demand, tier, finance and save systems are unchanged: a new venue is a normal CC_V entry.
+//  · Closures are date ranges compared with the in-game day of the concert, so a venue reopens when the calendar passes it.
+//  · A venue whose operation or capacity could not be verified is listed but cannot be booked.
+//  · Unpublished fees are shown as "Contact Venue"; the game charges a clearly labelled in-game quotation, never ¥0.
+// =====================================================================================
+const JV_REG={Hokkaido:['Hokkaido'],Tohoku:['Aomori','Iwate','Miyagi','Akita','Yamagata','Fukushima'],Kanto:['Tokyo','Kanagawa','Chiba','Saitama','Ibaraki','Tochigi','Gunma'],Chubu:['Niigata','Yamanashi','Nagano','Gifu','Shizuoka','Aichi'],Hokuriku:['Toyama','Ishikawa','Fukui'],Kansai:['Osaka','Kyoto','Hyogo','Nara','Shiga','Wakayama','Mie'],Chugoku:['Hiroshima','Okayama','Tottori','Shimane','Yamaguchi'],Shikoku:['Kagawa','Tokushima','Ehime','Kochi'],Kyushu:['Fukuoka','Saga','Nagasaki','Kumamoto','Oita','Miyazaki','Kagoshima'],Okinawa:['Okinawa']};
+const JV_REGTH={Hokkaido:'ฮอกไกโด',Tohoku:'โทโฮคุ',Kanto:'คันโต',Chubu:'ชูบุ',Hokuriku:'โฮคุริคุ',Kansai:'คันไซ',Chugoku:'ชูโกคุ',Shikoku:'ชิโกกุ',Kyushu:'คิวชู',Okinawa:'โอกินาวา'};
+const JV_REGOF={};Object.entries(JV_REG).forEach(([r,L])=>L.forEach(p=>JV_REGOF[p]=r));
+const JV_PJ=Object.fromEntries('Hokkaido北海道 Aomori青森県 Iwate岩手県 Miyagi宮城県 Akita秋田県 Yamagata山形県 Fukushima福島県 Tokyo東京都 Kanagawa神奈川県 Chiba千葉県 Saitama埼玉県 Ibaraki茨城県 Tochigi栃木県 Gunma群馬県 Niigata新潟県 Toyama富山県 Ishikawa石川県 Fukui福井県 Yamanashi山梨県 Nagano長野県 Gifu岐阜県 Shizuoka静岡県 Aichi愛知県 Osaka大阪府 Kyoto京都府 Hyogo兵庫県 Nara奈良県 Shiga滋賀県 Wakayama和歌山県 Mie三重県 Hiroshima広島県 Okayama岡山県 Tottori鳥取県 Shimane島根県 Yamaguchi山口県 Kagawa香川県 Tokushima徳島県 Ehime愛媛県 Kochi高知県 Fukuoka福岡県 Saga佐賀県 Nagasaki長崎県 Kumamoto熊本県 Oita大分県 Miyazaki宮崎県 Kagoshima鹿児島県 Okinawa沖縄県'.split(' ').map(s=>{const n=/^[A-Za-z]+/.exec(s)[0];return[n,s.slice(n.length)]}));
+const JV_VCTH={'Dome':'โดม','Stadium':'สเตเดียม','Arena':'อารีน่า','Convention Center':'ศูนย์ประชุม','Exhibition Hall':'ฮอลล์นิทรรศการ','Concert Hall':'คอนเสิร์ตฮอลล์','Cultural Hall':'หอวัฒนธรรม','Theater':'โรงละคร','Live Hall':'ไลฟ์ฮอลล์','Live House':'ไลฟ์เฮาส์','Outdoor Event Venue':'สถานที่กลางแจ้ง','Multipurpose Event Hall':'ฮอลล์อเนกประสงค์'};
+const JV_ST={A:['Active','เปิดให้บริการ'],T:['Temporarily Closed','ปิดชั่วคราว'],R:['Under Renovation','ปิดปรับปรุง'],P:['Permanently Closed','ปิดถาวร'],N:['Needs Verification','รอการยืนยัน']};
+// audience access by prefecture (existing prefectures keep their values)
+Object.assign(CC_ACC,{Chiba:.9,Kyoto:.82,Hyogo:.84,Nara:.76,Shiga:.72,Wakayama:.6,Mie:.66,Gifu:.68,Shizuoka:.72,Miyagi:.66,Hiroshima:.66,Okayama:.62,Ibaraki:.76,Tochigi:.74,Gunma:.74,Yamanashi:.66,Nagano:.62,Niigata:.62,Ishikawa:.6,Toyama:.57,Fukui:.55,Fukushima:.58,Yamagata:.54,Iwate:.53,Aomori:.52,Akita:.5,Kagawa:.56,Ehime:.54,Tokushima:.52,Kochi:.5,Yamaguchi:.56,Shimane:.48,Tottori:.48,Saga:.6,Kumamoto:.6,Nagasaki:.55,Oita:.54,Kagoshima:.54,Miyazaki:.5,Okinawa:.52});
+CC_SRC.quo='In-game quotation (the official fee is not published — contact the venue)';
+const JV_5=x=>Math.max(5000,Math.round(x/5000)*5000);
+function jvQuote(cap,ec){const k={lh:250,hall:450,lhall:450,arena:480,stad:550,dome:545}[ec]||450,wd=Math.max(60000,cap*k);return{perf:{wd:JV_5(wd),we:JV_5(wd*1.25)},prep:{wd:JV_5(wd*.5),we:JV_5(wd*.625)}}}
+(()=>{for(const[id,n,j,pi,city,ci,st,se,ok,x]of JV_ROWS){const vc=JV_VC[ci],pref=JV_PREF[pi],meta={...x,id,n,j:j||n,vc,ok};let v=ccV(id);
+  if(v){v.jp=meta;if(id=='gmoa'){const s=ccV('gmos');if(s)s.jp=meta}if(id=='gaishi')meta.now=1;continue}
+  const cap=Math.max(st,se),lh=vc=='Live House'||vc=='Live Hall';let ec=lh?'lh':vc=='Dome'?'dome':vc=='Stadium'?'stad':vc=='Arena'?(cap>=3500?'arena':'hall'):(vc=='Exhibition Hall'||vc=='Multipurpose Event Hall'||vc=='Convention Center')&&cap>=6000?'arena':cap>=4500?'lhall':'hall';
+  const c={};if(st)c.stand=st;if(se)c.seat=se;const f=x.fee;
+  v={id,n,city,pref,cat:ec,cap:c,cfg:[st?`Standing (${st.toLocaleString()})`:'',se?`Seated (${se.toLocaleString()})`:''].filter(Boolean).join(' or ')||'Capacity: Needs Verification',src:f?'off':'quo',tax:'incl',r:f?{perf:{wd:f[0],we:f[1]},prep:{wd:f[2],we:f[3]}}:jvQuote(cap,ec),prest:Math.round(ec=='lh'?18+Math.min(18,cap/140):ec=='hall'||ec=='lhall'?30+Math.min(32,cap/110):ec=='arena'?58+Math.min(24,cap/800):84),acc:`${city}, ${pref}`,jp:meta};
+  if(ec=='lh')v.inc=['sound','light'];CC_V.push(v);CV_TIER[id]=ec=='lh'?1:ec=='hall'?(cap<=1000?1:2):ec=='lhall'?2:ec=='arena'?(cap<=17000?3:4):5}
+ CC_V.forEach(v=>{if(!v.jp)v.jp={id:v.id,n:v.n,j:v.id=='nissan'?'日産スタジアム':v.id=='tgt'?'東京ガーデンシアター':v.n,vc:{lh:'Live House',hall:'Concert Hall',lhall:'Theater',arena:'Arena',stad:'Stadium',dome:'Dome'}[v.cat],ok:1}})})();
+const jvD=s=>{if(!s)return Infinity;const[y,m,d]=s.split('-').map(Number);return dateDay(new Date(y,m-1,d))};
+// status on an in-game day: A active · T / R / P closed · N needs verification
+function jvStat(v,day){const j=(v||{}).jp;if(!j)return'A';const d=day==null?S.day:day;if(j.cl&&d>=jvD(j.cl[0])&&d<=jvD(j.cl[1]))return j.cl[2].toUpperCase();return j.ok?'A':'N'}
+const jvCap=v=>ccCapOf(v);
+const jvSel=(v,day)=>!!v&&jvStat(v,day)=='A'&&jvCap(v)>0;
+const jvN=i=>i==null||i<0||!JV_NOTE[i]?'':CV_T(JV_NOTE[i][0],JV_NOTE[i][1]);
+function jvWhy(v,day){const s=jvStat(v,day),j=v.jp||{};if(s=='A')return jvCap(v)?'':CV_T('The concert capacity is not verified, so tickets cannot be planned.','ยังไม่ยืนยันความจุ จึงวางจำนวนบัตรไม่ได้');return s=='N'?jvN(j.sn):jvN(j.cl[3])}
+// days a concert needs the venue: setup, shows and hold days
+function jvBlock(C,v){if(!v)return'';try{const T={...C,vid:v.id},D=ccSched(T),days=[D.prepFrom,D.last];for(const d of days)if(!jvSel(v,d))return`${v.n}: ${jvWhy(v,d)}`;
+  const cl=(v.jp||{}).cl;if(cl){const a=jvD(cl[0]),b=jvD(cl[1]);if(a<=D.last&&b>=D.prepFrom)return`${v.n}: ${jvN(cl[3])}`}}catch(e){if(!jvSel(v,C.start))return v.n+': '+jvWhy(v,C.start)}return''}
+{const f=ccSet;ccSet=function(k,x){if(k=='vid'){const C=ccCur(),v=ccV(x);if(C&&v&&C.vid!=x){const w=jvBlock(C,v);if(w)return toast(w,'err')}}return f.apply(this,arguments)}}
+{const f=ccErrs;ccErrs=function(C){const E=f.apply(this,arguments);try{if(C&&C.vid&&C.status=='plan'&&!cvSpecial(C)){const w=jvBlock(C,ccV(C.vid));if(w)E.unshift(w)}}catch(e){console.error(e)}return E}}
+
+// ---- venue browser ------------------------------------------------------------------------------------------------------
+const JV_CAPR=[[1,500],[501,1500],[1501,3000],[3001,10000],[10001,30000],[30001,1e9]],JV_FEER=[[1,1e5],[1e5,3e5],[3e5,1e6],[1e6,3e6],[3e6,1e7],[1e7,1e12]];
+const jvF=()=>ui.jvf=ui.jvf||{q:'',reg:'',pref:'',city:'',vc:'',cap:'',fee:'',st:'ok',src:'',sort:'cap',pg:0};
+function jvSet(k,x){const f=jvF();f[k]=x;if(k=='reg'){f.pref='';f.city=''}if(k=='pref')f.city='';if(k!='pg')f.pg=0;if(k=='tier')ui.cvtf=x;render();if(k=='pg'){const e=document.querySelector('.jvbar');if(e)e.scrollIntoView({block:'start'})}}
+const jvFee=v=>{const t=v.slots?v.slots.perfWe:v.lo!=null?ccTax(v,v.hi):v.r.perf.we;return t};
+const jvFeeWd=v=>v.slots?v.slots.perf.ae:v.lo!=null?ccTax(v,v.lo):v.r.perf.wd;
+const jvNorm=s=>String(s||'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+function jvList(C){const f=jvF(),day=C?C.start:S.day,q=jvNorm(f.q),cr=JV_CAPR[f.cap],fr=JV_FEER[f.fee];
+ let L=CC_V.filter(v=>{const j=v.jp,s=jvStat(v,day),c=jvCap(v),known=v.src!='quo'||c>0;
+  if(f.reg&&JV_REGOF[v.pref]!=f.reg)return 0;if(f.pref&&v.pref!=f.pref)return 0;if(f.city&&v.city!=f.city)return 0;if(f.vc&&j.vc!=f.vc)return 0;if(ui.cvtf&&cvTier(v)!=+ui.cvtf)return 0;
+  if(cr&&!(c>=cr[0]&&c<=cr[1]))return 0;if(fr&&!(known&&jvFee(v)>=fr[0]&&jvFee(v)<=fr[1]))return 0;if(f.src=='pub'&&v.src!='off'&&v.src!='ref')return 0;if(f.src=='quo'&&(v.src=='off'||v.src=='ref'))return 0;
+  if(f.st=='ok'?!(s=='A'&&c>0):f.st&&(f.st=='C'?c>0:s!=f.st))return 0;
+  return!q||jvNorm([v.n,j.n,j.j,v.city,v.pref,JV_PJ[v.pref],j.fac].join(' ')).includes(q)});
+ const z=v=>jvCap(v)||1e9;
+ if(f.sort=='cap')L.sort((a,b)=>z(a)-z(b));else if(f.sort=='capd')L.sort((a,b)=>jvCap(b)-jvCap(a));else if(f.sort=='price')L.sort((a,b)=>(jvCap(a)?jvFee(a):1e12)-(jvCap(b)?jvFee(b):1e12));else if(f.sort=='name')L.sort((a,b)=>a.n.localeCompare(b.n));
+ else if(f.sort=='fit'&&C){const w=new Map;L.forEach(v=>{let x=99;if(jvSel(v,day))try{const E=ccVenueEst(C,v);x=Math.abs(Math.log(Math.max(1,E.dem)/Math.max(1,E.cap)))}catch(e){}w.set(v,x)});L.sort((a,b)=>w.get(a)-w.get(b))}
+ return L}
+{const f=ccVenueCard;ccVenueCard=function(C,v){const j=v.jp,day=C?C.start:S.day,s=jvStat(v,day),ok=s=='A'&&jvCap(v)>0,sel=C&&C.vid==v.id;let h=f.call(this,ok||sel?C:null,v);
+  h=h.replace(`<span class="tag">${CC_CAT[v.cat]}</span>`,`<span class="tag">${CV_T(j.vc,JV_VCTH[j.vc])}</span><span class="tag jvst ${s}">${CV_T(JV_ST[s][0],JV_ST[s][1])}</span>`);
+  h=h.replace(/(<b>[^<]*<\/b>)(<span class="tag">)/,`$1${j.j&&j.j!=v.n?`<span class="jvja" lang="ja">${esc(j.j)}</span>`:''}$2`);
+  h=h.replace(`${esc(v.city)}, ${esc(v.pref)} · `,()=>`${esc(v.city)}, ${esc(v.pref)} <span lang="ja">${JV_PJ[v.pref]}</span> · ${CV_T(JV_REGOF[v.pref],JV_REGTH[JV_REGOF[v.pref]])} · `);
+  if(v.src=='quo'){h=h.replace('<span class="tag ccsrc quo">ESTIMATED GAME PRICE</span>',`<span class="tag ccsrc quo">${CV_T('CONTACT VENUE','ติดต่อสถานที่')}</span>`).replace(' · '+esc(v.acc)+'</div>','</div>');
+   const wd=v.r.perf,pr=v.r.prep;h=h.replace(/<div class="ccvp">[\s\S]*?<\/div><div class="st">[\s\S]*?<\/div>/,()=>`<div class="ccvp"><b>${CV_T('Official fee not published — Contact Venue','ไม่มีค่าเช่าทางการที่เผยแพร่ — ติดต่อสถานที่')}</b>${jvCap(v)?`<br>${CV_T('In-game quotation','ราคาเสนอในเกม')}: ${CV_T('show day','วันแสดง')} ${yen(wd.wd)} · ${CV_T('weekend/holiday','เสาร์อาทิตย์/วันหยุด')} ${yen(wd.we)}<br>${CV_T('setup day','วันเตรียมงาน')} ${yen(pr.wd)} · ${CV_T('weekend/holiday','เสาร์อาทิตย์/วันหยุด')} ${yen(pr.we)}`:''}</div>`)}
+  else if(j.fee)h=h.replace(' · '+esc(v.acc)+'</div>','</div>');
+  if(!jvCap(v))h=h.replace(/(Capacity per show|ความจุต่อรอบ) 0/,`$1: ${CV_T('Needs Verification','รอการยืนยัน')}`).replace(/ · {2}· Prestige/,' · Prestige');
+  if(!ok)h=h.replace('<div class="c ccv ','<div class="c ccv jvoff ').replace(/<span class="cvopen">[^<]*<\/span>/,'');
+  const why=ok?'':jvWhy(v,day),df=j.df?CV_T(`Capacity sources differ (${j.df[0].toLocaleString()} / ${j.df[1].toLocaleString()}); the lower figure is used.`,`แหล่งข้อมูลความจุไม่ตรงกัน (${j.df[0].toLocaleString()} / ${j.df[1].toLocaleString()}) ใช้ตัวเลขที่ต่ำกว่า`):'';
+  const inC=(ui.jvc||[]).includes(v.id),x=`${why?`<div class="st thwarn">${esc(why)}</div>`:''}${df?`<div class="st">${df}</div>`:''}<div class="row jvact"><button class="b s" data-v="${v.id}" onclick="ui.mod={t:'jvd',id:'${v.id}'};render()">${CV_T('Details','รายละเอียด')}</button><button class="b s ${inC?'p':''}" onclick="jvCmp('${v.id}')">${inC?CV_T('In comparison','อยู่ในรายการเทียบ'):CV_T('Compare','เปรียบเทียบ')}</button></div>`;
+  return h.replace(/<\/div>\s*$/,x+'</div>')}}
+function jvCmp(id){const L=ui.jvc=ui.jvc||[],i=L.indexOf(id);if(i>=0)L.splice(i,1);else{if(L.length>=4)return toast(CV_T('Compare up to 4 venues.','เทียบได้สูงสุด 4 แห่ง'),'err');L.push(id)}if(ui.mod&&ui.mod.t=='jvcmp'&&!L.length)ui.mod=null;render()}
+ccVenueList=function(C){const f=jvF(),day=C?C.start:S.day,L=jvList(C),N=12,pages=Math.max(1,Math.ceil(L.length/N));f.pg=Math.max(0,Math.min(pages-1,f.pg));
+ const o=(v,t,s)=>`<option value="${esc(String(v))}" ${String(s)==String(v)?'selected':''}>${esc(t)}</option>`,all=CV_T('All','ทั้งหมด');
+ const sl=(k,lab,opts,val)=>`<label class="st">${lab} <select onchange="jvSet('${k}',this.value)">${opts.replace(/^/,k=='st'||k=='sort'?'':o('',all,val===''?'':'~'))}</select></label>`;
+ const prefs=f.reg?JV_REG[f.reg]:Object.values(JV_REG).flat(),cities=f.pref?[...new Set(CC_V.filter(v=>v.pref==f.pref).map(v=>v.city))].sort():[];
+ const fk=yen,rng=(a,b,m)=>b>=1e9?m(a)+'+':a<=1?'≤ '+m(b):m(a)+' – '+m(b);
+ const F=`<div class="c jvbar"><input class="jvq" type="search" value="${esc(f.q)}" placeholder="${CV_T('Search venue, Japanese name or city','ค้นหาชื่อสถานที่ ชื่อญี่ปุ่น หรือเมือง')}" onchange="jvSet('q',this.value)" aria-label="${CV_T('Search venues','ค้นหาสถานที่')}">
+ <div class="jvfil">${sl('reg',CV_T('Region','ภูมิภาค'),Object.keys(JV_REG).map(r=>o(r,CV_T(r,JV_REGTH[r]),f.reg)).join(''),f.reg)}${sl('pref',CV_T('Prefecture','จังหวัด'),prefs.map(p=>o(p,p+' '+JV_PJ[p],f.pref)).join(''),f.pref)}${f.pref?sl('city',CV_T('City','เมือง'),cities.map(c=>o(c,c,f.city)).join(''),f.city):''}${sl('vc',CV_T('Category','ประเภท'),JV_VC.map(c=>o(c,CV_T(c,JV_VCTH[c]),f.vc)).join(''),f.vc)}${sl('tier',CV_T('Tier','ระดับ'),[1,2,3,4,5,6].map(i=>o(i,i+' · '+cvTN(i),ui.cvtf||'')).join(''),ui.cvtf||'')}
+ ${sl('cap',CV_T('Capacity','ความจุ'),JV_CAPR.map((r,i)=>o(i,rng(r[0],r[1],x=>x.toLocaleString()),f.cap)).join(''),f.cap)}${sl('fee',CV_T('Rental (weekend day)','ค่าเช่า (วันหยุด)'),JV_FEER.map((r,i)=>o(i,r[1]>=1e12?fk(r[0])+'+':r[0]<=1?'≤ '+fk(r[1]):fk(r[0])+' – '+fk(r[1]),f.fee)).join(''),f.fee)}${sl('src',CV_T('Fee type','ชนิดค่าเช่า'),o('pub',CV_T('Published fee','ค่าเช่าที่เผยแพร่'),f.src)+o('quo',CV_T('Contact venue / estimate','ติดต่อสถานที่ / ราคาประมาณ'),f.src),f.src)}
+ ${sl('st',CV_T('Status','สถานะ'),o('ok',CV_T('Can be booked','จองได้'),f.st)+o('',CV_T('All venues','ทุกแห่ง'),f.st)+['R','T','P','N'].map(k=>o(k,CV_T(JV_ST[k][0],JV_ST[k][1]),f.st)).join('')+o('C',CV_T('Capacity not verified','ยังไม่ยืนยันความจุ'),f.st),f.st)}${sl('sort',CV_T('Sort','เรียงตาม'),o('cap',CV_T('Capacity: small first','ความจุ น้อยไปมาก'),f.sort)+o('capd',CV_T('Capacity: large first','ความจุ มากไปน้อย'),f.sort)+o('price',CV_T('Rental price','ค่าเช่า'),f.sort)+o('name',CV_T('Name','ชื่อ'),f.sort)+(C?o('fit',CV_T('Recommended (fit)','แนะนำ (เหมาะกับผู้ชม)'),f.sort):''),f.sort)}</div>
+ <div class="row"><b>${L.length.toLocaleString()} ${CV_T('venues','แห่ง')}</b><span class="st">${CV_T('Status shown for','สถานะ ณ')} ${jd(day)}</span><span style="flex:1"></span><button class="b s" onclick="ui.jvf=null;ui.cvtf='';render()">${CV_T('Clear filters','ล้างตัวกรอง')}</button>${(ui.jvc||[]).length?`<button class="b s p" onclick="ui.mod={t:'jvcmp'};render()">${CV_T('Compare','เปรียบเทียบ')} (${ui.jvc.length})</button>`:''}</div></div>`;
+ const pg=pages>1?`<div class="row jvpg"><button class="b s" ${f.pg?'':'disabled'} onclick="jvSet('pg',${f.pg-1})">${CV_T('Previous','ก่อนหน้า')}</button><span>${f.pg+1} / ${pages}</span><button class="b s" ${f.pg<pages-1?'':'disabled'} onclick="jvSet('pg',${f.pg+1})">${CV_T('Next','ถัดไป')}</button></div>`:'';
+ const cur=C&&C.vid?ccV(C.vid):null,P=L.slice(f.pg*N,f.pg*N+N).filter(v=>v!==cur);
+ return F+`<div class="ccvl">${cur?ccVenueCard(C,cur):''}${P.map(v=>ccVenueCard(C,v)).join('')}</div>${L.length?'':`<div class="c"><p class="st">${CV_T('No venue matches these filters.','ไม่มีสถานที่ตรงกับตัวกรอง')}</p></div>`}${pg}`};
+
+// ---- detail and comparison -------------------------------------------------------------------------------------------------
+const jvCapTxt=(n,j)=>n?`${j.ap?CV_T('approx. ','ประมาณ '):''}${n.toLocaleString()}`:CV_T('Needs Verification','รอการยืนยัน');
+const jvLink=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+function jvFeeTxt(v){return v.src=='off'?CV_T('Published official fee','ค่าเช่าทางการที่เผยแพร่'):v.src=='ref'?CV_T('Published reference price','ราคาอ้างอิงที่เผยแพร่'):CV_T('Contact Venue (in-game price)','ติดต่อสถานที่ (ราคาในเกม)')}
+const jvMus=v=>{const j=v.jp;return j.vc=='Live House'||j.vc=='Live Hall'||j.ev=='p'?CV_T('Commercial music events are held here','มีการจัดงานดนตรีเชิงพาณิชย์ที่นี่'):j.ev=='t'?CV_T('Ticketed events are held here; confirm music conditions with the venue','มีงานขายบัตรจัดที่นี่ เงื่อนไขงานดนตรีต้องยืนยันกับสถานที่'):CV_T('Needs Verification','รอการยืนยัน')};
+function jvDetail(id){const v=ccV(id);if(!v)return'';const j=v.jp,C=ccCur(),day=C?C.start:S.day,s=jvStat(v,day),r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,nv=CV_T('Needs Verification','รอการยืนยัน'),sib=j.fac?CC_V.filter(x=>x!==v&&x.jp.fac==j.fac):[],c=jvCap(v);
+ const ev={t:CV_T('Dated events on a ticket listing','งานที่ระบุวันในหน้าขายบัตร'),o:CV_T('Official website','เว็บไซต์ทางการ'),p:CV_T('Promoter schedule','ตารางงานของผู้จัด')}[j.ev]||(j.ok?CV_T('Existing game record','ข้อมูลเดิมในเกม'):nv);
+ return`<h2 class="jvh">${esc(v.n)}</h2><p class="st" lang="ja">${esc(j.j||'')}</p><div class="row"><span class="tag">${CV_T(j.vc,JV_VCTH[j.vc])}</span><span class="tag jvst ${s}">${CV_T(JV_ST[s][0],JV_ST[s][1])}</span><span class="cvtier t${cvTier(v)}">${CV_T('TIER','ระดับ')} ${cvTier(v)}</span></div>${jvWhy(v,day)?`<p class="st thwarn">${esc(jvWhy(v,day))}</p>`:j.cl?`<p class="st">${esc(jvN(j.cl[3]))}</p>`:''}
+ <div style="overflow-x:auto"><table class="cctab jvtab">${r(CV_T('Venue ID','รหัสสถานที่'),esc(v.id))}${r(CV_T('Location','ที่ตั้ง'),`${esc(v.city)}, ${esc(v.pref)} ${JV_PJ[v.pref]} · ${CV_T(JV_REGOF[v.pref],JV_REGTH[JV_REGOF[v.pref]])}`)}${j.fac?r(CV_T('Facility','อาคาร/กลุ่มอาคาร'),esc(j.fac)+(sib.length?`<br><span class="st">${CV_T('Other halls','ฮอลล์อื่น')}: ${sib.map(x=>esc(x.n)).join(', ')}</span>`:'')):''}
+ ${r(CV_T('Capacity, standing','ความจุแบบยืน'),v.cap.stand?jvCapTxt(v.cap.stand,j):nv)}${r(CV_T('Capacity, seated','ความจุแบบนั่ง'),v.cap.seat?jvCapTxt(v.cap.seat,j):nv)}${r(CV_T('End stage / center stage','เวทีปลาย / เวทีกลาง'),nv)}${r(CV_T('Capacity note','หมายเหตุความจุ'),[CV_T('Varies with the stage layout; the figure is the ticket limit in the game.','เปลี่ยนตามผังเวที ตัวเลขนี้คือจำนวนบัตรสูงสุดในเกม'),j.df?CV_T(`Sources differ: ${j.df.map(x=>x.toLocaleString()).join(' / ')}.`,`แหล่งข้อมูลไม่ตรงกัน: ${j.df.map(x=>x.toLocaleString()).join(' / ')}`):'',j.k=='b'?CV_T('Figure from the tour brief, not confirmed elsewhere.','ตัวเลขจากรายการที่ให้มา ยังไม่ยืนยันจากแหล่งอื่น'):'',jvN(j.cn)].filter(Boolean).join(' '))}
+ ${r(CV_T('Rental','ค่าเช่า'),v.src=='quo'?`${CV_T('Official fee not published — Contact Venue','ไม่มีค่าเช่าทางการที่เผยแพร่ — ติดต่อสถานที่')}`:jvFeeTxt(v))}${c?r(CV_T('Show day in the game','วันแสดงในเกม'),`${CV_T('weekday','วันธรรมดา')} ${yen(jvFeeWd(v))}<br>${CV_T('weekend/holiday','เสาร์อาทิตย์/วันหยุด')} ${yen(jvFee(v))}`):''}${j.fn?r(CV_T('Fee note','หมายเหตุค่าเช่า'),esc(CV_T(j.fn[0],j.fn[1]))):''}${r(CV_T('Equipment fees','ค่าอุปกรณ์'),CV_T('Not included; the game adds production costs separately','ไม่รวม เกมคิดค่าโปรดักชันแยก'))}
+ ${r(CV_T('Commercial music','งานดนตรีเชิงพาณิชย์'),jvMus(v))}${r(CV_T('Operation checked by','หลักฐานการเปิดให้บริการ'),ev)}${r(CV_T('Checked on','วันที่ตรวจสอบ'),v.jp.k||j.ev?JV_CHECK:nv)}${r(CV_T('Sources','แหล่งข้อมูล'),[j.url&&jvLink(j.url,CV_T('Official website','เว็บไซต์ทางการ')),j.tj&&jvLink('https://ticketjam.jp/venues/'+j.tj,CV_T('Ticket listing','หน้าขายบัตร')),j.cs&&jvLink(j.cs,CV_T('Closure notice','ประกาศปิด')),j.fs&&jvLink(j.fs,CV_T('Fee source','แหล่งค่าเช่า'))].filter(Boolean).join(' · ')||nv)}</table></div>
+ ${C&&ccEdit(C)&&jvSel(v,day)&&C.vid!=id?`<div class="row"><button class="b p" onclick="ccSet('vid','${id}');if(ccCur().vid=='${id}'){ui.mod=null;render()}">${CV_T('Select venue','เลือกสถานที่นี้')}</button></div>`:''}`}
+function jvCompare(){const L=(ui.jvc||[]).map(ccV).filter(Boolean),C=ccCur(),day=C?C.start:S.day,row=(t,g)=>`<tr><th>${t}</th>${L.map(v=>`<td>${g(v)}</td>`).join('')}</tr>`,nv=CV_T('Needs Verification','รอการยืนยัน');
+ const est=C?new Map(L.map(v=>{try{return[v,jvSel(v,day)?ccVenueEst(C,v):null]}catch(e){return[v,null]}})):null;
+ return`<h2>${CV_T('Compare venues','เปรียบเทียบสถานที่')}</h2><div style="overflow-x:auto"><table class="cctab jvcmp">${row(CV_T('Venue','สถานที่'),v=>`<b>${esc(v.n)}</b>`)}${row(CV_T('Location','ที่ตั้ง'),v=>`${esc(v.city)}, ${esc(v.pref)}`)}${row(CV_T('Category','ประเภท'),v=>CV_T(v.jp.vc,JV_VCTH[v.jp.vc]))}${row(CV_T('Status','สถานะ'),v=>{const s=jvStat(v,day);return CV_T(JV_ST[s][0],JV_ST[s][1])})}${row(CV_T('Capacity','ความจุ'),v=>jvCap(v)?jvCap(v).toLocaleString():nv)}${row(CV_T('Fee type','ชนิดค่าเช่า'),jvFeeTxt)}${row(CV_T('Weekday show','แสดงวันธรรมดา'),v=>jvCap(v)?yen(jvFeeWd(v)):nv)}${row(CV_T('Weekend show','แสดงวันหยุด'),v=>jvCap(v)?yen(jvFee(v)):nv)}${row(CV_T('Weekend fee per seat','ค่าเช่าวันหยุดต่อที่นั่ง'),v=>jvCap(v)?yen(Math.round(jvFee(v)/jvCap(v))):nv)}${est?row(CV_T('Expected audience','ผู้ชมที่คาด'),v=>est.get(v)?'~'+est.get(v).dem.toLocaleString():'—')+row(CV_T('Total expenses','ค่าใช้จ่ายรวม'),v=>est.get(v)&&est.get(v).K?yen(est.get(v).K.total):'—'):''}${row('',v=>`<button class="b s" onclick="jvCmp('${v.id}')">${CV_T('Remove','เอาออก')}</button>`)}</table></div>`}
+{const f=modal;modal=function(){const M=ui.mod;if(!M||(M.t!='jvd'&&M.t!='jvcmp'))return f.apply(this,arguments);const h=M.t=='jvd'?jvDetail(M.id):jvCompare();ui.mod={t:'html',h};try{return f.apply(this,arguments)}finally{ui.mod=M}}}
+// election-ceremony venue list: bookable venues of 1,500 seats and more, grouped by region
+function jvGeOpts(C){const day=C?C.start:S.day,L=CC_V.filter(v=>v.id==(C&&C.vid)||(jvSel(v,day)&&jvCap(v)>=1500)).sort((a,b)=>jvCap(b)-jvCap(a));return Object.keys(JV_REG).map(r=>{const R=L.filter(v=>JV_REGOF[v.pref]==r);return R.length?`<optgroup label="${CV_T(r,JV_REGTH[r])}">${R.map(v=>`<option value="${v.id}" ${C&&v.id==C.vid?'selected':''}>${esc(v.n)} · ${jvCap(v).toLocaleString()} · ${esc(v.pref)}</option>`).join('')}</optgroup>`:''}).join('')}
+{const f=geCcVenueSet;geCcVenueSet=function(x){const C=geCcOf(geCur()),v=ccV(x);if(C&&v&&C.vid!=x&&!jvSel(v,C.start))return toast(v.n+': '+jvWhy(v,C.start),'err');return f.apply(this,arguments)}}
 
 </script>
 </body></html>

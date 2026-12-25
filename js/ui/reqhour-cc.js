@@ -24,14 +24,14 @@ CC_TYPE.rh='Request Hour';
 {const f=ccTypeF;ccTypeF=function(C){return C&&C.type=='rh'?1.12:f.apply(this,arguments)}}
 const rhOfC=C=>C&&C.rh?rhGet(C.rh):null;
 const RH_SLOTS={1:[[0,'e']],2:[[0,'e'],[1,'e']],3:[[0,'e'],[1,'e'],[2,'e']],4:[[0,'e'],[1,'a'],[1,'e'],[2,'e']],5:[[0,'e'],[1,'a'],[1,'e'],[2,'a'],[2,'e']]};
-function rhVenue(){const L=Object.values(CC_V||{});const pick=c=>L.filter(v=>v.cat==c).sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0))[0];return pick('arena')||pick('lhall')||pick('dome')||L[0]||null}
+function rhVenue(day){const L=Object.values(CC_V||{}).filter(v=>typeof jvSel!='function'||jvSel(v,day));const pick=c=>L.filter(v=>v.cat==c).sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0))[0];return pick('arena')||pick('lhall')||pick('dome')||L[0]||null}
 // a current member for an empty original place: Revival performer → original team → popularity
 function rhFill(C,it,M){const used=new Set(it.pos.map(z=>z.m).filter(x=>x!=null)),P=new Set(C.parts),ok=id=>{const m=get(id);return m&&P.has(id)&&m.status!='graduated'&&!used.has(id)};
  const rev=[];try{rhRevivals(it.gid+':'+it.song).forEach(R=>R.mem.forEach(id=>rev.push(id)))}catch(e){}
  const team=M&&M.team?S.members.filter(m=>m.tid==M.team).map(m=>m.id):[],grp=S.members.filter(m=>(m.group==it.gid||(typeof gsGid=='function'&&gsGid(m)==it.gid))).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id);
  const Q=[...rev,...team,...grp].filter((id,i,a)=>a.indexOf(id)==i);
  it.pos.forEach(z=>{if(z.m!=null)return;const id=Q.find(ok);if(id==null)return;z.m=id;z.rf=1;used.add(id)})}
-function rhMakeConcert(E){if(!E||E.cc||!E.rank||!E.rank.length)return null;const X=ccS(),id='cc'+(++X.seq),V=rhVenue(),G=rhGroups(E),gids=new Set(G.map(g=>g.id));
+function rhMakeConcert(E){if(!E||E.cc||!E.rank||!E.rank.length)return null;const X=ccS(),id='cc'+(++X.seq),V=rhVenue(Math.max(E.date,S.day+21)),G=rhGroups(E),gids=new Set(G.map(g=>g.id));
  const C={id,name:E.name,type:'rh',host:E.gid,anni:null,grad:[],vid:V?V.id:null,vcfg:'seat',start:Math.max(E.date,S.day+21),pf:[],parts:[],sets:{},snap:{},status:'plan',created:S.day,log:[],rh:E.id};
  C.parts=S.members.filter(m=>m.status!='graduated'&&(isAct(m)||m.status=='trainee')&&gids.has(typeof gsGid=='function'?gsGid(m):m.group)).map(m=>m.id);
  const PR=rhPerfRanks(E.rank.length,E.nperf);

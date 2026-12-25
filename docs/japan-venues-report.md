@@ -1,0 +1,313 @@
+# Japan venue database: validation report
+
+Checked on 25 December 2026. The database is **not** fully verified. Every item below still needs a check with the venue.
+
+- Records in the database: 563 from the tour brief, two replacement halls (OITA PORT HALL, Wakayamajo Hall), Tokyo Garden Theater, Nissan Stadium and the GMO ARENA stadium configuration that the game already had
+- Prefectures: 47 of 47
+- Operation evidence and a capacity figure: 471 (some of these are closed for a period, see below)
+- Published fees: Fukuoka (Marine Messe Hall A and B, Congress Center, Civic Hall), ROHM Theatre Kyoto, and the fees the game already had (Tokyo International Forum Hall A, GMO ARENA saitama; Zepp halls as reference prices)
+- All other fees: "Contact Venue". The game charges an in-game quotation, which is not a real price
+
+## How each field was checked
+
+- Operation: a dated event on a ticket-listing page (ticketjam.jp), a promoter schedule, or current information on the official website.
+- Capacity: the ticket-listing page, compared with the tour brief. When they differ by more than 18% the lower figure is used and both are shown. These are secondary sources, not the venues' own concert layouts.
+- End-stage and center-stage capacities, equipment fees and rental duration: not found for the new venues, shown as "Needs Verification" or left out.
+
+## Closures
+
+- `jp005` Sapporo Concert Hall Kitara (札幌コンサートホール Kitara), Sapporo, Hokkaido: Renovation closure planned from September 2028 to around June 2030.
+- `jp037` Tokyo Electron Hall Miyagi (東京エレクトロンホール宮城), Sendai, Miyagi: Open until 25 December 2028, then closes.
+- `jp086` Bunkamura Orchard Hall (Bunkamura オーチャードホール), Shibuya, Tokyo: Closes from 4 January 2027 for the Bunkamura renovation; reopening planned in 2030 (exact date not verified).
+- `jp134` Yokohama Mint Hall (横浜Mint Hall), Yokohama, Kanagawa: Closed on 30 September 2026.
+- `jp147` Fujisawa Civic Hall (藤沢市民会館), Fujisawa, Kanagawa: Closed at the end of March 2026; rebuilding plan on hold.
+- `gmoa` GMO ARENA saitama (Saitama Super Arena) (GMOアリーナさいたま), Saitama, Saitama: Closed for major renovation until around the end of March 2027.
+- `jp175` Ishioka Civic Hall (石岡市民会館), Ishioka, Ibaraki: Closed in March 2020.
+- `jp183` Tochigi City Cultural Center (とちぎ岩下の新生姜ホール), Tochigi, Tochigi: Closed for major renovation since 1 April 2026; reopening date not verified.
+- `jp209` Toyama Aubade Hall (オーバード・ホール), Toyama, Toyama: Main Hall closed from 17 November 2025 for about two years.
+- `jp268` Shizuoka Civic Cultural Hall – Large Hall (静岡市民文化会館 大ホール), Shizuoka, Shizuoka: Closed for renovation; partial reopening planned for January 2028.
+- `jp287` Nagoya Congress Center – Century Hall (名古屋国際会議場 センチュリーホール), Nagoya, Aichi: Closed for renovation until 31 March 2027.
+- `jp344` Umeda TRAD (梅田TRAD), Osaka, Osaka: Closed on 31 October 2024.
+- `jp384` Biwako Hall – Large Hall (滋賀県立芸術劇場びわ湖ホール 大ホール), Otsu, Shiga: Closed for major renovation; reopening planned from March 2028.
+- `jp393` Wakayama Civic Hall (和歌山市民会館), Wakayama, Wakayama: Closed; replaced by Wakayamajo Hall (opened October 2021).
+- `jp427` Shimane Prefectural Assembly Hall (島根県民会館), Matsue, Shimane: Closed for major renovation since 1 June 2026; reopening date not verified.
+- `jp446` Tokushima Civic Hall (徳島市立文化センター), Tokushima, Tokushima: Out of use since fiscal 2015.
+- `jp517` Kumamoto Prefectural Theater – Concert Hall (熊本県立劇場 コンサートホール), Kumamoto, Kumamoto: Closed for works, expected until around February 2028 (start date not verified).
+- `jp518` Kumamoto Prefectural Theater – Theater Hall (熊本県立劇場 演劇ホール), Kumamoto, Kumamoto: Closed for works, expected until around February 2028 (start date not verified).
+- `jp533` Oita T.O.P.S Bitts HALL (T.O.P.S Bitts HALL), Oita, Oita: Closed; the site is now OITA PORT HALL (opened September 2026). Exact closing date not verified.
+- `jp550` Kagoshima Citizens' Culture Hall – First Hall (川商ホール 第1ホール), Kagoshima, Kagoshima: Closed for ceiling works; the operator plans to reopen in January 2028 (start date not verified).
+- `jp551` Kagoshima Citizens' Culture Hall – Second Hall (川商ホール 第2ホール), Kagoshima, Kagoshima: Closed for ceiling works; the operator plans to reopen in January 2028 (start date not verified).
+- `jp564` Naha Civic Hall (那覇市民会館), Naha, Okinawa: No longer in use; replaced by the Naha Cultural Arts Theater NAHArt.
+- `jp573` Okinawa City Civic Hall (沖縄市民会館), Okinawa City, Okinawa: Closed since April 2025; no reopening date.
+
+## Operation not verified (cannot be booked)
+
+- `jp010` Sound Lab mole (SOUND LAB mole), Sapporo, Hokkaido: No dated 2026–2027 event or current official information was found.
+- `jp012` KRAPS HALL (クラップスホール), Sapporo, Hokkaido: No dated 2026–2027 event or current official information was found.
+- `jp057` Yonezawa Civic Cultural Hall (米沢市市民文化会館), Yonezawa, Yamagata: Closure planned in fiscal 2027; dates not verified.
+- `jp097` Zepp Shibuya (Zepp Shibuya), Shibuya, Tokyo: No dated 2026–2027 event or current official information was found.
+- `jp153` Funabashi Arena (船橋アリーナ), Funabashi, Chiba: No dated 2026–2027 event or current official information was found.
+- `jp173` Tsukuba Civic Hall (つくば市民ホール), Tsukuba, Ibaraki: No dated 2026–2027 event or current official information was found.
+- `jp176` Kashima Civic Cultural Center (鹿嶋勤労文化会館), Kashima, Ibaraki: No dated 2026–2027 event or current official information was found.
+- `jp185` HEAVEN'S ROCK Utsunomiya (HEAVEN'S ROCK 宇都宮), Utsunomiya, Tochigi: The ticket listing is for another hall of the same name (VJ-2).
+- `jp186` KENT (KENT), Utsunomiya, Tochigi: No dated 2026–2027 event or current official information was found.
+- `jp192` Kiryu Civic Cultural Center (美喜仁桐生文化会館), Kiryu, Gunma: No dated 2026–2027 event or current official information was found.
+- `jp193` CLUB FLEEZ (高崎CLUB FLEEZ), Takasaki, Gunma: No dated 2026–2027 event or current official information was found.
+- `jp194` Takasaki TRUST (高崎TRUST), Takasaki, Gunma: No dated 2026–2027 event or current official information was found.
+- `jp207` Tsubame-Sanjo Regional Industry Promotion Center (燕三条地場産業振興センター), Sanjo, Niigata: No dated 2026–2027 event or current official information was found.
+- `jp214` Takaoka Cultural Hall (高岡市民会館), Takaoka, Toyama: No dated 2026–2027 event or current official information was found.
+- `jp227` Komatsu Civic Center (小松市團十郎芸術劇場うらら), Komatsu, Ishikawa: Works notice on the official site; dates not verified.
+- `jp234` Fukui Hall B (福井Hall B), Fukui, Fukui: The listing (70 people) does not match a concert hall.
+- `jp243` Fuji Five Lakes Cultural Center (富士五湖文化センター), Fujiyoshida, Yamanashi: No dated 2026–2027 event or current official information was found.
+- `jp244` Fuefuki Kasugai General Hall (笛吹市スコレーセンター), Fuefuki, Yamanashi: Renovation closure notice on the official site; dates not verified.
+- `jp256` Iida Cultural Hall (飯田文化会館), Iida, Nagano: Renovation notice on the official site; dates not verified.
+- `jp257` Komoro Civic Hall (小諸市文化センター), Komoro, Nagano: No dated 2026–2027 event or current official information was found.
+- `jp263` Kakamigahara Civic Hall (各務原市民会館), Kakamigahara, Gifu: No dated 2026–2027 event or current official information was found.
+- `jp264` Ogaki Civic Hall (大垣市民会館), Ogaki, Gifu: No dated 2026–2027 event or current official information was found.
+- `jp327` Suminoe Cultural Center (住之江区民ホール), Osaka, Osaka: No dated 2026–2027 event or current official information was found.
+- `jp350` Kyoto Prefectural Culture Hall (京都府立文化芸術会館), Kyoto, Kyoto: No dated 2026–2027 event or current official information was found.
+- `jp361` MUSEUM (MUSEUM), Kyoto, Kyoto: No dated 2026–2027 event or current official information was found.
+- `jp379` Nara Prefectural Convention Center (奈良県コンベンションセンター), Nara, Nara: No dated 2026–2027 event or current official information was found.
+- `jp383` Nara Vanda Melilie (Vanda Melilie), Nara, Nara: No dated 2026–2027 event or current official information was found.
+- `jp398` Kainan Civic Hall (海南市民交流センター), Kainan, Wakayama: No dated 2026–2027 event or current official information was found.
+- `jp401` Mie Center Palace (三重センターパレス), Tsu, Mie: No dated 2026–2027 event or current official information was found.
+- `jp404` Suzuka Civic Hall (鈴鹿市文化会館), Suzuka, Mie: No dated 2026–2027 event or current official information was found.
+- `jp405` Matsusaka Civic Cultural Hall (農業屋コミュニティ文化センター), Matsusaka, Mie: No dated 2026–2027 event or current official information was found.
+- `jp415` Okayama Symphony Hall (岡山シンフォニーホール), Okayama, Okayama: No dated 2026–2027 event or current official information was found.
+- `jp421` Tottori Civic Hall (鳥取市民会館), Tottori, Tottori: No dated 2026–2027 event or current official information was found.
+- `jp425` Tottori Prefectural Gymnasium (Yamata Sports Park) (鳥取県立鳥取産業体育館), Tottori, Tottori: No dated 2026–2027 event or current official information was found.
+- `jp426` Shimane Prefectural Convention Center (Kunibiki Messe) (島根県立産業交流会館), Matsue, Shimane: No dated 2026–2027 event or current official information was found.
+- `jp428` Matsue Terrsa (松江テルサ), Matsue, Shimane: No dated 2026–2027 event or current official information was found.
+- `jp433` Shunan City Bunka Kaikan (周南市文化会館), Shunan, Yamaguchi: No dated 2026–2027 event or current official information was found.
+- `jp437` Yamaguchi Prefectural General Gymnasium (維新百年記念公園), Yamaguchi, Yamaguchi: No dated 2026–2027 event or current official information was found.
+- `jp440` Reoma Hall (レオマホール), Marugame, Kagawa: No dated 2026–2027 event or current official information was found.
+- `jp443` Kagawa Prefectural Gymnasium (香川県立体育館), Takamatsu, Kagawa: No dated 2026–2027 event or current official information was found.
+- `jp445` Awa Odori Kaikan (阿波おどり会館), Tokushima, Tokushima: No dated 2026–2027 event or current official information was found.
+- `jp454` Shikoku Chuo City Civic Cultural Hall (しこちゅ～ホール), Shikokuchuo, Ehime: No dated 2026–2027 event or current official information was found.
+- `jp456` Kochi Prefectural Gymnasium (高知県立県民体育館), Kochi, Kochi: No dated 2026–2027 event or current official information was found.
+- `jp458` Kochi City Culture Hall (高知市文化ホール), Kochi, Kochi: No dated 2026–2027 event or current official information was found.
+- `jp484` Kitakyushu Soleil Hall (アルモニーサンク 北九州ソレイユホール), Kitakyushu, Fukuoka: No dated 2026–2027 event or current official information was found.
+- `jp488` Kokura WOW! (小倉WOW!), Kitakyushu, Fukuoka: No dated 2026–2027 event or current official information was found.
+- `jp490` Kurume Civic Hall (久留米市民文化会館), Kurume, Fukuoka: No dated 2026–2027 event or current official information was found.
+- `jp498` Karatsu Civic Hall (唐津市民会館), Karatsu, Saga: No dated 2026–2027 event or current official information was found.
+- `jp499` Takeo Civic Cultural Center (武雄市文化会館), Takeo, Saga: No dated 2026–2027 event or current official information was found.
+- `jp500` Kanzaki City Chuo Community Hall (神埼市中央公民館), Kanzaki, Saga: No dated 2026–2027 event or current official information was found.
+- `jp502` RAG-G (RAG-G), Saga, Saga: No dated 2026–2027 event or current official information was found.
+- `jp506` Nagasaki Prefectural General Gymnasium (長崎県立総合体育館), Nagasaki, Nagasaki: No dated 2026–2027 event or current official information was found.
+- `jp509` Sasebo Civic Hall (アルカスSASEBO), Sasebo, Nagasaki: No dated 2026–2027 event or current official information was found.
+- `jp510` Sasebo City Community Center (佐世保市体育文化館), Sasebo, Nagasaki: No dated 2026–2027 event or current official information was found.
+- `jp513` Omura Civic Hall (シーハットおおむら), Omura, Nagasaki: No dated 2026–2027 event or current official information was found.
+- `jp514` Iki Cultural Hall (壱岐の島ホール), Iki, Nagasaki: No dated 2026–2027 event or current official information was found.
+- `jp524` Yatsushiro Civic Hall (八代市民ホール), Yatsushiro, Kumamoto: No dated 2026–2027 event or current official information was found.
+- `jp525` Arao Civic Hall (荒尾総合文化センター), Arao, Kumamoto: No dated 2026–2027 event or current official information was found.
+- `jp526` Hitoyoshi Culture Hall (人吉カルチャーパレス), Hitoyoshi, Kumamoto: No dated 2026–2027 event or current official information was found.
+- `jp527` Kikuyo Town Multipurpose Hall (菊陽町図書館ホール), Kikuyo, Kumamoto: No dated 2026–2027 event or current official information was found.
+- `jp536` Nakatsu Cultural Hall (中津文化会館), Nakatsu, Oita: No dated 2026–2027 event or current official information was found.
+- `jp543` Miyazaki WEATHER KING (WEATHER KING), Miyazaki, Miyazaki: No dated 2026–2027 event or current official information was found.
+- `jp545` Miyazaki SR BOX (SR BOX), Miyazaki, Miyazaki: No dated 2026–2027 event or current official information was found.
+- `jp548` Nichinan Civic Hall (日南市文化センター), Nichinan, Miyazaki: No dated 2026–2027 event or current official information was found.
+- `jp556` Kagoshima SPEED KING (SPEED KING), Kagoshima, Kagoshima: No dated 2026–2027 event or current official information was found.
+- `jp560` Amami Cultural Center (奄美川商ホール（奄美文化センター）), Amami, Kagoshima: No dated 2026–2027 event or current official information was found.
+- `jp561` Izumi Civic Hall (出水市文化会館), Izumi, Kagoshima: No dated 2026–2027 event or current official information was found.
+- `jp569` Music Town Otoichiba (ミュージックタウン音市場), Okinawa City, Okinawa: Hall renovation closure notice on the official site; dates not verified.
+- `jp575` Ishikawa Civic Hall (うるま市石川会館), Uruma, Okinawa: No dated 2026–2027 event or current official information was found.
+- `jp577` Nanjo Cultural Center (南城市文化センター シュガーホール), Nanjo, Okinawa: No dated 2026–2027 event or current official information was found.
+- `jp578` Ishigaki Civic Hall (石垣市民会館), Ishigaki, Okinawa: No dated 2026–2027 event or current official information was found.
+
+## Capacity not verified (cannot be booked)
+
+- `jp017` Hakodate Civic Hall (函館市民会館), Hakodate, Hokkaido
+- `jp021` Tomakomai Civic Cultural Hall (苫小牧市民文化ホール), Tomakomai, Hokkaido
+- `jp026` Hirosaki KEEP THE BEAT (弘前KEEP THE BEAT), Hirosaki, Aomori
+- `jp027` Hachinohe City Public Hall (八戸市公会堂), Hachinohe, Aomori
+- `jp056` Sandinista (Sandinista), Yamagata, Yamagata
+- `jp173` Tsukuba Civic Hall (つくば市民ホール), Tsukuba, Ibaraki
+- `jp185` HEAVEN'S ROCK Utsunomiya (HEAVEN'S ROCK 宇都宮), Utsunomiya, Tochigi
+- `jp186` KENT (KENT), Utsunomiya, Tochigi
+- `jp192` Kiryu Civic Cultural Center (美喜仁桐生文化会館), Kiryu, Gunma
+- `jp207` Tsubame-Sanjo Regional Industry Promotion Center (燕三条地場産業振興センター), Sanjo, Niigata
+- `jp216` Tonami Cultural Hall (砺波市文化会館), Tonami, Toyama
+- `jp229` Nanao Civic Hall (七尾市文化ホール), Nanao, Ishikawa
+- `jp234` Fukui Hall B (福井Hall B), Fukui, Fukui
+- `jp253` Sound Hall a.C (Sound Hall a.C), Matsumoto, Nagano
+- `jp273` Act City Hamamatsu – Exhibition Event Hall (アクトシティ浜松 展示イベントホール), Hamamatsu, Shizuoka
+- `jp304` Toyota Civic Cultural Hall (豊田市民文化会館), Toyota, Aichi
+- `jp327` Suminoe Cultural Center (住之江区民ホール), Osaka, Osaka
+- `jp361` MUSEUM (MUSEUM), Kyoto, Kyoto
+- `jp373` Himeji Civic Hall (姫路市市民会館), Himeji, Hyogo
+- `jp383` Nara Vanda Melilie (Vanda Melilie), Nara, Nara
+- `jp401` Mie Center Palace (三重センターパレス), Tsu, Mie
+- `jp411` JMS Aster Plaza (JMSアステールプラザ), Hiroshima, Hiroshima
+- `jp414` Okayama Convention Center (Mamakari Forum) (岡山コンベンションセンター), Okayama, Okayama
+- `jp437` Yamaguchi Prefectural General Gymnasium (維新百年記念公園), Yamaguchi, Yamaguchi
+- `jp440` Reoma Hall (レオマホール), Marugame, Kagawa
+- `jp443` Kagawa Prefectural Gymnasium (香川県立体育館), Takamatsu, Kagawa
+- `jp445` Awa Odori Kaikan (阿波おどり会館), Tokushima, Tokushima
+- `jp448` Anan City Culture Hall (阿南市文化会館), Anan, Tokushima
+- `jp451` Ehime Prefectural Culture Hall (Himegin Hall) (愛媛県県民文化会館), Matsuyama, Ehime
+- `jp454` Shikoku Chuo City Civic Cultural Hall (しこちゅ～ホール), Shikokuchuo, Ehime
+- `jp458` Kochi City Culture Hall (高知市文化ホール), Kochi, Kochi
+- `jp476` UNITEDLAB (UNITEDLAB), Fukuoka, Fukuoka
+- `jp482` Kitakyushu Messe (West Japan General Exhibition Center) (西日本総合展示場), Kitakyushu, Fukuoka
+- `jp490` Kurume Civic Hall (久留米市民文化会館), Kurume, Fukuoka
+- `jp500` Kanzaki City Chuo Community Hall (神埼市中央公民館), Kanzaki, Saga
+- `jp506` Nagasaki Prefectural General Gymnasium (長崎県立総合体育館), Nagasaki, Nagasaki
+- `jp518` Kumamoto Prefectural Theater – Theater Hall (熊本県立劇場 演劇ホール), Kumamoto, Kumamoto
+- `jp524` Yatsushiro Civic Hall (八代市民ホール), Yatsushiro, Kumamoto
+- `jp537` Saiki Civic Hall (さいき城山桜ホール), Saiki, Oita
+- `jp548` Nichinan Civic Hall (日南市文化センター), Nichinan, Miyazaki
+- `jp551` Kagoshima Citizens' Culture Hall – Second Hall (川商ホール 第2ホール), Kagoshima, Kagoshima
+- `jp556` Kagoshima SPEED KING (SPEED KING), Kagoshima, Kagoshima
+- `jp559` Satsumasendai Civic Center (SSプラザせんだい), Satsumasendai, Kagoshima
+- `jp571` Okinawa Convention Center – Exhibition Hall (沖縄コンベンションセンター 展示棟), Ginowan, Okinawa
+- `jp574` Ginowan Civic Hall (宜野湾市民会館), Ginowan, Okinawa
+
+## Capacity from the brief only
+
+- `jp013` SPiCE (SPiCE), Sapporo, Hokkaido: 200
+- `jp028` Hachinohe ROXX (八戸ROXX), Hachinohe, Aomori: 200
+- `jp029` Morioka Civic Cultural Hall (盛岡市民文化ホール), Morioka, Iwate: 1,510
+- `jp048` Akita Arts Theatre Mille Has (あきた芸術劇場ミルハス), Akita, Akita: 2,007
+- `jp063` Koriyama Civic Cultural Center (けんしん郡山文化センター), Koriyama, Fukushima: 2,004
+- `jp065` Iwaki SONIC (いわきSONIC), Iwaki, Fukushima: 300
+- `jp071` Meiji Jingu Stadium (明治神宮野球場), Shinjuku, Tokyo: 30,969
+- `jp077` Keio Arena TOKYO (Musashino Forest Sport Plaza) (京王アリーナTOKYO（武蔵野の森総合スポーツプラザ）), Chofu, Tokyo: 10,000
+- `jp097` Zepp Shibuya (Zepp Shibuya), Shibuya, Tokyo: 1,500
+- `jp099` EX THEATER ROPPONGI (EX THEATER ROPPONGI), Minato, Tokyo: 1,746
+- `jp114` Ikebukuro harevutai (池袋harevutai), Toshima, Tokyo: 500
+- `jp116` Akabane ReNY alpha (赤羽ReNY alpha), Kita, Tokyo: 600
+- `jp118` Kichijoji STAR PINE'S CAFE (吉祥寺STAR PINE'S CAFE), Musashino, Tokyo: 150
+- `jp120` Shimokitazawa ERA (下北沢ERA), Setagaya, Tokyo: 250
+- `jp121` Koenji HIGH (高円寺HIGH), Suginami, Tokyo: 250
+- `jp129` Yokohama Budokan (横浜武道館), Yokohama, Kanagawa: 5,000
+- `jp142` Serbian Night (セルビアンナイト), Kawasaki, Kanagawa: 200
+- `jp150` Makuhari Event Hall (幕張イベントホール), Chiba, Chiba: 7,860
+- `jp152` Chiba Port Arena (千葉ポートアリーナ), Chiba, Chiba: 7,500
+- `jp170` Omiya Sonic City Small Hall (ソニックシティ 小ホール), Saitama, Saitama: 496
+- `jp181` Tochigi Prefectural Cultural Center (栃木県総合文化センター), Utsunomiya, Tochigi: 1,604
+- `jp194` Takasaki TRUST (高崎TRUST), Takasaki, Gunma: 200
+- `jp269` Shizuoka Convention & Arts Center Granship (グランシップ), Shizuoka, Shizuoka: 4,600
+- `jp284` IG Arena (IGアリーナ), Nagoya, Aichi: 17,000
+- `jp285` Aichi Sky Expo – Exhibition Hall A (Aichi Sky Expo), Tokoname, Aichi: 6,500
+- `jp293` ElectricLadyLand (ElectricLadyLand), Nagoya, Aichi: 750
+- `jp295` ReNY limited (ReNY limited), Nagoya, Aichi: 780
+- `jp297` ell.FITS ALL (ell.FITS ALL), Nagoya, Aichi: 300
+- `jp298` ell.SIZE (ell.SIZE), Nagoya, Aichi: 250
+- `jp311` Panasonic Stadium Suita (パナソニックスタジアム吹田), Suita, Osaka: 40,000
+- `jp315` Ookini Arena Maishima (おおきにアリーナ舞洲), Osaka, Osaka: 7,056
+- `jp326` Izumi Hall (いずみホール), Osaka, Osaka: 821
+- `jp333` BananaHall (BananaHall), Osaka, Osaka: 500
+- `jp341` ANIMA (ANIMA), Osaka, Osaka: 350
+- `jp359` Live House DEWEY (Live House DEWEY), Kyoto, Kyoto: 100
+- `jp365` Kobe International Conference Center (神戸国際会議場), Kobe, Hyogo: 692
+- `jp378` Nara Centennial Hall (なら100年会館), Nara, Nara: 1,476
+- `jp379` Nara Prefectural Convention Center (奈良県コンベンションセンター), Nara, Nara: 2,046
+- `jp387` Ritto Arts and Culture Center Sakura (栗東芸術文化会館さきら), Ritto, Shiga: 810
+- `jp468` Fukuoka Civic Hall (福岡市民ホール), Fukuoka, Fukuoka: 2,000
+- `jp478` Queblick (Queblick), Fukuoka, Fukuoka: 200
+- `jp481` graf (graf), Fukuoka, Fukuoka: 150
+- `jp489` Kurume City Plaza (久留米シティプラザ), Kurume, Fukuoka: 1,514
+- `jp496` Saga Civic Hall (ミズ ウェルビーホール（佐賀市文化会館）), Saga, Saga: 1,811
+- `jp503` Nagasaki Stadium City HAPPINESS ARENA (長崎スタジアムシティ HAPPINESS ARENA), Nagasaki, Nagasaki: 6,000
+- `jp504` Nagasaki Brick Hall (長崎ブリックホール), Nagasaki, Nagasaki: 2,002
+- `jp509` Sasebo Civic Hall (アルカスSASEBO), Sasebo, Nagasaki: 2,000
+- `jp516` Kumamoto Castle Hall – Main Hall (熊本城ホール メインホール), Kumamoto, Kumamoto: 2,304
+- `jp517` Kumamoto Prefectural Theater – Concert Hall (熊本県立劇場 コンサートホール), Kumamoto, Kumamoto: 1,810
+- `jp520` Kumamoto B.9 V1 (熊本B.9 V1), Kumamoto, Kumamoto: 700
+- `jp521` Kumamoto B.9 V2 (熊本B.9 V2), Kumamoto, Kumamoto: 300
+- `jp523` NAVARO (NAVARO), Kumamoto, Kumamoto: 200
+- `jp542` New Wel City Miyazaki – Main Hall (ニューウェルシティ宮崎 大ホール), Miyazaki, Miyazaki: 700
+- `jp566` Output (Output), Naha, Okinawa: 250
+- `jp568` Okinawa Arena (沖縄アリーナ), Okinawa City, Okinawa: 10,000
+
+## Capacity sources differ
+
+- `jp010` Sound Lab mole (SOUND LAB mole), Sapporo, Hokkaido: Sources differ (250 / 450); the lower figure is used.
+- `jp011` BESSIE HALL (ベッシーホール), Sapporo, Hokkaido: Sources differ (200 / 250); the lower figure is used.
+- `jp012` KRAPS HALL (クラップスホール), Sapporo, Hokkaido: Sources differ (200 / 300); the lower figure is used.
+- `jp018` Otaru Goldstone (小樽GOLDSTONE), Otaru, Hokkaido: Sources differ (300 / 500); the lower figure is used.
+- `jp031` Morioka Club Change (盛岡Club Change), Morioka, Iwate: Sources differ (150 / 200); the lower figure is used.
+- `jp036` Sendai Sun Plaza Hall (仙台サンプラザホール), Sendai, Miyagi: Sources differ (2,054 / 2,710); the lower figure is used.
+- `jp044` enn 3rd (enn 3rd), Sendai, Miyagi: Sources differ (100 / 200); the lower figure is used.
+- `jp093` Korakuen Hall (後楽園ホール), Bunkyo, Tokyo: Sources differ (1,403 / 2,005); the lower figure is used.
+- `jp102` Spotify O-nest (Spotify O-nest), Shibuya, Tokyo: Sources differ (200 / 250); the lower figure is used.
+- `jp110` GRIT at Shibuya (GRIT at Shibuya), Shibuya, Tokyo: Sources differ (200 / 350); the lower figure is used.
+- `jp117` Kichijoji CLUB SEATA (吉祥寺CLUB SEATA), Musashino, Tokyo: Sources differ (300 / 500); the lower figure is used.
+- `jp122` Machida CLASSIX (町田CLASSIX), Machida, Tokyo: Sources differ (200 / 250); the lower figure is used.
+- `jp132` YOKOHAMA COAST (YOKOHAMA COAST), Yokohama, Kanagawa: Sources differ (800 / 2,035); the lower figure is used.
+- `jp134` Yokohama Mint Hall (横浜Mint Hall), Yokohama, Kanagawa: Sources differ (184 / 300); the lower figure is used.
+- `jp144` Sagamihara Civic Hall (相模原市民会館), Sagamihara, Kanagawa: Sources differ (1,270 / 1,790); the lower figure is used.
+- `jp157` Kashiwa DOMe (柏DOMe), Kashiwa, Chiba: Sources differ (200 / 250); the lower figure is used.
+- `jp159` Kashiwa ALIVE (柏ALIVE), Kashiwa, Chiba: Sources differ (150 / 200); the lower figure is used.
+- `jp195` Maebashi DYVER (前橋DYVER), Maebashi, Gunma: Sources differ (200 / 250); the lower figure is used.
+- `jp201` NIIGATA GOLDEN PIGS BLACK STAGE (GOLDEN PIGS BLACK STAGE), Niigata, Niigata: Sources differ (150 / 200); the lower figure is used.
+- `jp203` NEXS NIIGATA (NEXS NIIGATA), Niigata, Niigata: Sources differ (400 / 500); the lower figure is used.
+- `jp213` Soul Power (SOUL POWER), Toyama, Toyama: Sources differ (200 / 300); the lower figure is used.
+- `jp223` Eight Hall (EIGHT HALL), Kanazawa, Ishikawa: Sources differ (400 / 500); the lower figure is used.
+- `jp224` AZ (AZ), Kanazawa, Ishikawa: Sources differ (200 / 300); the lower figure is used.
+- `jp225` Kanazawa GOLD CREEK (金沢GOLD CREEK), Kanazawa, Ishikawa: Sources differ (200 / 250); the lower figure is used.
+- `jp233` Fukui CHOP (福井CHOP), Fukui, Fukui: Sources differ (200 / 300); the lower figure is used.
+- `jp239` Kofu CONVICTION (甲府CONVICTION), Kofu, Yamanashi: Sources differ (250 / 350); the lower figure is used.
+- `jp240` Kofu Kazoo Hall (甲府KAZOO HALL), Kofu, Yamanashi: Sources differ (200 / 300); the lower figure is used.
+- `jp248` Nagano CLUB JUNK BOX (長野CLUB JUNK BOX), Nagano, Nagano: Sources differ (300 / 400); the lower figure is used.
+- `jp249` Nagano LIVE HOUSE J (長野LIVE HOUSE J), Nagano, Nagano: Sources differ (200 / 300); the lower figure is used.
+- `jp260` Club-G (Club-G), Gifu, Gifu: Sources differ (300 / 600); the lower figure is used.
+- `jp270` SOUND SHOWER ark (SOUND SHOWER ark), Shizuoka, Shizuoka: Sources differ (400 / 600); the lower figure is used.
+- `jp275` Hamamatsu Madowaku (浜松窓枠), Hamamatsu, Shizuoka: Sources differ (300 / 500); the lower figure is used.
+- `jp276` FORCE (FORCE), Hamamatsu, Shizuoka: Sources differ (200 / 250); the lower figure is used.
+- `vdome` Vantelin Dome Nagoya (バンテリンドーム ナゴヤ), Nagoya, Aichi: Sources differ (40,500 / 50,619); the lower figure is used.
+- `jp301` RAD HALL (RAD HALL), Nagoya, Aichi: Sources differ (200 / 300); the lower figure is used.
+- `jp330` Namba Hatch (なんばHatch), Osaka, Osaka: Sources differ (1,347 / 1,931); the lower figure is used.
+- `jp334` Shangri-La (Shangri-La), Osaka, Osaka: Sources differ (200 / 400); the lower figure is used.
+- `jp336` ESAKA MUSE (ESAKA MUSE), Suita, Osaka: Sources differ (350 / 450); the lower figure is used.
+- `jp342` SUNHALL (SUNHALL), Osaka, Osaka: Sources differ (400 / 500); the lower figure is used.
+- `jp350` Kyoto Prefectural Culture Hall (京都府立文化芸術会館), Kyoto, Kyoto: Sources differ (400 / 500); the lower figure is used.
+- `jp354` Takutaku (磔磔), Kyoto, Kyoto: Sources differ (200 / 350); the lower figure is used.
+- `jp355` Kyoto FANJ (京都FANJ), Kyoto, Kyoto: Sources differ (200 / 400); the lower figure is used.
+- `jp370` Taiyo to Tora (太陽と虎), Kobe, Hyogo: Sources differ (200 / 250); the lower figure is used.
+- `jp371` Chicken George (チキンジョージ), Kobe, Hyogo: Sources differ (300 / 500); the lower figure is used.
+- `jp382` Nara NEVER LAND (NEVER LAND), Nara, Nara: Sources differ (200 / 250); the lower figure is used.
+- `jp390` B-FLAT (B-FLAT), Otsu, Shiga: Sources differ (200 / 300); the lower figure is used.
+- `jp391` Shiga BARI-HARI (滋賀BARI-HARI), Yasu, Shiga: Sources differ (170 / 250); the lower figure is used.
+- `jp395` Wakayama SHELTER (和歌山SHELTER), Wakayama, Wakayama: Sources differ (200 / 400); the lower figure is used.
+- `jp396` GATE (GATE), Wakayama, Wakayama: Sources differ (200 / 250); the lower figure is used.
+- `jp406` M'AXA (M'AXA), Matsusaka, Mie: Sources differ (150 / 300); the lower figure is used.
+- `jp407` Club Chaos (CLUB CHAOS), Yokkaichi, Mie: Sources differ (135 / 200); the lower figure is used.
+- `jp475` Fukuoka Gate's 7 (Gate's7), Fukuoka, Fukuoka: Sources differ (150 / 200); the lower figure is used.
+- `jp477` INSA (INSA), Fukuoka, Fukuoka: Sources differ (200 / 250); the lower figure is used.
+- `jp480` The Voodoo Lounge (The Voodoo Lounge), Fukuoka, Fukuoka: Sources differ (200 / 300); the lower figure is used.
+- `jp493` Munakata Yurix (宗像ユリックス), Munakata, Fukuoka: Sources differ (1,095 / 2,309); the lower figure is used.
+- `jp501` GEILS (佐賀GEILS), Saga, Saga: Sources differ (200 / 350); the lower figure is used.
+- `jp507` DRUM Be-7 (DRUM Be-7), Nagasaki, Nagasaki: Sources differ (300 / 400); the lower figure is used.
+- `jp508` Studio Do! (Studio Do!), Nagasaki, Nagasaki: Sources differ (70 / 200); the lower figure is used.
+- `jp522` Django (Django), Kumamoto, Kumamoto: Sources differ (200 / 300); the lower figure is used.
+- `jp533` Oita T.O.P.S Bitts HALL (T.O.P.S Bitts HALL), Oita, Oita: Sources differ (300 / 600); the lower figure is used.
+- `jp543` Miyazaki WEATHER KING (WEATHER KING), Miyazaki, Miyazaki: Sources differ (400 / 500); the lower figure is used.
+- `jp545` Miyazaki SR BOX (SR BOX), Miyazaki, Miyazaki: Sources differ (200 / 250); the lower figure is used.
+- `jp567` Cyber-Box (Cyber-Box), Naha, Okinawa: Sources differ (200 / 250); the lower figure is used.
+
+## Duplicates merged
+
+- Daikanyama UNIT → UNIT
+- Toyama City Arts and Culture Hall → Toyama Aubade Hall
+- Live House UMBER → Shizuoka UMBER
+- Zepp Nagoya → Zepp Nagoya
+- KBS Hall → Kyoto KBS Hall
+- Fukuoka Kokusai Center → Fukuoka International Center
+- Fukuoka International Congress Center – Main Hall → Fukuoka International Congress Center
+- Kagoshima Civic Hall → Kagoshima Citizens' Culture Hall – First Hall
+
+## Facilities kept as the parent of their halls
+
+- Sapporo Community Plaza
+- Fukuoka Convention Center
+- Kitakyushu Messe
+- Oita Prefectural General Culture Center
+- Koza Music Town
+
+## Left out
+
+- Wakaba Walk Hall: official name not given in the brief
+- Tsuchiura Live House: official name not given in the brief
+- Imizu Cultural Hall: picture-book museum, not a concert venue
+- Yamanashi Prefectural Culture Hall: literature museum, not a concert venue

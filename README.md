@@ -1425,3 +1425,13 @@ Extends the v3 fan database (same Fan IDs, categories, Kami Oshi / Oshi rules, p
   Fans use the existing fan segments and budgets; the ledger is kept and the result is calculated from it once.
 * **Production**: the winners become a normal Special Release project with a locked lineup. It is not a regular single, adds no
   Senbatsu count, and its Center is recorded separately. Members keep a permanent record in `m.ssvRec`.
+
+## Japan venue database
+
+`js/ui/jp-venues-data.js` (data) and `js/ui/jp-venues.js` (logic and screens) add real venues of all 47 prefectures to the
+concert venue list `CC_V`. Concert, ticket, demand, tier, finance and save systems are unchanged.
+
+* **Closures** are date ranges checked against the in-game concert dates; a venue reopens when the calendar passes them.
+* **Unverified** operation or capacity: the venue is listed but cannot be booked.
+* **Unpublished fee**: shown as "Contact Venue"; the game charges a labelled in-game quotation, never ¥0.
+* Checked sources, merged duplicates and everything still missing: `docs/japan-venues-report.md`.

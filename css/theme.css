@@ -2449,3 +2449,9 @@ img.ptth{pointer-events:none;user-select:none}
 .jmpbtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){.hdb{gap:4px}.hdb .b{padding-left:9px;padding-right:9px;min-width:40px}.hd .logo{min-width:0;flex:1 1 0;overflow:hidden}.hd .logo .lg1{font-size:clamp(12px,3.9vw,19px)}}
 @media(max-width:380px){.hd .logo .lg1{font-size:3.2vw}}
+/* Japan venue database */
+.jvq{width:100%;box-sizing:border-box;margin-bottom:8px}.jvfil{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}.jvfil label{display:flex;flex-direction:column;gap:3px;min-width:0}.jvfil select{width:100%;min-width:0;max-width:100%}
+.jvbar{scroll-margin-top:70px}.jvja{font-size:.85em;opacity:.8;flex-basis:100%;overflow-wrap:anywhere}.jvst.A{background:#d9f2e3}.jvst.N{background:#e6e6ee}.jvst.R,.jvst.T{background:#ffe3a8}.jvst.P{background:#f3c9c9}.ccsrc.quo{background:#e9ddff}
+.ccv.jvoff .cvart{filter:grayscale(1)}.jvact{margin-top:8px}.jvpg{justify-content:center;align-items:center;margin:12px 0;gap:14px}.jvtab td:first-child{white-space:normal;min-width:96px;opacity:.8}.jvtab td{overflow-wrap:anywhere;vertical-align:top}.jvtab a{color:inherit;text-decoration:underline}.jvh{overflow-wrap:anywhere}.jvcmp th{text-align:left;min-width:84px}.jvcmp td{min-width:120px;vertical-align:top}
+@media(max-width:480px){.jvfil{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#toast{width:max-content;border-radius:22px;box-sizing:border-box}}
