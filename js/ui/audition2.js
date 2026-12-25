@@ -102,11 +102,11 @@ const AU_WORLD=['HK','VN','SG','MY','ID','MM','KH','LA','BN','TL','IN','FR','AU'
 // recruitment / profile: the full heritage line (e.g. Thai-Korean-Japanese)
 {const f=natLabel;natLabel=function(m){const h=f.apply(this,arguments);try{if(m&&Array.isArray(m.herc)&&m.herc.length>1){const d=[...new Set(m.herc)].map(auDem).join('-');return h+` · <span class="tag">${esc(d)}</span>`}}catch(e){}return h}}
 // ---- 6. starting an audition: country, unique names, heritage codes, name history ------------------------------------------------
-{const f=confirmAud;confirmAud=function(){const a=AU();if(a.type=='country'&&!a.cc)return toast('Choose a country for the Country Audition first.','err');AU_RUN={U:auUsed(),gc:{}};const n0=(S.auds||[]).length;let r;
+{const f=confirmAud;confirmAud=function(){const a=AU();if(a.type=='country'&&!a.cc)return toast('Choose a country for the Country Audition first.','err');AU_RUN={U:auUsed(),gc:{}};const had=(S.auds||[]).some(x=>x.id==a.sid);let r;
  const gb=genBg;let last=null;genBg=function(){last=gb.apply(this,arguments);return last};
  const mk0=mk;mk=function(){const m=mk0.apply(this,arguments);try{if(last){m.herc=last.herc||null;last=null}}catch(e){}return m};
  try{r=f.apply(this,arguments)}finally{genBg=gb;mk=mk0;AU_RUN=null}
- try{const ss=S.auds.length>n0?S.auds.at(-1):null;if(ss&&ss.id==a.sid){if(a.type=='country')ss.cc=a.cc;S.nameHist=S.nameHist||[];ss.cands.forEach(c=>c.m&&S.nameHist.push(c.m.name));if(S.nameHist.length>1500)S.nameHist.splice(0,S.nameHist.length-1500)}}catch(e){console.error(e)}return r}}
+ try{const ss=had?null:S.auds.find(x=>x.id==a.sid);if(ss){if(a.type=='country')ss.cc=a.cc;S.nameHist=S.nameHist||[];ss.cands.forEach(c=>c.m&&S.nameHist.push(c.m.name));if(S.nameHist.length>1500)S.nameHist.splice(0,S.nameHist.length-1500)}}catch(e){console.error(e)}return r}}
 {const f=audErr;audErr=function(a){const e=f.apply(this,arguments);if(a&&a.type=='country'&&!a.cc)e.unshift('Choose a country for the Country Audition.');return e}}
 function auCC(c){const a=AU();a.cc=c;render()}
 // ---- 7. setup page: country picker, 1–100 candidates, ages 12–40 ------------------------------------------------------------------

@@ -62,7 +62,8 @@ function gdrAudWarn(gid,want){const g=grp(gid),t=gGd(g);if(!g||t=='mix'||want==t
   const op=(k,l)=>`<option value="${k}" ${a.gd==k?'selected':''}>${l}</option>`;
   const row=`<div class="row gdaud"><label>${GDR_T('Applicant gender','เพศผู้สมัคร')} <select onchange="gdrAudSet(this.value)">${op('f',GDR_T('Female only','หญิงเท่านั้น'))}${op('m',GDR_T('Male only','ชายเท่านั้น'))}${op('all',GDR_T('All genders','ทุกเพศ'))}</select></label>${grp(a.gid)?`<label>${GDR_T('Type of the destination group','ประเภทของวงปลายทาง')} ${gdrSel(gGd(grp(a.gid)),`gdrGroupSet(${a.gid},this.value)`)}</label>`:''}</div>${gdrAudWarn(a.gid,a.gd)}`;
   h=h.replace('<div class="c" style="margin-top:8px"><h3>Summary</h3>',row+'<div class="c" style="margin-top:8px"><h3>Summary</h3>')}catch(e){console.error(e)}return h}}
-{const f=confirmAud;confirmAud=function(){const a=AU(),n0=S.auds.length,want=gdrAudWant(a);const r=f.apply(this,arguments);try{if(S.auds.length>n0){const ss=S.auds[S.auds.length-1];ss.gd=want;const U={};
+{const f=confirmAud;confirmAud=function(){const a=AU(),had=S.auds.some(x=>x.id==a.sid),want=gdrAudWant(a);const r=f.apply(this,arguments);try{const ss=had?null:S.auds.find(x=>x.id==a.sid); // by id: with more than 10 finished auditions an old one is removed, so the list does not grow
+  if(ss){ss.gd=want;const U={};
   ss.cands.forEach(c=>{const m=c.m;if(!m)return;let x='f';if(want=='m')x='m';else if(want=='all'){const q=Math.random();x=q<.46?'f':q<.92?'m':'x'}
    m.gender=x;const male=x=='m'||(x=='x'&&Math.random()<.5);if(male){m.ap=gdrMaleAp(m.ap);const nm=gdrMaleName(m.name,m.nat,U);m.name=nm;m.real=nm;m.stage=nm}});render()}}catch(e){console.error('gd aud',e)}return r}} // drawn again: the first drawing happens before the genders are set
 // recruiting / transfers respect the destination group's type (Mixed groups accept everyone; Non-binary idols may join any group)
