@@ -1454,3 +1454,8 @@ Costume Studio › **Props**. Code: `js/art/cz-props.js` (drawing, garments) and
 - A mic stand stays in front of the member and leaves the pose free. With any prop, no hand mic is drawn.
 - Portraits, other pieces' pictures and text editing show the costume without props; random outfits never add them.
 - Garments: buttoned blazer, bib / striped shirts, tartan-trimmed sleeves, collar, tie, ribbon and a gathered tartan mini whose check follows each fold.
+
+## Stage costumes set 3 (fur & gothic)
+
+`js/art/cz-stage2.js` (drawing) and `js/ui/cz-stage2-ui.js` (looks, Thai, random outfits). Prefix `fw` = white fur outfit, `gt` = black gothic outfits in three versions. All are ordinary Costume Studio pieces, so they can be mixed, recoloured, moved and layered; the four complete looks are in the "From photos" preset group.
+Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap`): Chromium draws it, WebKit shows a broken picture.
