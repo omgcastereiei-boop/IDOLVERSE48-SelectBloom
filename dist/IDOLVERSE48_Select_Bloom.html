@@ -37137,4 +37137,460 @@ function czoGen(){const W=[];CZO_T.forEach(T=>{if(T.k!=czoLastT)for(let i=0;i<(T
 {const f=czRandom;czRandom=function(){try{return czoGen()}catch(e){console.error(e);return f.apply(this,arguments)}}}
 
 </script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Bloom Social: Thai text banks
+// -------------------------------------------------------------------------------------
+//  Member voice = personality frame (opener / closer) + per-member quirks (particle, self-word, laughter, sign-off,
+//  seeded from the member's ID so every idol writes a little differently) + a body chosen by what she actually did.
+//  Tokens: {p} sentence-end particle · {self} self-reference · {n} nickname · {act} activity · {lol} laughter
+// =====================================================================================
+const BS_OPEN={
+ Genki:['สวัสดีค่าาา ทุกคน!','ฮัลโหลลล มาแล้วน้า!','วันนี้ก็มาอัปเดตตามสัญญา!','ตื่นมาก็อยากเล่าให้ฟังเลย!','เย้! ได้เวลาโพสต์แล้ว',''],
+ Cool:['อัปเดตหน่อย','วันนี้.','สั้นๆ นะ','',''],
+ Shy:['อ่า... สวัสดี{p}','เอ่อ ไม่รู้จะเขียนอะไรดี แต่...','แอบมาโพสต์เงียบๆ{p}','คิดอยู่นานว่าจะลงดีไหม...',''],
+ Elegant:['สวัสดีทุกท่าน{p}','ช่วงเวลาดีๆ ของวันนี้{p}','ขออนุญาตแบ่งปันเรื่องเล็กๆ{p}',''],
+ Airhead:['ทุกคนนนน ฟังก่อน','เอ๊ะ วันนี้วันอะไรนะ... ช่างมัน!','อ้าว ลืมโพสต์เมื่อวาน{lol}','มีเรื่องจะเล่า แต่เดี๋ยวนะ...',''],
+ Serious:['รายงานประจำวัน{p}','ขอสรุปวันนี้สั้นๆ{p}','บันทึกไว้เตือนตัวเอง{p}','']};
+const BS_CLOSE={
+ Genki:['สู้ๆ ไปด้วยกันนะ!','รักทุกคนเลยยย','พรุ่งนี้เจอกันใหม่น้า!','อย่าลืมยิ้มเยอะๆ ล่ะ!','ไปลุยกันต่อ!'],
+ Cool:['แค่นี้แหละ','ขอบคุณที่ติดตาม','ไว้เจอกัน','',''],
+ Shy:['ขอบคุณที่อ่านจนจบนะ{p}...','เขินจัง ไปก่อนนะ{p}','หวังว่าจะชอบกันนะ{p}',''],
+ Elegant:['ขอให้ทุกคนมีวันที่อ่อนโยน{p}','ดูแลตัวเองด้วยนะ{p}','ราตรีสวัสดิ์{p}',''],
+ Airhead:['แล้วก็...ลืมแล้วว่าจะพูดอะไร{lol}','งงตัวเองเหมือนกัน{lol}','บ๊ายบายยย',''],
+ Serious:['จะพยายามให้มากกว่านี้{p}','พรุ่งนี้ต้องดีกว่าเดิม{p}','ขอบคุณที่เชื่อมั่นเสมอ{p}','']};
+const BS_BODY={
+ daily:['วันนี้ตื่นเช้ากว่าปกติ เลยได้ไปเดินเล่นแถวหอ อากาศดีมาก{p}','กินข้าวมันไก่ร้านโปรดมา อิ่มจนไม่อยากขยับเลย{p}','วันหยุดนี้จัดห้องใหม่ทั้งห้อง รู้สึกเหมือนได้เริ่มต้นใหม่{p}','ฝนตกทั้งวัน เลยนั่งดูซีรีส์ที่ค้างไว้ไปสามตอน{p}','ลองทำขนมครั้งแรก หน้าตาไม่สวย แต่รสชาติโอเคนะ{lol}','เพิ่งรู้ว่าตัวเองชอบชาเย็นหวานน้อยมากกว่าที่คิด{p}','ไปร้านหนังสือมา ได้นิยายมาสองเล่ม คืนนี้ไม่ได้นอนแน่{lol}','เดินผ่านร้านดอกไม้แล้วซื้อมาหนึ่งช่อ ห้องสดใสขึ้นเยอะเลย{p}','วันนี้ได้โทรคุยกับที่บ้านนานมาก คิดถึงทุกคนที่บ้านจัง{p}','ลองนั่งรถเมล์สายใหม่ หลงไปไกลเลย แต่ได้เจอคาเฟ่น่ารัก{lol}'],
+ selfie:['ลงรูปนี้ไว้ก่อน เดี๋ยวลืม{lol}','วันนี้แต่งหน้าเองทั้งหมดเลย ผ่านไหม{p}','แสงสวยมาก เลยต้องรีบถ่ายเก็บไว้{p}','ทรงผมใหม่ ใครสังเกตได้บ้าง{p}','ไม่มีอะไร แค่อยากให้ทุกคนเห็นหน้ากันสักหน่อย{p}','ชุดวันนี้เลือกเองนะ ให้คะแนนเท่าไหร่ดี{p}','ถ่ายไปยี่สิบรูป ได้ใช้รูปเดียว{lol}'],
+ bts:['เบื้องหลัง{act}วันนี้ ทุกคนตั้งใจกันมาก{p}','ระหว่างรอคิว{act} แอบถ่ายมาให้ดู{p}','ห้องแต่งตัวตอน{act} วุ่นวายแต่สนุกมาก{p}','ทีมงาน{act}ดูแลดีมาก ขอบคุณทุกคนจริงๆ{p}','ก่อนขึ้น{act}ตื่นเต้นจนมือเย็นเลย{p}'],
+ practice:['ซ้อมเต้นจนเหงื่อท่วม แต่ท่าที่ติดมาหลายวันทำได้แล้ว{p}','วันนี้ซ้อมร้องยาวมาก เสียงเริ่มแหบ ต้องดูแลตัวเองแล้ว{p}','ครูบอกว่าดีขึ้นกว่าเดิม ดีใจจนอยากรีบมาบอก{p}','ยังทำได้ไม่ดีเท่าที่อยาก แต่พรุ่งนี้จะมาซ้อมเพิ่ม{p}','ห้องซ้อมตอนดึกเงียบดี ได้ทบทวนตัวเองเยอะเลย{p}','ซ้อมกับเพื่อนในทีมจนหัวเราะไม่หยุด ท่าเละหมด{lol}'],
+ perf:['ขอบคุณทุกคนที่มาดู{act}วันนี้นะ เสียงเชียร์ได้ยินชัดมาก{p}','จบ{act}แล้ว! มีพลาดนิดหน่อย แต่สนุกที่สุดเลย{p}','ยังตื่นเต้นไม่หายหลัง{act} ขอบคุณที่อยู่ด้วยกัน{p}','ได้เห็นแท่งไฟของทุกคนตอน{act} ภาพนั้นจะจำไปตลอด{p}','วันนี้ใน{act}ตั้งใจเต็มที่ หวังว่าจะส่งไปถึงทุกคนนะ{p}'],
+ ann:['มีข่าวดีจะบอก! {act} ฝากติดตามด้วยนะ{p}','อยากให้ทุกคนรู้จากปาก{self}เองก่อน: {act}{p}','ยังไม่อยากเชื่อเลย... {act} ขอบคุณทุกคนที่ผลักดันมาตลอด{p}'],
+ bday:['วันนี้เป็นวันเกิดของ{self}เอง ขอบคุณทุกข้อความที่ส่งมาเลย อ่านทุกอันจริงๆ{p}','อายุใหม่แล้ว! ปีนี้จะเป็นไอดอลที่ทำให้ทุกคนภูมิใจให้ได้{p}','ตื่นมาเจอข้อความวันเกิดเต็มไปหมด น้ำตาซึมเลย{p}'],
+ special:['ขอบคุณทุกคนที่อยู่ข้างกันมาตลอด ไม่มีทุกคนก็ไม่มีวันนี้{p}','มีอะไรอยากบอกมานานแล้ว... ขอบคุณที่เลือกเป็นแฟนของ{self}นะ{p}','ย้อนดูรูปตอนเข้าวงใหม่ๆ แล้วเขินตัวเองมาก แต่ก็ภูมิใจที่มาไกลขนาดนี้{p}'],
+ emo:['ช่วงนี้เหนื่อยนิดนึง แต่ยังไหวอยู่ ขอชาร์จพลังแป๊บนึงนะ{p}','บางวันก็รู้สึกว่าตัวเองยังไม่ดีพอ แต่ข้อความของทุกคนช่วยได้เยอะมาก{p}','วันนี้ร้องไห้ไปรอบนึง ตอนนี้โอเคแล้ว ไม่ต้องห่วงนะ{p}','อยากเก่งให้ได้เร็วกว่านี้ แต่จะค่อยๆ ไป{p}']};
+// topics a member reaches for, by personality (weights for daily/selfie content)
+const BS_ACT_TH={theater:'การแสดงที่เธียเตอร์',special:'สเตจพิเศษ',concert:'คอนเสิร์ต',rec:'การอัดเสียง',mv:'การถ่าย MV',road:'โรดโชว์',hs:'งานจับมือ',xe:'งานข้างนอก',mp:'รายการเพลง',award:'งานประกาศรางวัล',drama:'กองถ่ายละคร',ge:'งานเลือกตั้ง',reunion:'งานพิเศษ'};
+const BS_MILE={first_sen:'ได้ติดเซ็มบัตสึเป็นครั้งแรก!',first_center:'ได้เป็นเซ็นเตอร์ครั้งแรก!',promote:'ได้ขึ้นเป็นสมาชิกทีมแล้ว',debut:'เดบิวต์อย่างเป็นทางการแล้ว',award:'ได้รับรางวัล',solo_debut:'จะมีผลงานโซโล่ของตัวเองแล้ว',janken_center:'ชนะเป้ายิ้งฉุบ ได้ยืนเซ็นเตอร์!',unit_join:'ได้เข้ายูนิตใหม่',cap_start:'ได้รับหน้าที่กัปตันทีม',grad_hold:'ขอประกาศจบการศึกษาจากวง'};
+// ---- fans --------------------------------------------------------------------------------------------------------------------
+const BS_FAN={
+ praise:['น่ารักมากกก {n} วันนี้ปังสุด','{n} สวยขึ้นทุกวันจริงๆ ไม่ไหวแล้ว','ดูกี่รอบก็ยิ้มตาม','ชอบแคปชั่นนี้มาก อ่านแล้วใจฟู','ขอบคุณที่ลงรูปให้ดูนะ ทำงานเหนื่อยๆ หายเลย','รอดูทุกวันเลยนะ','โอชิเราเก่งที่สุดในสามโลก','เซฟรูปเรียบร้อย ตั้งเป็นวอลล์เปเปอร์แล้ว','ใครยังไม่ฟอล {n} คือพลาดมาก','รูปนี้ต้องขึ้นปกนิตยสารแล้ว','ยิ้มแบบนี้ใครจะไปไหว'],
+ support:['สู้ๆ นะ {n} พวกเราอยู่ตรงนี้เสมอ','พักผ่อนเยอะๆ นะ อย่าหักโหม','ไม่ต้องรีบนะ ค่อยๆ ไป เราไม่ไปไหน','เหนื่อยก็พักได้นะ ไม่มีใครว่าหรอก','ภูมิใจใน {n} มากๆ เลย','อ่านแล้วอยากกอดเลย เป็นกำลังใจให้นะ','จะซัพพอร์ตต่อไปเรื่อยๆ เลย'],
+ joke:['แคปชั่นมาเต็ม แต่รูปเบลอ 555','{n} ลืมอะไรอีกแล้วใช่มะ 555','ร้านไหน บอกพิกัดด่วน','ตีสองแล้ว ยังไม่นอนอีกเหรอ 555','ขำแคปชั่นมาก ทำไมเป็นคนแบบนี้ 555','ตกลงจะบอกอะไรนะ ค้างมาก 555'],
+ perf:['ไปดูมาเมื่อวาน ท่อนนั้นคือขนลุก','เสียงนิ่งขึ้นเยอะมากเมื่อเทียบกับเดือนก่อน','ยืนแถวหลังก็จริง แต่สายตาเรามองแค่ {n} คนเดียว','ท่าเต้นคมขึ้นมาก ซ้อมหนักแน่ๆ','หน้าเวทีนี่เหมือนคนละคนกับตอนไลฟ์เลย เท่มาก','แฟนแคมรอบนี้ยอดวิวพุ่งแน่นอน'],
+ crit:['ชอบนะ แต่ช่วงนี้โพสต์น้อยไปหน่อย คิดถึง','ไลฟ์ครั้งนี้สั้นไปนิด อยากให้คุยนานกว่านี้','ท่าเต้นช่วงท้ายยังไม่ค่อยเข้าจังหวะ แต่ซ้อมอีกนิดก็ได้','อยากให้ลองแนวรูปอื่นบ้าง ลงแต่เซลฟี่เริ่มเหมือนกันหมดแล้ว','เสียงยังสั่นๆ อยู่ ค่อยๆ ฝึกนะ เชื่อว่าทำได้'],
+ compare:['ปีนี้เด็กใหม่มาแรงจริง {n} ต้องรีบแล้ว','ถ้าเทียบกับรุ่นพี่ตอนอายุเท่ากัน {n} ไปไกลกว่าเยอะ','ยังชอบ {n} ยุคแรกๆ มากกว่า แต่ตอนนี้ก็ดีนะ','ยอดฟอลแซงรุ่นพี่บางคนแล้วนะ ไม่ธรรมดา'],
+ spec:['แคปชั่นแบบนี้ มีข่าวดีรอหรือเปล่า','เดาว่าซิงเกิลหน้าได้ยืนแถวหน้าแน่','ทำไมวันนี้ดูเศร้าๆ มีอะไรรึเปล่านะ','ใบ้ขนาดนี้ เตรียมใจรอประกาศเลย'],
+ drama:['ทำไมคนนี้ได้โปรโมตตลอด คนอื่นก็ตั้งใจเหมือนกันนะ','เมนต์ข้างบนพูดแรงไปนะ ใจเย็นกันหน่อย','อย่าเอาไปเทียบกันเลย แต่ละคนมีดีคนละแบบ','ด้อมไหนก็ไม่ควรไปว่าน้องแบบนั้น'],
+ neg:['แคปชั่นนี้ไม่ค่อยโอเคนะ...','งงกับโพสต์นี้มาก อยากให้คิดก่อนลงหน่อย','ผิดหวังนิดนึง ปกติไม่เป็นแบบนี้','ลบเถอะ ก่อนจะเป็นเรื่องใหญ่','เข้าใจว่าไม่ได้ตั้งใจ แต่ต้องระวังมากกว่านี้นะ'],
+ bday:['สุขสันต์วันเกิดนะ {n} ขอให้ปีนี้เป็นปีที่ดีที่สุด','HBD {n}! รักมากที่สุดในโลก','ขอให้สุขภาพแข็งแรง ได้ทำสิ่งที่รักไปนานๆ','อายุใหม่ขอให้ได้ยืนแถวหน้านะ','ปีนี้เราจะซัพพอร์ตให้หนักกว่าเดิม'],
+ emo:['อ่านแล้วน้ำตาจะไหล อยู่ข้างๆ เสมอนะ','ไม่ต้องเก่งตลอดเวลาก็ได้นะ {n}','วันที่แย่ๆ ก็ผ่านไปได้ เราจะรอ']};
+const BS_LIVEC={
+ any:['เข้ามาทันพอดี!','ไลฟ์นานๆ นะคืนนี้','หัวเราะเสียงดังมาก 555 น่ารัก','ส่งดอกไม้ให้แล้วนะ','ใส่ชุดนี้น่ารักมาก ซื้อที่ไหน','จะนอนแล้วเหรอ อีกห้านาทีน้า','เพิ่งเลิกงาน มาทันไลฟ์ดีใจ','ฝากทักทายแฟนๆ จากเชียงใหม่ด้วย','สัญญาณกระตุกนิดนึง แต่ไม่ออกแน่นอน','ขอเสียงหัวเราะอีกรอบ 555'],
+ chat:['วันนี้กินอะไรมาบ้าง','เล่าเรื่องเมื่อกี้ต่อสิ อยากรู้','พูดสำเนียงนี้อีกรอบ 555'],
+ game:['เกมนี้ยากมาก อย่ายอมแพ้!','ด่านนี้ต้องกระโดดก่อน!','แพ้แล้วหน้ามุ่ยน่ารักมาก 555'],
+ sing:['เสียงเพราะมาก ขอเพลงโปรดอีกเพลง','ท่อนฮุกขนลุกเลย','ร้องสดแบบนี้ทำไมเพราะกว่าในซีดี'],
+ qa:['คำถามจากเรา: ชอบกินอะไรที่สุด','ถ้าไม่ได้เป็นไอดอล อยากทำอาชีพอะไร','ใครในวงตลกที่สุด'],
+ plan:['รอซิงเกิลใหม่อยู่นะ!','ใบ้อีกนิดได้ไหม','วันไหนจะมาเธียเตอร์อีก'],
+ theater:['เพิ่งดูสเตจจบ เหนื่อยไหม','ท่อนโซโล่วันนี้ปังมาก','ขอบคุณสำหรับสเตจวันนี้นะ'],
+ bday:['HBD!!!','สุขสันต์วันเกิดนะ เป่าเค้กเลย','ส่งมงกุฎให้แล้ว วันนี้เป็นเจ้าหญิง']};
+const BS_TOPIC={chat:['คุยเล่น','คุยเรื่องทั่วไป'],game:['เล่นเกม','เล่นเกมกับแฟนๆ'],sing:['ร้องเพลง','ร้องเพลงสด'],qa:['ตอบคำถามแฟน','Q&A'],plan:['เล่าแผนงานที่กำลังจะมา','อัปเดตงาน'],daily:['เล่าเรื่องประจำวัน','เล่าเรื่องวันนี้']};
+const BS_NICK=['mint','pupe','kaimuk','fah','beam','namwan','oshi','bloom','sakura','momo','ploy','earn','fern','jaja','nana','toon','pim','ice','prae','mook','lookpla','nam','pop','tar','bank','golf','pond','win'];
+const BS_NICK2=['love','lover','stan','daily','fan','th','official','forever','club','only','_','x'];
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Bloom Social (engine)
+// -------------------------------------------------------------------------------------
+//  An idol fan app built ON the existing systems — no second fan database, no second money ledger:
+//  · Followers = the member's real supporters (m.fans, fan3) + her platform reach (S.bsoc.r[id]: casual followers
+//    who only follow online). Reach grows with good content, falls with inactivity / weak or controversial posts.
+//  · Real fan gains go through fbAcquire (fan3 diminishing returns), attention through pdyHeat (pop-dyn popularity),
+//    loyalty / engagement are the fan3 cohort fields of her Kami Oshi fans, morale is m.mor.
+//  · Gifts and premium content are paid out of the fans' own budgets (fxPayNow) and booked with earn(); the member's
+//    share is a Job payment through finJob (finance system).
+//  · What a member posts comes from what she actually did: every job she is paid for (finJob: theater, concerts,
+//    recordings, MV, events…) is logged as activity; milestones come from her event history (m.mh); birthdays from
+//    the contract system; mood from morale. Nothing is generated for groups that have not debuted.
+//  · Content is stored per member (capped), so a graduate's profile and archive stay readable.
+// =====================================================================================
+const BS_V=1,BS_PCAP=36,BS_LCAP=14,BS_VCAP=14;
+function bsS(){if(!S)return null;let B=S.bsoc;if(!B||typeof B!='object')B=S.bsoc={v:BS_V,seq:0,r:{},p:{},lv:{},vd:{},vo:{},act:{},tl:{},st:{},fh:{},camp:[],thb:[],rev:{},buy:{},q:[],boost:{},open:{}};
+ ['r','p','lv','vd','vo','act','tl','st','fh','rev','buy','boost','open'].forEach(k=>{if(!B[k]||typeof B[k]!='object'||Array.isArray(B[k]))B[k]={}});['camp','thb','q'].forEach(k=>{if(!Array.isArray(B[k]))B[k]=[]});return B}
+const bsR=a=>a[Math.floor(Math.random()*a.length)],bsJ=(a,b)=>a+Math.random()*(b-a),bsP=x=>Math.random()<x;
+const bsMem=id=>(S.members||[]).find(m=>m.id==id)||(S.alumni||[]).find(m=>m.id==id)||null;
+const bsDeb=m=>{try{const g=grp(m.group);return!!g&&(typeof dbcDeb=='function'?dbcDeb(g):true)}catch(e){return false}};
+const bsAct=()=>(S.members||[]).filter(m=>(m.status=='active'||m.status=='trainee'||m.status=='leave')&&bsDeb(m));
+const bsNick=m=>String(m.stage||m.name||'').split(/\s+/)[0];
+function bsSeed(m){let x=(m.id|0)*2654435761>>>0;return k=>{x=(x^(k*40503))*1103515245+12345>>>0;return x}}
+// ---- per-member writing style ----------------------------------------------------------------------------------------------------
+function bsStyle(m){const r=bsSeed(m),male=m.gender=='m',pick=(a,k)=>a[r(k)%a.length];
+ const P=male?['ครับ','นะครับ','ครับผม','งับ','นะ']:['ค่ะ','นะคะ','ค่าา','น้าา','งับ','จ้า','นะ'],L=['555','5555','ฮ่าๆ','อิอิ','แหะๆ',''];
+ const SF=male?['ผม','เรา','ผม']:['หนู','เค้า','เรา',bsNick(m)];
+ const pers=m.pers||'Genki',lp={Genki:0,Airhead:0,Cool:5,Serious:5,Shy:4,Elegant:5}[pers];
+ return{p:pick(P,1),self:pick(SF,2),lol:lp==5?'':pick(L,3),sign:r(4)%3==0?' — '+bsNick(m):'',tilde:pers!='Serious'&&pers!='Cool'&&r(5)%2==0,pers}}
+function bsFill(s,m,o={}){const St=bsStyle(m);return String(s).replace(/\{p\}/g,()=>St.p?(St.tilde?St.p+'~':St.p):'').replace(/\{self\}/g,St.self).replace(/\{n\}/g,bsNick(m)).replace(/\{act\}/g,o.act||'งานวันนี้').replace(/\{lol\}/g,St.lol?' '+St.lol:'').replace(/\s+/g,' ').trim()}
+function bsText(m,cat,o){const St=bsStyle(m),op=bsR(BS_OPEN[St.pers]||BS_OPEN.Genki),cl=bsR(BS_CLOSE[St.pers]||BS_CLOSE.Genki),body=bsR(BS_BODY[cat]||BS_BODY.daily);
+ return[op,body,cl].filter(Boolean).map(x=>bsFill(x,m,o)).join('\n')+St.sign}
+// ---- followers ---------------------------------------------------------------------------------------------------------------------
+function bsReach(m){const B=bsS();if(B.r[m.id]==null){const f=m.fans||0;B.r[m.id]=Math.round(f*.35+bsJ(80,420)+(m.cha||0)*.2)}return B.r[m.id]}
+function bsFol(m){return Math.max(0,Math.round((m.fans||0)*.9+bsReach(m)))}
+function bsStat(id){const B=bsS();return B.st[id]=B.st[id]||{po:0,lv:0,gift:0,lk:0,vir:0,last:-99,lastLv:-99}}
+function bsTL(id,t,th,en){const B=bsS(),L=B.tl[id]=B.tl[id]||[];L.push([S.day,t,th,en||th]);if(L.length>60)L.splice(0,L.length-60)}
+function bsLog(id,kind,desc){const B=bsS(),L=B.act[id]=B.act[id]||[];L.push([S.day,kind,String(desc||'').slice(0,60)]);if(L.length>12)L.shift()}
+const bsRecent=(id,days=1)=>((bsS().act[id])||[]).filter(a=>S.day-a[0]<=days);
+// ---- popularity effects (all through the existing systems) -------------------------------------------------------------------
+function bsKamiSegs(id){return((S.fb&&S.fb.segs)||[]).filter(s=>s.k==id)}
+function bsEffect(m,q,scale,tag){const B=bsS(),fol=bsFol(m),small=1+Math.max(0,1.6-Math.log10(fol+10)/2.6);// small accounts have more room
+ let d=(q-.46)*fol*.018*scale*small;if(tag=='viral')d+=fol*bsJ(.06,.2)*small+bsJ(300,1500);if(tag=='bad')d-=fol*bsJ(.01,.035);
+ d=Math.round(d);B.r[m.id]=Math.max(0,bsReach(m)+Math.round(d*.75));
+ if(d>0){const nf=Math.round(d*.22);if(nf>0)try{fbAcquire(nf,{mid:m.id,org:'Bloom Social',via:'bsoc'})}catch(e){}}
+ try{pdyHeat(m.id,tag=='viral'?bsJ(8,16):tag=='bad'?-bsJ(4,9):(q-.45)*4*scale)}catch(e){}
+ bsKamiSegs(m.id).forEach(s=>{if(tag=='bad'){s.loy=Math.max(0,(s.loy||50)-bsJ(.3,1.2))}else{s.loy=Math.min(100,(s.loy||50)+.04*scale*(q+.3));s.eng=Math.min(100,(s.eng||50)+.08*scale*(q+.2))}});
+ if(tag=='bad')try{fdLose(Math.round(Math.max(5,(m.fans||0)*.004)),'Bloom Social: controversy')}catch(e){}
+ return d}
+// ---- context: what is this member living right now? ---------------------------------------------------------------------------------
+function bsBday(m){try{ctBdEnsure(m);return ctBdDay(m,ctY(S.day))==S.day}catch(e){return false}}
+function bsMile(m){return(m.mh||[]).filter(e=>S.day-e.day<=1&&BS_MILE[e.t]).slice(-1)[0]||null}
+function bsCtx(m){const r=bsRecent(m.id,1),mi=bsMile(m);if(bsBday(m))return{cat:'bday'};if(mi)return{cat:'ann',act:BS_MILE[mi.t],mile:mi.t};
+ if((m.mor??60)<32&&bsP(.6))return{cat:'emo'};
+ if(r.length){const a=bsR(r);const act=BS_ACT_TH[a[1]]||'งานวันนี้';return{cat:bsP(.55)?(['theater','concert','special','mp','road'].includes(a[1])?'perf':'bts'):'bts',act,kind:a[1]}}
+ if(m.trn&&bsP(.35))return{cat:'practice'};
+ const pr={Genki:['daily','selfie','practice','daily'],Cool:['selfie','daily','practice'],Shy:['daily','selfie','practice'],Elegant:['selfie','daily','special'],Airhead:['daily','daily','selfie'],Serious:['practice','practice','daily']}[m.pers]||['daily','selfie'];
+ return{cat:bsP(.04)?'special':bsR(pr)}}
+const BS_PW={Genki:1.35,Airhead:1.15,Elegant:.9,Serious:.8,Cool:.7,Shy:.55};
+// quality of one piece of content: charisma/variety, personality fit, mood, chance
+function bsQ(m,cat){const sk=v=>Math.min(1,(+v||0)/(v>100?1000:100));let q=.36+sk(m.cha)*.18+sk(m.variety)*.1+((m.mor??60)-50)/400+bsJ(-.2,.3);
+ const fit={selfie:{Elegant:.06,Cool:.05},daily:{Genki:.05,Airhead:.06},practice:{Serious:.07},emo:{Shy:.04},perf:{Genki:.03,Cool:.04}}[cat];if(fit&&fit[m.pers])q+=fit[m.pers];
+ if(bsS().boost[m.id]>=S.day)q+=.08;return Math.max(0,Math.min(1,q))}
+// ---- one post -----------------------------------------------------------------------------------------------------------------------
+function bsPost(m,o){const B=bsS(),C=o||bsCtx(m),cat=C.cat,q=bsQ(m,cat),fol=bsFol(m),St=bsStat(m.id);
+ let tag='';const vc=.025+(q>.72?.06:0)+(fol<3000?.03:0);if(q>.62&&bsP(vc))tag='viral';else if(q<.3&&bsP(.25)||(['Airhead','Cool'].includes(m.pers)&&bsP(.006)))tag='bad';
+ const rate=tag=='viral'?bsJ(.3,.7):tag=='bad'?bsJ(.04,.08):bsJ(.05,.13)*(.6+q);const lk=Math.round(fol*rate),cm=Math.round(lk*bsJ(.03,.07)*(tag=='bad'?2.5:1)),sh=Math.round(lk*(tag=='viral'?bsJ(.08,.16):bsJ(.005,.02)));
+ const nImg=cat=='selfie'||cat=='bts'||cat=='perf'?1+Math.floor(Math.random()*(cat=='selfie'?2:3)):bsP(.7)?1:0;
+ const p={id:'bp'+(++B.seq),m:m.id,d:S.day,hr:Math.floor(bsJ(cat=='emo'?21:8,24)),cat,tx:bsText(m,cat,C),img:Array.from({length:nImg},(_,i)=>[bsR([1,2,3,4,0,2]),bsR([1,2,3,11,8,4]),Math.floor(Math.random()*6)]),lk,cm,sh,q:+q.toFixed(2),tag};
+ const L=B.p[m.id]=B.p[m.id]||[];L.push(p);if(L.length>BS_PCAP)L.splice(0,L.length-BS_PCAP);St.po++;St.lk+=lk;St.last=S.day;
+ const d=bsEffect(m,q,1,tag);p.nf=d;if(tag=='viral'){St.vir++;bsTL(m.id,'viral','โพสต์ไวรัล มีผู้ติดตามใหม่ '+bsK(Math.max(0,d))+' คน','Viral post: +'+bsK(Math.max(0,d))+' followers');bsCm(m,'viral',p)}
+ if(tag=='bad'){bsTL(m.id,'bad','โพสต์ถูกวิจารณ์ ผู้ติดตามลดลง','Post criticised: followers fell');try{m.mor=Math.max(0,(m.mor??60)-bsJ(3,8))}catch(e){}bsCm(m,'bad',p)}
+ if(cat=='ann'||cat=='bday')bsTL(m.id,cat,cat=='bday'?'โพสต์วันเกิด':'ประกาศ: '+(C.act||''),cat=='bday'?'Birthday post':'Announcement');
+ return p}
+const bsK=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+// ---- livestreams --------------------------------------------------------------------------------------------------------------------
+const BS_GIFT=[['heart','Heart','หัวใจ',10],['flower','Flower','ดอกไม้',50],['bear','Teddy Bear','ตุ๊กตาหมี',200],['bouquet','Bouquet','ช่อดอกไม้',500],['crown','Crown','มงกุฎ',1500],['diamond','Diamond','เพชร',5000],['star','Bloom Star','บลูมสตาร์',10000]];
+function bsGiftSplit(yen){const o={};let left=yen;for(let i=BS_GIFT.length-1;i>=0;i--){const [k,,,v]=BS_GIFT[i];const share=i==0?1:[.5,.35,.3,.25,.2,.15][6-i]||.2;const n=Math.floor(left*share/v);if(n>0){o[k]=n;left-=n*v}}if(left>=10)o.heart=(o.heart||0)+Math.floor(left/10);return o}
+function bsPay(m,yen,kind,label,key){if(!(yen>0))return 0;let paid=0;try{paid=Math.round(fxPayNow(kind,yen,1,{mids:[m.id],gid:m.group}))||0}catch(e){paid=0}if(paid<=0)return 0;
+ earn(paid,'Bloom Social · '+label+' — '+m.name);const B=bsS(),mon=Math.floor(S.day/30);B.rev[mon]=B.rev[mon]||{g:0,c:0};B.rev[mon][kind=='merch'?'c':'g']+=paid;
+ if(kind!='merch'){const share=Math.round(paid*.3);try{if(typeof FIN_JOB=='object'&&!FIN_JOB.bsgift)FIN_JOB.bsgift=['Bloom Social gift share',0];finJob([m.id],'bsgift',{key,extra:share,desc:label})}catch(e){}}return paid}
+function bsLive(m,type,partners){const B=bsS(),St=bsStat(m.id),fol=bsFol(m)+(partners||[]).reduce((a,x)=>a+bsFol(x)*.5,0),topic=type=='bday'?'chat':type=='after'?'theater':bsR(m.pers=='Genki'?['game','chat','sing','qa']:m.pers=='Serious'?['plan','qa','sing']:m.pers=='Shy'?['chat','sing','daily']:['chat','qa','game','sing','daily']);
+ const q=bsQ(m,'perf')+(type=='bday'?.12:type=='special'?.08:0),peak=Math.round(fol*bsJ(.015,.05)*(.5+q)*(type=='bday'?2:1)),dur=Math.round(bsJ(18,40)+(m.pers=='Genki'||m.pers=='Airhead'?bsJ(10,45):bsJ(0,25))),view=Math.round(peak*bsJ(1.8,3.2)),lk=Math.round(view*bsJ(4,12)*(.5+q));
+ const yen=Math.round(peak*bsJ(2,9)*(.6+q)*(type=='bday'?2.2:1)),key='bsl'+(B.seq+1),paid=bsPay(m,yen,'other','Live gifts',key);
+ const lv={id:'bl'+(++B.seq),m:m.id,with:(partners||[]).map(x=>x.id),d:S.day,hr:type=='after'?21:Math.floor(bsJ(19,24)),type,topic,peak,view,dur,lk,cm:Math.round(view*bsJ(.6,1.4)),gift:bsGiftSplit(paid),yen:paid,q:+Math.min(1,q).toFixed(2)};
+ lv.nf=bsEffect(m,Math.min(1,q),1.4,q>.85&&bsP(.12)?'viral':'');(partners||[]).forEach(x=>bsEffect(x,Math.min(1,q),.6,''));
+ try{m.mor=Math.min(100,(m.mor??60)+bsJ(1,3));m.en=Math.max(0,(m.en??80)-bsJ(2,5))}catch(e){}
+ const L=B.lv[m.id]=B.lv[m.id]||[];L.push(lv);if(L.length>BS_LCAP)L.shift();St.lv++;St.lastLv=S.day;St.gift+=paid;
+ if(lv.peak>Math.max(500,bsFol(m)*.06))bsCm(m,'live',lv);bsTL(m.id,'live',`${bsLiveName(type,1)} · ผู้ชมสูงสุด ${bsK(peak)} คน`,`${bsLiveName(type)} · peak ${bsK(peak)} viewers`);return lv}
+const BS_LT={solo:['Solo Live','ไลฟ์เดี่ยว'],duo:['Duo Live','ไลฟ์คู่'],group:['Group Live','ไลฟ์กลุ่ม'],bday:['Birthday Live','ไลฟ์วันเกิด'],special:['Special Live','ไลฟ์พิเศษ'],after:['After Theater Live','ไลฟ์หลังเธียเตอร์']};
+const bsLiveName=(t,th)=>(BS_LT[t]||BS_LT.solo)[th?1:0];
+// ---- videos & voice ---------------------------------------------------------------------------------------------------------------
+const BS_VID={vlog:['Daily Vlog','วล็อกประจำวัน'],bts:['Behind the Scenes','เบื้องหลัง'],dance:['Dance Practice','ซ้อมเต้น'],vocal:['Vocal Practice','ซ้อมร้อง'],threh:['Theater Rehearsal','ซ้อมเธียเตอร์'],cbts:['Concert Behind the Scenes','เบื้องหลังคอนเสิร์ต'],intv:['Member Interview','สัมภาษณ์สมาชิก'],grp:['Group Activity','กิจกรรมกลุ่ม']};
+const BS_VOI={morning:['Morning Message','ข้อความทักทายตอนเช้า'],night:['Good Night Message','ข้อความราตรีสวัสดิ์'],bday:['Birthday Message','ข้อความวันเกิด'],cheer:['Encouragement Message','ข้อความให้กำลังใจ'],special:['Special Voice Message','ข้อความเสียงพิเศษ'],daily:['Daily Voice Update','อัปเดตเสียงประจำวัน']};
+const BS_VOT={morning:['อรุณสวัสดิ์{p} วันนี้ตื่นมาท้องฟ้าสวยมาก ขอให้ทุกคนมีวันที่ดีนะ','ตื่นแล้วยัง{p} อย่าลืมกินข้าวเช้าล่ะ'],night:['ราตรีสวัสดิ์{p} วันนี้เหนื่อยไหม พักผ่อนเยอะๆ นะ','ก่อนนอนอยากบอกว่าขอบคุณที่อยู่ด้วยกันวันนี้{p}'],bday:['ขอบคุณสำหรับคำอวยพรวันเกิดทุกข้อความเลย{p}'],cheer:['ถ้าวันนี้มันยาก ไม่เป็นไรนะ{p} {self}เป็นกำลังใจให้','สู้ๆ นะ{p} เราจะผ่านไปด้วยกัน'],special:['มีเรื่องสำคัญอยากพูดด้วยเสียงของ{self}เอง... ขอบคุณจริงๆ{p}'],daily:['วันนี้{act}มา สนุกมาก{p}','อัปเดตสั้นๆ วันนี้ไปซ้อมมา เหนื่อยแต่มีความสุข{p}']};
+function bsContent(m){const B=bsS(),r=bsRecent(m.id,1),bd=bsBday(m),hr=Math.random();
+ if(bsP(.5)){let k;if(r.some(a=>a[1]=='concert'))k='cbts';else if(r.some(a=>a[1]=='theater'||a[1]=='special'))k=bsR(['threh','bts']);else if(m.trn)k=bsR(['dance','vocal']);else k=bsR(['vlog','vlog','intv','grp']);
+  const prem=bsP(.3),fol=bsFol(m),q=bsQ(m,'bts'),view=Math.round(fol*bsJ(.08,.25)*(.6+q)),v={id:'bv'+(++B.seq),m:m.id,d:S.day,k,prem:prem?1:0,price:prem?300:0,view,lk:Math.round(view*bsJ(.08,.2)),len:Math.round(bsJ(3,14)),q:+q.toFixed(2),act:(r[0]&&BS_ACT_TH[r[0][1]])||''};
+  if(prem){const buyers=Math.round(view*bsJ(.03,.08));v.buy=buyers;v.yen=bsPay(m,buyers*300,'merch','Premium video',v.id)}
+  bsEffect(m,q,.7,'');const L=B.vd[m.id]=B.vd[m.id]||[];L.push(v);if(L.length>BS_VCAP)L.shift();return v}
+ const k=bd?'bday':r.length&&bsP(.5)?'daily':hr<.3?'morning':hr<.6?'night':bsP(.15)?'special':'cheer',prem=k=='special'||bsP(.2),fol=bsFol(m),
+  v={id:'bo'+(++B.seq),m:m.id,d:S.day,k,prem:prem?1:0,price:prem?120:0,tx:bsFill(bsR(BS_VOT[k]),m,{act:(r[0]&&BS_ACT_TH[r[0][1]])||'งาน'}),len:Math.round(bsJ(12,58)),play:Math.round(fol*bsJ(.05,.18))};
+ if(prem){const buyers=Math.round(v.play*bsJ(.04,.09));v.buy=buyers;v.yen=bsPay(m,buyers*120,'merch','Premium voice message',v.id)}
+ bsEffect(m,.5,.4,'');const L=B.vo[m.id]=B.vo[m.id]||[];L.push(v);if(L.length>BS_VCAP)L.shift();return v}
+// ---- campaigns ----------------------------------------------------------------------------------------------------------------------
+const BS_CK={bday:['Birthday Campaign','แคมเปญวันเกิด'],anniv:['Anniversary Campaign','แคมเปญครบรอบ'],ge:['Election Support Campaign','แคมเปญสนับสนุนเลือกตั้ง'],center:['Center Support Campaign','แคมเปญดันเซ็นเตอร์'],proj:['Special Member Project','โปรเจกต์พิเศษ'],rank:['Member Ranking Campaign','แคมเปญจัดอันดับสมาชิก']};
+function bsCampOpen(k,mid,days,goal,extra){const B=bsS();if(B.camp.some(c=>c.k==k&&c.m==mid&&c.c>=S.day))return null;const c={id:'bc'+(++B.seq),k,m:mid,o:S.day,c:S.day+days,goal:Math.round(goal),part:0,raised:0,st:'open',...(extra||{})};B.camp.push(c);if(B.camp.length>80)B.camp.splice(0,B.camp.length-80);return c}
+function bsCampDaily(){const B=bsS(),act=bsAct();
+ act.forEach(m=>{try{ctBdEnsure(m);const nb=ctNextBd(m);if(nb-S.day==14)bsCampOpen('bday',m.id,14,Math.max(30000,(m.fans||0)*60))}catch(e){}
+  if(m.joined!=null&&S.day>m.joined&&(S.day-m.joined)%365==358)bsCampOpen('anniv',m.id,7,Math.max(20000,(m.fans||0)*40),{yr:Math.round((S.day-m.joined+7)/365)})});
+ try{const e=typeof geActive=='function'?geActive():null;if(e&&Array.isArray(e.parts))e.parts.slice(0,60).forEach(id=>{const m=bsMem(id);if(m&&(m.fans||0)>300&&!B.camp.some(c=>c.k=='ge'&&c.m==id&&c.ge==e.id))bsCampOpen('ge',id,21,(m.fans||0)*120,{ge:e.id})})}catch(er){}
+ if(S.day%30==1&&act.length>2)bsCampOpen('rank',null,20,0);
+ if(act.length&&bsP(.03)){const m=bsR(act);bsCampOpen(bsP(.5)?'center':'proj',m.id,14,Math.max(25000,(m.fans||0)*50))}
+ B.camp.filter(c=>c.st=='open').forEach(c=>{const m=c.m!=null?bsMem(c.m):null;
+  if(c.k=='rank'){c.part+=Math.round(act.reduce((a,x)=>a+(x.fans||0),0)*bsJ(.004,.012));c.score=c.score||{};act.forEach(x=>{c.score[x.id]=(c.score[x.id]||0)+Math.round(((x.fans||0)*.02+bsReach(x)*.01)*bsJ(.5,1.6))})}
+  else if(m){const segs=bsKamiSegs(m.id),k=segs.reduce((a,s)=>a+s.n*(s.loy||50)/100,0);const n=Math.round(k*bsJ(.01,.04)+bsReach(m)*bsJ(.0005,.002));c.part+=n;
+   let paid=0;try{paid=Math.round(fxPayNow('other',n*bsJ(150,400),1,{mids:[m.id],gid:m.group}))||0}catch(e){}c.raised+=paid}
+  if(S.day>=c.c)bsCampClose(c)})}
+function bsCampClose(c){c.st='done';const m=c.m!=null?bsMem(c.m):null;
+ if(c.k=='rank'){const top=Object.entries(c.score||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);c.res=top.map(x=>+x[0]);top.forEach(([id],i)=>{const x=bsMem(+id);if(x){bsEffect(x,.7-i*.08,1.2,'');bsTL(x.id,'camp',`อันดับ ${i+1} แคมเปญจัดอันดับประจำเดือน`,`#${i+1} in the monthly ranking campaign`)}});return}
+ if(!m)return;const ok=c.raised>=c.goal;c.ok=ok?1:0;const pct=c.goal?c.raised/c.goal:0;
+ bsEffect(m,ok?.72:.42,ok?1.5:.6,'');try{m.mor=Math.max(0,Math.min(100,(m.mor??60)+(ok?bsJ(4,8):-bsJ(1,3))))}catch(e){}
+ if(c.k=='ge'){try{const e=geGet(c.ge);if(e&&e.st!='done'&&e.votes){const v=Math.round(c.raised/800);if(v>0){e.votes[m.id]=(e.votes[m.id]||0)+v;e.last=e.last||{};e.last[m.id]=++e.ts;c.votes=v}}}catch(er){}}
+ bsTL(m.id,'camp',`${BS_CK[c.k][1]} ${ok?'สำเร็จ':'ปิดแล้ว'} (${Math.round(pct*100)}%)`,`${BS_CK[c.k][0]} ${ok?'succeeded':'closed'} (${Math.round(pct*100)}%)`);if(ok)bsCm(m,'camp',c)}
+// ---- fan community bridge: big moments are discussed in the existing Fan Community feed ---------------------------------------------
+function bsCm(m,why,o){try{if(typeof cmS!='function'||!bsDeb(m))return;const C=cmS(),gid=m.group,A=cmAccs(gid);if(!A||!A.length)return;const fans=A.filter(a=>a.oshi==m.id),a=fans.length&&why!='bad'?bsR(fans):bsR(A),n=bsNick(m);
+ const T={viral:[`โพสต์ล่าสุดของ ${n} ใน Bloom Social ไวรัลมาก คนฟอลเพิ่มเป็นพันเลย`,`${n}'s latest Bloom Social post went viral — thousands of new followers`],bad:[`โพสต์ของ ${n} ใน Bloom Social โดนวิจารณ์หนักเลย หวังว่าน้องจะโอเคนะ`,`${n}'s Bloom Social post is drawing criticism`],live:[`ไลฟ์ของ ${n} เมื่อคืนคนดูเยอะมาก หัวเราะทั้งไลฟ์ 555`,`${n}'s live last night drew a big crowd`],camp:why=='camp'?[`${BS_CK[o.k][1]}ของ ${n} สำเร็จแล้ว! ขอบคุณทุกคนที่ร่วมกันนะ`,`${n}'s ${BS_CK[o.k][0]} reached its goal!`]:null}[why];if(!T)return;
+ const p={id:'cp'+(++C.seq),d:S.day,hr:Math.min(23,Math.floor(bsJ(12,24))),gid,a:a.id,h:a.h,ag:a.gid!=null?a.gid:gid,i:'bsoc',cat:'bsoc',imp:why=='viral'||why=='bad'?2:1,en:T[1],th:T[0],tone:why=='bad'?'neg':'pos',tag:null,top:'bsoc:'+(o&&o.id||why),lb:{en:'Bloom Social',th:'Bloom Social'},rel:{m:m.id,s:'Bloom Social',t:null},lk:Math.round(bsJ(20,300)*(why=='viral'?3:1)),rp:[],ev:'bsoc:'+(o&&o.id||why)};C.posts.push(p)}catch(e){console.error('bsoc cm',e)}}
+// ---- daily -------------------------------------------------------------------------------------------------------------------------------
+function bsDaily(){const B=bsS();if(!B||B.dd===S.day)return;B.dd=S.day;const act=bsAct();if(!act.length)return;
+ act.forEach(m=>{if(B.open[m.id]==null){B.open[m.id]=S.day;bsReach(m);bsTL(m.id,'open','เปิดบัญชี Bloom Social','Joined Bloom Social')}});
+ // posts: a sensible daily budget, chosen by personality, mood, and how long since her last post
+ const budget=Math.max(2,Math.min(14,Math.round(act.length*.2+bsJ(0,2))));const W=act.map(m=>{const St=bsStat(m.id),gap=S.day-St.last,busy=bsRecent(m.id,0).length;let w=(BS_PW[m.pers]||1)*(.6+(m.mor??60)/120)*(1+Math.min(3,gap/4))*(busy?1.3:1);if(bsBday(m)||bsMile(m))w*=6;if(m.status=='leave')w*=.15;return[m,w]});
+ for(let i=0;i<budget&&W.length;i++){const T=W.reduce((a,x)=>a+x[1],0);let r=Math.random()*T,j=0;for(;j<W.length;j++){r-=W[j][1];if(r<=0)break}const [m]=W.splice(Math.min(j,W.length-1),1)[0];if(bsP(.85))try{bsPost(m)}catch(e){console.error(e)}}
+ // livestreams: not every day; personality, energy, birthdays, theater nights, producer requests
+ const Q=B.q.filter(q=>q.d<=S.day);B.q=B.q.filter(q=>q.d>S.day);Q.forEach(q=>{const m=bsMem(q.m);if(m&&act.includes(m))try{bsLive(m,q.t||'special',(q.w||[]).map(bsMem).filter(Boolean))}catch(e){console.error(e)}});
+ let nl=0;const lcap=Math.max(1,Math.min(5,Math.round(act.length*.06+bsJ(0,1))));
+ act.slice().sort(()=>Math.random()-.5).forEach(m=>{if(nl>=lcap)return;const St=bsStat(m.id);if(St.lastLv==S.day||(m.en??80)<25)return;const th=bsRecent(m.id,1).some(a=>a[0]>=S.day-1&&(a[1]=='theater'||a[1]=='special')),bd=bsBday(m);
+  const pr=bd?.8:th?.18:.025*(BS_PW[m.pers]||1)*(S.day-St.lastLv>10?1.6:1);if(!bsP(pr))return;nl++;let type=bd?'bday':th?'after':bsP(.25)?'duo':bsP(.08)?'group':bsP(.06)?'special':'solo',w=[];
+  if(type=='duo'||type=='group'){const mates=act.filter(x=>x!=m&&(x.team==m.team||bsP(.3)));w=mates.sort(()=>Math.random()-.5).slice(0,type=='duo'?1:Math.min(3,mates.length));if(!w.length)type='solo'}
+  try{bsLive(m,type,w)}catch(e){console.error(e)}});
+ // exclusive content
+ const nc=Math.max(1,Math.round(act.length*.05+bsJ(0,1.2)));act.slice().sort(()=>Math.random()-.5).slice(0,nc).forEach(m=>{try{bsContent(m)}catch(e){console.error(e)}});
+ // inactivity: casual followers drift away; her Kami Oshi fans get less active
+ act.forEach(m=>{const St=bsStat(m.id),gap=S.day-Math.max(St.last,St.lastLv);if(gap>9){B.r[m.id]=Math.round(bsReach(m)*(1-Math.min(.02,gap*.0012)));if(gap>20)bsKamiSegs(m.id).forEach(s=>{s.eng=Math.max(0,(s.eng||50)-.05)})}
+  const H=B.fh[m.id]=B.fh[m.id]||[];if(!H.length||H[H.length-1][0]!=S.day){H.push([S.day,bsFol(m)]);if(H.length>30)H.shift()}});
+ bsCampDaily()}
+// theater broadcasts + activity log come straight from the job payments the finance system already makes
+{const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
+  if((kind=='theater'||kind=='special')&&o&&!B.thb.some(x=>x.key==o.key)){const M=[...new Set(ids||[])].map(bsMem).filter(m=>m&&bsDeb(m));if(M.length){const desc=String(o.desc||'');
+   const t=kind=='special'?(/birthday|วันเกิด/i.test(desc)?'bday':/grad|จบ/i.test(desc)?'grad':'special'):/revival/i.test(desc)?'revival':'regular',aud=M.reduce((a,m)=>a+bsFol(m)*bsJ(.004,.012),0);
+   B.thb.push({key:o.key,d:S.day,t,desc:desc.slice(0,80),ids:M.map(m=>m.id),live:Math.round(aud),arch:Math.round(aud*bsJ(.6,1.6)),hl:bsR(M).id});if(B.thb.length>60)B.thb.shift();
+   M.forEach(m=>{B.r[m.id]=bsReach(m)+Math.round(bsJ(5,30)*(t!='regular'?2:1))})}}}}catch(e){console.error('bsoc job',e)}return r}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{bsDaily()}catch(e){console.error('bsoc',e)}return r}}
+// producer actions (cost money / member energy — real consequences)
+function bsReqLive(id,t){const m=bsMem(id),B=bsS();if(!m)return;if(B.q.some(q=>q.m==id))return toast(bsT('A live is already planned for her.','มีไลฟ์ที่วางแผนไว้แล้ว'),'err');if((m.en??80)<30)return toast(bsT('She is too tired for a live right now.','ตอนนี้เหนื่อยเกินไป ยังไลฟ์ไม่ได้'),'err');
+ B.q.push({m:id,d:S.day+1,t:t||'special'});toast(bsT('Special Live scheduled for tomorrow.','จัดไลฟ์พิเศษพรุ่งนี้แล้ว'));render()}
+function bsBoost(id){const m=bsMem(id),B=bsS(),cost=50000;if(!m)return;if(B.boost[id]>=S.day)return toast(bsT('Already featured this week.','โปรโมตอยู่แล้วในสัปดาห์นี้'),'err');if(S.money<cost)return toast(bsT('Not enough money.','เงินไม่พอ'),'err');
+ try{spend(cost,'Bloom Social · Featured member — '+m.name)}catch(e){S.money-=cost}B.boost[id]=S.day+7;B.r[id]=bsReach(m)+Math.round(bsJ(200,900));toast(bsT('Featured on Bloom Social for 7 days.','โปรโมตบน Bloom Social 7 วันแล้ว'));render()}
+const bsT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Bloom Social (app UI)
+//  Full-screen fan app (fixed layer under the game's modals). Mobile: top bar + scrollable tab strip.
+//  Wide screens: side navigation. Member artwork is the main visual everywhere.
+// =====================================================================================
+const BSU=()=>ui.bs=ui.bs||{tab:'home',mid:null,open:null,ptab:'posts',n:8,arch:0};
+const BS_ICO={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ members:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.8 3.2-6 6.5-6s5.9 2.2 6.5 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.2 2.2 5.8 5.8"/>',
+ live:'<circle cx="12" cy="12" r="2.6"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+ videos:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+ voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ theater:'<path d="M3 4h18v3c-2 3-4 4-6 4M3 7c2 3 4 4 6 4M3 4v16h18V4M9 11v9M15 11v9"/>',
+ gifts:'<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-3-.2-5.2-1.2-5-3.2.3-2.4 3.6-1.8 5 3.2zm0 0c3-.2 5.2-1.2 5-3.2-.3-2.4-3.6-1.8-5 3.2z"/>',
+ camp:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ sched:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ comm:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ like:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+ cmt:'<path d="M4 5h16v11H9l-5 4z"/>',share:'<path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v1"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+ play:'<path d="M8 5v14l11-7z"/>',lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>'};
+const bsI=(k,c='')=>`<svg class="bsi ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BS_ICO[k]||''}</svg>`;
+const BS_GICO={heart:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.2-7 9.6-7 9.6z" fill="#ff5d8f"/>',
+ flower:'<g fill="#ff9ec4"><circle cx="12" cy="7" r="3.4"/><circle cx="7.4" cy="11" r="3.4"/><circle cx="16.6" cy="11" r="3.4"/><circle cx="9" cy="16" r="3.4"/><circle cx="15" cy="16" r="3.4"/></g><circle cx="12" cy="12" r="2.6" fill="#ffd166"/>',
+ bear:'<g fill="#c98b5e"><circle cx="6.5" cy="6.5" r="3"/><circle cx="17.5" cy="6.5" r="3"/><circle cx="12" cy="13" r="8"/></g><ellipse cx="12" cy="16" rx="3.6" ry="2.8" fill="#f1d2b6"/><circle cx="9" cy="11.5" r="1" fill="#3a2418"/><circle cx="15" cy="11.5" r="1" fill="#3a2418"/>',
+ bouquet:'<path d="M8 13l4 9 4-9z" fill="#7cc58f"/><g fill="#ff7aa8"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="12" cy="5" r="3.2"/><circle cx="12" cy="11" r="3.2" fill="#ffb3cd"/></g>',
+ crown:'<path d="M3 18l1.5-10 5 4.5L12 5l2.5 7.5 5-4.5L21 18z" fill="#f6c445"/><rect x="3" y="18" width="18" height="2.5" rx="1" fill="#e0a92e"/>',
+ diamond:'<path d="M6 4h12l4 6-10 11L2 10z" fill="#7fd6ff"/><path d="M2 10h20M8 4l4 17 4-17" stroke="#fff" stroke-width=".8" fill="none" opacity=".7"/>',
+ star:'<path d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.2 6.1 20.6l1.4-6.6-5-4.6 6.6-.7z" fill="#c69cff"/>'};
+const bsG=(k,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}">${BS_GICO[k]||''}</svg>`;
+const BS_CAT={daily:['Daily Life','ชีวิตประจำวัน'],selfie:['Selfie','เซลฟี่'],bts:['Behind the Scenes','เบื้องหลัง'],practice:['Practice','ซ้อม'],perf:['Performance','การแสดง'],ann:['Announcement','ประกาศ'],bday:['Birthday','วันเกิด'],special:['Special Message','ข้อความพิเศษ'],emo:['Emotional Update','ความรู้สึก']};
+const BS_BG={daily:['#ffe9d6','#ffd1e0'],selfie:['#ffe0ef','#e6dcff'],bts:['#3a3350','#6b5a8e'],practice:['#d9f0ff','#c9d6ff'],perf:['#2a1640','#d0408a'],ann:['#fff1c9','#ffc2d8'],bday:['#ffd6ea','#ffeaa8'],special:['#e8ddff','#ffd8ec'],emo:['#c9d3e8','#8f9fc4'],live:['#1d1430','#5a2a78'],theater:['#2b0f24','#a8264f'],vid:['#18223a','#3d5a8c']};
+const bsTn=x=>Array.isArray(x)?(bsT(x[0],x[1])):x;
+const bsDate=(d,hr)=>{let s='';try{s=jd(d)}catch(e){s='Day '+d}const n=S.day-d;const rel=n<=0?bsT('Today','วันนี้'):n==1?bsT('Yesterday','เมื่อวาน'):n<7?bsT(n+'d ago',n+' วันก่อน'):s;return hr!=null?`${rel} · ${String(hr).padStart(2,'0')}:${String((d*7+hr*13)%60).padStart(2,'0')}`:rel};
+// ---- artwork -------------------------------------------------------------------------------------------------------------------------
+let BS_UID=0;
+function bsPic(m,o={}){const c=BS_BG[o.bg]||BS_BG.daily,u='bsg'+(++BS_UID),deco=o.bg=='perf'||o.bg=='live'||o.bg=='theater'?`<g opacity=".55">${[18,40,62,84].map((x,i)=>`<path d="M${x} -6L${x-14+i*3} 110L${x+14-i*3} 110Z" fill="#fff" opacity="${.12+i%2*.08}"/>`).join('')}</g>`:o.bg=='practice'?`<g stroke="#fff" stroke-width=".6" opacity=".6">${[10,30,50,70,90].map(x=>`<path d="M${x} 0V110"/>`).join('')}</g>`:`<g fill="#fff" opacity=".5">${[[14,16,5],[82,22,7],[70,70,4],[22,80,6],[50,8,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+ let f='';try{f=fig(m,{pose:o.pose||0,ex:o.ex==null?2:o.ex,of:(ap(m)||{}).of})}catch(e){f=''}
+ return`<svg viewBox="${o.vb||'8 -2 84 100'}" class="bspic" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="-20" y="-20" width="140" height="240" fill="url(#${u})"/>${deco}${f}</svg>`}
+const bsAv=(m,s=40)=>`<span class="bsav" style="width:${s}px;height:${s}px" onclick="event.stopPropagation();bsGo('profile',${m.id})">${ptc(m,s)}</span>`;
+// ---- fan comments (generated on view from the post's seed; counts are the stored stats) ------------------------------------------
+function bsHandle(r,m){const a=BS_NICK[r()%BS_NICK.length],b=BS_NICK2[r()%BS_NICK2.length],n=r()%3==0?bsNick(m).toLowerCase().replace(/[^a-z]/g,'').slice(0,6):'';return(a+(n||b)+(r()%2?r()%99:'')).replace(/__+/g,'_')}
+function bsComments(p,m,n=6){const h=[...String(p.id)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),R=mulb(h),r=()=>Math.floor(R()*1e9);let tones;
+ if(p.tag=='bad')tones=['neg','neg','drama','support','neg','drama'];else if(p.tag=='viral')tones=['praise','compare','praise','joke','praise','spec'];
+ else tones={emo:['support','emo','support','praise'],bday:['bday','bday','bday','praise'],perf:['perf','praise','perf','crit'],practice:['support','praise','crit','support'],ann:['praise','spec','support','compare'],bts:['praise','joke','perf'],selfie:['praise','praise','joke','crit'],special:['support','emo','praise'],daily:['joke','praise','support','spec']}[p.cat]||['praise','joke'];
+ if(R()<.12&&p.tag!='bad')tones=tones.concat(['drama','drama']);
+ const out=[];for(let i=0;i<n;i++){const t=tones[i%tones.length],L=BS_FAN[t]||BS_FAN.praise;out.push({h:bsHandle(r,m),t,x:bsFill(L[r()%L.length],m),lk:Math.round(R()*Math.max(5,p.lk*.02)),rep:t=='drama'&&R()<.6})}return out}
+// ---- cards -----------------------------------------------------------------------------------------------------------------------------
+function bsPostCard(p,full){const m=bsMem(p.m);if(!m)return'';const cat=BS_CAT[p.cat]||BS_CAT.daily,fol=bsFol(m);
+ const imgs=p.img.length?`<div class="bsimgs n${p.img.length}">${p.img.map(([po,ex,v],i)=>`<div class="bsimg">${bsPic(m,{bg:p.cat,pose:po,ex,vb:['8 -2 84 100','14 -4 72 70','4 -4 92 150','10 0 80 90','16 -2 68 64','2 -4 96 120'][(v+i)%6]})}</div>`).join('')}</div>`:'';
+ const cm=full?`<div class="bscm">${bsComments(p,m,10).map(c=>`<div class="bsc ${c.t=='neg'||c.t=='drama'?'hot':''}"><span class="bsch">@${esc(c.h)}</span><span>${esc(c.x)}</span><small>${bsI('like')}${c.lk}</small>${c.rep?`<div class="bsrep"><span class="bsch">@${esc(bsHandle(()=>c.lk*7+3,m))}</span><span>${esc(bsFill(BS_FAN.drama[c.lk%BS_FAN.drama.length],m))}</span></div>`:''}</div>`).join('')}<p class="st">${bsT(`Showing 10 of ${bsK(p.cm)} comments`,`แสดง 10 จาก ${bsK(p.cm)} ความคิดเห็น`)}</p></div>`:'';
+ return`<article class="bspost ${p.tag||''}" ${full?'':`onclick="bsOpen('${p.id}')"`}><header>${bsAv(m,42)}<div class="bsph"><b onclick="event.stopPropagation();bsGo('profile',${m.id})">${esc(m.name)}</b><small>${bsDate(p.d,p.hr)} · <span class="bscat c-${p.cat}">${bsTn(cat)}</span></small></div>${p.tag=='viral'?`<span class="bsbadge v">${bsT('Trending','มาแรง')}</span>`:p.tag=='bad'?`<span class="bsbadge b">${bsT('Criticised','ถูกวิจารณ์')}</span>`:''}</header>
+ <div class="bstx">${esc(p.tx).replace(/\n/g,'<br>')}</div>${imgs}<footer><span>${bsI('like')}${bsK(p.lk)}</span><span>${bsI('cmt')}${bsK(p.cm)}</span><span>${bsI('share')}${bsK(p.sh)}</span><span class="bseng">${bsT('Engagement','เอนเกจ')} ${fol?Math.min(999,((p.lk+p.cm)/fol*100)).toFixed(1):0}%</span></footer>${cm}</article>`}
+function bsLiveCard(l,big){const m=bsMem(l.m);if(!m)return'';const today=l.d==S.day,w=(l.with||[]).map(bsMem).filter(Boolean),g=Object.entries(l.gift||{});
+ return`<div class="bslive ${big?'big':''}" onclick="bsOpenL('${l.id}')"><div class="bslpic">${bsPic(m,{bg:l.type=='after'?'theater':'live',pose:[1,2,3,0][l.peak%4],ex:3,vb:'10 -2 80 92'})}${w.slice(0,2).map((x,i)=>`<div class="bslw w${i}">${ptc(x,46)}</div>`).join('')}<span class="bslb ${today?'on':''}">${today?'LIVE':bsT('REPLAY','ย้อนหลัง')}</span><span class="bslv">${bsI('eye')}${bsK(l.peak)}</span></div>
+ <div class="bslx"><b>${esc(m.name)}${w.length?' × '+w.map(x=>esc(bsNick(x))).join(', '):''}</b><small>${bsLiveName(l.type,UIP.lang=='th')} · ${bsTn(BS_TOPIC[l.topic]||BS_TOPIC.chat)} · ${l.dur} ${bsT('min','นาที')}</small><small>${bsDate(l.d,l.hr)}</small>${g.length?`<div class="bsgl">${g.slice(0,4).map(([k,n])=>`${bsG(k,16)}<i>${bsK(n)}</i>`).join('')}</div>`:''}</div></div>`}
+// ---- pages ------------------------------------------------------------------------------------------------------------------------------
+function bsAllPosts(flt){const B=bsS();return Object.values(B.p).flat().filter(p=>!flt||flt(p)).sort((a,b)=>b.d-a.d||b.hr-a.hr)}
+function bsAllLives(){const B=bsS();return Object.values(B.lv).flat().sort((a,b)=>b.d-a.d||b.hr-a.hr)}
+function bsStories(){const act=bsAct().filter(m=>bsStat(m.id).last>=S.day-1).slice(0,14);return act.length?`<div class="bsstories">${act.map(m=>`<button onclick="bsGo('profile',${m.id})"><span class="bsring">${ptc(m,54)}</span><small>${esc(bsNick(m))}</small></button>`).join('')}</div>`:''}
+function bsHome(){const U=BSU(),P=bsAllPosts(p=>S.day-p.d<30),f=U.cat?P.filter(p=>p.cat==U.cat):P,lv=bsAllLives().filter(l=>l.d==S.day);
+ return`${bsStories()}${lv.length?`<h3 class="bsh3">${bsT('Live now','กำลังไลฟ์')}</h3><div class="bshs">${lv.slice(0,6).map(l=>bsLiveCard(l)).join('')}</div>`:''}
+ <div class="bschips"><button class="${!U.cat?'on':''}" onclick="ui.bs.cat=null;render()">${bsT('All','ทั้งหมด')}</button>${Object.entries(BS_CAT).map(([k,v])=>`<button class="${U.cat==k?'on':''}" onclick="ui.bs.cat='${k}';ui.bs.n=8;render()">${bsTn(v)}</button>`).join('')}</div>
+ ${f.slice(0,U.n).map(p=>bsPostCard(p)).join('')||`<p class="bsempty">${bsT('No posts yet — members post as days pass.','ยังไม่มีโพสต์ สมาชิกจะเริ่มโพสต์เมื่อเวลาผ่านไป')}</p>`}${f.length>U.n?`<button class="bsmore" onclick="ui.bs.n+=8;render()">${bsT('Load more','โหลดเพิ่ม')}</button>`:''}`}
+function bsTrend(m){const H=bsS().fh[m.id]||[];if(H.length<2)return 0;const a=H[Math.max(0,H.length-8)][1],b=H[H.length-1][1];return b-a}
+function bsMembers(){const U=BSU(),L=(U.arch?[...(S.members||[]).filter(m=>m.status=='graduated'),...(S.alumni||[])]:bsAct()).filter((m,i,A)=>A.indexOf(m)==i&&(U.arch?bsS().open[m.id]!=null:true)),sort=U.ms||'fol';
+ const S2=L.slice().sort((a,b)=>sort=='trend'?bsTrend(b)-bsTrend(a):sort=='name'?String(a.name).localeCompare(b.name):bsFol(b)-bsFol(a));
+ return`<div class="bschips"><button class="${!U.arch?'on':''}" onclick="ui.bs.arch=0;render()">${bsT('Current members','สมาชิกปัจจุบัน')}</button><button class="${U.arch?'on':''}" onclick="ui.bs.arch=1;render()">${bsT('Graduated (archive)','จบการศึกษา (คลัง)')}</button><span class="bssp"></span>${[['fol','Followers','ผู้ติดตาม'],['trend','Rising','มาแรง'],['name','Name','ชื่อ']].map(([k,e,t])=>`<button class="${sort==k?'on':''}" onclick="ui.bs.ms='${k}';render()">${bsT(e,t)}</button>`).join('')}</div>
+ <div class="bsmgrid">${S2.map((m,i)=>{const t=bsTrend(m);return`<button class="bsmc" onclick="bsGo('profile',${m.id})"><div class="bsmcp">${bsPic(m,{bg:'selfie',pose:0,ex:2,vb:'18 -2 64 64'})}<span class="bsrk">${i+1}</span></div><b>${esc(m.name)}</b><small>${bsK(bsFol(m))} ${bsT('followers','ผู้ติดตาม')}</small><small class="${t>=0?'up':'dn'}">${bsI(t>=0?'up':'down')}${bsK(Math.abs(t))} / 7${bsT('d','วัน')}</small></button>`}).join('')||`<p class="bsempty">${bsT('Nobody here yet.','ยังไม่มีสมาชิก')}</p>`}</div>`}
+function bsCareer(m){const H=(m.hist||[]).filter(h=>h.status=='participated'||h.rid),sen=new Set(H.map(h=>h.rid)).size,cen=H.filter(h=>h.center).length,mi=(m.mh||[]).filter(e=>BS_MILE[e.t]).slice(-6).reverse();
+ return`<div class="bscar"><div><b>${sen}</b><small>${bsT('Senbatsu','เซ็มบัตสึ')}</small></div><div><b>${cen}</b><small>${bsT('Center','เซ็นเตอร์')}</small></div><div><b>${bsStat(m.id).vir}</b><small>${bsT('Viral posts','โพสต์ไวรัล')}</small></div></div>${mi.length?`<ul class="bshl">${mi.map(e=>`<li><small>${bsDate(e.day)}</small>${esc(UIP.lang=='th'?BS_MILE[e.t]:e.t.replace(/_/g,' '))}</li>`).join('')}</ul>`:''}`}
+function bsProfile(){const U=BSU(),m=bsMem(U.mid);if(!m)return bsMembers();const B=bsS(),St=bsStat(m.id),P=(B.p[m.id]||[]).slice().reverse(),Lv=(B.lv[m.id]||[]).slice().reverse(),fol=bsFol(m),g=grp(m.group),grad=!S.members.includes(m)||m.status=='graduated';
+ const eng=P.slice(0,10).reduce((a,p)=>a+(p.lk+p.cm),0)/Math.max(1,Math.min(10,P.length))/Math.max(1,fol)*100,rank=bsAct().slice().sort((a,b)=>(b.pop||0)-(a.pop||0)).indexOf(m)+1,t=bsTrend(m);
+ const st=grad?bsT('Graduated — archived profile','จบการศึกษาแล้ว — โปรไฟล์ในคลัง'):m.status=='leave'?bsT('On leave','พักกิจกรรม'):m.status=='trainee'?bsT('Trainee','เด็กฝึก'):bsT('Active','ทำกิจกรรมอยู่');
+ const tabs=[['posts','Posts','โพสต์'],['lives','Lives','ไลฟ์'],['tl','Timeline','ไทม์ไลน์'],['sup','Support','ซัพพอร์ต']];
+ let body='';if(U.ptab=='lives')body=Lv.map(l=>bsLiveCard(l)).join('')||`<p class="bsempty">${bsT('No lives yet.','ยังไม่เคยไลฟ์')}</p>`;
+ else if(U.ptab=='tl')body=`<ol class="bstl">${(B.tl[m.id]||[]).slice().reverse().map(([d,k,th,en])=>`<li class="k-${k}"><small>${bsDate(d)}</small><span>${esc(UIP.lang=='th'?th:en)}</span></li>`).join('')}</ol>`;
+ else if(U.ptab=='sup'){const gs={};Lv.forEach(l=>Object.entries(l.gift||{}).forEach(([k,n])=>gs[k]=(gs[k]||0)+n));const segs=bsKamiSegs(m.id),loy=segs.length?segs.reduce((a,s)=>a+(s.loy||0)*s.n,0)/Math.max(1,segs.reduce((a,s)=>a+s.n,0)):0;
+  body=`<div class="bscard"><h4>${bsT('Gifts received','ของขวัญที่ได้รับ')}</h4><div class="bsgifts">${BS_GIFT.map(([k,e,th])=>`<div>${bsG(k,30)}<b>${bsK(gs[k]||0)}</b><small>${UIP.lang=='th'?th:e}</small></div>`).join('')}</div><p class="st">${bsT('Gift value (all time)','มูลค่าของขวัญทั้งหมด')}: ¥${bsK(St.gift)}</p></div>
+  <div class="bscard"><h4>${bsT('Supporters','แฟนที่ซัพพอร์ต')}</h4><p>${bsT('Kami Oshi fans','แฟนคามิโอชิ')}: <b>${bsK(segs.reduce((a,s)=>a+s.n,0))}</b> · ${bsT('Supporters','ผู้สนับสนุน')}: <b>${bsK(m.fans||0)}</b> · ${bsT('Fan loyalty','ความภักดี')}: <b>${Math.round(loy)}</b></p></div>`}
+ else body=P.slice(0,U.n).map(p=>bsPostCard(p)).join('')||`<p class="bsempty">${bsT('No posts yet.','ยังไม่มีโพสต์')}</p>`;
+ const acts=grad?'':`<div class="bsacts"><button onclick="bsReqLive(${m.id})">${bsI('live')}${bsT('Plan a Special Live','จัดไลฟ์พิเศษ')}</button><button onclick="bsBoost(${m.id})">${bsI('up')}${bsT('Feature (¥50K / 7 days)','โปรโมต (¥50K / 7 วัน)')}</button><button onclick="mpOpen(${m.id})">${bsI('members')}${bsT('Member file','ข้อมูลสมาชิก')}</button></div>`;
+ return`<div class="bsprof"><div class="bscover">${bsPic(m,{bg:'special',pose:1,ex:3,vb:'-30 -6 160 80'})}</div><div class="bspid"><span class="bsbig">${ptc(m,92)}</span><div><h2>${esc(m.name)}</h2><small>@${esc(bsNick(m).toLowerCase())} · ${bsT('Gen','รุ่น')} ${m.gen||'—'} · ${esc(g?g.name:'')}${m.team&&m.team!='—'?' · '+esc(m.team):''}</small><small class="bsstat">${st}</small></div></div>
+ <div class="bsnums"><div><b>${bsK(fol)}</b><small>${bsT('Followers','ผู้ติดตาม')}</small><i class="${t>=0?'up':'dn'}">${t>=0?'+':'−'}${bsK(Math.abs(t))}</i></div><div><b>${St.po}</b><small>${bsT('Posts','โพสต์')}</small></div><div><b>${St.lv}</b><small>${bsT('Lives','ไลฟ์')}</small></div><div><b>${eng.toFixed(1)}%</b><small>${bsT('Engagement','เอนเกจ')}</small></div><div><b>${rank?'#'+rank:'—'}</b><small>${bsT('Popularity','ความนิยม')}</small></div></div>
+ ${bsCareer(m)}${acts}<div class="bstabs">${tabs.map(([k,e,th])=>`<button class="${U.ptab==k?'on':''}" onclick="ui.bs.ptab='${k}';render()">${bsT(e,th)}</button>`).join('')}</div>${body}</div>`}
+function bsLives(){const L=bsAllLives(),today=L.filter(l=>l.d==S.day),T=BSU().lt;const f=T?L.filter(l=>l.type==T):L;
+ return`${today.length?`<h3 class="bsh3">${bsT('On air today','ออนแอร์วันนี้')}</h3><div class="bslgrid">${today.map(l=>bsLiveCard(l,1)).join('')}</div>`:`<p class="bsempty">${bsT('Nobody is live right now.','ตอนนี้ยังไม่มีใครไลฟ์')}</p>`}
+ <div class="bschips"><button class="${!T?'on':''}" onclick="ui.bs.lt=null;render()">${bsT('All','ทั้งหมด')}</button>${Object.entries(BS_LT).map(([k,v])=>`<button class="${T==k?'on':''}" onclick="ui.bs.lt='${k}';render()">${bsTn(v)}</button>`).join('')}</div><div class="bslgrid">${f.slice(0,24).map(l=>bsLiveCard(l)).join('')}</div>`}
+function bsLiveView(l){const m=bsMem(l.m);if(!m)return'';const h=[...l.id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,3),R=mulb(h),C=[...BS_LIVEC.any,...(BS_LIVEC[l.type=='after'?'theater':l.type=='bday'?'bday':l.topic]||[])];
+ const one=Array.from({length:14},(_,i)=>{const gk=R()<.22?BS_GIFT[Math.floor(R()*Math.min(BS_GIFT.length,3+l.q*4))][0]:null;return`<div class="bslc"><b>${esc(bsHandle(()=>Math.floor(R()*1e9),m))}</b> ${gk?`${bsT('sent','ส่ง')} ${bsG(gk,16)}`:esc(bsFill(C[Math.floor(R()*C.length)],m))}</div>`}).join(''),lines=`<div class="bslroll">${one}${one}</div>`;
+ const w=(l.with||[]).map(bsMem).filter(Boolean),g=Object.entries(l.gift||{});
+ return`<div class="bslview"><button class="bsx" onclick="ui.bs.open=null;render()">${bsI('close')}</button><div class="bslstage">${bsPic(m,{bg:l.type=='after'?'theater':'live',pose:2,ex:3,vb:'4 -4 92 140'})}${w.map((x,i)=>`<div class="bslw w${i} big">${ptc(x,70)}</div>`).join('')}
+ <div class="bsltop">${bsAv(m,36)}<div><b>${esc(m.name)}</b><small>${bsLiveName(l.type,UIP.lang=='th')} · ${bsTn(BS_TOPIC[l.topic]||BS_TOPIC.chat)}</small></div><span class="bslb ${l.d==S.day?'on':''}">${l.d==S.day?'LIVE':bsT('REPLAY','ย้อนหลัง')}</span></div><div class="bslchat">${lines}</div></div>
+ <div class="bslstats"><div><b>${bsK(l.peak)}</b><small>${bsT('Peak viewers','ผู้ชมสูงสุด')}</small></div><div><b>${bsK(l.view)}</b><small>${bsT('Total viewers','ผู้ชมทั้งหมด')}</small></div><div><b>${l.dur}</b><small>${bsT('Minutes','นาที')}</small></div><div><b>${bsK(l.lk)}</b><small>${bsT('Likes','ไลก์')}</small></div><div><b>${bsK(l.cm)}</b><small>${bsT('Comments','คอมเมนต์')}</small></div><div><b>${l.nf>=0?'+':''}${bsK(l.nf||0)}</b><small>${bsT('New followers','ผู้ติดตามใหม่')}</small></div></div>
+ <div class="bscard"><h4>${bsT('Gifts','ของขวัญ')} · ¥${bsK(l.yen||0)}</h4><div class="bsgifts">${g.length?g.map(([k,n])=>{const G=BS_GIFT.find(x=>x[0]==k);return`<div>${bsG(k,28)}<b>×${bsK(n)}</b><small>${G?bsT(G[1],G[2]):k}</small></div>`}).join(''):`<p class="st">${bsT('No gifts.','ไม่มีของขวัญ')}</p>`}</div><p class="st">${bsT('Gift revenue goes to the agency ledger; the member receives a 30% share as job pay.','รายได้ของขวัญเข้าบัญชีบริษัท สมาชิกได้ส่วนแบ่ง 30% เป็นค่าตอบแทนงาน')}</p></div></div>`}
+function bsVideos(){const B=bsS(),L=Object.values(B.vd).flat().sort((a,b)=>b.d-a.d),k=BSU().vk,f=k?L.filter(v=>v.k==k):L;
+ return`<div class="bschips"><button class="${!k?'on':''}" onclick="ui.bs.vk=null;render()">${bsT('All','ทั้งหมด')}</button>${Object.entries(BS_VID).map(([q,v])=>`<button class="${k==q?'on':''}" onclick="ui.bs.vk='${q}';render()">${bsTn(v)}</button>`).join('')}</div>
+ <div class="bsvgrid">${f.slice(0,30).map(v=>{const m=bsMem(v.m);if(!m)return'';return`<div class="bsvid"><div class="bsvp">${bsPic(m,{bg:v.k=='dance'||v.k=='vocal'?'practice':v.k=='cbts'||v.k=='threh'?'perf':'vid',pose:[2,1,4,0][v.view%4],ex:2,vb:'0 -4 100 72'})}<span class="bsdur">${v.len}:${String(v.view%60).padStart(2,'0')}</span>${v.prem?`<span class="bsprem">${bsI('lock')}¥${v.price}</span>`:''}<span class="bsplay">${bsI('play')}</span></div><b>${bsTn(BS_VID[v.k])} · ${esc(bsNick(m))}</b><small>${bsK(v.view)} ${bsT('views','วิว')} · ${bsDate(v.d)}${v.act?' · '+esc(v.act):''}</small>${v.prem?`<small class="bsgold">${bsK(v.buy||0)} ${bsT('purchases','ยอดซื้อ')} · ¥${bsK(v.yen||0)}</small>`:''}</div>`}).join('')||`<p class="bsempty">${bsT('No videos yet.','ยังไม่มีวิดีโอ')}</p>`}</div>`}
+function bsVoice(){const B=bsS(),L=Object.values(B.vo).flat().sort((a,b)=>b.d-a.d);
+ return`<div class="bsvoice">${L.slice(0,30).map(v=>{const m=bsMem(v.m);if(!m)return'';const bars=Array.from({length:28},(_,i)=>`<i style="height:${20+((v.len*7+i*13)%70)}%"></i>`).join('');
+  return`<div class="bsvo">${bsAv(m,46)}<div class="bsvob"><b>${esc(m.name)} · ${bsTn(BS_VOI[v.k])}</b><div class="bswave ${v.prem?'lk':''}">${bsI(v.prem?'lock':'play')}${bars}<small>0:${String(v.len).padStart(2,'0')}</small></div><p>${v.prem?bsT('Premium message — fans unlock it for ¥'+v.price,'ข้อความพรีเมียม แฟนปลดล็อกได้ในราคา ¥'+v.price):esc(v.tx)}</p><small>${bsDate(v.d)} · ${bsK(v.play)} ${bsT('plays','ครั้งที่ฟัง')}${v.prem?` · ${bsK(v.buy||0)} ${bsT('unlocks','ปลดล็อก')}`:''}</small></div></div>`}).join('')||`<p class="bsempty">${bsT('No voice messages yet.','ยังไม่มีข้อความเสียง')}</p>`}</div>`}
+const BS_THT={regular:['Theater Performance','การแสดงเธียเตอร์'],bday:['Birthday Theater','เธียเตอร์วันเกิด'],grad:['Graduation Stage','สเตจจบการศึกษา'],special:['Special Theater','เธียเตอร์พิเศษ'],revival:['Revival Theater','รีไววัลสเตจ']};
+function bsTheater(){const B=bsS(),L=B.thb.slice().reverse(),today=L.filter(x=>x.d==S.day);
+ const card=x=>{const M=x.ids.map(bsMem).filter(Boolean),hl=bsMem(x.hl)||M[0];if(!hl)return'';return`<div class="bsth"><div class="bsthp">${bsPic(hl,{bg:'theater',pose:3,ex:3,vb:'0 -4 100 70'})}<span class="bslb ${x.d==S.day?'on':''}">${x.d==S.day?bsT('LIVE BROADCAST','ถ่ายทอดสด'):bsT('ARCHIVE','คลังย้อนหลัง')}</span></div><div class="bsthx"><b>${bsTn(BS_THT[x.t]||BS_THT.regular)}</b><small>${esc(x.desc)}</small><small>${bsDate(x.d)} · ${bsI('eye')}${bsK(x.d==S.day?x.live:x.arch)} ${bsT('viewers','ผู้ชม')}</small><div class="bsthm">${M.slice(0,10).map(m=>bsAv(m,26)).join('')}${M.length>10?`<i>+${M.length-10}</i>`:''}</div><small class="bsgold">${bsT('Highlight','ไฮไลต์')}: ${esc(hl.name)}</small></div></div>`};
+ return`<p class="st">${bsT('Every performance the Theater system runs is broadcast here automatically; members who performed gain exposure.','ทุกการแสดงในระบบเธียเตอร์จะถ่ายทอดที่นี่อัตโนมัติ สมาชิกที่ขึ้นแสดงได้รับการมองเห็นเพิ่ม')}</p>${today.length?`<h3 class="bsh3">${bsT('Today','วันนี้')}</h3>${today.map(card).join('')}`:''}<h3 class="bsh3">${bsT('Performance archive','คลังการแสดง')}</h3>${L.filter(x=>x.d!=S.day).slice(0,20).map(card).join('')||`<p class="bsempty">${bsT('No theater performances yet.','ยังไม่มีการแสดงเธียเตอร์')}</p>`}`}
+function bsGifts(){const B=bsS(),mon=Math.floor(S.day/30),R=B.rev[mon]||{g:0,c:0},R1=B.rev[mon-1]||{g:0,c:0},top=bsAct().map(m=>[m,bsStat(m.id).gift]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ return`<div class="bscard"><h4>${bsT('Gift catalogue','แคตตาล็อกของขวัญ')}</h4><div class="bsgifts">${BS_GIFT.map(([k,e,th,v])=>`<div>${bsG(k,34)}<b>¥${bsK(v)}</b><small>${UIP.lang=='th'?th:e}</small></div>`).join('')}</div><p class="st">${bsT('Fans buy gifts with their own budget during lives and on support pages; heavier spenders are the Dedicated and Hardcore fans of the fan system.','แฟนซื้อของขวัญด้วยงบของตัวเองระหว่างไลฟ์และในหน้าซัพพอร์ต แฟนสาย Dedicated และ Hardcore จ่ายหนักที่สุด')}</p></div>
+ <div class="bscard"><h4>${bsT('Bloom Social revenue','รายได้ Bloom Social')}</h4><div class="bsnums"><div><b>¥${bsK(R.g)}</b><small>${bsT('Gifts this month','ของขวัญเดือนนี้')}</small></div><div><b>¥${bsK(R.c)}</b><small>${bsT('Premium content','คอนเทนต์พรีเมียม')}</small></div><div><b>¥${bsK(R1.g+R1.c)}</b><small>${bsT('Last month','เดือนก่อน')}</small></div></div><p class="st">${bsT('Booked in Finances & Ledger. Members receive 30% of their gifts as job pay.','บันทึกในหน้าการเงิน สมาชิกได้ 30% ของมูลค่าของขวัญเป็นค่าตอบแทน')}</p></div>
+ <div class="bscard"><h4>${bsT('Most supported','ได้รับการซัพพอร์ตมากที่สุด')}</h4>${top.map(([m,y],i)=>`<div class="bsrow" onclick="bsGo('profile',${m.id})"><span class="bsrn">${i+1}</span>${ptc(m,34)}<b>${esc(m.name)}</b><span>¥${bsK(y)}</span></div>`).join('')||`<p class="st">${bsT('No gifts yet.','ยังไม่มีของขวัญ')}</p>`}</div>`}
+function bsCamps(){const B=bsS(),L=B.camp.slice().reverse(),open=L.filter(c=>c.st=='open'),done=L.filter(c=>c.st!='open').slice(0,16);
+ const card=c=>{const m=c.m!=null?bsMem(c.m):null,K=BS_CK[c.k],pct=c.goal?Math.min(100,c.raised/c.goal*100):0;
+  if(c.k=='rank'){const sc=Object.entries(c.score||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);return`<div class="bscamp k-rank"><div class="bscb"><b>${bsTn(K)}</b><small>${bsDate(c.o)} → ${bsDate(c.c)} · ${bsK(c.part)} ${bsT('votes','โหวต')}</small></div>${sc.map(([id,v],i)=>{const x=bsMem(+id);return x?`<div class="bsrow"><span class="bsrn">${i+1}</span>${ptc(x,30)}<b>${esc(x.name)}</b><span>${bsK(v)}</span></div>`:''}).join('')}</div>`}
+  if(!m)return'';return`<div class="bscamp k-${c.k}"><div class="bscpic">${bsPic(m,{bg:c.k=='bday'?'bday':c.k=='ge'?'perf':'special',pose:3,ex:3,vb:'14 -4 72 56'})}</div><div class="bscb"><b>${bsTn(K)}${c.yr?' · '+c.yr+bsT(' yr',' ปี'):''}</b><span>${esc(m.name)}</span><small>${bsT('Opens','เปิด')} ${bsDate(c.o)} · ${bsT('Closes','ปิด')} ${bsDate(c.c)}</small><div class="bsbar"><i style="width:${pct.toFixed(0)}%"></i></div><small>${bsK(c.part)} ${bsT('participants','ผู้ร่วม')} · ¥${bsK(c.raised)} / ¥${bsK(c.goal)}${c.st!='open'?' · '+(c.ok?bsT('Goal reached','สำเร็จ'):bsT('Closed','ปิดแล้ว')):''}${c.votes?' · +'+bsK(c.votes)+bsT(' votes',' โหวต'):''}</small></div></div>`};
+ return`<h3 class="bsh3">${bsT('Open campaigns','แคมเปญที่เปิดอยู่')}</h3>${open.map(card).join('')||`<p class="bsempty">${bsT('No open campaigns. Birthday, anniversary, election and ranking campaigns open automatically.','ยังไม่มีแคมเปญ แคมเปญวันเกิด ครบรอบ เลือกตั้ง และจัดอันดับจะเปิดอัตโนมัติ')}</p>`}<h3 class="bsh3">${bsT('Results','ผลแคมเปญ')}</h3>${done.map(card).join('')}`}
+function bsSched(){const B=bsS(),ev=[];B.q.forEach(q=>{const m=bsMem(q.m);if(m)ev.push([q.d,m,bsT('Special Live','ไลฟ์พิเศษ'),'live'])});
+ bsAct().forEach(m=>{try{const d=ctNextBd(m);if(d-S.day<=30)ev.push([d,m,bsT('Birthday · Birthday Live','วันเกิด · ไลฟ์วันเกิด'),'bday'])}catch(e){}if(m.joined!=null){const n=365-((S.day-m.joined)%365);if(n<=30&&S.day>m.joined)ev.push([S.day+n,m,bsT('Anniversary','ครบรอบการเข้าวง'),'anniv'])}});
+ B.camp.filter(c=>c.st=='open').forEach(c=>{const m=c.m!=null?bsMem(c.m):null;ev.push([c.c,m,bsTn(BS_CK[c.k])+' · '+bsT('closes','ปิดรับ'),'camp'])});
+ ev.sort((a,b)=>a[0]-b[0]);return`<div class="bssch">${ev.slice(0,40).map(([d,m,t,k])=>`<div class="bsse k-${k}"><div class="bssd"><b>${d-S.day<=0?bsT('Today','วันนี้'):'+'+(d-S.day)}</b><small>${(()=>{try{return jd(d)}catch(e){return''}})()}</small></div>${m?ptc(m,36):''}<div><b>${m?esc(m.name):''}</b><small>${esc(t)}</small></div></div>`).join('')||`<p class="bsempty">${bsT('Nothing scheduled.','ยังไม่มีกำหนดการ')}</p>`}</div>`}
+function bsComm(){let L=[];try{L=cmFeedAll(()=>true).slice(0,30)}catch(e){}const bs=L.filter(p=>p.cat=='bsoc');
+ return`<p class="st">${bsT('This is the same Fan Community the rest of the game uses — big Bloom Social moments are discussed here.','นี่คือคอมมูนิตี้แฟนเดียวกับทั้งเกม เรื่องใหญ่ใน Bloom Social จะถูกพูดถึงที่นี่')}</p><button class="bsmore" onclick="bsClose('community')">${bsT('Open the full Fan Community','เปิดคอมมูนิตี้แฟนทั้งหมด')}</button>
+ ${bs.length?`<h3 class="bsh3">${bsT('About Bloom Social','เกี่ยวกับ Bloom Social')}</h3><div class="bscmf">${bs.map(p=>cmPostHtml(p)).join('')}</div>`:''}<h3 class="bsh3">${bsT('Latest discussions','กระทู้ล่าสุด')}</h3><div class="bscmf">${L.filter(p=>p.cat!='bsoc').slice(0,15).map(p=>cmPostHtml(p)).join('')||`<p class="bsempty">${bsT('No discussions yet.','ยังไม่มีกระทู้')}</p>`}</div>`}
+// ---- shell --------------------------------------------------------------------------------------------------------------------------------
+const BS_TABS=[['home','Home','หน้าแรก'],['members','Members','สมาชิก'],['live','Live','ไลฟ์'],['videos','Videos','วิดีโอ'],['voice','Voice','เสียง'],['theater','Theater','เธียเตอร์'],['gifts','Gifts','ของขวัญ'],['camp','Campaigns','แคมเปญ'],['sched','Schedule','ตารางงาน'],['comm','Community','คอมมูนิตี้']];
+function bsGo(t,mid){const U=BSU();U.tab=t;U.open=null;U.n=8;if(mid!=null){U.mid=mid;U.ptab='posts'}if(view!='bsoc'){U.prev=view;view='bsoc'}render();try{const el=document.querySelector('.bsmain');if(el)el.scrollTop=0}catch(e){}}
+function bsOpen(id){BSU().open='p:'+id;render()}function bsOpenL(id){BSU().open='l:'+id;render()}
+function bsClose(to){const U=BSU();view=to||U.prev||'dash';if(view=='bsoc')view='dash';render()}
+V.bsoc=function(){const U=BSU(),B=bsS();let main='';
+ if(!(S.groups||[]).some(g=>{try{return dbcDeb(g)}catch(e){return true}}))main=`<div class="bssplash"><h2>Bloom Social</h2><p>${bsT('Member accounts open on the day your group officially debuts. Until then there is no public fan activity.','บัญชีสมาชิกจะเปิดในวันที่วงเดบิวต์อย่างเป็นทางการ ก่อนหน้านั้นจะยังไม่มีความเคลื่อนไหวจากแฟน')}</p></div>`;
+ else if(U.open&&U.open.startsWith('p:')){const id=U.open.slice(2),p=bsAllPosts(x=>x.id==id)[0];main=p?`<button class="bsback" onclick="ui.bs.open=null;render()">${bsI('back')}${bsT('Back','กลับ')}</button>${bsPostCard(p,1)}`:''}
+ else if(U.open&&U.open.startsWith('l:')){const id=U.open.slice(2),l=bsAllLives().find(x=>x.id==id);main=l?bsLiveView(l):''}
+ else main={home:bsHome,members:bsMembers,profile:bsProfile,live:bsLives,videos:bsVideos,voice:bsVoice,theater:bsTheater,gifts:bsGifts,camp:bsCamps,sched:bsSched,comm:bsComm}[U.tab||'home']();
+ const ico={home:'home',members:'members',live:'live',videos:'videos',voice:'voice',theater:'theater',gifts:'gifts',camp:'camp',sched:'sched',comm:'comm'};
+ return`<div class="bsapp" data-k="${U.tab}|${U.mid}|${U.open}"><header class="bstop"><button class="bsx" onclick="bsClose()" title="${bsT('Back to the game','กลับเข้าเกม')}">${bsI('back')}</button><div class="bslogo"><span>Bloom</span> Social</div><small>${(()=>{try{return jd(S.day)}catch(e){return''}})()}</small></header>
+ <nav class="bsnav">${BS_TABS.map(([k,e,th])=>`<button class="${(U.tab==k||(U.tab=='profile'&&k=='members'))&&!U.open?'on':''}" onclick="bsGo('${k}')">${bsI(ico[k])}<span>${bsT(e,th)}</span></button>`).join('')}</nav><div class="bsmain">${main}</div></div>`};
+// entry points: Fan section tab + a launcher card on the Office
+try{const s=SECS.find(x=>x.k=='fans');if(s&&!s.v.some(v=>v[0]=='bsoc'))s.v.push(['bsoc','Bloom Social']);SUBLOC.bsoc='Bloom Social';SC_VIEW.bsoc='fanclub'}catch(e){}
+try{Object.assign(I18N_TH,{'Bloom Social':'Bloom Social'})}catch(e){}
+// ---- style ------------------------------------------------------------------------------------------------------------------------------------
+(function(){const css=`
+.bsapp{position:fixed;inset:0;z-index:70;background:#fbf7fb;color:#2c2236;display:grid;grid-template-rows:auto auto 1fr;font-family:inherit}
+.bstop{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;background:#fff;border-bottom:1px solid #f0e4ef}
+.bslogo{font-weight:800;font-size:19px;letter-spacing:.2px;color:#3a2a4a}.bslogo span{background:linear-gradient(90deg,#ff5d8f,#a86bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bstop small{margin-left:auto;color:#9a8aa6;font-size:12px}
+.bsi{width:20px;height:20px;flex:none;vertical-align:-4px}
+.bsx{border:0;background:#f6eef6;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;color:#5a4a6a;cursor:pointer}
+.bsnav{display:flex;gap:4px;overflow-x:auto;padding:6px 10px;background:#fff;border-bottom:1px solid #f0e4ef;scrollbar-width:none}.bsnav::-webkit-scrollbar{display:none}
+.bsnav button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:#8a7a98;font-size:11px;padding:6px 10px;border-radius:12px;cursor:pointer}
+.bsnav button.on{color:#e0477d;background:#ffeef4}
+.bsmain{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+.bsmain>*{max-width:720px;margin-left:auto;margin-right:auto}
+@media(min-width:960px){.bsapp{grid-template-columns:200px 1fr;grid-template-rows:auto 1fr}.bstop{grid-column:1/3}.bsnav{flex-direction:column;overflow:visible;border-bottom:0;border-right:1px solid #f0e4ef;padding:12px}.bsnav button{flex-direction:row;gap:10px;font-size:14px;padding:10px 12px}.bsmain{padding:18px 24px}}
+.bsh3{font-size:15px;margin:16px auto 8px;color:#4a3a5a}.bsempty{color:#a497ae;text-align:center;padding:30px 10px}
+.bschips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.bschips::-webkit-scrollbar{display:none}.bssp{flex:1}
+.bschips button{flex:none;border:1px solid #eedcea;background:#fff;color:#6a5a78;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}.bschips button.on{background:#2c2236;color:#fff;border-color:#2c2236}
+.bsstories{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.bsstories button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:#5a4a68;font-size:11px}
+.bsring{display:block;padding:2.5px;border-radius:50%;background:linear-gradient(135deg,#ff5d8f,#ffb35d,#a86bff)}.bsring>*{display:block;border-radius:50%;overflow:hidden;border:2px solid #fff;width:54px;height:54px}
+.bspost{background:#fff;border-radius:18px;box-shadow:0 2px 10px #b48cc01f;margin-bottom:12px;overflow:hidden;cursor:pointer}
+.bspost header{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}.bsph{display:flex;flex-direction:column;min-width:0}.bsph b{font-size:14.5px}.bsph small{color:#9a8aa6;font-size:11.5px}
+.bsav{display:inline-block;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;background:#f3e9f3}.bsav>*,.bsav svg{width:100%!important;height:100%!important;display:block}
+.bscat{font-weight:600}.c-perf,.c-ann{color:#d6407a}.c-practice{color:#3d7bd6}.c-bday{color:#e08a1a}.c-emo{color:#6a78a8}.c-bts{color:#7a5ab0}
+.bsbadge{margin-left:auto;font-size:11px;border-radius:999px;padding:3px 9px;font-weight:700}.bsbadge.v{background:#fff0d6;color:#c76a00}.bsbadge.b{background:#ffe3e3;color:#c0392b}
+.bstx{padding:2px 14px 10px;font-size:14.5px;line-height:1.55;white-space:normal}
+.bsimgs{display:grid;gap:2px}.bsimgs.n2{grid-template-columns:1fr 1fr}.bsimgs.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.bsimgs.n3 .bsimg:first-child{grid-row:1/3}
+.bsimg{aspect-ratio:4/5;overflow:hidden;background:#f3e9f3}.bsimgs.n1 .bsimg{aspect-ratio:4/4.4}.bsimgs.n3 .bsimg:not(:first-child){aspect-ratio:auto}.bspic{width:100%;height:100%;display:block}
+.bspost footer{display:flex;gap:16px;align-items:center;padding:10px 14px;color:#7a6a88;font-size:13px}.bspost footer span{display:flex;gap:4px;align-items:center}.bseng{margin-left:auto;font-size:11.5px;color:#a497ae}
+.bspost.bad{box-shadow:0 0 0 1.5px #ffc9c9}.bspost.viral{box-shadow:0 0 0 1.5px #ffd99a,0 4px 16px #ffb35d33}
+.bscm{border-top:1px solid #f3e9f1;padding:8px 14px 12px}.bsc{padding:8px 0;border-bottom:1px dashed #f3e9f1;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.bsc small{margin-left:auto;color:#b0a3ba;display:flex;gap:3px;align-items:center}.bsc small .bsi{width:14px;height:14px}
+.bsch{font-weight:700;color:#7a5ab0}.bsc.hot .bsch{color:#c0392b}.bsrep{flex-basis:100%;display:flex;gap:6px;margin-left:16px;padding-left:10px;border-left:2px solid #f0dce8;font-size:13px}
+.bsback{border:0;background:none;color:#7a5ab0;display:flex;gap:4px;align-items:center;margin-bottom:8px;cursor:pointer;font-size:14px}
+.bshs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.bshs .bslive{flex:0 0 220px}
+.bslive{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #b48cc01f;cursor:pointer;margin-bottom:10px}
+.bslpic{position:relative;aspect-ratio:16/10;overflow:hidden}.bslive.big .bslpic{aspect-ratio:16/9}
+.bslb{position:absolute;top:8px;left:8px;background:#0008;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.5px}.bslb.on{background:#ff2d55}
+.bslv{position:absolute;top:8px;right:8px;background:#0008;color:#fff;font-size:11.5px;padding:3px 8px;border-radius:6px;display:flex;gap:4px;align-items:center}.bslv .bsi{width:14px;height:14px}
+.bslw{position:absolute;bottom:8px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #fff}.bslw.w0{right:8px}.bslw.w1{right:58px}.bslw.big{width:70px;height:70px;bottom:auto;top:62px}.bslw.big.w0{right:12px}.bslw.big.w1{right:12px;top:140px}
+.bslx{padding:10px 12px;display:flex;flex-direction:column;gap:2px}.bslx small{color:#9a8aa6;font-size:12px}.bsgl{display:flex;gap:4px;align-items:center;margin-top:4px}.bsgl i{font-style:normal;font-size:11.5px;color:#7a6a88;margin-right:6px}
+.bslgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bslview{position:relative}.bslview>.bsx{position:absolute;top:10px;right:10px;z-index:3;background:#fff9}
+.bslstage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/13;max-height:72vh;margin:0 auto;background:#1d1430}.bslstage .bspic{position:absolute;inset:0}
+.bsltop{position:absolute;top:10px;left:10px;right:60px;display:flex;gap:8px;align-items:center;color:#fff;text-shadow:0 1px 3px #0008}.bsltop small{display:block;font-size:11.5px;opacity:.9}.bsltop .bslb{position:static;margin-left:auto}
+.bslchat{position:absolute;left:0;right:0;bottom:0;height:45%;overflow:hidden;padding:10px;background:linear-gradient(transparent,#0009 40%);display:block;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.bslroll{display:flex;flex-direction:column;gap:5px;animation:bsroll 34s linear infinite}.bslc{color:#fff;font-size:13px;text-shadow:0 1px 2px #000a}.bslc b{color:#ffc2d8;margin-right:4px}.bslc svg{vertical-align:-3px}
+@keyframes bsroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}.nomo .bslroll{animation:none}
+.bslstats,.bsnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px auto}.bslstats div,.bsnums div{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 1px 6px #b48cc01a;position:relative}
+.bslstats b,.bsnums b{display:block;font-size:17px}.bslstats small,.bsnums small{color:#9a8aa6;font-size:11.5px}.bsnums i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px}
+.up{color:#1f9d6a}.dn{color:#d0455e}
+.bscard{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #b48cc01a;margin-bottom:12px}.bscard h4{margin:0 0 10px;font-size:14.5px}
+.bsgifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.bsgifts>div{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fbf5fb;border-radius:12px;padding:8px 4px}.bsgifts b{font-size:13.5px}.bsgifts small{font-size:11px;color:#8a7a98}
+.bsrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f6eef5;cursor:pointer}.bsrow>span:last-child{margin-left:auto;font-weight:700}.bsrn{width:22px;text-align:center;font-weight:800;color:#c69cff}
+.bsmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.bsmc{border:0;background:#fff;border-radius:16px;padding:0 0 10px;overflow:hidden;box-shadow:0 2px 10px #b48cc01a;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:left}
+.bsmcp{aspect-ratio:1;position:relative}.bsmc b,.bsmc small{padding:0 10px}.bsmc b{font-size:13.5px;margin-top:6px}.bsmc small{font-size:11.5px;color:#8a7a98;display:flex;gap:2px;align-items:center}.bsmc small.up{color:#1f9d6a}.bsmc small.dn{color:#d0455e}.bsmc .bsi{width:14px;height:14px}
+.bsrk{position:absolute;top:6px;left:6px;background:#fffd;border-radius:999px;padding:1px 8px;font-weight:800;font-size:12px;color:#7a5ab0}
+.bsprof{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px #b48cc022;padding-bottom:12px}.bsprof>*:not(.bscover){margin-left:12px;margin-right:12px}
+.bscover{height:150px;overflow:hidden}.bscover .bspic{height:150px}
+.bspid{display:flex;gap:12px;align-items:flex-end;margin-top:-46px}.bsbig{display:block;width:92px;height:92px;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;flex:none}.bsbig>*{width:100%!important;height:100%!important}
+.bspid h2{margin:0;font-size:19px}.bspid small{display:block;color:#8a7a98;font-size:12.5px}.bsstat{color:#e0477d!important;font-weight:700}
+.bscar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.bscar div{background:#fbf5fb;border-radius:12px;padding:8px;text-align:center}.bscar b{display:block;font-size:16px}.bscar small{color:#8a7a98;font-size:11.5px}
+.bshl{list-style:none;padding:0;margin:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px}.bshl small{color:#a497ae;margin-right:8px}
+.bsacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px}.bsacts button{display:flex;gap:6px;align-items:center;border:1px solid #eedcea;background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;color:#5a4a6a;cursor:pointer}
+.bstabs{display:flex;border-bottom:1px solid #f0e4ef;margin:6px 12px 12px!important}.bstabs button{flex:1;border:0;background:none;padding:10px 4px;color:#8a7a98;font-weight:600;cursor:pointer;border-bottom:2.5px solid transparent}.bstabs button.on{color:#2c2236;border-color:#e0477d}
+.bsprof .bspost,.bsprof .bslive{box-shadow:0 0 0 1px #f3e9f1}
+.bstl{list-style:none;padding:0 0 0 14px;margin:0;border-left:2px solid #f0dce8}.bstl li{position:relative;padding:6px 0 10px 10px;font-size:13.5px}.bstl li:before{content:'';position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:#c69cff;border:2px solid #fff}
+.bstl li.k-viral:before{background:#ffb35d}.bstl li.k-bad:before{background:#e05a5a}.bstl li.k-live:before{background:#ff2d55}.bstl li.k-camp:before{background:#1f9d6a}.bstl small{display:block;color:#a497ae;font-size:11.5px}
+.bsvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.bsvid{display:flex;flex-direction:column;gap:2px}.bsvid small{color:#8a7a98;font-size:12px}.bsgold{color:#b07a10!important}
+.bsvp{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden}.bsdur,.bsprem{position:absolute;bottom:6px;right:6px;background:#000a;color:#fff;font-size:11px;padding:2px 6px;border-radius:5px;display:flex;gap:3px;align-items:center}.bsprem{right:auto;left:6px;background:#b07a10}.bsprem .bsi{width:13px;height:13px}
+.bsplay{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:#fffc;display:grid;place-items:center;color:#2c2236}
+.bsvoice{display:flex;flex-direction:column;gap:10px}.bsvo{display:flex;gap:10px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #b48cc01a}.bsvob{flex:1;min-width:0}.bsvob p{margin:6px 0 2px;font-size:13.5px}.bsvob small{color:#9a8aa6;font-size:11.5px}
+.bswave{display:flex;align-items:center;gap:2px;height:34px;background:#fbf0f6;border-radius:999px;padding:0 12px;margin-top:6px;color:#e0477d}.bswave i{flex:1;background:#f09abb;border-radius:2px;max-width:4px}.bswave.lk{color:#b07a10;background:#fff6e0}.bswave.lk i{background:#e9c46a}.bswave small{margin-left:6px;color:#9a8aa6}
+.bsth{display:flex;gap:12px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #b48cc01a;margin-bottom:10px}.bsthp{position:relative;flex:0 0 42%;min-height:130px}.bsthp .bspic{position:absolute;inset:0;height:100%}
+.bsthx{padding:10px 10px 10px 0;display:flex;flex-direction:column;gap:3px;min-width:0}.bsthx small{color:#8a7a98;font-size:12px;display:flex;gap:4px;align-items:center}.bsthm{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}.bsthm i{font-style:normal;font-size:11px;color:#8a7a98;align-self:center}
+.bscamp{display:flex;gap:12px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #b48cc01a;margin-bottom:10px;border-left:5px solid #c69cff}.bscamp.k-bday{border-color:#ffb35d}.bscamp.k-ge{border-color:#e0477d}.bscamp.k-anniv{border-color:#1f9d6a}.bscamp.k-center{border-color:#3d7bd6}
+.bscamp.k-rank{flex-direction:column;padding:12px;gap:4px}.bscpic{flex:0 0 96px;min-height:110px;position:relative}.bscpic .bspic{position:absolute;inset:0;height:100%}
+.bscb{padding:10px 10px 10px 0;display:flex;flex-direction:column;gap:3px;flex:1}.bscb small{color:#8a7a98;font-size:12px}.bsbar{height:8px;border-radius:999px;background:#f3e9f3;overflow:hidden}.bsbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d8f,#a86bff)}
+.bssch{display:flex;flex-direction:column;gap:8px}.bsse{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 6px #b48cc01a}.bsse>div:last-child{display:flex;flex-direction:column}.bsse small{color:#8a7a98;font-size:12px}
+.bssd{width:64px;text-align:center;flex:none}.bssd b{display:block;color:#e0477d}.bsse.k-bday .bssd b{color:#e08a1a}.bsse.k-live .bssd b{color:#ff2d55}
+.bsmore{display:block;width:100%;border:1px solid #eedcea;background:#fff;border-radius:999px;padding:10px;margin:10px 0;color:#7a5ab0;font-weight:600;cursor:pointer}
+.bssplash{text-align:center;padding:60px 20px;color:#6a5a78}.bssplash h2{font-size:26px;background:linear-gradient(90deg,#ff5d8f,#a86bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bscmf .cmp{background:#fff;border-radius:14px;margin-bottom:8px}
+`;const st=document.createElement('style');st.id='bsoc-css';st.textContent=css;document.head.appendChild(st)})();
+
+// the app lives on <body> so no animated game container can trap the fixed layer
+{const f=render;render=function(){const r=f.apply(this,arguments);try{const old=document.body.querySelector(':scope>.bsapp');const inner=document.querySelector('#app .bsapp');
+ if(view=='bsoc'&&inner){const st=old&&old.querySelector('.bsmain')?old.querySelector('.bsmain').scrollTop:0,same=old&&old.dataset.k==inner.dataset.k;if(old)old.remove();document.body.appendChild(inner);if(same){const mm=inner.querySelector('.bsmain');if(mm)mm.scrollTop=st}}
+ else if(view!='bsoc'&&old)old.remove()}catch(e){console.error(e)}return r}}
+// the global member-list sort bars are for game screens, not the fan app
+{const f=mlDecorate;mlDecorate=function(){if(view=='bsoc')return;return f.apply(this,arguments)}}
+
+</script>
 </body></html>
