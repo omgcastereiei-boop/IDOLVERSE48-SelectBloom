@@ -1459,3 +1459,10 @@ Costume Studio › **Props**. Code: `js/art/cz-props.js` (drawing, garments) and
 
 `js/art/cz-stage2.js` (drawing) and `js/ui/cz-stage2-ui.js` (looks, Thai, random outfits). Prefix `fw` = white fur outfit, `gt` = black gothic outfits in three versions. All are ordinary Costume Studio pieces, so they can be mixed, recoloured, moved and layered; the four complete looks are in the "From photos" preset group.
 Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap`): Chromium draws it, WebKit shows a broken picture.
+
+## Stage costumes set 4 (musketeers, skeleton, toy box) and hand-held props
+
+- `js/art/cz-stage3.js` draws the pieces, `js/ui/cz-stage3-ui.js` holds the 11 ready-made looks, Thai names and rules.
+- Musketeers `mk…` (4 looks), skeleton `bn…` (1 look), toy-box fairy tale `ft…` (6 looks). Every piece can be recoloured and mixed.
+- `S3_OV` draws collars and shoulder boards above the arms; `S3_LEGS` adds legwear, including legwear that covers the shoe.
+- Hand-held props `ph…` (leek, bowling pin, ladle, pillow, duster, magic wand) are stored in `design.prop`. One at a time; not together with an instrument; they work with the hand mic and with mic stands. Variant 0 lifts the arm (poses 60+), variant 1 follows the pose.
