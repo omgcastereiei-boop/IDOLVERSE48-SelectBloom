@@ -1411,3 +1411,17 @@ Extends the v3 fan database (same Fan IDs, categories, Kami Oshi / Oshi rules, p
   different styles or stay silent (auto after 5 days). Effects are mixed and proportional: fan trust, company
   reputation, community mood (shifts the tone of later posts), media attention, the related member's supporters and
   casual fans (through the fan system). CEO replies and fan reactions appear in the thread.
+
+## Special Single Voting (Events › Special Single Voting)
+
+`js/ui/ssv-core.js` (engine), `ssv-text.js` (announcements, community lines), `ssv-ui.js` (screens). Company-level data in
+`S.ssv`; nothing in the General Election (`S.ge`) is read for eligibility or changed.
+
+* **States**: Draft → Announced → Application Open → Application Closed → Candidate Finalized → Voting Open → Voting Closed →
+  Results Announced → Production → Released → Archived. `ssvGo` refuses any other order.
+* **Joining**: voluntary (each member decides, with recorded reasons), selected by management (may decline or binding), mandatory.
+  The list is checked and locked; exceptional changes need a reason and are recorded.
+* **Votes**: every ballot goes through `ssvSubmit` (unique transaction ID, date, candidate, method, fan count, wallet).
+  Fans use the existing fan segments and budgets; the ledger is kept and the result is calculated from it once.
+* **Production**: the winners become a normal Special Release project with a locked lineup. It is not a regular single, adds no
+  Senbatsu count, and its Center is recorded separately. Members keep a permanent record in `m.ssvRec`.
