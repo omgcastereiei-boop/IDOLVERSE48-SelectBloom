@@ -1470,3 +1470,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 ## Open shirt necks
 
 `js/art/cz-neck.js`: every shirt-type collar (`shirtc`, `ppcol`, `longpoint`, the built-in collar of `shirt`, dresses with a shirt collar) is drawn with the top button undone: skin in a V (`nkOpen`), wings folding out from the sides of the neck (`nkWing`), ties and bows at the bottom of the V (`NK_PC`). `NK_ON` is the depth of the V while an outfit is being drawn, 0 = closed. The opening is placed directly after the shirt in `O.mid`, so jackets, ties and necklaces stay above it. The "Buttoned to the top" variant keeps the closed neck. Old designs change automatically; nothing is stored.
+
+## Stage costumes set 5, denim and T-shirts
+
+`js/art/cz-stage5.js` (looks, Thai names, random use: `js/ui/cz-stage5-ui.js`), prefix `s5`: drape dresses (`s5drape` / `s5wrapd`, sleeve `s5wing`, skirt `s5petal`), navy sailor uniform, monochrome band outfits, cloth headbands, canvas sneakers.
+
+- Denim: every piece with `fab:'denim'` (and `denimsh`) uses the vector tile `dnTile()`; `k2Pants` adds wear, seams and hems for denim. No image files, so it also works inside pictures on iOS.
+- T-shirts: `s5tee` (worn loose) and `s5teein` (tucked in), five and three ways. `s5Cloth` paints the shading with gradients and `s5Crease`; strength follows the colour of the cloth (`s5Tone`).
+- `§sk0` / `§sk2` in `O.mid` are replaced by the skin colours (used by `S5NK`, the neck above a neckline).

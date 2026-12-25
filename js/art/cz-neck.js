@@ -7,7 +7,7 @@
 const NK_SHUT={shirtc:1,longpoint:1,ppcol:2};                                      // variant index of the closed neck
 {const C=CZ_CATS.find(c=>c.k=='collar');C.vars=C.vars||{};C.vars.shirtc=['Open neck','Buttoned to the top'];C.vars.longpoint=['Open neck','Buttoned to the top'];C.vars.ppcol=['Plain','Striped edge','Buttoned to the top']}
 // neck pieces that sit at the bottom of the V: [depth of the V, how far the piece moves down, tie band around the neck]
-const NK_PC={pptie:[54.4,0,1],ppribbon:[52.4,2.4,1],necktie:[51.6,5,1],k2tie:[51.6,5,1],stbow:[50.8,1.8,0],bowtie:[50.4,2.2,0],layrib:[50.8,1.8,1],fwbow:[50.8,1.4,0],ftbow:[50.8,1.6,1],jabot:[50,1,0],k2jabot:[50,1,0],mkjab:[50,1.4,0],chestbow:[53,0,0],rosette:[53,0,0]};
+const NK_PC={pptie:[54.4,0,1],ppribbon:[52.4,2.4,1],necktie:[51.6,5,1],k2tie:[51.6,5,1],stbow:[50.8,1.8,0],bowtie:[50.4,2.2,0],layrib:[50.8,1.8,1],fwbow:[50.8,1.4,0],ftbow:[50.8,1.6,1],jabot:[50,1,0],k2jabot:[50,1,0],mkjab:[50,1.4,0],chestbow:[53,0,0],rosette:[53,0,0],s5slim:[53,0,1],s5thin:[51.4,0,1]};
 let NK_ON=0,NK_W=0;                                                                 // depth of the V while an outfit is drawn; extra neck width (male)
 const nkX=(y,D)=>(4+NK_W)*Math.pow(Math.max(0,(D-y)/(D-44)),.92);                    // half width of the opening at height y
 const nkOn=P=>!!(P&&P.t&&P.t!='none'&&!P.hid);
