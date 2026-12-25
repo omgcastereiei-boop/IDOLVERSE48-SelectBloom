@@ -2501,6 +2501,32 @@ img.ptth{pointer-events:none;user-select:none}
 .cswg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin:10px 0}.cswg>div{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:12px;padding:4px;background:#fff;min-width:0}.cswg>.cen{border-color:var(--pk);background:var(--pk2)}
 .cswg b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cswg small{font-size:10px;color:var(--mut)}
 .cspk{display:flex;flex-direction:column;gap:8px}
+/* ---- Costume Studio · clothing text ---- */
+.cztxvw{position:absolute;left:8px;top:8px;z-index:4;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cztxvw button{min-height:34px;padding:5px 11px;border:1.5px solid #fff;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(80,50,110,.14);font:700 12px/1.1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.cztxvw span{display:inline-flex}.cztxvw span button:first-child{border-radius:12px 0 0 12px}.cztxvw span button:last-child{border-radius:0 12px 12px 0}
+.cztxvw button.on{background:var(--pink,#f27aa6);color:#fff}
+.cz3t.on{border-color:var(--pink,#f27aa6);color:#d9497f}
+.czpanel.cztxon>:not(.cztxp){display:none}
+.cztxp{display:block;padding:2px}.czzpanel .cztxp{padding:8px 10px 18px}
+.cztxtop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.cztxtop .czic{width:16px;height:16px;vertical-align:-3px}
+.cztxh{font-weight:700;font-size:13px;margin:12px 0 6px;display:flex;justify-content:space-between;gap:8px}.cztxcnt{font-weight:500;opacity:.7}
+.cztxpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.cztxpre button{padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);font-family:inherit;min-width:0}.cztxpre svg{width:100%;height:auto;display:block}.cztxpre small{display:block;margin-top:4px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.cztxta{width:100%;box-sizing:border-box;font-size:16px;line-height:1.4;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);resize:vertical;font-family:inherit}
+.cztxf{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:132px;gap:6px;overflow-x:auto;padding-bottom:6px}
+.cztxf button{border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:6px 8px;cursor:pointer;text-align:left;min-width:0}.cztxf button b{display:block;font-size:17px;line-height:1.4;height:26px;white-space:nowrap;overflow:hidden}.cztxf button small{font-size:11px;font-family:inherit;display:block}
+.cztxf button.on{border-color:var(--pink,#f27aa6);background:rgba(247,168,200,.16)}
+.cztxseg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.cztxseg .b.s,.cztxtop .b{min-height:36px}
+.cztxr{display:grid;grid-template-columns:104px minmax(0,1fr) 84px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.cztxr input[type=range]{width:100%;min-width:0}
+.cztxn{display:flex;align-items:center;gap:3px}.cztxn input{width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:4px 6px;border-radius:9px;text-align:right}.cztxn i{font-style:normal;font-size:12px;opacity:.7}
+.cztxnm{grid-template-columns:104px 1fr;margin-top:12px}.cztxnm input{font-size:16px;min-width:0}
+.cztxcr{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:8px}.cztxc{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:3px 10px 3px 0}
+.cztxpal button{width:30px;height:30px}.cztxpal button.on{outline:2px solid var(--pink,#f27aa6);outline-offset:1px}
+.cztxd{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:rgba(255,255,255,.6)}.cztxd>summary{padding:10px 12px;cursor:pointer;font-size:13px}.cztxd>summary i{font-style:normal;font-size:11px;margin-left:8px;padding:2px 7px;border-radius:9px;background:rgba(242,122,166,.16);color:#b93268}.cztxd>div{padding:0 12px 10px}
+.cztxnd{display:flex;gap:6px;margin-bottom:4px}.cztxnd .cz3b{width:40px;height:36px;font-size:20px;line-height:1}
+.cztxl .cz3nm b{overflow:hidden;text-overflow:ellipsis}.cztxl .cz3acts{flex-wrap:nowrap}
+@media(max-width:700px){.cztxl .cz3row:not(.on) .cz3b:not(:nth-child(3)){display:none}.cztxl .cz3row.on{flex-wrap:wrap}.cztxl .cz3row.on .cz3nm{flex:1 1 100%}.cztxl .cz3row .cz3acts{margin-left:auto}.cztxr{grid-template-columns:92px minmax(0,1fr) 78px}}
 
 </style>
 </head><body>
@@ -38141,6 +38167,301 @@ function csLibCards(d){if(csShut('closet'))return'<div data-csw="1"></div>';cons
 ['plCzSave','plCzCpGo','czPickUse','thCzSave','doRelease'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){const r=f.apply(this,arguments);CS_SYT=0;return r}});
 {const f=doRelease;doRelease=function(){const r=f.apply(this,arguments);csSync(1);return r}}
 ['czPickOpen','ccDzOpen','ccLibOpen','ccDrLibOpen','mcolOpen'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){csSync(1);return f.apply(this,arguments)}});
+
+</script>
+<script>
+// =====================================================================================
+//  Clothing text (Costume Studio · "Text" tool) — drawing part
+// -------------------------------------------------------------------------------------
+//  A design keeps its texts in p.TX = [ {id,n,t,f,z,x,y,s,r,c,o,…}, … ] (back → front).
+//  Letters are drawn once with the web font on a canvas and traced into outlines, so a costume stays plain vector
+//  shapes: sharp at any zoom, identical inside pictures (an SVG used as an image cannot load web fonts), and able to
+//  bend with the body. Every text belongs to a printing area of a garment (front, chest, sleeve, skirt, leg, jacket …):
+//  it follows that area in every pose and is cut by the garment's own shape.
+// =====================================================================================
+const ZTX_MAX=60,ZTX_NMAX=24;
+// key, English, Thai, font families in order (the first one that has the letter is used), css2 families, weight, sample
+const ZTX_FONTS=[
+ ['sans','Sans Serif','ซานส์เซริฟ',['Montserrat','Kanit','Zen Kaku Gothic New','Noto Sans KR'],['Montserrat:wght@600;800','Kanit:wght@500;700','Zen+Kaku+Gothic+New:wght@500;900','Noto+Sans+KR:wght@500;800'],600],
+ ['serif','Serif','เซริฟ',['Playfair Display','Trirong','Shippori Mincho','Nanum Myeongjo'],['Playfair+Display:wght@600;800','Trirong:wght@600;800','Shippori+Mincho:wght@600;800','Nanum+Myeongjo:wght@700;800'],600],
+ ['round','Rounded','มนกลม',['Fredoka','Mitr','M PLUS Rounded 1c','Jua'],['Fredoka:wght@500;700','Mitr:wght@500;600','M+PLUS+Rounded+1c:wght@500;800','Jua'],500],
+ ['hand','Handwritten','ลายมือ',['Caveat','Sriracha','Yomogi','Nanum Pen Script'],['Caveat:wght@600;700','Sriracha','Yomogi','Nanum+Pen+Script'],600],
+ ['script','Script','ตัวเขียนต่อเนื่อง',['Pacifico','Charm','Yuji Syuku','Nanum Brush Script'],['Pacifico','Charm:wght@400;700','Yuji+Syuku','Nanum+Brush+Script'],400],
+ ['bold','Bold Display','ตัวหนาเด่น',['Anton','Pattaya','Dela Gothic One','Black Han Sans'],['Anton','Pattaya','Dela+Gothic+One','Black+Han+Sans'],400],
+ ['gothic','Japanese Gothic','โกธิคญี่ปุ่น',['Zen Kaku Gothic New','Bai Jamjuree','Noto Sans KR'],['Zen+Kaku+Gothic+New:wght@700;900','Bai+Jamjuree:wght@600;700','Noto+Sans+KR:wght@700;900'],700],
+ ['mincho','Japanese Mincho','มินโจญี่ปุ่น',['Zen Old Mincho','Pridi','Song Myung'],['Zen+Old+Mincho:wght@600;900','Pridi:wght@500;700','Song+Myung'],600],
+ ['kawaii','Cute / Kawaii','น่ารัก คาวาอี้',['Mochiy Pop One','Itim','Gaegu'],['Mochiy+Pop+One','Itim','Gaegu:wght@700'],400],
+ ['vintage','Vintage','วินเทจ',['Abril Fatface','Chonburi','Kaisei Decol','Gugi'],['Abril+Fatface','Chonburi','Kaisei+Decol:wght@700','Gugi'],400],
+ ['college','College','คอลเลจ',['Graduate','Prompt','RocknRoll One','Do Hyeon'],['Graduate','Prompt:wght@700;800','RocknRoll+One','Do+Hyeon'],400],
+ ['brush','Street brush','พู่กันสตรีท',['Permanent Marker','Charmonman','Reggae One','East Sea Dokdo'],['Permanent+Marker','Charmonman:wght@700','Reggae+One','East+Sea+Dokdo'],400]];
+const ztxFont=k=>ZTX_FONTS.find(f=>f[0]==k)||ZTX_FONTS[0];
+// printing areas: key, English, Thai, garment, side ('b' = back view), widest text, default size, default rotation
+const ZTX_ZONES={
+ front:['Front','ด้านหน้า','top','',19,4.4,0],chl:['Chest (left in picture)','อกซ้ายในภาพ','top','',7.4,1.8,0],chr:['Chest (right in picture)','อกขวาในภาพ','top','',7.4,1.8,0],back:['Back','ด้านหลัง','top','b',19,4.4,0],
+ sll:['Sleeve (left in picture)','แขนซ้ายในภาพ','sleeve','',10,2.6,90],slr:['Sleeve (right in picture)','แขนขวาในภาพ','sleeve','',10,2.6,90],
+ ofr:['Outerwear front','หน้าเสื้อนอก','outer','',19,4,0],ocl:['Outerwear chest (left)','อกซ้ายเสื้อนอก','outer','',6.6,1.7,0],ocr:['Outerwear chest (right)','อกขวาเสื้อนอก','outer','',6.6,1.7,0],obk:['Outerwear back','หลังเสื้อนอก','outer','b',19,4.4,0],
+ skf:['Skirt front','หน้ากระโปรง','skirt','',18,4,0],skb:['Skirt back','หลังกระโปรง','skirt','b',18,4,0],
+ lgl:['Trouser leg (left)','ขากางเกงซ้ายในภาพ','pants','',20,3.4,90],lgr:['Trouser leg (right)','ขากางเกงขวาในภาพ','pants','',20,3.4,90]};
+const ztxArr=v=>Array.isArray(v)?v:(v&&typeof v=='object'?Object.values(v):[]);
+const ztxC=(v,a,b,d=0)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d};
+const ztxHex=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d;
+// every field: [min, max, default] — values equal to the default are not stored
+const ZTX_NUM={x:[-40,40,0],y:[-60,60,0],s:[.6,24,4],r:[-180,180,0],o:[.05,1,1],ls:[-.2,1.5,0],lh:[.5,3,1.1],cv:[-300,300,0],ow:[0,.3,0],o2w:[0,.3,0],hx:[-.5,.5,.07],hy:[-.5,.5,.07],ho:[0,1,.55],hb:[0,.4,0],gw:[0,.8,0],go:[0,1,.7],gx:[0,4,.6],gy:[0,4,.6]};
+const ZTX_FLAG=['b','i','ho1','sh','vt','st','rp','sg','em','hid','lk','az'];
+const ZTX_COL={c:'#3b3346',oc:'#ffffff',o2c:'#3b3346',hc:'#3b3346',gc:'#ff9ec4'};
+// a safe copy of any stored / imported text list
+function ztxClean(L){const out=[],ids=new Set();ztxArr(L).slice(0,ZTX_NMAX).forEach((v,i)=>{if(!v||typeof v!='object')return;const o={};let id=/^[\w-]{1,16}$/.test(v.id||'')?v.id:'t'+i;while(ids.has(id))id+='_';ids.add(id);o.id=id;
+  const tx=s=>[...String(s==null?'':s).replace(/[\u0000-\u0009\u000b-\u001f\u007f\u2028\u2029]/g,'')];o.t=tx(v.t).slice(0,ZTX_MAX).join('');if(v.n)o.n=tx(v.n).slice(0,24).join('');o.f=ztxFont(v.f)[0];o.z=Object.prototype.hasOwnProperty.call(ZTX_ZONES,v.z)?v.z:'front';if(v.al=='l'||v.al=='r')o.al=v.al;
+  for(const k in ZTX_NUM)if(v[k]!=null){const[a,b,d]=ZTX_NUM[k];o[k]=ztxC(v[k],a,b,d)}ZTX_FLAG.forEach(k=>{if(v[k])o[k]=1});for(const k in ZTX_COL)if(ztxHex(v[k]))o[k]=v[k].toLowerCase();out.push(o)});return out}
+const ztxV=(X,k)=>k in ZTX_NUM?ztxC(X[k]==null?ZTX_NUM[k][2]:X[k],...ZTX_NUM[k]):ztxHex(X[k],ZTX_COL[k]);
+
+// ---- fonts -----------------------------------------------------------------------------------------------------------
+const ZTX_FS={css:{},ok:{},busy:{},late:0,job:0};
+function ztxCss(k){if(ZTX_FS.css[k])return ZTX_FS.css[k];return ZTX_FS.css[k]=new Promise(res=>{const l=document.createElement('link');l.rel='stylesheet';let d=0;const fin=v=>{if(!d){d=1;res(v)}};l.onload=()=>fin(1);l.onerror=()=>{delete ZTX_FS.css[k];fin(0)};
+ l.href='https://fonts.googleapis.com/css2?'+ztxFont(k)[4].map(f=>'family='+f).join('&')+'&display=swap';document.head.appendChild(l);setTimeout(()=>fin(0),12000)})}
+const ztxSpec=(k,b,px)=>{const F=ztxFont(k);return`${b?Math.min(900,F[5]+300):F[5]} ${px}px ${F[3].map(n=>`"${n}"`).join(',')},"Noto Sans Thai Looped","Noto Sans JP","Hiragino Sans",sans-serif`};
+// true when every letter's font is here; otherwise it is requested and the pictures are redrawn when it arrives
+function ztxReady(k,b,t){const key=k+(b?'b':''),S0=ZTX_FS.ok[key]=ZTX_FS.ok[key]||new Set(),need=[...new Set(t)].filter(c=>c.trim()&&!S0.has(c));if(!need.length)return true;
+ const jk=key+need.join('');if(ZTX_FS.busy[jk])return false;ZTX_FS.busy[jk]=1;
+ ztxCss(k).then(()=>{const sp=ztxSpec(k,b,40);return Promise.race([document.fonts?document.fonts.load(sp,need.join('')):0,new Promise(r=>setTimeout(r,12000))])}).catch(()=>{}).then(()=>{delete ZTX_FS.busy[jk];need.forEach(c=>S0.add(c));ztxFresh()});return false}
+window.addEventListener('online',()=>{if(ZTX_FS.used){ZTX_FS.ok={};ZTX_G.clear();ZTX_L.clear();ztxFresh()}});
+// pictures drawn with a stand-in font are thrown away and drawn again (never while someone is typing or dragging)
+function ztxFresh(){clearTimeout(ZTX_FS.job);ZTX_FS.job=setTimeout(function go(){
+ try{ZTX_L.clear();ART.cache.clear();if(typeof FIG_IMG!='undefined'){FIG_IMG.clear();PT_IMG.clear()}if(typeof CS_PIC!='undefined')CS_PIC.clear();if(typeof DC_IMG!='undefined')DC_IMG.clear()}catch(e){console.error(e)}
+ const el=document.activeElement,typing=el&&(/^(TEXTAREA|SELECT)$/.test(el.tagName)||(el.tagName=='INPUT'&&!/^(button|checkbox|radio|color)$/.test(el.type)));
+ if(typing||(typeof ZTX_DRAG!='undefined'&&ZTX_DRAG)){try{if(document.getElementById('czstage'))czLive()}catch(e){}ZTX_FS.late=1;return}
+ ZTX_FS.late=0;try{if(typeof S!='undefined'&&S&&S.members)render()}catch(e){console.error(e)}},150)}
+document.addEventListener('focusout',()=>{if(ZTX_FS.late){ZTX_FS.late=0;setTimeout(ztxFresh,350)}});
+
+// ---- letters → outlines ---------------------------------------------------------------------------------------------
+const ZTX_EM=120,ZTX_G=new Map(),ZTX_L=new Map();let ZTX_CV=null;
+function ztxCtx(){if(!ZTX_CV){const c=document.createElement('canvas');c.width=c.height=340;ZTX_CV=c.getContext('2d',{willReadFrequently:true})}return ZTX_CV}
+const ztxSplit=(()=>{let sg=null;try{sg=new Intl.Segmenter('th',{granularity:'grapheme'})}catch(e){}return s=>sg?[...sg.segment(s)].map(x=>x.segment):(s.match(/[\s\S](?:[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u3099\u309a\u200d\ufe0f])*/gu)||[])})();
+// closed contours of the 50% level of an alpha picture (marching squares; the direction keeps holes as holes)
+const ZTX_MS=[0,[3,2],[2,1],[3,1],[1,0],[1,0,3,2],[2,0],[3,0],[0,3],[0,2],[0,3,2,1],[0,1],[1,3],[1,2],[2,3]];
+function ztxTrace(A,W,H){const nx=new Map(),pt=(x,y,e)=>{let x2=x,y2=y,x1=x,y1=y;if(e==0)x2++;else if(e==2){y1++;y2++;x2++}else if(e==1){x1++;x2++;y2++}else y2++;const a=A[y1*W+x1],b=A[y2*W+x2],t=(127.5-a)/((b-a)||1);return[x1+(x2-x1)*t,y1+(y2-y1)*t]},
+  id=(x,y,e)=>e==0?2*(y*W+x):e==2?2*((y+1)*W+x):e==3?2*(y*W+x)+1:2*(y*W+x+1)+1;
+ for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const i=y*W+x,k=(A[i]>127?8:0)|(A[i+1]>127?4:0)|(A[i+W+1]>127?2:0)|(A[i+W]>127?1:0);if(!k||k==15)continue;const s=ZTX_MS[k];for(let j=0;j<s.length;j+=2)nx.set(id(x,y,s[j]),[id(x,y,s[j+1]),pt(x,y,s[j])])}
+ const out=[];while(nx.size){const st=nx.keys().next().value,P=[];let c=st;while(nx.has(c)){const[n,p]=nx.get(c);nx.delete(c);P.push(p);c=n}if(P.length>5)out.push(P)}return out}
+function ztxSimp(P,tol){const n=P.length;let far=0,fd=-1;for(let i=1;i<n;i++){const d=(P[i][0]-P[0][0])**2+(P[i][1]-P[0][1])**2;if(d>fd){fd=d;far=i}}const Q=P.concat([P[0]]),keep=new Uint8Array(n+1);keep[0]=keep[far]=keep[n]=1;const st=[[0,far],[far,n]];
+ while(st.length){const[a,b]=st.pop();if(b-a<2)continue;const[ax,ay]=Q[a],[bx,by]=Q[b],l=Math.hypot(bx-ax,by-ay)||1e-6;let m=0,k=-1;for(let i=a+1;i<b;i++){const d=Math.abs((bx-ax)*(ay-Q[i][1])-(ax-Q[i][0])*(by-ay))/l;if(d>m){m=d;k=i}}if(m>tol){keep[k]=1;st.push([a,k],[k,b])}}
+ return Q.filter((p,i)=>keep[i]&&i<n)}
+// one letter: contours in em units, baseline at y = 0, starting at x = 0
+function ztxGlyph(k,b,ch,ready){const key=k+(b?'b|':'|')+ch;let g=ZTX_G.get(key);if(g)return g;const x=ztxCtx(),W=340;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,W);x.font=ztxSpec(k,b,ZTX_EM);x.textBaseline='alphabetic';x.fillStyle='#000';const w=x.measureText(ch).width,ox=Math.max(20,Math.min(110,(W-w)/2)),oy=210;x.fillText(ch,ox,oy);
+ const d=x.getImageData(0,0,W,W).data,A=new Uint8Array(W*W);for(let i=0;i<W*W;i++)A[i]=d[i*4+3];for(let i=0;i<W;i++)A[i]=A[(W-1)*W+i]=A[i*W]=A[i*W+W-1]=0;
+ g={w:w/ZTX_EM,p:ztxTrace(A,W,W).map(P=>ztxSimp(P,.42)).filter(P=>P.length>2).map(P=>P.map(([a,c])=>[(a+.5-ox)/ZTX_EM,(c+.5-oy)/ZTX_EM]))};if(ready){ZTX_G.set(key,g);if(ZTX_G.size>1500)ZTX_G.delete(ZTX_G.keys().next().value)}return g}
+const ZTX_TURN=/^[ー〜～\-–—_~…()（）「」『』【】\[\]]$/;
+// a whole text laid out around (0,0) in em units: contours + box
+function ztxLayout(X){const v=k=>ztxV(X,k),f=ztxFont(X.f)[0],b=X.b?1:0,t=String(X.t||'').slice(0,ZTX_MAX*4),ls=v('ls'),lh=v('lh'),cv=v('cv')*Math.PI/180,key=JSON.stringify([f,b,X.i?1:0,t,ls,lh,cv,X.al||'',X.vt?1:0,X.st?1:0]);let L=ZTX_L.get(key);if(L)return L;
+ ZTX_FS.used=1;const ready=ztxReady(f,b,t),x=ztxCtx(),sk=X.i?.22:0,out=[];x.font=ztxSpec(f,b,ZTX_EM);const m=s=>x.measureText(s).width/ZTX_EM;
+ const lines=(X.st?t.split(/\s+/):t.split('\n')).map(s=>s.trim()).filter(Boolean);
+ if(X.vt){const cg=lines.map(ztxSplit),step=1+ls,n=cg.length;cg.forEach((G,li)=>{const cx=((n-1)/2-li)*lh,h=G.length*step,mx=Math.max(...cg.map(q=>q.length))*step,y0=X.al=='l'?-mx/2:X.al=='r'?mx/2-h:-h/2;G.forEach((ch,i)=>{if(!ch.trim())return;const g=ztxGlyph(f,b,ch,ready),cy=y0+(i+.5)*step,rt=ZTX_TURN.test(ch);x.font=ztxSpec(f,b,ZTX_EM);
+   g.p.forEach(P=>out.push(P.map(([a,c])=>{let u=a-g.w/2,w=c+.36;u-=sk*w;return rt?[cx-w,cy+u]:[cx+u,cy+w]})))})})}
+ else{const R=lines.map(s=>{const G=ztxSplit(s),q=[];let pre='';x.font=ztxSpec(f,b,ZTX_EM);G.forEach((ch,i)=>{q.push([ch,m(pre)+i*ls]);pre+=ch});return{q,w:m(s)+ls*Math.max(0,G.length-1)}}),W=Math.max(.01,...R.map(r=>r.w));
+  R.forEach((r,li)=>{const y0=(li-(R.length-1)/2)*lh+.36,x0=X.al=='l'?-W/2:X.al=='r'?W/2-r.w:-r.w/2;r.q.forEach(([ch,gx])=>{if(!ch.trim())return;const g=ztxGlyph(f,b,ch,ready),c0=x0+gx+g.w/2;
+   if(Math.abs(cv)<.01)g.p.forEach(P=>out.push(P.map(([a,c])=>[x0+gx+a-sk*c,y0+c])));
+   else{const Rd=W/cv,ph=c0/Rd,sn=Math.sin(ph),cs=Math.cos(ph);g.p.forEach(P=>out.push(P.map(([a,c])=>{const u=a-g.w/2-sk*c,rr=Rd-(y0+c);return[sn*rr+u*cs,Rd-cs*rr+u*sn]})))}})})}
+ let a=1e9,c=1e9,d=-1e9,e=-1e9;out.forEach(P=>P.forEach(([p,q])=>{if(p<a)a=p;if(p>d)d=p;if(q<c)c=q;if(q>e)e=q}));if(a>d){a=c=-.3;d=e=.3}const mx=(a+d)/2,my=(c+e)/2;
+ L={p:out.map(P=>P.map(([p,q])=>[p-mx,q-my])),w:d-a,h:e-c,ready};if(ready){ZTX_L.set(key,L);if(ZTX_L.size>300)ZTX_L.delete(ZTX_L.keys().next().value)}return L}
+const ztxFit=X=>{let Z=ZTX_ZONES[X.z];const L=ztxLayout(X);if(Z[2]=='pants'&&ui.czE&&ui.czE.p&&/short/.test((ui.czE.p.bottom||{}).t||''))Z=[0,0,'pants','',13,2.4];const lim=Z[2]=='sleeve'||Z[2]=='pants'?6:Z[4]*.9;return Math.max(.6,Math.round(Math.min(Z[5],Z[4]/Math.max(.2,L.w),lim/Math.max(.2,L.h))*100)/100)};
+
+// ---- one text on its printing area -----------------------------------------------------------------------------------
+let ZTX_REC=null;
+// F = {x,y,a: centre and angle of the area in the figure, R: radius of the body there, k: hang of the cloth}
+function ztxOne(X,F,id){const v=k=>ztxV(X,k),s=v('s'),L=ztxLayout(X);if(!L.p.length)return'';const n=z=>Math.round(z*1000)/1000,rr=v('r')*Math.PI/180,cr=Math.cos(rr),sr=Math.sin(rr),ca=Math.cos(F.a||0),sa=Math.sin(F.a||0),x0=v('x'),y0=v('y'),R=F.R,
+  put=(x,y,wp)=>{let a=(x*cr-y*sr)*s+x0,b=(x*sr+y*cr)*s+y0;if(wp){const q=Math.max(-Math.PI/2,Math.min(Math.PI/2,a/R));b+=(F.k||0)*Math.min(a*a,R*R);a=R*Math.sin(q)}return[F.x+a*ca-b*sa,F.y+a*sa+b*ca]};
+ if(ZTX_REC){const w=L.w/2+.12,h=L.h/2+.12;ZTX_REC.push({id:X.id,z:X.z,a:F.a||0,o:put(0,0,1),k:[[-w,-h],[w,-h],[w,h],[-w,h]].map(p=>put(p[0],p[1],0)),c0:put(0,0,0)})}
+ const path=fn=>L.p.map(P=>{let d='';for(let i=0;i<P.length;i++){const[x,y]=fn(P[i][0],P[i][1]);d+=(i?'L':'M')+n(x)+' '+n(y)}return d+'Z'}).join('');
+ const ow=X.ho1&&!v('ow')?.05:v('ow'),o2=v('o2w'),U=X.rp?1:s;
+ const paint=d=>{let g='';const J='stroke-linejoin="round" stroke-linecap="round"',ed=(ow+o2)*2*U;
+  if(v('gw')>0){const gw=v('gw')*2*U,c=v('gc'),o=v('go');g+=[1,.72,.46,.22].map((q,i)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="${n(ed+gw*q)}" ${J} opacity="${n(o*[.16,.22,.3,.42][i])}"/>`).join('')}
+  if(X.sh){const c=v('hc'),o=v('ho'),bl=v('hb')*2*U,tf=`transform="translate(${n(v('hx')*U)} ${n(v('hy')*U)})"`;g+=bl>0?[1,.6,.25].map((q,i)=>`<path d="${d}" ${tf} fill="${c}" stroke="${c}" stroke-width="${n(ed+bl*q)}" ${J} opacity="${n(o*[.25,.35,.5][i])}"/>`).join(''):`<path d="${d}" ${tf} fill="${c}"${ed?` stroke="${c}" stroke-width="${n(ed)}" ${J}`:''} opacity="${n(o)}"/>`}
+  let e='';if(o2>0)e+=`<path d="${d}" fill="none" stroke="${v('o2c')}" stroke-width="${n(ed)}" ${J}/>`;if(ow>0)e+=`<path d="${d}" fill="none" stroke="${X.ho1&&!ztxHex(X.oc)?v('c'):v('oc')}" stroke-width="${n(ow*2*U)}" ${J}/>`;
+  if(X.ho1)return`<mask id="${id}h" maskUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="330"><rect x="-60" y="-60" width="240" height="330" fill="#fff"/><path d="${d}" fill="#000"/></mask><g mask="url(#${id}h)">${g+e}</g>`;
+  g+=e+`<path d="${d}" fill="${v('c')}"/>`;
+  if(X.em){const c=v('c'),q=X.rp?.07:Math.max(.16,Math.min(.34,s*.07));g+=`<defs><pattern id="${id}e" width="${n(q*2)}" height="${n(q*2)}" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><rect width="${n(q)}" height="${n(q*2)}" fill="#fff" opacity=".42"/><rect x="${n(q)}" width="${n(q*.4)}" height="${n(q*2)}" fill="#1e1430" opacity=".3"/></pattern></defs><path d="${d}" fill="url(#${id}e)" stroke="${mixc(c,'#1e1430',.38)}" stroke-width="${n(q*.45)}" ${J}/>`}
+  return g};
+ let g;
+ if(X.rp){const W=L.w+v('gx'),H=L.h+v('gy'),sg=X.sg?1:0,tw=W,th=H*(sg?2:1),at=(cx,cy)=>path((x,y)=>[x+cx,y+cy]),d=at(W/2,H/2)+(sg?at(0,H*1.5)+at(W,H*1.5):''),B=F.b||[-26,-40,52,90];
+  g=`<defs><pattern id="${id}r" width="${n(tw)}" height="${n(th)}" patternUnits="userSpaceOnUse" patternTransform="translate(${n(F.x)} ${n(F.y)}) rotate(${n((F.a||0)*180/Math.PI)}) translate(${n(x0)} ${n(y0)}) rotate(${n(v('r'))}) scale(${n(s)}) translate(${n(-W/2)} ${n(-H/2)})">${paint(d)}</pattern></defs><g transform="translate(${n(F.x)} ${n(F.y)}) rotate(${n((F.a||0)*180/Math.PI)})"><rect x="${B[0]}" y="${B[1]}" width="${B[2]}" height="${B[3]}" fill="url(#${id}r)"/></g>`}
+ else g=paint(path((x,y)=>put(x,y,1)));
+ const o=v('o');return o<1?`<g opacity="${n(o)}">${g}</g>`:g}
+// a list of texts cut by the garment they are printed on (g = the garment's own drawing, box = where it can be)
+function ztxPrint(L,F,id,g,box,after=''){let s='';L.forEach((X,i)=>{s+=ztxOne(X,F(X),id+i)});if(!s||!g)return{g,s:''};
+ return{g:`<g id="${id}g">${g}</g>`,s:`<mask id="${id}m" maskUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" style="mask-type:alpha"><use href="#${id}g"/></mask><g mask="url(#${id}m)">${s}${after}</g>`}}
+
+// ---- into the outfit --------------------------------------------------------------------------------------------------
+const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z]&&ZTX_ZONES[X.z][2]==gm&&(!ZTX_ZONES[X.z][3]==!(cd&&cd._bk)));
+{const f=modOutfit;modOutfit=function(cd,id,D,sk){const O=f.apply(this,arguments);if(!cd||!O)return O;try{
+  if(cd._bk){O.collar='';O.mid='';const U=cd.outer;if(U&&U.t&&U.t!='none'){const P=czPat(id+'ZobK',U),l=czLine(U.c1),yb={cardigan:84,bolero:57}[U.t]||72.5;O.defs=(O.defs||'')+P.d;
+    const bk=O.back||'';O.back='';O.outer=bk+`<clipPath id="${id}bko"><path d="${torsoD}" transform="translate(50 0) scale(1.14 1) translate(-50 0)"/></clipPath><g clip-path="url(#${id}bko)"><path d="M20 38H80V${yb-1}Q50 ${yb+1.4} 20 ${yb-1}Z" fill="${P.f}" stroke="${l}" stroke-width=".4"/><path d="${torsoD}" transform="translate(50 0) scale(1.14 1) translate(-50 0)" fill="none" stroke="${l}" stroke-width=".8" clip-path="url(#${id}bkp)"/></g><clipPath id="${id}bkp"><rect x="0" y="0" width="100" height="${yb-.6}"/></clipPath><path d="M50 49V${yb}" stroke="${l}" stroke-width=".25" opacity=".4"/><path d="M45 45.4Q50 48 55 45.4" stroke="${l}" stroke-width=".5" fill="none"/>`}}
+  if(!ztxArr(cd.TX).length)return O;const w=SHR[0]-50;
+  const fy=typeof czFy=='function'?czFy(cd.top||{}):46,hem=O.topHem||71,yc=(Math.max(47,fy)+hem)/2,area=(z,y)=>/l$/.test(z)&&z!='sll'?{x:50-w*.5,y,R:w*.9,k:0}:/r$/.test(z)&&z!='ofr'?{x:50+w*.5,y,R:w*.9,k:0}:{x:50,y,R:w+.8,k:.004};
+  let L=ztxList(cd,'top');if(L.length&&O.top&&!(cd.top&&cd.top.t=='none'&&!cd.dr)){const skin=(O.top.match(/<path[^>]*\/>/g)||[]).filter(q=>q.includes(`fill="${sk[0]}"`)).join(''),lite=`<path d="M54 45H68V${hem}H54Z" fill="#2e2038" opacity=".06"/>`;
+   const r=ztxPrint(L,X=>area(X.z,X.z=='front'||X.z=='back'?yc:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
+  L=ztxList(cd,'outer');if(L.length&&O.outer){const r=ztxPrint(L,X=>area(X.z=='ocl'?'l':X.z=='ocr'?'r':X.z,X.z=='ofr'||X.z=='obk'?60:54),id+'tB',O.outer,[8,34,84,130]);O.outer=r.g+r.s}
+  L=ztxList(cd,'skirt');const tr=O.pantsFn&&!O.hemY;if(L.length&&O.skirt&&!tr){const h=Math.max(80,O.skB&&O.skB.y>74?O.skB.y:O.hemY||90),y=71+(h-71)*.56,r=ztxPrint(L,()=>({x:50,y,R:11+(y-69)*.5,k:.006,b:[-40,-40,80,130]}),id+'tC',O.skirt,[4,64,92,136]);O.skirt=r.g+r.s}
+  L=ztxList(cd,'pants');if(L.length&&tr){const Lp=L,f0=O.pantsFn,sh=/short/.test((cd.bottom||{}).t||'');O.pantsFn=LJ=>{const g=f0(LJ);try{const r=ztxPrint(Lp,X=>{const J=LJ[X.z=='lgl'?0:1],S2=limbPts(J,legProf,32),t0=sh?.155:.27,q=S2.reduce((a,b)=>Math.abs(b.t-t0)<Math.abs(a.t-t0)?b:a),i=t0<.5?0:1,an=Math.atan2(J[i+1][1]-J[i][1],J[i+1][0]-J[i][0])-Math.PI/2;return{x:q.p[0],y:q.p[1],a:an,R:q.w/2+1,k:0,b:[-9,-40,18,110]}},id+'tD',g,[0,64,100,136]);return r.g+r.s}catch(e){console.error(e);return g}}}
+  L=ztxList(cd,'sleeve');if(L.length&&O.sleeve&&O.sleeve!='none')O.tx={L,id:id+'tE'}
+ }catch(e){console.error(e)}return O}}
+// sleeves: the part of the arm drawing that a sleeve adds is the printing area
+{const f=armBuild;armBuild=function(sh,a1,a2,sk,O){const r=f.apply(this,arguments);const T=O&&O.tx;if(!T)return r;try{const lf=sh[0]<50,L=T.L.filter(X=>(X.z=='sll')==lf);if(!L.length)return r;
+  const o=f.call(this,sh,a1,a2,sk,{...O,sleeve:'none',tx:null}).s,s=r.s;let a=0;while(a<o.length&&s[a]===o[a])a++;let b=0;while(b<o.length-a&&s[s.length-1-b]===o[o.length-1-b])b++;a=s.lastIndexOf('<',a<s.length&&s[a]=='<'?a:a-1);if(a<0)a=0;let e=s.length-b;const gt=s.indexOf('<',e);if(s[e-1]!='>')e=gt<0?s.length:gt;
+  let mid=s.slice(a,e);const bal=(mid.match(/<g[ >]/g)||[]).length==(mid.match(/<\/g>/g)||[]).length;if(!mid||!bal||!/^<\w/.test(mid)){const S2=limbPts([sh,r.e,r.h],armProf,12);mid=`<path d="${limbPath(S2,0,/long|bell|osl/.test(O.sleeve)?.86:.3,.8)}" fill="#000"/>`;a=-1}
+  const dx=r.e[0]-sh[0],dy=r.e[1]-sh[1],l=Math.hypot(dx,dy)||1,t=/puff/.test(O.sleeve)?3:/short/.test(O.sleeve)?5.4:9,F={x:sh[0]+dx/l*t,y:sh[1]+dy/l*t,a:Math.atan2(dy,dx)-Math.PI/2,R:/puff/.test(O.sleeve)?4.4:3.4,k:0,b:[-10,-14,20,50]};
+  const q=ztxPrint(L,()=>F,T.id+(lf?'l':'r'),mid,[-40,-20,180,150]);if(!q.s)return r;return{...r,s:a<0?s+`<defs>${q.g}</defs>`+q.s:s.slice(0,a)+q.g+q.s+s.slice(e)}}catch(e){console.error(e);return r}}}
+// designs using layers are drawn piece by piece: each piece brings its own texts
+{const f=czlSub;czlSub=function(cd,path){const c=f.apply(this,arguments);if(c&&cd&&cd.TX){const g={top:['top'],dr:['top','skirt'],outer:['outer'],bottom:['skirt']}[path];if(g){const L=ztxArr(cd.TX).filter(X=>X&&ZTX_ZONES[X.z]&&g.includes(ZTX_ZONES[X.z][2]));if(L.length)c.TX=L}}return c}}
+
+// ---- the same outfit seen from behind (Costume Studio preview) ----------------------------------------------------------
+function ztxBack(p){const T=p.top||{},t=T.t||'blouse',keep=['tube','offshoulder','cami','sleeveless'],bt=/crop/.test(t)?'croptee':keep.includes(t)?t:/hood|sweat|over|zip|track/.test(t)?'pteeover':'pteeslim',dr=p.dr&&p.dr.t&&p.dr.t!='none',bi=typeof cz3Builtin=='function'?cz3Builtin(p):{},n={t:'none'};
+ const c={top:{...T,t:bt,v:0,ig:0},sleeve:p.sleeve&&p.sleeve.t&&p.sleeve.t!='none'?p.sleeve:bi.sleeve||n,collar:n,outer:p.outer||n,bottom:p.bottom||n,over:p.over||n,shoes:p.shoes||n,legs:p.legs||n,x:{},a:{},_bk:1};if(bt=='croptee')c.collar=n;if(dr)c.dr=p.dr;
+ c.TX=ztxArr(p.TX);return c}
+{const f=figBuild;figBuild=function(m,l,id){if(!l||!l.cd||!l.cd._bk)return f.apply(this,arguments);const a={...ap(m),cd:l.cd},go=()=>{const mm={...m,_x:1,ap:a},D=dz(m),sk=apSkinC(a,D),H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,0,id,D,sk),hb=apHairC(a),ln=mixc(hb[1],'#1e1430',.45),G=s=>`<g transform="translate(${N2(HTX)} ${HTY}) scale(${HK})">${s}</g>`;
+  const cap=`<path d="M12.4 46C11.4 21 27 6.6 50 6.6C73 6.6 88.6 21 87.6 46C88 66 78 84 66 87Q50 92 34 87C22 84 12 66 12.4 46Z" fill="${hb[1]}" stroke="${ln}" stroke-width=".9"/><path d="M50 8Q30 30 28 84M50 8Q42 40 42 88M50 8Q58 40 58 88M50 8Q70 30 72 84M44 9Q18 26 18 66M56 9Q82 26 82 66" stroke="${ln}" stroke-width=".7" fill="none" opacity=".35"/><path d="M22 34Q34 24 50 24Q66 24 78 34Q66 29 50 29Q34 29 22 34Z" fill="#fff" opacity=".22"/>`;
+  return`<defs>${H.defs}<clipPath id="${id}bkh"><rect x="-120" y="-80" width="340" height="184"/></clipPath></defs>${B.back}${B.legs}${B.neck}${B.torso}${B.arms}${(B.O&&B.O.over)||''}${G(`<g clip-path="url(#${id}bkh)">${H.back}</g>`+cap)}`};
+ return typeof mlIs=='function'&&mlIs(a)?mlNeck(mlWith(true,go)):go()}}
+// imported designs: texts keep every language but only known, safe values
+if(typeof mcolClean=='function'){const f=mcolClean;mcolClean=function(v){const r=f.apply(this,arguments);if(v&&typeof v=='object'&&!Array.isArray(v)&&v.TX&&r&&typeof r=='object'){const L=ztxClean(v.TX);if(L.length)r.TX=L;else delete r.TX}return r}}
+
+</script>
+<script>
+// =====================================================================================
+//  Costume Studio · Text tool (editor part; drawing in js/art/cz-text.js)
+//  Works on every studio screen (Costume Studio, song / stage / concert / special costumes …). Texts live in the design
+//  itself (ui.czE.p.TX), so saving, copying, assigning, undo / redo and My Collection work as for any other piece.
+// =====================================================================================
+let ZTX_DRAG=null,ZTX_FR=[];
+const ZT=(en,th)=>UIP.lang=='th'?th:en;
+Object.assign(CZI,{text:'<path d="M5 7V4.6h14V7M12 4.6V19.4M8.8 19.4h6.4"/>',lockOn:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/>',lockOff:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 7.6-1.7"/>',plus:'<path d="M12 5v14M5 12h14"/>',zoom:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>'});
+const ztxCl=()=>ui.cztxCl==null?czzMob():!!ui.cztxCl;
+const ztxOpen=()=>!!(ui.czE&&ui.czE.p&&(czzMob()?ui.czzT=='text':ui.cztxO));
+const ztxL=()=>{const E=ui.czE;if(!E||!E.p)return[];if(!Array.isArray(E.p.TX))return ztxArr(E.p.TX);return E.p.TX};
+const ztxX=id=>ztxL().find(X=>X.id==(id||ui.cztxS));
+const ztxEd=()=>typeof czCanEdit!='function'||czCanEdit();
+const ztxName=X=>X.n||X.t.replace(/\s+/g,' ').slice(0,18)||ZT('Empty text','ข้อความว่าง');
+const ztxNid=()=>{const L=ztxL();let n=1;while(L.some(X=>X.id=='t'+n))n++;return't'+n};
+function ztxPut(L){const p=ui.czE.p;if(L.length)p.TX=L;else delete p.TX;ui.czE.dirty=1}
+// is there a garment to print on?
+function ztxHas(z,p=ui.czE.p){const g=ZTX_ZONES[z][2],on=v=>v&&v.t&&v.t!='none'&&!v.hid,dr=on(p.dr);if(g=='top')return dr||on(p.top);if(g=='outer')return on(p.outer);
+ if(g=='sleeve')return on(p.sleeve)||on(p.outer)||!!(cz3Builtin(p)||{}).sleeve||dr;const pants=!dr&&on(p.bottom)&&!!ztxPants(p);return g=='pants'?pants:!pants&&(dr||on(p.bottom)||(p.top&&p.top.t=='dress'))}
+function ztxPants(p){try{const m=czPrevMember(),a=ap(m),D=dz(m);const O=modOutfit({...p,TX:null},'cztq',D,apSkinC(a,D));return O.pantsFn&&!O.hemY}catch(e){return null}}
+
+// ---- presets ------------------------------------------------------------------------------------------------------------
+const ZTX_PRE=[
+ ['Minimalist Logo','โลโก้มินิมอล',[{t:'BLOOM',f:'sans',z:'chl',c:'#2b2436',ls:.12}]],
+ ['Japanese Idol Merch','เมอร์ชไอดอลญี่ปุ่น',[{t:'推ししか勝たん',f:'gothic',b:1,c:'#ff5f97',ow:.07,oc:'#ffffff',o2w:.05,o2c:'#ff5f97',cv:50},{t:'IDOLVERSE48',f:'round',b:1,c:'#7a5cd6',dy:4.6,k:.5}]],
+ ['Kawaii Typography','ตัวอักษรคาวาอี้',[{t:'だいすき♡',f:'kawaii',c:'#ff8fbe',ow:.09,oc:'#ffffff',sh:1,hc:'#c78be0',ho:.7,hx:.05,hy:.09,cv:-36}]],
+ ['Vintage College','คอลเลจวินเทจ',[{t:'SAKURA',f:'college',b:1,c:'#7a1f3d',ow:.05,oc:'#f4ecd8',o2w:.03,o2c:'#7a1f3d',cv:80,dy:-1.6},{t:'48',f:'college',b:1,c:'#7a1f3d',ow:.05,oc:'#f4ecd8',o2w:.03,o2c:'#7a1f3d',dy:3,k:.36}]],
+ ['Streetwear Graphic','กราฟิกสตรีท',[{t:'NO LIMIT',f:'brush',b:1,c:'#1f1b24',r:-8,sh:1,hc:'#ff4d6d',ho:1,hx:.06,hy:.05}]],
+ ['Korean Fashion','แฟชั่นเกาหลี',[{t:'오늘도 반짝',f:'serif',c:'#3a4a6b',ls:.08},{t:'SEOUL MOOD',f:'sans',c:'#3a4a6b',ls:.3,dy:2.6,k:.55}]],
+ ['Retro Pop','เรโทรป๊อป',[{t:'RETRO POP',f:'round',b:1,st:1,c:'#ffb52e',ow:.08,oc:'#ff5a5f',o2w:.07,o2c:'#2f5d8a',lh:1.02,i:1}]],
+ ['Sports Jersey','เสื้อกีฬา',[{t:'BLOOM',f:'bold',c:'#ffffff',ow:.06,oc:'#26324f',ls:.06,dy:-4,k:.62},{t:'48',f:'bold',c:'#ffffff',ow:.05,oc:'#26324f',o2w:.03,o2c:'#e2455f',dy:2.4,s:7.4}]],
+ ['Cute Ribbon Typography','ตัวอักษรริบบิ้นน่ารัก',[{t:'Ribbon',f:'script',c:'#f27aa6',ow:.06,oc:'#ffffff',gw:.18,gc:'#ffc2da',go:.9,em:1,r:-6}]]];
+function ztxMake(q){const X={id:ztxNid(),t:q.t,f:q.f||'sans',z:q.z||ui.cztxZn||(ui.cztxB?'back':'front')};if(!ztxHas(X.z))X.z=ui.cztxB&&ztxHas('back')?'back':ztxHas('front')?'front':'ofr';for(const k in q)if(!['t','f','z','dy','k'].includes(k))X[k]=q[k];
+ if(ZTX_ZONES[X.z][6]&&X.r==null)X.r=ZTX_ZONES[X.z][6];if(q.dy)X.y=q.dy;if(!q.s){X.s=Math.round(ztxFit(X)*(q.k||1)*100)/100;if(!q.k)X.az=1}return X}
+function ztxAdd(){if(!ztxEd())return;const L=ztxL().slice();if(L.length>=ZTX_NMAX)return toast(ZT('This outfit already has the maximum number of texts.','ชุดนี้มีข้อความครบจำนวนสูงสุดแล้ว'),'err');
+ const X=ztxMake({t:'BLOOM',c:'#e2558f'});L.push(X);ztxPut(L);ui.cztxS=X.id;render();setTimeout(()=>{const a=document.querySelector('.cztxta');if(a&&!czzMob()){a.focus();a.select()}},40)}
+function ztxPreset(i){if(!ztxEd())return;const Q=ZTX_PRE[i][2],cur=ztxX();
+ if(ui.cztxPm=='st'&&cur&&!cur.lk){const q=Q[0],keep={id:cur.id,n:cur.n,t:cur.t,z:cur.z,x:cur.x,y:cur.y,r:cur.r};for(const k in cur)delete cur[k];for(const k in keep)if(keep[k]!=null)cur[k]=keep[k];for(const k in q)if(!['t','z','dy','k','s','r'].includes(k))cur[k]=q[k];cur.s=ztxFit(cur);cur.az=1;ui.czE.dirty=1;return render()}
+ const L=ztxL().slice();if(L.length+Q.length>ZTX_NMAX)return toast(ZT('This outfit already has the maximum number of texts.','ชุดนี้มีข้อความครบจำนวนสูงสุดแล้ว'),'err');Q.forEach(q=>{ztxPut(L);const X=ztxMake(q);L.push(X)});ztxPut(L);ui.cztxS=L[L.length-Q.length].id;render()}
+
+// ---- changes --------------------------------------------------------------------------------------------------------------
+let ZTX_RAF=0;const ztxLiveSoon=()=>{if(ZTX_RAF)return;ZTX_RAF=requestAnimationFrame(()=>{ZTX_RAF=0;czLive()})};
+function ztxSet(k,v,live){const X=ztxX();if(!X||!ztxEd()||X.lk)return;if(k in ZTX_NUM){if(v===''||!isFinite(+v))return live?0:render();const[a,b,d]=ZTX_NUM[k];v=Math.round(ztxC(v,a,b,d)*1000)/1000;if(v==d&&k!='s')delete X[k];else X[k]=v;if(k=='s')delete X.az}
+ else if(k in ZTX_COL){if(!/^#?[0-9a-f]{6}$/i.test(v)){if(!live)toast(ZT('Use a HEX colour like #ff8fb7.','ใส่สีแบบ HEX เช่น #ff8fb7'),'err');return}X[k]=(v[0]=='#'?v:'#'+v).toLowerCase();if(!live)czRecent(X[k])}
+ else if(ZTX_FLAG.includes(k)){if(v)X[k]=1;else delete X[k]}else X[k]=v;
+ if(X.az&&['f','b','ls','lh','cv','vt','st','ow'].includes(k))X.s=ztxFit(X);ui.czE.dirty=1;
+ if(live){document.querySelectorAll(`.cztxp [data-k="${k}"]`).forEach(e=>{if(e!==document.activeElement)e.value=e.dataset.m?Math.round(v*e.dataset.m*100)/100:v});ztxLiveSoon()}else render()}
+function ztxType(el){const X=ztxX();if(!X||!ztxEd()||X.lk)return;let t=el.value;const G=[...t];if(G.length>ZTX_MAX){t=G.slice(0,ZTX_MAX).join('');el.value=t}X.t=t;if(X.az)X.s=ztxFit(X);ui.czE.dirty=1;const c=document.querySelector('.cztxcnt');if(c)c.textContent=[...t].length+'/'+ZTX_MAX;ztxLiveSoon();clearTimeout(ztxType.h);ztxType.h=setTimeout(()=>{try{cz3Rec()}catch(e){}},700)}
+const ztxCommit=()=>{clearTimeout(ztxType.h);try{cz3Rec()}catch(e){}setTimeout(()=>{if(ztxOpen()&&!ZTX_DRAG&&!(document.activeElement&&document.activeElement.classList.contains('cztxta')))render()},260)};
+function ztxZone(z){const X=ztxX();if(!X||!ztxEd()||X.lk)return;const a=ZTX_ZONES[X.z][6],b=ZTX_ZONES[z][6];X.z=z;delete X.x;delete X.y;if(a!=b){if(b)X.r=b;else delete X.r}X.s=ztxFit(X);X.az=1;ui.cztxB=ZTX_ZONES[z][3]=='b'?1:0;ui.cztxZn=z;ui.czE.dirty=1;render()}
+function ztxSel(id){ui.cztxS=id;const X=ztxX();if(X)ui.cztxB=ZTX_ZONES[X.z][3]=='b'?1:0;render()}
+function ztxAct(id,a){if(!ztxEd())return;let L=ztxL().slice();const i=L.findIndex(X=>X.id==id),X=L[i];if(!X)return;
+ if(a=='del'){if(X.lk)return toast(ZT('Unlock this text first.','ปลดล็อกข้อความนี้ก่อน'),'err');L.splice(i,1);if(ui.cztxS==id)ui.cztxS=(L[Math.min(i,L.length-1)]||{}).id}
+ else if(a=='dup'){if(L.length>=ZTX_NMAX)return toast(ZT('This outfit already has the maximum number of texts.','ชุดนี้มีข้อความครบจำนวนสูงสุดแล้ว'),'err');const Y={...X,id:ztxNid(),x:Math.round(((X.x||0)+.8)*100)/100,y:Math.round(((X.y||0)+1.6)*100)/100};delete Y.lk;L.splice(i+1,0,Y);ui.cztxS=Y.id}
+ else if(a=='hid'||a=='lk'){if(X[a])delete X[a];else X[a]=1}
+ else{const j=i+(a=='up'?1:-1);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+ ztxPut(L);render()}
+function ztxRen(v){const X=ztxX();if(!X||!ztxEd())return;v=[...String(v).replace(/[\u0000-\u001f\u007f]/g,'').trim()].slice(0,24).join('');if(v)X.n=v;else delete X.n;ui.czE.dirty=1;ztxCommit()}
+function ztxAlign(k,d){const X=ztxX();if(!X||!ztxEd()||X.lk)return;const Z=ZTX_ZONES[X.z],L=ztxLayout(X),s=ztxV(X,'s'),r=ztxV(X,'r')*Math.PI/180,W=(Math.abs(L.w*Math.cos(r))+Math.abs(L.h*Math.sin(r)))*s,H=(Math.abs(L.w*Math.sin(r))+Math.abs(L.h*Math.cos(r)))*s,lim=Z[2]=='sleeve'?[5,10]:Z[2]=='pants'?[7,26]:Z[4]<10?[8,8]:Z[2]=='skirt'?[24,17]:[21,19],n=k=='x'?(lim[0]-W)/2:(lim[1]-H)/2,v=Math.round(d*Math.max(0,n)*100)/100;ztxSet(k,v)}
+const ztxNudge=(k,d)=>{const X=ztxX();if(X)ztxSet(k,ztxV(X,k)+d)};
+function ztxFitNow(){const X=ztxX();if(!X||X.lk||!ztxEd())return;X.s=ztxFit(X);X.az=1;ui.czE.dirty=1;render()}
+function ztxSec(k,o){ui.cztxSec=ui.cztxSec||{};ui.cztxSec[k]=o?1:0}
+function ztxSide(b){ui.cztxB=b;const X=ztxX();if(X&&!ZTX_ZONES[X.z][3]!=!b){const Y=ztxL().find(q=>!ZTX_ZONES[q.z][3]==!b);ui.cztxS=Y?Y.id:null}ui.cztxZn=b?'back':null;render()}
+function ztxToggle(){if(czzMob())return czzTab(ui.czzT=='text'?'items':'text');ui.cztxO=ui.cztxO?0:1;render()}
+{const f=czzTab;czzTab=function(t){const was=ui.czzT,r=f.apply(this,arguments);if((t=='text')!=(was=='text')){ui.cztxB=0;render()}return r}}
+
+// ---- preview: front / back, close-up, selection box ---------------------------------------------------------------------------
+{const f=czStageSvg;czStageSvg=function(){const E=ui.czE,open=ztxOpen(),back=!!ui.cztxB;let s;const m=czPrevMember();if(!m||!E.p)return f.apply(this,arguments);ZTX_FR=[];
+ const bar=`<div class="cztxvw" onpointerdown="event.stopPropagation()"><span><button class="${back?'':'on'}" onclick="ztxSide(0)">${ZT('Front','หน้า')}</button><button class="${back?'on':''}" onclick="ztxSide(1)">${ZT('Back','หลัง')}</button></span>${open?`<button class="${ztxCl()?'on':''}" onclick="ui.cztxCl=ztxCl()?0:1;render()">${ztxCl()?ZT('Full body','เต็มตัว'):ZT('Close-up','ซูม')}</button>`:''}</div>`;
+ if(!open&&!back)return f.apply(this,arguments)+bar;
+ const a=ap(m),l={pose:back?0:E.pose,of:a.of,oh:a.oh,ac:a.ac,ex:E.ex,cd:back?ztxBack(E.p):E.p};if(!open)return`<svg viewBox="4 -4 92 204" class="czfig" xmlns="http://www.w3.org/2000/svg">${fig(m,l)}</svg>`+bar;
+ let raw;ZTX_REC=[];try{raw=figBuild(m,l,'czq')}finally{ZTX_FR=ZTX_REC;ZTX_REC=null}
+ // layered designs draw some pieces more than once: the last drawing is the visible one
+ const R=new Map();ZTX_FR.forEach(q=>R.set(q.id,q));ZTX_FR=[...R.values()];const X=ztxX(),q=X&&R.get(X.id);let vb=[4,-4,92,204];
+ if(ztxCl()){if(ZTX_DRAG&&ZTX_DRAG.vb)vb=ZTX_DRAG.vb;else{const z=X?ZTX_ZONES[X.z]:ZTX_ZONES.front,c=q?q.c0:[50,60],h=z[4]<11?30:z[2]=='pants'?56:46,w=czzMob()?h*1.5:h;vb=[Math.round(c[0]-(q?ztxV(X,'x')*.6:0)-w/2),Math.round(c[1]-(q?ztxV(X,'y')*.6:0)-h/2),w,h]}}ZTX_FR.vb=vb;
+ const body=PT_AND&&!ZTX_DRAG&&!ZTX_RAF&&!ztxType.on?(ztxCl()?figCrop(m,l,vb,1000):fig(m,l)):raw,u=(ztxCl()?vb[3]*1.35:92)/92;let ov='';
+ if(q&&!X.hid){const k=q.k.map(p=>p.map(N2)),t=[(k[0][0]+k[1][0])/2,(k[0][1]+k[1][1])/2],c=q.c0,dl=Math.hypot(t[0]-c[0],t[1]-c[1])||1,h=[t[0]+(t[0]-c[0])/dl*5*u,t[1]+(t[1]-c[1])/dl*5*u].map(N2),st=`fill="#fff" stroke="#e2458a" stroke-width="${N2(.5*u)}"`;
+  ov=`<g class="cztxsel"><path d="M${k.map(p=>p.join(' ')).join('L')}Z" fill="none" stroke="#fff" stroke-width="${N2(.9*u)}" opacity=".8"/><path d="M${k.map(p=>p.join(' ')).join('L')}Z" fill="none" stroke="#e2458a" stroke-width="${N2(.45*u)}" stroke-dasharray="${N2(1.6*u)} ${N2(1.1*u)}"/>${X.lk?'':`<path d="M${t.map(N2).join(' ')}L${h.join(' ')}" stroke="#e2458a" stroke-width="${N2(.4*u)}"/><circle cx="${h[0]}" cy="${h[1]}" r="${N2(1.7*u)}" ${st}/><rect x="${N2(k[2][0]-1.5*u)}" y="${N2(k[2][1]-1.5*u)}" width="${N2(3*u)}" height="${N2(3*u)}" rx="${N2(.7*u)}" ${st}/>`}</g>`;ZTX_FR.h={rot:h,siz:k[2],u}}
+ return`<svg viewBox="${vb.join(' ')}" class="czfig" xmlns="http://www.w3.org/2000/svg">${body}${ov}</svg>`+bar}}
+// ---- drag on the preview: move, corner = size, top handle = rotate, two fingers = size + rotate -----------------------------
+function ztxDragInit(){const st=document.getElementById('czstage');if(!st||st.dataset.tx)return;st.dataset.tx=1;const P=new Map();
+ const pt=e=>{const v=st.querySelector('svg.czfig'),M=v&&v.getScreenCTM();if(!M)return null;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(M.inverse());return[q.x,q.y]},inQ=(p,k,pad)=>{let s=0,ok=true;const c=k.reduce((a,b)=>[a[0]+b[0]/4,a[1]+b[1]/4],[0,0]),K=k.map(z=>{const l=Math.hypot(z[0]-c[0],z[1]-c[1])||1;return[z[0]+(z[0]-c[0])/l*pad,z[1]+(z[1]-c[1])/l*pad]});for(let i=0;i<4;i++){const a=K[i],b=K[(i+1)%4],d=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);if(!s)s=Math.sign(d);else if(d&&Math.sign(d)!=s)ok=false}return ok};
+ st.addEventListener('pointerdown',e=>{if(!ztxOpen()||!ztxEd()||e.target.closest('.cztxvw'))return;e.stopImmediatePropagation();const p=pt(e);if(!p)return;P.set(e.pointerId,p);try{st.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();const ae=document.activeElement;if(ae&&/^(TEXTAREA|INPUT)$/.test(ae.tagName))ae.blur();
+  if(P.size==2&&ZTX_DRAG){const[a,b]=[...P.values()],X=ztxX();Object.assign(ZTX_DRAG,{m:'two',d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,a0:Math.atan2(b[1]-a[1],b[0]-a[0]),s:ztxV(X,'s'),r:ztxV(X,'r')});return}
+  const H=ZTX_FR.h;let X=ztxX(),m=null;const near=(q,r)=>Math.hypot(q[0]-p[0],q[1]-p[1])<r*H.u;if(X&&H&&!X.lk){if(near(H.rot,3.6))m='rot';else if(near(H.siz,3.2))m='siz'}
+  if(!m){const hit=ZTX_FR.slice().reverse().filter(q=>{const Y=ztxX(q.id);return Y&&!Y.hid&&!Y.lk&&inQ(p,q.k,1.4)}),q=hit.find(q=>X&&q.id==X.id)||hit[0];if(q){if(!X||q.id!=X.id){ui.cztxS=q.id;X=ztxX();ZTX_DRAG={id:X.id,m:'mv',sel:1}}m='mv'}}
+  if(!m||!X||X.lk){ZTX_DRAG=null;return}const q=ZTX_FR.find(z=>z.id==X.id),sel=ZTX_DRAG&&ZTX_DRAG.sel;if(!q)return;ZTX_DRAG={id:X.id,m,sel,p,a:q.a,c:q.c0,x:ztxV(X,'x'),y:ztxV(X,'y'),s:ztxV(X,'s'),r:ztxV(X,'r'),vb:ZTX_FR.vb,mv:0}},true);
+ st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=pt(e),D=ZTX_DRAG;if(!p||!D)return;P.set(e.pointerId,p);e.stopImmediatePropagation();e.preventDefault();const X=ztxX(D.id);if(!X)return;const R=v=>Math.round(v*100)/100;
+  if(D.m=='two'){if(P.size<2)return;const[a,b]=[...P.values()];X.s=R(ztxC(D.s*Math.hypot(a[0]-b[0],a[1]-b[1])/D.d0,.6,24));let r=D.r+(Math.atan2(b[1]-a[1],b[0]-a[0])-D.a0)*180/Math.PI;r=((r+540)%360)-180;X.r=Math.round(r);delete X.az;D.mv=1}
+  else if(D.m=='mv'){const dx=p[0]-D.p[0],dy=p[1]-D.p[1];if(!D.mv&&Math.hypot(dx,dy)<.7*ZTX_FR.vb[3]/204)return;D.mv=1;const c=Math.cos(-D.a),s=Math.sin(-D.a);X.x=R(ztxC(D.x+dx*c-dy*s,-40,40));X.y=R(ztxC(D.y+dx*s+dy*c,-60,60));if(Math.abs(X.x)<.35)X.x=0}
+  else if(D.m=='siz'){D.mv=1;X.s=R(ztxC(D.s*Math.hypot(p[0]-D.c[0],p[1]-D.c[1])/(Math.hypot(D.p[0]-D.c[0],D.p[1]-D.c[1])||1),.6,24));delete X.az}
+  else{D.mv=1;let r=D.r+(Math.atan2(p[1]-D.c[1],p[0]-D.c[0])-Math.atan2(D.p[1]-D.c[1],D.p[0]-D.c[0]))*180/Math.PI;r=((r+540)%360)-180;for(const t of[-180,-90,0,90,180])if(Math.abs(r-t)<3)r=t;X.r=Math.round(r)}
+  ui.czE.dirty=1;ztxLiveSoon()},true);
+ const end=e=>{if(!P.delete(e.pointerId))return;e.stopImmediatePropagation();if(P.size)return;const D=ZTX_DRAG;ZTX_DRAG=null;if(D&&(D.mv||D.sel))render()};st.addEventListener('pointerup',end,true);st.addEventListener('pointercancel',end,true)}
+
+// ---- the panel ---------------------------------------------------------------------------------------------------------------------
+const ZTX_PALC=['#ffffff','#1f1b24','#7d7890','#e2455f','#ff5f97','#f7a8c8','#ff8a5c','#ffb52e','#ffe27a','#3c9a6c','#9fe0c0','#3f8fe0','#9fd3ff','#26324f','#7a5cd6','#c9b6ff','#7a1f3d','#d9b36a'];
+function ztxHtml(){const E=ui.czE,L=ztxL(),X=ztxX(),ed=ztxEd()?'':'disabled',lk=X&&X.lk?'disabled':ed,ic=czIco,sec=ui.cztxSec||{},v=k=>ztxV(X,k);
+ // slider + number box; m = display factor (percent, …)
+ const rg=(k,n,a,b,st,m=1,u='')=>`<label class="cztxr"><span>${n}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v(k)}" data-k="${k}" ${lk} aria-label="${n}" oninput="ztxSet('${k}',this.value,1)" onchange="ztxSet('${k}',this.value)"><span class="cztxn"><input type="number" inputmode="decimal" min="${Math.round(ZTX_NUM[k][0]*m*100)/100}" max="${Math.round(ZTX_NUM[k][1]*m*100)/100}" step="${Math.round(st*m*100)/100}" value="${Math.round(v(k)*m*100)/100}" data-k="${k}" data-m="${m}" ${lk} aria-label="${n}" onchange="ztxSet('${k}',this.value===''?'':this.value/${m})">${u?`<i>${u}</i>`:''}</span></label>`,
+  tg=(k,n,f)=>`<button class="b s ${X[k]?'on':''}" ${lk} aria-pressed="${X[k]?'true':'false'}" onclick="${f||`ztxSet('${k}',${X[k]?0:1})`}">${n}</button>`,col=(k,n)=>`<div class="cztxc"><span>${n}</span><input type="color" value="${v(k)}" ${lk} aria-label="${n}" oninput="ztxSet('${k}',this.value,1)" onchange="ztxSet('${k}',this.value)"></div>`,
+  box=(k,n,h,on)=>`<details class="cztxd" ${sec[k]?'open':''} ontoggle="ztxSec('${k}',this.open)"><summary><b>${n}</b>${on?`<i>${ZT('on','ใช้อยู่')}</i>`:''}</summary><div>${h}</div></details>`;
+ let h=`<div class="cztxtop"><button class="b p" ${ed} onclick="ztxAdd()">${ic('plus')} ${ZT('Add text','เพิ่มข้อความ')}</button><button class="b s ${sec.pre||!L.length?'on':''}" onclick="ztxSec('pre',${sec.pre?0:1});render()">${ZT('Presets','แบบสำเร็จรูป')}</button>${czzMob()?'':`<button class="b s" onclick="ztxToggle()">${ZT('Done','เสร็จแล้ว')}</button>`}</div>`;
+ if(sec.pre||!L.length)h+=`${X?`<div class="cztxseg"><button class="b s ${ui.cztxPm=='st'?'':'on'}" onclick="ui.cztxPm='add';render()">${ZT('Add as new text','เพิ่มเป็นข้อความใหม่')}</button><button class="b s ${ui.cztxPm=='st'?'on':''}" onclick="ui.cztxPm='st';render()">${ZT('Restyle the selected text','ใช้สไตล์กับข้อความที่เลือก')}</button></div>`:''}<div class="cztxpre">${ZTX_PRE.map((q,i)=>`<button ${ed} onclick="ztxPreset(${i})">${ztxPrev(q[2],i)}<small>${ZT(q[0],q[1])}</small></button>`).join('')}</div>`;
+ if(L.length)h+=`<div class="cztxl"><div class="cztxh">${ZT('Text layers · top = front','เลเยอร์ข้อความ · บนสุด = อยู่หน้าสุด')}</div>${L.map((Y,i)=>[Y,i]).reverse().map(([Y,i])=>`<div class="cz3row ${X&&Y.id==X.id?'on':''} ${Y.hid?'hid':''}"><button class="cz3nm" onclick="ztxSel('${Y.id}')"><span class="cz3sw" style="background:${ztxV(Y,'c')}"></span><span><b data-txn="${Y.id}"></b><small>${ZT(...ZTX_ZONES[Y.z])}${ztxHas(Y.z)?'':' · '+ZT('no garment','ยังไม่มีเสื้อผ้าส่วนนี้')}</small></span></button><span class="cz3acts"><button class="cz3b" ${ed&&'disabled'} ${i<L.length-1?'':'disabled'} onclick="ztxAct('${Y.id}','up')" aria-label="${ZT('Bring forward','เลื่อนมาข้างหน้า')}">${ic('up')}</button><button class="cz3b" ${ed&&'disabled'} ${i?'':'disabled'} onclick="ztxAct('${Y.id}','down')" aria-label="${ZT('Send backward','เลื่อนไปข้างหลัง')}">${ic('down')}</button><button class="cz3b ${Y.hid?'off':''}" ${ed} onclick="ztxAct('${Y.id}','hid')" aria-label="${ZT('Hide / show','ซ่อน / แสดง')}">${ic(Y.hid?'eyeOff':'eye')}</button><button class="cz3b ${Y.lk?'on':''}" ${ed} onclick="ztxAct('${Y.id}','lk')" aria-label="${ZT('Lock / unlock','ล็อก / ปลดล็อก')}">${ic(Y.lk?'lockOn':'lockOff')}</button><button class="cz3b" ${ed} onclick="ztxAct('${Y.id}','dup')" aria-label="${ZT('Duplicate','ทำสำเนา')}">${ic('copy')}</button><button class="cz3b rm" ${ed} onclick="ztxAct('${Y.id}','del')" aria-label="${ZT('Delete','ลบ')}">${ic('trash')}</button></span></div>`).join('')}</div>`;
+ if(!X)return h+(L.length?`<p class="st">${ZT('Tap a text in the list or on the outfit to edit it.','แตะข้อความในรายการหรือบนชุดเพื่อแก้ไข')}</p>`:`<p class="st">${ZT('Add a text or start from a preset. Everything can be changed afterwards.','เพิ่มข้อความ หรือเริ่มจากแบบสำเร็จรูป แล้วปรับได้ทุกอย่าง')}</p>`);
+ if(X.lk)h+=`<p class="st">${ZT('This text is locked. Unlock it in the list to edit it.','ข้อความนี้ล็อกอยู่ ปลดล็อกในรายการก่อนแก้ไข')}</p>`;
+ h+=`<div class="cztxe"><div class="cztxh">${ZT('Text','ข้อความ')} <span class="cztxcnt">${[...X.t].length}/${ZTX_MAX}</span></div><textarea class="cztxta" rows="2" maxlength="${ZTX_MAX*2}" ${lk} aria-label="${ZT('Text','ข้อความ')}" placeholder="${ZT('Type here (Thai, 日本語, 한국어, ABC, 123)','พิมพ์ที่นี่ (ไทย 日本語 한국어 ABC 123)')}" onfocus="ztxType.on=1" onblur="ztxType.on=0;ztxCommit()" oninput="ztxType(this)"></textarea>
+ <div class="cztxh">${ZT('Font','ฟอนต์')}</div><div class="cztxf">${ZTX_FONTS.map(f=>`<button class="${X.f==f[0]?'on':''}" ${lk} onclick="ztxSet('f','${f[0]}')"><b style="font-family:${f[3].map(n=>`'${n}'`).join(',')};font-weight:${f[5]}">Bloom ก あ</b><small>${ZT(f[1],f[2])}</small></button>`).join('')}</div>
+ <div class="cztxh">${ZT('Style','สไตล์')}</div><div class="cztxseg">${tg('_r',ZT('Regular','ปกติ'),'ztxPlain()').replace(/class="b s ?"/,`class="b s ${X.b||X.i||X.ho1||v('ow')||v('o2w')||X.sh||v('gw')||X.em?'':'on'}"`)}${tg('b','<b>'+ZT('Bold','หนา')+'</b>')}${tg('i','<i>'+ZT('Italic','เอียง')+'</i>')}${['ol','ol2','sh','gl'].map(k=>{const on={ol:v('ow')>0&&!v('o2w'),ol2:v('o2w')>0,sh:X.sh,gl:v('gw')>0}[k],n={ol:ZT('Outline','ขอบ'),ol2:ZT('Double outline','ขอบสองชั้น'),sh:ZT('Shadow','เงา'),gl:ZT('Glow','เรืองแสง')}[k];return`<button class="b s ${on?'on':''}" ${lk} aria-pressed="${on?'true':'false'}" onclick="ztxSty('${k}')">${n}</button>`}).join('')}${tg('em',ZT('Embroidery','งานปัก'))}</div>
+ <div class="cztxh">${ZT('Colour','สี')}</div><div class="cztxcr">${col('c',ZT('Letters','ตัวอักษร'))}${v('ow')||X.ho1?col('oc',ZT('Outline','ขอบ')):''}${v('o2w')?col('o2c',ZT('Outer outline','ขอบนอก')):''}${X.sh?col('hc',ZT('Shadow','เงา')):''}${v('gw')?col('gc',ZT('Glow','เรืองแสง')):''}</div><div class="czpal cztxpal">${ZTX_PALC.concat((UIP.czRecent||[]).filter(c=>ztxHex(c)&&!ZTX_PALC.includes(c)).slice(0,6)).map(c=>`<button style="background:${c}" class="${v('c')==c?'on':''}" ${lk} onclick="ztxSet('c','${c}')" aria-label="${c}"></button>`).join('')}</div>${rg('o',ZT('Opacity','ความทึบ'),.05,1,.01,100,'%')}
+ <div class="cztxh">${ZT('Placement on the clothing','ตำแหน่งบนเสื้อผ้า')}</div><div class="cztxseg">${Object.keys(ZTX_ZONES).filter(z=>ztxHas(z)||z==X.z).map(z=>`<button class="b s ${X.z==z?'on':''}" ${lk} onclick="ztxZone('${z}')">${ZT(...ZTX_ZONES[z])}</button>`).join('')}</div>${ztxHas(X.z)?'':`<p class="st">${ZT('The outfit has no garment for this area right now, so the text is not shown. It comes back when you wear one, or choose another area.','ชุดนี้ยังไม่มีเสื้อผ้าส่วนนี้ ข้อความจึงไม่แสดง จะกลับมาเมื่อสวมชิ้นนั้น หรือเลือกตำแหน่งอื่น')}</p>`}${ZTX_ZONES[X.z][2]=='top'&&ztxHas('ofr')?`<p class="st">${ZT('A jacket is worn over this garment and can cover the text. Choose “Outerwear” to print on the jacket.','มีเสื้อนอกทับอยู่ อาจบังข้อความ เลือก “เสื้อนอก” เพื่อพิมพ์ลงบนเสื้อนอก')}</p>`:''}
+ ${rg('s',ZT('Size','ขนาด'),.6,Math.max(12,Math.ceil(v('s'))),.05)}<div class="cztxseg"><button class="b s ${X.az?'on':''}" ${lk} onclick="ztxFitNow()">${ZT('Fit to the area','ให้พอดีพื้นที่')}</button><span class="st">${ZT('Drag on the preview: move · corner = size · circle = rotate','ลากบนตัวอย่าง: ย้าย · มุม = ขนาด · วงกลม = หมุน')}</span></div>`;
+ const al=(k,d,n)=>`<button class="b s" ${lk} onclick="ztxAlign('${k}',${d})">${n}</button>`,nd=(k,d,n,l)=>`<button class="cz3b" ${lk} onclick="ztxNudge('${k}',${d})" aria-label="${l}">${n}</button>`;
+ h+=box('pos',ZT('Position & rotation','ตำแหน่งและการหมุน'),`<div class="cztxnd">${nd('x',-.3,'‹',ZT('Left','ซ้าย'))}${nd('y',-.3,'ˆ',ZT('Up','บน'))}${nd('y',.3,'ˇ',ZT('Down','ล่าง'))}${nd('x',.3,'›',ZT('Right','ขวา'))}</div>`+rg('x',ZT('Left ↔ right','ซ้าย ↔ ขวา'),-16,16,.1)+rg('y',ZT('Up ↕ down','บน ↕ ล่าง'),-30,30,.1)+rg('r',ZT('Rotate','หมุน'),-180,180,1,1,'°')+`<div class="cztxseg">${al('x',-1,ZT('Left edge','ชิดซ้าย'))}${al('x',0,ZT('Centre','กลาง'))}${al('x',1,ZT('Right edge','ชิดขวา'))}</div><div class="cztxseg">${al('y',-1,ZT('Top','ชิดบน'))}${al('y',0,ZT('Middle','กึ่งกลาง'))}${al('y',1,ZT('Bottom','ชิดล่าง'))}</div>`,v('x')||v('y')||v('r')!=ZTX_ZONES[X.z][6]);
+ h+=box('spc',ZT('Alignment & spacing','การจัดแนวและระยะห่าง'),`<div class="cztxseg">${[['l',ZT('Align left','ชิดซ้าย')],['',ZT('Align centre','จัดกลาง')],['r',ZT('Align right','ชิดขวา')]].map(([k,n])=>`<button class="b s ${(X.al||'')==k?'on':''}" ${lk} onclick="ztxSet('al','${k}')">${n}</button>`).join('')}</div>`+rg('ls',ZT('Letter spacing','ระยะตัวอักษร'),-.1,1,.01,100)+rg('lh',ZT('Line spacing','ระยะบรรทัด'),.7,2.4,.05),X.al||v('ls')||v('lh')!=1.1);
+ h+=box('shp',ZT('Shape: curved, vertical, stacked, pattern','รูปทรง: โค้ง แนวตั้ง ซ้อนบรรทัด ลายซ้ำ'),`<div class="cztxseg">${tg('vt',ZT('Vertical','แนวตั้ง'))}${tg('st',ZT('Stacked words','ซ้อนทีละคำ'))}${tg('rp',ZT('Repeated pattern','ลายซ้ำทั้งผืน'))}</div>${X.vt?'':rg('cv',ZT('Curve','ความโค้ง'),-300,300,2,1,'°')}${X.rp?rg('gx',ZT('Gap sideways','ช่องไฟแนวนอน'),0,3,.05)+rg('gy',ZT('Gap downwards','ช่องไฟแนวตั้ง'),0,3,.05)+`<div class="cztxseg">${tg('sg',ZT('Staggered rows','สลับแถว'))}</div>`:''}`,X.vt||X.st||X.rp||v('cv'));
+ h+=box('out',ZT('Outline','เส้นขอบ'),`<div class="cztxseg">${tg('ho1',ZT('Hollow letters','ตัวโปร่ง เห็นแต่ขอบ'))}</div>`+rg('ow',ZT('Outline width','ความหนาขอบ'),0,.25,.005,100)+rg('o2w',ZT('Outer outline width','ความหนาขอบนอก'),0,.25,.005,100)+col('oc',ZT('Outline','ขอบ'))+col('o2c',ZT('Outer outline','ขอบนอก')),v('ow')||v('o2w')||X.ho1);
+ h+=box('shd',ZT('Shadow','เงา'),`<div class="cztxseg">${tg('sh',ZT('Shadow on','เปิดเงา'))}</div>`+(X.sh?rg('hx',ZT('Sideways','แนวนอน'),-.4,.4,.01,100)+rg('hy',ZT('Downwards','แนวตั้ง'),-.4,.4,.01,100)+rg('ho',ZT('Strength','ความเข้ม'),0,1,.02,100,'%')+rg('hb',ZT('Softness','ความนุ่ม'),0,.4,.01,100)+col('hc',ZT('Shadow','เงา')):''),X.sh);
+ h+=box('glw',ZT('Glow','เรืองแสง'),rg('gw',ZT('Glow size','ขนาดแสง'),0,.6,.01,100)+rg('go',ZT('Strength','ความเข้ม'),0,1,.02,100,'%')+col('gc',ZT('Glow','เรืองแสง')),v('gw'));
+ h+=`<label class="cztxr cztxnm"><span>${ZT('Layer name','ชื่อเลเยอร์')}</span><input class="cztxni" maxlength="24" ${ed} onchange="ztxRen(this.value)"></label></div>`;return h}
+function ztxPlain(){const X=ztxX();if(!X||X.lk||!ztxEd())return;['b','i','ho1','ow','o2w','sh','gw','em'].forEach(k=>delete X[k]);if(X.az)X.s=ztxFit(X);ui.czE.dirty=1;render()}
+function ztxSty(k){const X=ztxX();if(!X||X.lk||!ztxEd())return;const w=ztxV(X,'ow'),w2=ztxV(X,'o2w');if(k=='ol'){if(w&&!w2){delete X.ow;delete X.ho1}else{X.ow=w||.06;delete X.o2w}}else if(k=='ol2'){if(w2)delete X.o2w;else{X.ow=w||.06;X.o2w=.05}}else if(k=='sh'){if(X.sh)delete X.sh;else X.sh=1}else{if(ztxV(X,'gw'))delete X.gw;else X.gw=.22}ui.czE.dirty=1;render()}
+// small flat picture of a preset
+const ZTX_PC=new Map();
+function ztxPrev(Q,i){const rd=Q.every(q=>ztxReady(q.f,q.b?1:0,q.t));if(rd&&ZTX_PC.has(i))return ZTX_PC.get(i);let s='',y=0;try{const B=Q.map(q=>{const X={...q,id:'p',z:'front',x:0,y:0,r:q.r||0},L=ztxLayout(X);X.s=Math.min(24,(Q.length>1&&q.k?q.k*40:44)/L.w,(Q.length>1?15:20)/L.h);return[X,L.h*X.s]}),H=B.reduce((a,b)=>a+b[1]+2,-2);y=16-H/2;B.forEach(([X,h],j)=>{s+=ztxOne(X,{x:30,y:y+h/2,a:0,R:9999,k:0},'cztp'+i+'_'+j);y+=h+2})}catch(e){console.error(e)}
+ const lt=['#ffffff'].includes(Q[0].c);s=`<svg viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="32" rx="5" fill="${lt?'#5f7fc4':'#fbf4f8'}"/>${s}</svg>`;if(rd)ZTX_PC.set(i,s);return s}
+
+// ---- into the studio screens -------------------------------------------------------------------------------------------------------
+{const f=cz3ToolHtml;cz3ToolHtml=function(){const h=f.apply(this,arguments);return czzMob()?h:h.replace(/<\/div>$/,`<button class="cz3t ${ui.cztxO?'on':''}" onclick="ztxToggle()" title="${ZT('Add text to the clothing','ใส่ข้อความบนเสื้อผ้า')}">${czIco('text')}<small>${ZT('Text','ข้อความ')}</small></button></div>`)}}
+{const f=czGridHtml;czGridHtml=function(E){const L=E&&E.p&&E.p.TX;if(L&&!Array.isArray(L))E.p.TX=ztxArr(L);if(ui.cztxFor!==E){ui.cztxFor=E;ui.cztxS=null;ui.cztxB=0;ui.cztxCl=null;ui.cztxZn=null}if(ztxOpen()){if(!ztxX()&&ztxL().length){const c=ztxL().filter(X=>!ZTX_ZONES[X.z][3]==!ui.cztxB);ui.cztxS=c.length?c[c.length-1].id:null}if(!ZTX_FS.all){ZTX_FS.all=1;ZTX_FONTS.forEach(q=>ztxCss(q[0]))}}
+ let h=f.apply(this,arguments);try{if(!E||!E.p)return h;const on=ztxOpen();if(!on)return h;const pn=`<div class="cztxp">${ztxHtml()}</div>`;return czzMob()?h.replace(/<\/div>\s*$/,pn+'</div>'):h.replace('<div class="czpanel c">',`<div class="czpanel c cztxon">${pn}`)}catch(e){console.error(e)}return h}}
+{const f=czzBuild;czzBuild=function(){const g=document.querySelector('.czgrid'),tp=g&&czzMob()&&!g.closest('.czz')?g.querySelector('.cztxp'):null;if(tp)tp.remove();const r=f.apply(this,arguments);try{const z=document.querySelector('.czz');if(r&&z){const pn=z.querySelector('.czzpanel'),gr=z.querySelector('.czzgr');if(pn){const d=document.createElement('div');d.dataset.tab='text';if(tp)d.appendChild(tp);pn.appendChild(d)}
+  if(gr){const n=ztxL().length,b=document.createElement('button');b.className='czzx';b.dataset.t='text';b.setAttribute('onclick',"czzTab('text')");b.innerHTML=`<span class="czzic">${czIco('text')}</span><small>${ZT('Text','ข้อความ')}</small>${n?`<i>${n}</i>`:''}`;const q=gr.querySelector('.czzx[data-t="equip"]')||gr.querySelector('.czzg');q?q.before(b):gr.appendChild(b)}}}catch(e){console.error(e)}return r}}
+// texts are written into the page as plain text after the studio removed its emojis, so symbols the player typed stay
+{const f=render;render=function(){const r=f.apply(this,arguments);try{const st=document.getElementById('czstage');if(st){ztxDragInit();if(ztxOpen()){st.classList.add('czdrag');const X=ztxX(),a=document.querySelector('.cztxta'),n=document.querySelector('.cztxni');if(a&&X)a.value=X.t;if(n&&X){n.value=X.n||'';n.placeholder=ztxName({t:X.t})}document.querySelectorAll('[data-txn]').forEach(b=>{const Y=ztxX(b.dataset.txn);if(Y)b.textContent=ztxName(Y)})}}}catch(e){console.error(e)}return r}}
 
 </script>
 </body></html>
