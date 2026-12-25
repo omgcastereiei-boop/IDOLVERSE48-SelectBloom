@@ -92,3 +92,12 @@ function mhBack(x,seed){const S=mhSil(x),X=x[4]||{},cv=X.wave?3.2:2,tp=(a,b,y,n,
  return lk([[18.4,48],[15.8,60],[16.4,len-8]],3.6,.6)+lk([[21.2,42],[18.8,58],[20.2,len]],5.6,.8)}}
 {const f=bangD;bangD=F=>F&&F.d?F.d:f(F)}
 {const f=headParts;headParts=function(m,ex,id,opt={}){const a=opt.a||apEff(m),x=MH_IDX[a&&a.bk];if(!x)return f.apply(this,arguments);BANGS.mx=mhFront(x);return f.call(this,m,ex,id,{...opt,a:{...a,ft:'mx'}})}}
+// ---- picker: men's hairstyles get their own categories (first on male characters, last otherwise) ------------------------
+const MH_GRP=[["Men's hairstyles · Short",['short','block','fluffy']],["Men's hairstyles · Medium",['medium','wolf','mwolf','mullet','volume']],["Men's hairstyles · Long",['shoulder','long']]];
+const MH_GROUPS=MH_GRP.map(([g,sil])=>[g,MH_ALL.filter(i=>sil.includes(MH_IDX[i][2]))]).filter(g=>g[1].length);
+try{const left=MH_ALL.filter(i=>!MH_GROUPS.some(g=>g[1].includes(i)));if(left.length)MH_GROUPS[1][1].push(...left);
+ // drop them from any shared group so each style appears once
+ BH_GROUPS.forEach(g=>{g[1]=g[1].filter(i=>!MH_IDX[i])});BH_GROUPS.push(...MH_GROUPS)}catch(e){console.error(e)}
+try{Object.assign(I18N_TH,{"Men's hairstyles · Short":'ทรงผมผู้ชาย · สั้น',"Men's hairstyles · Medium":'ทรงผมผู้ชาย · กลาง',"Men's hairstyles · Long":'ทรงผมผู้ชาย · ยาว'})}catch(e){}
+{const f=bhUiHtml;bhUiHtml=function(){const d=ui.draft,male=mlIs(d),w=g=>MH_GROUPS.includes(g)?(male?-1:1):0;
+ const keep=BH_GROUPS.slice();BH_GROUPS.sort((a,b)=>w(a)-w(b));try{return f.apply(this,arguments)}finally{BH_GROUPS.splice(0,BH_GROUPS.length,...keep)}}}
