@@ -1478,3 +1478,9 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - Denim: every piece with `fab:'denim'` (and `denimsh`) uses the vector tile `dnTile()`; `k2Pants` adds wear, seams and hems for denim. No image files, so it also works inside pictures on iOS.
 - T-shirts: `s5tee` (worn loose) and `s5teein` (tucked in), five and three ways. `s5Cloth` paints the shading with gradients and `s5Crease`; strength follows the colour of the cloth (`s5Tone`).
 - `§sk0` / `§sk2` in `O.mid` are replaced by the skin colours (used by `S5NK`, the neck above a neckline).
+
+## Stopping for decisions and going back in time
+
+- `js/ui/time-stop.js`: +7 and "Go to a date" stop on the day something new needs a decision (graduation request, contract talk, election ceremony, BLOOM application, festival invitation, blocked release or filming, scandal). `dcnList()` reads the existing systems; each item has a fixed key, and only new keys stop the days. The kinds are settings in "Go to a date" (`UIP.dcn`). The Office lists what is still waiting.
+- `js/ui/time-back.js`: a restore point is kept before the days move (packed save, gzip, IndexedDB `tmb:*`, index `tmbix`): the 14 newest days, then one per month for a year. Going back keeps "now" first, so it can be undone. Points are not part of exported saves.
+- The producer character is `S.prdc` (it used to share `S.prod` with the production timeline, which made an untitled single after a load).
