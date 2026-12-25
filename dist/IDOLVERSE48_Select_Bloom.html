@@ -35852,12 +35852,12 @@ const hxM=(P,mir)=>mir?P.map(([x,y])=>[100-x,y]):P;
 const hxTl=(P,W,o,mir)=>tl(hxM(P,mir),W,o);
 // a substantial front section falling over the shoulder (left side of the character = x>50)
 //  len: end y · W width · o tail options · st: start point · bow: how far it swings out over the shoulder
-function hxFront(len,W,o={},st=[77,66],bow=7,mir=false){const x=Math.max(st[0],79),y=Math.max(st[1],76),P=[[x,y],[x+bow*.55,y+16],[x+bow*.8,y+38],[x+bow*.6,(y+38+len)/2],[x+bow*.25,len]];return hxTl(P,W,{...o,f:1,fr:1,lk:1},mir)}
+function hxFront(len,W,o={},st=[77,66],bow=7,mir=false){const x=Math.max(st[0],79),y=Math.max(st[1],76),P=[[x+3.5,y-22],[x+3,y-8],[x+bow*.55,y+14],[x+bow*.8,y+38],[x+bow*.6,(y+38+len)/2],[x+bow*.25,len]];return hxTl(P,W,{...o,f:1,fr:1,lk:1},mir)}
 const hxFrontBoth=(len,W,o,st,bow)=>[hxFront(len,W,o,st,bow,false),hxFront(len,W,o,st,bow,true)];
 // a short side ponytail high on the head, hanging behind the shoulder
 const hxSideTail=(len,W,o={},hy=30,mir=false)=>hxTl([[82,hy],[96,hy+6],[101,hy+34],[98,len*.62],[93,len]],W,{...o,ps:1},mir);
 // side ponytail tied low and brought over the shoulder to the front
-const hxSideFront=(len,W,o={},mir=false)=>hxTl([[81,82],[86,94],[88,112],[86,(112+len)/2],[83,len]],W,{...o,f:1,fr:1,ps:1},mir);
+const hxSideFront=(len,W,o={},mir=false)=>hxTl([[84,62],[84,76],[86,94],[88,112],[86,(112+len)/2],[83,len]],W,{...o,f:1,fr:1,ps:1},mir);
 const hxHi=(len,W,o={},hy=6)=>tl([[52,hy],[66,hy-10],[84,6],[92,40],[92,len*.6],[88,len]],W,o);         // high ponytail (behind)
 const hxLo=(len,W,o={})=>tl([[50,74],[50,88],[51,110],[50,len*.7],[50,len]],W,{...o,back:1});              // low ponytail straight down the back
 const hxHead=BH_HEAD,hxHead2=BH_HEAD2;
@@ -35885,7 +35885,7 @@ hxAdd('Layered bob, flipped ends','บ็อบซอยชั้นปลาย
 hxAdd('Shaggy bob','แชกกี้บ็อบ','Short · new',(s)=>({b:bhMass({L:88,n:11,dp:9,fl:5,wave:1.6},s),lay:[bhMass({L:70,n:10,dp:8,fl:3,top:1},s+2)],sk:4,s:84}));
 hxAdd('Long bob (lob)','ลอบ (บ็อบยาว)','Medium · new',(s)=>({b:bhMass({L:100,n:8,dp:2,cv:3},s),sk:3,s:96}));
 hxAdd('Lob over the shoulders','ลอบพาดไหล่หน้า','Medium · new',(s)=>({b:bhMass({L:92,n:8,dp:3,cv:2},s),vt:hxFrontBoth(110,18,{n:4,inw:1},[77,62],5),sk:3,s:96}),{fr:1});
-hxAdd('Shoulder-length curls','ลอนประบ่า','Medium · new',(s)=>({b:bhMass({L:104,n:7,dp:4,fl:7,cur:7.5},s),sk:5,s:100}));
+hxAdd('Shoulder-length curls','ลอนประบ่า','Medium · new',(s)=>({b:bhMass({L:104,n:7,dp:4,fl:7,wave:2.2},s),vt:[tl([[85,56],[90,72],[92,90],[90,106]],13,{cur:1,n:3}),tl([[15,56],[10,72],[8,90],[10,106]],13,{cur:1,n:3})],sk:5,s:100}));
 hxAdd('Shoulder flip-out','ประบ่าปลายเชิดออก','Medium · new',(s)=>({b:bhMass({L:102,n:6,dp:2,out:12,fl:2},s),vt:[tl([[16,92],[8,100],[4,104]],9,{n:2}),tl([[84,92],[92,100],[96,104]],9,{n:2})],sk:1,s:98}));
 hxAdd('Medium inward curl','ประบ่าปลายงุ้มเข้า','Medium · new',(s)=>({b:bhMass({L:116,n:6,dp:2,cv:5,inw:10,top:2},s),sk:3,s:106}));
 hxAdd('Wolf cut over the shoulders','วูล์ฟคัตพาดไหล่','Medium · new',(s)=>({b:bhMass({L:94,n:10,dp:11,fl:4},s),vt:hxFrontBoth(126,15,{n:4,loose:1},[78,60],8),sk:4,s:104}),{fr:1});
@@ -35895,7 +35895,7 @@ hxAdd('Korean C-curl','ผมลอนซีเกาหลี','Medium · new',
 hxAdd('Korean S-wave','ผมลอนเอสเกาหลี','Long · new',(s)=>({b:bhMass({L:150,n:8,dp:5,fl:5,wave:5},s),vt:hxFrontBoth(146,21,{n:5,wave:5},[76,62],7),sk:2,s:130}),{fr:1});
 // ===== Ponytails =====
 hxAdd('High straight ponytail','หางม้าสูงตรง','Ponytails · new',(s)=>({b:hxHead,vt:[hxHi(176,17,{n:4})],tie:[[53,7]],sk:0,s:76,ears:1}));
-hxAdd('Bubble ponytail','หางม้าบับเบิ้ล','Ponytails · new',(s)=>({b:hxHead,vt:[hxHi(170,15,{n:3})],parts:[{k:'bun',x:90,y:52,r:9,back:1},{k:'bun',x:91,y:86,r:9.5,back:1},{k:'bun',x:90,y:120,r:9,back:1}],tie:[[53,7]],sk:0,s:76,ears:1}));
+hxAdd('Bubble ponytail','หางม้าบับเบิ้ล','Ponytails · new',(s)=>({b:hxHead,vt:[hxHi(170,15,{n:3})],parts:[{k:'bun',bub:1,x:92,y:54,r:8.5,back:1},{k:'bun',bub:1,x:92,y:88,r:9,back:1},{k:'bun',bub:1,x:91.5,y:122,r:8.5,back:1}],tie:[[53,7]],sk:0,s:76,ears:1}));
 hxAdd('Wrapped low ponytail','หางม้าต่ำพันโคน','Ponytails · new',(s)=>({b:hxHead2,vt:[hxLo(170,16,{n:4})],parts:[{k:'bun',x:50,y:80,r:5,back:1,braid:1}],sk:0,s:78}));
 hxAdd('Side ponytail, high','หางม้าข้างสูง','Ponytails · new',(s,mir)=>({b:hxHead2,vt:[hxSideTail(160,17,{n:4,wave:1.5},28,mir)],tie:[[mir?18:82,29]],sk:1,s:94}),{ps:1});
 hxAdd('Side ponytail over the shoulder','หางม้าข้างพาดไหล่','Ponytails · new',(s,mir)=>({b:hxHead2,vt:[hxSideFront(170,22,{n:5,wave:2},mir)],tie:[[mir?19:81,82]],sk:0,s:80}),{fr:1,ps:1});
@@ -35906,16 +35906,16 @@ hxAdd('Half-up ponytail, long waves','ครึ่งหัวหางม้า
 hxAdd('High twin tails, extra long','ทวินเทลสูงยาวพิเศษ','Twin tails · new',(s)=>({b:hxHead2,vt:TW_HI(214,18,{n:5},12),tie:[[20,13],[80,13]],sk:1,s:96}));
 hxAdd('Low twin tails over the chest','ทวินเทลต่ำพาดอก','Twin tails · new',(s)=>({b:hxHead2,vt:hxFrontBoth(166,20,{n:5,wave:1.5},[74,72],9),tie:[[26,73],[74,73]],sk:0,s:84}),{fr:1});
 hxAdd('Curly twin tails, ringlets','ทวินเทลลอนเกลียว','Twin tails · new',(s)=>({b:hxHead2,vt:TW_HI(170,22,{cur:1,n:5,loose:1}),tie:[[19,26],[81,26]],sk:5,s:96}));
-hxAdd('Bubble twin tails','ทวินเทลบับเบิ้ล','Twin tails · new',(s)=>({b:hxHead2,vt:TW_HI(150,14,{n:3}),parts:[[5,60],[5,94],[6,128]].flatMap(([x,y])=>[{k:'bun',x,y,r:7,back:1},{k:'bun',x:100-x,y,r:7,back:1}]),tie:[[19,26],[81,26]],sk:1,s:96}));
+hxAdd('Bubble twin tails','ทวินเทลบับเบิ้ล','Twin tails · new',(s)=>({b:hxHead2,vt:TW_HI(150,14,{n:3}),parts:[[4.4,56],[5,88],[6,120]].flatMap(([x,y])=>[{k:'bun',bub:1,x,y,r:7,back:1},{k:'bun',bub:1,x:100-x,y,r:7,back:1}]),tie:[[19,26],[81,26]],sk:1,s:96}));
 // ===== Buns & updos =====
 hxAdd('High bun','มวยสูง','Buns · new',(s)=>({b:hxHead,parts:[{k:'bun',x:50,y:3,r:12}],sk:0,s:74,ears:1}));
 hxAdd('Double buns with tails','ดับเบิ้ลมวยมีหาง','Buns · new',(s)=>({b:hxHead2,parts:[{k:'bun',x:24,y:10,r:9.5},{k:'bun',x:76,y:10,r:9.5}],vt:[tl([[20,16],[8,24],[5,52],[7,90]],12,{n:3}),tl([[80,16],[92,24],[95,52],[93,90]],12,{n:3})],sk:1,s:92}));
-hxAdd('Half-up bun, long hair','ครึ่งหัวมวยผมยาว','Half-up · new',(s)=>({b:bhMass({L:158,n:8,dp:4,cv:4,fl:3},s),parts:[{k:'bun',x:50,y:4,r:9,messy:1}],sk:1,s:132}));
+hxAdd('Half-up bun, long hair','ครึ่งหัวมวยผมยาว','Half-up · new',(s)=>({b:bhMass({L:158,n:8,dp:4,cv:4,fl:3},s),parts:[{k:'bun',x:50,y:8,r:9,messy:1}],sk:1,s:132}));
 hxAdd('Elegant low chignon','ชิญงต่ำหรูหรา','Buns · new',(s)=>({b:hxHead,parts:[{k:'bun',x:44,y:76,r:10,back:1},{k:'bun',x:56,y:77,r:9,back:1,braid:1}],sk:3,s:74,ears:1}));
 hxAdd('Messy side bun with locks','มวยข้างยุ่งๆมีปอยผม','Buns · new',(s,mir)=>({b:hxHead2,parts:[{k:'bun',x:mir?22:78,y:66,r:10.5,back:1,messy:1}],vt:hxFrontBoth(104,8,{n:2},[80,58],2),sk:0,s:80}),{fr:1,ps:1});
 hxAdd('Idol odango with ribbons','โอดังโงะสไตล์ไอดอล','Buns · new',(s)=>({b:hxHead2,parts:[{k:'bun',x:22,y:16,r:10,braid:1},{k:'bun',x:78,y:16,r:10,braid:1}],vt:hxFrontBoth(118,12,{n:3},[79,60],4),sk:1,s:96}),{fr:1});
 // ===== Braids =====
-hxAdd('Side fishtail braid','เปียก้างปลาข้าง','Braids · new',(s,mir)=>({b:hxHead2,vt:[hxTl([[81,80],[86,96],[87,120],[84,148],[81,174]],15,{br:1,f:1,fr:1,ps:1},mir)],tie:[[mir?22:78,172]],sk:0,s:80}),{fr:1,ps:1});
+hxAdd('Side fishtail braid','เปียก้างปลาข้าง','Braids · new',(s,mir)=>({b:hxHead2,vt:[hxTl([[86,58],[86,76],[87,98],[87,122],[84,148],[81,174]],15,{br:1,f:1,fr:1,ps:1},mir)],tie:[[mir?22:78,172]],sk:0,s:80}),{fr:1,ps:1});
 hxAdd('Double braids over the chest','เปียคู่พาดอก','Braids · new',(s)=>({b:hxHead2,vt:hxFrontBoth(160,12,{br:1},[74,72],6),tie:[[29,160],[71,160]],sk:0,s:80}),{fr:1});
 hxAdd('Crown braid, long hair','เปียมงกุฎผมยาว','Braids · new',(s)=>({b:bhMass({L:166,n:8,dp:4,cv:5,wave:1.5},s),cbraid:1,sk:1,s:136}));
 hxAdd('Dutch braid down the back','เปียดัตช์กลางหลัง','Braids · new',(s)=>({b:hxHead,vt:[tl([[50,6],[50,40],[50,80],[50,130],[50,178]],15,{br:1,back:1})],sk:0,s:76,ears:1}));
@@ -35932,14 +35932,16 @@ hxAdd('Half-up side twist','ครึ่งหัวบิดเกลียว�
 //      separate towards the tips; it starts tucked behind the side lock so the top edge is hidden
 function hxLock(T,C,seed){const W=T.W,N=22,n=T.n||(W<12?2:W<18?3:W<24?4:5),S=limbPts(T.P,()=>0,N),out=[];
  for(let j=0;j<n;j++){const k=n==1?0:-1+2*j/(n-1),len=.86+bhJ(seed,j*5+1)*.14,ph=bhJ(seed,j*3)*6.28,wa=(T.wave||0)*(.6+bhJ(seed,j+11)*.6),cur=T.cur?W*.12:0,pts=[];
-  for(let i=0;i<=N;i++){const t=i/N;if(t>len)break;const spread=k*W*.26*(.75+(T.loose?.8:.45)*t),wav=Math.sin(t*Math.PI*(cur?5:2.4)+ph)*(wa+cur)*Math.min(1,t*3);pts.push(bhOffset(S,i,spread+wav))}
+  for(let i=0;i<=N;i++){const t=i/N;if(t>len)break;const spread=k*W*.26*(.2+Math.min(1,t*3)*.55+(T.loose?.8:.45)*t),wav=Math.sin(t*Math.PI*(cur?5:2.4)+ph)*(wa+cur)*Math.min(1,t*3);pts.push(bhOffset(S,i,spread+wav))}
   if(pts.length<3)continue;if(T.cur){const e=pts[pts.length-1],d=k<0?-1:1;pts.push([e[0]+d*W*.14,e[1]+W*.08],[e[0]+d*W*.18,e[1]-W*.05])}
-  const w=W*(n>3?.46:.56)*(1-Math.abs(k)*.1),prof=t=>w*(1-Math.pow(t,1.7))+.35;out.push({k,d:limbPath(limbPts(pts,prof,16),0,1,0,.9),pts,w})}
+  const w=W*(n>3?.46:.56)*(1-Math.abs(k)*.1),prof=t=>w*(.45+.55*Math.min(1,t*4))*(1-Math.pow(t,1.7))+.35;out.push({k,d:limbPath(limbPts(pts,prof,16),0,1,0,.9),pts,w})}
  // one solid mass under the strands, so the section reads as thick hair that only splits towards the ends
- const wv=(T.wave||0)*.5,core=S.map((q,i)=>{const t=i/N;return bhOffset(S,i,Math.sin(t*Math.PI*2.4+seed%7)*wv*Math.min(1,t*3))});
- let s=`<path d="${limbPath(limbPts(core,t=>W*.5*(1-.6*Math.pow(t,1.25))+.4,18),0,1,0,.9)}" fill="${C.HD}" stroke="${C.hl}" stroke-width=".55"/>`;out.sort((a,b)=>Math.abs(b.k)-Math.abs(a.k)).forEach(o=>{const outer=Math.abs(o.k)>.6;s+=`<path d="${o.d}" fill="${outer?C.HD:C.HB}" stroke="${C.hl}" stroke-width=".55" stroke-linejoin="round"/>`;
+ const root=t=>.42+.58*Math.min(1,t*4.5),wv=(T.wave||0)*.5,core=S.map((q,i)=>{const t=i/N;return bhOffset(S,i,Math.sin(t*Math.PI*2.4+seed%7)*wv*Math.min(1,t*3))});
+ let s=`<path d="${limbPath(limbPts(core,t=>W*.5*root(t)*(1-.6*Math.pow(t,1.25))+.4,18),0,1,0,.9)}" fill="${C.HD}" stroke="${C.hl}" stroke-width=".55"/>`;out.sort((a,b)=>Math.abs(b.k)-Math.abs(a.k)).forEach(o=>{const outer=Math.abs(o.k)>.6;s+=`<path d="${o.d}" fill="${outer?C.HD:C.HB}" stroke="${C.hl}" stroke-width=".55" stroke-linejoin="round"/>`;
   const q=o.pts,a=Math.max(1,Math.round(q.length*.1)),b=Math.max(a+2,Math.round(q.length*.6));if(!outer)s+=`<path d="${crPath(q.slice(a,b).map(([x,y])=>[x-o.w*.1,y]))}" fill="none" stroke="${C.hlite}" stroke-width="${N2(Math.max(.7,o.w*.15))}" opacity=".38" stroke-linecap="round"/>`});
  return s}
+// bubble sections: the tail itself swells into a rounded section, banded where it narrows (no spiral)
+{const f=bhBun;bhBun=function(p,C){if(!p||!p.bub)return f.apply(this,arguments);const{x,y}=p,rx=p.r*.95,ry=p.r*1.45;return`<ellipse cx="${x}" cy="${y}" rx="${N2(rx)}" ry="${N2(ry)}" fill="${C.HB}" stroke="${C.hl}" stroke-width=".6"/><path d="M${N2(x-rx*.35)} ${N2(y-ry*.6)}Q${N2(x-rx*.55)} ${y} ${N2(x-rx*.3)} ${N2(y+ry*.6)}" fill="none" stroke="${C.hlite}" stroke-width="1" opacity=".45" stroke-linecap="round"/><path d="M${N2(x-rx*.45)} ${N2(y+ry+.6)}h${N2(rx*.9)}" stroke="${C.hl}" stroke-width="1.3" stroke-linecap="round"/>`}}
 {const f=bhTail;bhTail=function(T,C,seed){if(T&&T.lk&&!T.br)return hxLock(T,C,seed);return f.apply(this,arguments)}}
 // ---- register after every existing style ----------------------------------------------------------------------------
 const HX0=BKN.length;
@@ -35955,6 +35957,7 @@ function hxBuild(bk,seed,a){const X=HXS[bk];const hps=a&&a.hps=='r'?'r':'l',hfs=
  return B}
 {const f=backHair;backHair=function(bk,D,seed){if(HXS[bk])return hxBuild(bk,seed,HX_A);return f.apply(this,arguments)}}
 {const f=headParts;headParts=function(m,ex,id,opt){const prev=HX_A;try{HX_A=(opt&&opt.a)||(typeof apEff=='function'?apEff(m):m&&m.ap)||null}catch(e){HX_A=null}try{return f.apply(this,arguments)}finally{HX_A=prev}}}
+{const f=headParts;headParts=function(){const r=f.apply(this,arguments);try{if(r&&r.a&&HXS[r.a.bk]&&r.over&&r.sl){r.over=r.over+r.sl;r.sl=''}}catch(e){}return r}}
 // ---- character creator: options for the selected style ------------------------------------------------------------------
 function hxSetOpt(k,v){const d=ui.draft;if(!d)return;if(k=='hfs'){if(v=='b')delete d.hfs;else d.hfs=v}else if(k=='hps'){if(v=='l')delete d.hps;else d.hps=v}render()}
 function hxOptHtml(d){const X=d&&HXS[d.bk];if(!X||(!X.fr&&!X.ps))return'';const b=(k,v,lab,cur)=>`<button class="b s ${cur==v?'p':''}" onclick="hxSetOpt('${k}','${v}')">${lab}</button>`;
