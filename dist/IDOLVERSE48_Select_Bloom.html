@@ -2477,6 +2477,15 @@ img.ptth{pointer-events:none;user-select:none}
 .nzres{font-size:14px;margin-top:6px}.nzfxs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.nzfx{font-size:11px;border-radius:8px;padding:2px 7px;background:#f1eef5}.nzfx.up{background:#e2f5ea;color:#22714a}.nzfx.dn{background:#fde8eb;color:#a3283e}
 .nzhist summary{cursor:pointer;font-size:13px;margin-top:6px}.nzhrow{padding:8px 0;border-top:1px dashed #eadcf0;cursor:pointer;font-size:13px}.nzhrow b{display:block;margin:4px 0}
 
+/* ---- covers shown as pictures (cover-pic.js) + release list rows ---- */
+.cvpic{display:block;position:relative;overflow:hidden;border-radius:6px;flex:none;background:#eadff2}
+.cvpic>.cvpin{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);display:block}
+.cvpic .cvpin>img,.cvpic .cvpin>svg{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;display:block!important}
+.cvpic .cvpin>img:not([src]){visibility:hidden}
+.srxrow{flex-wrap:nowrap!important;align-items:center;gap:10px}
+.srxcen{display:flex;flex:none;gap:4px}.srxcp{display:flex;flex-direction:column;align-items:center;width:52px}.srxcp svg{border-radius:50%;width:48px;height:48px}.srxcp small{font-size:10px;line-height:1.3;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b07a10;font-weight:700}
+.srxinf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.srxinf b{overflow-wrap:anywhere}.srxinf small{opacity:.8}
+
 </style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
@@ -15938,9 +15947,9 @@ function slData(){const key=[S.day,S.sid,(S.singles||[]).length,(S.groups||[]).l
    R.dvd.filter(p=>p.status=='done').forEach(p=>{const fp=R.fps[p.sid];out.push({k:'dvd',id:p.id,gid:fp?fp.gid:null,gn:fp?((grp(fp.gid)||{}).name||''):'',title:p.name,date:p.done,added:slNum(p.id),pop:0,p,fp})})}}catch(e){console.error(e)}
  SL_C={k:key,v:out};return out}
 // ---- artwork --------------------------------------------------------------------------------------------------------
-function slArt(it,cls){try{if(it.k=='single'){const c=fc(it.x);if(c)return rcImg('cv:'+it.gid+':'+it.id,slSvgFix(coverSvg(c,{})),cls)}
- if(it.k=='album'||it.k=='ep'){const c=fc(it.a);if(c)return rcImg('cv:'+it.gid+':'+it.id,slSvgFix(coverSvg(c,{})),cls)}
- if(it.k=='song'){if(it.x){const c=fc(it.x);if(c)return rcImg('cv:'+it.gid+':'+it.x.rid,slSvgFix(coverSvg(c,{})),cls)}if(it.a){const c=fc(it.a);if(c)return rcImg('cv:'+it.gid+':'+it.a.id,slSvgFix(coverSvg(c,{})),cls)}return rcImg('so:'+it.gid+':'+it.id+':'+(it.o.genre||'')+(it.o.concept||''),slSvgFix(seArt(it.o,300)),cls)}
+function slArt(it,cls){try{if(it.k=='single'){const c=fc(it.x);if(c)return cvPic(c,{cls:cls})}
+ if(it.k=='album'||it.k=='ep'){const c=fc(it.a);if(c)return cvPic(c,{cls:cls})}
+ if(it.k=='song'){if(it.x){const c=fc(it.x);if(c)return cvPic(c,{cls:cls})}if(it.a){const c=fc(it.a);if(c)return cvPic(c,{cls:cls})}return rcImg('so:'+it.gid+':'+it.id+':'+(it.o.genre||'')+(it.o.concept||''),slSvgFix(seArt(it.o,300)),cls)}
  if(it.k=='stage')return rcImg('st:'+it.id,rcCoverSvg('stage',it.title,`${it.team} · ${RC_TN[rcType(it.s)]}`,rcHue(it.id)),cls);
  if(it.k=='sr'||it.k=='dvd')return rcImg(it.k+':'+it.id,rcCoverSvg(it.k,it.fp?it.fp.stName:it.title,it.k=='sr'?'Studio Recording':'Theater DVD',it.fp?rcHue(it.fp.sid):rcHue(it.id)),cls)}catch(e){}
  return rcImg('fb:'+it.k+':'+it.id,rcCoverSvg(it.k,it.title,SL_TN[it.k]||'',rcHue(it.title)),cls)}
@@ -15979,7 +15988,7 @@ const slFaces=(ids,cen)=>`<div class="slfaces">${(ids||[]).map(id=>{const m=ctMe
 function slDetail(D){const it=slFind(D.k,D.id,D.gid);if(!it)return slBackBtn()+slEmpty('all');return slBackBtn()+gsWith(it.gid,()=>({single:slSingle,album:slAlbum,ep:slAlbum,song:slSong,stage:slStage,sr:slSR,dvd:slDVD}[it.k]||(()=>''))(it))}
 function slSingle(it){const x=it.x,mn=S.songs[x.mainId],types=(x.types||[]).filter(t=>t&&t.songs&&t.songs.length);
  return slHero(it,`${esc(it.gn)} · ${slDate(it.date)} · ${x.ge?'General Election Single':'Single'}${x.num?' #'+x.num:''} · ${it.n} track(s)${x.sales?` · ${(+x.sales||0).toLocaleString()} CDs`:''}`)+
- `<h3 class="slh3">Tracklist</h3>${types.map(t=>`<div class="sltyp"><div class="row"><b>${esc(t.name)}</b>${x.covers&&x.covers[t.name]?rcImg('cv:'+it.gid+':'+it.id+':'+t.name,slSvgFix(coverSvg(x.covers[t.name],{})),'slth'):''}</div><div class="sllist">${t.songs.map((id,k)=>{const o=S.songs[id];return o?slSongRow(o,it.gid,k+1,`${id==x.mainId?'<b class="sltt">TITLE TRACK</b> ':'Coupling · '}${esc(o.sname||'Senbatsu')}`,x.covers&&x.covers[t.name]?rcImg('cv:'+it.gid+':'+it.id+':'+t.name,slSvgFix(coverSvg(x.covers[t.name],{})),'slth'):null):''}).join('')}</div></div>`).join('')}
+ `<h3 class="slh3">Tracklist</h3>${types.map(t=>`<div class="sltyp"><div class="row"><b>${esc(t.name)}</b>${x.covers&&x.covers[t.name]?cvPic(x.covers[t.name],{cls:'slth'}):''}</div><div class="sllist">${t.songs.map((id,k)=>{const o=S.songs[id];return o?slSongRow(o,it.gid,k+1,`${id==x.mainId?'<b class="sltt">TITLE TRACK</b> ':'Coupling · '}${esc(o.sname||'Senbatsu')}`,x.covers&&x.covers[t.name]?cvPic(x.covers[t.name],{cls:'slth'}):null):''}).join('')}</div></div>`).join('')}
  ${mn?`<h3 class="slh3">Title Track Senbatsu — ${esc(mn.sname||'Senbatsu')}</h3><p class="st">Center: ${(mn.centers||[]).map(i=>esc((ctMem(i)||{}).name||'')).join(', ')||'—'}</p>${slFaces((mn.slots||[]).filter(Boolean),mn.centers)}${mn.mv&&mn.mv.st=='published'?`<p class="st">🎬 Music Video · ${(mn.mv.v||0).toLocaleString()} views</p>`:''}`:''}`}
 function slAlbum(it){const a=it.a,ids=(a.tracks||[]).filter(Boolean);return slHero(it,`${esc(it.gn)} · ${slDate(it.date)} · ${it.k=='ep'?'EP':'Album'} · ${ids.length} track(s)${a.sales?` · ${(+a.sales||0).toLocaleString()} sold`:''}`)+`<h3 class="slh3">Tracklist</h3><div class="sllist">${ids.map((id,k)=>{const o=S.songs[id];return o?slSongRow(o,it.gid,k+1):''}).join('')}</div>`}
 function slSong(it){const o=it.o,pr=o.pref&&Number.isFinite(o.pref.s)?Math.round(o.pref.s):null,R=typeof rcS=='function'?rcS():null;
@@ -16290,7 +16299,7 @@ function rcCvExit(go){if(!RCCV)return;const p=srGet(RCCV.pid),st=S.cov['Album Co
 function rcCvStageCz(){if(!RCCV||!ui.cd)return;const p=srGet(RCCV.pid),fp=p&&rcS().fps[p.sid];if(!fp)return;const sel=p.tracks?p.tracks.map(t=>t.i):p.sel;ui.cd.layers.forEach(l=>{if(l.t!='m')return;delete l.czSrc;const cz=rcCzOf(fp,l.mid,sel);if(cz)l.cd=cz});toast('Every member wears her Stage costume again.');render()}
 {const f=V.cover;V.cover=function(){let h=f.apply(this,arguments);if(!RCCV)return h;try{const p=srGet(RCCV.pid);h=h.replace('<h2 class="ht">Single Cover Studio</h2>',`<h2 class="ht">🎙 Studio Recording Cover</h2><div class="c rccvh"><b>${esc(p?p.name:'')}</b><span class="st">Same tools as the single covers. Members wear the costumes of the recorded Stage songs.</span><div class="row"><button class="b s" onclick="rcCvExit(1);render()">◀ Back to Studio Recording</button><button class="b s" onclick="rcCvStageCz()">👗 Stage costumes for everyone</button><button class="b s" onclick="ui.cd=rcCvDesign(srGet(RCCV.pid),rcS().fps[srGet(RCCV.pid).sid],true);render()">🎲 Random cover</button></div></div>`)
   .replace(/>Album Cover( ✔| ✎)?<\/button>/,(m,a)=>`>Studio Recording${a||''}</button>`).replace(/<option([^>]*)>Album Cover<\/option>/g,'<option value="Album Cover"$1>Studio Recording</option>').replace(`onclick="view=ui.cvCtx=='album'?'albums':'music';render()">Back to production`,`onclick="rcCvExit(1);render()">Back to Studio Recording`)}catch(e){console.error(e)}return h}}
-function rcSrCover(p,fp,cls){if(p&&p.cover)return rcImg(`srcv:${p.id}:${p.cvv||0}`,rcInl(()=>rcSvgX(coverSvg(p.cover,{}))),cls||'rcimg');return fp?rcFpCover(fp,'sr'):''}
+function rcSrCover(p,fp,cls){if(p&&p.cover)return cvPic(p.cover,{cls:cls||'rcimg'});return fp?rcFpCover(fp,'sr'):''}
 function srCvRand(){const p=srGet(ui.rcp),fp=p&&rcS().fps[p.sid];if(!p||!fp)return;p.cover=rcCvDesign(p,fp,true);p.cvv=(p.cvv||0)+1;toast('New random cover — open the Cover Studio to edit it.');render()}
 
 // ---- Theater DVD jacket (portrait, DVD size) ----------------------------------------------------------------------------------
@@ -22269,8 +22278,8 @@ async function cvFontFaceCss(fams,chars){const links=[...document.querySelectorA
    if(!data){try{const buf=new Uint8Array(await(await fetch(u)).arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));data=CVX.fd[u]='data:font/woff2;base64,'+btoa(bin)}catch(e){continue}}
    out+=blk.replace(/url\([^)]+\)/,`url(${data})`)}}return out}
 {const old=exportCov;exportCov=async function(d,sz){try{const T=(d.layers||[]).filter(l=>l.t=='x'&&!l.hide),fams=[...new Set(T.map(l=>l.font||'M PLUS Rounded 1c'))],chars=T.map(l=>String(l.txt||'')).join('')+' ';
-  const css=T.length?await cvFontFaceCss(fams,chars):'';const h=Math.round(sz*cvHt(d)/512);let svg=coverSvg(d,{size:sz});svg=svg.replace(/<svg([^>]*)>/,(m,a)=>`<svg${a.replace(/style="[^"]*"/,'')}><defs><style>${css}</style></defs>`);
-  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const cv=document.createElement('canvas');cv.width=sz;cv.height=h;cv.getContext('2d').drawImage(img,0,0,sz,h);return cv.toDataURL('image/png')}catch(e){console.warn('cover export fallback',e);return old.apply(this,arguments)}}}
+  const css=T.length?await cvFontFaceCss(fams,chars):'';const h=Math.round(sz*cvHt(d)/512);PT_RAW++;let svg;try{svg=coverSvg(d,{size:sz})}finally{PT_RAW--}svg=svg.replace(/<svg([^>]*)>/,(m,a)=>`<svg${a.replace(/style="[^"]*"/,'')}><defs><style>${css}</style></defs>`);
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();if(css&&PT_WK)await new Promise(r=>setTimeout(r,350));/* WebKit: embedded fonts are ready a moment after decode */const cv=document.createElement('canvas');cv.width=sz;cv.height=h;cv.getContext('2d').drawImage(img,0,0,sz,h);return cv.toDataURL('image/png')}catch(e){console.warn('cover export fallback',e);return old.apply(this,arguments)}}}
 // covers shown outside the editor (history, discography, library…) load the fonts their text layers use
 const CVF_ON=new Set();
 function cvFontNeed(d){try{const L=(d&&d.layers)||[];L.forEach(l=>{const n=l&&l.font;if(!n||CVF_ON.has(n))return;CVF_ON.add(n);if(CVX.fontsOn)return;const F=CVF.find(f=>f[0]==n);if(!F||F[3]==null)return;if(document.querySelector(`link[data-cvf="${n}"]`))return;const w=F[3],k=document.createElement('link');k.rel='stylesheet';k.href=`https://fonts.googleapis.com/css2?family=${n.replace(/ /g,'+')}${w?':wght@'+w:''}&display=swap`;k.dataset.cvf=n;document.head.appendChild(k);})}catch(e){}}
@@ -27232,13 +27241,15 @@ function srxNoSp(fn){const L=[...(S.members||[]),...(S.alumni||[])],keep=[];L.fo
 function srxAllRel(){const out=[];(S.singles||[]).forEach((x,i)=>{if(x.kind!='album')out.push({c:'single',x,i,d:x.relDay??x.day})});(S.albums||[]).forEach(a=>out.push({c:'album',x:a,d:a.relDay??a.day}));
  (srxS().list||[]).filter(sp=>sp.st=='released'&&sp.rec).forEach(sp=>out.push({c:sp.kind=='album'?'salbum':'ssingle',x:sp.rec,sp,d:sp.rec.relDay??sp.rec.day}));return out.sort((a,b)=>(b.d??0)-(a.d??0))}
 const SRX_CATS=[['all','All releases','ทั้งหมด'],['single','Singles','ซิงเกิล'],['ssingle','Special Singles','ซิงเกิลพิเศษ'],['album','Albums','อัลบั้ม'],['salbum','Special Albums','อัลบั้มพิเศษ']];
-// discography thumbnails: a released cover never changes, so it is drawn once and shown as a cached image (a full inline cover is thousands of page elements)
-const SRX_IMG=new WeakMap();
-function srxThumb(cv,w){if(!cv)return'';let M=SRX_IMG.get(cv);if(!M){M={};SRX_IMG.set(cv,M)}if(M[w])return M[w];let h;try{let svg=coverSvg(cv,{size:w});if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));h=`<img class="srxth" src="${u}" width="${w}" height="${w}" alt="" decoding="async">`}catch(e){h=coverSvg(cv,{size:w})}M[w]=h;return h}
+// discography thumbnails: the cover as the player designed it (cover-pic.js)
+const srxThumb=(cv,w)=>cv?cvPic(cv,{w}):'';
+// Center(s) of the main song, next to the cover
+function srxCenHtml(x){try{const o=S.songs[x.mainId||(x.tracks||[])[0]];if(!o)return'';const C=[...new Set(hfSongLine(o).filter(s=>s.c).map(s=>s.m))].map(hfMem).filter(Boolean);if(!C.length)return'';
+ return`<span class="srxcen">${C.slice(0,3).map(m=>`<span class="srxcp" title="${esc(m.name)}">${ptc(m,52)}<small>★ ${esc(String(m.stage||m.name).split(' ')[0])}</small></span>`).join('')}</span>`}catch(e){console.error(e);return''}}
 function srxDiscHtml(){const t=ui.srxdt||'all',L=srxAllRel().filter(r=>t=='all'||r.c==t),N={single:SRX_T('Single','ซิงเกิล'),album:SRX_T('Album','อัลบั้ม'),ssingle:SRX_T('Special Single','ซิงเกิลพิเศษ'),salbum:SRX_T('Special Album','อัลบั้มพิเศษ')};
  return`<div class="row srxtabs">${SRX_CATS.map(([k,en,th])=>`<button class="b s ${t==k?'on p':''}" onclick="ui.srxdt='${k}';render()">${SRX_T(en,th)}</button>`).join('')}</div>${L.map(r=>{const x=r.x,sp=r.sp,cv=r.c=='single'?fc(x):(x.covers&&(x.covers['Album Cover']||Object.values(x.covers)[0])),units=sp&&sp.fmt=='digital'?((x.dig&&x.dig.units)||x.sales||0):(x.sales||0);
   const click=r.c=='single'?`showEds(${r.i})`:sp?`srxShow('${sp.id}')`:'';
-  return`<div class="row disc" ${click?`onclick="${click}"`:''}>${cv?srxThumb(cv,46):`<span class="cover" style="width:34px;height:34px;background:${x.color||'#cdbdf5'}"></span>`}<span class="tag ${r.c=='single'||r.c=='ssingle'?'tmain':'tcoup'} ${sp?'srxtag':''}">${N[r.c]}</span>${sp?`<span class="tag">${srxFmtN(sp)}</span>`:`#${x.num||''}`} ${esc(String(x.title||'').replace(/^Album: /,''))} – ${units.toLocaleString()} ${sp&&sp.fmt=='digital'?SRX_T('downloads','ดาวน์โหลด'):SRX_T('sold','ขายแล้ว')}${r.d!=null?` · ${SRX_T('released','วางจำหน่าย')} ${jd(r.d)}`:''}</div>`}).join('')||`<p class="st">${SRX_T('No releases yet.','ยังไม่มีผลงาน')}</p>`}`}
+  return`<div class="row disc srxrow" ${click?`onclick="${click}"`:''}>${cv?srxThumb(cv,64):`<span class="cover" style="width:64px;height:64px;background:${x.color||'#cdbdf5'}"></span>`}${srxCenHtml(x)}<span class="srxinf"><span><span class="tag ${r.c=='single'||r.c=='ssingle'?'tmain':'tcoup'} ${sp?'srxtag':''}">${N[r.c]}</span>${sp?`<span class="tag">${srxFmtN(sp)}</span>`:`#${x.num||''}`}</span><b>${esc(String(x.title||'').replace(/^Album: /,''))}</b><small>${units.toLocaleString()} ${sp&&sp.fmt=='digital'?SRX_T('downloads','ดาวน์โหลด'):SRX_T('sold','ขายแล้ว')}${r.d!=null?` · ${SRX_T('released','วางจำหน่าย')} ${jd(r.d)}`:''}</small></span></div>`}).join('')||`<p class="st">${SRX_T('No releases yet.','ยังไม่มีผลงาน')}</p>`}`}
 function srxShow(id){const sp=srxGet(id);if(!sp)return;const x=sp.rec,songs=srxSongs(sp),dig=sp.fmt=='digital';const C=x?x.covers||{}:sp.cov||{};
  const tr=songs.map((o,k)=>{const cen=(o.centers&&o.centers.length?o.centers:o.center!=null?[o.center]:[]).map(get).filter(Boolean);const n=(o.slots||[]).filter(Boolean).length;return`<li><b>${esc(o.title)}</b> <span class="tag ${o.id==(x||sp.pj||{}).mainId?'tmain':'tcoup'}">${o.id==(x||sp.pj||{}).mainId?SRX_T('Main song','เพลงหลัก'):SRX_T('Secondary song','เพลงรอง')}</span> <span class="st">${n} ${SRX_T('members','คน')}${cen.length?' · Center '+cen.map(m=>esc(m.name)).join(', '):''}</span></li>`}).join('');
  const st=srxStatus(sp);ui.mod={t:'html',h:`<h2 class="ht">${esc(srxTitle(sp))}</h2><div class="row"><span class="tag srxtag">${srxKindN(sp)}</span><span class="tag">${srxFmtN(sp)}</span><span class="tag srxst ${st[0]}">${st[1]}</span></div>
@@ -27529,7 +27540,7 @@ function dcCreate(cat,arg){const D=dcS();if(!D)return;let r;try{r=cat=='group'?d
  if(!r||r.err){toast(r?r.err:'?','err');return}const d=r.doc;d.dur=d.scenes.reduce((a,s)=>a+(DC_DUR[s.t]||7),0);D.list.push(d);ui.docNew=null;toast(DC_T(`Documentary ready: “${d.title.en}”.`,`สารคดีพร้อมแล้ว: “${d.title.th||d.title.en}”`));render()}
 // ---- 7. pictures ------------------------------------------------------------------------------------------------------------------------
 const DC_IMG=new Map();
-function dcUrl(key,mk){let u=DC_IMG.get(key);if(u)return u;let svg='';try{svg=mk()}catch(e){console.error(e)}if(!svg)return'';if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));DC_IMG.set(key,u);if(DC_IMG.size>90){const[k0,u0]=DC_IMG.entries().next().value;DC_IMG.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},3000)}return u}
+function dcUrl(key,mk){let u=DC_IMG.get(key);if(u)return u;let svg='';PT_RAW++;try{svg=mk()}catch(e){console.error(e)}finally{PT_RAW--}if(!svg)return'';if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));DC_IMG.set(key,u);if(DC_IMG.size>90){const[k0,u0]=DC_IMG.entries().next().value;DC_IMG.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},3000)}return u}
 const dcImgTag=(u,cls='')=>u?`<img class="${cls}" src="${u}" alt="" decoding="async">`:'';
 function dcCzCur(doc,mid){const x=doc&&doc.ivRid&&dcSingle(doc.ivRid);if(x){const o=S.songs[x.mainId];const p=o&&typeof czFor=='function'?czFor(o,mid):null;if(p)return p}return null}
 function dcFig(m,o){const a=ap(m);return fig(m,{pose:o.pose||0,of:a.of,oh:a.oh,ac:a.ac,ex:o.ex??2,...(o.cd?{cd:o.cd}:{})})}
@@ -37749,6 +37760,45 @@ try{Object.assign(I18N_TH,{'Hall of Fame':'หอเกียรติยศ'})}
 .hftags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.hftg{font-size:11px;padding:2px 8px;border-radius:999px;background:#f1eaf4;color:#5a4a68;font-weight:600}.hftg.mn{background:#fff0cc;color:#8a5a08}.hftg.cp{background:#e6efff;color:#2a4a8a}.hftg.c{background:#ffe3ee;color:#b02a5a}.hftg.sp{background:#efe2ff;color:#6a3ab0}
 @media(min-width:760px){.hfrow{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"md pt nm sub num"}.hfsub{justify-content:flex-end;min-width:200px}.hfpod{max-width:640px;margin-left:auto;margin-right:auto}}
 `;const st=document.createElement('style');st.id='hof-css';st.textContent=css;document.head.appendChild(st)})();
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — covers shown as pictures (release list, Song Library, Studio Recordings)
+//  An SVG shown through <img> can load neither the page's fonts nor the member pictures used on phones, so covers lost
+//  their members (iOS) and the player's fonts (everywhere). Here a cover is a stack, in layer order:
+//   · artwork (background, members, stickers) → one small PNG, drawn once from plain characters, one cover at a time;
+//   · text layers → live SVG text on top, with the same fonts as the Cover Studio.
+//  Pictures are only made for covers that are on the page; every screen update fills in the ones that are ready.
+// =====================================================================================
+const CVP_JOB=new Map(),CVP_URL=new Map();let CVP_BUSY=0,CVP_T=0;
+function cvpHash(t){let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)+t.length.toString(36)}
+function cvPic(d,o={}){if(!d)return'';const H=cvHt(d),w=o.w||0,px=w&&w<=70?210:w&&w<=130?400:/slbig|slart/.test(o.cls||'')?640:210;cvFontNeed(d);
+ const key=cvpHash(JSON.stringify([d.bg,d.layers,H])),runs=[];let run={art:1,L:[]};runs.push(run);
+ (d.layers||[]).filter(l=>l&&!l.hide).forEach(l=>{const art=l.t!='x';if(!!run.art!=art){run={art,L:[]};runs.push(run)}run.L.push(l)});
+ const body=runs.map((r,i)=>{if(!r.art)return coverSvg(d,{only:r.L,nobg:1}).replace(/id=""/,'');
+  const k=key+'-'+i+'-'+px;CVP_JOB.set(k,{d,L:r.L,nobg:i>0,px,H});const u=CVP_URL.get(k);return`<img data-cvp="${k}" alt="" draggable="false"${u?` src="${u}"`:''}>`}).join('');
+ if(CVP_JOB.size>3000)[...CVP_JOB.keys()].slice(0,1000).forEach(k=>CVP_JOB.delete(k));cvpSoon();
+ return`<span class="cvpic ${o.cls||''}"${w?` style="width:${w}px;height:${Math.round(w*H/512)}px"`:''}><span class="cvpin" style="aspect-ratio:512/${H}">${body}</span></span>`}
+function cvpSoon(){if(CVP_T)return;CVP_T=setTimeout(()=>{CVP_T=0;cvpScan()},0)}
+function cvpFill(k,u){document.querySelectorAll(`img[data-cvp="${k}"]`).forEach(e=>{if(e.getAttribute('src')!=u)e.src=u})}
+function cvpScan(){let next=null;document.querySelectorAll('img[data-cvp]:not([src])').forEach(e=>{const k=e.dataset.cvp,u=CVP_URL.get(k);if(u)e.src=u;else if(!next&&CVP_JOB.has(k))next=k});if(next&&!CVP_BUSY)cvpMake(next)}
+function cvpMake(k){const j=CVP_JOB.get(k);CVP_BUSY=1;let src='',ended=false;
+ const end=u=>{if(ended)return;ended=true;CVP_BUSY=0;CVP_URL.set(k,u);cvpFill(k,u);if(u!=src&&src)setTimeout(()=>URL.revokeObjectURL(src),3000);cvpTrim();setTimeout(cvpScan,PT_WK?20:0)};
+ try{let svg;PT_RAW++;try{svg=coverSvg(j.d,{only:j.L,nobg:j.nobg,size:j.px})}finally{PT_RAW--}svg=svg.replace(/style="display:block[^"]*"/,'');
+  src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>end(src),6000);
+  im.onerror=()=>{clearTimeout(t);end(src)};
+  im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=j.px;c.height=Math.round(j.px*j.H/512);c.getContext('2d',{willReadFrequently:PT_AND}).drawImage(im,0,0,c.width,c.height);c.toBlob(b=>end(b?URL.createObjectURL(b):src),'image/png')}catch(e){end(src)}};im.src=src}catch(e){console.error(e);end(src)}}
+function cvpTrim(){if(CVP_URL.size<=500)return;const used=new Set([...document.querySelectorAll('img[data-cvp]')].map(e=>e.dataset.cvp));let n=100;for(const[k,u]of CVP_URL){if(n<=0)break;if(used.has(k))continue;CVP_URL.delete(k);n--;setTimeout(()=>URL.revokeObjectURL(u),1000);
+  // html kept in an open pop-up may still name the released picture
+  }}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.cvp&&t.getAttribute('src')&&CVP_URL.get(t.dataset.cvp)!=t.getAttribute('src')){t.removeAttribute('src');cvpSoon()}},true);
+{const f=render;render=function(){const r=f.apply(this,arguments);cvpSoon();return r}}
+// Documentary scenes need ONE picture file per cover: the fonts are put inside it as soon as they are loaded
+{const f=dcUrl;dcUrl=function(key,mk){if(!/^cv:/.test(key)||DC_IMG.has(key))return f.apply(this,arguments);let svg='';const u=f.call(this,key,()=>svg=mk());
+ if(u&&/<text/.test(svg))(async()=>{try{const fams=[...new Set([...svg.matchAll(/font-family="'([^']+)'/g)].map(m=>m[1]))],css=await cvFontFaceCss(fams,svg.replace(/<[^>]+>/g,'')+' ');if(!css||DC_IMG.get(key)!=u)return;
+  if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const n=URL.createObjectURL(new Blob([svg.replace(/<svg[^>]*>/,m=>m+`<defs><style>${css}</style></defs>`)],{type:'image/svg+xml'}));DC_IMG.set(key,n);
+  document.querySelectorAll('img').forEach(e=>{if(e.src==u)e.src=n});document.querySelectorAll('image').forEach(e=>{if(e.getAttribute('href')==u)e.setAttribute('href',n)});document.querySelectorAll('[style*="blob:"]').forEach(e=>{const s=e.getAttribute('style');if(s.includes(u))e.setAttribute('style',s.split(u).join(n))})}catch(e){console.error(e)}})();return u}}
 
 </script>
 </body></html>

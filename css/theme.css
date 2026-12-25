@@ -2387,3 +2387,12 @@ img.ptth{pointer-events:none;user-select:none}
 .nzb{font-size:14px;line-height:1.6;margin:8px 0}.nzq{font-size:14px;margin:8px 0}.nzopts{display:grid;gap:6px}.nzopt{text-align:left;white-space:normal;line-height:1.4}
 .nzres{font-size:14px;margin-top:6px}.nzfxs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.nzfx{font-size:11px;border-radius:8px;padding:2px 7px;background:#f1eef5}.nzfx.up{background:#e2f5ea;color:#22714a}.nzfx.dn{background:#fde8eb;color:#a3283e}
 .nzhist summary{cursor:pointer;font-size:13px;margin-top:6px}.nzhrow{padding:8px 0;border-top:1px dashed #eadcf0;cursor:pointer;font-size:13px}.nzhrow b{display:block;margin:4px 0}
+
+/* ---- covers shown as pictures (cover-pic.js) + release list rows ---- */
+.cvpic{display:block;position:relative;overflow:hidden;border-radius:6px;flex:none;background:#eadff2}
+.cvpic>.cvpin{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);display:block}
+.cvpic .cvpin>img,.cvpic .cvpin>svg{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;display:block!important}
+.cvpic .cvpin>img:not([src]){visibility:hidden}
+.srxrow{flex-wrap:nowrap!important;align-items:center;gap:10px}
+.srxcen{display:flex;flex:none;gap:4px}.srxcp{display:flex;flex-direction:column;align-items:center;width:52px}.srxcp svg{border-radius:50%;width:48px;height:48px}.srxcp small{font-size:10px;line-height:1.3;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b07a10;font-weight:700}
+.srxinf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.srxinf b{overflow-wrap:anywhere}.srxinf small{opacity:.8}
