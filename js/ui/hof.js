@@ -63,7 +63,8 @@ function hfList(){const U=HFU(),L0=hfRank(U.k,U.g,U.f);hfOAAll();
  return`<div class="hftools"><label>${hfT('Sort','เรียง')} <select onchange="hfSet('sort',this.value)">${[['rank',hfT('Ranking','อันดับ')],['name',hfT('Name','ชื่อ')],['og',hfT('Original audition generation','รุ่นออดิชั่นเดิม')]].map(([k,n])=>`<option value="${k}" ${U.sort==k?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>${hfT('Original generation','รุ่นออดิชั่นเดิม')} <select onchange="hfSet('og',this.value)"><option value="all">${hfT('All','ทั้งหมด')}</option>${ogs.map(([k,n])=>`<option value="${esc(k)}" ${U.og==k?'selected':''}>${esc(n)}</option>`).join('')}</select></label><span class="st">${L.length} ${hfT('members','คน')}</span></div>
   ${pod}<div class="hflist">${rest.map(card).join('')||(top.length?'':`<p class="hfempty">${hfT('No records yet for this selection.','ยังไม่มีสถิติในหมวดนี้')}</p>`)}</div>`}
-function hfFig(m,r){try{return`<svg viewBox="14 -6 72 84" preserveAspectRatio="xMidYMin slice">${fig(m,{pose:[2,1,3][r]||0,ex:3})}</svg>`}catch(e){return ptc(m,90)}}
+// her profile outfit: the latest single costume, or the player's own profile design (apEff)
+function hfFig(m,r){try{const e=apEff(m);return`<svg viewBox="14 -6 72 84" preserveAspectRatio="xMidYMin slice">${figCrop(m,{pose:[2,1,3][r]||0,ex:3,of:e.of,oh:e.oh,ac:e.ac,...(e.cd?{cd:e.cd}:{})},[4,-10,92,110])}</svg>`}catch(e){return ptc(m,90)}}
 function hfDetail(){const U=HFU(),m=hfMem(U.mid);if(!m){U.mid=null;return hfList()}const o=hfOA(m),R=hfIndex().filter(r=>r.mid==m.id&&(U.g=='all'||r.gid==U.g)).sort((a,b)=>(a.day||0)-(b.day||0));
  const C=R.filter(r=>r.c&&(U.f=='all'||(U.f=='main')==r.main)),SB=R.filter(r=>r.main),L=U.k=='center'?C:SB;
  const groups=[...new Set(R.filter(r=>U.k=='center'?r.c:r.main).map(r=>r.gid))];

@@ -18,7 +18,14 @@ function ptPrune(){PT_PRUNE=0;try{const el=document.getElementById('ptspr');if(!
 //  can exhaust memory on iOS when a screen shows many members (the tab then crashes: "A problem repeatedly occurred").
 //  On WebKit each portrait is drawn ONCE into an SVG image (data URL) and every copy on screen is that image: the page
 //  stays tiny and the browser keeps a cached bitmap instead of thousands of SVG elements. Looks the same.
-const PT_WK=(()=>{try{const u=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(u);return ios||saf||/[?&]ptimg=1/.test(location.search)}catch(e){return false}})();
+// Android: on some phones the GPU cannot draw a screen full of live SVG portraits (whole rows of cards turn into noise).
+//  Same image pipeline, but the live SVG is never put on screen: a plain placeholder is shown until the PNG is ready, and
+//  the PNG is drawn by a software canvas (willReadFrequently), so the GPU only ever receives finished bitmaps.
+const PT_AND=(()=>{try{return/Android/i.test(navigator.userAgent||'')||(/Linux/i.test(navigator.platform||'')&&navigator.maxTouchPoints>0)||/[?&]ptand=1/.test(location.search)}catch(e){return false}})();
+// the first two pictures of a screen update are shown at once (an editor preview must not blink); only crowds wait
+let PT_BURST=0;
+const ptHold=(url,box,tint)=>{if(!PT_AND)return{url};if(!PT_BURST)setTimeout(()=>{PT_BURST=0},0);if(PT_BURST++<2)return{url};return{src:url,url:URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box[2]} ${box[3]}">${tint?`<rect width="${box[2]}" height="${box[3]}" fill="#fbe6f0"/>`:''}</svg>`],{type:'image/svg+xml'}))}};
+const PT_WK=(()=>{try{const u=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(u);return ios||saf||PT_AND||/[?&]ptimg=1/.test(location.search)}catch(e){return false}})();
 // PT_RAW: draw plain SVG (for pictures that are themselves turned into an image file: an SVG shown as an image cannot load
 // the blob images used on WebKit, so its figures would be missing)
 let PT_RAW=0;
@@ -42,12 +49,14 @@ window.addEventListener('error',e=>{const t=e.target;if(!t||!t.tagName||!/^image
 // member's profile costume changes — could exhaust the tab's memory and close the page)
 const PT_Q=[];let PT_QN=0;
 function ptPng(y,vb){PT_Q.push([y,vb]);ptPngNext()}
-function ptPngNext(){while(PT_QN<2&&PT_Q.length){const [y,vb]=PT_Q.shift();PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;PT_QN--;setTimeout(ptPngNext,30)};setTimeout(fin,4000);ptPng1(y,vb,fin)}}
-function ptPng1(y,vb,fin){try{const im=new Image();im.onerror=fin;im.onload=()=>{try{const sc=3,c=document.createElement('canvas');c.width=Math.round(vb[2]*sc);c.height=Math.round(vb[3]*sc);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
- c.toBlob(b=>{fin();if(!b)return;if(y.dead)return;const png=URL.createObjectURL(b),old=y.url;y.u=y.u.replace(old,png);y.url=png;PT_REPL.set(old,png);document.querySelectorAll('image[href="'+old+'"]').forEach(e=>e.setAttribute('href',png));setTimeout(()=>{try{URL.revokeObjectURL(old)}catch(e){}},3000)},'image/png')}catch(e){fin()}};im.src=y.url}catch(e){fin()}}
+function ptPngNext(){while(PT_QN<(PT_AND?3:2)&&PT_Q.length){const [y,vb]=PT_Q.shift();PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;PT_QN--;setTimeout(ptPngNext,PT_AND?0:30)};setTimeout(fin,4000);ptPng1(y,vb,fin)}}
+// every copy on screen (and stored html, through PT_REPL) switches to the finished picture
+function ptShow(y,url){if(!url||y.dead||y.url==url)return;const old=y.url;y.u=y.u.replace(old,url);y.url=url;PT_REPL.set(old,url);document.querySelectorAll('image[href="'+old+'"]').forEach(e=>e.setAttribute('href',url));setTimeout(()=>{try{URL.revokeObjectURL(old)}catch(e){}},3000)}
+function ptPng1(y,vb,fin){try{const im=new Image();im.onerror=()=>{fin();ptShow(y,y.src)};im.onload=()=>{try{const sc=3,c=document.createElement('canvas');c.width=Math.round(vb[2]*sc);c.height=Math.round(vb[3]*sc);const x=c.getContext('2d',{willReadFrequently:PT_AND});x.drawImage(im,0,0,c.width,c.height);
+ c.toBlob(b=>{fin();if(!b)return ptShow(y,y.src);if(y.dead)return;const src=y.src;ptShow(y,URL.createObjectURL(b));if(src)setTimeout(()=>{try{URL.revokeObjectURL(src)}catch(e){}},3000)},'image/png')}catch(e){fin();ptShow(y,y.src)}};im.src=y.src||y.url}catch(e){fin()}}
 if(PT_WK){const f0=ptUse;ptUse=function(k,t){if(PT_RAW)return f0.apply(this,arguments);let y=PT_IMG.get(k);if(y){PT_IMG.delete(k);PT_IMG.set(k,y)}if(!y){try{ptEvictSoon();const body=t.split('§').join('pi_'),mm=body.match(/^<svg([^>]*)>/);if(!mm)return f0.apply(this,arguments);
    const at=mm[1].replace(/\s(width|height)="[^"]*"/g,''),vbm=at.match(/viewBox="([^"]+)"/),vb=(vbm?vbm[1]:'0 0 100 120').split(/\s+/).map(Number),doc=body.replace(/^<svg([^>]*)>/,(x,a)=>`<svg${/xmlns=/.test(a)?a:a+' xmlns="http://www.w3.org/2000/svg"'}>`);
-   const url=URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'}));y={at:mm[1],url,u:`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`};PT_IMG.set(k,y);ptPng(y,vb)}catch(e){return f0.apply(this,arguments)}}
+   const H=ptHold(URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'})),vb,1),url=H.url;y={at:mm[1],...H,u:`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`};PT_IMG.set(k,y);ptPng(y,vb)}catch(e){return f0.apply(this,arguments)}}
   return`<svg${y.at}>${y.u}</svg>`}}
 // WebKit (iPhone / iPad / Safari): lighter rendering — the html element gets the class "wk" (see theme.css)
 try{if(PT_WK)document.documentElement.classList.add('wk')}catch(e){}
@@ -58,5 +67,11 @@ if(PT_WK){const VB=[-25,-35,150,270];const hsh=t=>{let h=2166136261;for(let i=0;
  const f0=fig;fig=function(m,l){if(PT_RAW)return f0.apply(this,arguments);let k;try{k=hsh(JSON.stringify([m&&m.id,m&&m.hue,m?ap(m):0,l||0]))}catch(e){return f0.apply(this,arguments)}let y=FIG_IMG.get(k);if(y){FIG_IMG.delete(k);FIG_IMG.set(k,y);return y.u}const frag=f0.apply(this,arguments);try{if(typeof frag!='string'||frag.length<400)return frag;
   if(!y){ptEvictSoon()
    const doc=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${VB.join(' ')}" width="${VB[2]}" height="${VB[3]}">${frag}</svg>`;
-   const url=URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'}));y={url,u:`<image href="${url}" x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" preserveAspectRatio="xMidYMid meet"/>`};FIG_IMG.set(k,y);ptPng(y,[0,0,VB[2]*2/3,VB[3]*2/3])}
+   const H=ptHold(URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'})),VB),url=H.url;y={...H,u:`<image href="${url}" x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" preserveAspectRatio="xMidYMid meet"/>`};FIG_IMG.set(k,y);ptPng(y,PT_AND?VB:[0,0,VB[2]*2/3,VB[3]*2/3])}
   return y.u}catch(e){return frag}}}
+// a close-up of a figure (box = [x,y,w,h] in figure units) as svg content: on phones one sharp bitmap of just that area
+function figCrop(m,l,box,px=640){if(!PT_WK||PT_RAW)return fig(m,l);let k;try{k='crop'+box.join('_')+'|'+px+'|'+JSON.stringify([m.id,m.hue,ap(m),l])}catch(e){return fig(m,l)}
+ let y=FIG_IMG.get(k);if(y){FIG_IMG.delete(k);FIG_IMG.set(k,y);return y.u}
+ ptEvictSoon();let frag;PT_RAW++;try{frag=fig(m,l)}finally{PT_RAW--}const[x,yy,w,h]=box,q=px/w;
+ const H=ptHold(URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${box.join(' ')}" width="${w}" height="${h}">${frag}</svg>`],{type:'image/svg+xml'})),box);
+ y={...H,u:`<image href="${H.url}" x="${x}" y="${yy}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`};FIG_IMG.set(k,y);ptPng(y,[0,0,w*q/3,h*q/3]);return y.u}

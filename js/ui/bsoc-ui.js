@@ -35,7 +35,7 @@ const bsDate=(d,hr)=>{let s='';try{s=jd(d)}catch(e){s='Day '+d}const n=S.day-d;c
 // ---- artwork -------------------------------------------------------------------------------------------------------------------------
 let BS_UID=0;
 function bsPic(m,o={}){const c=BS_BG[o.bg]||BS_BG.daily,u='bsg'+(++BS_UID),deco=o.bg=='perf'||o.bg=='live'||o.bg=='theater'?`<g opacity=".55">${[18,40,62,84].map((x,i)=>`<path d="M${x} -6L${x-14+i*3} 110L${x+14-i*3} 110Z" fill="#fff" opacity="${.12+i%2*.08}"/>`).join('')}</g>`:o.bg=='practice'?`<g stroke="#fff" stroke-width=".6" opacity=".6">${[10,30,50,70,90].map(x=>`<path d="M${x} 0V110"/>`).join('')}</g>`:`<g fill="#fff" opacity=".5">${[[14,16,5],[82,22,7],[70,70,4],[22,80,6],[50,8,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
- let f='';try{f=fig(m,{pose:o.pose||0,ex:o.ex==null?2:o.ex,of:(ap(m)||{}).of})}catch(e){f=''}
+ let f='';try{f=figCrop(m,{pose:o.pose||0,ex:o.ex==null?2:o.ex,of:(ap(m)||{}).of},[-10,-14,120,170],720)}catch(e){f=''}
  return`<svg viewBox="${o.vb||'8 -2 84 100'}" class="bspic" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="-20" y="-20" width="140" height="240" fill="url(#${u})"/>${deco}${f}</svg>`}
 const bsAv=(m,s=40)=>`<span class="bsav" style="width:${s}px;height:${s}px" onclick="event.stopPropagation();bsGo('profile',${m.id})">${ptc(m,s)}</span>`;
 // ---- fan comments (generated on view from the post's seed; counts are the stored stats) ------------------------------------------
