@@ -777,7 +777,7 @@ Group & Team now has two separate features (`js/ui/org.js`, `js/ui/org2.js`):
 - No Fan Club, membership or subscription features.
 
 ## Music libraries, fan tastes & Song Preference (`js/ui/music-lib.js`, `js/ui/music2.js`)
-- **Libraries**: 120 Genres, 120 Concepts and 114 Lyrics themes, each with a family and a short description. They extend the existing `GENRES`, `CONCEPTS` and `LY_THEMES` tables, so every older song keeps its values. A song has one Genre, one Concept and one Lyrics theme. **Lyrics have no Mood**; the old `lyM` field is removed.
+- **Libraries**: 133 Genres, 133 Concepts and 127 Lyrics themes, each with a family and a short description (`music-lib.js`; `music-lib2.js` adds 13 of each for theater-stage songs). They extend the existing `GENRES`, `CONCEPTS` and `LY_THEMES` tables, so every older song keeps its values. A song has one Genre, one Concept and one Lyrics theme. **Lyrics have no Mood**; the old `lyM` field is removed.
 - **Picker**: every Genre, Concept or Lyrics select opens a searchable library with family filters and a description under each option. The chosen option's description stays visible under the select. Theater song forms have the same three fields.
 - **Fan tastes**: each fan cohort stores a value per Genre, Concept and Lyrics family plus a few favourite options (`segment.mt`). New fans get their own profile. Tastes drift a little every month from the songs the group released or performed, the fan's engagement and her Kami Oshi. There is no market trend system.
 - **Song Preference** (0–100, separate from popularity and sales):
