@@ -121,7 +121,7 @@ fbMerge=function(coarse){const fb=S.fb,M=new Map(),wavg=(t,s,f,N)=>{if(Number.is
 if(typeof gsFans=='function')gsFans=function(gid){return fdGroupFans(gid)};
 // ---- monthly: other supporters follow exposure; nobody keeps a second Kami Oshi ----------------------------------------------------------
 function fdMonthlyU(){const fb=S.fb,act=fdAct(),last=(S.singles||[]).slice(-3).map(x=>new Set((S.songs[x.mainId]&&S.songs[x.mainId].slots||[]).filter(Boolean)));
- fb.segs.forEach(s=>{if(s.n<2)return;const g=fdGrpOf(s.k),dorm=s.ft=='dormant';act.forEach(m=>{if(m.id==s.k||fdGrpOf(m.id)!=g)return;const cur=s.u[m.id]||0,free=s.n-(s.o[m.id]||0)-cur,e=(fb.exp[m.id]||0),seen=!last.length||last.some(x=>x.has(m.id));
+ fb.segs.forEach(s=>{if(s.n<2)return;const g=fdGrpOf(s.k),dorm=s.ft=='dormant';act.forEach(m=>{if(m.id==s.k||fdGrpOf(m.id)!=g)return;const cur=s.u[m.id]||0,free=s.n-(s.o[m.id]||0)-cur,e=(fb.exp[m.id]||0),seen=!last.length||last.some(x=>x.has(m.id))||(typeof blSeen=='function'&&blSeen(m));
   const add=dorm?0:fbRound(free*Math.min(.03,.003*(m.pop/40)*(1+e*.3))),drop=fbRound(cur*(seen?.01:.035)*(dorm?2:1));const d=add-drop;if(d)s.u[m.id]=Math.max(0,cur+d)})})}
 {const f=fbMonthly;fbMonthly=function(){const r=f.apply(this,arguments);try{fdMonthlyU();fdFixAll();fdWrite();fdTrend()}catch(e){console.error(e)}return r}}
 if(typeof fxMonthly=='function'){const f=fxMonthly;fxMonthly=function(){const r=f.apply(this,arguments);try{fdFixAll();fdWrite()}catch(e){console.error(e)}return r}}

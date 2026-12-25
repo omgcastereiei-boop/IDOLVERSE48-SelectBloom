@@ -19332,7 +19332,7 @@ fbMerge=function(coarse){const fb=S.fb,M=new Map(),wavg=(t,s,f,N)=>{if(Number.is
 if(typeof gsFans=='function')gsFans=function(gid){return fdGroupFans(gid)};
 // ---- monthly: other supporters follow exposure; nobody keeps a second Kami Oshi ----------------------------------------------------------
 function fdMonthlyU(){const fb=S.fb,act=fdAct(),last=(S.singles||[]).slice(-3).map(x=>new Set((S.songs[x.mainId]&&S.songs[x.mainId].slots||[]).filter(Boolean)));
- fb.segs.forEach(s=>{if(s.n<2)return;const g=fdGrpOf(s.k),dorm=s.ft=='dormant';act.forEach(m=>{if(m.id==s.k||fdGrpOf(m.id)!=g)return;const cur=s.u[m.id]||0,free=s.n-(s.o[m.id]||0)-cur,e=(fb.exp[m.id]||0),seen=!last.length||last.some(x=>x.has(m.id));
+ fb.segs.forEach(s=>{if(s.n<2)return;const g=fdGrpOf(s.k),dorm=s.ft=='dormant';act.forEach(m=>{if(m.id==s.k||fdGrpOf(m.id)!=g)return;const cur=s.u[m.id]||0,free=s.n-(s.o[m.id]||0)-cur,e=(fb.exp[m.id]||0),seen=!last.length||last.some(x=>x.has(m.id))||(typeof blSeen=='function'&&blSeen(m));
   const add=dorm?0:fbRound(free*Math.min(.03,.003*(m.pop/40)*(1+e*.3))),drop=fbRound(cur*(seen?.01:.035)*(dorm?2:1));const d=add-drop;if(d)s.u[m.id]=Math.max(0,cur+d)})})}
 {const f=fbMonthly;fbMonthly=function(){const r=f.apply(this,arguments);try{fdMonthlyU();fdFixAll();fdWrite();fdTrend()}catch(e){console.error(e)}return r}}
 if(typeof fxMonthly=='function'){const f=fxMonthly;fxMonthly=function(){const r=f.apply(this,arguments);try{fdFixAll();fdWrite()}catch(e){console.error(e)}return r}}
@@ -25481,6 +25481,25 @@ function blGive(m,n,o){o=o||{};const fb=S.fb;n=Math.round(n);if(!m||!(n>0))retur
  try{if(fb){const N=fb.segs.filter(z=>!before.has(z));N.forEach(z=>{z.k=m.id;if(z.o)delete z.o[m.id];if(z.u)delete z.u[m.id];got+=z.n});
   if(o.reg>0)N.forEach(z=>{if(z.ft!='casual')return;const c=Math.round(z.n*o.reg);if(c>0){const t=fbSplit(z,c);t.ft='oshi';t.k=m.id;t.loy=Math.max(t.loy||0,55)}});
   if(typeof fdFixAll=='function'){fdFixAll();fdWrite()}}}catch(e){console.error(e)}return got}
+// ---- fans of a member who debuted: she is on TV and on stage with the project group for two years ----
+// not in the group's singles, but not out of sight either (used by the monthly fan rules): while away and 180 days after
+const blSeen=m=>!!(m&&(m.bproj||(m.blRet!=null&&S.day-m.blRet<=180)));
+{const f=fbCtx;fbCtx=function(){const c=f.apply(this,arguments),g=c.seen;c.seen=id=>g(id)||blSeen(get(id));return c}}
+// new fans who come from the project group: they know her, hardly anyone else of the company yet
+function blFansPG(m,n,o){const fb=S.fb,had=new Set(fb&&fb.segs||[]),got=blGive(m,n,o);if(fb&&got){fb.segs.forEach(z=>{if(had.has(z)||z.k!=m.id)return;['o','u'].forEach(k=>{for(const j in z[k]||{})z[k][j]=Math.floor(z[k][j]*.2)})});fdFixAll();fdWrite()}return got}
+// every 30 days away: the project group's own activities bring her fans
+function blAwayFans(){S.members.forEach(m=>{const b=m.bproj;if(!b||b.npc||S.day>=b.until||S.day<=b.from||(S.day-b.from)%30)return;blFansPG(m,1500+Math.max(60000,blFanBase())*.006,{ww:.4,reg:.25,org:`${b.name} · TV`})})}
+// back in the group: she is better known than the members who stayed. First the group's own fans who followed the project group
+// start to support her, then new fans come, until she is clearly above the most supported member (the Center a little more).
+function blHome(m,PG,n0){const x=PG.members.find(z=>z.mid==m.id)||{},fac=x.pos=='Center'?1.4:1.25,org=`${PG.name} · TV`,o={ww:.4,reg:.3,org};let got=n0>0?blFansPG(m,n0,o):0;const lim=Math.round(Math.max(60000,blFanBase())*.9)+100000;
+ for(let i=0;i<4;i++){const M=fdSup(),g=fdGrpOf(m.id),top=Math.max(0,...fdAct().filter(z=>z!==m&&!z.bproj&&fdGrpOf(z.id)==g).map(z=>M[z.id].t)),need=Math.round(top*fac)-M[m.id].t;if(need<=0)break;
+  if(!i){const L=S.fb.segs.filter(z=>z.k!=m.id&&z.ft!='dormant'&&fdSegHas(z,g)),free=z=>Math.max(0,z.n-(z.o[m.id]||0)-(z.u[m.id]||0)),T=L.reduce((a,z)=>a+free(z),0),c=Math.min(need*.6,T*.5);
+   if(c>0){L.forEach(z=>{const k=Math.floor(c*free(z)/T);if(k>0)z.u[m.id]=(z.u[m.id]||0)+k});fdFixAll();fdWrite();continue}}
+  const n=Math.min(need,lim-got);if(n<=0)break;const k=blFansPG(m,n,o);if(!k)break;got+=k}
+ return got}
+// saves from before this rule: members who are already back get it once
+function blHomeOld(){const L=[];Object.values(blS().seasons).forEach(Z=>{const PG=Z.pg;if(!PG||PG.ended==null||PG.fx)return;PG.fx=1;PG.members.forEach(x=>{if(x.mid==null)return;const m=get(x.mid);if(!m||m.status=='graduated'||m.bproj||x.ret!='group')return;const f0=m.fans;blHome(m,PG,0);if(m.fans>f0){m.blRet=S.day;L.push([m.name,f0,m.fans])}})});
+ if(L.length)blN(`<li>🌸 ${BL_T('Fans of members back from a BLOOM project group were corrected','ปรับจำนวนแฟนคลับของเมมเบอร์ที่กลับจากวงโปรเจกต์ BLOOM แล้ว')}: ${L.map(([n,a,b])=>`<b>${esc(n)}</b> ${a.toLocaleString()} → ${b.toLocaleString()}`).join(' · ')}</li>`)}
 function blFinish(Z){const E=Z.eps[13],D=blDates(Z.y),B=blS();Z.st='done';Z.end=S.day;const F=Math.max(60000,blFanBase());
  Z.cs.filter(c=>c.mid!=null).forEach(c=>{const m=get(c.mid);if(!m)return;const fr=c.fin||c.outRk||BL_N,w=Math.pow((BL_N+1-fr)/BL_N,2),tgt=Math.round(Math.max(6000,F*.22*w+c.sf*.6)+(c.debut?F*.06:0));
   c.fanGain=blGive(m,tgt,{ww:.45,org:`${Z.name} · TV`});c.fanRk=fr;try{gainPop(m,Math.round(2+10*w)+(c.debut?4:0))}catch(e){}
@@ -25498,20 +25517,21 @@ function blFinish(Z){const E=Z.eps[13],D=blDates(Z.y),B=blS();Z.st='done';Z.end=
 function blAway(m,b){m.bproj=b;try{const w=wlOf(m);if(!w.leave||w.leave.type!='bloom')w.leave={type:'bloom',causes:[],start:S.day,ret:b.until};else w.leave.ret=b.until;try{wlStrip()}catch(e){}}catch(e){console.error(e)}}
 try{if(typeof WLT!='undefined')WLT.bloom='BLOOM Project Group'}catch(e){}
 // contract end: members return to their original groups (original-contract rules A / B / C)
-function blReturn(PG){if(!PG.ext)return blReturnOld(PG);PG.ended=S.day;const F=Math.max(60000,blFanBase());
+function blReturn(PG){PG.fx=1;if(!PG.ext)return blReturnOld(PG);PG.ended=S.day;const F=Math.max(60000,blFanBase());
  PG.members.forEach(x=>{if(x.mid==null)return;const m=get(x.mid);if(!m||!m.bproj)return;
   try{const w=wlOf(m);if(w.leave&&w.leave.type=='bloom')wlLeaveEnd(m)}catch(e){console.error(e)}
   const c=m.ct;if(c&&c.bl){if(c.end<=S.day+1){c.end=S.day+90;c.talk=null;x.case=c.bl.ext?'B':'C'}else x.case='A';delete c.bl}
   // back from two years with a hit group: many new Casual, Worldwide and Regular fans
-  x.fans=blGive(m,Math.round(F*.22+60000),{ww:.4,reg:.3,org:`${PG.name} · TV`});try{gainPop(m,12)}catch(e){}
-  hev(m,{t:'bloom_ret',txt:`Returned from ${PG.name}`});delete m.bproj;x.ret='group'});
+  delete m.bproj;m.blRet=S.day;x.fans=blHome(m,PG,Math.round(F*.18+40000));try{gainPop(m,12)}catch(e){}
+  hev(m,{t:'bloom_ret',txt:`Returned from ${PG.name}`});x.ret='group'});
  blN(`<li>🌸 <b>${PG.name}</b> — ${BL_T('the two-year project contract has ended. Your member returns to her group with many new fans.','สัญญาโปรเจกต์สองปีสิ้นสุดแล้ว เมมเบอร์ของคุณกลับสู่วงพร้อมแฟนคลับใหม่จำนวนมาก')}</li>`)}
 // older seasons (Project Group created as a company group)
 function blReturnOld(PG){const g=grp(PG.gid);PG.ended=S.day;PG.members.forEach(x=>{const m=get(x.mid);if(!m||!m.bproj)return;const b=m.bproj;
   if(b.npc){try{m.dep={kind:'bloom',day:S.day,txt:`Returned to ${x.co}`};ctLeave(m)}catch(e){console.error(e)}x.ret='agency';return}
   const tr=toast;toast=()=>{};try{const og=grp(b.og);if(og){transferGroup(m.id,og.id);const t=(og.teams||[]).find(t=>t.id==b.ot);if(t&&b.ost!='trainee')(typeof joinTeam=='function'?joinTeam(m,t):moveTeam(m.id,t.id))}}catch(e){console.error(e)}finally{toast=tr}
   const c=m.ct;if(c&&c.bl){if(c.end<=S.day+1){c.end=S.day+90;c.talk=null;x.case=c.bl.ext?'B':'C'}else x.case='A';delete c.bl}
-  hev(m,{t:'bloom_ret',txt:`Returned from ${PG.name}`});delete m.bproj;x.ret='group'});
+  delete m.bproj;m.blRet=S.day;try{x.fans=blHome(m,PG,Math.round(Math.max(60000,blFanBase())*.18+40000));gainPop(m,12)}catch(e){console.error(e)}
+  hev(m,{t:'bloom_ret',txt:`Returned from ${PG.name}`});x.ret='group'});
  if(g){g.active=false;g.ended=S.day}blN(`<li>🌸 <b>${PG.name}</b> — ${BL_T('the two-year project contract has ended. Members return to their original groups.','สัญญาโปรเจกต์สองปีสิ้นสุดแล้ว เมมเบอร์กลับสู่วงเดิม')}</li>`)}
 // during the project contract no renewal talk happens; the original contract waits
 {const f=ctTick;ctTick=function(){const H=[];try{S.members.forEach(m=>{if(m.bproj&&m.ct){H.push([m,m.ct.end]);m.ct.end=S.day+100000}})}catch(e){}try{return f.apply(this,arguments)}finally{H.forEach(([m,e])=>{if(m.ct)m.ct.end=e})}}}
@@ -25522,7 +25542,8 @@ function blDaily(){if(!S||!S.members)return;const B=blS(),Y=blYear(),D=blDates(Y
  if(Z&&Z.st=='apply'&&S.day<=D.a1&&dowOf(S.day)==1)blApplyRoll(Z,false);
  if(Z&&Z.st=='apply'&&S.day>=D.apr)blStart(Z);
  if(Z&&Z.st=='air')D.eps.forEach((d,i)=>{if(S.day>=d&&Z.ep<i+1&&Z.ep==i)blProcess(Z,i+1)});
- Object.values(B.seasons).forEach(Z=>{const PG=Z.pg;if(PG&&!PG.ended&&S.day>=PG.until)blReturn(PG)})}
+ Object.values(B.seasons).forEach(Z=>{const PG=Z.pg;if(PG&&!PG.ended&&S.day>=PG.until)blReturn(PG)});
+ try{blAwayFans();blHomeOld()}catch(e){console.error('bloom fans',e)}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{blDaily()}catch(e){console.error('bloom',e)}return r}}
 // ---- availability: company contestants are busy from April 1 until EP.13 -----------------------------------------------------
 function blBusyWin(mid){const B=S&&S.bloom;if(!B)return null;for(const y in B.seasons){const Z=B.seasons[y];if(Z.st=='done')continue;const D=blDates(+y);if(Z.st=='apply'){const a=Z.apps[mid];if(a&&a.st=='approved')return[D.apr,D.end,Z]}else if(Z.cs.some(c=>c.mid==mid))return[D.apr,D.end,Z]}return null}
