@@ -49,7 +49,11 @@ window.addEventListener('error',e=>{const t=e.target;if(!t||!t.tagName||!/^image
 // member's profile costume changes — could exhaust the tab's memory and close the page)
 const PT_Q=[];let PT_QN=0;
 function ptPng(y,vb){PT_Q.push([y,vb]);ptPngNext()}
-function ptPngNext(){while(PT_QN<(PT_AND?3:2)&&PT_Q.length){const [y,vb]=PT_Q.shift();PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;PT_QN--;setTimeout(ptPngNext,PT_AND?0:30)};setTimeout(fin,4000);ptPng1(y,vb,fin)}}
+// pictures the player is looking at are converted first (long pickers and a page opened right after another one queue hundreds)
+let PT_VS=null,PT_VT=0;
+function ptQTake(){try{if(PT_Q.length>4){const t=performance.now();if(!PT_VS||t-PT_VT>250){PT_VT=t;PT_VS=new Set();const H=innerHeight;document.querySelectorAll('image').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.bottom>-60&&r.top<H+60)PT_VS.add(e.getAttribute('href'))})}
+ const i=PT_Q.findIndex(q=>PT_VS.has(q[0].url));if(i>0)return PT_Q.splice(i,1)[0]}}catch(e){}return PT_Q.shift()}
+function ptPngNext(){while(PT_QN<(PT_AND?3:2)&&PT_Q.length){const [y,vb]=ptQTake();PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;PT_QN--;setTimeout(ptPngNext,PT_AND?0:30)};setTimeout(fin,4000);ptPng1(y,vb,fin)}}
 // every copy on screen (and stored html, through PT_REPL) switches to the finished picture
 function ptShow(y,url){if(!url||y.dead||y.url==url)return;const old=y.url;y.u=y.u.replace(old,url);y.url=url;PT_REPL.set(old,url);document.querySelectorAll('image[href="'+old+'"]').forEach(e=>e.setAttribute('href',url));setTimeout(()=>{try{URL.revokeObjectURL(old)}catch(e){}},3000)}
 function ptPng1(y,vb,fin){try{const im=new Image();im.onerror=()=>{fin();ptShow(y,y.src)};im.onload=()=>{try{const sc=3,c=document.createElement('canvas');c.width=Math.round(vb[2]*sc);c.height=Math.round(vb[3]*sc);const x=c.getContext('2d',{willReadFrequently:PT_AND});x.drawImage(im,0,0,c.width,c.height);
