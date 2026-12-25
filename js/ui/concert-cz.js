@@ -37,11 +37,11 @@ function ccCzFill(C,set,idx,mid,depth){const it=set&&set.items[idx];if(!it||it.k
 function ccDzOpen(iid){ui.ccdz={iid,ty:'single',g:'all',q:''};ui.mod={t:'html',h:ccDzHtml()};render()}
 function ccDzHtml(){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid);if(!r)return'';const m=get(ccPerf(r.it)[0])||S.members[0],a=ap(m),z=r.it.cz||{};
  const CM=typeof tf7CzMap=='function'?tf7CzMap():null,inf=d=>CM?tf7CzInfo(d,CM):{r:2,g:0,hd:''},q=(P.q||'').toLowerCase();
- const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))&&(!q||String(d.name).toLowerCase().includes(q))});
+ const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(d.sg||((P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))))&&(!q||String(d.name).toLowerCase().includes(q))});
  const chip=(k,v,n)=>`<button class="b s ${String(P[k])==String(v)?'p':''}" onclick="ui.ccdz.${k}='${v}';ui.mod.h=ccDzHtml();render()">${esc(n)}</button>`;
  return`<h2 class="ht">👗 Design · ${esc(r.it.title)}</h2><div class="row cctabs">${chip('ty','single','Single')}${chip('ty','stage','Stage')}${chip('ty','other','Other')}${chip('ty','all','All')}</div>${S.groups.length>1?`<div class="row">${chip('g','all','All groups')}${S.groups.map(g=>chip('g',g.id,g.name)).join('')}</div>`:''}
  <input class="ccpkq" placeholder="Search costume name" value="${esc(P.q||'')}" onchange="ui.ccdz.q=this.value;ui.mod.h=ccDzHtml();render()">
- <div class="czps ccdz3">${L.map(d=>`<button class="czpsi ${z.mode=='one'&&z.d==d.id?'on':''}" onclick="ccDzPick('${d.id}')"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:d.p})}</svg><b>${esc(d.name)}</b><small class="st">${esc(inf(d).hd||'')}</small></button>`).join('')||'<p class="st">No design in this category.</p>'}</div>`}
+ ${csFold('dz',{keep:d=>L.includes(d),wear:1,cls:'czps ccdz3',card:(d,e,i,g)=>`<button class="czpsi ${z.mode=='one'&&z.d==d.id?'on':''}" onclick="ccDzPick('${d.id}')">${csImg(d.p,64,m)}<b>${esc(d.name)}</b><small class="st">${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small></button>`})}`}
 function ccDzPick(did){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid);if(!ccEdit(C)||!r)return;r.it.cz={mode:'one',d:did};ui.mod=null;toast(`Design: ${(czD(did)||{}).name||''}`);render()}
 {const f=ccCzHtml;ccCzHtml=function(C,s,it,i){let h=f.apply(this,arguments);try{const z=it.cz||{};
   // the design dropdown becomes a picture picker
@@ -79,18 +79,18 @@ try{const ev=SECS.find(s=>s.v.some(x=>x[0]=='concert'));if(ev){ev.hid=[...(ev.hi
 // ---- 4. dressing page: choose from the Costume Library with pictures (Single / Stage / Other, by group) -----------------------
 function ccDrLibOpen(){if(!ui.czE)return;ui.ccdl={ty:'single',g:'all',q:''};ui.mod={t:'html',h:ccDrLibHtml()};render()}
 function ccDrLibHtml(){const X=ccDrCtx(),P=ui.ccdl;if(!X||!P)return'';const m=get(X.D.mid),a=ap(m),CM=typeof tf7CzMap=='function'?tf7CzMap():null,inf=d=>CM?tf7CzInfo(d,CM):{r:2,g:0,hd:''},q=(P.q||'').toLowerCase();
- const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))&&(!q||String(d.name).toLowerCase().includes(q))});
+ const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(d.sg||((P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))))&&(!q||String(d.name).toLowerCase().includes(q))});
  const chip=(k,v,n)=>`<button class="b s ${String(P[k])==String(v)?'p':''}" onclick="ui.ccdl.${k}='${v}';ui.mod.h=ccDrLibHtml();render()">${esc(n)}</button>`;
  return`<h2 class="ht">🖼 Costume Library · ${esc(m.name)}</h2><p class="st">Tap a design: ${esc(m.name)} wears it in the Costume Designer. Edit it if you like, then press Save.</p><div class="row cctabs">${chip('ty','single','Single')}${chip('ty','stage','Stage')}${chip('ty','other','Other')}${chip('ty','all','All')}</div>${S.groups.length>1?`<div class="row">${chip('g','all','All groups')}${S.groups.map(g=>chip('g',g.id,g.name)).join('')}</div>`:''}
  <input class="ccpkq" placeholder="Search costume name" value="${esc(P.q||'')}" onchange="ui.ccdl.q=this.value;ui.mod.h=ccDrLibHtml();render()">
- <div class="czps ccdz3">${L.map(d=>`<button class="czpsi" onclick="ccDrLibPick('${d.id}')"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:d.p})}</svg><b>${esc(d.name)}</b><small class="st">${esc(inf(d).hd||'')}</small></button>`).join('')||'<p class="st">No design in this category.</p>'}</div>`}
+ ${csFold('dl',{keep:d=>L.includes(d),wear:1,cls:'czps ccdz3',card:(d,e,i,g)=>`<button class="czpsi " onclick="ccDrLibPick('${d.id}')">${csImg(d.p,64,m)}<b>${esc(d.name)}</b><small class="st">${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small></button>`})}`}
 function ccDrLibPick(did){ui.mod=null;ui.ccdl=null;ccDrLib(did);toast('Design applied — press 💾 Save costume to keep it.')}
 // ---- 5. "Costume from library" on the song card: pictures by group, then Single / Stage / Other ---------------------------------
 function ccLibOpen(iid){const C=ccCur(),gi=C?S.groups.findIndex(g=>g.id==C.host):-1;ui.ccdz={iid,ty:'single',g:gi>=0?S.groups[gi].id:'all',q:'',lib:1};ui.mod={t:'html',h:ccDzHtml()};render()}
 {const f=ccDzHtml;ccDzHtml=function(){let h=f.apply(this,arguments);try{const P=ui.ccdz;if(!P||!P.lib)return h;
   // the group row first (วง), then the type row; the heading names the picker
   h=h.replace(/<h2 class="ht">👗 Design · /,'<h2 class="ht">🖼 Costume from library · ').replace(/(<div class="row cctabs">[\s\S]*?<\/div>)(<div class="row">[\s\S]*?<\/div>)/,'$2$1')
-   .replace('<div class="czps ccdz3">','<p class="st">The chosen costume is worn by every performer of this song. To dress members one by one, tap a member below the song.</p><div class="czps ccdz3">')}catch(e){console.error(e)}return h}}
+   .replace('<div class="csfold">','<p class="st">The chosen costume is worn by every performer of this song. To dress members one by one, tap a member below the song.</p><div class="csfold">')}catch(e){console.error(e)}return h}}
 {const f=ccCzHtml;ccCzHtml=function(C,s,it,i){let h=f.apply(this,arguments);try{if(ccEdit(C)){const b=`<button class="b s p" onclick="ccLibOpen('${it.id}')">🖼 Costume from library</button>`;
   h=h.includes(`onclick="ccCzRandom('${it.id}')"`)?h.replace(`<button class="b s" onclick="ccCzRandom('${it.id}')"`,`${b}<button class="b s" onclick="ccCzRandom('${it.id}')"`):h.replace(/(<div class="ccczb"><div class="row">)/,`$1${b}`)}}catch(e){console.error(e)}return h}}
 // a confirmed concert keeps its setlist editable (like the other setlist actions): the picture pickers and the dressing page too

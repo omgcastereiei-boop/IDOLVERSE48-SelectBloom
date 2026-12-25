@@ -2396,3 +2396,19 @@ img.ptth{pointer-events:none;user-select:none}
 .srxrow{flex-wrap:nowrap!important;align-items:center;gap:10px}
 .srxcen{display:flex;flex:none;gap:4px}.srxcp{display:flex;flex-direction:column;align-items:center;width:52px}.srxcp svg{border-radius:50%;width:48px;height:48px}.srxcp small{font-size:10px;line-height:1.3;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b07a10;font-weight:700}
 .srxinf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.srxinf b{overflow-wrap:anywhere}.srxinf small{opacity:.8}
+
+/* ---- Costume Library by song (js/ui/cz-songs.js) ---- */
+.csfold{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.csg{border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}.csg.on{border-color:var(--pk3)}
+.csh{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}.csh>.b{flex:0 0 auto;margin:0}
+.cshb{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.cshb img{flex:0 0 auto;width:26px;height:52px;object-fit:cover;object-position:50% 0;border-radius:8px;background:#f6effa}
+.cshb span{flex:1;min-width:0}.cshb b,.cshb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cshb b{font-size:13px}.cshb small{font-size:11px;color:var(--mut)}
+.cshb i{flex:0 0 auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px}.csg.on .cshb i{transform:rotate(-135deg);margin-bottom:-3px}
+.csb:not(:empty){padding:2px 8px 10px}
+.csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.csgrid .czcardb{width:auto;min-width:0}.csgrid .czcardb b{overflow-wrap:anywhere}
+.csfold .czpick{max-height:none;overflow:visible;margin-top:0}.csfold .czps img{width:auto;height:150px}
+.csbin{margin-top:10px}.csbin summary{cursor:pointer;color:var(--mut);font-size:12px;padding:6px 0}
+.cswg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin:10px 0}.cswg>div{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:12px;padding:4px;background:#fff;min-width:0}.cswg>.cen{border-color:var(--pk);background:var(--pk2)}
+.cswg b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cswg small{font-size:10px;color:var(--mut)}
+.cspk{display:flex;flex-direction:column;gap:8px}

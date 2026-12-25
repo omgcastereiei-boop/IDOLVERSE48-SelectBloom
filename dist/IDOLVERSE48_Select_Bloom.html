@@ -2486,6 +2486,22 @@ img.ptth{pointer-events:none;user-select:none}
 .srxcen{display:flex;flex:none;gap:4px}.srxcp{display:flex;flex-direction:column;align-items:center;width:52px}.srxcp svg{border-radius:50%;width:48px;height:48px}.srxcp small{font-size:10px;line-height:1.3;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b07a10;font-weight:700}
 .srxinf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.srxinf b{overflow-wrap:anywhere}.srxinf small{opacity:.8}
 
+/* ---- Costume Library by song (js/ui/cz-songs.js) ---- */
+.csfold{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.csg{border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}.csg.on{border-color:var(--pk3)}
+.csh{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}.csh>.b{flex:0 0 auto;margin:0}
+.cshb{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.cshb img{flex:0 0 auto;width:26px;height:52px;object-fit:cover;object-position:50% 0;border-radius:8px;background:#f6effa}
+.cshb span{flex:1;min-width:0}.cshb b,.cshb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cshb b{font-size:13px}.cshb small{font-size:11px;color:var(--mut)}
+.cshb i{flex:0 0 auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px}.csg.on .cshb i{transform:rotate(-135deg);margin-bottom:-3px}
+.csb:not(:empty){padding:2px 8px 10px}
+.csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.csgrid .czcardb{width:auto;min-width:0}.csgrid .czcardb b{overflow-wrap:anywhere}
+.csfold .czpick{max-height:none;overflow:visible;margin-top:0}.csfold .czps img{width:auto;height:150px}
+.csbin{margin-top:10px}.csbin summary{cursor:pointer;color:var(--mut);font-size:12px;padding:6px 0}
+.cswg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin:10px 0}.cswg>div{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:12px;padding:4px;background:#fff;min-width:0}.cswg>.cen{border-color:var(--pk);background:var(--pk2)}
+.cswg b{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cswg small{font-size:10px;color:var(--mut)}
+.cspk{display:flex;flex-direction:column;gap:8px}
+
 </style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
@@ -6845,7 +6861,7 @@ const czStyleName=s=>(CZ_STYLES.find(x=>x[0]==(s||''))||CZ_STYLES[0])[1];
 V.costume=function(){czLib();if(!ui.czE)czInit();const E=ui.czE,L=czLib().ds,d=czEditing(),songs=czSongs(),o=E.song&&S.songs[E.song];czSyncPlan();
  const model=czPrevMember();
  const lib=`<div class="c czlib"><div class="row"><b class="czt">Costume library</b><span class="st">衣装ライブラリ · ${L.length} design(s)</span><span style="flex:1"></span><select onchange="czNew(this.value);this.value=''"><option value="">+ New design…</option>${CZ_PRESETS.map(([n],i)=>`<option value="${i}">New from preset: ${n}</option>`).join('')}</select></div>
- <div class="czcards">${L.map(x=>{const U=czUsers(x.id);return`<button class="czcardb ${d&&x.id==d.id?'on':''}" onclick="czPick('${x.id}')">${czDesignThumb(x,model,64)}<b>${esc(x.name)}</b><small>${U.length?`${U.length} song(s)`:'not assigned'}</small></button>`}).join('')||`<div class="empty"><i>👗</i>The costume library is empty. Create your first design with “+ New design”.</div>`}</div></div>`;
+ ${L.length?csLibCards(d):`<div class="empty"><i>👗</i>The costume library is empty. Create your first design with “+ New design”.</div>`}</div>`;
  if(!d)return lib+czAssignPanel(o,songs,model);
  const cat=CZ_CATS.find(x=>x.k==E.cat)||CZ_CATS[0],P=czGetSlot(E.p,E.sel),U=czUsers(d.id);
  const head=`<div class="c czhead"><div class="row czdes"><input id="czname" value="${esc(d.name)}" maxlength="40" style="width:200px" aria-label="Design name"><button class="b s" onclick="czRename($('#czname').value)">Rename</button><button class="b s" onclick="czDup()">Duplicate</button><button class="b s" onclick="czDel()">Delete</button><select onchange="czPreset(this.value);this.value=''"><option value="">Start from a preset…</option>${CZ_PRESETS.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></div>
@@ -15303,13 +15319,15 @@ function plNoPop(){try{[['gs','k'],['ams','k'],['aa','attr'],['thaa','attr']].fo
 {const f=profHtml;profHtml=function(){return f.apply(this,arguments).replace(/ Popularity index \d+ is computed from fanbase and buzz\./,'')}}
 // ---- Costume Library picker: categories (group / team / single / theater), newest or oldest first, previews ----------------
 {const f=V.songcz;V.songcz=function(){return f.apply(this,arguments).replace(/<select onchange="if\(this\.value\)plCzLib\(this\.value\);this\.value=''"><option value="">Start from a library design…<\/option>[\s\S]*?<\/select>/,`<button class="b s" onclick="czPickOpen('pl')">📚 Library design…</button>`)}}
+// the library part, folded by song (js/ui/cz-songs.js)
+function csPickFold(m,list,c,tr){const I=new Set(list.map(e=>e.id));return csFold('pick',{keep:d=>I.has(d.id),wear:!!csTarget('pick'),cls:'czpick',card:(d,e,i,g)=>`<div class="czpki">${csImg(d.p,62,m)}<b>${esc(d.name)}</b><small>${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small><div class="row"><button class="b s p" onclick="czPickUse('lib','${d.id}',0)">${c.ctx=='th'?CS_T('This member','ให้คนนี้'):CS_T('Load into editor','ใช้ชุดนี้')}</button><button class="b s" onclick="czPickUse('lib','${d.id}',1)">${CS_T('All members','ให้ทุกคน')}</button></div></div>`})}
 function czPkSet(k,v){if(!ui.czpk)return;ui.czpk[k]=v;ui.mod.h=czPickHtml();render()}
 czPickHtml=function(){const c=ui.czpk;if(!c)return'';const X=c.ctx=='th'?thCzCtx():null,m=X?get(X.c.mid):get(ui.scz&&ui.scz.mid);if(!m)return'';const{L,T}=czPickList(),tr=X&&X.tr;
  c.ty=c.ty||'all';c.grp=c.grp??'all';c.team=c.team||'all';c.so=c.so||'new';
  const C=tf7CzMap(),ord=new Map(czLib().ds.map((d,i)=>[d.id,i])),info=e=>{if(e.k!='lib')return{r:1,g:0,hd:''};const d=czD(e.id);return d?tf7CzInfo(d,C):{r:2,g:0,hd:''}},GL=S.groups||[];
  const base=(c.src=='th'?T:L).map(e=>({...e,f:info(e),cr:e.k=='lib'?((czD(e.id)||{}).created|0):0,ix:e.k=='lib'?ord.get(e.id)|0:0}));
  const teams=[...new Set(base.filter(e=>e.f.r==1&&e.f.hd).map(e=>e.f.hd))],q=(c.q||'').toLowerCase();
- const list=base.filter(e=>(!q||(e.name+' '+e.assoc).toLowerCase().includes(q))&&(c.ty=='all'||(c.ty=='single'&&e.f.r==0)||(c.ty=='theater'&&e.f.r==1)||(c.ty=='other'&&e.f.r==2))&&(c.grp=='all'||e.f.g==+c.grp)&&(c.team=='all'||e.f.hd==c.team))
+ const list=base.filter(e=>(!q||(e.name+' '+e.assoc).toLowerCase().includes(q))&&((e.k=='lib'&&(czD(e.id)||{}).sg)||((c.ty=='all'||(c.ty=='single'&&e.f.r==0)||(c.ty=='theater'&&e.f.r==1)||(c.ty=='other'&&e.f.r==2))&&(c.grp=='all'||e.f.g==+c.grp)&&(c.team=='all'||e.f.hd==c.team))))
   .sort((a,b)=>(c.so=='old'?1:-1)*((a.cr-b.cr)||(a.ix-b.ix)));
  const chip=(k,v,n)=>`<button class="b s ${String(c[k])==String(v)?'on':''}" onclick="czPkSet('${k}','${v}')">${esc(n)}</button>`;
  return`<h2 class="ht">📚 Use existing costume</h2><p class="st">Pick a saved costume. ${esc(m.name)} gets an <b>independent copy</b>: editing it later never changes the library design, other songs or other Stages.</p>
@@ -15318,7 +15336,7 @@ czPickHtml=function(){const c=ui.czpk;if(!c)return'';const X=c.ctx=='th'?thCzCtx
  ${GL.length>1?`<div class="row czpkf"><span class="st">Group</span>${chip('grp','all','All groups')}${GL.map((g,i)=>chip('grp',i,g.name)).join('')}</div>`:''}
  ${teams.length&&c.ty!='single'&&c.ty!='other'?`<div class="row czpkf"><span class="st">Team</span>${chip('team','all','All teams')}${teams.map(t=>`<button class="b s ${c.team==t?'on':''}" onclick='czPkSet("team",${JSON.stringify(t).replace(/'/g,"&#39;")})'>${esc(t.replace(/^Theater costumes · /,''))}</button>`).join('')}</div>`:''}`}
  <div class="row czpkf"><span class="st">Order</span>${chip('so','new','Newest first')}${chip('so','old','Oldest first')}<span class="st">${list.length} costume(s)</span></div>
- <div class="czpick">${list.map(e=>`<div class="czpki">${thFigCd(m,e.p,62)}<b>${esc(e.name)}</b><small>${esc(e.f.hd||e.assoc)}</small><small>${e.use?`used ${e.use}×`:'not used yet'}</small><div class="row"><button class="b s p" onclick="czPickUse('${e.k}','${e.id}',0)">${c.ctx=='th'&&!tr?'Use for this member':c.ctx=='th'?'This member':'Load into editor'}</button><button class="b s" onclick="czPickUse('${e.k}','${e.id}',1)">All members</button></div></div>`).join('')||emptyBox('No costume in this category.','👗')}</div>`};
+ ${c.src=='th'?`<div class="czpick">${list.map(e=>`<div class="czpki">${csImg(e.p,62,m)}<b>${esc(e.name)}</b><small>${esc(e.f.hd||e.assoc)}</small><small>${e.use?`used ${e.use}×`:'not used yet'}</small><div class="row"><button class="b s p" onclick="czPickUse('${e.k}','${e.id}',0)">${c.ctx=='th'&&!tr?'Use for this member':c.ctx=='th'?'This member':'Load into editor'}</button><button class="b s" onclick="czPickUse('${e.k}','${e.id}',1)">All members</button></div></div>`).join('')||emptyBox('No costume in this category.','👗')}</div>`:csPickFold(m,list,c,tr)}`};
 // ---- Costume Library names: "Song — Center", "Song #2", "<Group> <Title Track>" instead of member names --------------------
 const plCzMemN=nm=>(S.members||[]).find(m=>m.name==nm)||null;
 function plCzBase(name,ctx){const i=String(name).lastIndexOf(' — ');if(i<0)return null;const title=name.slice(0,i),m=plCzMemN(name.slice(i+3));if(!m)return null;
@@ -17202,11 +17220,11 @@ function ccCzFill(C,set,idx,mid,depth){const it=set&&set.items[idx];if(!it||it.k
 function ccDzOpen(iid){ui.ccdz={iid,ty:'single',g:'all',q:''};ui.mod={t:'html',h:ccDzHtml()};render()}
 function ccDzHtml(){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid);if(!r)return'';const m=get(ccPerf(r.it)[0])||S.members[0],a=ap(m),z=r.it.cz||{};
  const CM=typeof tf7CzMap=='function'?tf7CzMap():null,inf=d=>CM?tf7CzInfo(d,CM):{r:2,g:0,hd:''},q=(P.q||'').toLowerCase();
- const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))&&(!q||String(d.name).toLowerCase().includes(q))});
+ const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(d.sg||((P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))))&&(!q||String(d.name).toLowerCase().includes(q))});
  const chip=(k,v,n)=>`<button class="b s ${String(P[k])==String(v)?'p':''}" onclick="ui.ccdz.${k}='${v}';ui.mod.h=ccDzHtml();render()">${esc(n)}</button>`;
  return`<h2 class="ht">👗 Design · ${esc(r.it.title)}</h2><div class="row cctabs">${chip('ty','single','Single')}${chip('ty','stage','Stage')}${chip('ty','other','Other')}${chip('ty','all','All')}</div>${S.groups.length>1?`<div class="row">${chip('g','all','All groups')}${S.groups.map(g=>chip('g',g.id,g.name)).join('')}</div>`:''}
  <input class="ccpkq" placeholder="Search costume name" value="${esc(P.q||'')}" onchange="ui.ccdz.q=this.value;ui.mod.h=ccDzHtml();render()">
- <div class="czps ccdz3">${L.map(d=>`<button class="czpsi ${z.mode=='one'&&z.d==d.id?'on':''}" onclick="ccDzPick('${d.id}')"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:d.p})}</svg><b>${esc(d.name)}</b><small class="st">${esc(inf(d).hd||'')}</small></button>`).join('')||'<p class="st">No design in this category.</p>'}</div>`}
+ ${csFold('dz',{keep:d=>L.includes(d),wear:1,cls:'czps ccdz3',card:(d,e,i,g)=>`<button class="czpsi ${z.mode=='one'&&z.d==d.id?'on':''}" onclick="ccDzPick('${d.id}')">${csImg(d.p,64,m)}<b>${esc(d.name)}</b><small class="st">${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small></button>`})}`}
 function ccDzPick(did){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid);if(!ccEdit(C)||!r)return;r.it.cz={mode:'one',d:did};ui.mod=null;toast(`Design: ${(czD(did)||{}).name||''}`);render()}
 {const f=ccCzHtml;ccCzHtml=function(C,s,it,i){let h=f.apply(this,arguments);try{const z=it.cz||{};
   // the design dropdown becomes a picture picker
@@ -17244,18 +17262,18 @@ try{const ev=SECS.find(s=>s.v.some(x=>x[0]=='concert'));if(ev){ev.hid=[...(ev.hi
 // ---- 4. dressing page: choose from the Costume Library with pictures (Single / Stage / Other, by group) -----------------------
 function ccDrLibOpen(){if(!ui.czE)return;ui.ccdl={ty:'single',g:'all',q:''};ui.mod={t:'html',h:ccDrLibHtml()};render()}
 function ccDrLibHtml(){const X=ccDrCtx(),P=ui.ccdl;if(!X||!P)return'';const m=get(X.D.mid),a=ap(m),CM=typeof tf7CzMap=='function'?tf7CzMap():null,inf=d=>CM?tf7CzInfo(d,CM):{r:2,g:0,hd:''},q=(P.q||'').toLowerCase();
- const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))&&(!q||String(d.name).toLowerCase().includes(q))});
+ const L=czLib().ds.filter(d=>d&&d.p).filter(d=>{const f=inf(d);return(d.sg||((P.ty=='all'||(P.ty=='single'&&f.r==0)||(P.ty=='stage'&&f.r==1)||(P.ty=='other'&&f.r==2))&&(P.g=='all'||f.g==S.groups.findIndex(g=>String(g.id)==String(P.g)))))&&(!q||String(d.name).toLowerCase().includes(q))});
  const chip=(k,v,n)=>`<button class="b s ${String(P[k])==String(v)?'p':''}" onclick="ui.ccdl.${k}='${v}';ui.mod.h=ccDrLibHtml();render()">${esc(n)}</button>`;
  return`<h2 class="ht">🖼 Costume Library · ${esc(m.name)}</h2><p class="st">Tap a design: ${esc(m.name)} wears it in the Costume Designer. Edit it if you like, then press Save.</p><div class="row cctabs">${chip('ty','single','Single')}${chip('ty','stage','Stage')}${chip('ty','other','Other')}${chip('ty','all','All')}</div>${S.groups.length>1?`<div class="row">${chip('g','all','All groups')}${S.groups.map(g=>chip('g',g.id,g.name)).join('')}</div>`:''}
  <input class="ccpkq" placeholder="Search costume name" value="${esc(P.q||'')}" onchange="ui.ccdl.q=this.value;ui.mod.h=ccDrLibHtml();render()">
- <div class="czps ccdz3">${L.map(d=>`<button class="czpsi" onclick="ccDrLibPick('${d.id}')"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:d.p})}</svg><b>${esc(d.name)}</b><small class="st">${esc(inf(d).hd||'')}</small></button>`).join('')||'<p class="st">No design in this category.</p>'}</div>`}
+ ${csFold('dl',{keep:d=>L.includes(d),wear:1,cls:'czps ccdz3',card:(d,e,i,g)=>`<button class="czpsi " onclick="ccDrLibPick('${d.id}')">${csImg(d.p,64,m)}<b>${esc(d.name)}</b><small class="st">${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small></button>`})}`}
 function ccDrLibPick(did){ui.mod=null;ui.ccdl=null;ccDrLib(did);toast('Design applied — press 💾 Save costume to keep it.')}
 // ---- 5. "Costume from library" on the song card: pictures by group, then Single / Stage / Other ---------------------------------
 function ccLibOpen(iid){const C=ccCur(),gi=C?S.groups.findIndex(g=>g.id==C.host):-1;ui.ccdz={iid,ty:'single',g:gi>=0?S.groups[gi].id:'all',q:'',lib:1};ui.mod={t:'html',h:ccDzHtml()};render()}
 {const f=ccDzHtml;ccDzHtml=function(){let h=f.apply(this,arguments);try{const P=ui.ccdz;if(!P||!P.lib)return h;
   // the group row first (วง), then the type row; the heading names the picker
   h=h.replace(/<h2 class="ht">👗 Design · /,'<h2 class="ht">🖼 Costume from library · ').replace(/(<div class="row cctabs">[\s\S]*?<\/div>)(<div class="row">[\s\S]*?<\/div>)/,'$2$1')
-   .replace('<div class="czps ccdz3">','<p class="st">The chosen costume is worn by every performer of this song. To dress members one by one, tap a member below the song.</p><div class="czps ccdz3">')}catch(e){console.error(e)}return h}}
+   .replace('<div class="csfold">','<p class="st">The chosen costume is worn by every performer of this song. To dress members one by one, tap a member below the song.</p><div class="csfold">')}catch(e){console.error(e)}return h}}
 {const f=ccCzHtml;ccCzHtml=function(C,s,it,i){let h=f.apply(this,arguments);try{if(ccEdit(C)){const b=`<button class="b s p" onclick="ccLibOpen('${it.id}')">🖼 Costume from library</button>`;
   h=h.includes(`onclick="ccCzRandom('${it.id}')"`)?h.replace(`<button class="b s" onclick="ccCzRandom('${it.id}')"`,`${b}<button class="b s" onclick="ccCzRandom('${it.id}')"`):h.replace(/(<div class="ccczb"><div class="row">)/,`$1${b}`)}}catch(e){console.error(e)}return h}}
 // a confirmed concert keeps its setlist editable (like the other setlist actions): the picture pickers and the dressing page too
@@ -27722,7 +27740,7 @@ try{Object.assign(I18N_TH,{'Documentaries':'สารคดี','Screening Room 
 // =====================================================================================
 const MYC_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const MCOL={d:null,loading:null};
-const MCOL_MAX={cz:400,sl:120};
+const MCOL_MAX={cz:400,sl:120,st:150};
 const mcolTxt=(v,n=40)=>String(v==null?'':v).replace(/[<>"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
 const mcolH=p=>{try{return thHash(JSON.stringify(p))}catch(e){return String(Math.random())}};
 const mcolId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -27731,7 +27749,7 @@ function mcolClean(v,dep=0){if(dep>10)return undefined;if(typeof v=='number')ret
  if(typeof v=='string')return/^[\w#.,%()\-+ ]{0,80}$/.test(v)?v:undefined;
  if(Array.isArray(v))return v.slice(0,300).map(x=>mcolClean(x,dep+1)).filter(x=>x!==undefined);
  if(typeof v=='object'){const o={};for(const k of Object.keys(v).slice(0,300)){if(!/^[\w-]{1,40}$/.test(k)||k=='__proto__')continue;const x=mcolClean(v[k],dep+1);if(x!==undefined)o[k]=x}return o}return undefined}
-function mcolFix(d){d=d&&typeof d=='object'?d:{};return{v:1,cz:Array.isArray(d.cz)?d.cz:[],sl:Array.isArray(d.sl)?d.sl:[]}}
+function mcolFix(d){d=d&&typeof d=='object'?d:{};return{v:1,cz:Array.isArray(d.cz)?d.cz:[],sl:Array.isArray(d.sl)?d.sl:[],st:Array.isArray(d.st)?d.st:[]}}
 
 // ---- storage ------------------------------------------------------------------------------------
 function mcolLoad(){if(MCOL.d)return Promise.resolve(MCOL.d);if(MCOL.loading)return MCOL.loading;
@@ -27752,6 +27770,16 @@ function mcolCzUse(ids){const L=czLib().ds,have=new Set(L.map(d=>mcolH(d.p)));le
  ids.forEach(id=>{const c=MCOL.d.cz.find(x=>x.id==id);if(!c)return;if(have.has(mcolH(c.p))){dup++;return}let nm=c.name,i=2;while(L.some(d=>d.name==nm))nm=`${c.name.slice(0,34)} (${i++})`;
   L.push({id:czId(),name:nm,p:czClone(c.p),style:c.style||'',created:S.day,updated:S.day});have.add(mcolH(c.p));n++});
  toast(n?MYC_T(`${n} costume(s) added to this save's Costume Library.`,`เพิ่ม ${n} ชุดเข้าคลังชุดของเซฟนี้แล้ว`)+(dup?MYC_T(` ${dup} already existed.`,` (มีอยู่แล้ว ${dup} ชุด)`):''):MYC_T('These costumes are already in this save.','ชุดเหล่านี้มีอยู่ในเซฟนี้แล้ว'),n?undefined:'err');mcolRe()}
+
+// ---- costume sets of a whole song: {id,name,from,at,h,ds:[{p,name,c: Center's,o: the others'}]} -----------------------------
+const mcolStH=ds=>mcolH(ds.map(x=>[x.p,x.c?1:0,x.o?1:0]));
+function mcolStAdd(name,from,ds){const D=MCOL.d,h=mcolStH(ds);if(!ds.length)return 0;if(D.st.some(x=>x.h==h&&x.name==name))return 0;if(D.st.length>=MCOL_MAX.st)return-1;D.st.unshift({id:mcolId(),name,from,at:Date.now(),h,ds});return 1}
+async function mcolStSave(keys){keys=[].concat(keys);await mcolLoad();const G=csGroups();let n=0,dup=0,full=0;keys.forEach(k=>{const g=G.find(x=>x.key==k);if(!g)return;const r=mcolStAdd(mcolTxt(g.t,100)||'Song',mcolTxt(`${S.co||''} · ${g.sub}`,80),g.it.map(e=>({p:czClone(e.p),name:mcolTxt(e.d.name)||'Costume',c:e.c?1:0,o:e.o?1:0})));if(r>0)n++;else if(r==0)dup++;else full++});
+ if(n)await mcolStore();toast(n?MYC_T(`Costumes of ${n} song(s) saved to My Collection.`,`บันทึกชุดทั้งเพลงลงเครื่องแล้ว ${n} เพลง`)+(dup?MYC_T(` ${dup} were already there.`,` (มีอยู่แล้ว ${dup} เพลง)`):''):full?MYC_T('My Collection is full.','คลังเต็มแล้ว'):MYC_T('Already in My Collection.','ชุดของเพลงนี้อยู่ในคลังของฉันแล้ว'),n?undefined:'err');mcolRe()}
+function mcolStUse(ids){const Z=czLib();let n=0,dup=0;ids.forEach(id=>{const E=MCOL.d.st.find(x=>x.id==id);if(!E)return;const sid='st'+thHash(E.h+E.name);if(Z.ds.some(d=>d.sg&&d.sg.id==sid)){dup++;return}
+  E.ds.forEach((x,i)=>Z.ds.push({id:czId(),name:mcolTxt(x.name)||E.name,p:czClone(x.p),style:'',created:S.day,updated:S.day,sg:{id:sid,t:E.name,c:x.c?1:0,o:x.o?1:0,n:i}}));n++});
+ toast(n?MYC_T(`Costumes of ${n} song(s) added to this save. Open the Costume Library and press “Wear this set”.`,`เพิ่มชุดทั้งเพลงเข้าเซฟนี้แล้ว ${n} เพลง เปิดคลังชุดแล้วกด “สวมชุดเพลงนี้” ได้เลย`):MYC_T('These costumes are already in this save.','ชุดเหล่านี้มีอยู่ในเซฟนี้แล้ว'),n?undefined:'err');mcolRe()}
+function mcolCleanSt(x){if(!x||!Array.isArray(x.ds))return null;const ds=x.ds.slice(0,64).map(y=>{const z=mcolCleanCz(y);return z&&{p:z.p,name:z.name,c:y.c?1:0,o:y.o?1:0}}).filter(Boolean);return ds.length?{name:mcolTxt(x.name,100)||'Song',from:mcolTxt(x.from,80),ds}:null}
 
 // ---- setlist entries -----------------------------------------------------------------------------
 function mcolSlFrom(s){let K=null;try{K=thKeysAll().find(x=>x.key==s.k)}catch(e){}return K&&K.gid!=S.ag?gsWith(K.gid,()=>mcolSlFrom0(s)):mcolSlFrom0(s)}
@@ -27786,20 +27814,21 @@ function mcolSlUse(id){const E=MCOL.d&&MCOL.d.sl.find(x=>x.id==id);if(!E)return;
   `สร้างสเตจใหม่ “${s.name}” ใน ${thLabel(key)} แล้ว: ${cnt} เพลง${made?` (สร้างเพลงเธียเตอร์ใหม่ ${made} เพลง)`:''}${dressed?` ใส่ชุดแล้ว ${dressed} เพลง`:''}${miss.length?` · เพิ่มไม่ได้: ${miss.slice(0,3).join(', ')}${miss.length>3?'…':''} (ใช้ในโรงละครนี้ไม่ได้)`:''} · เลือกเมม เซ็นเตอร์ และฟอร์เมชันต่อได้เลย`),miss.length&&!cnt?'err':undefined);render()}
 
 // ---- export / import ------------------------------------------------------------------------------
-function mcolPack(czIds,slIds){const D=MCOL.d;return{iv48col:1,game:'IDOLVERSE48',at:Date.now(),cz:D.cz.filter(c=>czIds.includes(c.id)).map(({name,style,p})=>({name,style,p})),sl:D.sl.filter(x=>slIds.includes(x.id)).map(({name,from,items,enc,ds})=>({name,from,items,enc,ds}))}}
+function mcolPack(czIds,slIds,stIds=[]){const D=MCOL.d;return{iv48col:1,game:'IDOLVERSE48',at:Date.now(),cz:D.cz.filter(c=>czIds.includes(c.id)).map(({name,style,p})=>({name,style,p})),sl:D.sl.filter(x=>slIds.includes(x.id)).map(({name,from,items,enc,ds})=>({name,from,items,enc,ds})),st:D.st.filter(x=>stIds.includes(x.id)).map(({name,from,ds})=>({name,from,ds}))}}
 const mcolB64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
 async function mcolCode(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));try{if(typeof CompressionStream!='undefined'){const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'IV48C1:'+mcolB64(z)}}catch(e){}return'IV48C0:'+mcolB64(raw)}
 async function mcolDecode(txt){txt=String(txt||'').trim();if(!txt)throw 0;if(txt[0]=='{')return JSON.parse(txt);const m=txt.replace(/\s+/g,'').match(/^IV48C([01]):(.+)$/);if(!m)throw 0;
  const bin=atob(m[2]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);let out=u8;
  if(m[1]=='1')out=new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(out))}
-function mcolSel(){const P=ui.mcol||{},D=MCOL.d||{cz:[],sl:[]};return P.tab=='sl'?{cz:[],sl:P.sel.filter(id=>D.sl.some(x=>x.id==id))}:{cz:P.sel.filter(id=>D.cz.some(x=>x.id==id)),sl:[]}}
-function mcolFileName(p){const one=p.cz.length+p.sl.length==1?(p.cz[0]||p.sl[0]).name:'collection';return`IDOLVERSE48_${p.sl.length&&!p.cz.length?'setlist':'costume'}_${String(one).replace(/[^\w฀-๿-]+/g,'_').slice(0,30)}.json`}
-function mcolExportFile(){const q=mcolSel();if(!q.cz.length&&!q.sl.length)return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const p=mcolPack(q.cz,q.sl);
+function mcolSel(){const P=ui.mcol||{},D=MCOL.d||{cz:[],sl:[],st:[]},q={cz:[],sl:[],st:[]},t=P.tab=='sl'||P.tab=='st'?P.tab:'cz';q[t]=P.sel.filter(id=>D[t].some(x=>x.id==id));return q}
+const mcolN=q=>q.cz.length+q.sl.length+q.st.length;
+function mcolFileName(p){const one=mcolN(p)==1?(p.cz[0]||p.sl[0]||p.st[0]).name:'collection';return`IDOLVERSE48_${p.sl.length&&!p.cz.length?'setlist':'costume'}_${String(one).replace(/[^\w฀-๿-]+/g,'_').slice(0,30)}.json`}
+function mcolExportFile(){const q=mcolSel();if(!mcolN(q))return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const p=mcolPack(q.cz,q.sl,q.st);
  try{const b=new Blob([JSON.stringify(p)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=mcolFileName(p);a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(u);a.remove()}catch(e){}},60000);toast(MYC_T('File exported. Send it to a friend, then they import it in My Collection.','export ไฟล์แล้ว ส่งไฟล์ให้เพื่อน แล้วให้เพื่อนกดนำเข้าในคลังของฉัน'))}catch(e){toast(MYC_T('Export failed.','export ไม่สำเร็จ'),'err')}}
-async function mcolShare(){const q=mcolSel();if(!q.cz.length&&!q.sl.length)return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const p=mcolPack(q.cz,q.sl);
+async function mcolShare(){const q=mcolSel();if(!mcolN(q))return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const p=mcolPack(q.cz,q.sl,q.st);
  try{const f=new File([JSON.stringify(p)],mcolFileName(p),{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'IDOLVERSE48'});return}}catch(e){if(e&&e.name=='AbortError')return}
  mcolCopyCode()}
-async function mcolCopyCode(){const q=mcolSel();if(!q.cz.length&&!q.sl.length)return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const code=await mcolCode(mcolPack(q.cz,q.sl));ui.mcol.code=code;
+async function mcolCopyCode(){const q=mcolSel();if(!mcolN(q))return toast(MYC_T('Select items first.','เลือกรายการก่อน'),'err');const code=await mcolCode(mcolPack(q.cz,q.sl,q.st));ui.mcol.code=code;
  let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){}toast(ok?MYC_T(`Code copied (${(code.length/1024).toFixed(1)} KB). Paste it to a friend.`,`คัดลอกโค้ดแล้ว (${(code.length/1024).toFixed(1)} KB) วางส่งให้เพื่อนได้เลย`):MYC_T('Copy the code below.','คัดลอกโค้ดด้านล่าง'));mcolRe()}
 function mcolCleanCz(c){const p=mcolClean(c&&c.p);if(!p||typeof p!='object'||Array.isArray(p)||!Object.keys(p).length)return null;return{name:mcolTxt(c.name)||'Costume',style:mcolTxt(c.style,20),p}}
 function mcolCleanSl(x){if(!x||typeof x!='object')return null;const ds=(Array.isArray(x.ds)?x.ds:[]).slice(0,200).map(p=>{const q=mcolClean(p);return q&&typeof q=='object'&&!Array.isArray(q)?q:{}});
@@ -27810,27 +27839,25 @@ async function mcolImportText(txt){await mcolLoad();let d;try{d=await mcolDecode
  if(!d||typeof d!='object'||!d.iv48col)return toast(MYC_T('This is not an IDOLVERSE48 collection file or code. (Game save files are loaded in Management › Save & Load.)','ไม่ใช่ไฟล์คลังของ IDOLVERSE48 (ไฟล์เซฟเกมให้โหลดที่ เมนูจัดการ › Save & Load)'),'err');
  let nc=0,ns=0,dup=0;(Array.isArray(d.cz)?d.cz:[]).slice(0,MCOL_MAX.cz).forEach(c=>{const z=mcolCleanCz(c);if(!z)return;const r=mcolCzAdd(z.name,z.p,z.style,MYC_T('Imported','นำเข้า'));if(r>0)nc++;else if(r==0)dup++});
  (Array.isArray(d.sl)?d.sl:[]).slice(0,MCOL_MAX.sl).forEach(x=>{const E=mcolCleanSl(x);if(!E)return;E.h=mcolSlH(E);if(MCOL.d.sl.some(y=>(y.h||mcolSlH(y))==E.h)){dup++;return}if(MCOL.d.sl.length<MCOL_MAX.sl){MCOL.d.sl.unshift(E);ns++}});
- if(nc||ns)await mcolStore();ui.mcol.tab=ns&&!nc?'sl':'cz';ui.mcol.sel=[];ui.mcol.code='';
- toast(nc||ns?MYC_T(`Imported ${nc} costume(s) and ${ns} setlist(s) into My Collection.`,`นำเข้าแล้ว: ชุด ${nc} แบบ เซ็ตลิสต์ ${ns} รายการ`)+(dup?MYC_T(` ${dup} item(s) were already there.`,` (มีอยู่แล้ว ${dup} รายการ)`):''):(dup?MYC_T('Everything in it is already in My Collection.','ทุกรายการมีอยู่ในคลังของฉันแล้ว'):MYC_T('Nothing new to import.','ไม่มีรายการใหม่ให้นำเข้า')),nc||ns?undefined:'err');mcolRe()}
+ let nt=0;(Array.isArray(d.st)?d.st:[]).slice(0,MCOL_MAX.st).forEach(x=>{const E=mcolCleanSt(x);if(!E)return;const r=mcolStAdd(E.name,E.from,E.ds);if(r>0)nt++;else if(r==0)dup++});
+ if(nc||ns||nt)await mcolStore();ui.mcol.tab=nt&&!nc?'st':ns&&!nc?'sl':'cz';ui.mcol.sel=[];ui.mcol.code='';
+ toast(nc||ns||nt?MYC_T(`Imported ${nc} costume(s), ${nt} song set(s) and ${ns} setlist(s) into My Collection.`,`นำเข้าแล้ว: ชุด ${nc} แบบ ชุดทั้งเพลง ${nt} เพลง เซ็ตลิสต์ ${ns} รายการ`)+(dup?MYC_T(` ${dup} item(s) were already there.`,` (มีอยู่แล้ว ${dup} รายการ)`):''):(dup?MYC_T('Everything in it is already in My Collection.','ทุกรายการมีอยู่ในคลังของฉันแล้ว'):MYC_T('Nothing new to import.','ไม่มีรายการใหม่ให้นำเข้า')),nc||ns||nt?undefined:'err');mcolRe()}
 function mcolImportFile(inp){const f=inp&&inp.files&&inp.files[0];if(!f)return;if(f.size>8e6)return toast(MYC_T('The file is too large.','ไฟล์ใหญ่เกินไป'),'err');const r=new FileReader();r.onload=()=>mcolImportText(r.result);r.onerror=()=>toast(MYC_T('Could not read the file.','อ่านไฟล์ไม่ได้'),'err');r.readAsText(f);inp.value=''}
-async function mcolDel(){const q=mcolSel(),n=q.cz.length+q.sl.length;if(!n)return;ask(MYC_T(`Delete ${n} item(s) from My Collection on this device? Saves are not affected.`,`ลบ ${n} รายการออกจากคลังของฉันในเครื่องนี้? เซฟเกมไม่ได้รับผลกระทบ`),async()=>{const D=MCOL.d;D.cz=D.cz.filter(c=>!q.cz.includes(c.id));D.sl=D.sl.filter(x=>!q.sl.includes(x.id));ui.mcol.sel=[];await mcolStore();toast(MYC_T('Deleted.','ลบแล้ว'));mcolRe()},MYC_T('Delete','ลบ'))}
+async function mcolDel(){const q=mcolSel(),n=mcolN(q);if(!n)return;ask(MYC_T(`Delete ${n} item(s) from My Collection on this device? Saves are not affected.`,`ลบ ${n} รายการออกจากคลังของฉันในเครื่องนี้? เซฟเกมไม่ได้รับผลกระทบ`),async()=>{const D=MCOL.d;D.cz=D.cz.filter(c=>!q.cz.includes(c.id));D.sl=D.sl.filter(x=>!q.sl.includes(x.id));D.st=D.st.filter(x=>!q.st.includes(x.id));ui.mcol.sel=[];await mcolStore();toast(MYC_T('Deleted.','ลบแล้ว'));mcolRe()},MYC_T('Delete','ลบ'))}
 
 // ---- UI ----------------------------------------------------------------------------------------------
-const MCOL_IMG=new Map();
-function mcolThumb(p,w){const m=S.members.find(x=>isAct(x))||S.members[0];if(!m||!p)return'';const k=mcolH(p)+'|'+m.id+'|'+w;let h=MCOL_IMG.get(k);if(h)return h;
- try{let svg=czDesignThumb({p},m,w);svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));h=`<img src="${u}" width="${w}" alt="" decoding="async" loading="lazy">`}catch(e){h=''}
- if(MCOL_IMG.size>600){for(const[kk,v]of MCOL_IMG){const mm=v.match(/src="([^"]+)"/);if(mm)try{URL.revokeObjectURL(mm[1])}catch(e){}MCOL_IMG.delete(kk);if(MCOL_IMG.size<400)break}}MCOL_IMG.set(k,h);return h}
+const mcolThumb=(p,w)=>csImg(p,w,S.members.find(x=>isAct(x))||S.members[0]);
 function mcolOpen(tab){ui.mcol={tab:tab||(ui.mcol&&ui.mcol.tab)||'cz',sel:[],pick:null,psel:[],code:''};ui.mod={t:'html',mcol:1,h:`<h2 class="ht">${MYC_T('My Collection','คลังของฉัน')}</h2><p class="st">${MYC_T('Loading…','กำลังโหลด…')}</p>`};render();mcolLoad().then(()=>mcolRe())}
 function mcolRe(){if(ui.mod&&ui.mod.mcol){ui.mod.h=mcolHtml();render()}}
 function mcolTab(t){Object.assign(ui.mcol,{tab:t,sel:[],pick:null,psel:[],code:''});mcolRe()}
 function mcolTog(id){const L=ui.mcol.sel,i=L.indexOf(id);if(i>=0)L.splice(i,1);else L.push(id);mcolRe()}
-function mcolAll(on){const D=MCOL.d;ui.mcol.sel=on?(ui.mcol.tab=='sl'?D.sl:D.cz).map(x=>x.id):[];mcolRe()}
+function mcolAll(on){const D=MCOL.d;ui.mcol.sel=on?(ui.mcol.tab=='sl'?D.sl:ui.mcol.tab=='st'?D.st:D.cz).map(x=>x.id):[];mcolRe()}
 function mcolPick(on){ui.mcol.pick=on?ui.mcol.tab:null;ui.mcol.psel=[];mcolRe()}
 function mcolPTog(id){const L=ui.mcol.psel,i=L.indexOf(id);if(i>=0)L.splice(i,1);else L.push(id);mcolRe()}
-async function mcolPickSave(){const P=ui.mcol,ids=P.psel.slice();if(!ids.length)return;if(P.pick=='cz')await mcolCzSaveIds(ids);else{for(const id of ids)await mcolSlSave(id)}P.pick=null;P.psel=[];mcolRe()}
+async function mcolPickSave(){const P=ui.mcol,ids=P.psel.slice();if(!ids.length)return;if(P.pick=='cz')await mcolCzSaveIds(ids);else if(P.pick=='st')await mcolStSave(ids);else{for(const id of ids)await mcolSlSave(id)}P.pick=null;P.psel=[];mcolRe()}
 function mcolStagesAll(){try{const ki=new Map(thKeysAll().map((K,i)=>[K.key,i]));return Object.values(thS().st).filter(s=>thAll(s).length).sort((a,b)=>(ki.get(a.k)??99)-(ki.get(b.k)??99)||(a.no||999)-(b.no||999)||(a.created|0)-(b.created|0))}catch(e){return[]}}
 function mcolHtml(){const P=ui.mcol,D=MCOL.d||mcolFix(null),tab=P.tab,key=thCurSafe();
- const tabs=`<div class="row mcoltabs">${[['cz',MYC_T('Costumes','ชุด'),D.cz.length],['sl',MYC_T('Stage setlists','เซ็ตลิสต์สเตจ'),D.sl.length],['im',MYC_T('Import','นำเข้า'),'']].map(([k,n,c])=>`<button class="b s ${tab==k?'on':''}" onclick="mcolTab('${k}')">${n}${c!==''?` (${c})`:''}</button>`).join('')}</div>`;
+ const tabs=`<div class="row mcoltabs">${[['cz',MYC_T('Costumes','ชุด'),D.cz.length],['st',MYC_T('Song sets','ชุดทั้งเพลง'),D.st.length],['sl',MYC_T('Stage setlists','เซ็ตลิสต์สเตจ'),D.sl.length],['im',MYC_T('Import','นำเข้า'),'']].map(([k,n,c])=>`<button class="b s ${tab==k?'on':''}" onclick="mcolTab('${k}')">${n}${c!==''?` (${c})`:''}</button>`).join('')}</div>`;
  const head=`<h2 class="ht">${MYC_T('My Collection','คลังของฉัน')}</h2><p class="st">${MYC_T('Kept on this device, outside your saves: use them in any save, or export a file / code to send to a friend.','เก็บไว้ในเครื่องนี้ แยกจากเซฟ ใช้ได้กับทุกเซฟ หรือ export เป็นไฟล์/โค้ดส่งให้เพื่อน')}</p>${tabs}`;
  const close=`<div class="row"><button class="b" onclick="ui.mod=null;render()">${MYC_T('Close','ปิด')}</button></div>`;
  if(tab=='im')return head+`<div class="c mcolim"><h3>${MYC_T('From a file','จากไฟล์')}</h3><p class="st">${MYC_T('Choose a .json file exported from My Collection.','เลือกไฟล์ .json ที่ export จากคลังของฉัน')}</p><input type="file" accept=".json,.txt,application/json,text/plain" onchange="mcolImportFile(this)">
@@ -27840,13 +27867,15 @@ function mcolHtml(){const P=ui.mcol,D=MCOL.d||mcolFix(null),tab=P.tab,key=thCurS
  if(P.pick=='cz'){const L=czLib().ds.filter(d=>d.p);return head+`<div class="c"><h3>${MYC_T('Choose costumes from this save','เลือกชุดจากเซฟนี้')}</h3><div class="row"><button class="b s" onclick="ui.mcol.psel=${esc(JSON.stringify([]))};mcolRe()">${MYC_T('Clear','ล้าง')}</button><button class="b s" onclick='ui.mcol.psel=${JSON.stringify(L.map(d=>d.id))};mcolRe()'>${MYC_T('Select all','เลือกทั้งหมด')}</button></div>
   <div class="mcolgrid">${L.map(d=>`<button class="mcolcard ${P.psel.includes(d.id)?'on':''}" onclick="mcolPTog('${d.id}')">${mcolThumb(d.p,64)}<b>${esc(d.name)}</b></button>`).join('')||`<p class="st">${MYC_T('This save has no costumes yet.','เซฟนี้ยังไม่มีชุด')}</p>`}</div>
   <div class="row mcolbar"><button class="b p" ${P.psel.length?'':'disabled'} onclick="mcolPickSave()">${MYC_T('Save to My Collection','บันทึกลงคลังของฉัน')} (${P.psel.length})</button><button class="b" onclick="mcolPick(0)">${MYC_T('Back','กลับ')}</button></div></div>`}
+ if(P.pick=='st'){const L=csGroups().filter(g=>g.kind!='own');return head+`<div class="c"><h3>${MYC_T('Choose songs from this save','เลือกเพลงจากเซฟนี้')}</h3><div class="mcolsl">${L.map(g=>`<button class="mcolrow ${P.psel.includes(g.key)?'on':''}" onclick="mcolPTog('${esc(g.key)}')"><span class="mcolck">${P.psel.includes(g.key)?'✓':''}</span><span><b>${esc(g.t)}</b><small class="st">${esc(g.sub)} · ${g.it.length} ${MYC_T('costume(s)','แบบ')}</small><span class="mcolths">${g.it.slice(0,5).map(e=>mcolThumb(e.p,30)).join('')}</span></span></button>`).join('')||`<p class="st">${MYC_T('No song has costumes yet.','ยังไม่มีเพลงที่มีชุด')}</p>`}</div>
+  <div class="row mcolbar"><button class="b p" ${P.psel.length?'':'disabled'} onclick="mcolPickSave()">${MYC_T('Save to My Collection','บันทึกลงคลังของฉัน')} (${P.psel.length})</button><button class="b" onclick="mcolPick(0)">${MYC_T('Back','กลับ')}</button></div></div>`}
  if(P.pick=='sl'){const L=mcolStagesAll();return head+`<div class="c"><h3>${MYC_T('Choose Stages from this save','เลือกสเตจจากเซฟนี้')}</h3><div class="mcolsl">${L.map(s=>`<button class="mcolrow ${P.psel.includes(s.id)?'on':''}" onclick="mcolPTog('${s.id}')"><span class="mcolck">${P.psel.includes(s.id)?'✓':''}</span><span><b>${esc(s.name)}</b><small class="st">${esc(mcolGrpOf(s))}${esc(thLabel(s.k))}${s.no?' · '+ordN(s.no)+' Stage':''}${s.gst?' · '+MYC_T('Graduation','จบการศึกษา'):''} · ${thAll(s).length} ${MYC_T('songs','เพลง')}</small></span></button>`).join('')||`<p class="st">${MYC_T('No Stages with songs yet.','ยังไม่มีสเตจที่มีเพลง')}</p>`}</div>
   <div class="row mcolbar"><button class="b p" ${P.psel.length?'':'disabled'} onclick="mcolPickSave()">${MYC_T('Save to My Collection','บันทึกลงคลังของฉัน')} (${P.psel.length})</button><button class="b" onclick="mcolPick(0)">${MYC_T('Back','กลับ')}</button></div></div>`}
- const L=tab=='sl'?D.sl:D.cz,ns=P.sel.length;
- const top=`<div class="row"><button class="b p" onclick="mcolPick(1)">＋ ${tab=='sl'?MYC_T('Save setlists from this save','บันทึกเซ็ตลิสต์จากเซฟนี้'):MYC_T('Save costumes from this save','บันทึกชุดจากเซฟนี้')}</button>${L.length?`<button class="b s" onclick="mcolAll(${ns<L.length?1:0})">${ns<L.length?MYC_T('Select all','เลือกทั้งหมด'):MYC_T('Clear','ล้าง')}</button>`:''}</div>`;
- const list=tab=='sl'?`<div class="mcolsl">${L.map(E=>{const on=P.sel.includes(E.id),songs=[...E.items,...(E.enc.on?E.enc.items:[])].filter(x=>x.k=='song');return`<div class="mcolrow2 ${on?'on':''}"><button class="mcolck" onclick="mcolTog('${E.id}')" aria-label="select">${on?'✓':''}</button><div class="mcolslb" onclick="mcolTog('${E.id}')"><b>${esc(E.name)}</b><small class="st">${songs.length} ${MYC_T('songs','เพลง')} · ${E.ds.length} ${MYC_T('costume(s)','ชุด')}${E.from?' · '+esc(E.from):''}</small><small class="mcolst">${songs.slice(0,6).map(x=>esc(x.t)).join(' · ')}${songs.length>6?' …':''}</small><span class="mcolths">${E.ds.slice(0,4).map(p=>mcolThumb(p,30)).join('')}</span></div>${key?`<button class="b s p" onclick="mcolSlUse('${E.id}')">${MYC_T('Create Stage','สร้างเป็นสเตจ')}</button>`:''}</div>`}).join('')}</div>`
+ const L=tab=='sl'?D.sl:tab=='st'?D.st:D.cz,ns=P.sel.length;
+ const top=`<div class="row"><button class="b p" onclick="mcolPick(1)">＋ ${tab=='st'?MYC_T('Save a song’s costumes from this save','บันทึกชุดทั้งเพลงจากเซฟนี้'):tab=='sl'?MYC_T('Save setlists from this save','บันทึกเซ็ตลิสต์จากเซฟนี้'):MYC_T('Save costumes from this save','บันทึกชุดจากเซฟนี้')}</button>${L.length?`<button class="b s" onclick="mcolAll(${ns<L.length?1:0})">${ns<L.length?MYC_T('Select all','เลือกทั้งหมด'):MYC_T('Clear','ล้าง')}</button>`:''}</div>`;
+ const list=tab=='st'?`<div class="mcolsl">${L.map(E=>{const on=P.sel.includes(E.id);return`<div class="mcolrow2 ${on?'on':''}"><button class="mcolck" onclick="mcolTog('${E.id}')" aria-label="select">${on?'✓':''}</button><div class="mcolslb" onclick="mcolTog('${E.id}')"><b>${esc(E.name)}</b><small class="st">${E.ds.length} ${MYC_T('costume(s)','แบบ')}${E.from?' · '+esc(E.from):''}</small><span class="mcolths">${E.ds.slice(0,5).map(x=>mcolThumb(x.p,30)).join('')}</span></div><button class="b s p" onclick="mcolStUse(['${E.id}'])">${MYC_T('Add to this save','เพิ่มเข้าเซฟนี้')}</button></div>`}).join('')}</div>`:tab=='sl'?`<div class="mcolsl">${L.map(E=>{const on=P.sel.includes(E.id),songs=[...E.items,...(E.enc.on?E.enc.items:[])].filter(x=>x.k=='song');return`<div class="mcolrow2 ${on?'on':''}"><button class="mcolck" onclick="mcolTog('${E.id}')" aria-label="select">${on?'✓':''}</button><div class="mcolslb" onclick="mcolTog('${E.id}')"><b>${esc(E.name)}</b><small class="st">${songs.length} ${MYC_T('songs','เพลง')} · ${E.ds.length} ${MYC_T('costume(s)','ชุด')}${E.from?' · '+esc(E.from):''}</small><small class="mcolst">${songs.slice(0,6).map(x=>esc(x.t)).join(' · ')}${songs.length>6?' …':''}</small><span class="mcolths">${E.ds.slice(0,4).map(p=>mcolThumb(p,30)).join('')}</span></div>${key?`<button class="b s p" onclick="mcolSlUse('${E.id}')">${MYC_T('Create Stage','สร้างเป็นสเตจ')}</button>`:''}</div>`}).join('')}</div>`
   :`<div class="mcolgrid">${L.map(c=>`<button class="mcolcard ${P.sel.includes(c.id)?'on':''}" onclick="mcolTog('${c.id}')">${mcolThumb(c.p,64)}<b>${esc(c.name)}</b>${c.from?`<small>${esc(c.from)}</small>`:''}</button>`).join('')}</div>`;
- const empty=!L.length?`<p class="st">${tab=='sl'?MYC_T('No setlists yet. Save one from this save, or import a file / code from a friend.','ยังไม่มีเซ็ตลิสต์ บันทึกจากเซฟนี้ หรือนำเข้าไฟล์/โค้ดจากเพื่อน'):MYC_T('No costumes yet. Save some from this save, or import a file / code from a friend.','ยังไม่มีชุด บันทึกจากเซฟนี้ หรือนำเข้าไฟล์/โค้ดจากเพื่อน')}</p>`:'';
+ const empty=!L.length?`<p class="st">${tab=='st'?MYC_T('No song sets yet. Save one from this save, or import a file / code from a friend.','ยังไม่มีชุดทั้งเพลง บันทึกจากเซฟนี้ หรือนำเข้าไฟล์/โค้ดจากเพื่อน'):tab=='sl'?MYC_T('No setlists yet. Save one from this save, or import a file / code from a friend.','ยังไม่มีเซ็ตลิสต์ บันทึกจากเซฟนี้ หรือนำเข้าไฟล์/โค้ดจากเพื่อน'):MYC_T('No costumes yet. Save some from this save, or import a file / code from a friend.','ยังไม่มีชุด บันทึกจากเซฟนี้ หรือนำเข้าไฟล์/โค้ดจากเพื่อน')}</p>`:'';
  const bar=L.length?`<div class="row mcolbar"><span class="st">${MYC_T('Selected','เลือกแล้ว')} ${ns}</span>${tab=='cz'?`<button class="b p" ${ns?'':'disabled'} onclick="mcolCzUse(ui.mcol.sel)">${MYC_T('Add to this save','เพิ่มเข้าเซฟนี้')}</button>`:''}<button class="b" ${ns?'':'disabled'} onclick="mcolExportFile()">${MYC_T('Export file','Export ไฟล์')}</button><button class="b" ${ns?'':'disabled'} onclick="mcolCopyCode()">${MYC_T('Copy code','คัดลอกโค้ด')}</button>${navigator.share?`<button class="b" ${ns?'':'disabled'} onclick="mcolShare()">${MYC_T('Share','แชร์')}</button>`:''}<button class="b" ${ns?'':'disabled'} onclick="mcolDel()">${MYC_T('Delete','ลบ')}</button></div>`:'';
  const code=P.code?`<div class="c"><p class="st">${MYC_T('Share code','โค้ดสำหรับส่งให้เพื่อน')} (${(P.code.length/1024).toFixed(1)} KB)</p><textarea rows="3" readonly style="width:100%" onclick="this.select()">${esc(P.code)}</textarea></div>`:'';
  const note=tab=='sl'?`<p class="st">${key?MYC_T(`“Create Stage” adds a new draft Stage to ${thLabel(key)} (the theater open in Theater). Songs are matched by title; songs this save does not have become new Theater songs. Costumes go to the performers in formation order; members, Center and formations are chosen in this save.`,`“สร้างเป็นสเตจ” จะเพิ่มสเตจร่างใหม่ใน ${thLabel(key)} (โรงละครที่เปิดอยู่ในหน้าเธียเตอร์) เพลงจับคู่ตามชื่อ เพลงที่เซฟนี้ไม่มีจะถูกสร้างเป็นเพลงเธียเตอร์ใหม่ ชุดจะใส่ให้เมมตามลำดับตำแหน่ง ส่วนเมม เซ็นเตอร์ และฟอร์เมชันเลือกใหม่ในเซฟนี้`):MYC_T('Create a team first to load setlists.','สร้างทีมก่อนจึงจะโหลดเซ็ตลิสต์ได้')}</p>`:'';
@@ -37992,6 +38021,126 @@ function hpHtml(){const d=ui.draft,x=hpOf(d.bk),m=get(ui.cm),T=HX_T,b=(on,cl,t)=
 {const f=bhUiHtml;bhUiHtml=function(){const k=BH_GROUPS.findIndex(g=>g[0]==HP_G),G=k>=0?BH_GROUPS.splice(k,1)[0]:null;let h;try{h=f.apply(this,arguments)}finally{if(G)BH_GROUPS.splice(k,0,G)}
  try{const i=h.indexOf('<h4 class="bhg">');return i<0?h+hpHtml():h.slice(0,i)+hpHtml()+h.slice(i)}catch(e){console.error(e);return h}}}
 {const f=bxGrid;bxGrid=function(){const d=ui.draft;return`<h4 class="bhg">${HX_T(HP_G,I18N_TH[HP_G])}</h4><div class="th apth">${HP.map((x,i)=>`<button class="tb ${d.ft===HP_FT+i?'on':''}" onclick="apPick('ft',${HP_FT+i})">${pt(apPM({ft:HP_FT+i}),64,0,'8 -4 84 78')}<small>${esc(HX_T(x.n,x.th))}</small></button>`).join('')}</div>`+f.apply(this,arguments)}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Costume Library by song
+// -------------------------------------------------------------------------------------
+//  1. Pictures are drawn only when they are on screen (library designs and the pieces of the studio), a few per
+//     frame, and library pictures are kept as small bitmaps. A library of hundreds of designs costs nothing
+//     until a song is opened.
+//  2. The library is grouped by song: the costumes really worn in each song (Title Track, coupling, Under Girls,
+//     Theater songs, saved sets), Center first, then the others by position.
+//  3. "Wear this song's costumes": the Center wears the Center costume, everybody else the other costumes in
+//     position order, repeating.
+//  4. csSync: every costume really worn is in the library (also when it was only copied); automatically saved
+//     designs that no song wears any more leave it (the last ones can be brought back from "Not used").
+//     Designs made by the player in the Costume Studio are never removed.
+// =====================================================================================
+const CS_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+// ---- 1. pictures on demand ------------------------------------------------------------------------------------------
+const CS_NIL='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const CS_WM=new WeakMap(),CS_PIC=new Map(),CS_JOB=new Map(),CS_LAST={};
+const csHr=p=>{const j=JSON.stringify(p);return j.length.toString(36)+thHash(j)};
+const csH=p=>{let h=CS_WM.get(p);if(!h){h=csHr(p);CS_WM.set(p,h)}return h};
+const csKeep=(k,u)=>{CS_PIC.set(k,u);while(CS_PIC.size>900)CS_PIC.delete(CS_PIC.keys().next().value)};
+const csMod=()=>{const E=ui.czE;return(E&&E.mid&&get(E.mid))||S.members.find(x=>isAct(x))||S.members[0]};
+const csTag=(k,cls,w,h,sl)=>`<img class="${cls} cslz" data-cs="${k}"${sl?` data-sl="${sl}"`:''} src="${CS_PIC.get(k)||(sl&&CS_LAST[sl])||CS_NIL}" alt="" draggable="false" decoding="async"${w?` width="${w}" height="${h}"`:''}>`;
+// picture of a design on a member
+function csImg(p,w=64,m){m=m||csMod();if(!p||!m)return'';let a='';try{a=thHash(JSON.stringify(ap(m)))}catch(e){}const k=csH(p)+'.'+m.id+'.'+a;
+ if(!CS_PIC.has(k)){CS_JOB.set(k,{p,m});if(CS_JOB.size>3000)CS_JOB.delete(CS_JOB.keys().next().value)}return csTag(k,'ptth',w,Math.round(w*2.5))}
+czDesignThumb=(d,m,w=70)=>!d||!m?'':csImg(d.p,w,m);
+// pieces of the studio: the previous picture stays until the new one is ready
+{const f=czThumb;czThumb=function(cat,t){const E=ui.czE;if(!E||!E.p)return f.apply(this,arguments);const m=czPrevMember(),k='t.'+csHr(E.p)+'.'+(m&&m.id)+'.'+cat+'.'+t;if(!CS_PIC.has(k)&&!CS_JOB.has(k)){CS_JOB.set(k,{f,cat,t,E:E.p});if(CS_JOB.size>3000)CS_JOB.delete(CS_JOB.keys().next().value)}return csTag(k,'ptth ptsq',0,0,cat+'.'+t)}}
+const csUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(/xmlns=/.test(s.slice(0,200))?s:s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'));
+function csSet(k,u){document.querySelectorAll(`img.cslz[data-cs="${k}"]`).forEach(i=>{i.src=u;if(i.dataset.sl)CS_LAST[i.dataset.sl]=u})}
+function csDraw(k){const J=CS_JOB.get(k);if(!J)return;CS_JOB.delete(k);
+ if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){csKeep(k,u);csSet(k,u)}return}
+ const raw=PT_RAW;let u='';PT_RAW=1;try{const a=ap(J.m);u=csUrl(`<svg viewBox="10 -2 80 200" width="128" height="320">${fig(J.m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:J.p})}</svg>`)}catch(e){console.error(e)}finally{PT_RAW=raw}if(!u)return;
+ const im=new Image();im.onload=()=>{let r=u;try{const c=document.createElement('canvas');c.width=128;c.height=320;c.getContext('2d').drawImage(im,0,0,128,320);const q=c.toDataURL('image/webp',.88);if(q.length>200)r=q}catch(e){}csKeep(k,r);csSet(k,r)};im.onerror=()=>csSet(k,u);im.src=u}
+let CS_Q=[],CS_RUN=0;
+function csPump(){CS_RUN=0;const t=performance.now();while(CS_Q.length&&performance.now()-t<10){const i=CS_Q.shift();if(i.isConnected&&!CS_PIC.has(i.dataset.cs))csDraw(i.dataset.cs)}if(CS_Q.length)csGo()}
+function csGo(){if(!CS_RUN){CS_RUN=1;requestAnimationFrame(()=>setTimeout(csPump,0))}}
+const CS_IO=typeof IntersectionObserver=='undefined'?null:new IntersectionObserver(L=>{L.forEach(e=>{if(!e.isIntersecting)return;CS_IO.unobserve(e.target);CS_Q.push(e.target)});csGo()},{rootMargin:'160px'});
+let CS_SC=0;
+function csScan(){CS_SC=0;document.querySelectorAll('img.cslz:not([data-ob])').forEach(i=>{i.dataset.ob=1;const u=CS_PIC.get(i.dataset.cs);if(u){if(i.getAttribute('src')!=u)i.src=u;if(i.dataset.sl)CS_LAST[i.dataset.sl]=u;return}if(CS_IO)CS_IO.observe(i);else{CS_Q.push(i);csGo()}})}
+new MutationObserver(()=>{if(!CS_SC){CS_SC=1;requestAnimationFrame(csScan)}}).observe(document.documentElement,{childList:true,subtree:true});
+
+// ---- 2. costumes really worn ----------------------------------------------------------------------------------------
+const csIds=o=>{const L=((o.fm&&o.fm.sl)||[]).filter(x=>x&&x.m).slice().sort((a,b)=>(a.n||999)-(b.n||999)||(a.r|0)-(b.r|0)).map(x=>x.m);(o.slots||[]).forEach(i=>{if(i&&!L.includes(i))L.push(i)});return L};
+const csCen=o=>{const s=new Set((o.centers||[]).filter(x=>x!=null));if(!s.size)((o.fm&&o.fm.sl)||[]).forEach(x=>{if(x&&x.c&&x.m)s.add(x.m)});if(!s.size&&o.center!=null)s.add(o.center);return s};
+function csP(o,id){const mm=((o.cdz||{}).mem||{})[id];if(mm&&mm.own&&mm.own.p)return mm.own.p;const p=czFor(o,id);if(p&&p.hair&&typeof hzOf=='function'&&hzOf(o,id)){const q={...p};delete q.hair;return q}return p}
+// [{h,p,c: worn by a Center,o: worn by someone else,n: members}] — Center costumes first, then position order
+function csSetOf(ids,cen,pf){const M=new Map();ids.forEach(id=>{const p=pf(id);if(!p||typeof p!='object')return;const h=csH(p),e=M.get(h)||{h,p,c:0,o:0,n:0};if(cen.has(id))e.c++;else e.o++;e.n++;M.set(h,e)});const L=[...M.values()];return[...L.filter(e=>e.c),...L.filter(e=>!e.c)]}
+function csSongs(){const G=[],GL=(S.groups&&S.groups.length)?S.groups:[{id:null,name:''}],multi=GL.length>1;
+ const pjs=()=>{const L=[S.pj];try{const X=S.srx;if(X){if(X.stash&&X.stash.pj)L.push(X.stash.pj);(X.list||[]).forEach(z=>L.push(z.pj))}}catch(e){}return L.filter(Boolean)};
+ const add=(g,o,rank,sub,kind)=>{if(!o||!o.cdz)return;const L=csSetOf(csIds(o),csCen(o),id=>csP(o,id));if(L.length)G.push({key:'s'+(g.id??'')+'_'+o.id,kind:kind||'song',gid:g.id,t:o.title||'Untitled',sub:[sub,multi?g.name:''].filter(Boolean).join(' · '),rank,L})};
+ const ug=(g,x,rank,t)=>{const z=x&&x.scz&&x.scz.cdz;if(!z)return;const M=z.one&&z.one.p?[z.one.p]:Object.values(z.mem||{}).filter(v=>v&&v.ok&&v.own&&v.own.p).map(v=>v.own.p);if(!M.length&&z.main){const d=czD(z.main);if(d&&d.p)M.push(d.p)}const L=csSetOf(M.map((p,i)=>i),new Set(),i=>M[i]);if(L.length)G.push({key:'u'+(g.id??'')+'_'+(x.rid||x.id||rank),kind:'ug',gid:g.id,t:t||'Under Girls',sub:['Under Girls',multi?g.name:''].filter(Boolean).join(' · '),rank,L})};
+ GL.forEach((g,gi)=>{const run=()=>{const seen=new Set();pjs().forEach((p,pi)=>{[p.mainId,...(p.coup||[])].forEach((id,i)=>{const o=S.songs[id];if(!o||seen.has(id))return;seen.add(id);add(g,o,gi*1e6+pi*100+i,`${CS_T('In planning','กำลังทำ')}${i?'':' · '+CS_T('Title Track','เพลงหลัก')}`)});ug(g,p,gi*1e6+pi*100+90,(S.songs[p.mainId]||{}).title||p.title)});
+   const R=[...(S.singles||[]),...(S.albums||[])].map((x,i)=>({x,d:x.relDay??x.day??0,i})).sort((a,b)=>b.d-a.d||b.i-a.i);
+   R.forEach(({x},k)=>{const ids=[x.mainId,...(x.coup||[]),...((x.types||[]).flatMap(t=>t.songs||[])),...((x.trk||[]).map(t=>t&&t.id)),...(x.tracks||[])];let j=0;ids.forEach(id=>{const o=S.songs[id];if(!o||seen.has(id))return;seen.add(id);add(g,o,gi*1e6+1e4+k*100+Math.min(j++,89),`${x.title||''}${id==x.mainId?' · '+CS_T('Title Track','เพลงหลัก'):''}`)});ug(g,x,gi*1e6+1e4+k*100+90,x.title)});
+   Object.values(S.songs||{}).forEach(o=>{if(o&&!seen.has(o.id)&&o.cdz)add(g,o,gi*1e6+9e5,'')})};try{g.id==null?run():gsWith(g.id,run)}catch(e){console.error(e)}});
+ // Theater: the costumes of each song of each Stage
+ const ST={};try{Object.values((S.th&&S.th.st)||{}).forEach((s,si)=>{const K=thKeysAll().find(x=>x.key==s.k),go=()=>[...(s.items||[]),...((s.enc&&s.enc.items)||[])].forEach((it,i)=>{if(!it||it.k!='song')return;const mem=(it.cdz&&it.cdz.mem)||{},fo=((it.form||s.gform||{}).o||[]),ids=Object.keys(mem).map(Number).sort((a,b)=>((fo.indexOf(a)+1)||999)-((fo.indexOf(b)+1)||999)),cn=new Set([it.center,it.center2,...(it.center==null?[s.center,s.center2]:[])].filter(x=>x!=null));
+   let L=csSetOf(ids,cn,id=>{const v=mem[id];return v&&v.ok&&v.own&&v.own.p});if(!L.length&&it.cz){const p=thCzP(it.cz);if(p)L=csSetOf([0],new Set(),()=>p)}if(!L.length)return;G.push({key:'t'+s.id+'_'+it.id,kind:'stage',gid:K?K.gid:null,sid:s.id,t:(S.songs[it.song]||{}).title||'Song',sub:`${s.name||'Stage'} · ${thLabel(s.k)}`,rank:5e8+(1e4-si)*100+i,L})});K?gsWith(K.gid,go):go()})}catch(e){console.error(e)}
+ return G.sort((a,b)=>a.rank-b.rank)}
+// keep the library equal to what is really worn
+let CS_SYT=0,CS_SYS=null;
+function csSync(force){if(!S||(!force&&CS_SYS===S&&Date.now()-CS_SYT<2500))return;CS_SYS=S;CS_SYT=Date.now();try{const Z=czLib(),G=csSongs(),worn=new Set(),have=new Map();Z.ds.forEach(d=>{if(d&&d.p&&!have.has(csH(d.p)))have.set(csH(d.p),d)});
+  G.forEach(g=>g.L.forEach(e=>{worn.add(e.h);if(have.has(e.h))return;const b=(g.kind=='ug'?`${g.t} — Under Girls`:e.c?`${g.t} — Center`:g.t).slice(0,34),d={id:czId(),name:b,p:czClone(e.p),style:'',created:S.day,updated:S.day,auto:1,...(g.sid?{stg:g.sid,from:g.sub}:{})};Z.ds.push(d);d.name=plCzNum(b,d);have.set(e.h,d)}));
+  // automatically saved designs nobody wears and nothing refers to
+  let C=Z.ds.filter(d=>d&&d.auto&&d.p&&!worn.has(csH(d.p))&&!(ui.czE&&ui.czE.did==d.id));
+  if(C.length){let j='';const k=S.czLib;try{S.czLib=null;j=JSON.stringify(S)}finally{S.czLib=k}C=C.filter(d=>!j.includes(`"${d.id}"`))}
+  if(C.length){const s=new Set(C);Z.ds=Z.ds.filter(d=>!s.has(d));Z.bin=[...C.reverse(),...(Z.bin||[])].slice(0,60)}
+  return G}catch(e){console.error(e)}}
+function csBack(id){const Z=czLib(),d=(Z.bin||[]).find(x=>x.id==id);if(!d)return;Z.bin=Z.bin.filter(x=>x!==d);delete d.auto;Z.ds.push(d);toast(CS_T(`“${d.name}” is back in the library and stays there.`,`นำ “${d.name}” กลับเข้าคลังแล้ว และจะไม่ถูกเอาออกอีก`));render()}
+// groups shown in the library: worn sets, sets loaded from My Collection, the player's own designs
+function csGroups(){const Gs=csSync()||csSongs(),B=new Map();czLib().ds.forEach(d=>{if(d&&d.p&&!B.has(csH(d.p)))B.set(csH(d.p),d)});const used=new Set();
+ const G=Gs.map(g=>({...g,it:g.L.map(e=>{const d=B.get(e.h);if(d)used.add(d.id);return{...e,d}}).filter(e=>e.d)})).filter(g=>g.it.length);
+ const M=new Map();czLib().ds.forEach(d=>{if(!d||!d.p||!d.sg)return;used.add(d.id);const g=M.get(d.sg.id)||{key:'c'+d.sg.id,kind:'set',gid:null,t:d.sg.t,sub:CS_T('Set from My Collection','ชุดทั้งเพลงจากคลังของฉัน'),rank:8e8,it:[]};g.it.push({d,p:d.p,h:csH(d.p),c:d.sg.c?1:0,o:d.sg.o?1:0,n:0,k:d.sg.n|0});M.set(d.sg.id,g)});
+ M.forEach(g=>{g.it.sort((a,b)=>a.k-b.k);G.push(g)});const own=czLib().ds.filter(d=>d&&d.p&&!used.has(d.id));if(own.length)G.push({key:'own',kind:'own',gid:null,t:CS_T('My designs','ชุดที่ออกแบบเอง'),sub:CS_T('Not worn in a song','ยังไม่ได้ใช้ในเพลงไหน'),rank:9e8,it:own.slice().reverse().map(d=>({d,p:d.p,h:csH(d.p),c:0,o:0,n:0}))});return G}
+
+// ---- 3. "wear this song's costumes" -----------------------------------------------------------------------------------
+// who gets what: Center → Center costume(s); others → the other costumes in position order, repeating
+function csPlan(it,ids,cen){const C=it.filter(e=>e.c),O=it.filter(e=>e.o||!e.c),c=C.length?C:it.slice(0,1),o=O.length?O:c;let i=0,j=0;return ids.map(id=>cen.has(id)?{id,c:1,p:c[i++%c.length].p}:{id,c:0,p:o[j++%o.length].p})}
+const csTg={
+ song(id){const o=S.songs[id];if(!o||lockedSong(id)||(S.pj&&plReused(S.pj,o)))return null;const ids=czMembers(o).map(m=>m.id);if(!ids.length)return null;return{t:o.title||'Untitled',ids,cen:csCen(o),has:i=>{const v=((o.cdz||{}).mem||{})[i];return!!(v&&v.own&&v.ok)},put(i,p){const z=czSongZ(o),mm=z.mem[i]=z.mem[i]||{};mm.own={name:`${o.title} — ${get(i).name}`,p:czClone(p),updated:S.day};mm.ok=true},end(){o.czOk=false;czSync(o);if(view=='songcz'&&ui.scz)plCzLoad()}}},
+ th(){const X=thCzCtx();if(!X)return null;const ids=thForm(X.s,X.it,X.M).o.slice();return{t:(S.songs[X.it.song]||{}).title||'Song',ids,cen:new Set([thCen(X.s,X.it),thCen2(X.s,X.it)].filter(x=>x!=null)),has:i=>!!thCzOf(X.it,i),ok:()=>thCzG(X),put:(i,p)=>thSetOwn(X.it,i,p),end:thCzLoad}},
+ cc(iid){const C=ccCur(),r=C&&ccItem(C,iid);if(!r)return null;const it=r.it,X={C,s:r.s,it,idx:r.s.items.indexOf(it),M:ccPerf(it)};return{t:it.title,ids:X.M.slice(),cen:new Set((it.pos||[]).filter(z=>z.c&&z.m!=null).map(z=>z.m)),has:i=>!!(it.cz&&it.cz.done&&it.cz.done[i]),ok:()=>{const p=CC_SETOK;CC_SETOK=1;try{if(ccEdit(C))return true}finally{CC_SETOK=p}toast(CS_T('This concert can no longer be edited.','คอนเสิร์ตนี้แก้ไขไม่ได้แล้ว'),'err');return false},put:(i,p)=>ccDrSet(X,i,p),end(){if(view=='cccz')ccDrLoad()}}}};
+function csTarget(sc,arg){if(sc=='pick')return ui.czpk&&ui.czpk.ctx=='th'?csTg.th():ui.scz&&ui.scz.song!='__single'?csTg.song(ui.scz.song):null;if(sc=='dz')return ui.ccdz&&csTg.cc(ui.ccdz.iid);if(sc=='dl')return ui.ccdr&&csTg.cc(ui.ccdr.iid);if(sc=='lib')return arg!=null?csTg.song(arg):null;return null}
+const csTargets=()=>czSongs().map(x=>x[0]).filter(o=>csTg.song(o.id));
+function csWear(sc,key,arg){const g=csGroups().find(x=>x.key==key);if(!g)return;
+ if(sc=='lib'&&arg==null){const L=csTargets();if(!L.length)return toast(CS_T('No song is being prepared (or its Senbatsu is not chosen yet). Stage and concert songs: open their dressing page and use “Costume Library”.','ยังไม่มีเพลงที่กำลังทำอยู่ หรือยังไม่ได้เลือกเซ็ม (ถ้าจะใส่ให้เพลงสเตจ/คอนเสิร์ต ให้เปิดหน้าแต่งตัวของเพลงนั้นแล้วกดคลังชุด)'),'err');
+  if(L.length>1){ui.mod={t:'html',h:`<h2 class="ht">${CS_T('Which song wears it?','ให้เพลงไหนใส่?')}</h2><div class="cspk">${L.map(o=>`<button class="b" onclick="csWear('lib','${key}',${esc(JSON.stringify(o.id))})">${esc(o.title||'Untitled')}</button>`).join('')}</div>`};return render()}arg=L[0].id}
+ const T=csTarget(sc,arg);if(!T||!T.ids.length)return toast(CS_T('This song cannot be dressed now.','เพลงนี้ใส่ชุดตอนนี้ไม่ได้'),'err');const P=csPlan(g.it,T.ids,T.cen),n=P.filter(x=>T.has(x.id)).length;ui.csw={sc,arg,T,P,g};
+ ui.mod={t:'html',h:`<h2 class="ht">${CS_T('Wear the costumes of','สวมชุดจากเพลง')} “${esc(g.t)}”</h2><p class="st">${CS_T(`Song: “${esc(T.t)}”. The Center wears the Center costume; the others wear the remaining costumes in position order.`,`ใส่ให้เพลง “${esc(T.t)}” เซ็นเตอร์ใส่ชุดเซ็นเตอร์ คนอื่นเรียงชุดที่เหลือตามตำแหน่งวนไป`)}${n?` <b>${CS_T(`${n} costume(s) already chosen will be replaced.`,`ชุดที่ตั้งไว้แล้ว ${n} คนจะถูกแทนที่`)}</b>`:''}</p>
+ <div class="cswg">${P.map((x,i)=>{const m=get(x.id);return m?`<div class="${x.c?'cen':''}">${csImg(x.p,54,m)}<b>${esc(m.name.split(' ')[0])}</b><small>${x.c?CS_T('Center','เซ็นเตอร์'):'#'+(i+1)}</small></div>`:''}).join('')}</div>
+ <div class="row csfoot"><button class="b p" onclick="csWearGo()">${CS_T('Wear','สวมชุด')}</button><button class="b" onclick="ui.mod=null;render()">${CS_T('Cancel','ยกเลิก')}</button></div>`};render()}
+function csWearGo(){const W=ui.csw;if(!W)return;if(W.T.ok&&!W.T.ok())return;W.P.forEach(x=>{if(get(x.id))W.T.put(x.id,x.p)});W.T.end();ui.csw=null;ui.mod=null;ui.czpk=null;CS_SYT=0;toast(CS_T(`${W.P.length} member(s) of “${W.T.t}” wear the costumes of “${W.g.t}”.`,`เมม ${W.P.length} คนในเพลง “${W.T.t}” ใส่ชุดจาก “${W.g.t}” แล้ว`));render()}
+
+// ---- folded list by song (used by the studio, both pickers and My Collection) ---------------------------------------------
+const CS_FD={};
+const csCap=(e,i)=>e.c&&!e.o?CS_T('Center','เซ็นเตอร์'):e.c?CS_T('Center + others','เซ็นเตอร์และคนอื่น'):CS_T('Senbatsu','เซ็มบัตสึ');
+function csBody(sc,g){const F=CS_FD[sc];return`${F.top?F.top(g):''}<div class="${F.cls}">${g.it.map((e,i)=>F.card(e.d,e,i,g)).join('')}</div>`}
+// sc: list name · keep(d): filter · card(d,e,i,g): one design · top(g): buttons above the designs
+function csFold(sc,{keep,card,top,cls,wear,all}){const G=csGroups().map(g=>keep?{...g,it:g.it.filter(e=>keep(e.d))}:g).filter(g=>g.it.length);CS_FD[sc]={G,card,top,cls:cls||'csgrid'};ui.csO=ui.csO||{};
+ return`<div class="csfold">${G.map(g=>{const on=ui.csO[sc]==g.key;return`<div class="csg ${on?'on':''}" data-g="${esc(g.key)}"><div class="csh"><button class="cshb" onclick="csTog('${sc}','${esc(g.key)}')" aria-expanded="${on}">${csImg(g.it[0].p,26)}<span><b>${esc(g.t)}</b><small>${esc(g.sub)} · ${g.it.length} ${CS_T('design(s)','แบบ')}</small></span><i></i></button>${wear&&g.kind!='own'?`<button class="b s p" onclick="csWear('${sc}','${esc(g.key)}')">${CS_T('Wear this set','สวมชุดเพลงนี้')}</button>`:''}</div><div class="csb">${on?csBody(sc,g):''}</div></div>`}).join('')||`<p class="st">${CS_T('No costume here yet.','ยังไม่มีชุดในหมวดนี้')}</p>`}</div>`}
+// open / close without redrawing the page
+function csTog(sc,key){const F=CS_FD[sc];if(!F)return;const was=ui.csO[sc]==key;ui.csO[sc]=was?null:key;document.querySelectorAll('.csg').forEach(el=>{if(el.closest('.mod')?sc=='lib':sc!='lib')return;const on=!was&&el.dataset.g==key,g=on&&F.G.find(x=>x.key==key);el.classList.toggle('on',on);el.querySelector('.cshb').setAttribute('aria-expanded',on);el.querySelector('.csb').innerHTML=on?csBody(sc,g):''});
+ try{const R={pick:()=>czPickHtml(),dz:()=>ccDzHtml(),dl:()=>ccDrLibHtml(),mc:()=>mcolHtml()}[sc];if(R&&ui.mod&&ui.mod.t=='html')ui.mod.h=R()}catch(e){console.error(e)}}
+// the library card of the Costume Studio
+const csShut=t=>czzMob()&&(ui.czzView!='costume'||(ui.czzT||'items')!=t);
+function csLibCards(d){if(csShut('closet'))return'<div data-csw="1"></div>';const Z=czLib();
+ return csFold('lib',{wear:1,cls:'csgrid',top:g=>g.kind=='own'?'':`<div class="row"><button class="b s" onclick="mcolStSave('${esc(g.key)}')">${CS_T('Save this set on this device','บันทึกชุดทั้งเพลงลงเครื่อง')}</button></div>`,
+  card:(x,e,i,g)=>`<button class="czcardb ${ui.czE&&ui.czE.did==x.id?'on':''}" onclick="czPick('${x.id}')">${csImg(x.p,48)}<b>${esc(x.name)}</b><small>${g.kind=='own'||g.kind=='ug'?'':csCap(e)}${e.n?` · ${e.n} ${CS_T('member(s)','คน')}`:''}</small></button>`})
+ +((Z.bin||[]).length?`<details class="csbin"><summary>${CS_T('Not used in any song','ชุดที่ไม่ได้ใช้จริง')} (${Z.bin.length})</summary><p class="st">${CS_T('Saved while planning but not worn in the end. Tap one to keep it in the library.','เคยบันทึกตอนทำเพลงแต่สุดท้ายไม่มีใครใส่ แตะเพื่อนำกลับเข้าคลัง')}</p><div class="csgrid">${Z.bin.map(x=>`<button class="czcardb" onclick="csBack('${x.id}')">${csImg(x.p,48)}<b>${esc(x.name)}</b></button>`).join('')}</div></details>`:'')}
+{const f=czAssignPanel;czAssignPanel=function(){return csShut('assign')?'<div class="c czasg" data-csw="1"></div>':f.apply(this,arguments)}}
+{const f=czzTab;czzTab=function(t,g){const r=f.apply(this,arguments);if(t!='items'&&document.querySelector(`.czzpanel [data-tab="${t}"] [data-csw]`))render();return r}}
+// a new song set must be seen at once
+['plCzSave','plCzCpGo','czPickUse','thCzSave','doRelease'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){const r=f.apply(this,arguments);CS_SYT=0;return r}});
+{const f=doRelease;doRelease=function(){const r=f.apply(this,arguments);csSync(1);return r}}
+['czPickOpen','ccDzOpen','ccLibOpen','ccDrLibOpen','mcolOpen'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){csSync(1);return f.apply(this,arguments)}});
 
 </script>
 </body></html>
