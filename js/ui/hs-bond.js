@@ -20,7 +20,7 @@ function hbKami(s,n,to,why,F,R){n=Math.min(s.n,Math.round(n));if(n<=0||to==null|
 function hbDay(ev,x,part){const P=ev.plan,fb=S.fb;if(!P||P.v!=3||!fb||!Array.isArray(fb.segs))return;const F=P.fx=P.fx||hbNew(),Row=new Map(P.rows.map(r=>[r.mid,r])),R={},n0=fb.segs.length,D=hsDemand(ev,x,P.tickets),sum={};
  D.segs.forEach(([,Z])=>Z.forEach(([id,q])=>{sum[id]=(sum[id]||0)+q}));P.rows.forEach(r=>{R[r.mid]=r.fx=r.fx||{g:0,b:0,n:0,kg:0,kl:0,og:0,ol:0}});
  const kf=id=>{const r=Row.get(id),z=D.M[id];if(!r||!z||!z.ses)return 0;return Math.min(1,(r.own||0)/Math.max(1,z.ses))*(part==1?r.d1:r.d2+r.dx)/Math.max(1,r.inter)},K={};P.rows.forEach(r=>K[r.mid]=kf(r.mid));
- const mates=id=>{const r=Row.get(id);return P.fmt=='ind'||!r?[]:P.rows.filter(z=>z.bi==r.bi&&z.mid!=id).sort((a,b)=>(b['q'+part]||0)-(a['q'+part]||0)).slice(0,4)},MT={};P.rows.forEach(r=>MT[r.mid]=mates(r.mid));
+ const mates=id=>{const r=Row.get(id);return hsSolo(P.fmt)||!r?[]:P.rows.filter(z=>z.bi==r.bi&&z.mid!=id).sort((a,b)=>(b['q'+part]||0)-(a['q'+part]||0)).slice(0,4)},MT={};P.rows.forEach(r=>MT[r.mid]=mates(r.mid));
  D.segs.forEach(([s,Z])=>{if(!(s.n>0)||!HB_X[s.ft])return;s.h=s.h||{};s.af=s.af||{};const fk=(typeof FB_FK!='undefined'&&FB_FK[s.fk]||[0,1])[1],N=s.n,A={up:0,dn:0,hx:0,dz:0,lv:0,kd:0},kc=[],e0=s.loy;let dl=0;
   Z.forEach(([id,q,pp,rel])=>{const r=Row.get(id),p=Math.min(N,pp*(K[id]||0));if(!r||p<=0)return;const Q=(r['q'+part]??r.q)+fbJit(-6,6),d=Q-HB_X[s.ft]-(e0-50)*.06,g=fbCl(.2+d*.011,.02,.62),b=fbCl(.05-d*.009,.004,.5),G=p*g,B=p*b,dk='d'+id,base=rel=='k'?N:Math.max(1,(rel=='o'?s.o[id]:s.u[id])||1),rep=fbCl(2*(s.h[dk]||0)/base,0,1),w=Math.min(1,p/base),a=fxAf(s,id,rel=='k');
    F.good+=G;F.bad+=B;F.ppl+=p;const f=R[id];f.g+=G;f.b+=B;f.n+=p;s.af[id]=fbCl(a+(g*7-b*9)*w);dl+=(g*4-b*(4+4*rep))*p/N;
@@ -38,7 +38,7 @@ function hbDay(ev,x,part){const P=ev.plan,fb=S.fb;if(!P||P.v!=3||!fb||!Array.isA
   const up=HB_UP[s.ft];if(up&&s.n>0){const lim={casual:0,oshi:44,dedicated:58}[s.ft],n=Math.min(s.n,fbRound(A.up*up[1]*(s.loy<lim?.25:1)*(.6+.8*(s.eng||50)/100)*({s:.7,n:1,f:1.1}[s.fk]||1)));if(n>0){const t=n>=s.n?s:fbSplit(s,n);t.ft=up[0];t.loy=fbCl(t.loy+5);t.eng=fbCl(t.eng+5);F[up[0]=='oshi'?'up':up[0]=='dedicated'?'upd':'uph']+=t.n;if(t===s)return}}
   const dn=HB_DN[s.ft];if(dn){const n=fbRound(A.dn);if(n>0&&n<s.n){const t=fbSplit(s,n);t.ft=dn;t.loy=fbCl(t.loy-7);t.eng=fbCl(t.eng-5);F.dn+=t.n}}
   {const n=fbRound(A.dz);if(n>0&&n<s.n){const t=fbSplit(s,n);t.pf=t.ft;t.ft='dormant';t.dsince=S.day;t.eng=fbCl(t.eng*.5);F.dz+=t.n}}
-  {const n=fbRound(A.lv);if(n>0&&n<s.n)F.lv+=fxFormer(s,n,'Disappointed at Handshake Events')}});
+  {const n=fbRound(A.lv);if(n>0&&n<s.n)F.lv+=fxFormer(s,n,P.fmt=='two'?'Disappointed at 2-Shot Events':'Disappointed at Handshake Events')}});
  for(const k in F)F[k]=Math.round(F[k]);P.rows.forEach(r=>{for(const k in r.fx)r.fx[k]=Math.round(r.fx[k])});
  fb.ver=(fb.ver||0)+1;if(fb.segs.length>Math.max(500,n0+150))fbMerge();if(FD_DEFER)FD_DIRTY=1;else{fdFixAll();fdWrite()}}
 {const f=hsRun2;hsRun2=function(ev,part){const was=ev&&ev['r'+part];const r=f.apply(this,arguments);try{if(ev&&!was&&ev['r'+part]&&ev.plan&&ev.plan.v==3&&!ev['hb'+part]){ev['hb'+part]=1;const x=S.singles.find(s=>s.rid==ev.rid);if(x)hbDay(ev,x,part)}}catch(e){console.error(e)}return r}}
@@ -63,4 +63,4 @@ Object.assign(CM_I,{
  hsLine:{tone:'u',who:'any',en:["{m}'s queue wrapped around the hall twice","They had to add extra sessions because of {m}'s line","Arrived early and {m}'s lane was already endless"],th:["แถว {m} วนรอบฮอลล์ไปสองรอบ","ต้องเพิ่มรอบเพราะแถว {m} ยาวเกิน","ไปแต่เช้าแล้วนะ แถว {m} ยาวจนมองไม่เห็นปลายแถว"]}});
 function hbTalk(ev){const P=ev&&ev.plan;if(!P||P.v!=3)return null;const L=P.rows.filter(r=>get(r.mid)&&r.inter>0),out=[],add=(i,r)=>{if(r&&!out.some(z=>z.sub==r.mid))out.push({i,sub:r.mid,v:{m:r.mid}})};if(!L.length)return null;
  const q=L.slice().sort((a,b)=>b.q-a.q),lo=q[q.length-1];if(q[0].q>=52)add('hsWarm',q[0]);if(lo.q<45)add('hsTired',lo);const nw=L.slice().sort((a,b)=>((b.fx||{}).og||0)+((b.fx||{}).kg||0)-((a.fx||{}).og||0)-((a.fx||{}).kg||0))[0];if(nw&&nw.fx&&nw.fx.og+nw.fx.kg>=5)add('hsNew',nw);
- if(P.fmt=='ind'){const t=L.slice().sort((a,b)=>b.inter-a.inter)[0];if(t.ex||t.dh>=6)add('hsLine',t)}if(!out.length)add('hsFun',q[0]);return out}
+ if(hsSolo(P.fmt)){const t=L.slice().sort((a,b)=>b.inter-a.inter)[0];if(t.ex||t.dh>=6)add('hsLine',t)}if(!out.length)add('hsFun',q[0]);if(P.fmt=='two')out.forEach(o=>o.i=o.i.replace(/^hs/,'tw'));return out}

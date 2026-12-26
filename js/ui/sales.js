@@ -69,9 +69,9 @@ function seDay(x,d){const SL=x&&x.sale;if(!SL||SL.last!=null&&SL.last>=d)return 
   else{if(e.st=='closed')return;if(d<e.open){e.st='upcoming';return}e.st='open';const T=e.close-e.open+1,i=d-e.open,w=T==1?1:i==0?.25:i==T-1?.12:(T>2?.63/(T-2):.75);const dm=e.P*w*(T>1?.85+Math.random()*.3:1)+e.fr;n=Math.floor(dm);e.fr=dm-n;e.sold+=n;if(d>=e.close){e.st='closed';e.closedDay=d;SE_Q.push({k:'pre',rid:x.rid,id:e.id,gid:gsAg()})}}
   e.dl=e.dl||{};if(n)e.dl[d]=(e.dl[d]||0)+n;tot+=n});
  {const room=Math.max(0,CD_MAX-(x.sales||0));if(tot>room){let cut=tot-room;SL.eds.slice().reverse().forEach(e=>{const t=(e.dl&&e.dl[d])||0;if(!t||cut<=0)return;const c=Math.min(t,cut);e.dl[d]-=c;e.sold-=c;cut-=c});tot=room}if((x.sales||0)+tot>=CD_MAX)SL.eds.forEach(e=>{if(e.st=='selling'||e.st=='open'){e.st='ended';e.endDay=d}})}
- if(tot){x.dsl[d]=(x.dsl[d]||0)+tot;x.sales+=tot;x.cd.units+=tot;x.cd.orders+=Math.max(1,Math.round(tot/1.05));if(x.seHs)x.cd.tickets+=tot;const rev=tot*SE_PRICE;x.rev+=rev;SL.pr=(SL.pr||0)+rev;const fr=tot*.2+SL.fc,nf=Math.floor(fr);SL.fc=fr-nf;x.fans+=nf;S.fans+=nf}
+ if(tot){x.dsl[d]=(x.dsl[d]||0)+tot;x.sales+=tot;x.cd.units+=tot;x.cd.orders+=Math.max(1,Math.round(tot/1.05));if(x.seHs)x.cd.tickets+=tot;const rev=tot*crNetX(x);x.rev+=rev;SL.pr=(SL.pr||0)+rev;if(x.price)SL.pg=(SL.pg||0)+tot*x.price;const fr=tot*.2+SL.fc,nf=Math.floor(fr);SL.fc=fr-nf;x.fans+=nf;S.fans+=nf}
  // revenue is booked once a week (and when the last edition stops selling) to keep the ledger short
- const live=SL.eds.some(e=>e.st=='selling'||e.st=='open'||e.st=='upcoming');if(SL.pr&&((d-x.relDay)%7==0||!live)){earn(SL.pr,`CD sales: ${x.title}`);SL.pr=0}return tot}
+ const live=SL.eds.some(e=>e.st=='selling'||e.st=='open'||e.st=='upcoming');if(SL.pr&&((d-x.relDay)%7==0||!live)){FIN_GROSS=SL.pg||null;try{earn(SL.pr,`CD sales: ${x.title}`)}finally{FIN_GROSS=null}SL.pr=0;SL.pg=0}return tot}
 let SE_Q=[];
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&S.groups)S.groups.forEach(g=>gsWith(g.id,()=>(S.singles||[]).forEach(x=>{if(x.sale&&x.sale.eds.some(e=>e.st=='selling'||e.st=='open'||e.st=='upcoming'))seDay(x,S.day)})))}catch(e){console.error(e)}
  try{seMonthCheck()}catch(e){console.error(e)}return r}}

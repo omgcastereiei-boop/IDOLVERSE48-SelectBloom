@@ -89,7 +89,7 @@ function geMotivate(e,p,prev){e.mot=e.mot||{};const live=geLive(e),PS=new Set(li
  S.cal=S.cal||[];S.cal.push({id:'e'+(++S.sid),type:'gevote',ge:e.id,title:`${e.name} — voting closes`,day:e.vEnd,members:[],done:false})}}
 {const f=geDay;geDay=function(e){if(!e||!e.v2)return f.apply(this,arguments);const x=geSingleOf(e);if(!x||e.st!='voting')return;
  while(e.salesDay<Math.min(S.day,e.vEnd)){const d=++e.salesDay;geSurgeDay(e);for(const k in e.mot)e.mot[k]=+(1+(e.mot[k]-1)*.985).toFixed(4);
-  const u=geBuyDay(e,x,d);x.sales=(x.sales||0)+u;x.cd.units+=u;x.cd.orders=(x.cd.orders||0)+Math.round(u/1.05);const rev=u*300;x.rev=(x.rev||0)+rev;if(rev)earn(rev,`Election CD sales: ${x.title}`);e.tokens+=u;
+  const u=geBuyDay(e,x,d);x.sales=(x.sales||0)+u;x.cd.units+=u;x.cd.orders=(x.cd.orders||0)+Math.round(u/1.05);const rev=u*crNetX(x);x.rev=(x.rev||0)+rev;if(rev)crEarn(x,u,rev,`Election CD sales: ${x.title}`);e.tokens+=u;
   const v=geCast2(e,d);e.daily.push({day:d,sales:u,cum:x.cd.units,tok:e.tokens,votes:v});if(d==e.p1)gePrelimN(e,1);if(d==e.p2)gePrelimN(e,2)}
  if(e.salesDay>=e.vEnd)geClose(e)}}
 const geSup=id=>{let k=0,o=0;geSegs().forEach(s=>{if(!(s.n>0))return;if(s.k==id)k+=s.n;else if(s.o&&s.o[id])o+=Math.min(s.o[id],s.n)});return{k,o,u:k+o}};

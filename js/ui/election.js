@@ -84,7 +84,7 @@ function geStartVoting(e,x){if(e.st!='producing')return;e.parts=e.parts.filter(i
  e.tokens+=x.cd.units;e.salesDay=S.day;const v=geCastDay(e,x);e.daily.push({day:S.day,sales:x.cd.units,cum:x.cd.units,tok:e.tokens,votes:v});gePrelim(e,'Preliminary Results (Release Day)');
  S.cal=S.cal||[];S.cal.push({id:'e'+(++S.sid),type:'gevote',ge:e.id,title:`${e.name} — voting closes`,day:e.vEnd,members:[],done:false})}
 function geDay(e){const x=geSingleOf(e);if(!x||e.st!='voting')return;while(e.salesDay<Math.min(S.day,e.vEnd)){e.salesDay++;const d0=S.day;
-  geSurgeDay(e);const u=geDemand(e,x);x.sales=(x.sales||0)+u;x.cd.units+=u;x.cd.orders=(x.cd.orders||0)+Math.round(u/1.05);const rev=u*300;x.rev=(x.rev||0)+rev;if(rev)earn(rev,`Election CD sales: ${x.title}`);e.tokens+=u;const v=geCastDay(e,x);e.daily.push({day:e.salesDay,sales:u,cum:x.cd.units,tok:e.tokens,votes:v});void d0;
+  geSurgeDay(e);const u=geDemand(e,x);x.sales=(x.sales||0)+u;x.cd.units+=u;x.cd.orders=(x.cd.orders||0)+Math.round(u/1.05);const rev=u*crNetX(x);x.rev=(x.rev||0)+rev;if(rev)crEarn(x,u,rev,`Election CD sales: ${x.title}`);e.tokens+=u;const v=geCastDay(e,x);e.daily.push({day:e.salesDay,sales:u,cum:x.cd.units,tok:e.tokens,votes:v});void d0;
   const t=e.salesDay-e.vStart;if(t>0&&t%14==0&&e.vEnd-e.salesDay>=7)gePrelim(e,`Preliminary Results — Update ${Math.round(t/14)+1}`)}
  if(e.salesDay>=e.vEnd)geClose(e)}
 function geSig(rows){let h=2166136261;const s=JSON.stringify(rows.map(r=>[r.id,r.rank,r.votes]));for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)}

@@ -40,7 +40,7 @@ const FIN_XRULES=[[/salar/i,'msal'],[/^Job payment/,'mjob'],[/revenue share/i,'m
 function finCatOf(a,l){l=String(l||'');if(a>=0){for(const[re,c,o]of FIN_RULES)if(re.test(l))return[c,o];return['other',{}]}for(const[re,c]of FIN_XRULES)if(re.test(l))return[c,{}];return['ops',{}]}
 // project key from a description (single / album / MV / concert / roadshow / event / drama / theater)
 function finProjOf(l){l=String(l||'');let m;
- if((m=l.match(/^(?:Production|Sales|CD sales|Election CD sales|Release Day Mini Concert|Handshake Event day \d+(?: cost)?|MV production(?: \(revised budget\))?|MV refund|Costume production|Single production|Job payment · (?:recording|MV filming|handshake event)): (.+?)(?: \(.*\))?$/)))return'single:'+m[1].replace(/^.*“|”$/g,'');
+ if((m=l.match(/^(?:Production|Sales|CD sales|Election CD sales|Release Day Mini Concert|(?:Handshake|2-Shot) Event day \d+(?: cost)?|MV production(?: \(revised budget\))?|MV refund|Costume production|Single production|Job payment · (?:recording|MV filming|handshake event|2-shot event)): (.+?)(?: \(.*\))?$/)))return'single:'+m[1].replace(/^.*“|”$/g,'');
  if((m=l.match(/^Album(?: sales)?: (.+)$/)))return'album:'+m[1];
  if((m=l.match(/^Concert [^:]*: (.+?)(?: · Performance \d+| \(.*\))?$/))||(m=l.match(/^Job payment · concert: (.+?)(?: · .*)?$/)))return'concert:'+m[1];
  if((m=l.match(/^Road ?[Ss]how[^:]*: (.+?)(?: day \d| \(.*\))?$/))||(m=l.match(/^Job payment · roadshow: (.+?)(?: day \d)?$/)))return'road:'+m[1];
@@ -55,6 +55,7 @@ function finS(){if(!S)return null;let X=S.fx;if(!X||typeof X!='object')X=S.fx={}
 const finYM=d=>{const t=new Date(2026,3,1+d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')};
 const finFY=d=>{const t=new Date(2026,3,1+d);return t.getMonth()>=3?t.getFullYear():t.getFullYear()-1}; // fiscal year starts in April
 function finLedger(){try{if(typeof gsFin=='function')return gsFin()}catch(e){}S.fin=S.fin||{seq:0,tx:[]};S.fin.tx=S.fin.tx||[];return S.fin}
+let FIN_GROSS=null; // retail value of the CDs in the next CD sales posting (release-price.js)
 let FIN_GID=null; // a caller may name the group a posting belongs to
 // the one place where the company's money changes
 function finPost(o){if(!S)return null;let a=Math.round(+o.a);if(!isFinite(a)||a===0&&!o.zero)return null;const X=finS(),key=o.key||null;
@@ -63,7 +64,7 @@ function finPost(o){if(!S)return null;let a=Math.round(+o.a);if(!isFinite(a)||a=
  const l=String(o.l||'');let cat=o.cat,opt={};if(!cat){[cat,opt]=finCatOf(a,l)}else if(a>=0){const r=FIN_RULES.find(z=>z[1]==cat);opt=o.rule||{}}
  // sales: gross receipts and channel deductions; the company receives the allocated (net) amount only
  let gross=null,ded=0,cash=a;
- if(a>0&&!o.net){if(o.gross!=null){gross=Math.round(o.gross);ded=Math.max(0,gross-a)}else if(opt.k){gross=Math.round(a*opt.k);ded=gross-a}else if(opt.d){gross=a;ded=Math.round(a*opt.d);cash=a-ded}}
+ if(a>0&&!o.net){if(o.gross==null&&FIN_GROSS!=null&&cat=='cd')o={...o,gross:FIN_GROSS};if(o.gross!=null){gross=Math.round(o.gross);ded=Math.max(0,gross-a)}else if(opt.k){gross=Math.round(a*opt.k);ded=gross-a}else if(opt.d){gross=a;ded=Math.round(a*opt.d);cash=a-ded}}
  S.money+=cash;if(cash>=0){if(!FIN_FIN[cat])S.inc=(+S.inc||0)+cash}else{if(!FIN_FIN[cat])S.exp=(+S.exp||0)-cash}S.mOk=S.money;
  const F=finLedger(),id='TX'+(++F.seq);let gid=o.gid!=null?o.gid:FIN_GID;if(gid==null){try{gid=typeof GS_TXG!='undefined'&&GS_TXG!=null?GS_TXG:(typeof gsAg=='function'?gsAg():S.ag)}catch(e){gid=S.ag}}
  const proj=o.proj!==undefined?o.proj:finProjOf(l);
@@ -77,7 +78,7 @@ function finPost(o){if(!S)return null;let a=Math.round(+o.a);if(!isFinite(a)||a=
  if(FIN_FIN[cat])M.fin[cat]=(M.fin[cat]||0)+cash;else if(cash>=0)M.inc[cat]=(M.inc[cat]||0)+cash;else M.exp[cat]=(M.exp[cat]||0)-cash;if(gross!=null){M.gross+=gross;M.ded+=ded}
  if(proj){const P=X.proj[proj]=X.proj[proj]||{k:proj,inc:0,exp:0,d0:S.day,d1:S.day,n:0};if(FIN_FIN[cat]){}else if(cash>=0)P.inc+=cash;else P.exp-=cash;P.d1=S.day;P.n++}
  return tx}
-function finSrcOf(cat,l){if(/Theater/.test(l))return'theater';if(/Concert/.test(l))return'concert';if(/Road ?[Ss]how/.test(l))return'roadshow';if(/Handshake|Hi-Touch/.test(l))return'fan events';if(/External event|Music program/.test(l))return'external events';if(/Election/.test(l))return'election';if(/Drama/.test(l))return'drama';if(/MV|Music Video/.test(l))return'music video';if(/Album/.test(l))return'album';if(/Production|CD sales|Sales:/.test(l))return'single';if(/Audition/.test(l))return'audition';if(/salar|Job payment|revenue share/i.test(l))return'members';return'company'}
+function finSrcOf(cat,l){if(/Theater/.test(l))return'theater';if(/Concert/.test(l))return'concert';if(/Road ?[Ss]how/.test(l))return'roadshow';if(/Handshake|Hi-Touch|2-Shot/.test(l))return'fan events';if(/External event|Music program/.test(l))return'external events';if(/Election/.test(l))return'election';if(/Drama/.test(l))return'drama';if(/MV|Music Video/.test(l))return'music video';if(/Album/.test(l))return'album';if(/Production|CD sales|Sales:/.test(l))return'single';if(/Audition/.test(l))return'audition';if(/salar|Job payment|revenue share/i.test(l))return'members';return'company'}
 // reversal of a posted transaction (refund / cancellation): posts the opposite amount once
 function finReverse(txid,why){const F=finLedger(),t=F.tx.find(x=>x.id==txid);if(!t)return null;const a=t.io=='in'?-t.amt:t.amt;return finPost({a,l:`Reversal: ${t.desc}${why?' — '+why:''}`,cat:t.cat,net:1,key:'rev:'+txid,rev:txid,mid:t.mid,proj:t.proj||null,gid:t.gid})}
 // income & expenses through the engine ---------------------------------------------------------------------------------

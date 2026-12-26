@@ -29,7 +29,7 @@ function evRoadSpec(ev,retro){const x=evSingle(ev.rid),l=RSL[ev.loc||ev.locId];r
 function evHsTop(ev,P){let rank;if(P&&Array.isArray(P.rows)&&P.rows.length)rank=P.rows.map(r=>({id:r.mid,g:r.gain||0,i:r.inter||0}));
  else{const ids=[...new Set([...((ev.r1&&ev.r1.present)||[]),...((ev.r2&&ev.r2.present)||[])])];rank=(ids.length?ids:(ev.members||[])).map(id=>({id,g:0,i:0}))}
  rank.forEach(x=>{const m=get(x.id);x.p=m?m.pop:0});rank.sort((a,b)=>b.g-a.g||b.i-a.i||b.p-a.p||a.id-b.id);return rank.slice(0,5)}
-function evHsSpec(ev,retro){const x=evSingle(ev.rid),top=evHsTop(ev,ev.plan||ev.res||null),sp=evSpec('hs',ev.rid,x?x.mainId:null,top.map(t=>t.id),{t:x?x.title:(ev.st||''),day:ev.day,retro,eid:ev.id});sp.top5=1;sp.rank=top.map(t=>({id:t.id,g:t.g}));return sp}
+function evHsSpec(ev,retro){const x=evSingle(ev.rid),top=evHsTop(ev,ev.plan||ev.res||null),sp=evSpec('hs',ev.rid,x?x.mainId:null,top.map(t=>t.id),{t:x?x.title:(ev.st||''),day:ev.day,retro,eid:ev.id});sp.top5=1;if((ev.fmt||(ev.res&&ev.res.fmt))=='two')sp.fmt='two';sp.rank=top.map(t=>({id:t.id,g:t.g}));return sp}
 // upgrade an older handshake image (all members) to the Top 5, keeping the looks/costumes it recorded
 function evHsUpgrade(sp,ev){if(!sp||sp.k!='hs'||sp.top5)return;const top=evHsTop(ev,ev.plan||ev.res||null),byId=new Map(sp.m.map(z=>[z.id,z]));let m=top.map(t=>byId.get(t.id)).filter(Boolean);if(!m.length)m=sp.m.slice(0,5);sp.m=m;sp.rank=top.filter(t=>byId.has(t.id)).map(t=>({id:t.id,g:t.g}));sp.top5=1;if(sp.eid==null)sp.eid=ev.id;EV_SVG.delete(sp)}
 // attach exactly once, when the event first happens
@@ -129,18 +129,18 @@ function evHsSvg(sp){let s=`<defs><linearGradient id="evtab" x1="0" y1="0" x2="0
   s+=`<path d="M${cx-38} 450Q${cx-40} 398 ${cx} 394Q${cx+40} 398 ${cx+38} 450Z" fill="${sc}"/><path d="M${cx+24} 402Q${cx+30} 370 ${cx+14} 344" stroke="${sc}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="${cx+13}" cy="341" r="7" fill="#f8d9c6"/><ellipse cx="${cx}" cy="374" rx="24" ry="25" fill="${hc}"/><path d="M${cx-14} 360q14 -10 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".25"/>`});
  s+=`<rect x="536" y="14" width="250" height="40" rx="12" fill="#f39ac1" stroke="#fff" stroke-width="3"/><text x="661" y="40" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="16" fill="#fff">HANDSHAKE EVENT</text>`;
  return s+evLabel(evT('Handshake Event')+' · TOP 5',sp.t)}
-function evImgSvg(sp){if(!sp||!sp.m)return'';if(EV_SVG.has(sp))return EV_SVG.get(sp);const body=sp.k=='release'?evReleaseSvg(sp):sp.k=='road'?evRoadSvg(sp):evHsSvg(sp),label=sp.k=='release'?'Release Day Mini Concert':sp.k=='road'?'Roadshow':'Handshake Event';
+function evImgSvg(sp){if(!sp||!sp.m)return'';if(EV_SVG.has(sp))return EV_SVG.get(sp);const body=sp.k=='release'?evReleaseSvg(sp):sp.k=='road'?evRoadSvg(sp):sp.fmt=='two'?twEvSvg(sp):evHsSvg(sp),label=sp.k=='release'?'Release Day Mini Concert':sp.k=='road'?'Roadshow':sp.fmt=='two'?'2-Shot Event':'Handshake Event';
  const out=`<svg viewBox="0 0 800 450" class="evimg" role="img" aria-label="${esc(evT(label)+' — '+(sp.t||''))}" xmlns="http://www.w3.org/2000/svg"><clipPath id="evclip"><rect width="800" height="450" rx="14"/></clipPath><g clip-path="url(#evclip)">${body}</g></svg>`;EV_SVG.set(sp,out);return out}
 function evImgBlock(sp,cap){if(!sp)return`<div class="evph"><span>🎤</span>${esc(evT('No event image for this record yet.'))}</div>`;let svg='';try{svg=evImgSvg(sp)}catch(e){svg=''}
  if(!svg)return`<div class="evph"><span>🎤</span>${esc(evT('Event image unavailable.'))}</div>`;return`<figure class="evfig">${svg}<figcaption>${esc(cap||'')} ${sp.m.length} ${esc(evT('members'))}${sp.retro?' · '+esc(evT('reconstructed from the record')):''}</figcaption></figure>`}
-function evOpen(id){const sp=evImgOf(id);ui.mod={t:'html',h:`<h2 class="ht">${esc(sp?({release:'Release Day Mini Concert',road:'Roadshow',hs:'Handshake Event'}[sp.k]):'Event')}</h2>${evImgBlock(sp,sp?sp.t:'')}`};render()}
+function evOpen(id){const sp=evImgOf(id);ui.mod={t:'html',h:`<h2 class="ht">${esc(sp?({release:'Release Day Mini Concert',road:'Roadshow',hs:sp.fmt=='two'?'2-Shot Event':'Handshake Event'}[sp.k]):'Event')}</h2>${evImgBlock(sp,sp?sp.t:'')}`};render()}
 
 // ---- show the images where events are reviewed ---------------------------------------
 const _evRsRes=rsResHtml;rsResHtml=function(id,tab){const e=rsGet(id);return(e?evImgBlock(e.img||evImgOf(id),e.st||''):'')+_evRsRes.apply(this,arguments)};
 const _evHsRes=hsResHtml;hsResHtml=function(P){let sp=null;const ev=(S.cal||[]).find(e=>e.type=='handshake'&&e.plan===P);if(ev)sp=ev.img;if(!sp){const r=S.singles.flatMap(x=>x.promo||[]).find(r=>r.type=='handshake'&&r.res===P);if(r)sp=r.img}return evImgBlock(sp,P&&P.title)+_evHsRes.apply(this,arguments)};
 const _evPromo=singlePromo;singlePromo=function(x){evSync();let h=_evPromo.apply(this,arguments);const P=x.promo||[],cal=S.cal||[],items=[];
  const cc=P.find(r=>r.type=='concert');if(cc&&cc.img)items.push([cc.id,cc.img,'Release Day Mini Concert']);
- const hs=cal.find(e=>e.type=='handshake'&&e.rid==x.rid&&e.img)||P.find(r=>r.type=='handshake'&&r.img);if(hs)items.push([hs.id,hs.img,'Handshake Event']);
+ const hs=cal.find(e=>e.type=='handshake'&&e.rid==x.rid&&e.img)||P.find(r=>r.type=='handshake'&&r.img);if(hs)items.push([hs.id,hs.img,hs.img.fmt=='two'?'2-Shot Event':'Handshake Event']);
  P.filter(r=>r.type=='road'&&r.img).forEach(r=>items.push([r.id,r.img,'Roadshow · '+(r.loc||'')]));
  cal.filter(e=>e.type=='road'&&e.rid==x.rid&&e.img&&!P.some(r=>r.id==e.id)).forEach(e=>items.push([e.id,e.img,'Roadshow · '+((RSL[e.loc]||{}).n||'')+' (in progress)']));
  if(!items.length)return h;
