@@ -1,0 +1,15 @@
+// =====================================================================================
+//  "Tomorrow's You": four ready-made outfits and the Thai names (drawing: js/art/cz-choco.js; MV scene: js/art/mv-airroad.js)
+// =====================================================================================
+const TY_LOOKS=(()=>{const N={t:'none'},m=(k,o)=>({...czPiece(k,...CZX[k].col),...(o||{})}),P=czPiece;
+ const look=(top,sleeve,bottom,shoes,x)=>({top,sleeve,collar:{...N},outer:{...N},bottom,over:{...N},shoes,legs:{...N},x:{},a:{},...x});
+ return[["Tomorrow's You 1 · Vest",look(P('tyvest',TYB,TYW,'#2a2326'),P('tyslv',TYB,TYB,TYC,{v:0}),P('tyhank',TYC,k2W(TYC,.4),'#cfc2a6'),P('s6ty1','#5a3328',GD6,'#40221c'),{nck:{typearl:m('typearl')},sjew:{scbang:m('scbang',{sd:'R',c1:'#efe3c6',c2:'#d9b36a'})}})],
+  ["Tomorrow's You 2 · Tee",look(P('tytee',TYP,TYW,TYC),P('tyslv',TYP,TYP,TYC,{v:1}),P('tyorg',TYO,TYW,TYC),P('s6a43',TYI,'#d9c9a4','#cbb88e'),{belt:{tybelt:m('tybelt')}})],
+  ["Tomorrow's You 3 · Shirt",look(P('tyshirt',TYW,'#ffffff','#e9e6e2'),P('tyslv',TYW,'#ffffff',TYC,{v:2}),P('typle','#211c22',TYI,'#4a424c'),P('s6ty3','#b06f35',GD6,'#6b4022'),{nck:{typearl:m('typearl',{v:1})},sjew:{scbang:m('scbang',{sd:'L',c1:'#efe3c6',c2:'#f7efdc'})}})],
+  ["Tomorrow's You 4 · Lace",look(P('tytee',TYI,'#ffffff',TYC,{v:1}),P('tyslv',TYI,'#ffffff',TYC,{v:3}),P('tyorg',TYI,'#ffffff',TYC),P('s6a43',TYI,'#d9c9a4','#cbb88e'),{nck:{typearl:m('typearl',{v:2})},hd:{tyfeath:m('tyfeath')},sjew:{tywatch:m('tywatch',{sd:'L'})}})]]})();
+const TY_PRE=CZ_PRESETS.length;
+TY_LOOKS.forEach(([n,cd])=>{CZ_PRESETS.push([n,cd]);CZ_PRESET_STYLE[CZ_PRESETS.length-1]='Photo';K2_LOOKS[CZ_PRESETS.length-1-K2_PRE0]=[n,n,cd]});
+{const own=i=>i>=TY_PRE&&i<TY_PRE+TY_LOOKS.length;K2_GRP.forEach(g=>{if(typeof g[3]=='function'){const f=g[3];g[3]=i=>f(i)&&!(g[0]=='photo'&&own(i))}});K2_GRP.splice(1,0,['tyou',"Tomorrow's You","Tomorrow's You",own])}
+Object.assign(I18N_TH,{'Vest over a printed tank':'เสื้อกั๊กทับเสื้อกล้ามพิมพ์ลาย','Loose tee gathered low on the hip':'เสื้อยืดหลวมจับจีบที่สะโพก','Scoop neck, soft drape':'คอกว้าง ผ้าทิ้งตัว','Lace yoke with straps':'อกลูกไม้มีสาย','White shirt, open stand collar':'เชิ้ตขาวคอตั้งเปิด','Plain opening':'สาบเรียบ','Ruffled opening':'สาบระบาย',
+'Casual blouse sleeves':'แขนเสื้อลำลอง','Vest shoulder cap':'ไหล่เสื้อกั๊ก','Loose sleeve, frilled edge':'แขนหลวมปลายระบาย','Long shirt sleeve with cuff':'แขนยาวมีข้อเชิ้ต','Lace frill, bare shoulder':'ระบายลูกไม้เปิดไหล่',
+'Handkerchief skirt with flared panels':'กระโปรงชายผ้าเช็ดหน้า','Organza tiers over white tulle':'กระโปรงผ้าแก้วระบายซ้อนตาข่ายขาว','Dark skirt over cream pleats':'กระโปรงเข้มซ้อนพลีทครีม','Long pearl strands':'สร้อยมุกเส้นยาว','Chunky long & short strand':'เม็ดใหญ่เส้นยาวกับเส้นสั้น','Two fine strands':'เส้นเล็กสองเส้น','One very long strand':'เส้นยาวพิเศษ','Low soft belt, open buckle':'เข็มขัดสะโพกหัวเปิด','Wide leather watch cuff':'นาฬิกาสายหนังกว้าง','White feather flower':'ดอกไม้ขนนกขาว','Airfield Road':'ถนนริมสนามบิน',...S6_TH});

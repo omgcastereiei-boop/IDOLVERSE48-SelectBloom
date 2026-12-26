@@ -1598,3 +1598,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - On Android and iPhone / iPad every portrait / figure is one PNG. The page opens at once with placeholders; pictures in view are drawn first, then the rest of the page, then pages already left.
 - One picture per look (all display sizes share it), drawn in the size it is shown in and again larger only when it is really shown larger.
 - Finished pictures are kept in IndexedDB `idolverse48-pics` (at most about 48 MB, separate from the saves) and reused next time. `<meta name="art-v">`, written by `npm run build`, is a hash of the files that draw characters (list in tools/build.js: add new drawing files outside js/art there); the store is emptied only when it changes. Costumes with text are not stored (web fonts may still be loading).
+
+## Tomorrow's You outfits and the Airfield Road scene
+
+- **Outfits** (`js/art/cz-choco.js`, looks, preset group "Tomorrow's You" and Thai names in `js/ui/cz-choco-ui.js`): vest over a printed tank with a handkerchief skirt, loose tee with organza tiers, white shirt with a dark skirt over cream pleats, and an ivory lace look with a white feather flower. Every piece can also be used on its own.
+- **Airfield Road** (`js/art/mv-airroad.js`): MV scene in the nature category, also offered as a cover background, with every time of day and weather.
