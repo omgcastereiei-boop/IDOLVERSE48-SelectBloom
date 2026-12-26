@@ -1515,3 +1515,9 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/art/cz-shoes6.js` / `cz-shoes6b.js`: 136 shoes (`s6a..`, `s6b..` front view, `s6c..` three-quarter view). `SH6R` maps 16 older basic shoes (knee boots, heels, Mary Janes, loafers and so on) to the new drawings; their ids and colours are unchanged, so saved costumes keep working and simply look better.
 - `js/art/cz-bottom6.js`: 40 skirts (`s6k..`) and 25 trousers / shorts (`s6p..`). Trousers are drawn by `s6Pt` as one garment from waist to hem; `js/ui/cz-set6-ui.js` puts that drawing in the skirt layer once the leg pose is known.
 - `js/ui/cz-set6-ui.js` also holds the Thai names and adds the pieces to the random outfit templates.
+- Shorts of the set follow the thigh (`s6Pt`, `sh`), with a smooth hip-to-hem line and a soft shadow on the skin.
+
+## Ears and earrings
+
+- `earSvg` / `earEdge` in `js/art/characters.js` attach the ears to the sampled outline of the face shape being worn, so all face shapes have ears that touch the face.
+- Characters no longer get earrings on their own. The basic earrings are drawn only when the player picked them (`a.earrings.own`); random outfits and presets never add any.

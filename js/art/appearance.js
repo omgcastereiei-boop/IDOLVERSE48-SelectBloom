@@ -77,7 +77,7 @@ const AP_MED='M50 4C73 4 88 20 88 44C88 60 85 74 78 82L22 82C15 74 12 60 12 44C1
  case 20:return{b:longBack(146,3,seed,2),tie:[[74,22]],sk:1,s:124};
  case 21:return{b:longBack(150+v,1,seed),cbraid:1,sk:1,s:128};
  case 22:return{b:AP_MED,braids:[[30,80,24,156],[30,80,24,156,1]],tie:[[24,152],[76,152]],sk:0,s:78};
- case 23:return{b:`M50 5C72 5 86 21 86 44C86 58 82 68 76 74L24 74C18 68 14 58 14 44C14 21 28 5 50 5Z`,bun2:1,sk:0,s:76,ears:1};
+ case 23:return{b:`M50 5C72 5 86 21 86 44C86 56 81 63 74 67C68 71 62 75 58 77L42 77C38 75 32 71 26 67C19 63 14 56 14 44C14 21 28 5 50 5Z`,bun2:1,sk:0,s:76,ears:1};
  case 24:return{b:`M50 2C76 2 94 20 95 46C97 76 99 104 94 128`+clumpEdge(tipsRow(94,6,128,9,7,seed,4))+`C1 104 3 76 5 46C6 20 24 2 50 2Z`,sk:2,s:124}}
  return f.apply(this,arguments)}}
 // braid over the shoulder: [x0,y0,x1,y1,mirror]; drawn exactly like the original side braid

@@ -26,7 +26,7 @@ function bhMass(o,seed){const L=o.L,La=o.La??L,fl=o.fl||0,wv=o.wave||0,w=k=>wv?M
  if(o.cur){const r=o.cur*.7;for(let y=60;y<Math.min(L,La)-6;y+=r*1.25){[[R,1],[Lf,-1]].forEach(([P,sg])=>{const x=(sg>0?89+tw+fl*(y-44)/(L-48):11-tw-fl*(y-44)/(La-48))-sg*r*.45;d+=`M${N2(x+r)} ${N2(y)}a${r} ${r} 0 1 0 0 .1Z`})}
   if(Math.min(L,La)>100)for(let i=0;i<7;i++){const x=x0+(x1-x0)*(i+.5)/7,y=y0+(y1-y0)*(i+.5)/7+dp*.3;d+=`M${N2(x+r)} ${N2(y)}a${r} ${r} 0 1 0 0 .1Z`}}
  return d}
-const BH_HEAD='M50 5C72 5 86 21 86 44C86 58 82 68 76 74L24 74C18 68 14 58 14 44C14 21 28 5 50 5Z';
+const BH_HEAD='M50 5C72 5 86 21 86 44C86 56 81 63 74 67C68 71 62 75 58 77L42 77C38 75 32 71 26 67C19 63 14 56 14 44C14 21 28 5 50 5Z';
 const BH_HEAD2='M50 4C73 4 88 20 88 44C88 60 85 72 78 80L22 80C15 72 12 60 12 44C12 20 27 4 50 4Z';
 // ---- styles ---------------------------------------------------------------------------------------------------------
 // each entry: name, group, builder(D,seed) -> backHair object (b, sk, s + optional lay, vt tails, parts, tie, top, braids…)

@@ -79,12 +79,12 @@ function backHair(bk,D,seed){const v=D.vol;switch(bk){
  case 3:return{b:longBack(152,6,seed,3,7,8),sk:2,s:132};
  case 4:{let c='';[[12,70],[9,90],[11,110],[9,130],[14,146],[88,70],[91,90],[89,110],[91,130],[86,146],[26,152],[74,152],[39,156],[61,156],[50,157]].forEach(([x,y])=>c+=`M${x+9.5} ${y}a9.5 9.5 0 1 0 0 .1Z`);
   return{b:`M50 3.6C73 3.6 88 20 88 44C92 74 92 116 88 146L12 146C8 116 8 74 12 44C12 20 27 3.6 50 3.6Z`+c,curl:1,sk:2,s:120}}
- case 5:return{b:`M50 5C72 5 86 21 86 44C86 58 82 68 76 74L24 74C18 68 14 58 14 44C14 21 28 5 50 5Z`,tails:[[[62,9],[80,-2],[97,24],[98,70],[92,118],[86,150],13,3]],tie:[[63,10]],sk:0,s:76,ears:1};
+ case 5:return{b:`M50 5C72 5 86 21 86 44C86 56 81 63 74 67C68 71 62 75 58 77L42 77C38 75 32 71 26 67C19 63 14 56 14 44C14 21 28 5 50 5Z`,tails:[[[62,9],[80,-2],[97,24],[98,70],[92,118],[86,150],13,3]],tie:[[63,10]],sk:0,s:76,ears:1};
  case 6:return{b:`M50 4C73 4 88 20 88 44C88 60 85 74 78 82L22 82C15 74 12 60 12 44C12 20 27 4 50 4Z`,ftails:[[[30,80],[20,96],[20,122],[24,146],[22,162],10,3]],tie:[[30,82]],sk:0,s:76};
  case 7:return{b:`M50 4C73 4 88 20 88 44C88 60 85 72 78 80L22 80C15 72 12 60 12 44C12 20 27 4 50 4Z`,tails:[[[80,28],[98,32],[103,70],[97,112],[92,148],12,3]],tie:[[81,29]],sk:1,s:100};
  case 8:return{b:`M50 4C73 4 88 20 88 44C88 60 85 72 78 80L22 80C15 72 12 60 12 44C12 20 27 4 50 4Z`,tails:[[[19,25],[-2,30],[-6,76],[0,122],[-2,164],13,3],[[81,25],[102,30],[106,76],[100,122],[102,164],13,3]],tie:[[19,26],[81,26]],sk:1,s:96};
  case 9:return{b:`M50 4C73 4 88 20 88 44C88 60 85 74 78 82L22 82C15 74 12 60 12 44C12 20 27 4 50 4Z`,braid:[30,80,24,156],tie:[[24,152]],sk:0,s:78};
- case 10:return{b:`M50 5C72 5 86 21 86 44C86 58 82 68 76 74L24 74C18 68 14 58 14 44C14 21 28 5 50 5Z`,bun:1,sk:0,s:76,ears:1};
+ case 10:return{b:`M50 5C72 5 86 21 86 44C86 56 81 63 74 67C68 71 62 75 58 77L42 77C38 75 32 71 26 67C19 63 14 56 14 44C14 21 28 5 50 5Z`,bun:1,sk:0,s:76,ears:1};
  case 11:return{b:longBack(154,2,seed),top:1,sk:1,s:128};
  case 12:return{b:longBack(164,1,seed,0,9,4),sk:3,s:86};
  case 13:return{b:`M50 3.6C73 3.6 88 20 88 42C90 56 94 66 98 76L89 78L95 90L84 87L88 99L77 92L73 100L68 91L32 91L27 100L23 92L12 99L16 87L5 90L11 78L2 76C6 66 10 56 12 42C12 20 27 3.6 50 3.6Z`,sk:4,s:98};
@@ -172,6 +172,13 @@ function mouthX(X,D){const w=D.mw,lc='#a8455c',fill='#a33a55',tg='#f490a8',L=x=>
 
 // ---- accessories ---------------------------------------------------------------------
 function bowSvg(x,y,s,rot,f,l){return`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0C-4 -9 -14 -8.4 -13 -1C-12 5.6 -5 4.4 0 0Z" fill="${f}" stroke="${l}" stroke-width=".7"/><path d="M0 0C4 -9 14 -8.4 13 -1C12 5.6 5 4.4 0 0Z" fill="${f}" stroke="${l}" stroke-width=".7"/><path d="M-1 1L-5.4 13L-2.2 11L-.4 14ZM1 1L5.4 13L2.2 11L.4 14Z" fill="${f}" stroke="${l}" stroke-width=".6"/><path d="M-10 -3.6Q-6 -1.8 -2.4 -.8M10 -3.6Q6 -1.8 2.4 -.8" stroke="#fff" stroke-width=".8" fill="none" opacity=".75"/><ellipse rx="2.6" ry="3" fill="${mixc(f,'#fff',.35)}" stroke="${l}" stroke-width=".6"/></g>`}
+// ---- ears: attached to the outline of whichever face shape is worn (the left edge of the path is sampled once per shape) ----
+let EAR_X=20.6;const EAR_M=new Map();
+function earEdge(d){let E=EAR_M.get(d);if(E)return E;const N=(d.match(/-?[\d.]+/g)||[]).map(Number),P=[];let x=N[0],y=N[1];
+ for(let i=2;i+5<N.length&&y<72;i+=6){const[a,b,c,e,f,g]=N.slice(i,i+6);for(let j=0;j<=24;j++){const t=j/24,u=1-t;P.push([u*u*u*x+3*u*u*t*a+3*u*t*t*c+t*t*t*f,u*u*u*y+3*u*u*t*b+3*u*t*t*e+t*t*t*g])}x=f;y=g}
+ const at=v=>{for(let j=1;j<P.length;j++)if(P[j][1]>=v){const[p,q]=[P[j-1],P[j]],t=(v-p[1])/((q[1]-p[1])||1);return p[0]+(q[0]-p[0])*Math.max(0,t)}return 22};E={t:at(54.5),m:at(61),b:at(67.5)};EAR_M.set(d,E);return E}
+function earFit(d){EAR_X=earEdge(d).b-1.3}
+function earSvg(d,sk){const E=earEdge(d),q=N2,L=`<path d="M${q(E.t+5)} 55L${q(E.t+.3)} 54.6C${q(E.t-4.8)} 51.4 ${q(E.m-6)} 63.6 ${q(E.b+.3)} 68L${q(E.b+7)} 66.5Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".6" stroke-linejoin="round"/><path d="M${q(E.t-1.9)} 56.6C${q(E.m-3.2)} 57.4 ${q(E.m-2.6)} 61.4 ${q(E.m-.9)} 63.4" fill="none" stroke="${sk[2]}" stroke-width=".45" stroke-linecap="round" opacity=".6"/>`;return L+`<g transform="translate(100 0) scale(-1 1)">${L}</g>`}
 function accSvg(ac,a,D,hb){const rc=hslx(D.rib,72,76),rl=hslx(D.rib,50,44);switch(ac){
  case 1:return`<g transform="translate(74 26) rotate(14)"><path d="M0 -6.6l1.9 4 4.4.6-3.2 3.1.9 4.4L0 2.4-4 4.5l.9-4.4-3.2-3.1 4.4-.6z" fill="#ffe28e" stroke="#c99a34" stroke-width=".7"/></g><g transform="translate(80 34) rotate(-10)"><path d="M0 -3.4l1 2.2 2.4.3-1.8 1.7.5 2.4L0 2-2.1 3.2l.5-2.4-1.8-1.7 2.4-.3z" fill="#bfe3ff" stroke="#6fa8d6" stroke-width=".5"/></g>`;
  case 2:return bowSvg(76,22,.95,18,rc,rl);
@@ -199,10 +206,9 @@ function headParts(m,ex,id,opt={}){const a=opt.a||apEff(m),D=dz(m),X=EXS[exOf(m,
  if(B.bun2)back+=[28,72].map(x=>`<circle cx="${x}" cy="8" r="10.5" fill="${HF}" ${hs}/><path d="M${x-7} 6Q${x} 0 ${x+7} 6M${x-6} 11Q${x} 7 ${x+6} 11" stroke="${hl}" stroke-width=".6" fill="none" opacity=".55"/>`).join('');
  // face
  let face='';
- if(B.ears)face+=`<path d="M22.4 55C17 52 16.4 64 22 68Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".6"/><path d="M77.6 55C83 52 83.6 64 78 68Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".6"/>`;
- face+=`<path d="${apFaceD(a,D)}" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".7"/>`;
+ const fcD=apFaceD(a,D);earFit(fcD);if(B.ears)face+=earSvg(fcD,sk);
+ face+=`<path d="${fcD}" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".7"/>`;
  
- if(B.ears&&D.er)face+=`<circle cx="20.4" cy="69" r="1.4" fill="#ffe28e" stroke="#c8a040" stroke-width=".4"/><circle cx="79.6" cy="69" r="1.4" fill="#ffe28e" stroke="#c8a040" stroke-width=".4"/>`;
  const bx=28-D.sp*.5,bx2=72+D.sp*.5,bop=X.bl==2?1:X.bl?D.blush+.15:D.blush*.7,bl=`<ellipse cx="${bx}" cy="70.5" rx="7" ry="3.6" fill="url(#${id}bl)" opacity="${N2(bop)}"/><ellipse cx="${bx2}" cy="70.5" rx="7" ry="3.6" fill="url(#${id}bl)" opacity="${N2(bop)}"/>`+((X.bl==2||(X.bl&&D.bl))?`<path d="M${bx-3} 69.4l-1.2 2.4M${bx} 69.4l-1.2 2.4M${bx+3} 69.4l-1.2 2.4M${bx2-3} 69.4l-1.2 2.4M${bx2} 69.4l-1.2 2.4M${bx2+3} 69.4l-1.2 2.4" stroke="#ef8aa2" stroke-width=".55" stroke-linecap="round" opacity=".8"/>`:'');
  const nose=[`<path d="M50.4 69.4l-.7 1.4" stroke="${sk[2]}" stroke-width=".6" stroke-linecap="round" opacity=".7"/>`,`<ellipse cx="50.2" cy="70.4" rx=".6" ry=".4" fill="${sk[2]}" opacity=".55"/>`][D.nose];
  const mole=D.mole==1?`<circle cx="${45.4+D.sp}" cy="79.6" r=".5" fill="${sk[2]}"/>`:D.mole==2?`<circle cx="${72+D.sp}" cy="66" r=".5" fill="${sk[2]}"/>`:'';
@@ -357,8 +363,8 @@ function figBuild(m,l,id){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd
  const H=headParts(mm,l.ex,id,{a}),B=bodyParts(m,a,l.pose,id,D,sk),tilt=B.Pz[0],HT=`translate(${N2(HTX)} ${HTY}) scale(${HK})`,G=s=>`<g transform="rotate(${tilt} 50 40)"><g transform="${HT}">${s}</g></g>`;
  const PR=l._pp&&typeof ppFig=='function'?ppFig(a.cd,B,D,sk,id):null;
  const pr=(l.prop==1||(B.Pz[5]==1&&!l._pp))?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-20)"><rect x="-1.2" y="-8.6" width="2.4" height="9.6" rx="1" fill="#3b3346"/><circle cy="-10" r="2.8" fill="#d6dbe4" stroke="#8a8f9a" stroke-width=".45"/><path d="M-2 -11h4M-2 -9.2h4" stroke="#a7acb6" stroke-width=".35"/></g>`:l.prop==2?`<g transform="translate(${N2(B.hR[0])} ${N2(B.hR[1])}) rotate(-12)"><rect x="-.9" y="-20" width="1.8" height="21" rx=".9" fill="#ff9ec4"/><rect x="-1.4" y="-2" width="2.8" height="5" rx="1" fill="#555"/><circle cy="-20" r="2.2" fill="#fff6c0" opacity=".9"/></g>`:'';
- const ear=l.ear?`<circle cx="20.4" cy="69" r="1.8" fill="#ffd966"/><circle cx="79.6" cy="69" r="1.8" fill="#ffd966"/>`:'',nk=l.neck?`<path d="M46.6 45.6Q50 50 53.4 45.6" stroke="#ffd966" stroke-width=".7" fill="none"/><circle cx="50" cy="48.6" r="1.1" fill="#ff7eb6"/>`:'';
- return`<defs>${H.defs}${PR?PR.defs:''}</defs>${PR?PR.open:''}${G(H.back)}${B.back}${B.legs}${B.neck}${B.torso}${B.collar}${nk}${G(H.face+H.feat+H.brow+H.bangs+H.acc+H.ties+ear)}${PR?PR.arms:B.arms}${(B.O&&B.O.over)||''}${G(H.sl+H.over+(H.top||''))}${B.g}${pr}${PR?PR.close+PR.front:''}`}
+ const nk=l.neck?`<path d="M46.6 45.6Q50 50 53.4 45.6" stroke="#ffd966" stroke-width=".7" fill="none"/><circle cx="50" cy="48.6" r="1.1" fill="#ff7eb6"/>`:'';
+ return`<defs>${H.defs}${PR?PR.defs:''}</defs>${PR?PR.open:''}${G(H.back)}${B.back}${B.legs}${B.neck}${B.torso}${B.collar}${nk}${G(H.face+H.feat+H.brow+H.bangs+H.acc+H.ties)}${PR?PR.arms:B.arms}${(B.O&&B.O.over)||''}${G(H.sl+H.over+(H.top||''))}${B.g}${pr}${PR?PR.close+PR.front:''}`}
 function fig(m,l){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{})},k=JSON.stringify(['f4',m.id|0,m.hue|0,a,l.pose|0,l.prop|0,l.ear|0,l.neck|0,l.ex==null?'':l.ex]);let t=ART.cache.get(k);if(!t){t=figBuild(m,l,'§');if(ART.cache.size>3000)ART.cache.clear();ART.cache.set(k,t)}return t.split('§').join('f'+(++PTC[0]))}
 
 // ---- portrait (bust): same head + same costume, magnified ------------------------------

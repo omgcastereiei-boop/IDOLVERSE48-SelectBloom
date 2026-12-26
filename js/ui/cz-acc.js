@@ -20,7 +20,7 @@ const czaTf=(P,D,svg,ax=D.ax,ay=D.ay)=>{const v=czaV(P,D);return`<g transform="t
   const rest={...A};adj.forEach(k=>delete rest[k]);let s=f.call(this,{...cd,a:rest});
   adj.forEach(k=>{const P=A[k],D=CZA_DEF[k];let one;
    if(k=='hbow'&&A.hribbon){const two=f.call(this,{a:{hribbon:A.hribbon,hbow:P}}),rib=f.call(this,{a:{hribbon:A.hribbon}});one=two.slice(rib.length);s+=czaTf(P,D,one,24,22);return}
-   if(k=='earrings'){const v=czaV(P,D);s+=[20.6,79.4].map(x=>`<g transform="translate(${N2(v.dx+x)} ${N2(v.dy+72)}) scale(${N2(v.s)}) translate(${-x} -72)"><path d="M${x} 68v3" stroke="${P.c2}" stroke-width=".5"/><circle cx="${x}" cy="73" r="1.5" fill="${P.c1}" stroke="${czLine(P.c1)}" stroke-width=".4"/></g>`).join('');return}
+   if(k=='earrings'){if(!P.own)return;const v=czaV(P,D);s+=[EAR_X,100-EAR_X].map(x=>`<g transform="translate(${N2(v.dx+x)} ${N2(v.dy+72)}) scale(${N2(v.s)}) translate(${-x} -72)"><path d="M${x} 68v3" stroke="${P.c2}" stroke-width=".5"/><circle cx="${x}" cy="73" r="1.5" fill="${P.c1}" stroke="${czLine(P.c1)}" stroke-width=".4"/></g>`).join('');return}
    one=f.call(this,{a:{[k]:P}});s+=czaTf(P,D,one)});return s}catch(e){console.error(e);return f.apply(this,arguments)}}}
 // neck accessories (drawn with the collar layer)
 {const f=modOutfit;modOutfit=function(cd,id,D0,sk){const A=cd&&cd.a;if(!A||!['choker','necklace'].some(k=>A[k]&&czaHas(A[k])))return f.apply(this,arguments);

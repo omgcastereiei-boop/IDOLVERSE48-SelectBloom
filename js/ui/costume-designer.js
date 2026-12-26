@@ -73,7 +73,7 @@ function czRevert(){const d=czEditing();if(!d)return;Object.assign(ui.czE,{p:czC
 // piece editing (draft)
 function czCat(k){const E=ui.czE,c=CZ_CATS.find(x=>x.k==k);E.cat=k;if(c&&c.multi){const on=Object.keys((E.p||{})[k]||{}).find(x=>E.p[k][x]);E.sel=on?k+'.'+on:k+'.'+c.items[0][0]}else E.sel=k;render()}
 function czItem(cat,t){const E=ui.czE;if(!czCanEdit())return;const c=CZ_CATS.find(x=>x.k==cat);
- if(c.multi){const path=cat+'.'+t;if(!czGetSlot(E.p,path))czSetSlot(E.p,path,czPiece(t,'#f7a8c8','#ffffff','#f3c35c'));E.sel=path}
+ if(c.multi){const path=cat+'.'+t;if(!czGetSlot(E.p,path))czSetSlot(E.p,path,czPiece(t,'#f7a8c8','#ffffff','#f3c35c'));if(path=='a.earrings')E.p.a.earrings.own=1;/* earrings are only worn when the player picks them */E.sel=path}
  else{if(cat=='bottom'&&t!='none'&&czUndress(E.p))toast('The one-piece dress became a blouse in the same colours, so the bottom piece can be seen.');const cur=E.p[cat]||{};E.p[cat]=t=='none'?{t:'none'}:{...czPiece(t,cur.c1||'#ffffff',cur.c2,cur.c3),...(cur.t&&cur.t!='none'?{c1:cur.c1,c2:cur.c2,c3:cur.c3,pc:cur.pc,dc:cur.dc,pat:cur.pat,ps:cur.ps,pd:cur.pd}:{}),t,v:0};E.sel=cat}
  czMark();render()}
 function czRemove(){const E=ui.czE;if(!czCanEdit())return;czSetSlot(E.p,E.sel,null);const c=CZ_CATS.find(x=>x.k==E.cat),on=Object.keys(E.p[E.cat]||{}).find(x=>E.p[E.cat][x]);if(c&&c.multi)E.sel=on?E.cat+'.'+on:E.cat+'.'+c.items[0][0];czMark();render()}
@@ -101,7 +101,7 @@ const CZ_CROP={top:'24 32 52 46',sleeve:'18 36 64 56',collar:'30 30 40 30',outer
 const CZ_ACROP={hbow:'26 -2 48 32',headband:'26 -2 48 32',clip:'26 -2 48 32',crown:'26 -4 48 32',hat:'26 -6 48 34',hribbon:'26 -2 48 46',earrings:'28 14 44 30',necklace:'34 32 32 26',choker:'34 30 32 24',gloves:'14 50 72 50',armband:'14 46 72 40',legacc:'30 84 40 40',sdeco:'26 162 48 34'};
 const czUndress=p=>{if(p&&p.top&&p.top.t=='dress'){const d=p.top;p.top={...czPiece('blouse',d.c1||'#ffffff',d.c2,d.c3),c1:d.c1,c2:d.c2,c3:d.c3,pc:d.pc,dc:d.dc,pat:d.pat,ps:d.ps,pd:d.pd,fab:d.fab,t:'blouse',v:0};return true}return false};
 function czThumb(cat,t){const E=ui.czE,m=czPrevMember(),a=ap(m),c=CZ_CATS.find(x=>x.k==cat),p=czClone(E.p);if(cat=='bottom'&&t!='none')czUndress(p);
- if(c.multi){p[cat]=p[cat]||{};if(!p[cat][t])p[cat][t]=czPiece(t,'#f7a8c8','#ffffff','#f3c35c')}else{const cur=p[cat]||{};p[cat]=t=='none'?{t:'none'}:{...czPiece(t,cur.c1||'#ffffff',cur.c2,cur.c3),...(cur.t&&cur.t!='none'?{c1:cur.c1,c2:cur.c2,c3:cur.c3,pc:cur.pc,dc:cur.dc,pat:cur.pat,ps:cur.ps,pd:cur.pd}:{}),t,v:0}}
+ if(c.multi){p[cat]=p[cat]||{};if(!p[cat][t])p[cat][t]=czPiece(t,'#f7a8c8','#ffffff','#f3c35c');if(t=='earrings')p[cat][t].own=1}else{const cur=p[cat]||{};p[cat]=t=='none'?{t:'none'}:{...czPiece(t,cur.c1||'#ffffff',cur.c2,cur.c3),...(cur.t&&cur.t!='none'?{c1:cur.c1,c2:cur.c2,c3:cur.c3,pc:cur.pc,dc:cur.dc,pat:cur.pat,ps:cur.ps,pd:cur.pd}:{}),t,v:0}}
  return`<svg viewBox="${c.k=='a'?CZ_ACROP[t]:CZ_CROP[cat]}" xmlns="http://www.w3.org/2000/svg">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:p})}</svg>`}
 function czSwatch(k,P){const r=czPat('czs'+k+(++PTC[0]),{...P,pat:k,ps:.9});return`<svg viewBox="0 0 12 12"><defs>${r.d}</defs><rect width="12" height="12" rx="2" fill="${r.f}"/></svg>`}
 const czSlotName=path=>{const[c,i]=path.split('.'),cat=CZ_CATS.find(x=>x.k==c);if(i){const it=cat.items.find(x=>x[0]==i);return it?it[1]:i}return cat?cat.n:path};
