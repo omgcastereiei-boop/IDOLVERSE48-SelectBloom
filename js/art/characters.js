@@ -43,7 +43,9 @@ function limbPath(S,t0=0,t1=1,grow=0,cap=1){const Q=S.filter(s=>s.t>=t0-1e-6&&s.
  const e=Q[Q.length-1],e2=Q[Q.length-2],ex=e.p[0]-e2.p[0],ey=e.p[1]-e2.p[1],el=Math.hypot(ex,ey)||1,s0=Q[0],s1=Q[1],sx=s0.p[0]-s1.p[0],sy=s0.p[1]-s1.p[1],sl=Math.hypot(sx,sy)||1;
  const ce=[e.p[0]+ex/el*(e.w/2+grow)*1.25*cap,e.p[1]+ey/el*(e.w/2+grow)*1.25*cap],cs=[s0.p[0]+sx/sl*(s0.w/2+grow)*1.1,s0.p[1]+sy/sl*(s0.w/2+grow)*1.1],RR=[...R].reverse();
  return crPath(L)+`Q${N2(ce[0])} ${N2(ce[1])} ${N2(RR[0][0])} ${N2(RR[0][1])}`+crSeg(RR)+`Q${N2(cs[0])} ${N2(cs[1])} ${N2(L[0][0])} ${N2(L[0][1])}Z`}
-const rad=d=>d*Math.PI/180,ep=(x,y,L,ang)=>[+(x+L*Math.sin(rad(ang))).toFixed(2),+(y+L*Math.cos(rad(ang))).toFixed(2)];
+// arm lengths of the current pose (js/art/poses-x.js): [[upper,forearm] of the left arm, of the right arm]; null = the normal lengths
+let PS_ST=null,PS_SD=0;const psL=(x,L)=>{if(!PS_ST||L<17||L>18.8)return L;if(L==18.6){PS_SD=x<50?0:1;return L*PS_ST[PS_SD][0]}return L*PS_ST[PS_SD][1]};
+const rad=d=>d*Math.PI/180,ep=(x,y,L,ang)=>(L=psL(x,L),[+(x+L*Math.sin(rad(ang))).toFixed(2),+(y+L*Math.cos(rad(ang))).toFixed(2)]);
 // anime hair clump edge: alternating notch / tip points -> soft rounded clumps with sharp tips
 function clumpEdge(pts){let d='';for(let i=1;i<pts.length;i++){const P=pts[i-1],Q=pts[i],tp=Q[2]=='t';
  if(tp)d+=`C${N2(P[0]+(Q[0]-P[0])*.04)} ${N2(P[1]+(Q[1]-P[1])*.7)} ${N2(Q[0]+(P[0]-Q[0])*.4)} ${N2(Q[1]-(Q[1]-P[1])*.12)} ${N2(Q[0])} ${N2(Q[1])}`;
@@ -127,11 +129,11 @@ const EYG=[[10.4,17,-.4,1],[11,14.6,-2,.97],[11.4,12,-1.4,.94],[10.6,15,-3.6,.98
 function eyes(a,D,X,ec,id,hb){const g=EYG[a.ey]||EYG[0],w=g[0]*D.es,h=g[1]*D.es,t=g[2],ir=g[3],y=61.5,lc=apOkHex(a.lcx)?a.lcx:mixc('#2b1a26',hb[2],.2),pk=g[4]||0,lo=g[5]||1,ls=g[6]!=null?g[6]:D.lash,dr=g[7]||0,sq=g[8]||1;let o='';
  const one=(c,d,k)=>{const st=X.e;
   if(st=='h'||(st=='half'&&k==1&&X.x=='wink')){return`<path d="M${N2(c-d*w*.85)} ${N2(y+1.5)}Q${N2(c)} ${N2(y-h*.62)} ${N2(c+d*w*.95)} ${N2(y+1+t*.3)}" stroke="${lc}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${N2(c+d*w*.95)} ${N2(y+1+t*.3)}l${N2(d*2.4)} -1.4" stroke="${lc}" stroke-width="1.3" stroke-linecap="round"/>`}
-  const op=(st=='half'?.62:st=='d'?.8:st=='w'||st=='s'?1.08:st=='f'?.76:1)*(st=='w'||st=='s'?1:sq),irs=st=='s'?.68:1,dy=st=='sad'?1:0;
+  const op=X.op!=null&&st!='h'?X.op:(st=='half'?.62:st=='d'?.8:st=='w'||st=='s'?1.08:st=='f'?.76:1)*(st=='w'||st=='s'?1:sq),irs=X.irs||(st=='s'?.68:1),dy=st=='sad'?1:0;
   const ix=c-d*w*.86,iy=y+h*.02+dr,ox=c+d*w,oy=y-h*.18+t,topY=y-h*.56*op+dy;
   const top=`M${N2(ix)} ${N2(iy)}C${N2(c-d*w*(.8-pk*.5))} ${N2(topY-h*.02)} ${N2(c+d*w*(.55+pk*.35))} ${N2(topY-h*.06+t*.4)} ${N2(ox)} ${N2(oy+(1-op)*h*.5)}`;
   const bot=`C${N2(c+d*w*.75)} ${N2(y+h*.42*lo)} ${N2(c+d*w*.2)} ${N2(y+h*.56*lo)} ${N2(c-d*w*.2)} ${N2(y+h*.54*lo)}C${N2(c-d*w*.6)} ${N2(y+h*.5*lo)} ${N2(ix-d*.6)} ${N2(y+h*.32*lo+dr*.5)} ${N2(ix)} ${N2(iy)}Z`,cid=`${id}c${k}`;
-  const icx=c+d*w*.04,icy=y+h*.04+(1-op)*h*.12,rx=w*.8*ir*irs,ry=h*.66*ir*irs,dk=mixc(ec[1],'#120818',.6);
+  const icx=c+d*w*.04+(X.gx||0),icy=y+h*.04+(1-op)*h*.12+(X.gy||0),rx=w*.8*ir*irs,ry=h*.66*ir*irs,dk=mixc(ec[1],'#120818',.6);
   let s=`<clipPath id="${cid}"><path d="${top}${bot}"/></clipPath><path d="${top}${bot}" fill="#fff"/><g clip-path="url(#${cid})">`;
   s+=`<ellipse cx="${N2(icx)}" cy="${N2(icy)}" rx="${N2(rx)}" ry="${N2(ry)}" fill="url(#${id}ir)"/>`;
   s+=`<ellipse cx="${N2(icx)}" cy="${N2(icy-ry*.12)}" rx="${N2(rx*.46)}" ry="${N2(ry*.52)}" fill="${dk}" opacity=".85"/>`;
@@ -142,6 +144,7 @@ function eyes(a,D,X,ec,id,hb){const g=EYG[a.ey]||EYG[0],w=g[0]*D.es,h=g[1]*D.es,
   s+=`<ellipse cx="${N2(icx-rx*.36)}" cy="${N2(icy-ry*.42)}" rx="${N2(rx*.3)}" ry="${N2(ry*.24)}" fill="#fff"/><circle cx="${N2(icx+rx*.38)}" cy="${N2(icy+ry*.28)}" r="${N2(rx*.13)}" fill="#fff" opacity=".95"/>`;
   if(D.hl==1)s+=`<circle cx="${N2(icx+rx*.3)}" cy="${N2(icy-ry*.5)}" r="${N2(rx*.09)}" fill="#fff"/>`;
   if(D.hl==2||st=='w')s+=`<path d="M${N2(icx+rx*.28)} ${N2(icy-ry*.66)}l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="#fff"/>`;
+  if(X.hrt)s+=`<ellipse cx="${N2(icx)}" cy="${N2(icy)}" rx="${N2(rx)}" ry="${N2(ry)}" fill="#ffd3e0"/>`+psHeart(icx,icy+.2,rx*.86,'#ee3f74','#fff',.6)+`<ellipse cx="${N2(icx-rx*.4)}" cy="${N2(icy-ry*.24)}" rx="${N2(rx*.2)}" ry="${N2(ry*.13)}" fill="#fff" opacity=".9"/>`;
   s+=`</g>`;
   // upper lash: filled, thicker toward the outer corner, small wing
   const lw=[1.5,1.9,2.3,2.1][ls]||1.9;
@@ -168,7 +171,7 @@ function mouthX(X,D){const w=D.mw,lc='#a8455c',fill='#a33a55',tg='#f490a8',L=x=>
  case'firm':return`<path d="M${L(46.8)} ${y+.2}Q50 ${y-.5} ${L(53.2)} ${y+.2}" stroke="${lc}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
  case'smirk':return`<path d="M${L(46.6)} ${y}Q50.6 ${y+1.8} ${L(54)} ${y-1.6}" stroke="${lc}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
  case'wavy':return`<path d="M${L(46.2)} ${y+.4}l1.3 -1.1 1.3 1.1 1.3 -1.1 1.3 1.1 1.3 -1.1 1.3 1.1" stroke="${lc}" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
- case'pout':return`<path d="M${L(47.8)} ${y-.2}Q50 ${y-1.8} ${L(52.2)} ${y-.2}Q50 ${y+2.3} ${L(47.8)} ${y-.2}Z" fill="#ee8098" stroke="${lc}" stroke-width=".5"/>`}return''}
+ case'pout':return`<path d="M${L(47.8)} ${y-.2}Q50 ${y-1.8} ${L(52.2)} ${y-.2}Q50 ${y+2.3} ${L(47.8)} ${y-.2}Z" fill="#ee8098" stroke="${lc}" stroke-width=".5"/>`}return typeof psMouth=='function'?psMouth(X,L,y,lc,fill,tg):''}
 
 // ---- accessories ---------------------------------------------------------------------
 function bowSvg(x,y,s,rot,f,l){return`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0C-4 -9 -14 -8.4 -13 -1C-12 5.6 -5 4.4 0 0Z" fill="${f}" stroke="${l}" stroke-width=".7"/><path d="M0 0C4 -9 14 -8.4 13 -1C12 5.6 5 4.4 0 0Z" fill="${f}" stroke="${l}" stroke-width=".7"/><path d="M-1 1L-5.4 13L-2.2 11L-.4 14ZM1 1L5.4 13L2.2 11L.4 14Z" fill="${f}" stroke="${l}" stroke-width=".6"/><path d="M-10 -3.6Q-6 -1.8 -2.4 -.8M10 -3.6Q6 -1.8 2.4 -.8" stroke="#fff" stroke-width=".8" fill="none" opacity=".75"/><ellipse rx="2.6" ry="3" fill="${mixc(f,'#fff',.35)}" stroke="${l}" stroke-width=".6"/></g>`}

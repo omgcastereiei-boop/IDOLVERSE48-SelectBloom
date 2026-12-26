@@ -2590,3 +2590,7 @@ img.ptth{pointer-events:none;user-select:none}
 .mod>*:has(.tws){width:min(1080px,96vw)!important;max-width:none!important}
 .twfilm{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}.twf b{overflow-wrap:normal;white-space:nowrap}
 @media(max-width:560px){.twfilm{grid-template-columns:1fr 1fr}.twf b{font-size:20px}}
+/* pose & expression pickers */
+.pshd{font:800 13px Quicksand;margin:8px 0 4px}.pschips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}.pschips .cvchip{flex:none;white-space:nowrap}
+.cvposes,.cvexs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:330px;overflow:auto}
+.cvposes .tb,.cvexs .tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;width:auto;padding:4px 2px}.cvposes .tb small,.cvexs .tb small{line-height:1.25;white-space:normal;text-align:center;font-size:10.5px}

@@ -67,8 +67,8 @@ try{if(PT_WK)document.documentElement.classList.add('wk')}catch(e){}
 // ---- WebKit: full-body figures as images too ----------------------------------------------------------------------------
 //  Event pictures, ceremonies, stage photos and tournament screens draw many full-body characters. On WebKit each one is
 //  drawn once into an image (then a PNG) and reused, instead of keeping thousands of live SVG elements in memory.
-if(PT_WK){const VB=[-25,-35,150,270];const hsh=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)+t.length};
- const f0=fig;fig=function(m,l){if(PT_RAW)return f0.apply(this,arguments);let k;try{k=hsh(JSON.stringify([m&&m.id,m&&m.hue,m?ap(m):0,l||0]))}catch(e){return f0.apply(this,arguments)}let y=FIG_IMG.get(k);if(y){FIG_IMG.delete(k);FIG_IMG.set(k,y);return y.u}const frag=f0.apply(this,arguments);try{if(typeof frag!='string'||frag.length<400)return frag;
+if(PT_WK){const VB0=[-25,-35,150,270];const hsh=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)+t.length};
+ const f0=fig;fig=function(m,l){if(PT_RAW)return f0.apply(this,arguments);const VB=typeof psWide=='function'&&psWide(l)?[-65,-35,230,270]:VB0;let k;try{k=hsh(JSON.stringify([m&&m.id,m&&m.hue,m?ap(m):0,l||0]))}catch(e){return f0.apply(this,arguments)}let y=FIG_IMG.get(k);if(y){FIG_IMG.delete(k);FIG_IMG.set(k,y);return y.u}const frag=f0.apply(this,arguments);try{if(typeof frag!='string'||frag.length<400)return frag;
   if(!y){ptEvictSoon()
    const doc=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${VB.join(' ')}" width="${VB[2]}" height="${VB[3]}">${frag}</svg>`;
    const H=ptHold(URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'})),VB),url=H.url;y={...H,u:`<image href="${url}" x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" preserveAspectRatio="xMidYMid meet"/>`};FIG_IMG.set(k,y);ptPng(y,PT_AND?VB:[0,0,VB[2]*2/3,VB[3]*2/3])}
