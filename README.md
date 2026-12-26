@@ -1509,3 +1509,9 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - Costs: the booking is paid with Start Single. The rest follows the real size (`hsCostAct`) and is posted to the ledger on the event days, with the members' job payments.
 - `js/ui/hs-bond.js`: each event day updates the existing cohorts once. Meeting quality (`hsQual`) gives shares of memorable and disappointing meetings, which move fans between types, Oshi and Kami Oshi. Repeated disappointment (`s.h['d'+id]`) leads to changing Kami Oshi, no longer attending (`s.h.hx`), Dormant or leaving. The memory fades monthly.
 - Pending events of older saves are recalculated with the new rules; finished results stay as recorded.
+
+## Shoes, skirts and trousers set 6
+
+- `js/art/cz-shoes6.js` / `cz-shoes6b.js`: 136 shoes (`s6a..`, `s6b..` front view, `s6c..` three-quarter view). `SH6R` maps 16 older basic shoes (knee boots, heels, Mary Janes, loafers and so on) to the new drawings; their ids and colours are unchanged, so saved costumes keep working and simply look better.
+- `js/art/cz-bottom6.js`: 40 skirts (`s6k..`) and 25 trousers / shorts (`s6p..`). Trousers are drawn by `s6Pt` as one garment from waist to hem; `js/ui/cz-set6-ui.js` puts that drawing in the skirt layer once the leg pose is known.
+- `js/ui/cz-set6-ui.js` also holds the Thai names and adds the pieces to the random outfit templates.
