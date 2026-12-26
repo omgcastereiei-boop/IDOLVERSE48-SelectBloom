@@ -1522,6 +1522,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `earSvg` / `earEdge` in `js/art/characters.js` attach the ears to the sampled outline of the face shape being worn, so all face shapes have ears that touch the face.
 - Characters no longer get earrings on their own. The basic earrings are drawn only when the player picked them (`a.earrings.own`); random outfits and presets never add any.
 
+## Sayonara Crawl and the Theater take-off tool
+
+- **Sayonara Crawl** (`js/art/cz-crawl.js`, looks and preset group "Request by Lucia" in `js/ui/cz-crawl-ui.js`): four white and sky-blue lace outfits; every piece can also be used on its own.
+- **Same costume, pieces taken off** (`js/ui/th-czoff.js`): a Theater song can start from another song's costumes with chosen pieces removed; it is saved as that song's own costume. The copy window lists members in dance order with the costume they wear.
+
 ## Trousers on the figure
 
 - `legApart` (`js/art/characters.js`): when trousers or shorts are worn the legs stand slightly apart, so each leg is centred in its own trouser leg. Skirts and dresses keep the usual stance.

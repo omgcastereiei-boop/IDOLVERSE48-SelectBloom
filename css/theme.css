@@ -2502,3 +2502,4 @@ img.ptth{pointer-events:none;user-select:none}
 .tvac .tvr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-top:1px dashed rgba(120,90,140,.25)}
 .tvac .tvr>div{flex:1;min-width:150px}.tvac .tvr small{display:block}.tvac select,.tvpick select{max-width:100%}
 .tvpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.tcop{display:grid;gap:4px;margin:6px 0}.tcop .row{gap:6px}.tcop .row>small{min-width:84px}
