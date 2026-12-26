@@ -15936,17 +15936,23 @@ const isReg=m=>!!m&&m.reg&&isAct(m)&&!m.tid;
 {const f=evText;evText=function(e){if(!e)return f.apply(this,arguments);if(e.t=='team_disband')return`${esc(e.tname||'Her team')} was disbanded — Regular Member (no team)`;if(e.t=='group_disband')return`${esc(e.gname||'The group')} was disbanded`;if(e.t=='reg_member')return`Became a Regular Member of ${esc(e.gname||'the group')} (no team)`;return f.apply(this,arguments)}}
 
 // ---- 6. Disband Team ------------------------------------------------------------------------------------------------
-const disOrgBusy=()=>{try{return orgS().plans.some(p=>['announced','scheduled','confirmed'].includes(p.st))}catch(e){return false}};
-function disTheater(key,why,lbl){try{thAllK(()=>{const T=thOf(key),s=thStage(T.active);thStopTheater(key,why);if(s)s.lastDay=S.day;T.dis=S.day;if(lbl)T.lbl=lbl})}catch(e){console.error(e)}}
-function teamDisband(gid,tid){const g=grp(gid),t=g&&(g.teams||[]).find(x=>x.id==tid);if(!t)return;if(disOrgBusy())return toast('A Team Restructuring / Shuffle is in progress. Finish it before disbanding a team.','err');
+// Only a plan that is confirmed but not announced yet, and that touches this team (or group), blocks disbanding.
+// Announced plans are finished: their "announced" state is final and stays in the history.
+const disOrgBusy=(gid,tid)=>{try{const g=grp(gid),T=new Set(tid?[tid]:((g&&g.teams)||[]).map(t=>t.id));
+ return orgS().plans.find(p=>(p.st=='scheduled'||p.st=='confirmed')&&(Object.keys(p.lead||{}).some(t=>T.has(t))||Object.entries(p.asg||{}).some(([mid,a])=>{const m=get(+mid);return a&&T.has(a.tid)||a&&a.kn&&T.has(a.kn.tid)||m&&(T.has(m.tid)||m.kn&&T.has(m.kn.tid))||!tid&&(a&&a.gid==gid||m&&gsGid(m)==gid)})))||null}catch(e){return null}};
+function disOrgMsg(p,name){const sh=p.kind=='sh';toast(gpT(`${name} is part of ${sh?'Shuffle Team':'Team Restructuring'} #${p.no}, which has not been announced yet. Announce or cancel that plan first (Group & Team → ${sh?'Shuffle Team':'Team Restructuring'} → In progress).`,`${name} อยู่ในแผน${sh?'สับเปลี่ยนทีม':'ปรับโครงสร้างทีม'} #${p.no} ที่ยังไม่ประกาศ ให้ประกาศหรือยกเลิกแผนนั้นก่อน (วง → ${sh?'สับเปลี่ยนทีม':'ปรับโครงสร้างทีม'} → กำลังดำเนินการ)`),'err')}
+function disTheater(key,why,lbl){try{thAllK(()=>{const T=thOf(key),s=thStage(T.active);thStopTheater(key,why);if(s)s.lastDay=S.day;T.dis=S.day;if(lbl)T.lbl=lbl;
+ // a Theater transition still open for this team has nothing left to do
+ delete T.rx;orgS().plans.forEach(p=>{const t=p.tr&&p.tr[key];if(t&&t.st!='done'){t.st='done';t.doneDay=S.day}})})}catch(e){console.error(e)}}
+function teamDisband(gid,tid){const g=grp(gid),t=g&&(g.teams||[]).find(x=>x.id==tid);if(!t)return;const pl=disOrgBusy(gid,tid);if(pl)return disOrgMsg(pl,t.name);
  const M=S.members.filter(m=>m.tid==tid),K=S.members.filter(m=>m.kn&&m.kn.tid==tid),T=S.th&&S.th.T['t'+tid],st=T&&thStage(T.active);
- ask(`Disband ${t.name}? Its ${M.length} member(s) become Regular Members of ${g.name}: full members with no team (they can join another team later).${K.length?` ${K.length} Concurrent Position(s) in ${t.name} end.`:''} ${t.name} Theater stops${st?` — “${st.name}” retires`:''}, scheduled performances are cancelled and online membership subscribers drop. Its Stages stay in the archive and other teams can revive them.`,()=>{
+ ask(gpT(`Disband ${t.name}? Its ${M.length} member(s) become Regular Members of ${g.name}: full members with no team (they can join another team later).${K.length?` ${K.length} Concurrent Position(s) in ${t.name} end.`:''} ${t.name} Theater stops${st?` — “${st.name}” retires`:''}, scheduled performances are cancelled and online membership subscribers drop. Its Stages stay in the archive and other teams can revive them.`,`ยุบ ${t.name} ใช่ไหม? สมาชิก ${M.length} คนจะเป็นสมาชิกทั่วไปของ ${g.name} (สมาชิกเต็มตัวที่ไม่มีทีม เข้าทีมอื่นภายหลังได้)${K.length?` ตำแหน่งควบวง ${K.length} ตำแหน่งใน ${t.name} จะสิ้นสุด`:''} เธียเตอร์ของ ${t.name} จะหยุด${st?` สเตจ “${st.name}” จะปิดตัว`:''} รอบการแสดงที่จัดไว้จะถูกยกเลิก และสมาชิกออนไลน์จะลดลง สเตจเดิมยังอยู่ในคลังและทีมอื่นนำไปรีไววัลได้`),()=>{
   K.forEach(m=>{try{gsKnEnd(m.id,1,'disband')}catch(e){delete m.kn}});
   M.forEach(m=>{hev(m,{t:'team_disband',tid:t.id,tname:t.name});const tr=toast;toast=()=>{};try{f0(m)}finally{toast=tr}});
   function f0(m){m.tid=null;m.team='—';m.tjoined=null;m.reg=1;m.regSince=S.day;m.status='active'}
   if(g.tl)delete g.tl[tid];g.teams=g.teams.filter(x=>x.id!=tid);S.disT=S.disT||[];S.disT.push({id:t.id,name:t.name,color:t.color,gid,day:S.day,mem:M.map(m=>m.id)});
   disTheater('t'+tid,`${t.name} was disbanded`,`${t.name} (disbanded)`);try{leadFix(true)}catch(e){}if(ui.gt==tid)ui.gt='all';if(ui.thk=='t'+tid)ui.thk=null;
-  toast(`${t.name} was disbanded. ${M.length} member(s) are now Regular Members.`);render()},'Disband team')}
+  toast(gpT(`${t.name} was disbanded. ${M.length} member(s) are now Regular Members.`,`ยุบ ${t.name} แล้ว สมาชิก ${M.length} คนเป็นสมาชิกทั่วไป`));render()},'Disband team')}
 // Revival list: Stages of disbanded teams can still be revived
 {const f=V.thstage;V.thstage=function(){let h=f.apply(this,arguments);try{const key=thCur();if(!key)return h;const L=Object.values(thS().st).filter(s=>s.no&&!thRevSrc(s)&&S.th.T[s.k]&&S.th.T[s.k].dis&&!thK(s.k));if(!L.length)return h;
  const add=L.map(s=>`<div class="thstc ${s.status}"><span class="thno sm">${ordN(s.no)}</span><b>${esc(s.name)}</b><small>${esc(thLabel(s.k))} · ${s.status}</small><button class="b s p" onclick="thRevival('${s.id}')">✦ Revival Stage</button></div>`).join('');
@@ -15969,7 +15975,7 @@ function gdisHtml(){const D=ui.gdis,g=grp(D.gid),M=gdisMem(g.id);M.forEach(m=>{i
  <div class="gdisl">${M.map(m=>{const t=teamOf(m);return`<div class="row gdisr">${ptc(m,34)}<div style="flex:1;min-width:0"><b>${esc(m.name)}</b><div class="st">${t?esc(t.name):isReg(m)?'Regular Member':esc(TL())}${m.kn?' · Concurrent Position ends':''}</div></div><select onchange="ui.gdis.ch[${m.id}]=this.value;ui.mod.h=gdisHtml();render()">${gdisOpts(m,D.ch[m.id])}</select></div>`}).join('')||'<p class="st">No members.</p>'}</div>
  <p class="st">${M.length-ng} move · ${ng} graduate</p><div class="row"><button class="b p" onclick="gdisGo()">Disband ${esc(g.name)}</button><button class="b" onclick="ui.mod=null;ui.gdis=null;render()">Close</button></div>`}
 function gdisAll(v){if(!v)return;const D=ui.gdis;gdisMem(D.gid).forEach(m=>{D.ch[m.id]=v=='grad'||!/:reg$/.test(v)||isAct(m)?v:v.replace(/:reg$/,':tr')});ui.mod.h=gdisHtml();render()}
-function groupDisband(gid){const g=grp(gid);if(!g||g.dis)return;if(g===gsMain()||g.type=='main')return toast('The Main Group cannot be disbanded.','err');if(disOrgBusy())return toast('A Team Restructuring / Shuffle is in progress. Finish it first.','err');
+function groupDisband(gid){const g=grp(gid);if(!g||g.dis)return;if(g===gsMain()||g.type=='main')return toast('The Main Group cannot be disbanded.','err');const pl=disOrgBusy(gid);if(pl)return disOrgMsg(pl,g.name);
  const p=gsCtx(gid,'pj');if(p&&p.status=='producing')return toast(`${g.name} has a single in production. Release it before disbanding the group.`,'err');
  ui.gdis={gid,ch:{}};ui.mod={t:'html',h:gdisHtml()};render()}
 function gdisGo(){const D=ui.gdis,g=D&&grp(D.gid);if(!g)return;const M=gdisMem(g.id),ng=M.filter(m=>(D.ch[m.id]||gdisDef(m))=='grad').length;
