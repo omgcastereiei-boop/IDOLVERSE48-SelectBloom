@@ -1542,7 +1542,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 ## Sayonara Crawl and the Theater take-off tool
 
-- **Sayonara Crawl** (`js/art/cz-crawl.js`, looks and preset group "Request by Lucia" in `js/ui/cz-crawl-ui.js`): four white and sky-blue lace outfits; every piece can also be used on its own.
+- **Sayonara Crawl** (`js/art/cz-crawl.js`, looks and preset group "Original 48 Costume" in `js/ui/cz-crawl-ui.js`): four white and sky-blue lace outfits; every piece can also be used on its own.
+- **Original 48 Costume** (`js/art/cz-orig48.js`, `js/art/cz-orig48b.js`, looks in `js/ui/cz-orig48-ui.js`): 26 ready-made looks (Koisuru Fortune Cookie BNK48 / AKB48, Kimi to Doko ka e Ikitai CGM48 / BNK48, Ponytail to Shushu, Heavy Rotation, Iiwake Maybe) in the same preset group; 28 headpieces on their own page "Original 48 headpieces", not part of the looks. `CZX_LAP` (`js/art/cz-fit.js`) gives a skirt made of several cloths the right cloth over the thighs in sitting poses.
 - **Same costume, pieces taken off** (`js/ui/th-czoff.js`): a Theater song can start from another song's costumes with chosen pieces removed; it is saved as that song's own costume. The copy window lists members in dance order with the costume they wear.
 
 ## Trousers on the figure

@@ -108,13 +108,14 @@ function cz3BowHas(path,P){if(!P||!P.t||P.t=='none')return false;const k=path.sp
 // visible (only the hips are covered there).
 const CZ3_UL_HIPONLY=new Set(['asym','highlow','uneven']);
 const CZ3_UL_NOPANTS=new Set(['bikinib','hwbikini','nobot','denimsh']);
+const CZX_LAP={}; // skirts made of several cloths: (piece, id) => {d,f}, the cloth shown over the thighs when sitting
 function cz3Under(O,c,id){if(!O||!c)return;const T=c.top||{},D=c.dr&&c.dr.t&&c.dr.t!='none'?c.dr:null;
- const P=D||(T.t=='dress'?T:c.bottom);if(!P||!P.t)return;let hem=O.hemY||0;if(O.skB&&O.skB.y>hem)hem=O.skB.y;
+ const P=D||(T.t=='dress'?T:c.bottom);if(!P||!P.t)return;let hem=O.hemY||0;if(O.skB&&O.skB.y>hem)hem=O.skB.y;if(CZX_LAP[P.t]&&CZX_LAP[P.t].hem)hem=CZX_LAP[P.t].hem;
  // pants and shorts: the same smooth hip line over the waist-to-thigh step (fabric ends at the leg openings, so only down to 88)
  if(!hem&&(O.skirt||'').includes('class="s6pt"'))return; // one-piece trousers already cover the hips
  let pants=false;if(!hem&&O.pantsFn&&!CZ3_UL_NOPANTS.has(P.t)&&!(P.t=='__shorts3'&&P.ln=='xs')){hem=88.6;pants=true}
  if(!hem||hem<74)return;
- const r=czPat(id+'Zul',P);if(r.d)O.defs=(O.defs||'')+r.d;const f=r.f,l=czLine(P.c1||'#ffffff'),yH=Math.min(hem-.6,90),hipOnly=CZ3_UL_HIPONLY.has(P.t);
+ const r=CZX_LAP[P.t]&&(P.pat||'solid')=='solid'?CZX_LAP[P.t](P,id+'Zul'):czPat(id+'Zul',P);if(r.d)O.defs=(O.defs||'')+r.d;const f=r.f,l=czLine(P.c1||'#ffffff'),yH=Math.min(hem-.6,90),hipOnly=CZ3_UL_HIPONLY.has(P.t);
  // one smooth line: waist (69) -> widest hip (~80) -> thigh (90); outline only on the two sides
  const w=pants?11.9:11.2,q=N2,side=`M41.3 69C${q(50-w+1.7)} 72.4 ${q(50-w)} 76 ${q(50-w)} 80C${q(50-w)} 83.6 ${q(50-w+.4)} 86.6 ${q(50-w+1)} 90.2`;
  const hip=`<clipPath id="${id}ulc"><rect x="0" y="69" width="100" height="${N2(yH-69)}"/></clipPath><g clip-path="url(#${id}ulc)"><path d="${side}L${q(50+w-1)} 90.2C${q(50+w-.4)} 86.6 ${q(50+w)} 83.6 ${q(50+w)} 80C${q(50+w)} 76 ${q(50+w-1.7)} 72.4 58.7 69Z" fill="${f}"/><path d="${side}" fill="none" stroke="${l}" stroke-width=".35"/><path d="${side}" fill="none" stroke="${l}" stroke-width=".35" transform="translate(100 0) scale(-1 1)"/></g>`;

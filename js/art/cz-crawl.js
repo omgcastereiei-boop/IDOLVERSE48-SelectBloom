@@ -1,5 +1,5 @@
 // =====================================================================================
-//  "Sayonara Crawl" (Request by Lucia): four white and sky-blue seaside outfits from the player's photo
+//  "Sayonara Crawl" (Original 48 Costume): four white and sky-blue seaside outfits from the player's photo
 //  · eyelet lace bodice in four versions (strapless with ruffle / sheer yoke and shirt collar / square neck with
 //    yellow buttons / wide lapels), matching sleeves, a tiered lace skirt over pleats, a lace skirt under an open
 //    sheer overskirt, mesh belt with yellow edges, thin yellow ribbons, bangles, flowers and heeled sandals
