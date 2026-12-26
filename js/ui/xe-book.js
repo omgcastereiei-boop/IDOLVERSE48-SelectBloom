@@ -19,7 +19,7 @@ const bkRecOf=m=>{const B=bkS();return(B&&B.rec[m.id])||0};
 // public recognition: known through fans + what the bookings added
 const bkRecog=m=>cl(Math.round(11*Math.log10(1+Math.max(0,+m.fans||0))+bkRecOf(m)*.45));
 const bkStar=m=>cl(Math.round((+m.pop||0)*.5+bkRecog(m)*.5));
-const bkAct=m=>cl(Math.round((+m.variety||0)*.4+(+m.cha||0)*.3+20+Math.min(30,Math.sqrt((m.act&&m.act.xp)||0)*2.4)));
+const bkAct=m=>cl(Math.round((+m.variety||0)*.4+(+m.cha||0)*.3+18+(typeof drAct=='function'?(drAct(m).sk||0)*.4:0)));
 const bkTr=(...L)=>m=>cl(42+(m.traits||[]).filter(t=>L.includes(t)).length*26+(L.includes(m.pers)?20:0));
 const bkImg=(m,c)=>+((m.aff||{})[c.brand]??50);
 // two activities the older events did not have

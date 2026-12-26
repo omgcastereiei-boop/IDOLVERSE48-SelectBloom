@@ -1570,3 +1570,9 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 ## Poses and expressions
 80 poses (standing, gentle, side and dance, sitting and kneeling, lying down) and 52 facial expressions were added to the 16 poses and 12 expressions (`js/art/poses-x.js`, pickers in `js/ui/pose-ui.js`). They are used in the Cover Studio and the Costume Studio, for every member (female and male), hairstyle and costume. Existing ids are unchanged, so old covers look the same. A pose brings the face that suits it until the player chooses one. Expressions with hands (chin, cheek, “shh”, praying …) show the hands with the two plain standing poses. True profiles and back views are drawn as three-quarter turns, because hair and costumes only have a front view.
+
+### Acting: skill, bookings, filming schedule and Drama Studio
+- `js/ui/acting.js` — Acting Skill (0–100) and Acting Talent per member, filming schedule (entries in the shared schedule), EXP, per-release fans, actors from rival groups.
+- `js/ui/acting-book.js` — Acting Booking (TV drama, series, movie): roles, audition, proposed filming days, payment, release.
+- `js/ui/drama.js`, `js/ui/drama-ui.js` — Drama Studio core and pages (types incl. GL and BL, unlimited Main and Supporting Roles).
+- `js/ui/drama-plus.js` — Costume Design (one production costume per character), Main Scene editor (one per production), Episode Results, Acting Career in the profile.

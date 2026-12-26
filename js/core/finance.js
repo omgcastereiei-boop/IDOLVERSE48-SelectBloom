@@ -30,6 +30,7 @@ const FIN_RULES=[
  [/Concert online tickets/,'online',{}],
  [/Theater tickets|Graduation Stage tickets/,'theater',{d:.05,dl:'Ticketing fees'}],
  [/Concert tickets|ceremony tickets|Mini Concert|^Road Show: /,'concert',{}],
+ [/^Acting booking: /,'deals',{}],
  [/^External event|^Music program/,'deals',{d:.15,dl:'Advertising agency & booking commissions'}],
  [/Screening tickets|TV ads|Streaming (license|views)/,'license',{}],
  [/DVD|Blu-ray/,'dvd',{}],

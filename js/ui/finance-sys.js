@@ -32,7 +32,7 @@ const RS_CAPD={1:2500,2:5000,3:9000};
 // work that is found by looking at finished records (each one paid once: flag + transaction key)
 function finCtx(fn){const seen=new Set();(S.groups||[]).forEach(g=>{if(g.dis||seen.has(g.id))return;seen.add(g.id);try{typeof gsWith=='function'?gsWith(g.id,fn):fn()}catch(e){console.error(e)}})}
 const FIN_XE_RATE={media:25000,cm:50000,fashion:40000,music:30000,corp:25000,school:20000,charity:15000,special:20000};
-const FIN_DR_UNITS={lead:20,second:12,sup:5,guest:2};
+const FIN_DR_UNITS={lead:20,second:12,sup:5,guest:2,extra:1};
 function finScan(){if(!S)return;
  // external events & music programs: by kind of work, at least 12% of the fee shared by the members who worked
  try{(xeS().list||[]).forEach(r=>{if(r.status!='done'||r.fj)return;r.fj=1;const ids=((r.res&&r.res.mem)||[]).map(z=>z.id);if(!ids.length)return;const per=Math.round(Math.max(FIN_XE_RATE[r.cat]||20000,(r.pay||0)*.12/ids.length)/1000)*1000;
