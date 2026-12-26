@@ -1593,3 +1593,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 ## Editing the past
 - `js/ui/cover-retro.js`: cover editing mode in the Discography. Opens the Cover Studio on a released single, album or special release; `x.cov0` keeps the original cover.
 - `js/ui/hist-edit.js`: history editing mode in the member profile (Discography & Achievements) and Former Members. Edits live on the records (`px`) or in `m.hxo` and only change what the profile shows.
+
+## Member pictures on phones (perf-sprite.js)
+- On Android and iPhone / iPad every portrait / figure is one PNG. The page opens at once with placeholders; pictures in view are drawn first, then the rest of the page, then pages already left.
+- One picture per look (all display sizes share it), drawn in the size it is shown in and again larger only when it is really shown larger.
+- Finished pictures are kept in IndexedDB `idolverse48-pics` (at most about 48 MB, separate from the saves) and reused next time. `<meta name="art-v">`, written by `npm run build`, is a hash of the files that draw characters (list in tools/build.js: add new drawing files outside js/art there); the store is emptied only when it changes. Costumes with text are not stored (web fonts may still be loading).
