@@ -71,7 +71,7 @@ const _wlTick=tick;tick=function(){try{wlStrip()}catch(e){console.error(e)}const
 
 // ---- workload from existing activities -----------------------------------------------------------
 function wlWork(ids,d,why){(ids||[]).forEach(id=>{const m=get(id);if(m&&!wlAway(m))wlAdj(m,d,why)})}
-const _wlHs=hsRun2;hsRun2=function(ev,part){const k='r'+part,was=!!ev[k];const r=_wlHs.apply(this,arguments);try{if(!was&&ev[k]&&ev.plan)wlWork(ev.plan.rows.map(x=>x.mid),{load:6,str:6},'handshake event')}catch(e){console.error(e)}return r};
+const _wlHs=hsRun2;hsRun2=function(ev,part){const k='r'+part,was=!!ev[k];const r=_wlHs.apply(this,arguments);try{if(!was&&ev[k]&&ev.plan)ev.plan.rows.forEach(x=>{const h=x.dh??4,e=part==2?Math.min(10,(x.ex||0)*2):0;wlWork([x.mid],{load:Math.round(3+h*1.6+e),str:Math.round(3+h*1.1+(x.rush||0)*3+e*.6)},'handshake event')})}catch(e){console.error(e)}return r};
 const _wlRs=rsRun;rsRun=function(ev,part){const k='d'+part,was=!!ev[k];const r=_wlRs.apply(this,arguments);try{if(!was&&ev[k])wlWork(ev.members,{load:14,str:3},'roadshow')}catch(e){console.error(e)}return r};
 const _wlConc=holdConcert;holdConcert=function(p,x){const ev=_wlConc.apply(this,arguments);try{if(ev&&ev.result)wlWork(ev.result.members,{load:10,str:2,mh:1},'release concert')}catch(e){console.error(e)}return ev};
 

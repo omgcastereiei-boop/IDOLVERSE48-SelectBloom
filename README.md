@@ -563,7 +563,7 @@ The results screen shows handshake statistics according to the event format:
 
 **Sorting.** Sort by either column in both directions. In the member table, a name or portrait opens the profile.
 
-**How it is counted.** The event itself (tickets, redemptions, booth results, attendance, costs, new fans) is unchanged. When a handshake event ends, its redeemed tickets are given to a lightweight set of event-level fan identities: exactly the recorded number of attendees, holding exactly the redeemed tickets, so every booth keeps exactly its session count. Fans with several tickets mostly revisit their favourite booth.
+**How it is counted.** Sessions and visitors come from the event engine (totals per member and fan cohort); see "Handshake Events: demand and effect on fans". Older saved results keep their recorded numbers.
 
 **Storage.** The statistics are stored with each event (`res.hsx`) and are never recounted. Events finished before this update get theirs once from their recorded results. Statistics saved by the first version are converted with the same numbers (Group → per booth), and Hi-Touch statistics are removed.
 
@@ -1492,3 +1492,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/ui/old-songs.js`: step 2 of Single Production has "Add an old song". **Original lineup** puts the released recording itself on the tracklist (`p.reu`, `single.reu`): members, Center, costumes and video stay as released, no costume or video cost, no second Senbatsu / Center record, never the title track; later singles are kept in `song.sg`. **New Version** makes a new song (`song.ver`) with the old title, genre, concept, lyrics and formation, free to edit.
 - Election songs: genre, concept and lyrics can be chosen; lineup, formation and Center stay locked.
 - Song descriptions follow the select at once in pop-up forms too (`music2.js`).
+
+## Handshake Events: demand and effect on fans
+
+- Engine in `game-systems.js` (`hsDemand`, `hsGo`, `hsRun2`). One CD = one ticket (`cd.tickets` always equals `cd.units`); no limit per member or event. Tickets belong to the fan cohorts that bought the CDs, plus the general public. Each member's demand comes from her Kami Oshi, Oshi and other supporters, their type, engagement and buying habits, and her popularity, trend and exposure. Unused tickets stay unused.
+- Capacity: comfortable greetings first, quicker ones for long queues, then additional session days. They add cost and workload; demand is never cut. Only totals are calculated, so 5,000,000 tickets cost the same as 500.
+- Costs: the booking is paid with Start Single. The rest follows the real size (`hsCostAct`) and is posted to the ledger on the event days, with the members' job payments.
+- `js/ui/hs-bond.js`: each event day updates the existing cohorts once. Meeting quality (`hsQual`) gives shares of memorable and disappointing meetings, which move fans between types, Oshi and Kami Oshi. Repeated disappointment (`s.h['d'+id]`) leads to changing Kami Oshi, no longer attending (`s.h.hx`), Dormant or leaving. The memory fades monthly.
+- Pending events of older saves are recalculated with the new rules; finished results stay as recorded.

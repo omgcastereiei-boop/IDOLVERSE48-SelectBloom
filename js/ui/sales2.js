@@ -37,7 +37,7 @@ seCurve=function(t){if(t<0)return 0;if(t==0)return .55;if(t<7)return .45*IND_D[t
 {const f=seDay;seDay=function(x,d){if(x&&x.sale)x.sale.eds.forEach(e=>{if(e.m=='qty'&&e.st=='ended')e.st='selling'});return f.apply(this,arguments)}}
 // ---- 4. Handshake: tickets sold up to Day 2 ----------------------------------------------------------------------------
 {const f=hsRun2;hsRun2=function(ev,part){const x=ev&&S.singles.find(s=>s.rid==ev.rid);try{if(x&&x.sale&&typeof seDay=='function')seDay(x,S.day)}catch(e){}
- if(part==2&&x&&ev.plan&&!ev.r2){try{const T0=ev.plan.tickets||0,T1=(x.cd&&x.cd.tickets)||0;if(T1>T0){const N=hsGo(ev,x),P=ev.plan;P.rows.forEach(r=>{const n=N.rows.find(z=>z.mid==r.mid);if(n){r.g2=Math.max(r.g2,n.gain-r.g1);r.gain=r.g1+r.g2}});Object.assign(P,{tickets:N.tickets,want:N.want,red:Math.max(P.red,N.red),att:Math.max(P.att,N.att),lost:N.lost,orders:N.orders,cds:N.cds,t2:1})}}catch(e){console.error(e)}}
+ // (Day 2 itself is worked out again from the tickets sold so far — hsRun2 in game-systems.js)
  return f.apply(this,arguments)}}
 // ---- 5. General Election: ceremony chosen before the election single is released ---------------------------------------
 function geCerPlanHtml(e){const p=S.pj;if(!e||!p||p.ge!=e.id||p.status!='producing')return'';const vE=geEnd(p.releaseDay),D=[];for(let d=vE+1;d<=vE+70;d++)if(geIsWE(d))D.push(d);const P=e.cerPlan||{};

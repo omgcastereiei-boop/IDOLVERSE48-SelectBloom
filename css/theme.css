@@ -2491,3 +2491,9 @@ img.ptth{pointer-events:none;user-select:none}
 @media(min-width:761px){.tmbs{display:none!important}.tmbw{display:inline-flex}}
 /* old songs on a new single */
 .osl{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px 0}.osr{flex:none;border:1px solid #eadfcf;border-radius:12px;background:#fffdf8;padding:9px 11px}.osr>b{display:block;font-size:15px;overflow-wrap:anywhere}.osr>small{display:block;font-size:12.5px;opacity:.78;margin:2px 0 7px}.osr .row{margin:0;gap:6px}.osq{width:100%}
+
+/* handshake results */
+.hskg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin:8px 0}.hsk{padding:7px 8px;min-width:0}.hsk small{display:block;font-size:11.5px;color:var(--mut);font-weight:700}.hsk b{display:block;font-size:17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hsk .st{font-size:11px}
+.hscard{padding:9px}.hscg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin:7px 0 4px}.hscg small{display:block;font-size:11px;color:var(--mut)}.hscg b{font-size:14.5px;font-variant-numeric:tabular-nums}.hssort{gap:5px;margin:6px 0}
+.hsfx{margin:12px 0}.hsfb{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.hsfb i,.hsfl i{display:block}.hsfx .hq1{background:#2f8f62}.hsfx .hq2{background:#cfc6b8}.hsfx .hq3{background:#c4513a}.hsfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:5px}.hsfl i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+.hscost{margin:8px 0}.hscost summary{cursor:pointer;font-weight:700;padding:8px 0}
