@@ -43,8 +43,8 @@ if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_B
 function lgXe(){const X=S.xe;if(!X||!Array.isArray(X.list))return;X.list.forEach(r=>{if(!r||r.lg||r.status=='open'||r.status=='accepted')return;const mp=r.ch=='mp'||r.cat=='mp',end=r.end!=null?r.end:r.day;if(end==null||S.day-end<=(mp?730:365))return;if(r.art&&typeof r.art=='object'){r.art={...r.art,cd:[]}}['selN','cond','plan'].forEach(k=>delete r[k]);r.lg=1})}
 // Industry: other artists' releases older than 6 years keep title, artist, date, genre and total sales (their chart
 // summary — peak, weeks, No.1 weeks — too); the week-by-week sales and chart lines are dropped. The player's own are not touched.
-const LG_R=['id','aid','k','t','day','g','c','hue','tot','hit','dl','lg'];
-function lgInd(){const I=S.ind;if(!I||!I.R||!I.H)return;Object.values(I.R).forEach(r=>{if(!r||r.lg||r.day==null||S.day-r.day<=365*6||String(r.aid||'').startsWith('P'))return;Object.keys(r).forEach(k=>{if(!LG_R.includes(k))delete r[k]});r.lg=1;
+const LG_R=['id','aid','k','t','day','g','c','hue','mot','tot','hit','dl','lg'];
+function lgInd(){const I=S.ind;if(!I||!I.R||!I.H)return;Object.values(I.R).forEach(r=>{if(r&&r.lg){r.yp=r.yp||{};r.ws=r.ws||[]}if(!r||r.lg||r.day==null||S.day-r.day<=365*6||String(r.aid||'').startsWith('P'))return;Object.keys(r).forEach(k=>{if(!LG_R.includes(k))delete r[k]});r.yp={};r.ws=[];r.lg=1; // empty, not missing: other pages read them
   ['cs:','ca:'].forEach(px=>{const h=I.H[px+r.id];if(h&&Array.isArray(h.rk)&&h.rk.length>1)h.rk=[h.rk[0],h.rk[h.rk.length-1]]})})}
 function lgRes(){const R=S.sched;if(!R||!Array.isArray(R.res))return 0;const n0=R.res.length,cut=S.day-LG_RES_DAYS;R.res=R.res.filter(r=>!r||r.day==null||r.day>=cut||r.st=='hold');return n0-R.res.length}
 function lgSkh(){const H=S.skh;if(!H||!H.m||typeof H.m!='object')return;const ks=Object.keys(H.m).sort();ks.slice(0,Math.max(0,ks.length-LG_SKH_MON)).forEach(k=>delete H.m[k])}

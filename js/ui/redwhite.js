@@ -59,7 +59,7 @@ function rwPlayerAct(Y){const P=Y.prep,gid=Y.inv.gid,M=P.mem.map(get).filter(m=>
  if(P.sty=='med'&&!rwSong(gid,P.song2))sc-=st[2];return{sc:Math.max(20,Math.min(100,sc)),M,o,c}}
 function rwRun(y){const Y=rwS().years[y];if(!Y||!Y.line||Y.res)return;const I=S.ind,acts=[];if(Y.inv&&Y.inv.st=='pending'){Y.inv.st='declined';Y.line.red=Y.line.red.filter(x=>x.gid!=Y.inv.gid)}
  ['red','white'].forEach(t=>Y.line[t].forEach(x=>{if(x.gid!=null){if(!(Y.inv&&Y.inv.st=='accepted'&&Y.inv.gid==x.gid))return;rwAutoPrep(Y);const p=rwPlayerAct(Y);if(!p)return;acts.push({t,id:x.id,nm:x.nm,gid:x.gid,sc:+(p.sc*awNoise('rwp'+y)).toFixed(1),song:p.o.title,song2:Y.prep.sty=='med'?(rwSong(x.gid,Y.prep.song2)||{}).title||null:null,mem:p.M.map(m=>m.id),cen:p.c.id,sty:Y.prep.sty});return}
-  const a=I.A[x.id];if(!a)return;const R=Object.values(I.R).filter(r=>r.aid==a.id).sort((p,q)=>(q.yp[y]||0)-(p.yp[y]||0)||q.day-p.day)[0];acts.push({t,id:a.id,nm:a.nm,kind:x.kind,sc:+Math.max(20,Math.min(99,(indPop(a)*.55+awLog(a.fans)*7+(a.mom||0)*.6)*awNoise('rwa'+y+a.id))).toFixed(1),song:R?R.t:''})}));
+  const a=I.A[x.id];if(!a)return;const R=Object.values(I.R).filter(r=>r.aid==a.id).sort((p,q)=>((q.yp||{})[y]||0)-((p.yp||{})[y]||0)||q.day-p.day)[0];acts.push({t,id:a.id,nm:a.nm,kind:x.kind,sc:+Math.max(20,Math.min(99,(indPop(a)*.55+awLog(a.fans)*7+(a.mom||0)*.6)*awNoise('rwa'+y+a.id))).toFixed(1),song:R?R.t:''})}));
  // running order: teams alternate, the strongest acts close the show (the last act is the "tori")
  const ord=[],Rd=acts.filter(a=>a.t=='red').sort((a,b)=>a.sc-b.sc),Wt=acts.filter(a=>a.t=='white').sort((a,b)=>a.sc-b.sc);while(Rd.length||Wt.length){if(Rd.length)ord.push(Rd.shift());if(Wt.length)ord.push(Wt.shift())}
  const tm=t=>{const L=acts.filter(a=>a.t==t);return L.length?avg(L.map(a=>a.sc))+Math.min(3,L.length*.15):0},R=tm('red'),W=tm('white'),sh=R+W?R/(R+W):.5;
@@ -87,7 +87,10 @@ function rwResNews(Y){const R=Y.res,wn=R.win=='red'?'Red':'White',wt=R.win=='red
   th:{h:good?`“${me.song}” ของ ${g.name} สะกดผู้ชม ${RW_NAME}`:`${g.name} แสดงเพลง “${me.song}” ที่ ${RW_NAME}`,s:c?`เซ็นเตอร์: ${c.name}`:'',b:`${g.name} แสดงเพลง “${me.song}”${me.song2?` และ “${me.song2}”`:''} (${RW_STY[me.sty][0]}) ให้ทีมแดง${c?` โดยมี ${c.name} เป็นเซ็นเตอร์`:''} ${good?'ผู้ชมยกให้เป็นหนึ่งในไฮไลต์ของคืนนี้':'เป็นเวทีส่งท้ายปีที่น่าประทับใจ'}`}})}}
 // ---- timeline -----------------------------------------------------------------------------------------------------------------------
 function rwTick(){if(!S||!S.ind)return;const y=awY(S.day),[mo,d]=awMD(S.day),Y=rwS().years[y];
- if((mo==10&&d>=RW_LINE[1]||mo==11)&&!(Y&&Y.line))rwLineup(y);const Z=rwS().years[y];if(!Z)return;
+ if((mo==10&&d>=RW_LINE[1]||mo==11)&&!(Y&&Y.line))rwLineup(y);const Z=rwS().years[y];
+ // a festival that could not be held on its day (an error in an older version) is held on the next day played
+ Object.values(rwS().years).forEach(P=>{if(P&&P.y<y&&P.line&&!P.res){try{rwRun(P.y)}catch(e){console.error(e)}}});
+ if(!Z)return;
  if(Z.inv&&Z.inv.st=='pending'&&S.day>Z.inv.dl){Z.inv.st='declined';Z.line.red=Z.line.red.filter(x=>x.gid!=Z.inv.gid);try{toast(`No answer was sent: the ${RW_NAME} invitation expired.`)}catch(e){}}
  if(Z.line&&!Z.res&&S.day>=rwDay(y)){rwRun(y);try{toast(`${RW_NAME} ${y}: ${Z.res.win=='red'?'Red':'White'} team wins! Open the festival page to watch.`)}catch(e){}}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&!(typeof GS_SCOPED!='undefined'&&GS_SCOPED))rwTick()}catch(e){console.error(e)}return r}}
