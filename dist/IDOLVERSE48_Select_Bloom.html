@@ -2592,6 +2592,8 @@ img.ptth{pointer-events:none;user-select:none}
 .tvac .tvr>div{flex:1;min-width:150px}.tvac .tvr small{display:block}.tvac select,.tvpick select{max-width:100%}
 .tvpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .tcop{display:grid;gap:4px;margin:6px 0}.tcop .row{gap:6px}.tcop .row>small{min-width:84px}
+/* sister-group ranking card shares its class name with the ceremony subtitle: no wide letter spacing (it splits Thai vowels) */
+.c.gesub{letter-spacing:normal}
 
 </style>
 </head><body>
@@ -10309,13 +10311,14 @@ function geClose(e){if(e.final||e.st!='voting')return;const R=geSorted(e),cap=ge
  (e.wd||[]).forEach(id=>{const m=get(id)||(S.alumni||[]).find(a=>a.id==id);rows.push({id,rank:null,votes:e.votes[id]||0,gi:-1,gname:'Withdrawn',withdrawn:1,name:m?m.name:'#'+id,stage:m?(m.stage||m.name):'',team:'',gen:m?m.gen||1:1,prelim:null,prev:null})});
  e.final={day:S.day,rows,sig:geSig(rows),sales:(geSingleOf(e)||{cd:{units:0}}).cd.units,tokens:e.tokens,cast:e.cast,expired:e.expired};e.snap={};rows.forEach(r=>{const m=get(r.id);if(m)e.snap[r.id]=geSnap(m)});
  e.st='closed';(S.cal||[]).forEach(c=>{if(c.type=='gevote'&&c.ge==e.id)c.done=true});
- geN(`<li>🗳 <b>${esc(e.name)}</b> — voting has closed. ${e.cast.toLocaleString()} votes were cast; ${e.expired.toLocaleString()} unused tokens expired. The final results are sealed until the announcement ceremony — schedule it on a weekend in General Election.</li>`);toast(`${e.name}: voting closed. Schedule the ceremony.`)}
+ geN(`<li>🗳 <b>${esc(e.name)}</b> ${typeof gpT=='function'?gpT(`— voting has closed. ${e.cast.toLocaleString()} votes were cast; ${e.expired.toLocaleString()} unused tokens expired. The final results are sealed until the announcement ceremony — schedule it on a weekend in General Election.`,`— ปิดโหวตแล้ว มีคะแนนโหวต ${e.cast.toLocaleString()} คะแนน สิทธิ์ที่ไม่ได้ใช้หมดอายุ ${e.expired.toLocaleString()} สิทธิ์ ผลสุดท้ายจะปิดผนึกไว้จนถึงพิธีประกาศผล เลือกวันเสาร์หรืออาทิตย์ได้ที่หน้าเลือกตั้งทั่วไป`):'— voting has closed.'}</li>`);toast(`${e.name}: voting closed. Schedule the ceremony.`)}
 const gePrevDone=e=>geS().list.filter(z=>z!==e&&z.final&&z.st=='done'&&(z.vEnd||0)<(e.vStart??1e9)).sort((a,b)=>b.vEnd-a.vEnd)[0]||null;
 // graduating during voting withdraws a participant (her votes stay cast; she is not ranked)
 const _geGradHook=()=>{const e=geActive();if(e&&e.st=='voting'){e.wd=e.wd||[];e.parts.forEach(id=>{const m=get(id);if((!m||m.status=='graduated')&&!e.wd.includes(id))e.wd.push(id)})}};
 
 // ---- ceremony scheduling ------------------------------------------------------------------------
-function geDates(e){const L=[];for(let d=e.vEnd+1;d<=e.vEnd+70;d++)if(geIsWE(d)&&d>S.day)L.push(d);return L}
+// weekends of the next 70 days. The window moves with today, so an election left waiting for months or years can still be booked
+function geDates(e){const L=[],a=Math.max(e.vEnd,S.day);for(let d=a+1;d<=a+70;d++)if(geIsWE(d))L.push(d);return L}
 function geBook(){const e=geActive();if(!e||e.st!='closed')return toast('The ceremony can be scheduled only after voting closes.','err');const d=+ui.gecd,v=GE_VEN.find(z=>z.id==ui.gecv);
  if(!(d>e.vEnd))return toast('Choose a date after the voting close.','err');if(!geIsWE(d))return toast('The ceremony must be on a Saturday or Sunday.','err');if(d<=S.day)return toast('Choose a future date.','err');if(!v)return toast('Choose a venue.','err');
  if(!spend(v.cost,`${e.name}: ceremony venue (${v.n})`))return;e.cer={day:d,ven:v.id,vn:v.n,cap:v.cap,cost:v.cost,booked:S.day};e.st='scheduled';S.cal.push({id:'e'+(++S.sid),type:'ge',ge:e.id,title:`${e.name} — Ranking Announcement Ceremony (${v.n})`,day:d,members:[],done:false});toast(`Ceremony booked: ${longDate(d)} at ${v.n}.`);render()}
@@ -22573,12 +22576,15 @@ function geEdBox(x){if(!x||!x.geEds)return'';return`<div class="c sebox"><h3>${g
 // ---- booking: the ceremony is held in the concert venue ---------------------------------------------------------------------
 {const f=geBook;geBook=function(){const e=geActive();if(!e||e.st!='closed')return f.apply(this,arguments);const old=GE_VEN.some(z=>z.id==ui.gecv)&&!(e.cerPlan&&e.cerPlan.ven=='cc')&&!e.cc&&ui.gecv!='cc'&&!ui.gecCc;if(old)return f.apply(this,arguments);
  const d=+ui.gecd;if(!(d>e.vEnd))return toast('Choose a date after the voting close.','err');if(!geIsWE(d))return toast('The ceremony must be on a Saturday or Sunday.','err');if(d<=S.day)return toast('Choose a future date.','err');
+ // a confirmed concert whose day has already passed must not block the ceremony; people who left are taken off a waiting plan
+ if(geCcOf(e)&&geCcOf(e).status!='plan'&&geCcOf(e).status!='done'&&geCcOf(e).start<=S.day)delete e.cc;
+ if(geCcOf(e)&&geCcOf(e).status=='plan')geCcOf(e).parts=(geCcOf(e).parts||[]).filter(i=>{const m=get(i);return m&&m.status!='graduated'});
  let C=geCcOf(e);if(C&&C.start!=d){if(C.status=='plan')C.start=d;else if(C.status!='done')return toast(gpT('The Pre-ceremony Concert is confirmed for '+jd(C.start)+' — the ceremony follows it that day.','คอนเสิร์ตยืนยันวันที่ '+jd(C.start)+' แล้ว งานประกาศผลต้องจัดวันเดียวกัน'),'err')}
  if(!C)C=geMakeCc(e,d);const V=geCcVen(C);e.cer={day:d,ven:'cc',cc:C?C.id:null,vn:V?V.n:'',cap:C&&V?ccCap(C):GE_CC_FALLBACK.cap,cost:0,booked:S.day};geCcSync(e);e.st='scheduled';
  S.cal.push({id:'e'+(++S.sid),type:'ge',ge:e.id,title:`${e.name} — Pre-ceremony Concert & Ranking Announcement Ceremony`,day:d,members:[],done:false});toast(`${gpT('Ceremony booked','จองงานประกาศผลแล้ว')}: ${longDate(d)}.`);render()}}
 // manual scheduling (no date planned before release): date only
 geSchedHtml=function(e){const D=geDates(e);if(ui.gecd==null||!D.includes(+ui.gecd))ui.gecd=D[0];ui.gecCc=1;
- return`<div class="c gesched"><h3>${gpT('Schedule the Pre-ceremony Concert & Ranking Announcement Ceremony','กำหนดวันคอนเสิร์ตก่อนประกาศผลและงานประกาศผล')}</h3><p class="st">${gpT('After the voting close','หลังปิดโหวต')} (${longDate(e.vEnd)}) · ${gpT('Saturdays and Sundays only. The ceremony is held in the concert venue.','เฉพาะเสาร์–อาทิตย์ งานประกาศผลจัดที่สถานที่ของคอนเสิร์ต')}</p><div class="row"><label class="st">${gpT('Date','วันที่')} <select onchange="ui.gecd=+this.value;render()">${D.map(d=>`<option value="${d}" ${d==ui.gecd?'selected':''}>${dayDate(d).toLocaleDateString('en-US',{weekday:'short'})}, ${longDate(d)}</option>`).join('')}</select></label><button class="b p" onclick="geBook()">${gpT('Book','จอง')}</button></div></div>`};
+ return`<div class="c gesched"><h3>${gpT('Schedule the Pre-ceremony Concert & Ranking Announcement Ceremony','กำหนดวันคอนเสิร์ตก่อนประกาศผลและงานประกาศผล')}</h3><p class="st">${gpT('After the voting close','หลังปิดโหวต')} (${longDate(e.vEnd)}) · ${gpT('Saturdays and Sundays only. The ceremony is held in the concert venue.','เฉพาะเสาร์–อาทิตย์ งานประกาศผลจัดที่สถานที่ของคอนเสิร์ต')}</p><div class="row"><label class="st">${gpT('Date','วันที่')} <select onchange="ui.gecd=+this.value;render()">${D.map(d=>`<option value="${d}" ${d==ui.gecd?'selected':''}>${dayDate(d).toLocaleDateString('en-US',{weekday:'short'})}, ${longDate(d)}</option>`).join('')}</select></label><button class="b p" onclick="geBook()">${gpT('Book','จอง')}</button></div>${S.day>e.vEnd+70?`<p class="st">${gpT('The results are still sealed and valid. Pick any date above to hold the ceremony.','ผลโหวตยังปิดผนึกอยู่และใช้ได้ตามปกติ เลือกวันด้านบนแล้วจัดพิธีได้เลย')}</p>`:''}</div>`};
 // ceremony day: attendance from the concert (its tickets are the concert's revenue); fallback hall when it was not held
 {const f=geCerDay;geCerDay=function(e){try{if(e&&e.st=='scheduled'&&e.cer&&e.cer.cc&&S.day>=e.cer.day&&!e.cer.paid){const C=ccGet(e.cer.cc),V=geCcVen(C);
   if(C&&V&&['sales','live','done'].includes(C.status)){let att=0;C.pf.forEach(p=>{for(const k in CC_TIX){const q=(p.tix&&p.tix[k]&&p.tix[k].qty)|0,n=(p.sold&&p.sold[k])||(p.dem&&p.dem[k])||0;att+=Math.min(q||n,n)}});e.cer.vn=V.n;e.cer.cap=ccCap(C);e.cer.paid={att:Math.max(1,Math.min(att||e.cer.cap,e.cer.cap)),rev:0,fans:0,cc:1}}

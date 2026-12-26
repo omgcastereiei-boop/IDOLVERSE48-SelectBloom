@@ -95,13 +95,14 @@ function geClose(e){if(e.final||e.st!='voting')return;const R=geSorted(e),cap=ge
  (e.wd||[]).forEach(id=>{const m=get(id)||(S.alumni||[]).find(a=>a.id==id);rows.push({id,rank:null,votes:e.votes[id]||0,gi:-1,gname:'Withdrawn',withdrawn:1,name:m?m.name:'#'+id,stage:m?(m.stage||m.name):'',team:'',gen:m?m.gen||1:1,prelim:null,prev:null})});
  e.final={day:S.day,rows,sig:geSig(rows),sales:(geSingleOf(e)||{cd:{units:0}}).cd.units,tokens:e.tokens,cast:e.cast,expired:e.expired};e.snap={};rows.forEach(r=>{const m=get(r.id);if(m)e.snap[r.id]=geSnap(m)});
  e.st='closed';(S.cal||[]).forEach(c=>{if(c.type=='gevote'&&c.ge==e.id)c.done=true});
- geN(`<li>🗳 <b>${esc(e.name)}</b> — voting has closed. ${e.cast.toLocaleString()} votes were cast; ${e.expired.toLocaleString()} unused tokens expired. The final results are sealed until the announcement ceremony — schedule it on a weekend in General Election.</li>`);toast(`${e.name}: voting closed. Schedule the ceremony.`)}
+ geN(`<li>🗳 <b>${esc(e.name)}</b> ${typeof gpT=='function'?gpT(`— voting has closed. ${e.cast.toLocaleString()} votes were cast; ${e.expired.toLocaleString()} unused tokens expired. The final results are sealed until the announcement ceremony — schedule it on a weekend in General Election.`,`— ปิดโหวตแล้ว มีคะแนนโหวต ${e.cast.toLocaleString()} คะแนน สิทธิ์ที่ไม่ได้ใช้หมดอายุ ${e.expired.toLocaleString()} สิทธิ์ ผลสุดท้ายจะปิดผนึกไว้จนถึงพิธีประกาศผล เลือกวันเสาร์หรืออาทิตย์ได้ที่หน้าเลือกตั้งทั่วไป`):'— voting has closed.'}</li>`);toast(`${e.name}: voting closed. Schedule the ceremony.`)}
 const gePrevDone=e=>geS().list.filter(z=>z!==e&&z.final&&z.st=='done'&&(z.vEnd||0)<(e.vStart??1e9)).sort((a,b)=>b.vEnd-a.vEnd)[0]||null;
 // graduating during voting withdraws a participant (her votes stay cast; she is not ranked)
 const _geGradHook=()=>{const e=geActive();if(e&&e.st=='voting'){e.wd=e.wd||[];e.parts.forEach(id=>{const m=get(id);if((!m||m.status=='graduated')&&!e.wd.includes(id))e.wd.push(id)})}};
 
 // ---- ceremony scheduling ------------------------------------------------------------------------
-function geDates(e){const L=[];for(let d=e.vEnd+1;d<=e.vEnd+70;d++)if(geIsWE(d)&&d>S.day)L.push(d);return L}
+// weekends of the next 70 days. The window moves with today, so an election left waiting for months or years can still be booked
+function geDates(e){const L=[],a=Math.max(e.vEnd,S.day);for(let d=a+1;d<=a+70;d++)if(geIsWE(d))L.push(d);return L}
 function geBook(){const e=geActive();if(!e||e.st!='closed')return toast('The ceremony can be scheduled only after voting closes.','err');const d=+ui.gecd,v=GE_VEN.find(z=>z.id==ui.gecv);
  if(!(d>e.vEnd))return toast('Choose a date after the voting close.','err');if(!geIsWE(d))return toast('The ceremony must be on a Saturday or Sunday.','err');if(d<=S.day)return toast('Choose a future date.','err');if(!v)return toast('Choose a venue.','err');
  if(!spend(v.cost,`${e.name}: ceremony venue (${v.n})`))return;e.cer={day:d,ven:v.id,vn:v.n,cap:v.cap,cost:v.cost,booked:S.day};e.st='scheduled';S.cal.push({id:'e'+(++S.sid),type:'ge',ge:e.id,title:`${e.name} — Ranking Announcement Ceremony (${v.n})`,day:d,members:[],done:false});toast(`Ceremony booked: ${longDate(d)} at ${v.n}.`);render()}

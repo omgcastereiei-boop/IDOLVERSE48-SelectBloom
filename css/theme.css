@@ -2503,3 +2503,5 @@ img.ptth{pointer-events:none;user-select:none}
 .tvac .tvr>div{flex:1;min-width:150px}.tvac .tvr small{display:block}.tvac select,.tvpick select{max-width:100%}
 .tvpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .tcop{display:grid;gap:4px;margin:6px 0}.tcop .row{gap:6px}.tcop .row>small{min-width:84px}
+/* sister-group ranking card shares its class name with the ceremony subtitle: no wide letter spacing (it splits Thai vowels) */
+.c.gesub{letter-spacing:normal}
