@@ -1564,3 +1564,6 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `isPlay(m)` (js/core/game-systems.js) = active member or Trainee, not graduated and not on leave. Participation filters use it: Drama Studio, Janken Tournament, Matsuri, bookings / external events and Push, Units and Solo Artists, tours, Red & White, awards attendance, pairings, documentaries, covers, group bonding. `isAct` stays the membership test (labels, team rosters, statistics).
 - Special Single Voting drafts and new Combined / Limited Special Stages allow Trainees by default (the switch stays). In an All-Team Stage Trainees can be put in the lineup; a Stage without a chosen lineup keeps the team members until "Whole team" or a Trainee is picked (`s.luTr`).
 - Still tied to a team: team Stage rosters (Trainees substitute), Captain positions and Concurrent Positions.
+
+## Donation card
+- `js/ui/donate.js`: last card of Management & Settings with the developer's PromptPay QR (embedded PNG), a save button and a thank-you line. No effect on the game or the save.
