@@ -101,6 +101,9 @@ card, the modal frame) and every control calls the original game functions.
 * **Male body base** (`js/art/male.js`, `ap.gd='m'`) — wider shoulders and straighter torso, stronger arms and legs,
   thicker neck, no lash wings, smaller eyes, full eyebrows, short side hair. Clothes are drawn on the body outline,
   so every top, jacket, trousers and shoe in the Costume Designer fits the male body without stretching.
+* **96 women's hairstyles from the player's reference sheets** (`js/art/fem-hair-photo.js`, shapes in
+  `fem-hair-photo-data.js`): 8 groups of 12 (long, short, medium, braids, twin tails, straight, ponytails, fantasy) under
+  Back Hair. Each style brings its own fringe, follows every hair colour, and only `ap.bk` is stored.
 * **Male visual pass** (`js/art/male-hair.js`):
   * 5 body types for the male base (`ap.bt`): Slim / Delicate, Slim Athletic, Average, Athletic, Broad — shoulder
     width, shoulder-to-waist ratio, arms, legs and neck change; the head is drawn ~7% smaller on male figures.
