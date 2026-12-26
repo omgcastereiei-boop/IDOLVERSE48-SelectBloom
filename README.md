@@ -1603,3 +1603,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 - **Outfits** (`js/art/cz-choco.js`, looks, preset group "Tomorrow's You" and Thai names in `js/ui/cz-choco-ui.js`): vest over a printed tank with a handkerchief skirt, loose tee with organza tiers, white shirt with a dark skirt over cream pleats, and an ivory lace look with a white feather flower. Every piece can also be used on its own.
 - **Airfield Road** (`js/art/mv-airroad.js`): MV scene in the nature category, also offered as a cover background, with every time of day and weather.
+
+## Save to library and multi-colour gradients
+
+- **Save to library** (`js/ui/cz-keep.js`): a button of its own beside Save in every costume editor. It asks for a name and keeps an independent copy (`keep:1` in `S.czLib.ds`), written to the device at once. Automatic clean-up and renaming never touch these designs; only Delete in the library does. They form the first group of every library list.
+- **Gradients** (`js/art/cz-grad.js`, `js/ui/cz-grad-ui.js`): 2–8 colours, 16 ready-made ones, direction, soft or clear bands. Data on the piece: `pat:'gradient'`, `c1`, `pc`, `gc:[…]`, `pr` (angle), `ga`, `gh`. Two-colour gradients from older saves look the same as before.
