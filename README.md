@@ -103,7 +103,8 @@ card, the modal frame) and every control calls the original game functions.
   so every top, jacket, trousers and shoe in the Costume Designer fits the male body without stretching.
 * **96 women's hairstyles from the player's reference sheets** (`js/art/fem-hair-photo.js`, shapes in
   `fem-hair-photo-data.js`): 8 groups of 12 (long, short, medium, braids, twin tails, straight, ponytails, fantasy) under
-  Back Hair. Each style brings its own fringe, follows every hair colour, and only `ap.bk` is stored.
+  Back Hair. Bangs stay a separate choice:
+  the 96 fringes are also listed under Bangs and fit any back hair, and any bangs fit these back hairs (`ap.bk` + `ap.ft`).
 * **Male visual pass** (`js/art/male-hair.js`):
   * 5 body types for the male base (`ap.bt`): Slim / Delicate, Slim Athletic, Average, Athletic, Broad — shoulder
     width, shoulder-to-waist ratio, arms, legs and neck change; the head is drawn ~7% smaller on male figures.
