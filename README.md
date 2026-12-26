@@ -1576,3 +1576,6 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/ui/acting-book.js` — Acting Booking (TV drama, series, movie): roles, audition, proposed filming days, payment, release.
 - `js/ui/drama.js`, `js/ui/drama-ui.js` — Drama Studio core and pages (types incl. GL and BL, unlimited Main and Supporting Roles).
 - `js/ui/drama-plus.js` — Costume Design (one production costume per character), Main Scene editor (one per production), Episode Results, Acting Career in the profile.
+
+### File versions
+`npm run build` writes `?v=<content hash>` after every css/js file in `index.html`; always build before committing. `sw.js` uses a saved copy only for exactly the same version, so an update on a weak connection can never mix old and new files.
