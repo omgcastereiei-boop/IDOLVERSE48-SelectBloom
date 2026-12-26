@@ -13,7 +13,7 @@ const MB_N=[['Slim / Delicate','ผอมบาง'],['Slim Athletic','ผอม
 const MB_K=[[1.14,1.00,1.03,.93,0,2.8],[1.24,1.00,1.05,.97,.3,3],[1.29,1.06,1.09,1,.5,3.1],[1.36,1.04,1.09,1.04,.8,3.3],[1.44,1.11,1.13,1.08,1.1,3.6]];
 const MB_T=MB_K.map(([sh,wa,hp])=>{const k=y=>y<=50?sh:y<=67?sh+(wa-sh)*(y-50)/17:y<=77?wa+(hp-wa)*(y-67)/10:hp;return symShape(ML_TORSO_L.map(([x,y])=>[50+(x-50)*k(y),y]))});
 let ML_BT=2;
-const mbBt=a=>{const v=a&&a.bt;return v>=0&&v<=4?v|0:2};
+let mbBt=a=>{const v=a&&a.bt;return v>=0&&v<=4?v|0:2};
 mlWith=function(on,fn){if(!on)return fn();const K=MB_K[ML_BT]||MB_K[2],t0=torsoD,l0=legProf,a0=armProf,s0=SHL.slice(),s1=SHR.slice(),sx=50-(14.8*K[0]-2.6);
  torsoD=MB_T[ML_BT]||ML_TORSO;legProf=t=>ML_LEG(t)*K[3];armProf=t=>ML_ARM(t)+K[4]+(t>.86?.35:0);SHL[0]=sx;SHL[1]=49.8;SHR[0]=100-sx;SHR[1]=49.8;
  try{return fn()}finally{torsoD=t0;legProf=l0;armProf=a0;SHL[0]=s0[0];SHL[1]=s0[1];SHR[0]=s1[0];SHR[1]=s1[1]}};

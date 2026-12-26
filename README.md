@@ -1579,3 +1579,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 ### File versions
 `npm run build` writes `?v=<content hash>` after every css/js file in `index.html`; always build before committing. `sw.js` uses a saved copy only for exactly the same version, so an update on a weak connection can never mix old and new files.
+
+## Headpieces, male physique, shaved hair and no shirt
+- `js/art/cz-head7.js`, `js/ui/cz-head7-ui.js` — 76 recolourable headpieces in three Costume Studio groups (girls 24, boys 24 + 28). Pieces with `full` count as hats: only one is worn at a time.
+- `js/art/male-muscle.js` — 20 muscle types added to `ap.bt` (5–24; 0–4 are unchanged). Picker: Character Creator → Body & muscles (male base).
+- `js/art/male-bare.js` — hairstyles Bald head / Buzz cut, top `mmnone` (no shirt). `mmnone` and `mmopen` show skin only on the male base at age 18+; everyone else wears a tank top.
