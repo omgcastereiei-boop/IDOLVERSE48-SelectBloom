@@ -96,15 +96,17 @@ function rhSingleOf(gid,o){let x=null;try{gsWith(gid,()=>{x=(S.singles||[]).find
 // all facts about one pool song (cached per day)
 let RH_META={};
 function rhMeta(z){const ck=z.key+'|'+S.day;if(RH_META[ck])return RH_META[ck];if(Object.keys(RH_META).length>2000)RH_META={};
- const o=rhSong(z.gid,z.id)||{},g=rhGrp(z.gid),P=rhPerfMap()[z.key]||{n:0,last:null},T=o.th?rhOrigTh(z.gid,z.id):null,x=o.rel?rhSingleOf(z.gid,o):null;
+ const o=rhSong(z.gid,z.id)||{},g=rhGrp(z.gid),P=rhPerfMap()[z.key]||{n:0,last:null},x=o.rel?rhSingleOf(z.gid,o):null;let T=o.th?rhOrigTh(z.gid,z.id):null;
+ // a song first released on a CD stays a CD song, also when a theater stage sings it later
+ if(T&&o.rel&&o.relDay!=null&&o.role&&(o.slots||[]).some(q=>q!=null)&&o.relDay<=T.day)T=null;
  let mem=[],cen=[],kind,origin,team=null,unit=null,born=null;
  if(T){mem=T.mem;cen=T.cen;unit=T.unit;team=T.tid;kind=unit?'unit':'th';origin=`${T.stLabel?T.stLabel+' · ':''}${T.stage}`;born=T.day}
- else{mem=(o.slots||[]).filter(x=>x!=null);cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(x=>x!=null);kind=o.role=='Main'?'title':o.rel?'cpl':'alb';origin=x?`${x.title}${x.num?` (${x.num}${['th','st','nd','rd'][x.num%10>3||Math.floor(x.num%100/10)==1?0:x.num%10]} Single)`:''}`:(o.rel||'');born=o.relDay}
+ else{mem=(o.slots||[]).filter(x=>x!=null);cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(x=>x!=null);kind=o.role=='Main'?'title':o.rel?'cpl':'alb';origin=x?`${x.title}${x.num?` (${x.num}${['th','st','nd','rd'][x.num%10>3||Math.floor(x.num%100/10)==1?0:x.num%10]} Single)`:''}`:(o.rel||'');born=o.relDay;if(o.tm&&g){const t=(g.teams||[]).find(t=>t.name==o.tm);team=t?t.id:'n:'+o.tm}}
  const sales=x?(x.sales||0):0,since=born!=null?S.day-born:999;
  let ap;if(kind=='title')ap=1+.25*Math.log10(1+sales/10000)+(since<180?.18:0);else if(kind=='cpl'||kind=='alb')ap=.62+.12*Math.log10(1+sales/10000)+(since<180?.08:0);
  else{let pr=null;try{gsWith(z.gid,()=>{const s=T&&thStage(T.sid);pr=s&&s.prefs&&s.prefs[z.id]?s.prefs[z.id].s:null})}catch(e){}ap=(kind=='unit'?.5:.56)+Math.min(.4,(o.thPop||0)/40)+((pr??60)-60)/220}
  const tm=team&&g?(g.teams||[]).find(t=>t.id==team):null;
- const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&typeof knTeamName=='function'?'':''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
+ const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&String(team).startsWith('n:')?String(team).slice(2):''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
   last:P.last,n:P.n,retired:T?T.retired:false,ap:Math.max(.25,ap),cats:z.cats,via:z.via};
  if(team&&!tm){try{gsWith(z.gid,()=>{const K=typeof thK=='function'&&T?thK((thStage(T.sid)||{}).k):null;R.teamName=K&&K.label?String(K.label).replace(/\s*\d+(st|nd|rd|th) Stage.*$/,''):''})}catch(e){}}
  RH_META[ck]=R;return R}
@@ -182,7 +184,7 @@ function rhVoteTo(E,to){if(E.status!='voting')return;const x=rhX(E);if(!x)return
  for(;d<=to;d++){const tot=Math.max(0,((x.dsl||{})[d]||0)-((E.cdPl||{})[d]||0));E.cdV+=((x.dsl||{})[d]||0);E.codes.vd=d;if(!tot)continue;
   const a=E.codes.next;E.codes.next+=tot;E.codes.fanIss+=tot;const left=E.close-d,use=left>=3?.985:left==2?.93:left==1?.9:.85,used=Math.round(tot*use);E.codes.fanUsed+=used;
   const wk=Math.floor((d-E.open)/7);if(!X||X.wk!=wk){X=rhCtx(E);X.wk=wk;C=rhCohorts(E);W=C.reduce((t,c)=>t+c.w,0);E.prefC={wk,D:{}}}
-  if(!W)continue;C.forEach(c=>{const share=used*c.w/W;if(share<=0)return;let D=E.prefC.D[c.s.id];if(!D){D=rhCohortPref(X,c.s,wk);E.prefC.D[c.s.id]=D}for(const key in D)E.acc[key]=(E.acc[key]||0)+share*D[key]})}
+  if(!W)continue;C.forEach(c=>{const share=used*c.w/W;if(share<=0)return;let D=E.prefC.D[c.s.id];if(!D){D=rhCohortPref(X,c.s,wk);E.prefC.D[c.s.id]=D}for(const key in D)E.acc[key]=(E.acc[key]||0)+share*D[key];if(D.src){const A=E.why=E.why||{};D.src.forEach((v,key)=>{const a=A[key]||(A[key]=[0,0,0,0,0,0]);for(let i=0;i<6;i++)a[i]+=share*v[i]})}})}
  delete E.prefC}
 // integer votes: fan totals rounded so they add up exactly to the codes used, plus the producer's votes
 function rhTotals(E){const acc=E.acc||{},keys=Object.keys(acc),U=E.codes.fanUsed;let fl=keys.map(k=>[k,Math.floor(acc[k]),acc[k]-Math.floor(acc[k])]),s=fl.reduce((t,z)=>t+z[1],0);fl.sort((a,b)=>b[2]-a[2]);for(let i=0;s<U&&i<fl.length;i++,s++)fl[i][1]++;
@@ -190,14 +192,17 @@ function rhTotals(E){const acc=E.acc||{},keys=Object.keys(acc),U=E.codes.fanUsed
 // ---- close & results -------------------------------------------------------------------------------------------------------
 function rhClose(E){if(E.status!='voting')return;rhVoteTo(E,E.close);const V=rhTotals(E),P=rhPool(E);E.votes=V;E.status='closed';E.closed=S.day;E.locked=true;
  const valid=E.codes.fanUsed+E.codes.plUsed,tv=Object.values(V).reduce((a,b)=>a+b,0);E.check={valid,tv,ok:valid==tv,expired:(E.codes.fanIss-E.codes.fanUsed)+(E.codes.plIss-E.codes.plUsed)};
- const L=P.map(z=>{const M=rhMeta(z);return{key:z.key,gid:z.gid,id:z.id,title:z.title,v:V[z.key]||0,ap:M.ap,kind:M.kind,origin:M.origin,gname:M.gname,team:M.teamName||'',unit:M.unit,cen:M.cen.slice(),mem:M.mem.slice()}}).sort((a,b)=>b.v-a.v||b.ap-a.ap||String(a.title).localeCompare(String(b.title)));
- const prev=rhPrevRank(E),ever=rhEverRanked(E);E.rank=L.slice(0,Math.min(E.size,L.length)).map((z,i)=>({...z,r:i+1,prev:prev[z.key]??null,re:prev[z.key]==null&&ever.has(z.key)}));E.out=L.slice(E.size).map(z=>({key:z.key,title:z.title,v:z.v}));
+ const L=P.map(z=>{const M=rhMeta(z);return{key:z.key,gid:z.gid,id:z.id,title:z.title,...(typeof rhsSnap=='function'?rhsSnap(E,z.key,M):{}),v:V[z.key]||0,ap:M.ap,kind:M.kind,origin:M.origin,gname:M.gname,team:M.teamName||'',unit:M.unit,cen:M.cen.slice(),mem:M.mem.slice()}}).sort((a,b)=>b.v-a.v||b.ap-a.ap||String(a.title).localeCompare(String(b.title)));
+ const prev=rhPrevRank(E),ever=rhEverRanked(E);E.rank=L.slice(0,Math.min(E.size,L.length)).map((z,i)=>({...z,r:i+1,prev:prev[z.key]??null,re:prev[z.key]==null&&ever.has(z.key)}));E.out=L.slice(E.size).map((z,i)=>({key:z.key,title:z.title,v:z.v,r:E.size+i+1}));
  const R=rhS(),x=rhX(E);R.hist.push({eid:E.id,year:dayDate(E.date).getFullYear(),name:E.name,gid:E.gid,groups:rhGroups(E).map(g=>({id:g.id,name:g.name})),cats:E.cats.slice(),size:E.size,nperf:E.nperf,date:E.date,closed:S.day,
   single:x?{rid:x.rid,title:x.title}:null,win:E.rank[0]?{key:E.rank[0].key,title:E.rank[0].title,v:E.rank[0].v}:null,top:E.rank.slice(0,10).map(z=>({key:z.key,title:z.title,v:z.v,r:z.r})),
-  rank:E.rank.map(z=>({r:z.r,key:z.key,title:z.title,v:z.v,gid:z.gid,prev:z.prev,re:z.re,cen:z.cen,mem:z.mem})),tv,codes:{...E.codes,pl:undefined},cdV:E.cdV,perfs:[],lineups:{}});
+  rank:E.rank.map(z=>({r:z.r,key:z.key,title:z.title,v:z.v,gid:z.gid,prev:z.prev,re:z.re,cen:z.cen,mem:z.mem,cat:z.cat,aw:z.aw,af:z.af,mo:z.mo,trg:z.trg,src:z.src,gname:z.gname,origin:z.origin,unit:z.unit,team:z.team})),
+  // places below the event's size (down to #200) and the number of eligible songs of that year
+  out:L.slice(E.size,200).filter(z=>z.v>0).map((z,i)=>({key:z.key,title:z.title,v:z.v,r:E.size+i+1})),pool:L.length,tv,codes:{...E.codes,pl:undefined},cdV:E.cdV,perfs:[],lineups:{}});
  E.log.push({d:S.day,t:'close'});try{if(typeof rhMakeConcert=='function')rhMakeConcert(E)}catch(e){console.error(e)}ui.rhPop={k:'res',id:E.id}}
-const rhSig=E=>E.gid+'|'+E.cats.slice().sort().join(',')+'|'+(E.sis?1:0);
-function rhPrevRank(E){const H=rhS().hist.filter(h=>h.eid!=E.id&&h.gid==E.gid&&(h.gid+'|'+h.cats.slice().sort().join(',')+'|'+((h.groups||[]).length>1?1:0))==rhSig(E)).sort((a,b)=>b.closed-a.closed)[0];const M={};if(H)H.rank.forEach(z=>M[z.key]=z.r);return M}
+// last year's edition of the same group: the same categories when there is one (with or without sister songs), else an "All songs" one
+const rhSig=E=>(E.cats||['all']).slice().sort().join(',');
+function rhPrevRank(E){const L=rhS().hist.filter(h=>h.eid!=E.id&&h.gid==E.gid).sort((a,b)=>b.closed-a.closed),H=L.find(h=>rhSig(h)==rhSig(E));const M={};if(H)H.rank.forEach(z=>M[z.key]=z.r);return M}
 function rhEverRanked(E){const s=new Set();rhS().hist.forEach(h=>{if(h.eid!=E.id&&h.gid==E.gid)h.rank.forEach(z=>s.add(z.key))});return s}
 // daily: voting days are cast as soon as the day's sales are known; voting closes by itself after one month
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&S.rh)rhS().list.forEach(E=>{if(E.status=='voting'){rhVoteTo(E,S.day);if(S.day>E.close)rhClose(E)}})}catch(e){console.error(e)}return r}}

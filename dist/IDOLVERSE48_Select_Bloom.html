@@ -2729,6 +2729,10 @@ img.ptth{pointer-events:none;user-select:none}
 .bpkpan{margin-top:8px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #eadff0;border-radius:12px;padding:8px;background:#fffafd}
 .bpkoff{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}.bpkoff small{flex:1 1 140px;font:600 12px/1.3 Quicksand,'Kanit';color:var(--mut)}
 .gdprd .bpkbtn{grid-template-columns:38px 1fr}.gdprd .bpkbtn .bpkn{grid-column:1/-1;text-align:center}.gdprd .bpkg{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.gdprd .bpkpan{padding:5px}.gdprd .bpkpan .bpkp{grid-template-columns:1fr}.gdprd .bpkpan .bpkf{width:56%;margin:0 auto}.bpkn{min-width:0;overflow-wrap:anywhere}
+/* Request Hour: song records */
+.rhsline{display:flex;gap:6px;overflow-x:auto;padding:6px 0;-webkit-overflow-scrolling:touch}.rhsy{flex:0 0 auto;min-width:54px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 6px;background:var(--card)}.rhsy small,.rhsy b,.rhsy i{display:block;font-style:normal}.rhsy small{font-size:11px;color:var(--mut)}.rhsy i{font-size:11px;font-weight:700}.rhsy.rk3{background:#fff3c9;border-color:#e0b84e}.rhsy.rk10{background:#fdeaf2}.rhsy.rk0 b{color:var(--mut);font-weight:600}
+.rhsrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,64px);gap:6px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px;margin:6px 0;cursor:pointer;font:inherit}.rhsrow b{overflow-wrap:anywhere}.rhsrow small{display:block;color:var(--mut);font-size:11px}.rhsv{text-align:center}.rhwhy{color:#a83a6c;font-weight:700}
+@media (max-width:600px){.rhsrow{grid-template-columns:repeat(4,1fr)}.rhsrow>span:first-child{grid-column:1/-1}}
 
 </style>
 </head><body>
@@ -22207,15 +22211,17 @@ function rhSingleOf(gid,o){let x=null;try{gsWith(gid,()=>{x=(S.singles||[]).find
 // all facts about one pool song (cached per day)
 let RH_META={};
 function rhMeta(z){const ck=z.key+'|'+S.day;if(RH_META[ck])return RH_META[ck];if(Object.keys(RH_META).length>2000)RH_META={};
- const o=rhSong(z.gid,z.id)||{},g=rhGrp(z.gid),P=rhPerfMap()[z.key]||{n:0,last:null},T=o.th?rhOrigTh(z.gid,z.id):null,x=o.rel?rhSingleOf(z.gid,o):null;
+ const o=rhSong(z.gid,z.id)||{},g=rhGrp(z.gid),P=rhPerfMap()[z.key]||{n:0,last:null},x=o.rel?rhSingleOf(z.gid,o):null;let T=o.th?rhOrigTh(z.gid,z.id):null;
+ // a song first released on a CD stays a CD song, also when a theater stage sings it later
+ if(T&&o.rel&&o.relDay!=null&&o.role&&(o.slots||[]).some(q=>q!=null)&&o.relDay<=T.day)T=null;
  let mem=[],cen=[],kind,origin,team=null,unit=null,born=null;
  if(T){mem=T.mem;cen=T.cen;unit=T.unit;team=T.tid;kind=unit?'unit':'th';origin=`${T.stLabel?T.stLabel+' · ':''}${T.stage}`;born=T.day}
- else{mem=(o.slots||[]).filter(x=>x!=null);cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(x=>x!=null);kind=o.role=='Main'?'title':o.rel?'cpl':'alb';origin=x?`${x.title}${x.num?` (${x.num}${['th','st','nd','rd'][x.num%10>3||Math.floor(x.num%100/10)==1?0:x.num%10]} Single)`:''}`:(o.rel||'');born=o.relDay}
+ else{mem=(o.slots||[]).filter(x=>x!=null);cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(x=>x!=null);kind=o.role=='Main'?'title':o.rel?'cpl':'alb';origin=x?`${x.title}${x.num?` (${x.num}${['th','st','nd','rd'][x.num%10>3||Math.floor(x.num%100/10)==1?0:x.num%10]} Single)`:''}`:(o.rel||'');born=o.relDay;if(o.tm&&g){const t=(g.teams||[]).find(t=>t.name==o.tm);team=t?t.id:'n:'+o.tm}}
  const sales=x?(x.sales||0):0,since=born!=null?S.day-born:999;
  let ap;if(kind=='title')ap=1+.25*Math.log10(1+sales/10000)+(since<180?.18:0);else if(kind=='cpl'||kind=='alb')ap=.62+.12*Math.log10(1+sales/10000)+(since<180?.08:0);
  else{let pr=null;try{gsWith(z.gid,()=>{const s=T&&thStage(T.sid);pr=s&&s.prefs&&s.prefs[z.id]?s.prefs[z.id].s:null})}catch(e){}ap=(kind=='unit'?.5:.56)+Math.min(.4,(o.thPop||0)/40)+((pr??60)-60)/220}
  const tm=team&&g?(g.teams||[]).find(t=>t.id==team):null;
- const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&typeof knTeamName=='function'?'':''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
+ const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&String(team).startsWith('n:')?String(team).slice(2):''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
   last:P.last,n:P.n,retired:T?T.retired:false,ap:Math.max(.25,ap),cats:z.cats,via:z.via};
  if(team&&!tm){try{gsWith(z.gid,()=>{const K=typeof thK=='function'&&T?thK((thStage(T.sid)||{}).k):null;R.teamName=K&&K.label?String(K.label).replace(/\s*\d+(st|nd|rd|th) Stage.*$/,''):''})}catch(e){}}
  RH_META[ck]=R;return R}
@@ -22293,7 +22299,7 @@ function rhVoteTo(E,to){if(E.status!='voting')return;const x=rhX(E);if(!x)return
  for(;d<=to;d++){const tot=Math.max(0,((x.dsl||{})[d]||0)-((E.cdPl||{})[d]||0));E.cdV+=((x.dsl||{})[d]||0);E.codes.vd=d;if(!tot)continue;
   const a=E.codes.next;E.codes.next+=tot;E.codes.fanIss+=tot;const left=E.close-d,use=left>=3?.985:left==2?.93:left==1?.9:.85,used=Math.round(tot*use);E.codes.fanUsed+=used;
   const wk=Math.floor((d-E.open)/7);if(!X||X.wk!=wk){X=rhCtx(E);X.wk=wk;C=rhCohorts(E);W=C.reduce((t,c)=>t+c.w,0);E.prefC={wk,D:{}}}
-  if(!W)continue;C.forEach(c=>{const share=used*c.w/W;if(share<=0)return;let D=E.prefC.D[c.s.id];if(!D){D=rhCohortPref(X,c.s,wk);E.prefC.D[c.s.id]=D}for(const key in D)E.acc[key]=(E.acc[key]||0)+share*D[key]})}
+  if(!W)continue;C.forEach(c=>{const share=used*c.w/W;if(share<=0)return;let D=E.prefC.D[c.s.id];if(!D){D=rhCohortPref(X,c.s,wk);E.prefC.D[c.s.id]=D}for(const key in D)E.acc[key]=(E.acc[key]||0)+share*D[key];if(D.src){const A=E.why=E.why||{};D.src.forEach((v,key)=>{const a=A[key]||(A[key]=[0,0,0,0,0,0]);for(let i=0;i<6;i++)a[i]+=share*v[i]})}})}
  delete E.prefC}
 // integer votes: fan totals rounded so they add up exactly to the codes used, plus the producer's votes
 function rhTotals(E){const acc=E.acc||{},keys=Object.keys(acc),U=E.codes.fanUsed;let fl=keys.map(k=>[k,Math.floor(acc[k]),acc[k]-Math.floor(acc[k])]),s=fl.reduce((t,z)=>t+z[1],0);fl.sort((a,b)=>b[2]-a[2]);for(let i=0;s<U&&i<fl.length;i++,s++)fl[i][1]++;
@@ -22301,14 +22307,17 @@ function rhTotals(E){const acc=E.acc||{},keys=Object.keys(acc),U=E.codes.fanUsed
 // ---- close & results -------------------------------------------------------------------------------------------------------
 function rhClose(E){if(E.status!='voting')return;rhVoteTo(E,E.close);const V=rhTotals(E),P=rhPool(E);E.votes=V;E.status='closed';E.closed=S.day;E.locked=true;
  const valid=E.codes.fanUsed+E.codes.plUsed,tv=Object.values(V).reduce((a,b)=>a+b,0);E.check={valid,tv,ok:valid==tv,expired:(E.codes.fanIss-E.codes.fanUsed)+(E.codes.plIss-E.codes.plUsed)};
- const L=P.map(z=>{const M=rhMeta(z);return{key:z.key,gid:z.gid,id:z.id,title:z.title,v:V[z.key]||0,ap:M.ap,kind:M.kind,origin:M.origin,gname:M.gname,team:M.teamName||'',unit:M.unit,cen:M.cen.slice(),mem:M.mem.slice()}}).sort((a,b)=>b.v-a.v||b.ap-a.ap||String(a.title).localeCompare(String(b.title)));
- const prev=rhPrevRank(E),ever=rhEverRanked(E);E.rank=L.slice(0,Math.min(E.size,L.length)).map((z,i)=>({...z,r:i+1,prev:prev[z.key]??null,re:prev[z.key]==null&&ever.has(z.key)}));E.out=L.slice(E.size).map(z=>({key:z.key,title:z.title,v:z.v}));
+ const L=P.map(z=>{const M=rhMeta(z);return{key:z.key,gid:z.gid,id:z.id,title:z.title,...(typeof rhsSnap=='function'?rhsSnap(E,z.key,M):{}),v:V[z.key]||0,ap:M.ap,kind:M.kind,origin:M.origin,gname:M.gname,team:M.teamName||'',unit:M.unit,cen:M.cen.slice(),mem:M.mem.slice()}}).sort((a,b)=>b.v-a.v||b.ap-a.ap||String(a.title).localeCompare(String(b.title)));
+ const prev=rhPrevRank(E),ever=rhEverRanked(E);E.rank=L.slice(0,Math.min(E.size,L.length)).map((z,i)=>({...z,r:i+1,prev:prev[z.key]??null,re:prev[z.key]==null&&ever.has(z.key)}));E.out=L.slice(E.size).map((z,i)=>({key:z.key,title:z.title,v:z.v,r:E.size+i+1}));
  const R=rhS(),x=rhX(E);R.hist.push({eid:E.id,year:dayDate(E.date).getFullYear(),name:E.name,gid:E.gid,groups:rhGroups(E).map(g=>({id:g.id,name:g.name})),cats:E.cats.slice(),size:E.size,nperf:E.nperf,date:E.date,closed:S.day,
   single:x?{rid:x.rid,title:x.title}:null,win:E.rank[0]?{key:E.rank[0].key,title:E.rank[0].title,v:E.rank[0].v}:null,top:E.rank.slice(0,10).map(z=>({key:z.key,title:z.title,v:z.v,r:z.r})),
-  rank:E.rank.map(z=>({r:z.r,key:z.key,title:z.title,v:z.v,gid:z.gid,prev:z.prev,re:z.re,cen:z.cen,mem:z.mem})),tv,codes:{...E.codes,pl:undefined},cdV:E.cdV,perfs:[],lineups:{}});
+  rank:E.rank.map(z=>({r:z.r,key:z.key,title:z.title,v:z.v,gid:z.gid,prev:z.prev,re:z.re,cen:z.cen,mem:z.mem,cat:z.cat,aw:z.aw,af:z.af,mo:z.mo,trg:z.trg,src:z.src,gname:z.gname,origin:z.origin,unit:z.unit,team:z.team})),
+  // places below the event's size (down to #200) and the number of eligible songs of that year
+  out:L.slice(E.size,200).filter(z=>z.v>0).map((z,i)=>({key:z.key,title:z.title,v:z.v,r:E.size+i+1})),pool:L.length,tv,codes:{...E.codes,pl:undefined},cdV:E.cdV,perfs:[],lineups:{}});
  E.log.push({d:S.day,t:'close'});try{if(typeof rhMakeConcert=='function')rhMakeConcert(E)}catch(e){console.error(e)}ui.rhPop={k:'res',id:E.id}}
-const rhSig=E=>E.gid+'|'+E.cats.slice().sort().join(',')+'|'+(E.sis?1:0);
-function rhPrevRank(E){const H=rhS().hist.filter(h=>h.eid!=E.id&&h.gid==E.gid&&(h.gid+'|'+h.cats.slice().sort().join(',')+'|'+((h.groups||[]).length>1?1:0))==rhSig(E)).sort((a,b)=>b.closed-a.closed)[0];const M={};if(H)H.rank.forEach(z=>M[z.key]=z.r);return M}
+// last year's edition of the same group: the same categories when there is one (with or without sister songs), else an "All songs" one
+const rhSig=E=>(E.cats||['all']).slice().sort().join(',');
+function rhPrevRank(E){const L=rhS().hist.filter(h=>h.eid!=E.id&&h.gid==E.gid).sort((a,b)=>b.closed-a.closed),H=L.find(h=>rhSig(h)==rhSig(E));const M={};if(H)H.rank.forEach(z=>M[z.key]=z.r);return M}
 function rhEverRanked(E){const s=new Set();rhS().hist.forEach(h=>{if(h.eid!=E.id&&h.gid==E.gid)h.rank.forEach(z=>s.add(z.key))});return s}
 // daily: voting days are cast as soon as the day's sales are known; voting closes by itself after one month
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&S.rh)rhS().list.forEach(E=>{if(E.status=='voting'){rhVoteTo(E,S.day);if(S.day>E.close)rhClose(E)}})}catch(e){console.error(e)}return r}}
@@ -22405,10 +22414,13 @@ const rhOfC=C=>C&&C.rh?rhGet(C.rh):null;
 const RH_SLOTS={1:[[0,'e']],2:[[0,'e'],[1,'e']],3:[[0,'e'],[1,'e'],[2,'e']],4:[[0,'e'],[1,'a'],[1,'e'],[2,'e']],5:[[0,'e'],[1,'a'],[1,'e'],[2,'a'],[2,'e']]};
 function rhVenue(day){const L=Object.values(CC_V||{}).filter(v=>typeof jvSel!='function'||jvSel(v,day));const pick=c=>L.filter(v=>v.cat==c).sort((a,b)=>(b.cap.seat||b.cap.stand||0)-(a.cap.seat||a.cap.stand||0))[0];return pick('arena')||pick('lhall')||pick('dome')||L[0]||null}
 // a current member for an empty original place: Revival performer → original team → popularity
-function rhFill(C,it,M){const used=new Set(it.pos.map(z=>z.m).filter(x=>x!=null)),P=new Set(C.parts),ok=id=>{const m=get(id);return m&&P.has(id)&&m.status!='graduated'&&!used.has(id)};
+function rhFill(C,it,M){if(!it.pos.length&&M&&M.mem.length){const cen=new Set([...(M.cen||[]),...(M.cen0||[])]);it.pos=M.mem.slice().sort((a,b)=>cen.has(b)-cen.has(a)).map((id,i)=>{const m=get(id),in_=C.parts.includes(id)&&m&&m.status!='graduated';return{m:in_?id:null,r:Math.floor(i/8),c:cen.has(id),o:id,why:in_?'':!m||m.status=='graduated'?'graduated':'not in this concert'}});it.orig=it.pos.map(z=>({m:z.o,r:z.r,c:z.c}))} // no stage formation on record: the original members
+ const used=new Set(it.pos.map(z=>z.m).filter(x=>x!=null)),P=new Set(C.parts),ok=id=>{const m=get(id);return m&&P.has(id)&&m.status!='graduated'&&!used.has(id)};
  const rev=[];try{rhRevivals(it.gid+':'+it.song).forEach(R=>R.mem.forEach(id=>rev.push(id)))}catch(e){}
  const team=M&&M.team?S.members.filter(m=>m.tid==M.team).map(m=>m.id):[],grp=S.members.filter(m=>(m.group==it.gid||(typeof gsGid=='function'&&gsGid(m)==it.gid))).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id);
- const Q=[...rev,...team,...grp].filter((id,i,a)=>a.indexOf(id)==i);
+ // a sister group's song is always performed by that sister group (never filled up with members of another group)
+ const own=typeof rhsSis=='function'&&rhsSis(it.gid)?id=>rhsIn(id,it.gid):()=>true;if(typeof rhsSis=='function'&&rhsSis(it.gid))it.pos.forEach(z=>{if(z.m!=null&&!own(z.m)&&!(M&&M.mem.includes(z.m))){used.delete(z.m);z.m=null}});
+ const Q=[...rev,...team,...grp].filter((id,i,a)=>a.indexOf(id)==i&&own(id));
  it.pos.forEach(z=>{if(z.m!=null)return;const id=Q.find(ok);if(id==null)return;z.m=id;z.rf=1;used.add(id)})}
 function rhMakeConcert(E){if(!E||E.cc||!E.rank||!E.rank.length)return null;const X=ccS(),id='cc'+(++X.seq),V=rhVenue(Math.max(E.date,S.day+21)),G=rhGroups(E),gids=new Set(G.map(g=>g.id));
  const C={id,name:E.name,type:'rh',host:E.gid,anni:null,grad:[],vid:V?V.id:null,vcfg:'seat',start:Math.max(E.date,S.day+21),pf:[],parts:[],sets:{},snap:{},status:'plan',created:S.day,log:[],rh:E.id};
@@ -25102,110 +25114,218 @@ function rhRepairAll(){if(!S||!S.rh)return;(rhS().list||[]).forEach(E=>{if(E.sta
 //     stays almost unchanged for years. Player-chosen performances never raise Affection directly.
 //  Player-chosen performances are remembered (concerts once per concert; roadshow performances and unique roadshow
 //  locations counted separately; random setlists and Request Hour concerts excluded).
-//  Voting (rhCtx / rhCohortPref of reqhour.js) now uses three sources of support inside each fan's single choice —
-//  group support, center (Kami Oshi) support and song affection — gated by awareness, plus new-release interest,
-//  events and the previous ranking. Sales and member popularity no longer give title tracks an automatic edge, and a
-//  member who centers many songs splits her fans' votes among them (center diversity).
-//  Full-team theater songs have no Center in Request Hour (center support, center diversity and displays ignore it).
+//  Voting (rhCtx / rhCohortPref of reqhour.js): every fan makes one choice for one reason (favorite member, love for the song, group or
+//  team, an old favorite, something new, an event), see "voting" below. No category, sales or title-track bonus, no quotas.
+//  Songs on a CD (main, coupling, Under Girls, team song on a single), units, solos and duets have Center influence; full-team stage
+//  songs do not. Events (graduation of a member the song means a lot to, disbandment, round anniversaries, Revival, special concerts,
+//  reunions, a member's return) are stored with the song and fade within about a year.
 // =====================================================================================
 const RHL_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
-function rhsS(){if(!S)return null;if(!S.rhs||typeof S.rhs!='object')S.rhs={v:1,s:{},wk:-1};const R=S.rhs;R.s=R.s||{};return R}
+function rhsS(){if(!S)return null;if(!S.rhs||typeof S.rhs!='object')S.rhs={v:1,s:{},wk:-1};const R=S.rhs;R.s=R.s||{};if(R.sl==null)R.sl=Math.floor(Math.random()*1e9).toString(36);return R}
 const rhsCl=v=>Math.max(0,Math.min(100,v));
 function rhsKeyOf(gid,id){try{const o=(gsCtx(gid,'songs')||{})[id];if(o&&o.xFrom&&o.xFrom.gid!=null)return o.xFrom.gid+':'+o.xFrom.id}catch(e){}return gid+':'+id}
-const rhsRng=k=>mulb(rhSeedN('rhs|'+k));
+const rhsRng=k=>mulb(rhSeedN('rhs|'+rhsS().sl+'|'+k));
+// ---- category of a song in Request Hour (fixed by how it was first released) --------------------------------------------
+//  main · cpl · ug (Under Girls) · tsingle (team song on a single) · stage (full-team theater song) · unit · solo · duet · alb
+const RHS_CAT={main:['Main Single','เพลงหลัก'],cpl:['Coupling','เพลงรอง'],ug:['Under Girls','Under Girls'],tsingle:['Team Song (Single)','เพลงทีมในซิงเกิล'],stage:['Team Stage Song','เพลงสเตจทีม'],unit:['Theater Unit','ยูนิตเธียเตอร์'],solo:['Solo','โซโล่'],duet:['Duet','ดูเอ็ท'],alb:['Album Song','เพลงในอัลบั้ม']};
+const rhsCatN=c=>RHS_CAT[c]?RHL_T(...RHS_CAT[c]):'';
+const rhsSis=gid=>{const g=rhGrp(gid);return!!(g&&g.type=='sister')};
+const rhsIn=(id,gid)=>{const m=get(id);return!!m&&((typeof gsGid=='function'?gsGid(m):m.group)==gid||m.group==gid||!!(m.kn&&m.kn.gid==gid))};
+const rhsM=id=>get(id)||(S.alumni||[]).find(a=>a.id==id)||null;
+function rhsCat(M){const n=M.mem.length,o=M.o||{};if(n==1)return'solo';if(n==2)return'duet';if(M.kind=='th')return'stage';if(M.kind=='unit')return'unit';if(o.tm)return'tsingle';if(M.kind=='title')return'main';if(M.kind=='alb')return'alb';
+ try{const x=rhSingleOf(M.gid,o),t=x&&rhSong(M.gid,x.mainId),A=new Set(((t&&t.slots)||[]).filter(q=>q!=null));if(n>=5&&A.size&&!M.mem.some(id=>A.has(id)))return'ug'}catch(e){}return'cpl'}
+// the members whose own fans come for "their" song as its Center: a full-team stage song has none; a solo or duet has its singers
+const rhsVC=(cat,mem,cen)=>cat=='stage'?[]:cat=='solo'||cat=='duet'?mem.slice():cen.slice();
+// original lineup, center, team and category are kept with the song, so later graduations, transfers or edits never rewrite them
+function rhsFreeze(M,z){if(z.f||!M.mem.length)return;z.f={cat:rhsCat(M),mem:M.mem.slice(),cen:(M.cen0||M.cen).slice(),team:M.team||null,tn:M.teamName||'',day:M.born??null,at:S.day}}
 // first values of a song (lazily, from its facts); an old song first seen in a running game starts with the awareness it
 // would have kept since its release
 function rhsInit(M){const r=rhsRng(M.key),born=M.born??S.day,age=Math.max(0,S.day-born),kind=M.kind,sales=M.sales||0;
- let aw=kind=='title'?52+9*Math.log10(1+sales/10000):kind=='cpl'||kind=='alb'?37+4*Math.log10(1+sales/10000):kind=='unit'?26:34;
+ let aw=kind=='title'?50+8*Math.log10(1+sales/10000):kind=='cpl'||kind=='alb'?38+4*Math.log10(1+sales/10000):kind=='unit'?30:34;
  let pr=null;try{gsWith(M.gid,()=>{const T=rhOrigTh(M.gid,M.id),s=T&&thStage(T.sid);pr=s&&s.prefs&&s.prefs[M.id]?s.prefs[M.id].s:null})}catch(e){}
  const o=M.o||{},rec=o.ev&&o.ev.comp!=null?(o.ev.comp-58)/2.6:0,mv=o.mv&&o.mv.st=='published'&&o.mv.v>0?Math.min(6,Math.log10(o.mv.v)-3):0;
- const gem=Math.pow(r(),1.6)*34;let af=16+gem+(kind=='title'?6:0)+(pr!=null?(pr-55)/3:0)+rec+Math.max(0,mv)+((r()+r())/2-.5)*10;
- const wks=age/7,floor=4+af*.2;aw=floor+(aw-floor)*Math.pow(.988,wks);if(M.n&&M.last!=null&&S.day-M.last<180)aw+=Math.min(22,M.n*.25);
- return{aw:+rhsCl(aw).toFixed(2),af:+rhsCl(af).toFixed(2),t0:S.day,born,pc:{cc:0,rs:0,loc:[],last:null,log:[]},ev:[]}}
-function rhsGet(M){const R=rhsS();let z=R.s[M.key];if(!z){z=R.s[M.key]=rhsInit(M)}return z}
-function rhsByKey(gid,id){const key=rhsKeyOf(gid,id),R=rhsS();if(R.s[key])return R.s[key];const [g,i]=key.split(':');try{const M=rhMeta({key,gid:+g,id:i,title:''});return rhsGet(M)}catch(e){return null}}
-function rhsLog(z,t,txt){z.ev=z.ev||[];z.ev.push([S.day,t,txt]);if(z.ev.length>30)z.ev.shift()}
-// ---- weekly life: awareness fades unless the song is performed; affection stays -------------------------------------------
-function rhsPoolAll(){const L=[];(S.groups||[]).forEach(g=>{try{rhPool({id:'rhs',gid:g.id,cats:['all'],sis:false}).forEach(z=>L.push(z))}catch(e){}});const seen=new Set();return L.filter(z=>!seen.has(z.key)&&seen.add(z.key))}
-function rhsWeek(){const R=rhsS();rhsPoolAll().forEach(z=>{let M;try{M=rhMeta(z)}catch(e){return}const s=rhsGet(M);if(s.lw==S.day)return;s.lw=S.day;
-  const floor=4+s.af*.2+(M.kind=='title'?16:M.kind=='cpl'?5:0);s.aw=floor+(s.aw-floor)*(M.kind=='title'?.993:M.kind=='cpl'?.99:.988);
-  if(rhInActive(M)){s.aw+=.6;let pr=null;try{gsWith(M.gid,()=>{const T=rhOrigTh(M.gid,M.id),st=T&&thStage(T.sid);pr=st&&st.prefs&&st.prefs[M.id]?st.prefs[M.id].s:null})}catch(e){}if(pr!=null&&pr>62&&(s.afT||0)<10){const g=.12*(pr-62)/20;s.af+=g;s.afT=(s.afT||0)+g}}
-  s.af=s.af*.9996+(1-.9996)*12;
-  if(M.teamGone&&!s.tg){s.tg=1;s.af+=6;s.aw+=4;rhsLog(s,'team',RHL_T('Original team disbanded','ทีมต้นฉบับถูกยุบ'))}
-  s.aw=+rhsCl(s.aw).toFixed(2);s.af=+rhsCl(s.af).toFixed(2)})}
+ const gem=Math.pow(r(),1.6)*38,af=18+gem+(pr!=null?(pr-60)/6:0)+rec+Math.max(0,mv)+((r()+r())/2-.5)*10;
+ const wks=age/7,floor=4+af*.2+aw*.12,pk=aw;aw=floor+(aw-floor)*Math.pow(.988,wks);if(M.n&&M.last!=null&&S.day-M.last<180)aw+=Math.min(22,M.n*.25);
+ const z={aw:+rhsCl(aw).toFixed(2),af:+rhsCl(af).toFixed(2),pk:+pk.toFixed(1),t0:S.day,born,pc:{cc:0,rs:0,loc:[],last:null,log:[]},ev:[]};rhsUp(M,z);return z}
+// fields added later: safe defaults for songs of older saves (nothing already stored is changed)
+function rhsUp(M,z){if(z.pk==null)z.pk=z.aw;if(!Array.isArray(z.bo))z.bo=[];if(!Array.isArray(z.ev))z.ev=[];
+ const P=z.pc=z.pc||{cc:0,rs:0,loc:[],last:null,log:[]};P.loc=P.loc||[];P.log=P.log||[];if(!P.yr){P.yr={};P.log.forEach(([d,k])=>{const y=dayDate(d).getFullYear(),a=P.yr[y]=P.yr[y]||[0,0];a[k=='c'?0:1]++;P[k=='c'?'lc':'lr']=d})}
+ // new-song momentum: how strongly fans react to the release itself (most songs little, a few a lot); it fades by itself
+ if(z.mo0==null){const r=rhsRng(M.key+'|mo'),o=M.o||{},rec=o.ev&&o.ev.comp!=null?(o.ev.comp-58)/60:0;z.mo0=+Math.max(.05,Math.min(1.3,.12+.95*Math.pow(r(),2.2)+rec)).toFixed(3)}
+ rhsFreeze(M,z);return z}
+function rhsGet(M){const R=rhsS();let z=R.s[M.key];if(!z)z=R.s[M.key]=rhsInit(M);else if(z.pk==null||z.mo0==null||!z.pc||!z.pc.yr||!z.bo||(!z.f&&M.mem.length))rhsUp(M,z);return z}
+const rhsMo=(z,d)=>z.born==null||d<z.born?0:z.mo0*Math.exp(-(d-z.born)/170);
+function rhsByKey(gid,id){const key=rhsKeyOf(gid,id),[g,i]=key.split(':');try{const M=rhMeta({key,gid:+g,id:i,title:''});return rhsGet(M)}catch(e){return rhsS().s[key]||null}}
+function rhsLog(z,t,txt){z.ev=z.ev||[];z.ev.push([S.day,t,txt]);if(z.ev.length>40)z.ev.shift()}
+// ---- events that bring a song back into the fans' minds (each happens once and fades within about a year) -------------------
+//  grad: graduation of a member the song means a lot to · team / teamyr: the original team's disbandment and its anniversaries ·
+//  group: round anniversary of the group (debut songs) · song: round anniversary of a well-loved song · rev: Revival Stage ·
+//  conc: an old song brought back at an anniversary / graduation concert · reun: the original lineup together again · ret: member back
+const RHS_TRG={grad:['Graduation','จบการศึกษา'],team:['Team disbanded','ยุบทีม'],teamyr:['Disbandment anniversary','ครบรอบยุบทีม'],group:['Group anniversary','ครบรอบวง'],song:['Song anniversary','ครบรอบเพลง'],rev:['Revival Stage','รีไววัลสเตจ'],conc:['Special concert','คอนเสิร์ตพิเศษ'],reun:['Original members reunited','สมาชิกชุดเดิมรวมตัว'],ret:['Member returned','เมมเบอร์กลับวง']};
+function rhsBoost(z,t,ref,amt,day,txt){if(!z||!(amt>0))return false;z.bo=z.bo||[];const id=t+':'+ref;if(z.bo.some(b=>b[0]==id))return false;z.bo.push([id,day??S.day,+amt.toFixed(3)]);if(z.bo.length>40)z.bo.shift();z.aw=+rhsCl(z.aw+5*amt).toFixed(2);if(RHS_TRG[t])rhsLog(z,t,`${RHL_T(...RHS_TRG[t])}${txt?' · '+txt:''}`);return true}
+const rhsTrg=(z,d)=>(z.bo||[]).map(([id,day,a])=>[id,a*Math.exp(-Math.max(0,d-day)/230)]).filter(x=>x[1]>.04).sort((a,b)=>b[1]-a[1]);
+// which songs really mean something in one member's career (at most five): never "every song she ever sang"
+let RHS_MEAN={};
+function rhsMeaning(mid,pool){const ck=mid+'|'+S.day;if(RHS_MEAN.d!=S.day)RHS_MEAN={d:S.day};if(RHS_MEAN[ck])return RHS_MEAN[ck];const L=[],out=new Map();
+ (pool||rhsPoolAll()).forEach(q=>{let M;try{M=q.mem?q:rhMeta(q)}catch(e){return}if(!M.mem.includes(mid))return;const z=rhsGet(M),f=z.f||{cat:rhsCat(M),mem:M.mem,cen:M.cen};L.push({key:M.key,z,c:rhsVC(f.cat,f.mem,f.cen).includes(mid),n:f.mem.length,cat:f.cat,born:M.born??1e9})});
+ const put=(x,w,why)=>{if(!x)return;const o=out.get(x.key);if(!o||o.w<w)out.set(x.key,{w,why})};L.sort((a,b)=>a.born-b.born);const C=L.filter(x=>x.c),love=x=>x.z.af+(x.z.rb?14/Math.sqrt(x.z.rb):0);
+ put(L[0],L[0]&&(L[0].c||L[0].n<=8)?.6:.35,'debut');put(C.find(x=>x.cat!='solo'&&x.cat!='duet')||C[0],.9,'first');put(C.slice().sort((a,b)=>love(b)-love(a))[0],1,'sig');
+ put(L.filter(x=>x.cat=='solo').sort((a,b)=>love(b)-love(a))[0],1,'solo');put(L.filter(x=>x.cat=='unit'||x.cat=='duet').sort((a,b)=>love(b)+(b.c?12:0)-love(a)-(a.c?12:0))[0],.7,'unit');
+ const m=rhsM(mid),gs=m&&((m.grad&&m.grad.songs)||(m.dep&&m.dep.songs))||[];gs.forEach(id=>put(L.find(x=>x.key.split(':')[1]==id),.8,'last'));
+ const R=new Map([...out].sort((a,b)=>b[1].w-a[1].w).slice(0,5));RHS_MEAN[ck]=R;return R}
+const RHS_WHY={debut:['debut song','เพลงเดบิวต์'],first:['first Center','เซ็นเตอร์ครั้งแรก'],sig:['signature song','เพลงประจำตัว'],solo:['solo song','เพลงโซโล่'],unit:['important unit','ยูนิตสำคัญ'],last:['graduation song','เพลงจบการศึกษา']};
+// how strongly fans feel her announcement: loyalty and size of her own fandom, years with the group — not only fame
+function rhsEmo(m){let n=0,all=0,l=50;try{const by={};((S.fb&&S.fb.segs)||[]).forEach(s=>{if(s.k==null||s.ft=='dormant'||s.ft=='casual')return;by[s.k]=(by[s.k]||0)+s.n;if(s.k==m.id){n+=s.n;l+=((s.loy||50)-50)*s.n}});const V=Object.values(by);all=V.length?V.reduce((a,b)=>a+b,0)/V.length:0;l=n?50+(l-50)/n:50}catch(e){}
+ const size=all?Math.min(1.5,Math.sqrt(n/all)):.8,yrs=Math.min(1,Math.max(0,S.day-(m.joined??0))/1460);return Math.max(.35,Math.min(1.35,.4+.42*size+.2*yrs+(l-50)/200))}
+function rhsGradTrig(m,ann,pool){if(!m)return;const e=rhsEmo(m);rhsMeaning(m.id,pool).forEach((x,key)=>{const z=rhsS().s[key];if(rhsBoost(z,'grad',m.id,.65*x.w*e,ann,`${m.name} (${RHL_T(...RHS_WHY[x.why])})`)){z.af=+rhsCl(z.af+7*x.w*e*(1-z.af/115)).toFixed(2)}})}
+function rhsTrigSync(){const R=rhsS(),pool=rhsPoolAll(),Ms=[];pool.forEach(q=>{try{const M=rhMeta(q);rhsGet(M);Ms.push(M)}catch(e){}});const d=S.day,Z=k=>R.s[k];R.tm=R.tm||{};
+ // graduation announcements (also those already made in an older save)
+ S.members.forEach(m=>{if(m.grad&&m.grad.ann!=null&&m.grad.kind!='dismiss'&&m.status!='graduated'&&d-m.grad.ann<330)rhsGradTrig(m,m.grad.ann,Ms);if(m.blRet!=null&&d-m.blRet<120)rhsMeaning(m.id,Ms).forEach((x,key)=>rhsBoost(Z(key),'ret',m.id,.35*x.w,m.blRet,m.name))});
+ // team disbandment: the songs the fans of that team loved most; anniversaries only for the best-loved two
+ const T={};Ms.forEach(M=>{if(M.team&&M.teamGone)(T[M.gid+'/'+M.team]=T[M.gid+'/'+M.team]||[]).push(M)});
+ for(const k in T){const L=T[k].sort((a,b)=>Z(b.key).af-Z(a.key).af),nm=L[0].teamName||'';if(R.tm[k]==null){const old=L.map(M=>(Z(M.key).ev||[]).find(e=>e[1]=='team')).find(Boolean);R.tm[k]=old?old[0]:d}const t0=R.tm[k];
+  if(d-t0<330)L.forEach((M,i)=>rhsBoost(Z(M.key),'team',k,[1,.7,.5,.35][i]??.15,t0,nm));
+  const y=Math.round((d-t0)/365);if([1,3,5,10,15,20].includes(y)&&Math.abs(d-t0-y*365)<8)L.slice(0,2).forEach((M,i)=>rhsBoost(Z(M.key),'teamyr',k+'@'+y,.3-.1*i,d,nm))}
+ // round anniversaries of the group (its debut songs) and of songs that are still loved
+ (S.groups||[]).forEach(g=>{const d0=g.debutDay??g.formed;if(d0==null)return;const y=Math.round((d-d0)/365);if(y<5||y%5||Math.abs(d-d0-y*365)>4)return;const L=Ms.filter(M=>M.gid==g.id&&M.born!=null).sort((a,b)=>a.born-b.born);[L.find(M=>M.kind=='title'),L[0]].forEach(M=>M&&rhsBoost(Z(M.key),'group',g.id+'@'+y,.4,d,g.name))});
+ Ms.forEach(M=>{const z=Z(M.key);if(M.born!=null){const y=Math.round((d-M.born)/365);if(y>=5&&y%5==0&&Math.abs(d-M.born-y*365)<4&&z.af>=58)rhsBoost(z,'song',y,.22,d,`${y} ${RHL_T('years','ปี')}`)}});
+ // Revival stages
+ (S.groups||[]).forEach(g=>{try{gsWith(g.id,()=>Object.values((S.th&&S.th.st)||{}).filter(s=>s.revOf&&s.debut!=null&&s.debut<=d&&d-s.debut<150).forEach(s=>{const L=thAll(s).filter(i=>i.song).map(i=>Z(rhsKeyOf(g.id,i.song))).filter(Boolean).sort((a,b)=>b.af-a.af);L.forEach((z,i)=>rhsBoost(z,'rev',g.id+'/'+s.id,.12+.3*Math.max(0,1-i/5),s.debut,s.name))}))}catch(e){}})}
+// ---- weekly life: awareness fades unless the song is performed or promoted; affection stays ----------------------------------
+let RHS_POOL=null;
+function rhsPoolAll(){const n=(S.groups||[]).reduce((a,g)=>a+Object.keys(gsCtx(g.id,'songs')||{}).length,0),sig=S.day+'|'+n;if(RHS_POOL&&RHS_POOL.sig==sig&&RHS_POOL.S===S)return RHS_POOL.L;
+ const L=[];(S.groups||[]).forEach(g=>{try{rhPool({id:'rhs',gid:g.id,cats:['all'],sis:false}).forEach(z=>L.push(z))}catch(e){}});const seen=new Set(),out=L.filter(z=>!seen.has(z.key)&&seen.add(z.key));RHS_POOL={sig,S,L:out};return out}
+const rhsFloor=s=>4+s.af*.18+s.pk*.14;
+function rhsWeek(){rhsPoolAll().forEach(z=>{let M;try{M=rhMeta(z)}catch(e){return}const s=rhsGet(M);if(s.lw==S.day)return;s.lw=S.day;
+  const floor=rhsFloor(s),seen=Math.max(s.pr||-1e9,(s.pc&&s.pc.last)??-1e9),near=S.day-seen<60;s.aw=floor+(s.aw-floor)*(near?.995:.988);
+  // MV exposure: new views since last week
+  const mv=(M.o&&M.o.mv&&M.o.mv.st=='published'&&M.o.mv.v)||0;if(mv>0){const w0=s.mv||0;if(mv>w0*1.002)s.aw+=Math.min(2.2,.5*Math.log10(1+(mv-w0)/20000));s.mv=mv}
+  if(rhInActive(M)){s.aw+=M.kind=='unit'?.24:.2;let pr=null;try{gsWith(M.gid,()=>{const T=rhOrigTh(M.gid,M.id),st=T&&thStage(T.sid);pr=st&&st.prefs&&st.prefs[M.id]?st.prefs[M.id].s:null})}catch(e){}if(pr!=null&&pr>62&&(s.afT||0)<4){const g=.06*(pr-62)/20;s.af+=g;s.afT=(s.afT||0)+g}}
+  // affection never falls because of age alone (only an almost invisible settling over decades)
+  s.af=s.af*.99993+.00007*20;
+  if(M.teamGone&&!s.tg){s.tg=1;s.af+=4;s.aw+=3}
+  s.aw=+rhsCl(s.aw).toFixed(2);s.pk=Math.max(s.pk,s.aw);s.af=+rhsCl(s.af).toFixed(2)});rhsTrigSync()}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&S.songs&&dowOf(S.day)==1)rhsWeek()}catch(e){console.error('rhs',e)}return r}}
 // ---- player-chosen performances ----------------------------------------------------------------------------------------------
-function rhsPerf(gid,id,kind,loc){const s=rhsByKey(gid,id);if(!s)return;const P=s.pc=s.pc||{cc:0,rs:0,loc:[],last:null,log:[]};const recent=(P.log||[]).filter(([d])=>S.day-d<120).length;
- if(kind=='c'){P.cc++;s.aw+=5.5/(1+.12*recent)}else{P.rs++;s.aw+=1.4/(1+.08*recent);if(loc!=null&&!P.loc.includes(loc)){P.loc.push(loc);s.aw+=1.2}}
- P.last=S.day;P.log.push([S.day,kind]);if(P.log.length>80)P.log.shift();s.aw=+rhsCl(s.aw).toFixed(2)}
+function rhsPerf(gid,id,kind,loc){const s=rhsByKey(gid,id);if(!s)return null;const P=s.pc;const recent=P.log.filter(([d])=>S.day-d<120).length,y=dayDate(S.day).getFullYear(),Y=P.yr[y]=P.yr[y]||[0,0];
+ if(kind=='c'){P.cc++;Y[0]++;P.lc=S.day;s.aw+=5.5/(1+.12*recent)}else{P.rs++;Y[1]++;P.lr=S.day;s.aw+=1.4/(1+.08*recent);if(loc!=null&&!P.loc.includes(loc)){P.loc.push(loc);s.aw+=1.2}}
+ P.last=S.day;P.log.push(loc!=null?[S.day,kind,loc]:[S.day,kind]);if(P.log.length>120)P.log.shift();s.aw=+rhsCl(s.aw).toFixed(2);s.pk=Math.max(s.pk,s.aw);return s}
+// a special concert can bring an old song back: anniversary / graduation concerts, or most of the original lineup on stage together
+function rhsConc(C,it,gap,s){if(!s||!s.f||gap<730)return;const now=new Set((it.pos||[]).map(z=>z.m).filter(x=>x!=null)),n=s.f.mem.filter(id=>now.has(id)).length;
+ if(s.f.mem.length>=2&&n/s.f.mem.length>=.6)rhsBoost(s,'reun',C.id,.32,S.day,C.name);else if(C.type=='anni'||C.type=='grad')rhsBoost(s,'conc',C.id,.24,S.day,C.name)}
 // concerts: once per concert, Request Hour concerts excluded (their setlists are the ranking, not the player's choice)
-if(typeof ccPerform=='function'){const f=ccPerform;ccPerform=function(C,p){const r=f.apply(this,arguments);try{if(C&&!C.rh&&C.type!='rh'&&p&&p.res&&!p.res.err){const set=C.sets[p.res.sid]||ccSetOf(C,p);C.rhSeen=C.rhSeen||{};
-  ((set&&set.items)||[]).forEach(it=>{if(it.k!='song'||it.song==null)return;const k=rhsKeyOf(it.gid,it.song);if(C.rhSeen[k])return;C.rhSeen[k]=1;rhsPerf(it.gid,it.song,'c')})}}catch(e){console.error(e)}return r}}
+if(typeof ccPerform=='function'){const f=ccPerform;ccPerform=function(C,p){let pm={};try{if(C&&!C.rh){const P=rhPerfMap();for(const k in P)pm[k]=P[k].last}}catch(e){}const r=f.apply(this,arguments);try{if(C&&!C.rh&&C.type!='rh'&&p&&p.res&&!p.res.err){const set=C.sets[p.res.sid]||ccSetOf(C,p);C.rhSeen=C.rhSeen||{};
+  ((set&&set.items)||[]).forEach(it=>{if(it.k!='song'||it.song==null)return;const k=rhsKeyOf(it.gid,it.song);if(C.rhSeen[k])return;C.rhSeen[k]=1;let gap=0;try{const z=rhsByKey(it.gid,it.song);if(z){const L=Math.max(z.pc.last??-1e9,z.born??S.day,pm[k]??-1e9);gap=S.day-L}}catch(e){}rhsConc(C,it,gap,rhsPerf(it.gid,it.song,'c'))})}}catch(e){console.error(e)}return r}}
 // roadshows: one performance per roadshow and per song; unique locations kept apart; random setlists excluded
 if(typeof rsRun=='function'){const f=rsRun;rsRun=function(ev,part){const r=f.apply(this,arguments);try{if(ev&&ev.d1&&!ev.rhC){ev.rhC=1;if(ev.smode!='random'){const gid=typeof gsAg=='function'?gsAg():null,ids=new Set();[ev.sl1,ev.sl2].forEach(L=>(L||[]).forEach(it=>{if(it&&it.k=='s'&&it.id!=null)ids.add(it.id)}));ids.forEach(id=>rhsPerf(gid,id,'r',ev.loc))}}}catch(e){console.error(e)}return r}}
-// ---- events: graduation announcements (songs she centers, solos and units especially), Request Hour placings -------------------
-if(typeof ctAnnounce=='function'){const f=ctAnnounce;ctAnnounce=function(m,o){const r=f.apply(this,arguments);try{if(m&&o&&o.kind!='dismiss'){const gid=typeof gsGid=='function'?gsGid(m):m.group;
-  rhsPoolAll().forEach(z=>{let M;try{M=rhMeta(z)}catch(e){return}const c=M.cen.includes(m.id),inL=M.mem.includes(m.id);if(!c&&!inL)return;const s=rhsGet(M),yrs=Math.min(1,Math.max(0,S.day-(M.born??S.day))/730);
-   if(c){const solo=M.mem.length<=1,unit=M.unit||M.mem.length<=4;s.af+=(solo?14:unit?11:7)*(.6+.6*yrs);s.aw+=7}else{s.af+=2.5*(.6+.6*yrs);s.aw+=2}
-   s.af=+rhsCl(s.af).toFixed(2);s.aw=+rhsCl(s.aw).toFixed(2);rhsLog(s,'grad',`${m.name}: ${RHL_T('graduation announced','ประกาศจบการศึกษา')}`)})}}catch(e){console.error(e)}return r}}
+// promotions: music programs and other bookings where the song is sung
+if(typeof xeRun=='function'){const f=xeRun;xeRun=function(r){const o=f.apply(this,arguments);try{if(r&&r.res&&!r.rhP){r.rhP=1;const K=new Set();if(r.ch=='mp'&&r.song!=null)K.add((r.gid??gsAg())+':'+r.song);(r.set||[]).forEach(z=>{if(z&&z.song!=null)K.add(z.gid+':'+z.song)});
+  K.forEach(k=>{const [g,i]=k.split(':'),s=rhsByKey(+g,i);if(s){s.aw=+rhsCl(s.aw+(r.ch=='mp'?3:1.2)).toFixed(2);s.pk=Math.max(s.pk,s.aw);s.pr=S.day}})}}catch(e){console.error(e)}return o}}
+// a graduation announcement touches only the songs that mean something in that member's career
+if(typeof ctAnnounce=='function'){const f=ctAnnounce;ctAnnounce=function(m,o){const r=f.apply(this,arguments);try{if(m&&o&&o.kind!='dismiss'){RHS_MEAN={};const Ms=rhsPoolAll().map(q=>{const M=rhMeta(q);rhsGet(M);return M});rhsGradTrig(m,S.day,Ms)}}catch(e){console.error(e)}return r}}
 // after a Request Hour: placed songs are seen again (awareness) and a big Request Hour stage is remembered (a little affection)
-{const f=rhClose;rhClose=function(E){const was=E&&E.status;const r=f.apply(this,arguments);try{if(was=='voting'&&E.rank){const N=E.rank.length;E.rank.forEach(z=>{const s=rhsByKey(z.gid,z.id);if(!s)return;s.aw=+rhsCl(s.aw+3+12*(N-z.r+1)/N).toFixed(2);if(z.r<=10)s.af=+rhsCl(s.af+1.5).toFixed(2)});}}catch(e){console.error(e)}return r}}
-// ---- voting: three sources of support in one choice per fan ----------------------------------------------------------------
-{const f=rhCtx;rhCtx=function(E){const X=f.apply(this,arguments);try{const now=S.day,r=mulb(rhSeedN(E.id+'trend2'));if(!E.trend2){E.trend2={};X.S2.forEach(z=>{E.trend2[z.M.key]=+(((r()+r()+r())/3-.5)*.7).toFixed(3)})}
-  // how many pool songs each member centers (her Kami Oshi fans' votes spread over them) and whether a center is a first-time center
-  const cenN=new Map(),firstC=new Set(),genFirst=new Map();X.S2.forEach(z=>z.M.cen.forEach(id=>cenN.set(id,(cenN.get(id)||0)+1)));
-  const byBorn=X.S2.slice().filter(z=>z.M.born!=null).sort((a,b)=>a.M.born-b.M.born),seenC=new Set();byBorn.forEach(z=>{z.M.cen.forEach(id=>{if(!seenC.has(id)){seenC.add(id);firstC.add(z.M.key+'|'+id)}})});
-  byBorn.forEach(z=>{const g=z.cenGen;if(g!=null&&!genFirst.has(z.M.gid+'|'+g))genFirst.set(z.M.gid+'|'+g,z.M.key)});
+{const f=rhClose;rhClose=function(E){const was=E&&E.status;const r=f.apply(this,arguments);try{if(was=='voting'&&E.rank){const N=E.rank.length;E.rank.forEach(z=>{const s=rhsByKey(z.gid,z.id);if(!s)return;s.aw=+rhsCl(s.aw+3+9*(N-z.r+1)/N).toFixed(2);s.rb=Math.min(s.rb||999,z.r);if(z.r<=10&&(s.afR||0)<6){s.af=+rhsCl(s.af+1).toFixed(2);s.afR=(s.afR||0)+1}});}}catch(e){console.error(e)}return r}}
+// ---- voting: every fan makes ONE choice, for her own reason ------------------------------------------------------------------
+//  Each fan cohort is split into fans with a reason to vote this year (RHS_P): her favorite member, a song she simply loves, her
+//  group / team, an old song, something new, or an event. A code goes to the songs that score best for that one reason and taste,
+//  so a fan is never counted twice (as a group fan AND a center fan …). Parts of a song's score:
+//   A affection · W awareness · C the fan's own favorite in the song · M new-song momentum · T events · G group / team · O old favorite
+const RHS_P=['oshi','love','group','old','new','event'];
+const RHS_PW={//       A    W    C    M    T    G    O
+ oshi:[.95,.5,1.35,.8,1,.6,.2],love:[1.45,.7,.5,.7,.8,.6,.3],group:[1,1,.5,.8,.8,1.7,.2],old:[1.2,.25,.6,0,.9,.7,1.2],new:[.8,1.1,.6,2,.6,.6,0],event:[1,.6,.7,.5,1.9,.7,.3]};
+const RHS_PM={casual:[.16,.27,.15,.05,.31,.06],oshi:[.31,.26,.12,.09,.14,.08],dedicated:[.36,.26,.08,.13,.08,.09],hardcore:[.42,.24,.05,.15,.05,.09]};
+const rhsHash=s=>((Math.imul(rhSeedN(s)^0x9e3779b9,2654435761)>>>0)%100000)/100000;
+// how this song did before, seen from event E: last placing (also below the event's size), first places and years since
+function rhsPast(E){const O=new Map(),H=rhS().hist.filter(h=>h.eid!=E.id&&(h.gid==E.gid||(h.groups||[]).some(g=>g.id==E.gid))).sort((a,b)=>a.closed-b.closed);H.forEach((h,hi)=>[...h.rank,...(h.out||[])].forEach(z=>{const o=O.get(z.key)||{n:0,w:[]};o.last=z.r;o.day=h.closed;o.n++;if(z.r==1)o.w.push(h.closed);if(z.r<=h.size)o.st=(o.sc==h.closed?o.st:o.sc!=null&&o.si==hi-1?(o.st||0)+1:1),o.sc=h.closed,o.si=hi;O.set(z.key,o)}));return O}
+{const f=rhCtx;rhCtx=function(E){const X=f.apply(this,arguments);try{const now=S.day,r=mulb(rhSeedN(rhsS().sl+E.id+'trend2'));if(!E.trend2){E.trend2={};X.S2.forEach(z=>{E.trend2[z.M.key]=+(((r()+r()+r())/3-.5)*1.1).toFixed(3)})}
+  rhsTrigSync();const past=rhsPast(E),cenN=new Map(),firstC=new Map(),genFirst=new Map(),Z=new Map();
+  X.S2.forEach(z=>{const s=rhsGet(z.M),F=s.f||{cat:rhsCat(z.M),mem:z.M.mem,cen:z.M.cen};z.s=s;z.cat=F.cat;z.vc=new Set(rhsVC(F.cat,F.mem,F.cen));Z.set(z.M.key,z);z.vc.forEach(id=>cenN.set(id,(cenN.get(id)||0)+1))});
+  // first time as Center: only the one song where it happened (title track first when several came out together)
+  const ord=c=>c=='main'?0:c=='solo'||c=='duet'?9:1;
+  X.S2.filter(z=>z.M.born!=null&&ord(z.cat)<9).sort((a,b)=>a.M.born-b.M.born||ord(a.cat)-ord(b.cat)||(a.M.key<b.M.key?-1:1)).forEach(z=>{z.vc.forEach(id=>{if(!firstC.has(id))firstC.set(id,z.M.key)});const g=z.cenGen;if(g!=null&&z.vc.size&&!genFirst.has(z.M.gid+'|'+g))genFirst.set(z.M.gid+'|'+g,z.M.key)});
   const pops=S.members.filter(m=>m.status!='graduated').map(m=>m.pop||0).sort((a,b)=>a-b),medPop=pops.length?pops[Math.floor(pops.length/2)]:50;
-  X.S2.forEach(z=>{const M=z.M,s=rhsGet(M),since=M.born!=null?now-M.born:999;z.aw=s.aw;z.af=s.af;
-   let b=1.05*Math.log(.06+s.aw/100)+2.3*s.af/100+(E.trend2[M.key]||0);
-   if(since<365){const fresh=1-since/365;b+=.55*fresh;if(M.cen.some(id=>firstC.has(M.key+'|'+id)))b+=.3*fresh+.1;if(z.cenGen!=null&&genFirst.get(M.gid+'|'+z.cenGen)==M.key)b+=.3*fresh+.1}
-   z.base=b;z.cenN=Math.max(1,...M.cen.map(id=>cenN.get(id)||1));z.under=M.cen.length&&M.cen.every(id=>{const m=get(id)||((S.alumni||[]).find(a=>a.id==id));return m&&(m.pop||0)<medPop})});
+  X.mean=new Map();X.S2.forEach(z=>{const M=z.M,s=z.s,since=M.born!=null?now-M.born:9999;z.aw=s.aw;z.af=s.af;z.fc=[...z.vc].filter(id=>firstC.get(id)==M.key);
+   z.A=2.05*s.af/100+(E.trend2[M.key]||0)+(z.nost||0)*.3;
+   if(z.vc.size&&s.af>50&&[...z.vc].every(id=>{const m=rhsM(id);return m&&(m.pop||0)<medPop}))z.A+=.12;
+   z.W=1.05*Math.log(.08+s.aw/100);
+   const fresh=Math.exp(-since/190);z.mo=rhsMo(s,now);z.M_=.85*z.mo+(z.fc.length?.3*fresh:0)+(genFirst.get(M.gid+'|'+z.cenGen)==M.key&&z.vc.size?.28*fresh:0)+(z.newTeam?.25*fresh:0);
+   z.trg=rhsTrg(s,now);z.T=Math.min(1.3,z.trg.reduce((a,b)=>a+b[1],0));
+   // its Request Hour record: remembered while it is ranked; a song that already won, or is there every year,
+   // feels "fulfilled" to some fans, who give their code to another song
+   const p=past.get(M.key);let h=0;if(p){const y=Math.max(0,(now-p.day)/365-1);h+=(p.last<=10?.12:p.last<=25?.09:p.last<=60?.04:0)*Math.exp(-y/2);p.w.forEach(d=>{h-=.3*Math.exp(-Math.max(0,(now-d)/365-1)/2.2)});if(p.st>2)h-=.045*Math.min(6,p.st-2)}z.H=h;
+   z.O=since>1095?(.35+.65*Math.min(1,since/3650))*s.af/70:0;z.cenN=Math.max(1,...[...z.vc].map(id=>cenN.get(id)||1))})
  }catch(e){console.error(e)}return X}}
-rhCohortPref=function(X,s,wk){const E=X.E,ft=RH_TAU[s.ft]?s.ft:'oshi',tau=RH_TAU[ft],km=RH_KM[ft],sp=RH_SPLIT[ft],k=s.k,km_=k!=null?get(k):null,team=km_?km_.tid:null,pt=k!=null?X.past.get(k):null,kg=k!=null?X.gen.get(k):null,O=s.o||{},longFan=d=>s.born!=null&&d!=null&&s.born<=d+60;
+rhCohortPref=function(X,s,wk){const E=X.E,ft=RH_TAU[s.ft]?s.ft:'oshi',tau=RH_TAU[ft]*.92,km=RH_KM[ft],sp=RH_SPLIT[ft],k=s.k,me=k!=null?rhsM(k):null,team=me?me.tid:null,pt=k!=null?X.past.get(k):null,kg=k!=null?X.gen.get(k):null,O=s.o||{},longFan=d=>s.born!=null&&d!=null&&s.born<=d+60;
  let fg=null;try{fg=typeof fmPg=='function'?fmPg(s):(k!=null?fdGrpOf(k):s.gs)}catch(e){}
- const oshi=Object.keys(O).filter(j=>O[j]>0).map(Number),np=Math.max(1,Math.min(8,Math.round(1+Math.log2(1+s.n)))),r=mulb(rhSeedN(E.id+'|'+s.id+'|'+wk)),D={};
- const fix=X.S2.map(z=>{let u=z.base+z.nost*(longFan(z.M.last??z.born)?1:.55)+z.hist;
-  // A. group support: fans of the song's own group (a sister group's fans carry its songs)
-  if(fg!=null&&z.M.gid==fg)u+=.35;
-  // B. center support: her Kami Oshi fans — spread over every song she centers, so one member cannot fill the ranking
-  if(k!=null){if(z.cen.has(k))u+=1.1*km/Math.sqrt(Math.max(1,z.cenN/2))*(z.mem.size>=12?.55:1);else if(z.mem.has(k))u+=(z.small?.75:z.mem.size>=12?.28:.5)*km;else if(z.rev.has(k))u+=.25*km;
-   if(z.mem.has(k)&&z.M.last!=null&&S.day-z.M.last>180)u+=.2*km;if(team&&z.M.team==team)u+=.12;else if(pt&&z.M.team&&pt.has(z.M.team))u+=z.M.teamGone?.5:.18;
-   if(kg!=null&&z.cenGen==kg)u+=.1;if(z.newTeam&&team==z.M.team)u+=.3;if(z.annC.includes(k))u+=.9;else if(z.annM.includes(k))u+=.45}
-  // C. song affection is in z.base; fans also like to give an underrated member the spotlight
-  if(z.under&&z.af>45)u+=.18;
-  let oc=0;for(const j of oshi)if(z.mem.has(j))oc++;else if(z.rev.has(j))oc+=.3;u+=.18*Math.min(3,oc);
-  if(z.annC.length&&!z.annC.includes(k))u+=.25*Math.max(...z.annC.map(id=>(get(id)||{}).pop||50))/100;
-  if(z.gradC&&longFan(z.born))u+=.35*z.gradC;if(z.M.teamGone&&longFan(z.born))u+=.12;return u});
- for(let p=0;p<np;p++){const B=[];for(let i=0;i<fix.length;i++){const v=fix[i]+tau*rhGumbel(r);if(B.length<3||v>B[2][0]){B.push([v,i]);B.sort((a,b)=>b[0]-a[0]);if(B.length>3)B.pop()}}
-  B.forEach(([,i],j)=>{const key=X.S2[i].M.key;D[key]=(D[key]||0)+sp[j]/np})}
- return D};
+ const oshi=Object.keys(O).filter(j=>O[j]>0).map(Number),np=Math.max(2,Math.min(9,Math.round(2+Math.log2(1+s.n)))),r=mulb(rhSeedN(rhsS().sl+E.id+'|'+s.id+'|'+wk)),D={},src=new Map();
+ let mean=null;if(k!=null){mean=X.mean.get(k);if(!mean){mean=rhsMeaning(k,X.S2.map(z=>z.M));X.mean.set(k,mean)}}
+ const C=X.S2.map(z=>{let c=0,g=0;const own=fg!=null&&z.M.gid==fg;
+  // the fan's own favorite: she picks the songs she likes among them (her taste + the song itself), and codes are shared by all of them
+  if(k!=null){const a=rhsHash(rhsS().sl+s.id+'~'+z.M.key),like=Math.max(.5,Math.min(1.5,z.af/52)),w=(mean.get(z.M.key)||{}).w||0;
+   if(z.vc.has(k))c+=km*(1.2*(.2+.95*a)*like/Math.sqrt(Math.max(1,z.cenN/2))+.4*w);else if(z.mem.has(k))c+=km*(z.cat=='stage'?.12:z.mem.size<=4?.5:z.mem.size>=12?.18:.32)*(.45+1.1*a)+(w?.2*w*km:0);else if(z.rev.has(k))c+=.2*km*a;
+   if(w&&X.ann.has(k))c+=.65*w;if(z.fc.includes(k))c+=.55*Math.exp(-(S.day-(z.M.born??S.day))/190);
+   if(team&&z.M.team==team)g+=.2;else if(pt&&z.M.team&&pt.has(z.M.team))g+=z.M.teamGone?.4:.15;if(kg!=null&&z.cenGen==kg&&z.vc.size)c+=.08;if(z.newTeam&&team&&team==z.M.team)g+=.3}
+  let oc=0;for(const j of oshi)if(j!==k&&z.vc.has(j))oc+=1;else if(j!==k&&z.mem.has(j))oc+=.45;c+=.2*Math.min(2.5,oc);
+  if(own)g+=.35;
+  return[z.A+z.H+(longFan(z.born)&&z.born!=null&&S.day-z.born>400?.12:0),z.W,c,z.M_,z.T,g,z.O]});
+ const pm=RHS_PM[ft],fixes={};
+ for(let p=0;p<np;p++){let u=r(),i=0;while(i<5&&u>=pm[i]){u-=pm[i];i++}if(i==0&&k==null&&!oshi.length)i=1;
+  const fix=fixes[i]||(fixes[i]=C.map(c=>{const w=RHS_PW[RHS_P[i]];let t=0;for(let q=0;q<7;q++)t+=c[q]*w[q];return t})),B=[];
+  for(let q=0;q<fix.length;q++){const v=fix[q]+tau*rhGumbel(r);if(B.length<3||v>B[2][0]){B.push([v,q]);B.sort((a,b)=>b[0]-a[0]);if(B.length>3)B.pop()}}
+  const nz=B.reduce((t,_,j)=>t+sp[j],0);B.forEach(([,q],j)=>{const key=X.S2[q].M.key,v=sp[j]/nz/np;D[key]=(D[key]||0)+v;let a=src.get(key);if(!a)src.set(key,a=[0,0,0,0,0,0]);a[i]+=v})}
+ Object.defineProperty(D,'src',{value:src,enumerable:false});return D};
+// what is written into the result and never changes afterwards: category, both long-term values, momentum, events, who voted
+function rhsSnap(E,key,M){const s=rhsGet(M),a=(E.why||{})[key],t=a?a.reduce((x,y)=>x+y,0):0;return{cat:s.f?s.f.cat:rhsCat(M),aw:Math.round(s.aw),af:Math.round(s.af),mo:+rhsMo(s,E.close??S.day).toFixed(2),trg:rhsTrg(s,E.close??S.day).slice(0,3).map(([id,v])=>[id.split(':')[0],+v.toFixed(2)]),src:t>0?a.map(v=>Math.round(100*v/t)):null}}
 // ---- new events: Top 25 by default, sister-group songs included -------------------------------------------------------------
 {const f=rhNew;rhNew=function(){const E=f.apply(this,arguments);try{if(E&&E.status=='setup'){E.size=25;E.nperf=1;E.sis=true;if(!E.nameEd)E.name=rhAutoName(E);render()}}catch(e){console.error(e)}return E}}
 // ---- full-team theater songs have no Center for Request Hour (the whole team performs; units, solos and duets keep theirs) ----
-{const f=rhMeta;rhMeta=function(z){const R=f.apply(this,arguments);try{if(R&&R.kind=='th'&&R.cen&&R.cen.length){R.cen0=R.cen;R.cen=[]}}catch(e){}return R}}
+{const f=rhMeta;rhMeta=function(z){const R=f.apply(this,arguments);try{if(R&&!R.fz){R.fz=1;const F=((S.rhs&&S.rhs.s&&S.rhs.s[R.key])||{}).f;if(F){R.mem=F.mem.slice();R.cen=F.cen.slice();if(F.team&&F.team!=R.team){R.team=F.team;R.teamGone=!!(R.g&&!(R.g.teams||[]).some(t=>t.id==F.team||'n:'+t.name==F.team))}if(F.tn&&!R.teamName)R.teamName=F.tn}if(R.kind=='th'&&R.cen.length&&R.mem.length>2){R.cen0=R.cen;R.cen=[]}}}catch(e){}return R}}
 // temporary voting caches are never saved
-{const f=rhClose;rhClose=function(E){const r=f.apply(this,arguments);try{if(E){delete E._X;delete E._C;delete E._W;delete E._D}}catch(e){}return r}}
+{const f=rhClose;rhClose=function(E){const r=f.apply(this,arguments);try{if(E){delete E.why;delete E._X;delete E._C;delete E._W;delete E._D}}catch(e){}return r}}
 // ---- per-song Request Hour history ------------------------------------------------------------------------------------------
 // one edition per year for the song's group (the largest "All songs" edition of that year)
 function rhsEditions(gid){const H=rhS().hist.filter(h=>h.gid==gid||(h.groups||[]).some(g=>g.id==gid)),Y={};H.forEach(h=>{const b=Y[h.year];const all=h.cats.includes('all');if(!b||(all&&!b.cats.includes('all'))||(all==b.cats.includes('all')&&h.size>b.size))Y[h.year]=h});return Object.values(Y).sort((a,b)=>a.year-b.year)}
-function rhsStats(key){const gid=+String(key).split(':')[0],E=rhsEditions(gid),s=rhsS().s[key],born=s?s.born:null;const L=E.filter(h=>born==null||h.closed>=born).map(h=>{const z=h.rank.find(q=>q.key==key);return{y:h.year,r:z?z.r:null,size:h.size}});
+function rhsStats(key){const gid=+String(key).split(':')[0],E=rhsEditions(gid),s=rhsS().s[key],born=s?s.born:null;const L=E.filter(h=>born==null||h.closed>=born).map(h=>{const z=h.rank.find(q=>q.key==key),o=z?null:(h.out||[]).find(q=>q.key==key);return{y:h.year,r:z?z.r:null,o:o?o.r:null,v:z?z.v:o?o.v:0,z,size:h.size}});
  const R=L.filter(x=>x.r!=null);let streak=0;for(let i=L.length-1;i>=0;i--){if(L[i].r!=null)streak++;else break}
- return{L,prev:L.length?L[L.length-1].r:null,best:R.length?Math.min(...R.map(x=>x.r)):null,years:R.length,streak,no1:R.filter(x=>x.r==1).map(x=>x.y),top3:R.filter(x=>x.r<=3).map(x=>x.y),top10:R.filter(x=>x.r<=10).map(x=>x.y),top25:R.filter(x=>x.r<=25).map(x=>x.y),miss:L.filter(x=>x.r==null||x.r>25).map(x=>x.y)}}
-function rhsHistHtml(key,title){const st=rhsStats(key),s=rhsS().s[key],th=RHL_T('','x')=='x';if(!s&&!st.L.length)return'';const P=(s&&s.pc)||{cc:0,rs:0,loc:[]};
- const kv=[[RHL_T('Previous','ปีก่อน'),st.prev?'#'+st.prev:'—'],[RHL_T('Best','สูงสุด'),st.best?'#'+st.best:'—'],[RHL_T('Years ranked','ปีที่ติดอันดับ'),st.years],[RHL_T('In a row','ติดต่อกัน'),st.streak],[RHL_T('#1','อันดับ 1'),st.no1.join(', ')||'—'],[RHL_T('Top 3','Top 3'),st.top3.length],[RHL_T('Top 10','Top 10'),st.top10.length],[RHL_T('Top 25','Top 25'),st.top25.length],[RHL_T('Not ranked','ไม่ติดอันดับ'),st.miss.length],
-  [RHL_T('Awareness','การรับรู้'),s?Math.round(s.aw):'—'],[RHL_T('Affection','ความรักของแฟน'),s?Math.round(s.af):'—'],[RHL_T('Concerts (your setlists)','คอนเสิร์ต (เซ็ตลิสต์ที่เลือก)'),P.cc],[RHL_T('Roadshow performances','การแสดงโรดโชว์'),P.rs],[RHL_T('Roadshow locations','สถานที่โรดโชว์'),(P.loc||[]).length],[RHL_T('Last chosen','เลือกแสดงล่าสุด'),P.last!=null?jd(P.last):'—']];
- return`<div class="c rhsong"><h4>🎤 Request Hour${title?' · '+esc(title):''}</h4><div class="fbkv">${kv.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>${st.L.length?`<p class="st">${st.L.map(x=>`${x.y}: ${x.r?'#'+x.r:'—'}`).join(' · ')}</p>`:''}</div>`}
+ return{L,first:R.length?R[0].y:null,lastY:R.length?R[R.length-1].y:null,cur:L.length?L[L.length-1].r:null,prev:L.length>1?L[L.length-2].r:null,best:R.length?Math.min(...R.map(x=>x.r)):null,years:R.length,streak,no1:R.filter(x=>x.r==1).map(x=>x.y),top3:R.filter(x=>x.r<=3).map(x=>x.y),top10:R.filter(x=>x.r<=10).map(x=>x.y),top25:R.filter(x=>x.r<=25).map(x=>x.y),miss:L.filter(x=>x.r==null).map(x=>x.y)}}
+const rhsYr=x=>x.r?'#'+x.r:x.o?`(#${x.o})`:'—';
+const rhsEvT=e=>{const L=RHS_TRG[e[1]],i=String(e[2]||'').indexOf(' · '),a=i<0?String(e[2]||''):e[2].slice(0,i);return L&&L.includes(a)?RHL_T(...L)+(i<0?'':e[2].slice(i)):String(e[2]||'')}; // event names follow the current language
+function rhsHistHtml(key,title){const st=rhsStats(key),s=rhsS().s[key];if(!s&&!st.L.length)return'';const P=(s&&s.pc)||{cc:0,rs:0,loc:[]},F=s&&s.f,Y=P.yr||{},nm=id=>{const m=rhsM(id);return m?esc(m.name):'—'};
+ const kv=[[RHL_T('Latest rank','อันดับล่าสุด'),st.cur?'#'+st.cur:'—'],[RHL_T('Year before','ปีก่อนหน้า'),st.prev?'#'+st.prev:'—'],[RHL_T('Best','สูงสุด'),st.best?'#'+st.best:'—'],[RHL_T('Years ranked','ปีที่ติดอันดับ'),st.years],[RHL_T('In a row','ติดต่อกัน'),st.streak],[RHL_T('#1','อันดับ 1'),st.no1.length?`${st.no1.length} (${st.no1.join(', ')})`:'—'],[RHL_T('Top 3','Top 3'),st.top3.length],[RHL_T('Top 10','Top 10'),st.top10.length],[RHL_T('Top 25','Top 25'),st.top25.length],[RHL_T('Years not ranked','ปีที่ไม่ติดอันดับ'),st.miss.length],[RHL_T('First ranked','ติดครั้งแรก'),st.first||'—'],[RHL_T('Last ranked','ติดครั้งล่าสุด'),st.lastY||'—'],
+  [RHL_T('Awareness','การรับรู้'),s?Math.round(s.aw):'—'],[RHL_T('Affection','ความรักของแฟน'),s?Math.round(s.af):'—'],[RHL_T('Concerts (your setlists)','คอนเสิร์ต (เซ็ตลิสต์ที่เลือก)'),P.cc],[RHL_T('Last concert','คอนเสิร์ตล่าสุด'),P.lc!=null?tr(jd(P.lc)):'—'],[RHL_T('Roadshow performances','การแสดงโรดโชว์'),P.rs],[RHL_T('Roadshow locations','สถานที่โรดโชว์'),(P.loc||[]).length],[RHL_T('Last roadshow','โรดโชว์ล่าสุด'),P.lr!=null?tr(jd(P.lr)):'—']];
+ let prev=null;const line=st.L.map(x=>{const a=x.r||x.o,b=prev;prev=a;return`<span class="rhsy ${x.r?x.r<=3?'rk3':x.r<=10?'rk10':'':'rk0'}"><small>${x.y}</small><b>${rhsYr(x)}</b>${a&&b&&a!=b?`<i class="${a<b?'rhup':'rhdn'}">${a<b?'↑':'↓'}${Math.abs(a-b)}</i>`:'<i>&nbsp;</i>'}</span>`}).join('');
+ const trg=s?rhsTrg(s,S.day).slice(0,3):[],yrs=Object.keys(Y).sort(),loc=(P.loc||[]).map(l=>typeof RSL=='object'&&RSL[l]?RSL[l].n:l),ev=((s&&s.ev)||[]).slice(-6).reverse();
+ return`<div class="c rhsrec" data-notr><h4>🎤 Request Hour${title?' · '+esc(title):''}</h4>${F?`<p class="st"><span class="tag">${rhsCatN(F.cat)}</span> ${F.cat!='stage'&&F.cen.length?`${RHL_T('Original center','เซ็นเตอร์ดั้งเดิม')}: ${F.cen.map(nm).join(' & ')} · `:''}${F.mem.length} ${RHL_T('original members','สมาชิกชุดเดิม')}${F.tn?' · '+esc(F.tn):''}</p>`:''}<div class="fbkv">${kv.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>${line?`<div class="rhsline">${line}</div>${st.L.some(x=>x.o)?`<p class="st">${RHL_T('( ) = placed below the ranking of that year','( ) = ได้คะแนนแต่อยู่นอกอันดับของปีนั้น')}</p>`:''}`:''}
+ ${trg.length?`<p class="st">✨ ${RHL_T('On fans\' minds now','กระแสที่แฟนนึกถึงตอนนี้')}: ${trg.map(([id])=>RHL_T(...(RHS_TRG[id.split(':')[0]]||[id,id]))).join(' · ')}</p>`:''}${yrs.length?`<p class="st">${RHL_T('Your performances by year','การแสดงที่คุณเลือกในแต่ละปี')}: ${yrs.map(y=>`${y}: ${RHL_T('concerts','คอนเสิร์ต')} ${Y[y][0]}, ${RHL_T('roadshows','โรดโชว์')} ${Y[y][1]}`).join(' · ')}</p>`:''}${loc.length?`<p class="st">${RHL_T('Roadshow stops','สถานที่ที่เคยแสดง')}: ${loc.map(l=>esc(l)).join(', ')}</p>`:''}${ev.length?`<p class="st">${ev.map(e=>`${tr(jd(e[0]))} — ${esc(rhsEvT(e))}`).join('<br>')}</p>`:''}</div>`}
 // song info pop-up (Song Library, single pages)
 if(typeof plSongInfo=='function'){const f=plSongInfo;plSongInfo=function(id){const r=f.apply(this,arguments);try{if(ui.mod&&ui.mod.t=='html'){const gid=typeof gsAg=='function'?gsAg():null,o=S.songs[id];if(o&&rhReleased(o)){const key=rhsKeyOf(gid,id);rhsByKey(gid,id);ui.mod.h+=rhsHistHtml(key,'');render()}}}catch(e){console.error(e)}return r}}
+// why a song placed where it did: the events around it and the two main reasons of its voters
+const RHS_PN={oshi:['fans of its members','แฟนของเมมเบอร์'],love:['love for the song','รักเพลงนี้'],group:['group & team fans','แฟนวงและทีม'],old:['long-time fans','แฟนเพลงเก่า'],new:['new-song buzz','กระแสเพลงใหม่'],event:['this year\'s events','เหตุการณ์ปีนี้']};
+function rhsWhyHtml(z){let h='';if(z.trg&&z.trg.length)h+=`<br><span class="rhwhy">✨ ${z.trg.filter(t=>t[1]>=.1).map(t=>RHL_T(...(RHS_TRG[t[0]]||[t[0],t[0]]))).join(' · ')}</span>`;if(z.trg&&!z.trg.some(t=>t[1]>=.1))h='';if(z.src)h+=`<br><small data-notr>${RHL_T('Voters','ผู้โหวต')}: ${z.src.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(([v,i])=>`${RHL_T(...RHS_PN[RHS_P[i]])} ${v}%`).join(' · ')}</small>`;return h}
 // ranking presentation: NEW / RETURN / movement, category, original performers and each song's Request Hour record
 const RHL_KIND={title:['Title track','เพลงหลัก'],cpl:['Coupling','เพลงรอง'],alb:['Album song','เพลงในอัลบั้ม'],th:['Theater stage song','เพลงสเตจเธียเตอร์'],unit:['Unit song','เพลงยูนิต']};
 rhChg=function(z){if(z.prev==null)return z.re?`<span class="rhre">RETURN</span>`:`<span class="rhnew">NEW</span>`;const d=z.prev-z.r;return d>0?`<span class="rhup">↑${d}</span>`:d<0?`<span class="rhdn">↓${-d}</span>`:`<span class="rhsame">→</span>`};
-{const f=rhResHtml;rhResHtml=function(E){let h=f.apply(this,arguments);try{if(!E.rank)return h;E.rank.forEach(z=>{const st=rhsStats(z.key),n=z.mem.length,kind=z.kind=='unit'&&n==1?['Solo','โซโล่']:z.kind=='unit'&&n==2?['Duet','ดูเอ็ท']:RHL_KIND[z.kind]||[z.kind,z.kind];
-  const add=` · ${RHL_T(kind[0],kind[1])}${z.prev?` · ${RHL_T('last year','ปีก่อน')} #${z.prev}`:''}${st.best&&st.years>1?` · ${RHL_T('best','สูงสุด')} #${st.best}`:''}${st.years>1?` · ${st.years} ${RHL_T('years','ปี')}${st.streak>1?` (${st.streak} ${RHL_T('in a row','ติดต่อกัน')})`:''}`:''}`;
+{const f=rhResHtml;rhResHtml=function(E){let h=f.apply(this,arguments);try{if(!E.rank)return h;E.rank.forEach(z=>{const st=rhsStats(z.key),n=z.mem.length,kind=z.cat&&RHS_CAT[z.cat]?RHS_CAT[z.cat]:z.kind=='unit'&&n==1?['Solo','โซโล่']:z.kind=='unit'&&n==2?['Duet','ดูเอ็ท']:RHL_KIND[z.kind]||[z.kind,z.kind];
+  const add=` · ${RHL_T(kind[0],kind[1])}${z.prev?` · ${RHL_T('last year','ปีก่อน')} #${z.prev}`:''}${st.best&&st.years>1?` · ${RHL_T('best','สูงสุด')} #${st.best}`:''}${st.years>1?` · ${st.years} ${RHL_T('years','ปี')}${st.streak>1?` (${st.streak} ${RHL_T('in a row','ติดต่อกัน')})`:''}`:''}${rhsWhyHtml(z)}`;
   const mark=`<b>${esc(z.title)}</b><div class="st">`,i=h.indexOf(mark);if(i>=0){const j=h.indexOf('</div>',i+mark.length);if(j>0)h=h.slice(0,j)+add+h.slice(j)}});if(E.auto)h=h.replace(/<p class="st">[^<]*?(valid codes|รหัส)[^<]*/,`<p class="st">${RHL_T(`Fan-club voting · ${E.check.tv.toLocaleString()} votes.`,`โหวตแฟนคลับ · ${E.check.tv.toLocaleString()} โหวต`)}`)}catch(e){console.error(e)}return h}}
 // save/load: make sure the store exists
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S){rhsS();if(S.rh&&Array.isArray(S.rh.list))S.rh.list=S.rh.list.filter(E=>!(E.auto&&E.status=='voting'))}}catch(e){}return r}}
+
+// ---- song records: every eligible song with its long-term values and Request Hour history -----------------------------------------
+function rhsOpen(key){const z=rhsPoolAll().find(x=>x.key==key);ui.mod={t:'html',h:rhsHistHtml(key,z?z.title:'')};render()}
+function rhsRecHtml(gid){const F=ui.rhsF=ui.rhsF||{q:'',c:'',s:'best',p:0},L=rhsPoolAll().filter(z=>z.gid==gid||(!rhsSis(gid)&&rhsSis(z.gid))).map(z=>{const M=rhMeta(z),s=rhsGet(M);return{z,s,st:null,cat:s.f?s.f.cat:rhsCat(M)}}).filter(x=>(!F.q||String(x.z.title).toLowerCase().includes(F.q.toLowerCase()))&&(!F.c||x.cat==F.c));
+ L.forEach(x=>x.st=rhsStats(x.z.key));const K={best:(a,b)=>(a.st.best||999)-(b.st.best||999)||b.st.years-a.st.years,last:(a,b)=>(a.st.cur||999)-(b.st.cur||999),years:(a,b)=>b.st.years-a.st.years||(a.st.best||999)-(b.st.best||999),aw:(a,b)=>b.s.aw-a.s.aw,af:(a,b)=>b.s.af-a.s.af,cc:(a,b)=>b.s.pc.cc+b.s.pc.rs-a.s.pc.cc-a.s.pc.rs,nw:(a,b)=>(b.s.born||0)-(a.s.born||0)};L.sort(K[F.s]||K.best);
+ const per=20,np=Math.max(1,Math.ceil(L.length/per)),pg=Math.min(F.p|0,np-1),op=(o,c)=>o.map(([k,n])=>`<option value="${k}" ${k==c?'selected':''}>${n}</option>`).join('');
+ return`<div class="c rhsall" data-notr><h3>${RHL_T('Song records','บันทึกของแต่ละเพลง')} <small class="st">${L.length}</small></h3><div class="row rhflt"><input placeholder="${RHL_T('Search songs','ค้นหาเพลง')}" value="${esc(F.q)}" onchange="ui.rhsF.q=this.value;ui.rhsF.p=0;render()"><select onchange="ui.rhsF.c=this.value;ui.rhsF.p=0;render()">${op([['',RHL_T('All categories','ทุกหมวด')],...Object.keys(RHS_CAT).map(k=>[k,rhsCatN(k)])],F.c)}</select><select onchange="ui.rhsF.s=this.value;ui.rhsF.p=0;render()">${op([['best',RHL_T('Best rank','อันดับสูงสุด')],['last',RHL_T('Latest rank','อันดับล่าสุด')],['years',RHL_T('Years ranked','จำนวนปีที่ติดอันดับ')],['aw',RHL_T('Awareness','การรับรู้')],['af',RHL_T('Affection','ความรักของแฟน')],['cc',RHL_T('Most performed','แสดงบ่อยสุด')],['nw',RHL_T('Newest','ใหม่สุด')]],F.s)}</select></div>
+ ${L.slice(pg*per,pg*per+per).map(x=>`<button class="rhsrow" onclick="rhsOpen('${x.z.key}')"><span><b>${esc(x.z.title)}</b><small>${rhsCatN(x.cat)}${rhsSis(x.z.gid)?' · '+esc((rhGrp(x.z.gid)||{}).name||''):''}</small></span><span class="rhsv"><small>${RHL_T('Best','สูงสุด')}</small><b>${x.st.best?'#'+x.st.best:'—'}</b></span><span class="rhsv"><small>${RHL_T('Latest','ล่าสุด')}</small><b>${x.st.L.length?rhsYr(x.st.L[x.st.L.length-1]):'—'}</b></span><span class="rhsv"><small>${RHL_T('Awareness','รับรู้')}</small><b>${Math.round(x.s.aw)}</b></span><span class="rhsv"><small>${RHL_T('Affection','ความรัก')}</small><b>${Math.round(x.s.af)}</b></span></button>`).join('')||`<p class="st">${RHL_T('No song found.','ไม่พบเพลง')}</p>`}
+ ${np>1?`<div class="row rhpg">${pg>0?`<button class="b s" onclick="ui.rhsF.p=${pg-1};render()">‹</button>`:''}<span>${pg+1} / ${np}</span>${pg<np-1?`<button class="b s" onclick="ui.rhsF.p=${pg+1};render()">›</button>`:''}</div>`:''}</div>`}
+{const f=V.rh;V.rh=function(){let h=f.apply(this,arguments);try{const E=rhCur(),gid=E?E.gid:gsAg();if(!E||ui.rht=='hist')h+=rhsRecHtml(gid)}catch(e){console.error(e)}return h}}
+// one Request Hour a year: a gentle reminder when this year's edition has not been held yet
+{const f=V.rh;V.rh=function(){let h=f.apply(this,arguments);try{if(!rhCur()){const gid=gsAg(),y=dayDate(S.day).getFullYear(),H=rhS().hist.filter(x=>x.gid==gid),done=H.some(x=>x.year==y),act=rhS().list.some(e=>e.gid==gid&&e.status!='done');if(H.length&&!act)h=h.replace('<button class="b p rhgo"',`<p class="st" data-notr>${done?RHL_T(`The ${y} edition has been held. Request Hour is an annual event — the next one is for ${y+1}.`,`จัดของปี ${y} ไปแล้ว Request Hour เป็นงานประจำปี ครั้งถัดไปเป็นของปี ${y+1}`):RHL_T(`The ${y} edition has not been held yet.`,`ปี ${y} ยังไม่ได้จัด Request Hour`)}</p>$&`)}}catch(e){}return h}}
+// Request Hour concerts: a sister group's song is performed by that sister group (its original members may always return)
+function rhsPosOk(it,mid){return!it||!rhsSis(it.gid)||rhsIn(mid,it.gid)||(it.orig||[]).some(z=>z.m==mid)}
+{const f=ccPosSet;ccPosSet=function(iid,k,mid){const C=ccCur(),r=C&&C.type=='rh'&&mid!==''&&mid!=null?ccItem(C,iid):null;if(r&&!rhsPosOk(r.it,+mid)){const g=rhGrp(r.it.gid);return toast(RHL_T(`Only members of ${g?g.name:'the sister group'} perform this song at Request Hour.`,`เพลงนี้ใน Request Hour ต้องแสดงโดยเมมเบอร์ของ ${g?g.name:'วงน้องสาว'} เท่านั้น`),'err')}return f.apply(this,arguments)}}
+{const lim=f=>function(iid){const C=ccCur(),r=C&&C.type=='rh'?ccItem(C,iid):null;if(!r||!rhsSis(r.it.gid))return f.apply(this,arguments);const P=C.parts;C.parts=P.filter(id=>rhsPosOk(r.it,id));try{return f.apply(this,arguments)}finally{C.parts=P;render()}};ccPosFill=lim(ccPosFill);ccPosAll=lim(ccPosAll)}
 
 </script>
 <script>
