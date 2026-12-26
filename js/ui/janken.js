@@ -31,7 +31,7 @@ const jkDraft=gid=>jkS().list.find(e=>e.gid==gid&&e.st=='setup');
 const jkGrp=id=>grp(id)||{};
 const jkOg=(e,id)=>(e.og&&e.og[id]!=null)?e.og[id]:((get(id)||{}).group);
 // ---- eligibility -------------------------------------------------------------------------------------------------------
-function jkElig(gid){const main=gsMain(),G=new Set((S.groups||[]).map(g=>g.id)),ok=m=>m&&isAct(m)&&!(typeof wlAway=='function'&&wlAway(m));
+function jkElig(gid){const main=gsMain(),G=new Set((S.groups||[]).map(g=>g.id)),ok=m=>m&&isPlay(m)&&!(typeof wlAway=='function'&&wlAway(m));
  const L=S.members.filter(m=>{if(!ok(m))return false;if(main&&gid==main.id)return G.has(m.group);return m.group==gid||(m.kn&&m.kn.gid==gid)});return[...new Map(L.map(m=>[m.id,m])).values()]}
 function jkCool(gid){const J=jkS(),t=J.cd[gid];return t!=null&&S.day<t?t:null}
 // ---- costumes: the latest single of her own original group --------------------------------------------------------------

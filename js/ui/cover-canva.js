@@ -82,7 +82,7 @@ ovl=function(){return''};
 function cvSingleCtx(){return ui.cvCtx!='album'&&!!S.pj&&!(typeof RCCV!='undefined'&&RCCV)}
 function cvForceCz(d){if(!d||!cvSingleCtx())return;try{const o=S.songs[S.pj.mainId];if(!o)return;d.useCz=true;d.cmode='shared';delete d.sc;const ci=COS.findIndex(c=>c[3]==o.costume);d.cid=ci<0?(d.cid|0):ci;d.layers.forEach(l=>{if(l.t!='m')return;delete l.czSrc;inh(l,d)});if(typeof czLib=='function')czLib();if(typeof czCoverSync=='function')czCoverSync()}catch(e){console.error(e)}}
 function cvPoolList(){const PL=cvPool();if(!PL.ok)return{PL,ids:[]};let ids=PL.list&&PL.list.length?PL.list.slice():null;
- if(!ids){const g=typeof gsCur=='function'?null:null;ids=(S.members||[]).filter(m=>isAct(m)&&(!S.pj||!ui.gid||m.group==ui.gid)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}
+ if(!ids){const g=typeof gsCur=='function'?null:null;ids=(S.members||[]).filter(m=>isPlay(m)&&(!S.pj||!ui.gid||m.group==ui.gid)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}
  if(PL.map)ids.sort((a,b)=>((PL.map.get(a)||{}).n||99)-((PL.map.get(b)||{}).n||99));return{PL,ids:ids.filter(id=>get(id)&&PL.has(id))}}
 // ---------------------------------------------------------------- measuring & overlay
 function cvMeasure(){const s=cvSvgEl();if(!s)return;CVX.bb={};s.querySelectorAll(':scope > [data-id]').forEach(el=>{try{const id=el.dataset.id,l=cvL(id);if(!l)return;let b;

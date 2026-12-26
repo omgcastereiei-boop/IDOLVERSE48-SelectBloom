@@ -45,7 +45,7 @@ const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.statu
 {const f=thKeys;thKeys=function(){const L=f.apply(this,arguments);try{if(!S||!S.th)return L;const H=spxS(),gids=[...new Set(L.map(k=>k.gid))],add=[];
   gids.forEach(gid=>{const g=grp(gid);if(!g)return;if(H.ga[gid])add.push({key:'ga'+gid,kind:'all',gid,label:g.name,color:g.color||'#f39ac7'});
    Object.values(H.sp).filter(p=>p.gid==gid).forEach(p=>add.push({key:'sx'+p.id,kind:'sp',gid,label:String(p.name).replace(/\s+stage$/i,'')||p.name,color:p.color||'#ffb86b',sp:p.id}))});return add.length?[...L,...add]:L}catch(e){console.error(e);return L}}}
-function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=new Set(spxTeamsOf(K.gid).map(t=>t.id));return S.members.filter(m=>m.status!='graduated'&&isAct(m)&&(m.group==K.gid&&m.tid!=null&&T.has(m.tid)||m.kn&&T.has(m.kn.tid)))}
+function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=new Set(spxTeamsOf(K.gid).map(t=>t.id));return S.members.filter(m=>m.status!='graduated'&&(isAct(m)&&(m.group==K.gid&&m.tid!=null&&T.has(m.tid)||m.kn&&T.has(m.kn.tid))||m.status=='trainee'&&m.group==K.gid))}
  const p=spxOf(key);if(!p)return[];const T=new Set(p.teams);return S.members.filter(m=>m.status!='graduated'&&(isAct(m)&&(T.has(m.tid)||m.kn&&T.has(m.kn.tid))||p.tr&&m.status=='trainee'&&m.group==p.gid))}
 {const f=thPool;thPool=function(key){if(!thIsGa(key)&&!thIsSx(key))return f.apply(this,arguments);if(typeof TH_PC!='undefined'&&TH_PC){const k='p|'+key;let v=TH_PC.get(k);if(!v){v=spxPool(key);TH_PC.set(k,v)}return v.slice()}return spxPool(key)}}
 // substitutes of a Special Stage come only from its own eligible members (participating teams, Trainees only if allowed)
@@ -58,7 +58,12 @@ const thLus=s=>s&&Array.isArray(s.lus)?s.lus:[];
 // the lineup of the performance being checked / performed (by Stage id, so copies of the Stage object follow it too)
 let SPX_LU=null;
 function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return fn()}finally{SPX_LU=prev}}
-{const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}return f.apply(this,arguments)}}
+{const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}
+ const r=f.apply(this,arguments);return s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr?r.filter(m=>m.status!='trainee'):r}}
+// All-Team Stage: Trainees can be chosen like any member. A Stage without a chosen lineup keeps the team members only,
+// until "Everyone" (s.luTr) or a Trainee is picked, so running Stages do not change by themselves.
+{const f=thLuTog;thLuTog=function(){const s=thEd();if(s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr&&thPool(s.k).some(m=>m.status=='trainee')){if(!thGuardEdit(s))return;s.lineup=thBase(s).map(m=>m.id)}return f.apply(this,arguments)}}
+{const f=thLuAll;thLuAll=function(){const s=thEd();if(s&&thIsGa(s.k)&&thGuardEdit(s))s.luTr=1;return f.apply(this,arguments)}}
 {const f=thCheck;thCheck=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thPlanned;thPlanned=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thShowLuHtml;thShowLuHtml=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
@@ -115,7 +120,7 @@ function spxDoneCheck(p){if(!p||p.status!='active')return;const D=p.dur||{},R=sp
 function spxGid(){const K=thK(thCur());return K?K.gid:gsAg()}
 function spxGaCreate(){const gid=spxGid(),g=grp(gid);if(!g)return;const H=spxS();if(!H.ga[gid])H.ga[gid]={on:1,created:S.day};thOf('ga'+gid);ui.thk='ga'+gid;ui.thCat='all';ui.ths=null;
  toast(SPX_T(`${g.name} All-Team Stage theater created. Create its Stage in Stages (or a Revival Stage) — members of every team can perform, and they stay in their own teams.`,`สร้างโรงละครออลทีมสเตจของ ${g.name} แล้ว สร้างสเตจได้ที่หน้า Stages (หรือ Revival Stage) — เมมเบอร์ทุกทีมขึ้นแสดงได้ และยังอยู่ทีมเดิม`));goView('thstage')}
-function spxNewOpen(fmt){const gid=spxGid(),T=spxTeamsOf(gid);ui.spxN={fmt:fmt||'comb',name:'',teams:fmt=='ann'?[]:T.slice(0,2).map(t=>t.id),tr:false,dt:'one',from:'',to:'',n:3,tpl:'team',team:(T[0]||{}).id||'',mid:'',date:'',theme:''};const N=ui.spxN;if(N.fmt=='ann'){N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const d=spxTplDate(N);if(d!=null)N.date=spxDayStr(d)}ui.mod={t:'html',h:spxNewHtml()};render()}
+function spxNewOpen(fmt){const gid=spxGid(),T=spxTeamsOf(gid);ui.spxN={fmt:fmt||'comb',name:'',teams:fmt=='ann'?[]:T.slice(0,2).map(t=>t.id),tr:fmt!='ann',dt:'one',from:'',to:'',n:3,tpl:'team',team:(T[0]||{}).id||'',mid:'',date:'',theme:''};const N=ui.spxN;if(N.fmt=='ann'){N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const d=spxTplDate(N);if(d!=null)N.date=spxDayStr(d)}ui.mod={t:'html',h:spxNewHtml()};render()}
 function spxNv(k,v){const N=ui.spxN;if(!N)return;if(k=='teams'){const i=N.teams.indexOf(v);if(i>=0)N.teams.splice(i,1);else N.teams.push(v)}else N[k]=v;
  if(k=='tpl'||k=='team'||k=='mid'){const sug=spxTplDate(N);if(sug!=null)N.date=spxDayStr(sug);if(N.tpl=='group')N.teams=spxTeamsOf(spxGid()).map(t=>t.id);if(N.tpl=='team'&&N.team)N.teams=[N.team];if(!N.name||N.autoName){N.name=spxTplName(N);N.autoName=1}}
  if(k=='name')N.autoName=0;if(k=='fmt'&&v=='ann'){N.tpl=N.tpl||'team';N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const sug=spxTplDate(N);if(sug!=null)N.date=spxDayStr(sug)}

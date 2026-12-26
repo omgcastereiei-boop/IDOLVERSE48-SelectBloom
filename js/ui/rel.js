@@ -43,7 +43,7 @@ function relShare(ids,kind,ctx){ids=[...new Set(ids)].filter(id=>relAct(get(id))
 {const f=doRelease;doRelease=function(){const n=S.singles.length;const r=f.apply(this,arguments);try{const x=S.singles[n];if(x){const T=[x.mainId,...(x.coup||[])];T.forEach(id=>{const o=S.songs[id];if(o)relShare((o.slots||[]).filter(Boolean),'s',`First shared song (“${o.title}”)`)});relCenter(x)}}catch(e){console.error(e)}return r}}
 // Title Track Center: competition only for members who were close contenders (popularity, front row, competitive)
 function relCenter(x){const o=S.songs[x.mainId];if(!o)return;const C=(o.centers||[]).map(get).filter(Boolean);if(!C.length)return;const fr=new Set(((o.fm&&o.fm.sl)||[]).filter(z=>z.r==0&&z.m).map(z=>z.m));
- C.forEach(c=>{S.members.filter(m=>m.id!=c.id&&gsGid(m)==gsGid(c)&&isAct(m)&&(Math.abs((m.pop||0)-(c.pop||0))<=12||fr.has(m.id))).forEach(m=>{const P=relGet(m.id,c.id,`First shared song (“${o.title}”)`);if(!P)return;const d=relDir(P,m.id),rp=relRp(m),b=P.x[d];
+ C.forEach(c=>{S.members.filter(m=>m.id!=c.id&&gsGid(m)==gsGid(c)&&isPlay(m)&&(Math.abs((m.pop||0)-(c.pop||0))<=12||fr.has(m.id))).forEach(m=>{const P=relGet(m.id,c.id,`First shared song (“${o.title}”)`);if(!P)return;const d=relDir(P,m.id),rp=relRp(m),b=P.x[d];
   const wanted=(m.pop||0)>=(c.pop||0)-6&&rp.comp>=.95;if(wanted){P.r=cl(P.r+18*rp.comp,0,100);relFeel(P,d,'jea',(rp.sens*14+rp.comp*6)*(b>=75?.8:1),rp.sens>1.1?'p':'i');relFeel(P,1-d,'pre',8,'i')}else relFeel(P,d,'adm',8+((m.gen||1)>(c.gen||1)?10:4),'i');
   P.fl.cen=(P.fl.cen||0)+1;P.lcen={d:S.day,c:c.id,t:x.title}})})}
 // ---- weekly evaluation -------------------------------------------------------------------------------------------------------

@@ -69,7 +69,7 @@ awNominate=function(y){const A=awS();if(A.years[y]&&A.years[y].noms)return A.yea
 // ---- attendance: nominees locked, others up to the capacity ------------------------------------------------------------------------------
 function awMust(Y){const C=awCount(Y);return Object.keys(C.m).map(Number).filter(id=>{const m=get(id);return m&&m.status!='graduated'})}
 function awNomCats(Y,id){return Object.entries(Y.noms||{}).filter(([k,L])=>L.some(x=>x.mid==id||(x.mids||[]).includes(id))).map(([k])=>awCatName(k))}
-awAtt=function(Y){const P=Y.prep=Y.prep||{};const must=awMust(Y);if(!Array.isArray(P.att)){P.att=must.slice();if(!P.att.length)P.att=S.members.filter(m=>isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}
+awAtt=function(Y){const P=Y.prep=Y.prep||{};const must=awMust(Y);if(!Array.isArray(P.att)){P.att=must.slice();if(!P.att.length)P.att=S.members.filter(m=>isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}
  if(!Y.win)must.forEach(id=>{if(!P.att.includes(id))P.att.unshift(id)});P.att=P.att.filter((id,i,A)=>A.indexOf(id)==i&&get(id));return P.att};
 awTog=function(id){const Y=awCurY();if(!Y||Y.win)return;const L=awAtt(Y),i=L.indexOf(id);if(i>=0){if(awMust(Y).includes(id))return toast(awTh()?'ผู้เข้าชิงต้องเข้าร่วมงาน':'Nominees must attend the ceremony.','err');L.splice(i,1);Object.keys(Y.prep.reps||{}).forEach(k=>{if(Y.prep.reps[k]==id)delete Y.prep.reps[k]})}
  else{if(L.length>=AW_CAP)return toast(awTh()?`ที่นั่งเต็มแล้ว (${AW_CAP} คน)`:`The seats for your company are full (${AW_CAP}).`,'err');const m=get(id);if(!m||m.status=='graduated')return;L.push(id)}render()};

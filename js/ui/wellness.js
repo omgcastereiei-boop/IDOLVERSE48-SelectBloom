@@ -83,13 +83,15 @@ const WLA={
  talk:{n:'Producer Talk',cd:14,d:'Free · a one-on-one talk: stress −10, Passion +2, mood lifts (every 14 days)'},
  bond:{n:'Team Bonding',c:100000,cd:30,d:'¥100,000 · an outing for her whole team: stress −15, Loyalty +2 for every member (every 30 days)'}
 };
-function wlCdLeft(m,k){const w=wlOf(m),a=WLA[k];if(k=='bond'){const t=teamOf(m);const last=t&&S.wlBond&&S.wlBond[t.id];return last!=null?Math.max(0,last+a.cd-S.day):0}return a.cd&&w.cd[k]!=null?Math.max(0,w.cd[k]+a.cd-S.day):0}
-function wlCan(m,k){const w=wlOf(m),a=WLA[k];if(w.leave&&!a.leave&&k!='check')return'Not available during leave.';if(k=='rest'&&w.rest==S.day)return'Already rested today.';if(k=='rday'&&w.off==S.day)return'Already off today.';if(k=='bond'&&!(isAct(m)&&teamOf(m)))return'Only for members in a team.';const c=wlCdLeft(m,k);if(c)return`Available again in ${c} day${c>1?'s':''}.`;return''}
+// Team Bonding: her team, or all Trainees of her group
+function wlBondT(m){if(!m)return null;if(m.status=='trainee')return{id:'tr'+m.group,name:`${(grp(m.group)||{}).name||''} ${TL()}s`.trim(),tr:1};return isAct(m)?teamOf(m):null}
+function wlCdLeft(m,k){const w=wlOf(m),a=WLA[k];if(k=='bond'){const t=wlBondT(m);const last=t&&S.wlBond&&S.wlBond[t.id];return last!=null?Math.max(0,last+a.cd-S.day):0}return a.cd&&w.cd[k]!=null?Math.max(0,w.cd[k]+a.cd-S.day):0}
+function wlCan(m,k){const w=wlOf(m),a=WLA[k];if(w.leave&&!a.leave&&k!='check')return'Not available during leave.';if(k=='rest'&&w.rest==S.day)return'Already rested today.';if(k=='rday'&&w.off==S.day)return'Already off today.';if(k=='bond'&&!wlBondT(m))return'Only for members in a team.';const c=wlCdLeft(m,k);if(c)return`Available again in ${c} day${c>1?'s':''}.`;return''}
 function wlDo(id,k){const m=get(id),a=WLA[k];if(!m||!a)return toast('Recovery is handled by Automatic Member Care (Members › Automatic Member Care).','err');const no=wlCan(m,k);if(no)return toast(no,'err');const w=wlOf(m);if(a.c&&!spend(a.c,`${a.n}: ${m.name}`))return;
  if(a.cd&&k!='bond')w.cd[k]=S.day;
  if(k=='check'){wlAdj(m,{str:-2});w.cd.check=S.day;wlLog(m,{t:'care',txt:`Medical Checkup: Physical ${WL.lv(w.ph)}, Mental ${WL.lv(w.mh)}.`});ui.mod={t:'html',h:wlReport(m)};render();return}
  else if(k=='talk'){wlAdj(m,{str:-10});m.pas=cl(m.pas+2);if(WL.mood[w.mood][1]!='pos')wlMood(m,w.mh>=40?'Motivated':'Neutral',5);wlLog(m,{t:'care',txt:'A one-on-one talk with the producer.'});toast(`${m.name} feels heard after your talk.`)}
- else if(k=='bond'){const t=teamOf(m),L=S.members.filter(x=>x.tid==t.id&&!wlAway(x));S.wlBond=S.wlBond||{};S.wlBond[t.id]=S.day;L.forEach(x=>{wlAdj(x,{str:-15});x.loy=cl(x.loy+2);if(WL.mood[wlOf(x).mood][1]!='neg')wlMood(x,'Happy',5);wlLog(x,{t:'bond',txt:`Team bonding outing with ${t.name}.`})});toast(`${t.name} enjoyed a team bonding outing (${L.length} members).`)}
+ else if(k=='bond'){const t=wlBondT(m),L=S.members.filter(x=>(t.tr?x.status=='trainee'&&x.group==m.group:x.tid==t.id)&&!wlAway(x));S.wlBond=S.wlBond||{};S.wlBond[t.id]=S.day;L.forEach(x=>{wlAdj(x,{str:-15});x.loy=cl(x.loy+2);if(WL.mood[wlOf(x).mood][1]!='neg')wlMood(x,'Happy',5);wlLog(x,{t:'bond',txt:`Team bonding outing with ${t.name}.`})});toast(`${t.name} enjoyed a team bonding outing (${L.length} members).`)}
  render()}
 function wlRedTog(id){const m=get(id);if(!m)return;const w=wlOf(m);w.red=!w.red;wlLog(m,{t:'care',txt:w.red?'Reduced Schedule started.':'Reduced Schedule ended.'});toast(w.red?`${m.name} is on a Reduced Schedule: faster recovery, lesson EXP ×0.8.`:`${m.name} is back on a normal schedule.`);render()}
 function wlRisk(m){const w=wlOf(m);return w.ph<40&&w.load>55?'High — injury likely if the workload stays heavy':w.ph<60||w.load>70?'Moderate — keep an eye on her schedule':'Low'}

@@ -66,7 +66,7 @@ function drRole(mid){const d=drDraft(),r=ui.drRole||'lead',i=d.cast.findIndex(c=
  const lim=d.type=='gl'&&r=='lead'?[2,2]:DR_LIM[r];if(drCast(d,r).length>=lim[1])return toast(drT(`${DR_ROLE[r][0]}: at most ${lim[1]}.`,`${DR_ROLE[r][0]} ได้สูงสุด ${lim[1]} คน`),'err');d.cast.push({mid,role:r});render()}
 function drErrs(d,step){const E=[];if(!d.type)E.push('Choose a production type.');if(step>=2){if(!String(d.title).trim())E.push('Give the drama a title.')}
  if(step>=3){const L=drCast(d,'lead').length;if(d.type=='gl'&&L!=2)E.push('A GL Series needs exactly two Main Leads (the GL couple).');else if(L<1)E.push('Cast at least one Main Lead.');
-  Object.entries(DR_LIM).forEach(([r,[a,b]])=>{const n=drCast(d,r).length;if(r!='lead'&&n>b)E.push(`${DR_ROLE[r][0]}: at most ${b}.`)});if(d.cast.some(c=>!isAct(get(c.mid)||{})))E.push('A cast member is no longer active.')}
+  Object.entries(DR_LIM).forEach(([r,[a,b]])=>{const n=drCast(d,r).length;if(r!='lead'&&n>b)E.push(`${DR_ROLE[r][0]}: at most ${b}.`)});if(d.cast.some(c=>!isPlay(get(c.mid)||{})))E.push('A cast member is no longer active.')}
  if(step>=4){const T=DR_TYPES[d.type];if(T&&!T.plat.includes(d.plat))E.push('This platform is not available for this production type.');const dd=drDays(d);if(d.rel!=null&&d.rel<S.day+dd.total)E.push('The release date is before the expected completion date.')}return E}
 function drStart(){const d=drDraft(),E=drErrs(d,4);if(E.length)return toast(E[0],'err');const cost=drProdCost(d),first=Math.round(cost*.3);if(!spend(first,`Drama production (pre-production): ${d.title}`))return;
  const D=drS(),dd=drDays(d),p={...JSON.parse(JSON.stringify(d)),id:'DR'+(++D.seq),gid:typeof gsAg=='function'?gsAg():null,created:S.day,status:'pre',stDay:S.day,pg:0,dd,cost,dist:Math.round(drDistCost(d)),paid:first,earned:0,
@@ -83,8 +83,8 @@ function drDaily(){const D=drS();if(!D)return;D.list.forEach(p=>{try{drStep(p)}c
 function drStep(p){if(p.status=='cancelled'||p.status=='done'||p.status=='plan')return;
  if(p.hold){if(p.hold=='filming'&&!drPay(p,.5,'filming'))return;if(p.hold=='post-production'&&!drPay(p,.2,'post-production'))return;if(p.hold=='release'){if(!drRelease(p))return}}
  const days={pre:p.dd.pre,film:p.dd.film,post:p.dd.post}[p.status];
- if(days){let f=1;const L=drLeads(p).map(get);if(p.status=='film'){const away=L.filter(m=>!(typeof xeOk=='function'?xeOk(m):isAct(m||{}))).length;if(away)f=away>=L.length?.2:.55;
-   (p.cast||[]).forEach(c=>{const m=get(c.mid);if(!m||!isAct(m))return;const lead=c.role=='lead'||c.role=='second';m.en=Math.max(0,(+m.en||0)-(lead?7:3));if(lead&&S.day%3==0&&typeof wlAdj=='function')wlAdj(m,{load:2},'Drama filming')})}
+ if(days){let f=1;const L=drLeads(p).map(get);if(p.status=='film'){const away=L.filter(m=>!(typeof xeOk=='function'?xeOk(m):isPlay(m||{}))).length;if(away)f=away>=L.length?.2:.55;
+   (p.cast||[]).forEach(c=>{const m=get(c.mid);if(!m||!isPlay(m))return;const lead=c.role=='lead'||c.role=='second';m.en=Math.max(0,(+m.en||0)-(lead?7:3));if(lead&&S.day%3==0&&typeof wlAdj=='function')wlAdj(m,{load:2},'Drama filming')})}
   p.pg=Math.min(1,p.pg+f/days);const late=Math.round((1-p.pg)*days/Math.max(.2,f));p.eta=Math.max(p.eta,S.day+late+(p.status=='pre'?p.dd.film+p.dd.post:p.status=='film'?p.dd.post:0));
   if(p.pg>=1){const nx={pre:'film',film:'post',post:'ready'}[p.status];p.status=nx;p.pg=0;p.stDay=S.day;p.log.push({d:S.day,t:DR_STG[nx]+' started'});
    if(nx=='film')drPay(p,.5,'filming');if(nx=='post')drPay(p,.2,'post-production');if(nx=='ready'){p.eta=S.day;p.log.push({d:S.day,t:'Ready to release'});toast(drT(`“${p.title}” is ready to release!`,`“${p.title}” พร้อมออกฉายแล้ว!`))}}}
@@ -104,7 +104,7 @@ function drAirDay(p){const A=p.air,k=S.day-A.start,I=p.interest,R=p.rec,r=mulb((
   earn(rev,`TV ads & sponsors (ep ${i+1}): ${p.title}`);A.eps.push({d:S.day,ep:i+1,r:+rating.toFixed(1),v:view,rev});A.rev+=rev;A.view=Math.max(A.view,view);p.earned+=rev}
  else{const base=620000*I*(.5+R)*(p.type=='gl'?1.12:1),share=full?[.42,.26,.18,.14][i]*Math.max(1,p.eps/4):1,v=Math.round(base*share*wom*noise*(full?1:.55+.45*Math.exp(-i/8))),fee=i==0?Math.round(p.cost*(.32+.28*Math.min(1,I))):0,rev=fee+Math.round(v*42);
   earn(rev,`${i==0?'Streaming license & ':'Streaming '}views: ${p.title}`);A.eps.push({d:S.day,ep:full?null:i+1,wk:full?i+1:null,v,rev,r:+(5+5*R*wom*noise).toFixed(1)});A.rev+=rev;A.view+=v;p.earned+=rev}
- A.n++;(p.cast||[]).forEach(c=>{const m=get(c.mid);if(m&&isAct(m)&&(c.role=='lead'||c.role=='second'))m.buzz=cl((m.buzz||0)+Math.round(2+6*I*R))});
+ A.n++;(p.cast||[]).forEach(c=>{const m=get(c.mid);if(m&&isPlay(m)&&(c.role=='lead'||c.role=='second'))m.buzz=cl((m.buzz||0)+Math.round(2+6*I*R))});
  if(p.type=='gl'){const L=drLeads(p);if(L.length==2&&typeof prSpark=='function')prSpark(L[0],L[1],'gl',.25+.5*R,`GL Series “${p.title}”`)}
  if(A.n>=N)drFinish(p)}
 function drGrade(x){return x>=.82?'S':x>=.68?'A':x>=.52?'B':x>=.36?'C':'D'}
@@ -121,7 +121,7 @@ function drFinish(p){if(p.status=='done')return;const A=p.air,I=p.interest,R=p.r
   th:{h:`“${p.title}” จบแล้ว — ${succ>=.68?'ประสบความสำเร็จ':succ>=.45?'ทำได้ดี':'จบแบบเงียบ ๆ'}`,b:`ผู้ชม ${aud.toLocaleString()} คน${p.plat=='tv'?` · เรตติ้งเฉลี่ย ${rating}%`:''} · แฟนใหม่ ${nf.toLocaleString()} คน ${profit>=0?'มีกำไร':'ขาดทุน'}`}})}catch(e){}
  toast(drT(`“${p.title}” finished its run — grade ${p.res.grade}.`,`“${p.title}” ฉายจบแล้ว — เกรด ${p.res.grade}`))}
 // ---- fans: new Casual fans (unique), some only follow acting ------------------------------------------------------------------
-function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!='function')return;const W=(p.cast||[]).map(c=>{const m=get(c.mid);return m&&isAct(m)?[m,(DR_ROLE[c.role]||DR_ROLE.sup)[1]*(.6+(m.pop||0)/150)]:null}).filter(Boolean);
+function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!='function')return;const W=(p.cast||[]).map(c=>{const m=get(c.mid);return m&&isPlay(m)?[m,(DR_ROLE[c.role]||DR_ROLE.sup)[1]*(.6+(m.pop||0)/150)]:null}).filter(Boolean);
  const T=W.reduce((a,x)=>a+x[1],0);if(!T)return;const L=drLeads(p),gl=p.type=='gl'&&L.length==2,key=gl&&typeof prKey=='function'?prKey(L[0],L[1]):null;p.res.fanBy={};
  W.forEach(([m,w])=>{let n=Math.round(N*w/T);if(n<=0)return;p.res.fanBy[m.id]=n;const g=typeof gsGid=='function'?gsGid(m):m.group,ao=Math.round(n*(.42-.15*(p.res.succ||0))),pair=gl&&L.includes(m.id)?Math.round(n*.3):0,rest=n-ao-pair;
   const mk=(k,extra)=>{if(k<=0)return null;const s=fbNew({n:k,ft:'casual',k:m.id,org:`Drama: ${p.title}`,loy:20+Math.round(10*(p.res.succ||0)),eng:42,sp:25});s.gs=g;s.src='drama';s.dr=p.id;Object.assign(s,extra||{});return s};
@@ -137,7 +137,7 @@ function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!=
 function drExposure(m){let x=0;try{const g=typeof gsGid=='function'?gsGid(m):m.group;gsWith(g,()=>{const H=S.th;const n=((H&&H.pf)||[]).filter(r=>S.day-r.day<=30&&(r.mem||[]).includes(m.id)).length;x+=Math.min(.45,n*.06);
   if((S.singles||[]).some(s=>s.relDay!=null&&S.day-s.relDay<=45&&((S.songs[s.mainId]||{}).slots||[]).includes(m.id)))x+=.3})}catch(e){}x+=Math.min(.25,(m.buzz||0)/300);return Math.min(1,x)}
 function drConvert(){const D=drS(),L=((S.fb&&S.fb.segs)||[]).filter(s=>s.src=='drama'&&!s.ao&&s.ft=='casual'&&s.n>0);let tot=0;
- L.forEach(s=>{const m=get(s.k);if(!m||!isAct(m))return;const rate=(.012+.05*drExposure(m)+.02*(m.pop||0)/100)*((s.eng||40)/60),c=Math.round(s.n*rate);if(c<=0)return;const t=fbSplit(s,c);if(t&&t.n){t.ft='oshi';t.org=`Idol fan (from drama)`;D.conv[m.id]=(D.conv[m.id]||0)+t.n;tot+=t.n;const p=drGet(s.dr);if(p&&p.res)p.res.conv=(p.res.conv||0)+t.n}});
+ L.forEach(s=>{const m=get(s.k);if(!m||!isPlay(m))return;const rate=(.012+.05*drExposure(m)+.02*(m.pop||0)/100)*((s.eng||40)/60),c=Math.round(s.n*rate);if(c<=0)return;const t=fbSplit(s,c);if(t&&t.n){t.ft='oshi';t.org=`Idol fan (from drama)`;D.conv[m.id]=(D.conv[m.id]||0)+t.n;tot+=t.n;const p=drGet(s.dr);if(p&&p.res)p.res.conv=(p.res.conv||0)+t.n}});
  if(tot){try{fdFixAll();fdWrite()}catch(e){}D.lastConv={d:S.day,n:tot}}}
 // ---- career & pairing --------------------------------------------------------------------------------------------------------
 function drCareer(p){(p.cast||[]).forEach(c=>{const m=drM(c.mid);if(!m)return;const A=drAct(m),w=(DR_ROLE[c.role]||DR_ROLE.sup)[1];A.xp=Math.round((A.xp||0)+p.eps*p.dur/60*(4+w*20));A.ap=Math.round(Math.max(0,Math.min(100,(A.ap||0)*.85+p.res.pop*(.25+w))));

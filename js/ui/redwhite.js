@@ -43,7 +43,7 @@ function rwAnswer(ok){const Y=rwCur();if(!Y||!Y.inv||Y.inv.st!='pending')return;
 // songs of the invited group that were released (or debuted on the Theater stage)
 function rwSongs(gid){const SG=gsCtx(gid,'songs')||{};return Object.values(SG).filter(o=>o&&(o.rel||o.relDay!=null)).sort((a,b)=>(b.pref&&b.pref.s||0)-(a.pref&&a.pref.s||0)||(b.relDay||0)-(a.relDay||0))}
 function rwSong(gid,id){return id?(gsCtx(gid,'songs')||{})[id]||null:null}
-function rwFree(Y,m){const d=rwDay(Y.y),ev=Y.inv&&Y.inv.ev;let b=[];try{b=gsWith(Y.inv.gid,()=>busy(m.id,[d],ev))}catch(e){}return{ok:!b.length&&(m.en|0)>=30&&isAct(m),why:b.length?`busy: ${b[0].title||b[0].type}`:(m.en|0)<30?`energy ${m.en|0}`:''}}
+function rwFree(Y,m){const d=rwDay(Y.y),ev=Y.inv&&Y.inv.ev;let b=[];try{b=gsWith(Y.inv.gid,()=>busy(m.id,[d],ev))}catch(e){}return{ok:!b.length&&(m.en|0)>=30&&isPlay(m),why:b.length?`busy: ${b[0].title||b[0].type}`:(m.en|0)<30?`energy ${m.en|0}`:''}}
 function rwAutoPrep(Y){const P=Y.prep,gid=Y.inv.gid;if(!P.song){const L=rwSongs(gid);P.song=L[0]?L[0].id:null}const o=rwSong(gid,P.song),M=gsMem(gid).filter(m=>rwFree(Y,m).ok);
  if(!P.mem.length){const orig=(o&&o.fm&&o.fm.sl||[]).map(z=>z.m).filter(id=>M.some(m=>m.id==id));P.mem=(orig.length>=3?orig:M.slice().sort((a,b)=>b.pop-a.pop).slice(0,16).map(m=>m.id)).slice(0,16)}
  if(P.cen==null||!P.mem.includes(P.cen)){const c=o&&o.fm&&(o.fm.sl||[]).find(z=>z.c&&P.mem.includes(z.m));P.cen=c?c.m:P.mem.map(get).filter(Boolean).sort((a,b)=>b.pop-a.pop).map(m=>m.id)[0]??null}}
@@ -101,7 +101,7 @@ V.rwfest=function(){const A=rwS(),ys=Object.keys(A.years).map(Number).sort((a,b)
  let inv='';if(Y.inv){const g=grp(Y.inv.gid)||{name:''},I=Y.inv,P=Y.prep;
   if(I.st=='pending')inv=`<div class="c rwinv"><h3>✉️ Invitation · ${esc(g.name)}</h3><p>${esc(g.name)} is invited to perform for the Red team on ${longDate(rwDay(Y.y))}. Answer by ${longDate(I.dl)}.</p><div class="row"><button class="b p" onclick="rwAnswer(1)">Accept</button><button class="b s" onclick="rwAnswer(0)">Decline</button></div></div>`;
   else if(I.st=='declined')inv=`<div class="c"><p class="st">${esc(g.name)} declined the invitation this year.</p></div>`;
-  if(I.st!='declined'&&!Y.res){const S1=rwSongs(I.gid),M=gsMem(I.gid).filter(m=>isAct(m)),o=rwSong(I.gid,P.song),lib=czLib().ds.filter(d=>d.p);
+  if(I.st!='declined'&&!Y.res){const S1=rwSongs(I.gid),M=gsMem(I.gid).filter(m=>isPlay(m)),o=rwSong(I.gid,P.song),lib=czLib().ds.filter(d=>d.p);
    inv+=`<div class="c rwprep"><h3>Preparation${I.st=='pending'?' (after accepting)':''}</h3>
    <div class="row"><label class="st">Song <select onchange="rwSet('song',this.value)"><option value="">Choose…</option>${S1.map(s=>`<option value="${s.id}" ${P.song==s.id?'selected':''}>${esc(s.title)}</option>`).join('')}</select></label>
    <label class="st">Style <select onchange="rwSet('sty',this.value)">${Object.entries(RW_STY).map(([k,v])=>`<option value="${k}" ${P.sty==k?'selected':''}>${v[0]}</option>`).join('')}</select></label>

@@ -57,17 +57,17 @@ const XE_DIST=[[3000,0],[6000,0],[15000,1],[26000,1],[38000,1]]; // transport pe
 const xeTake=(L,ok,k)=>{const o=[];for(const x of L){if(o.length>=k)break;if(ok(x))o.push(x)}return o};
 const xeRnd=()=>Math.random(),xePick=a=>a[Math.floor(Math.random()*a.length)],xeR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 // ---- reputation (derived from fans and popularity + event history) ------------------------------------------------
-function xeCoRep(){const X=xeS(),act=(S.members||[]).filter(isAct),top=act.slice().sort((a,b)=>b.pop-a.pop).slice(0,5);return Math.round(cl(18+11*Math.log10(1+(S.fans||0)/1000)+(top.length?avg(top.map(m=>m.pop)):0)*.25+(X.rep.co||0)))}
-function xeGRep(gid){const X=xeS(),M=gsMem(gid).filter(isAct);let f=0;try{f=gsFans(gid,1)}catch(e){f=S.fans||0}return Math.round(cl(15+11*Math.log10(1+f/1000)+(M.length?avg(M.map(m=>m.pop)):0)*.25+(X.rep.g[gid]||0)))}
+function xeCoRep(){const X=xeS(),act=(S.members||[]).filter(isPlay),top=act.slice().sort((a,b)=>b.pop-a.pop).slice(0,5);return Math.round(cl(18+11*Math.log10(1+(S.fans||0)/1000)+(top.length?avg(top.map(m=>m.pop)):0)*.25+(X.rep.co||0)))}
+function xeGRep(gid){const X=xeS(),M=gsMem(gid).filter(isPlay);let f=0;try{f=gsFans(gid,1)}catch(e){f=S.fans||0}return Math.round(cl(15+11*Math.log10(1+f/1000)+(M.length?avg(M.map(m=>m.pop)):0)*.25+(X.rep.g[gid]||0)))}
 const xeRepTxt=v=>v>=80?'Top tier':v>=60?'Well known':v>=40?'Rising':v>=20?'Known locally':'Newcomer';
 // ---- organizers ------------------------------------------------------------------------------------------------------
 function xeOrg(cat,nm){const X=xeS();let o=Object.values(X.orgs).find(z=>z.nm==nm);if(!o){const id='xo'+(++X.seq);o=X.orgs[id]={id,nm,cat,type:XE_CAT[cat].n,prest:xeR(20,90),sat:50,ev:[],since:S.day}}return o}
 const xeOrgSt=o=>o.sat>=80?'Excellent':o.sat>=62?'Good':'Neutral';
 // ---- availability -------------------------------------------------------------------------------------------------------
-const xeOk=m=>!!m&&isAct(m)&&!(typeof wlAway=='function'&&wlAway(m));
+const xeOk=m=>!!m&&isPlay(m)&&!(typeof wlAway=='function'&&wlAway(m));
 function xeBusy(mid,day,except){try{return gsCommits(mid,day,day).filter(c=>c.src!='th'&&c.id!=except)}catch(e){return[]}}
 const xeFree=(mid,day,except)=>{const m=get(mid);return xeOk(m)&&!xeBusy(mid,day,except).length};
-function xeScope(rec){const ids=new Set();(rec.gr||[]).forEach(e=>{if(e.tid!=null){S.members.forEach(m=>{if(isAct(m)&&(m.tid==e.tid||(m.kn&&m.kn.tid==e.tid)))ids.add(m.id)})}else{gsMem(e.gid).filter(isAct).forEach(m=>ids.add(m.id));const g=grp(e.gid);if(g&&g.type=='main')S.groups.filter(z=>z.id!=g.id&&z.type!='main'&&!z.dis).forEach(z=>gsMem(z.id).filter(isAct).forEach(m=>ids.add(m.id)))}});return[...ids]}
+function xeScope(rec){const ids=new Set();(rec.gr||[]).forEach(e=>{if(e.tid!=null){S.members.forEach(m=>{if(isPlay(m)&&(m.tid==e.tid||(m.kn&&m.kn.tid==e.tid)))ids.add(m.id)})}else{gsMem(e.gid).filter(isPlay).forEach(m=>ids.add(m.id));const g=grp(e.gid);if(g&&g.type=='main')S.groups.filter(z=>z.id!=g.id&&z.type!='main'&&!z.dis).forEach(z=>gsMem(z.id).filter(isPlay).forEach(m=>ids.add(m.id)))}});return[...ids]}
 const xeGrTxt=e=>{const g=grp(e.gid);if(e.tid!=null){const t=g&&(g.teams||[]).find(x=>x.id==e.tid);return`${g?g.name+' ':''}${t?t.name:(e.tn||'Team')}`}return(g?g.name:e.gn||'Group')+(g&&g.type=='main'&&S.groups.length>1?' (+ sister groups)':'')};
 // ---- payment, expenses, preparation -------------------------------------------------------------------------------------
 function xePay(r){const C=XE_CAT[r.cat]||{base:500000},L=XE_LV[r.lv],o=xeS().orgs[r.org],dur=(r.et-r.st)||60;let mf;
@@ -100,8 +100,8 @@ function xeMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(act.length<
  for(let k=0;k<8;k++){const day=o.day!=null?o.day:S.day+xeR(ch=='direct'?12:10,ch=='direct'?40:45);r.day=day;r.prep=xePrep({...r,n:6,req:[]});if(day-S.day<=r.prep+1)continue;
   if(r.mode=='org'){const want=Math.random()<.5?1:xeR(2,5),pool=(o.mids||[]).length?o.mids.map(get).filter(Boolean):xeTake(act.map(m=>[m,m.pop+Math.random()*40]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),m=>xeFree(m.id,day),want);const n=o.mids?o.mids.length:Math.min(want,pool.length);
    const pick=o.mids?pool:pool.slice(0,Math.max(1,n));if(!pick.length||!pick.every(m=>xeFree(m.id,day)))continue;r.req=pick.map(m=>({mid:m.id,gid:gsGid(m),nm:m.name,gn:(grp(gsGid(m))||{}).name||''}));r.n=r.req.length;r.gr=[...new Set(r.req.map(q=>q.gid))].map(gid=>({gid,gn:(grp(gid)||{}).name||''}))}
-  else{const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct)),gr=[];const g0=o.gid!=null?grp(o.gid):xePick(G);if(!g0)return null;gr.push({gid:g0.id,gn:g0.name});
-   if(Math.random()<.3){const T=(g0.teams||[]).filter(t=>S.members.some(m=>isAct(m)&&m.tid==t.id));xePick([1,2]);T.sort(()=>Math.random()-.5).slice(0,xeR(1,2)).forEach(t=>gr.push({gid:g0.id,tid:t.id,tn:t.name}))}
+  else{const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay)),gr=[];const g0=o.gid!=null?grp(o.gid):xePick(G);if(!g0)return null;gr.push({gid:g0.id,gn:g0.name});
+   if(Math.random()<.3){const T=(g0.teams||[]).filter(t=>S.members.some(m=>isPlay(m)&&m.tid==t.id));xePick([1,2]);T.sort(()=>Math.random()-.5).slice(0,xeR(1,2)).forEach(t=>gr.push({gid:g0.id,tid:t.id,tn:t.name}))}
    if(Math.random()<.2&&G.length>1){const g2=xePick(G.filter(g=>g.id!=g0.id));if(g2)gr.push({gid:g2.id,gn:g2.name})}r.gr=gr;r.n=Math.max(2,Math.min(24,Math.round(3+lv*2.2+Math.random()*3)));
    const free=xeTake(xeScope(r).sort(()=>Math.random()-.5),id=>xeFree(id,day),r.n);if(free.length<Math.min(r.n,3))continue;r.n=Math.min(r.n,free.length)}
   r.prep=xePrep(r);if(day-S.day<=r.prep)continue;r.ok=1;break}
@@ -110,7 +110,7 @@ function xeMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(act.length<
 function xeCond(r){return['Fixed fee — no negotiation. Paid after the event.',`The company covers transport, accommodation, staff and equipment (estimated ${yen(xeExp(r).t)}).`,'Cancellation by the company without a valid reason: 30% of the fee as a contract penalty.','Cancellation by the organizer: no penalty; expenses already incurred are reimbursed.',
  r.mode=='org'?'The organizer named the members: they cannot be replaced, added or removed.':'The company chooses the members from the requested group(s).',...(r.acts.includes('live')?['Songs from the company\'s released Song Library only.']:[]),...(r.acts.includes('cm')||r.acts.includes('photo')?['Images may be used by the organizer for 12 months.']:[])]}
 // ---- daily: refresh board, direct offers, expiry ----------------------------------------------------------------------------
-function xeDaily(){const X=xeS();if(!X||!S.groups||!S.groups.length||!(S.members||[]).some(isAct))return;
+function xeDaily(){const X=xeS();if(!X||!S.groups||!S.groups.length||!(S.members||[]).some(isPlay))return;
  X.list.forEach(r=>{if(r.status=='open'&&r.dl<S.day){r.status='expired';r.end=S.day}});
  const open=X.list.filter(r=>r.status=='open'&&r.ch=='board').length,want=3+Math.floor(xeCoRep()/18);
  for(let i=0,k=0;i<3&&open+k<want;i++)if(Math.random()<.55&&xeMake('board'))k++;

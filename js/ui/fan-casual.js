@@ -9,7 +9,7 @@
 // Casual fans have exactly one Kami Oshi and 0–5 Oshi, like every fan.
 // A cohort without a Kami Oshi takes back her former favourite (s.ck) when she is still active.
 function fcCasualize(s){if(!s||s.ft!='casual')return;s.o=s.o||{};s.u=s.u||{};
- if(s.k==null&&s.ck!=null){const m=get(s.ck);if(m&&isAct(m))s.k=s.ck}
+ if(s.k==null&&s.ck!=null){const m=get(s.ck);if(m&&isPlay(m))s.k=s.ck}
  if(s.k!=null){const g=fdGrpOf(s.k);if(g!=null)s.gs=g;s.ck=s.k;delete s.u[s.k]}
  for(const j in s.u){s.u[j]=Math.max(0,Math.min(s.n,Math.round(s.u[j])));if(!s.u[j])delete s.u[j]}}
 {const f=fdFixSeg;fdFixSeg=function(s,act,ids){if(s&&s.ft=='casual'){fcCasualize(s);f.apply(this,arguments);fcCasualize(s);return}return f.apply(this,arguments)}}

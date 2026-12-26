@@ -135,7 +135,7 @@ function awTick(){if(!S||!S.ind)return;const[mo,d]=awMD(S.day),y=awY(S.day);if(m
 try{delete NW_POS.nominate;NW_AWARD.splice(0,NW_AWARD.length,AW_NAME)}catch(e){}
 // ---- preparation ------------------------------------------------------------------------------------------------------------
 function awCurY(){const A=awS(),ys=Object.keys(A.years).map(Number).sort((a,b)=>b-a);return ys.length?A.years[ys[0]]:null}
-function awAtt(Y){const P=Y.prep;if(!P.att){const C=awCount(Y);P.att=Object.keys(C.m).map(Number).filter(id=>get(id));if(!P.att.length)P.att=S.members.filter(m=>isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}return P.att}
+function awAtt(Y){const P=Y.prep;if(!P.att){const C=awCount(Y);P.att=Object.keys(C.m).map(Number).filter(id=>get(id));if(!P.att.length)P.att=S.members.filter(m=>isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}return P.att}
 function awTog(id){const Y=awCurY();if(!Y||Y.win)return;const L=awAtt(Y),i=L.indexOf(id);if(i>=0)L.splice(i,1);else L.push(id);if(Y.prep.rep==id&&i>=0)Y.prep.rep=null;render()}
 function awSetCz(v){const Y=awCurY();if(!Y||Y.win)return;Y.prep.cz=v;render()}
 function awSetRep(v){const Y=awCurY();if(!Y||Y.win)return;Y.prep.rep=v===''?null:+v;render()}

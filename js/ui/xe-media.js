@@ -18,7 +18,7 @@
 // ---- fans: conversion per category (rebalanced: a good event brings more new group fans than a Theater show) ---------------------------------------------------------------------------------------------
 try{Object.keys(XE_REACH).forEach(k=>{if(!XE_REACH[k].x9){XE_REACH[k][1]*=.9;XE_REACH[k].x9=1}})}catch(e){console.error(e)}
 // ---- Media Senbatsu -------------------------------------------------------------------------------------------------------------------
-function xmMembersFor(p){try{const mn=S.songs[p.mainId];return elig(mn).filter(m=>isAct(m))}catch(e){return[]}}
+function xmMembersFor(p){try{const mn=S.songs[p.mainId];return elig(mn).filter(m=>isPlay(m))}catch(e){return[]}}
 function xmOpen(){const p=S.pj;if(!p)return;ui.xmP={sel:(p.media||[]).slice()};ui.mod={t:'html',xm:1,h:xmHtml()};render()}
 function xmHtml(){const p=S.pj,P=ui.xmP;if(!p||!P)return'';const mn=S.songs[p.mainId],TT=(mn&&mn.slots||[]).filter(Boolean),M=xmMembersFor(p).sort((a,b)=>(TT.includes(b.id)?1:0)-(TT.includes(a.id)?1:0)||b.pop-a.pop);
  return`<h2 class="ht">📣 Media Senbatsu</h2><p class="st">The members who perform at festivals and live events while this single is the latest one (other events draw members by skill). Optional — without a Media Senbatsu, every member of the group can be sent. Events take members in this order; busy members are replaced by General Election rank (or fanbase).</p>
@@ -34,10 +34,10 @@ function xmSave(){const p=S.pj,P=ui.xmP;if(!p||!P)return;p.media=P.sel.length?P.
 function xmBase(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(!x)return;const mn=S.songs[x.mainId];let TT=[];
   if(mn&&mn.fm&&mn.fm.sl){try{TT=slotOrder(mn.fm).map(k=>mn.fm.sl[k].m).filter(v=>v!=null)}catch(e){}}if(!TT.length)TT=((x.tt&&x.tt.members)||(mn&&mn.slots)||[]).filter(v=>v!=null);
   L=(x.media&&x.media.length)?x.media.slice().sort((a,b)=>{const ia=TT.indexOf(a),ib=TT.indexOf(b);return(ia<0?999:ia)-(ib<0?999:ib)}):TT})}catch(e){console.error(e)}return L}
-function xmRankList(gid){const M=gsMem(gid).filter(m=>isAct(m));let ed=-1;M.forEach(m=>(m.geRec||[]).forEach(h=>{if(h.rank&&(h.ed||0)>ed)ed=h.ed||0}));
+function xmRankList(gid){const M=gsMem(gid).filter(m=>isPlay(m));let ed=-1;M.forEach(m=>(m.geRec||[]).forEach(h=>{if(h.rank&&(h.ed||0)>ed)ed=h.ed||0}));
  const rk=m=>{if(ed<0)return null;const h=(m.geRec||[]).find(z=>(z.ed||0)==ed&&z.rank);return h?h.rank:null};
  return M.map(m=>({m,r:rk(m)})).sort((a,b)=>(a.r==null?1e9:a.r)-(b.r==null?1e9:b.r)||(b.m.fans||0)-(a.m.fans||0)).map(z=>z.m.id)}
-function xmIds(gid,n,day,except){const out=[],ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)};
+function xmIds(gid,n,day,except){const out=[],ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)};
  const B=xmBase(gid),L=xmSpread(B,day,except);for(const id of L){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}
  if(out.length<n)for(const id of xmRankList(gid)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}return out}
 const xmGid=r=>{const g=(r.gr||[])[0];if(g&&g.gid!=null)return g.gid;const q=(r.req||[])[0];return q?q.gid:gsAg()};
@@ -54,7 +54,7 @@ let XM_IN=0,XM_GEN=0;
 const xmMonth=d=>{const t=dayDate(d);return t.getFullYear()*12+t.getMonth()};
 function xmGenerate(){const X=xeS();if(!X)return;X.mq=X.mq||{};const mo=xmMonth(S.day),t=dayDate(S.day),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),left=dim-t.getDate()+1;
  for(const k in X.mq)if(+k.split('|')[1]<mo-2)delete X.mq[k];
- S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct)).forEach(g=>{const key=g.id+'|'+mo,Q=X.mq[key]=X.mq[key]||{q:Math.random()<.5?1:2,n:0};if(Q.n>=Q.q)return;
+ S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay)).forEach(g=>{const key=g.id+'|'+mo,Q=X.mq[key]=X.mq[key]||{q:Math.random()<.5?1:2,n:0};if(Q.n>=Q.q)return;
   if(Math.random()>=(Q.q-Q.n)/left)return;const ch=Math.random()<.4?'direct':'board',good=Object.values(X.orgs||{}).filter(o=>o.sat>=62&&o.cat=='music'),org=ch=='direct'&&good.length&&Math.random()<.6?xePick(good):null;
   XM_GEN=1;let r=null;try{r=xeMake(ch,{gid:g.id,cat:'music',...(org&&org.cat=='music'?{org}:{})})}finally{XM_GEN=0}
   if(r){Q.n++;if(ch=='direct')xeNote(`📨 Festival / live offer for <b>${esc(g.name)}</b> from <b>${esc(r.orgNm)}</b>: ${esc(r.name)} · ${yen(r.pay)}.`,r.id)}})}
@@ -94,7 +94,7 @@ function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>
 
 // Without a Media Senbatsu every member of the group can be sent (the work is spread: fewest recent jobs first, then popularity with some chance)
 {const f=xmBase;xmBase=function(gid){let media=null;try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(x&&x.media&&x.media.length)media=x.media.slice()})}catch(e){}
- if(media)return f.apply(this,arguments);try{return gsMem(gid).filter(m=>isAct(m)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}catch(e){return f.apply(this,arguments)}}}
+ if(media)return f.apply(this,arguments);try{return gsMem(gid).filter(m=>isPlay(m)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}catch(e){return f.apply(this,arguments)}}}
 // ---- who goes (final rule) -------------------------------------------------------------------------------------------------------------
 //  · Performance events (festivals / live events with songs): the Media Senbatsu; without one, any member of the group
 //    (fewest recent jobs first, then popularity with some chance).
@@ -104,24 +104,24 @@ function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>
 function xmFit(r,m){const CR=(typeof XE_EVAL!='undefined'&&XE_EVAL[r.cat])||[];if(!CR.length)return 50;const c={song:50,coord:50,eff:1,brand:x=>((x.aff||{})[r.brand])??50};let s=0,w=0;
  CR.forEach(([n,f,k])=>{let v=50;try{v=+f(m,c);if(!Number.isFinite(v))v=50}catch(e){}s+=Math.max(0,Math.min(100,v))*k;w+=k});return w?s/w:50}
 {const f=xmIds;xmIds=function(gid,n,day,except){const r=except?xeGet(except):null;if(!r)return f.apply(this,arguments);
- const ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)},out=[];
+ const ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)},out=[];
  if((r.acts||[]).includes('live')){for(const id of xmSpread(xmBase(gid),day,except)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}}
  else{const C=xmLoad(day,except),pool=gsMem(gid).filter(m=>ok(m.id)).map(m=>({id:m.id,w:Math.pow(Math.max(5,xmFit(r,m)),2.2)/(1+(C[m.id]||0)*.5)}));
   while(out.length<n&&pool.length){const T=pool.reduce((a,z)=>a+z.w,0);let x=Math.random()*T,k=0;for(;k<pool.length-1;k++){x-=pool[k].w;if(x<=0)break}out.push(pool[k].id);pool.splice(k,1)}}
  if(out.length<n)for(const id of xmRankList(gid)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}return out}}
 // offers keep their lineup once drawn (no daily re-draw), unless a member became unavailable
-{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&!size){const ids=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(ids.length&&ids.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)}))return true}}catch(e){}return f.apply(this,arguments)}}
+{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&!size){const ids=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(ids.length&&ids.every(id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)}))return true}}catch(e){}return f.apply(this,arguments)}}
 // ---- performance events: the whole Media Senbatsu, or else the latest single's Title Track Senbatsu; only the members who
 //      cannot come are replaced (General Election rank, then fanbase), and a replacement takes the position of the member
 //      she replaces (Center included) ----------------------------------------------------------------------------------------------
 function xmTT(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(!x)return;if(x.media&&x.media.length){L=x.media.slice();return}const mn=S.songs[x.mainId];
   if(mn&&mn.fm&&mn.fm.sl){try{L=slotOrder(mn.fm).map(k=>mn.fm.sl[k].m).filter(v=>v!=null)}catch(e){}}if(!L.length)L=((x.tt&&x.tt.members)||(mn&&mn.slots)||[]).filter(v=>v!=null)})}catch(e){}return L}
 {const f=xmIds;xmIds=function(gid,n,day,except){const r=except?xeGet(except):null;if(!r||!(r.acts||[]).includes('live'))return f.apply(this,arguments);
- const ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,day,except)},B=xmTT(gid);if(!B.length)return f.apply(this,arguments);
+ const ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,day,except)},B=xmTT(gid);if(!B.length)return f.apply(this,arguments);
  const out=[],subs={},rank=xmRankList(gid).filter(id=>!B.includes(id));B.forEach(id=>{if(ok(id)){out.push(id);return}const rep=rank.find(x=>!out.includes(x)&&ok(x));if(rep!=null){out.push(rep);subs[rep]=id}});
  r.subs=subs;return out}}
 {const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&(r.acts||[]).includes('live')&&!(typeof bkOpen=='function'&&bkOpen(r))){const B=xmTT(xmGid(r));if(B.length)size=B.length;
-  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
+  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
   if(r.draft&&r.draft.songs)r.draft.songs=[]}}catch(e){}return f.call(this,r,size)}}
 // positions: a replacement stands where the member she replaces stood
 let XM_SUBS=null;

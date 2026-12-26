@@ -123,9 +123,9 @@ const DTO_ST={plan:['Planning','วางแผน'],book:['Booking','กำล�
 function dtoStatus(T){if(T.rec)return T.rec.st;const L=dtoAct(T);if(T.cx||(!L.length&&T.stops.length&&dtoStops(T).length))return'cancel';if(!L.length)return'plan';const dn=L.filter(c=>c.status=='done').length;if(dn==L.length)return'done';if(dn||L.some(c=>c.status=='live'))return'live';if(L.every(c=>c.status!='plan'))return L[0].start-S.day<=30||L.some(c=>c.status=='sales')?'up':'conf';return L.some(c=>c.status!='plan')||L.every(c=>c.vid)?'book':'plan'}
 
 // ---- create and edit -------------------------------------------------------------------------------------------------------------
-const dtoGroups=()=>S.groups.filter(g=>!g.dis&&!g.ext&&g.type!='unit'&&g.type!='solo'&&S.members.some(m=>gsGid(m)==g.id&&isAct(m)));
+const dtoGroups=()=>S.groups.filter(g=>!g.dis&&!g.ext&&g.type!='unit'&&g.type!='solo'&&S.members.some(m=>gsGid(m)==g.id&&isPlay(m)));
 const dtoCan=m=>!!m&&m.status!='graduated'&&!wlAway(m);
-const dtoPool=gid=>S.members.filter(m=>gsGid(m)==gid&&isAct(m)&&dtoCan(m));
+const dtoPool=gid=>S.members.filter(m=>gsGid(m)==gid&&isPlay(m)&&dtoCan(m));
 const dtoTrainees=gid=>S.members.filter(m=>gsGid(m)==gid&&m.status=='trainee'&&dtoCan(m));
 function dtoCreate(o){const g=grp(+o.gid),nm=dtoTxt(o.name);if(!g||!dtoGroups().includes(g))return toast(CV_T('Choose an active group with members.','เลือกวงที่ยังทำกิจกรรมและมีเมมเบอร์'),'err'),null;if(!nm)return toast(CV_T('Enter the tour name.','กรอกชื่อทัวร์'),'err'),null;
  if(!(o.start>=S.day+CC_LEAD))return toast(CV_T(`The tour can start on ${jd(S.day+CC_LEAD)} at the earliest.`,`ทัวร์เริ่มได้เร็วที่สุดวันที่ ${jd(S.day+CC_LEAD)}`),'err'),null;if(!(o.end>=o.start))return toast(CV_T('The end date must be after the start date.','วันจบต้องอยู่หลังวันเริ่ม'),'err'),null;

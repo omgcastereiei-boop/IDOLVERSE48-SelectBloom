@@ -88,11 +88,11 @@ function bkHeat(gid){let h=0;try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-
 const bkGScore=gid=>xeGRep(gid)+bkHeat(gid);
 // ---- Push Members ------------------------------------------------------------------------------------------------------------------
 const bkPushed=id=>{const B=bkS();return!!B&&B.push.includes(id)};
-function bkPushList(){const B=bkS();if(!B)return[];const L=B.push.filter(id=>{const m=get(id);return m&&isAct(m)});return L}
+function bkPushList(){const B=bkS();if(!B)return[];const L=B.push.filter(id=>{const m=get(id);return m&&isPlay(m)});return L}
 // attention is shared: up to 3 members per group get the full effect
 function bkPushMul(id){if(!bkPushed(id))return 1;const g=gsGid(get(id)),n=bkPushList().filter(x=>gsGid(get(x))==g).length;return 1+.9*Math.min(1,3/n)}
 const bkPushAdd=id=>(bkPushMul(id)-1)*22;
-function bkPushTog(id){const B=bkS(),m=get(id);if(!B||!m)return;const i=B.push.indexOf(id);if(i>=0)B.push.splice(i,1);else{if(!isAct(m))return toast(CV_T('This member is not active.','เมมเบอร์คนนี้ไม่ได้ทำงานอยู่'),'err');B.push.push(id)}render()}
+function bkPushTog(id){const B=bkS(),m=get(id);if(!B||!m)return;const i=B.push.indexOf(id);if(i>=0)B.push.splice(i,1);else{if(!isPlay(m))return toast(CV_T('This member is not active.','เมมเบอร์คนนี้ไม่ได้ทำงานอยู่'),'err');B.push.push(id)}render()}
 // ---- fit and selection ------------------------------------------------------------------------------------------------------------------
 function bkFit(r,m){const J=bkJ(r),CR=J?J.crit:XE_EVAL[r.cat]||[];if(!CR.length)return 50;const c={song:50,coord:50,eff:()=>1,brand:x=>+((x.aff||{})[r.brand]??50)};if(J)c.brand=r.brand;let s=0,w=0;CR.forEach(([,f,k])=>{let v=50;try{v=+f(m,c);if(!Number.isFinite(v))v=50}catch(e){}s+=cl(v)*k;w+=k});return w?s/w:50}
 const bkNew=m=>{const d=m.joined;return Number.isFinite(+d)&&S.day-d<240};
@@ -101,7 +101,7 @@ function bkConflict(mid,r){if(!r||!r.ind||!r.con)return null;const B=bkS();retur
 function bkWeight(r,m,C){const J=bkJ(r),pw=J?J.pw:.2,B=bkS(),n=(B.cnt[m.id]||{}).n||0,same=C.same&&C.same[m.id]||0;let w=Math.pow(Math.max(8,bkFit(r,m)),2.4);
  w*=(1-pw)+pw*Math.max(.15,bkStar(m)/45);w/=1+(C.load[m.id]||0)*.6;w/=1+same*.8;if(bkNew(m))w*=1.15;if(!n)w*=1.2;return w*bkPushMul(m.id)}
 function bkCtx(r,day){const same={};try{xeS().list.forEach(z=>{if(z.id==r.id||!['accepted','done'].includes(z.status)||Math.abs(z.day-day)>75)return;if(r.bk?z.bk==r.bk:z.type==r.type)(z.sel||[]).forEach(id=>{same[id]=(same[id]||0)+1})})}catch(e){}return{load:xmLoad(day,r.id),same}}
-const bkFree=(r,id,day)=>{const m=get(id),J=bkJ(r);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,day,r.id)&&!bkConflict(id,r)&&(r.status!='open'||r.req||!J||(+m.en||0)>=J.en*.5)};
+const bkFree=(r,id,day)=>{const m=get(id),J=bkJ(r);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,day,r.id)&&!bkConflict(id,r)&&(r.status!='open'||r.req||!J||(+m.en||0)>=J.en*.5)};
 function bkDraw(r,pool,n,day){const C=bkCtx(r,day),P=pool.filter(m=>bkFree(r,m.id,day)).map(m=>({m,w:bkWeight(r,m,C)})),out=[];
  // a booking for several people keeps about a third of its places for members with little booking work so far
  const cnt=id=>((bkS().cnt[id]||{}).n||0)+(C.load[id]||0),keep=n>=4?Math.floor(n/3):0;const take=(L)=>{const T=L.reduce((a,z)=>a+z.w,0);let x=Math.random()*T,k=0;for(;k<L.length-1;k++){x-=L[k].w;if(x<=0)break}return L[k]};
@@ -123,7 +123,7 @@ function bkCond(r){const J=bkJ(r),C=xeCond(r).filter(c=>!/chooses the members|na
 const bkPickW=(L,w)=>{const W=L.map(w),T=W.reduce((a,b)=>a+b,0);if(!(T>0))return null;let x=Math.random()*T;for(let i=0;i<L.length;i++){x-=W[i];if(x<=0)return L[i]}return L[L.length-1]};
 function bkJobW(J,stage,L){let w=J.f;const d=J.lv[0]-stage;w*=d<=0?1:d==1?.3:.04;if(stage>J.lv[1]+1)w*=.35;const same=L.filter(r=>r.bk==J.k);if(same.some(r=>r.status=='open'))w*=.12;w/=1+same.filter(r=>S.day-r.made<30).length*.5;
  const done=same.filter(r=>r.res);if(done.length)w*=.7+avg(done.slice(-4).map(r=>r.res.overall))/130;return w}
-function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length||!S.groups.length)return null;const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct));if(!G.length)return null;const live=!!o.live;
+function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length||!S.groups.length)return null;const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay));if(!G.length)return null;const live=!!o.live;
  const g0=o.gid!=null?grp(o.gid):bkPickW(G,g=>12+bkGScore(g.id));if(!g0)return null;if((live||(o.bk&&BKJ[o.bk].live))&&!gsWith(g0.id,()=>Object.keys(S.songs||{}).length))return null; // no songs yet: nothing to perform
  const gs=bkGScore(g0.id),st=bkStage(gs);
  // interest: better known groups are asked more often, nobody is asked every time
@@ -134,7 +134,7 @@ function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length
  const sc=o.sc||(solo?'solo':J.sc[0]+J.sc[1]<=0?'solo':Math.random()<J.sc[0]/(J.sc[0]+J.sc[1])?'group':'sel');
  const os=xePick(J.org).split('|'),org=o.org||xeOrg(J.cat,os[0]),ind=J.con?(os[0]==org.nm?os[1]:'')||(['cosmetics','drinks','snacks','fashion'][org.nm.length%4]):null;
  const r={id:'xe'+(++X.seq),ch,bk:J.k,sc,cat:J.cat,type:J.n,org:org.id,orgNm:org.nm,acts:J.acts.slice(),mode:J.live?'player':'org',made:S.day,status:'open',excl:!!o.excl,brand:xePick(J.img)};if(J.con){r.ind=ind;r.con=J.con}
- const pool=sc=='solo'?S.members.filter(m=>isAct(m)&&(o.gid==null||gsGid(m)==o.gid)):gsMem(g0.id).filter(isAct);let gid=g0.id,who=null;
+ const pool=sc=='solo'?S.members.filter(m=>isPlay(m)&&(o.gid==null||gsGid(m)==o.gid)):gsMem(g0.id).filter(isPlay);let gid=g0.id,who=null;
  for(let k=0;k<6;k++){const day=o.day!=null?o.day:S.day+xeR(ch=='direct'?12:10,ch=='direct'?40:45);r.day=day;
   if(sc=='solo'){const id=o.mid!=null?(bkFree(r,o.mid,day)?o.mid:null):bkDraw(r,pool,1,day)[0];if(id==null)continue;who=id;gid=gsGid(get(id))}
   const base=sc=='solo'?gs*.35+bkStar(get(who))*.65+6:gs,lv=Math.max(J.lv[0],Math.min(J.lv[1],bkStage(base)+(Math.random()<.22?1:Math.random()<.3?-1:0)));r.lv=o.lv!=null?o.lv:lv;
@@ -167,7 +167,7 @@ function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length
 {const f=xeCancel;xeCancel=function(r){const out=f.apply(this,arguments);try{if(r&&r.status=='cancelled'){const B=bkS();B.con=B.con.filter(c=>c.rid!=r.id)}}catch(e){}return out}}
 // booking counters: each finished job once (also the jobs of older saves), kept after old records are cleared
 function bkScan(){const B=bkS();if(!B)return;xeS().list.forEach(r=>{if(r.status!='done'||r.bc||r.ch=='mp')return;r.bc=1;const ids=((r.res&&r.res.mem)||[]).map(z=>z.id),L=ids.length?ids:(r.sel||[]);L.forEach(id=>{const c=B.cnt[id]=B.cnt[id]||{n:0,s:0};c.n++;if(L.length==1)c.s++})})}
-{const f=tick;tick=function(){const out=f.apply(this,arguments);try{const B=bkS();if(B){bkScan();for(const k in B.rec){B.rec[k]=+(B.rec[k]*.9975).toFixed(3);if(B.rec[k]<.05)delete B.rec[k]}if(B.con.length)B.con=B.con.filter(c=>c.until>S.day);B.push=B.push.filter(id=>{const m=get(id);return m&&isAct(m)})}}catch(e){console.error(e)}return out}}
+{const f=tick;tick=function(){const out=f.apply(this,arguments);try{const B=bkS();if(B){bkScan();for(const k in B.rec){B.rec[k]=+(B.rec[k]*.9975).toFixed(3);if(B.rec[k]<.05)delete B.rec[k]}if(B.con.length)B.con=B.con.filter(c=>c.until>S.day);B.push=B.push.filter(id=>{const m=get(id);return m&&isPlay(m)})}}catch(e){console.error(e)}return out}}
 
 // =====================================================================================
 //  UI
@@ -198,7 +198,7 @@ function bkPushCard(m){const on=bkPushed(m.id),c=bkCnt(m.id),n=xeS().list.filter
  ${n?`<small class="st">${CV_T(`${n} accepted job(s) ahead`,`มีงานที่รับไว้แล้ว ${n} งาน`)}</small>`:''}<button class="b s ${on?'':'p'}" onclick="bkPushTog(${m.id})">${on?CV_T('Stop promoting','เลิกดัน'):CV_T('Promote','ดันเมมเบอร์คนนี้')}</button></div>`}
 V.xepush=function(){try{bkScan()}catch(e){}const F=ui.bkpf=ui.bkpf||{q:'',g:'',s:'pop'},q=(F.q||'').toLowerCase(),on=bkPushList().map(get),G=S.groups.filter(g=>!g.dis);
  const key={pop:m=>-(+m.pop||0),few:m=>bkCnt(m.id).n*1000+(+m.pop||0),many:m=>-bkCnt(m.id).n,solo:m=>-bkCnt(m.id).s,name:null}[F.s];
- let L=S.members.filter(m=>isAct(m)&&!bkPushed(m.id)&&(!F.g||gsGid(m)==+F.g)&&(!q||m.name.toLowerCase().includes(q)));L.sort(F.s=='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>key(a)-key(b));const N=ui.bkpn||48;
+ let L=S.members.filter(m=>isPlay(m)&&!bkPushed(m.id)&&(!F.g||gsGid(m)==+F.g)&&(!q||m.name.toLowerCase().includes(q)));L.sort(F.s=='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>key(a)-key(b));const N=ui.bkpn||48;
  return`<div class="bkpush" data-notr><h2 class="ht">${CV_T('Push Members','ดันเมมเบอร์')}</h2><p class="st">${CV_T('Members you promote are considered more often for every kind of booking. The job still has to suit them, and nobody is guaranteed a place.','เมมเบอร์ที่คุณดันจะถูกพิจารณาบ่อยขึ้นในงานจ้างทุกแบบ แต่ยังต้องเหมาะกับงาน และไม่ได้การันตีว่าจะได้งานเสมอ')}</p>
  <div class="c"><h3>${CV_T('Currently promoted','เมมเบอร์ที่กำลังดัน')} (${on.length})</h3>${G.filter(g=>on.filter(m=>gsGid(m)==g.id).length>3).map(g=>`<p class="st thwarn">${esc(CV_T(`${g.name}: more than 3 promoted members share the attention, so each one gets a smaller boost.`,`${g.name}: ดันเกิน 3 คน แรงดันจะถูกแบ่งกัน แต่ละคนจึงได้ผลน้อยลง`))}</p>`).join('')}${on.length?`<div class="bkpg">${on.map(bkPushCard).join('')}</div>`:`<p class="st">${CV_T('Nobody yet. Choose members below.','ยังไม่มี เลือกเมมเบอร์จากรายการด้านล่างได้เลย')}</p>`}</div>
  <div class="c"><h3>${CV_T('Members','เมมเบอร์')}</h3><div class="row bkpfl"><input placeholder="${CV_T('Search name','ค้นหาชื่อ')}" value="${esc(F.q)}" onchange="ui.bkpf.q=this.value;render()"><select onchange="ui.bkpf.g=this.value;render()"><option value="">${CV_T('All groups','ทุกวง')}</option>${G.map(g=>`<option value="${g.id}" ${F.g==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>

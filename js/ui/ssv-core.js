@@ -57,7 +57,7 @@ function ssvGo(c,to){const i=ssvIx(c);if(SSV_ST[i+1]!==to)return false;
 // ---- create / configure ----------------------------------------------------------------------------------------------------------
 function ssvNew(th){const X=ssvS();th=SSV_TH[th]?th:'season';const T=SSV_TH[th],G=ssvGroups(),d=S.day;if(!G.length)return null;
  const c={id:'sv'+(++X.seq),no:X.seq,v:1,st:'draft',made:d,host:(G.find(g=>g.id==(gsMain()||{}).id)||G[0]).id,title:SV_T(T[2],T[3]),desc:SV_T(T[4],T[5]),theme:th,con:T[8],poster:{bg:T[6],col:T[7].slice()},
-  pos:Math.min(7,Math.max(1,S.members.filter(isAct).length)),groups:G.map(g=>g.id),elig:{tr:0,days:0,age:0,sex:''},app:{vol:1,inv:1,man:0,dec:1},
+  pos:Math.min(7,Math.max(1,S.members.filter(isPlay).length)),groups:G.map(g=>g.id),elig:{tr:1,days:0,age:0,sex:''},app:{vol:1,inv:1,man:0,dec:1},
   vote:{m:{cd:1,tk:1,merch:0,promo:1,mis:0},chg:1,disp:'full'},win:{cen:'first',all:1,n:0},fmt:'cd',rules:'',d:{ann:d,ao:d+1,ac:d+8,vo:d+11,vc:d+20,res:d+22,prod:d+24,rel:d+58},
   ap:{},hist:[],news:[],cand:[],tx:[],ts:0,sr:0,rej:[],votes:{},rk:[],ev:[],done:{},skip:{},beh:{one:0,div:0},inc:0,yen:0};
  X.list.push(c);return c}

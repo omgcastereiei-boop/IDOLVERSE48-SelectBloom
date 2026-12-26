@@ -26,7 +26,7 @@ function prS(){if(!S)return null;if(!S.pairs||typeof S.pairs!='object')S.pairs={
 const prKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const prM=id=>get(id)||(S.alumni||[]).find(m=>m.id==id)||null;
 const prNm=m=>m?(m.stage||m.name):'?';
-const prAct=m=>!!m&&S.members.includes(m)&&isAct(m);
+const prAct=m=>!!m&&S.members.includes(m)&&isPlay(m);
 const prCl=v=>Math.max(0,Math.min(100,v));
 function prGet(a,b){return prS().p[prKey(a,b)]||null}
 function prOf(id){return Object.values(prS().p).filter(p=>p.a==id||p.b==id)}

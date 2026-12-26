@@ -43,7 +43,7 @@ function dcEvents(gid){const g=grp(gid)||S.groups[0],E=[],add=e=>{if(e&&e.day!=n
  MS.filter(m=>m.dep&&m.dep.kind=='grad'&&m.dep.day!=null).forEach(m=>add({id:`grad:${m.id}`,day:m.dep.day,k:'grad',mid:m.id,maj:1}));
  return E.sort((a,b)=>a.day-b.day||(a.k=='form'?-1:b.k=='form'?1:0))}
 // popularity stories for a period: biggest rise of Kami Oshi fans, and members who keep missing out
-function dcPopStories(gid,from,to){const out=[],H=(S.fb&&S.fb.hist)||[],act=S.members.filter(m=>m.group==gid&&isAct(m));if(!act.length)return out;
+function dcPopStories(gid,from,to){const out=[],H=(S.fb&&S.fb.hist)||[],act=S.members.filter(m=>m.group==gid&&isPlay(m));if(!act.length)return out;
  try{const A=H.filter(h=>h.day>from&&h.day<=to&&h.mem);if(A.length>=2){const a=A[0].mem,b=A.at(-1).mem;const R=act.map(m=>[m,((b[m.id]||[0])[0]||0)-((a[m.id]||[0])[0]||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(R[0])out.push({id:`rise:${R[0][0].id}:${dcYear(to)}`,day:to,k:'rise',mid:R[0][0].id,gain:R[0][1],maj:0})}}catch(e){}
  const st=act.filter(m=>(m.joined??0)<to-180&&m.senRec&&(m.senRec.sel|0)==0).sort((a,b)=>(a.joined??0)-(b.joined??0))[0]||act.filter(m=>m.senRec&&(m.senRec.consNone|0)>=3).sort((a,b)=>(b.senRec.consNone|0)-(a.senRec.consNone|0))[0];
  if(st)out.push({id:`strug:${st.id}:${dcYear(to)}`,day:to,k:'struggle',mid:st.id,n:st.senRec?st.senRec.consNone|0:0,maj:0});return out}
@@ -115,7 +115,7 @@ function dcImgsFor(e){const I=[],x=e.rid?dcSingle(e.rid):null;
  else if(e.k=='ge'){const E=geGet(e.eid);if(E&&E.photos&&E.photos.length)I.push({k:'ge',eid:e.eid,ph:0});I.push({k:'room',bg:'election',ids:E?E.final.rows.filter(r=>r.rank&&r.rank<=5).sort((a,b)=>a.rank-b.rank).map(r=>r.id):[],latest:1})}
  else if(e.k=='concert')I.push({k:'cc',cid:e.cid});
  else if(e.k=='stage')I.push({k:'th',sid:e.sid});
- else if(e.k=='tour')I.push({k:'room',bg:'tour',ids:S.members.filter(m=>m.group==gsAg()&&isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,4).map(m=>m.id),latest:1});
+ else if(e.k=='tour')I.push({k:'room',bg:'tour',ids:S.members.filter(m=>m.group==gsAg()&&isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,4).map(m=>m.id),latest:1});
  else if(e.k=='grad')I.push({k:'grad',mid:e.mid});
  else if(e.k=='rise'||e.k=='struggle'||e.k=='captain'||e.k=='award')I.push({k:'room',bg:e.k=='struggle'?'rehearsal':e.k=='award'?'stage':'corridor',ids:[e.mid],pr:e.k=='struggle'?1:0,latest:e.k!='struggle'});
  else if(e.k=='special'){let z=null;try{z=srxGet(e.sx)}catch(_){}if(z&&z.rec)I.push({k:'cover',sx:e.sx})}
@@ -141,7 +141,7 @@ function dcEventScenes(e,doc){const out=[],seed=doc.seed,nar=dcNarr(e,seed),imgs
  if(e.k=='grad'){const P=(typeof dcClosest=='function')?dcClosest(e.mid):null;if(P)addIv('grad',P);addIv('gradSelf',e.mid)}
  if(e.k=='rise')addIv('rise',e.mid);if(e.k=='struggle')addIv('struggle',e.mid);if(e.k=='captain')addIv('captain',e.mid);
  return out}
-function dcClosest(mid){try{const P=Object.values(prS().p||{}).filter(p=>(p.a==mid||p.b==mid)).sort((a,b)=>(b.pop||0)-(a.pop||0))[0];if(P){const o=P.a==mid?P.b:P.a;if(get(o))return o}}catch(e){}const m=dcMem(mid);const L=S.members.filter(x=>x.id!=mid&&x.group==(m&&m.group)&&isAct(x)&&x.gen==(m&&m.gen));return L[0]?L[0].id:null}
+function dcClosest(mid){try{const P=Object.values(prS().p||{}).filter(p=>(p.a==mid||p.b==mid)).sort((a,b)=>(b.pop||0)-(a.pop||0))[0];if(P){const o=P.a==mid?P.b:P.a;if(get(o))return o}}catch(e){}const m=dcMem(mid);const L=S.members.filter(x=>x.id!=mid&&x.group==(m&&m.group)&&isPlay(x)&&x.gen==(m&&m.gen));return L[0]?L[0].id:null}
 // ---- 5. titles ------------------------------------------------------------------------------------------------------------------------
 const DC_TITLES={group1:[['THE DREAM WE BUILT','ความฝันที่เราสร้าง'],['WHERE IT ALL BEGAN','จุดเริ่มต้นของทุกสิ่ง'],['THE ROAD WE WALKED','เส้นทางที่เราเดินมา'],['FIRST LIGHT','แสงแรก']],group:[['OUR GREATEST ERA','ยุคที่ยิ่งใหญ่ที่สุดของเรา'],['THE ROAD CONTINUES','เส้นทางยังดำเนินต่อไป'],['A NEW GENERATION','คนรุ่นใหม่'],['BEYOND THE SPOTLIGHT','เหนือแสงสปอตไลต์'],['THE SOUND OF US','เสียงของพวกเรา'],['STILL BLOOMING','ยังคงเบ่งบาน'],['THE YEARS BETWEEN','ระหว่างปีเหล่านั้น'],['NO TURNING BACK','ไม่มีทางหวนกลับ']],ge:[['BEYOND THE CROWN','เหนือมงกุฎ'],['THE NIGHT OF NAMES','ค่ำคืนแห่งรายชื่อ'],['EVERY SINGLE VOTE','ทุกคะแนนเสียง'],['THE RACE TO THE TOP','การแข่งขันสู่จุดสูงสุด']],grad:[['THE LAST CHAPTER','บทสุดท้าย'],['UNTIL WE MEET AGAIN','จนกว่าจะพบกันใหม่'],['FAREWELL, SPOTLIGHT','ลาก่อนแสงไฟ']],mem:[['HER OWN LIGHT','แสงของเธอเอง'],['THE GIRL WHO KEPT GOING','เด็กสาวที่ไม่ยอมหยุด'],['A STAR IN THE MAKING','ดาวที่กำลังก่อตัว'],['ONE STEP AT A TIME','ทีละก้าว']]};
 function dcTitle(cat,first,theme,seed,name){const D=dcS(),pool=cat=='group'?(first?DC_TITLES.group1:DC_TITLES.group):DC_TITLES[cat];let L=pool.slice();if(theme)L=[theme,...L];
@@ -165,7 +165,7 @@ function dcBuildGroup(){const D=dcS(),gid=gsAg(),ck=`${gid}|group`,from=D.cov[ck
   if(L.length>=4)sc.push({t:'tl',bg:'card_tl',pts:L.filter(e=>e.maj).slice(0,7).map(e=>({day:e.day,en:dcShort(e,1),th:dcShort(e,0)}))});
   L.forEach(e=>{sc.push(...dcEventScenes(e,doc));D.used.ev[e.id]=1})});
  // today: two members from different generations / popularity levels
- const now=S.members.filter(m=>m.group==gid&&isAct(m));if(now.length){const ids=dcSpread(now.map(m=>m.id),3);const gens=[...new Set(now.map(m=>m.gen))].sort((a,b)=>b-a);const young=now.filter(m=>m.gen==gens[0]).sort((a,b)=>b.pop-a.pop)[0];
+ const now=S.members.filter(m=>m.group==gid&&isPlay(m));if(now.length){const ids=dcSpread(now.map(m=>m.id),3);const gens=[...new Set(now.map(m=>m.gen))].sort((a,b)=>b-a);const young=now.filter(m=>m.gen==gens[0]).sort((a,b)=>b.pop-a.pop)[0];
   sc.push({t:'card',bg:'card_era',n:doc.list.length+1,title:{en:'Today',th:'วันนี้'},sub:{en:jd(S.day),th:jd(S.day)}});doc.list.push({ch:doc.list.length+1,title:{en:'Today',th:'วันนี้'},at:sc.length-1});
   [ids[0],young&&young.id!=ids[0]?young.id:ids[2]].filter(Boolean).forEach(id=>{const iv=dcIv('now',id,{id:'now:'+doc.id},doc.seed);if(iv)sc.push({t:'iv',bg:DC_IVBG[dcHash(id)%5],...iv})})}
  sc.push({t:'credits'});D.cov[ck]=S.day;return{doc}}
@@ -243,7 +243,7 @@ function dcImgUrl(spec,doc){if(!spec)return'';const k=spec.k;
 function dcFigUrl(mid,doc){return dcUrl(`fg:${mid}:${doc.ivRid}`,()=>{const m=dcMem(mid);if(!m)return'';return`<svg viewBox="0 -8 100 130" xmlns="http://www.w3.org/2000/svg">${dcFig(m,{cd:dcCzCur(doc,mid),pose:0,ex:2})}</svg>`})}
 // ---- 8. posters ---------------------------------------------------------------------------------------------------------------------------
 function dcPosterMembers(d){const gid=d.gid;if(d.cat=='mem'||d.cat=='grad')return[d.mid];if(d.cat=='ge'){const E=geGet((d.eids||[]).at(-1));return E?E.final.rows.filter(r=>r.rank).sort((a,b)=>a.rank-b.rank).slice(0,5).map(r=>r.id):[]}
- const L=S.members.filter(m=>(m.group==gid)&&isAct(m)).sort((a,b)=>b.pop-a.pop);const gens=[...new Set(L.map(m=>m.gen))];const pick=[];gens.forEach(g=>{const x=L.find(m=>m.gen==g&&!pick.includes(m));if(x)pick.push(x)});L.forEach(m=>{if(pick.length<7&&!pick.includes(m))pick.push(m)});return pick.slice(0,7).map(m=>m.id)}
+ const L=S.members.filter(m=>(m.group==gid)&&isPlay(m)).sort((a,b)=>b.pop-a.pop);const gens=[...new Set(L.map(m=>m.gen))];const pick=[];gens.forEach(g=>{const x=L.find(m=>m.gen==g&&!pick.includes(m));if(x)pick.push(x)});L.forEach(m=>{if(pick.length<7&&!pick.includes(m))pick.push(m)});return pick.slice(0,7).map(m=>m.id)}
 function dcPosterSvg(d){const W=600,H=880,ids=dcPosterMembers(d),L=ids.map(dcMem).filter(Boolean),lay=d.cat=='group'?dcHash(d.id)%3:0;
  const bgk={group:['stage','auditorium','history'][lay],ge:'election',grad:'graduation',mem:['iv_key','theater','bw'][dcHash(d.id)%3]}[d.cat],bg=DOCBG.svg(bgk,d.seed).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  let figs='';if(d.cat=='group'){const n=L.length;L.forEach((m,i)=>{const s=n>5?2.1:2.5,cx=W/2+(i-(n-1)/2)*(W/Math.max(n,1))*.95,y=H-200*s-150+(Math.abs(i-(n-1)/2)*16);figs+=`<g transform="translate(${(cx-50*s).toFixed(0)} ${y.toFixed(0)}) scale(${s})">${dcFig(m,{cd:dcCzCur(d,m.id),pose:0})}</g>`})}
@@ -260,7 +260,7 @@ function dcPosterUrl(d){return d?dcUrl('po:'+d.id,()=>dcPosterSvg(d)):''}
 const dcCatN=c=>({group:DC_T('Group Documentary','สารคดีวง'),mem:DC_T('Member Documentary','สารคดีเมมเบอร์'),ge:DC_T('Election Documentary','สารคดีการเลือกตั้ง'),grad:DC_T('Graduation Documentary','สารคดีจบการศึกษา')})[c];
 const dcDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 V.doc=function(){const D=dcS();if(!D)return'';const gid=gsAg(),L=D.list.filter(d=>d.gid==gid).slice().reverse(),N=ui.docNew;
- const mem=S.members.filter(m=>m.group==gid&&(isAct(m)||m.status=='trainee')).sort((a,b)=>b.pop-a.pop),grads=[...S.members.filter(m=>m.group==gid&&m.grad),...(S.alumni||[]).filter(m=>m.group==gid&&m.dep&&m.dep.kind=='grad')].filter(m=>!D.used.ev['graddoc:'+m.id]);
+ const mem=S.members.filter(m=>m.group==gid&&isPlay(m)).sort((a,b)=>b.pop-a.pop),grads=[...S.members.filter(m=>m.group==gid&&m.grad),...(S.alumni||[]).filter(m=>m.group==gid&&m.dep&&m.dep.kind=='grad')].filter(m=>!D.used.ev['graddoc:'+m.id]);
  const ck=D.cov[`${gid}|group`];
  const pick=N=='mem'?`<div class="dcpick"><b>${DC_T('Choose a member','เลือกเมมเบอร์')}</b><div class="dcmg">${mem.map(m=>`<button class="dcmb" onclick="dcCreate('mem',${m.id})">${ptc(m,44)}<span>${esc(m.name)}</span></button>`).join('')}</div></div>`:N=='grad'?`<div class="dcpick"><b>${DC_T('Choose a graduating / graduated member','เลือกเมมเบอร์ที่จบการศึกษา')}</b><div class="dcmg">${grads.map(m=>`<button class="dcmb" onclick="dcCreate('grad',${m.id})">${ptc(m,44)}<span>${esc(m.name)}</span></button>`).join('')||`<p class="st">${DC_T('No graduation to tell yet.','ยังไม่มีเรื่องการจบการศึกษา')}</p>`}</div></div>`:'';
  return`<div class="dcwrap"><div class="dchero"><span class="dckick">DOCUMENTARY · ドキュメンタリー</span><h2>${DC_T('Documentaries','สารคดี')}</h2><p>${DC_T('Films made from your group\'s real history. Each new Group Documentary continues where the last one ended.','ภาพยนตร์สารคดีที่สร้างจากประวัติศาสตร์จริงของวง สารคดีวงเรื่องใหม่จะเล่าต่อจากเรื่องล่าสุดเสมอ')}</p>
@@ -296,6 +296,6 @@ try{Object.assign(I18N_TH,{'Documentaries':'สารคดี','Screening Room 
 // film grain for the player, drawn once
 (function(){try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=22}x.putImageData(im,0,0);document.documentElement.style.setProperty('--dcgrain',`url(${c.toDataURL()})`)}catch(e){}})();
 // Practice Room: today's rehearsal, members in their practice wear (cz-practice.js)
-{const f=V.training;V.training=function(){let h=f.apply(this,arguments);try{if(!S||!S.members.length)return h;const L=S.members.filter(m=>m.group==gsAg()&&(isAct(m)||m.status=='trainee')&&!(m.wel&&m.wel.leave));if(!L.length)return h;
+{const f=V.training;V.training=function(){let h=f.apply(this,arguments);try{if(!S||!S.members.length)return h;const L=S.members.filter(m=>m.group==gsAg()&&isPlay(m)&&!(m.wel&&m.wel.leave));if(!L.length)return h;
  const k=S.day%Math.max(1,L.length),ids=[...L.slice(k),...L.slice(0,k)].slice(0,5).map(m=>m.id),u=dcUrl('pr:'+S.day+':'+ids.join(','),()=>dcRoomSvg({bg:'rehearsal',ids,pr:1},null));
  const pic=`<div class="c prroom"><img src="${u}" alt="" decoding="async"><span>${DC_T('Today in the practice room','วันนี้ในห้องซ้อม')} · ${ids.map(dcFirst).join(', ')}</span></div>`;const i=h.indexOf('<div class="c');return i>=0?h.slice(0,i)+pic+h.slice(i):pic+h}catch(e){console.error(e);return h}}}

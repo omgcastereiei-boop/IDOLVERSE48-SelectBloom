@@ -7795,7 +7795,7 @@ function apEd(k){const t=ui.as||'street',w=apCur(k,t),ok=apOk(k,w),tot=apTot(k,w
 const PAL=['#ff8fbf','#b9a6f0','#8fd0ff','#ffd27a','#8fe3b5','#ff9f7a','#c7a6ff','#7ad6e8'];
 const STATS=[['fans','Fanbase'],['buzz','Buzz'],['pop','Popularity Index'],['sing','Vocal'],['dance','Dance'],['cha','Performance'],['variety','Variety'],['aff.cute','Cute'],['aff.mature','Sexy / Mature'],['aff.cool','Cool'],['aff.pretty','Pretty / Elegant'],['aff.dark','Dark'],['aff.energetic','Energetic'],['pot','Potential'],['en','Stamina'],['loy','Loyalty'],['pas','Passion'],['mor','Morale']];
 const sv=(m,k)=>k.startsWith('aff.')?m.aff[k.slice(4)]:(k=='fans'||k=='kami'||k=='oshi'||k=='ko')&&typeof fdSupFresh=='function'?fdSupFresh(m,k):m[k],svs=(m,k)=>['fans','kami','oshi','ko'].includes(k)?(+sv(m,k)||0).toLocaleString():['sing','dance','variety','cha'].includes(k)&&typeof skShow=='function'?skShow(m,k):sv(m,k),gensOf=L=>[...new Set(L.map(m=>m.gen||1))].sort((a,b)=>a-b);
-const TL=()=>(S.set&&S.set.tr)||'Trainee',TLm=m=>m&&m.reg&&(m.status||'active')=='active'&&!m.tid?'Regular Member':TL(),isAct=m=>(m.status||'active')=='active',grp=id=>S?S.groups.find(g=>g.id==id):null,teamOf=m=>{if(!m)return null;const g=grp(m.group);return g&&m.tid?(g.teams||[]).find(t=>t.id==m.tid)||null:null},bgOf=m=>{if(!m)return CFG.trBg;const t=teamOf(m);if(t&&(m.status||'active')=='active')return t.color;if(m.status=='trainee'||!t)return CFG.trBg;const g=grp(m.group);return g?g.color:CFG.trBg},ptc=(m,s)=>pt({...m,bgc:bgOf(m)},s),teamCos=m=>{const t=teamOf(m);return t&&t.cos!=null?t.cos:null};
+const TL=()=>(S.set&&S.set.tr)||'Trainee',TLm=m=>m&&m.reg&&(m.status||'active')=='active'&&!m.tid?'Regular Member':TL(),isAct=m=>(m.status||'active')=='active',/* can take part in activities: active members and Trainees */isPlay=m=>!!m&&(isAct(m)||m.status=='trainee'),grp=id=>S?S.groups.find(g=>g.id==id):null,teamOf=m=>{if(!m)return null;const g=grp(m.group);return g&&m.tid?(g.teams||[]).find(t=>t.id==m.tid)||null:null},bgOf=m=>{if(!m)return CFG.trBg;const t=teamOf(m);if(t&&(m.status||'active')=='active')return t.color;if(m.status=='trainee'||!t)return CFG.trBg;const g=grp(m.group);return g?g.color:CFG.trBg},ptc=(m,s)=>pt({...m,bgc:bgOf(m)},s),teamCos=m=>{const t=teamOf(m);return t&&t.cos!=null?t.cos:null};
 const tint=(h,k)=>{if(!/^#[0-9a-f]{6}$/i.test(h||''))return'#eee';const n=parseInt(h.slice(1),16);return'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*k))+')'};
 function apEff(m){const a=ap(m);if(m._x)return a;const c=m.cosOv!=null?(m.cosOv>=0?m.cosOv:null):teamCos(m);if(c==null||!COS[c])return a;return{...a,of:COS[c][1],oh:COS[c][2]}}
 function fmMigrate(o){o.rep=o.rep||{};o.tm=o.tm||null;if(o.tm=='Trainees')o.tm=null;const ids=[...new Set((o.slots||[]).filter(x=>x&&get(x)))];
@@ -10166,13 +10166,15 @@ const WLA={
  talk:{n:'Producer Talk',cd:14,d:'Free · a one-on-one talk: stress −10, Passion +2, mood lifts (every 14 days)'},
  bond:{n:'Team Bonding',c:100000,cd:30,d:'¥100,000 · an outing for her whole team: stress −15, Loyalty +2 for every member (every 30 days)'}
 };
-function wlCdLeft(m,k){const w=wlOf(m),a=WLA[k];if(k=='bond'){const t=teamOf(m);const last=t&&S.wlBond&&S.wlBond[t.id];return last!=null?Math.max(0,last+a.cd-S.day):0}return a.cd&&w.cd[k]!=null?Math.max(0,w.cd[k]+a.cd-S.day):0}
-function wlCan(m,k){const w=wlOf(m),a=WLA[k];if(w.leave&&!a.leave&&k!='check')return'Not available during leave.';if(k=='rest'&&w.rest==S.day)return'Already rested today.';if(k=='rday'&&w.off==S.day)return'Already off today.';if(k=='bond'&&!(isAct(m)&&teamOf(m)))return'Only for members in a team.';const c=wlCdLeft(m,k);if(c)return`Available again in ${c} day${c>1?'s':''}.`;return''}
+// Team Bonding: her team, or all Trainees of her group
+function wlBondT(m){if(!m)return null;if(m.status=='trainee')return{id:'tr'+m.group,name:`${(grp(m.group)||{}).name||''} ${TL()}s`.trim(),tr:1};return isAct(m)?teamOf(m):null}
+function wlCdLeft(m,k){const w=wlOf(m),a=WLA[k];if(k=='bond'){const t=wlBondT(m);const last=t&&S.wlBond&&S.wlBond[t.id];return last!=null?Math.max(0,last+a.cd-S.day):0}return a.cd&&w.cd[k]!=null?Math.max(0,w.cd[k]+a.cd-S.day):0}
+function wlCan(m,k){const w=wlOf(m),a=WLA[k];if(w.leave&&!a.leave&&k!='check')return'Not available during leave.';if(k=='rest'&&w.rest==S.day)return'Already rested today.';if(k=='rday'&&w.off==S.day)return'Already off today.';if(k=='bond'&&!wlBondT(m))return'Only for members in a team.';const c=wlCdLeft(m,k);if(c)return`Available again in ${c} day${c>1?'s':''}.`;return''}
 function wlDo(id,k){const m=get(id),a=WLA[k];if(!m||!a)return toast('Recovery is handled by Automatic Member Care (Members › Automatic Member Care).','err');const no=wlCan(m,k);if(no)return toast(no,'err');const w=wlOf(m);if(a.c&&!spend(a.c,`${a.n}: ${m.name}`))return;
  if(a.cd&&k!='bond')w.cd[k]=S.day;
  if(k=='check'){wlAdj(m,{str:-2});w.cd.check=S.day;wlLog(m,{t:'care',txt:`Medical Checkup: Physical ${WL.lv(w.ph)}, Mental ${WL.lv(w.mh)}.`});ui.mod={t:'html',h:wlReport(m)};render();return}
  else if(k=='talk'){wlAdj(m,{str:-10});m.pas=cl(m.pas+2);if(WL.mood[w.mood][1]!='pos')wlMood(m,w.mh>=40?'Motivated':'Neutral',5);wlLog(m,{t:'care',txt:'A one-on-one talk with the producer.'});toast(`${m.name} feels heard after your talk.`)}
- else if(k=='bond'){const t=teamOf(m),L=S.members.filter(x=>x.tid==t.id&&!wlAway(x));S.wlBond=S.wlBond||{};S.wlBond[t.id]=S.day;L.forEach(x=>{wlAdj(x,{str:-15});x.loy=cl(x.loy+2);if(WL.mood[wlOf(x).mood][1]!='neg')wlMood(x,'Happy',5);wlLog(x,{t:'bond',txt:`Team bonding outing with ${t.name}.`})});toast(`${t.name} enjoyed a team bonding outing (${L.length} members).`)}
+ else if(k=='bond'){const t=wlBondT(m),L=S.members.filter(x=>(t.tr?x.status=='trainee'&&x.group==m.group:x.tid==t.id)&&!wlAway(x));S.wlBond=S.wlBond||{};S.wlBond[t.id]=S.day;L.forEach(x=>{wlAdj(x,{str:-15});x.loy=cl(x.loy+2);if(WL.mood[wlOf(x).mood][1]!='neg')wlMood(x,'Happy',5);wlLog(x,{t:'bond',txt:`Team bonding outing with ${t.name}.`})});toast(`${t.name} enjoyed a team bonding outing (${L.length} members).`)}
  render()}
 function wlRedTog(id){const m=get(id);if(!m)return;const w=wlOf(m);w.red=!w.red;wlLog(m,{t:'care',txt:w.red?'Reduced Schedule started.':'Reduced Schedule ended.'});toast(w.red?`${m.name} is on a Reduced Schedule: faster recovery, lesson EXP ×0.8.`:`${m.name} is back on a normal schedule.`);render()}
 function wlRisk(m){const w=wlOf(m);return w.ph<40&&w.load>55?'High — injury likely if the workload stays heavy':w.ph<60||w.load>70?'Moderate — keep an eye on her schedule':'Low'}
@@ -15028,7 +15030,7 @@ function relShare(ids,kind,ctx){ids=[...new Set(ids)].filter(id=>relAct(get(id))
 {const f=doRelease;doRelease=function(){const n=S.singles.length;const r=f.apply(this,arguments);try{const x=S.singles[n];if(x){const T=[x.mainId,...(x.coup||[])];T.forEach(id=>{const o=S.songs[id];if(o)relShare((o.slots||[]).filter(Boolean),'s',`First shared song (“${o.title}”)`)});relCenter(x)}}catch(e){console.error(e)}return r}}
 // Title Track Center: competition only for members who were close contenders (popularity, front row, competitive)
 function relCenter(x){const o=S.songs[x.mainId];if(!o)return;const C=(o.centers||[]).map(get).filter(Boolean);if(!C.length)return;const fr=new Set(((o.fm&&o.fm.sl)||[]).filter(z=>z.r==0&&z.m).map(z=>z.m));
- C.forEach(c=>{S.members.filter(m=>m.id!=c.id&&gsGid(m)==gsGid(c)&&isAct(m)&&(Math.abs((m.pop||0)-(c.pop||0))<=12||fr.has(m.id))).forEach(m=>{const P=relGet(m.id,c.id,`First shared song (“${o.title}”)`);if(!P)return;const d=relDir(P,m.id),rp=relRp(m),b=P.x[d];
+ C.forEach(c=>{S.members.filter(m=>m.id!=c.id&&gsGid(m)==gsGid(c)&&isPlay(m)&&(Math.abs((m.pop||0)-(c.pop||0))<=12||fr.has(m.id))).forEach(m=>{const P=relGet(m.id,c.id,`First shared song (“${o.title}”)`);if(!P)return;const d=relDir(P,m.id),rp=relRp(m),b=P.x[d];
   const wanted=(m.pop||0)>=(c.pop||0)-6&&rp.comp>=.95;if(wanted){P.r=cl(P.r+18*rp.comp,0,100);relFeel(P,d,'jea',(rp.sens*14+rp.comp*6)*(b>=75?.8:1),rp.sens>1.1?'p':'i');relFeel(P,1-d,'pre',8,'i')}else relFeel(P,d,'adm',8+((m.gen||1)>(c.gen||1)?10:4),'i');
   P.fl.cen=(P.fl.cen||0)+1;P.lcen={d:S.day,c:c.id,t:x.title}})})}
 // ---- weekly evaluation -------------------------------------------------------------------------------------------------------
@@ -17355,7 +17357,7 @@ function plCzRename(){if(!S||S.czNm8)return;S.czNm8=1;try{const L=czLib().ds.fil
 const CV_TXT=[{T:[256,70],G:[256,458],E:[400,492],N:[96,28]},{T:[256,430],G:[256,52],E:[410,94],N:[92,486]},{T:[256,396],G:[256,452],E:[256,494],N:[256,34]},{T:[256,118],G:[256,170],E:[96,492],N:[420,32]},{T:[256,250],G:[256,470],E:[410,30],N:[100,30]}];
 function cvTextRand(d){if(!d||!d.layers)return;const L=CV_TXT[Math.floor(Math.random()*CV_TXT.length)],k={'Single Title':'T','Group Name':'G','Edition Label':'E','Release Number':'N'};d.layers.forEach(l=>{if(l.t!='x'||l.lock)return;const q=L[k[l.name]];if(q){l.x=q[0]+rnd(-8,8);l.y=q[1]+rnd(-4,4)}})}
 const cvMs=()=>(ui.cd&&ui.cd.layers||[]).filter(l=>l.t=='m'&&!l.lock);
-function cvPoolIds(){const P=cvPool();if(!P.ok)return[];const L=P.list&&P.list.length?P.list:(S.members||[]).filter(m=>isAct(m)).map(m=>m.id);return L.filter(id=>get(id))}
+function cvPoolIds(){const P=cvPool();if(!P.ok)return[];const L=P.list&&P.list.length?P.list:(S.members||[]).filter(m=>isPlay(m)).map(m=>m.id);return L.filter(id=>get(id))}
 function cvRandMem(){const M=cvMs();if(!M.length)return toast('There is no member on this cover yet.','err');const used=new Set(ui.cd.layers.filter(l=>l.t=='m').map(l=>l.mid)),free=cvPoolIds().filter(id=>!used.has(id)).sort(()=>Math.random()-.5);
  if(!free.length)return toast('Every Senbatsu member is already on the cover.','err');snap();let n=0;M.forEach(l=>{const id=free.shift();if(id==null)return;const nl=mkM(id);inh(nl,ui.cd);['x','y','s','r','fl','pose','hide'].forEach(k=>nl[k]=l[k]);nl.id=l.id;Object.assign(l,nl);n++});toast(`${n} member(s) on the cover replaced at random.`);render()}
 function cvRandPos(){const M=cvMs();if(!M.length)return toast('There is no member on this cover yet.','err');snap();const n=M.length,T=Math.floor(Math.random()*3);let P=[];
@@ -17495,17 +17497,17 @@ const XE_DIST=[[3000,0],[6000,0],[15000,1],[26000,1],[38000,1]]; // transport pe
 const xeTake=(L,ok,k)=>{const o=[];for(const x of L){if(o.length>=k)break;if(ok(x))o.push(x)}return o};
 const xeRnd=()=>Math.random(),xePick=a=>a[Math.floor(Math.random()*a.length)],xeR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 // ---- reputation (derived from fans and popularity + event history) ------------------------------------------------
-function xeCoRep(){const X=xeS(),act=(S.members||[]).filter(isAct),top=act.slice().sort((a,b)=>b.pop-a.pop).slice(0,5);return Math.round(cl(18+11*Math.log10(1+(S.fans||0)/1000)+(top.length?avg(top.map(m=>m.pop)):0)*.25+(X.rep.co||0)))}
-function xeGRep(gid){const X=xeS(),M=gsMem(gid).filter(isAct);let f=0;try{f=gsFans(gid,1)}catch(e){f=S.fans||0}return Math.round(cl(15+11*Math.log10(1+f/1000)+(M.length?avg(M.map(m=>m.pop)):0)*.25+(X.rep.g[gid]||0)))}
+function xeCoRep(){const X=xeS(),act=(S.members||[]).filter(isPlay),top=act.slice().sort((a,b)=>b.pop-a.pop).slice(0,5);return Math.round(cl(18+11*Math.log10(1+(S.fans||0)/1000)+(top.length?avg(top.map(m=>m.pop)):0)*.25+(X.rep.co||0)))}
+function xeGRep(gid){const X=xeS(),M=gsMem(gid).filter(isPlay);let f=0;try{f=gsFans(gid,1)}catch(e){f=S.fans||0}return Math.round(cl(15+11*Math.log10(1+f/1000)+(M.length?avg(M.map(m=>m.pop)):0)*.25+(X.rep.g[gid]||0)))}
 const xeRepTxt=v=>v>=80?'Top tier':v>=60?'Well known':v>=40?'Rising':v>=20?'Known locally':'Newcomer';
 // ---- organizers ------------------------------------------------------------------------------------------------------
 function xeOrg(cat,nm){const X=xeS();let o=Object.values(X.orgs).find(z=>z.nm==nm);if(!o){const id='xo'+(++X.seq);o=X.orgs[id]={id,nm,cat,type:XE_CAT[cat].n,prest:xeR(20,90),sat:50,ev:[],since:S.day}}return o}
 const xeOrgSt=o=>o.sat>=80?'Excellent':o.sat>=62?'Good':'Neutral';
 // ---- availability -------------------------------------------------------------------------------------------------------
-const xeOk=m=>!!m&&isAct(m)&&!(typeof wlAway=='function'&&wlAway(m));
+const xeOk=m=>!!m&&isPlay(m)&&!(typeof wlAway=='function'&&wlAway(m));
 function xeBusy(mid,day,except){try{return gsCommits(mid,day,day).filter(c=>c.src!='th'&&c.id!=except)}catch(e){return[]}}
 const xeFree=(mid,day,except)=>{const m=get(mid);return xeOk(m)&&!xeBusy(mid,day,except).length};
-function xeScope(rec){const ids=new Set();(rec.gr||[]).forEach(e=>{if(e.tid!=null){S.members.forEach(m=>{if(isAct(m)&&(m.tid==e.tid||(m.kn&&m.kn.tid==e.tid)))ids.add(m.id)})}else{gsMem(e.gid).filter(isAct).forEach(m=>ids.add(m.id));const g=grp(e.gid);if(g&&g.type=='main')S.groups.filter(z=>z.id!=g.id&&z.type!='main'&&!z.dis).forEach(z=>gsMem(z.id).filter(isAct).forEach(m=>ids.add(m.id)))}});return[...ids]}
+function xeScope(rec){const ids=new Set();(rec.gr||[]).forEach(e=>{if(e.tid!=null){S.members.forEach(m=>{if(isPlay(m)&&(m.tid==e.tid||(m.kn&&m.kn.tid==e.tid)))ids.add(m.id)})}else{gsMem(e.gid).filter(isPlay).forEach(m=>ids.add(m.id));const g=grp(e.gid);if(g&&g.type=='main')S.groups.filter(z=>z.id!=g.id&&z.type!='main'&&!z.dis).forEach(z=>gsMem(z.id).filter(isPlay).forEach(m=>ids.add(m.id)))}});return[...ids]}
 const xeGrTxt=e=>{const g=grp(e.gid);if(e.tid!=null){const t=g&&(g.teams||[]).find(x=>x.id==e.tid);return`${g?g.name+' ':''}${t?t.name:(e.tn||'Team')}`}return(g?g.name:e.gn||'Group')+(g&&g.type=='main'&&S.groups.length>1?' (+ sister groups)':'')};
 // ---- payment, expenses, preparation -------------------------------------------------------------------------------------
 function xePay(r){const C=XE_CAT[r.cat]||{base:500000},L=XE_LV[r.lv],o=xeS().orgs[r.org],dur=(r.et-r.st)||60;let mf;
@@ -17538,8 +17540,8 @@ function xeMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(act.length<
  for(let k=0;k<8;k++){const day=o.day!=null?o.day:S.day+xeR(ch=='direct'?12:10,ch=='direct'?40:45);r.day=day;r.prep=xePrep({...r,n:6,req:[]});if(day-S.day<=r.prep+1)continue;
   if(r.mode=='org'){const want=Math.random()<.5?1:xeR(2,5),pool=(o.mids||[]).length?o.mids.map(get).filter(Boolean):xeTake(act.map(m=>[m,m.pop+Math.random()*40]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),m=>xeFree(m.id,day),want);const n=o.mids?o.mids.length:Math.min(want,pool.length);
    const pick=o.mids?pool:pool.slice(0,Math.max(1,n));if(!pick.length||!pick.every(m=>xeFree(m.id,day)))continue;r.req=pick.map(m=>({mid:m.id,gid:gsGid(m),nm:m.name,gn:(grp(gsGid(m))||{}).name||''}));r.n=r.req.length;r.gr=[...new Set(r.req.map(q=>q.gid))].map(gid=>({gid,gn:(grp(gid)||{}).name||''}))}
-  else{const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct)),gr=[];const g0=o.gid!=null?grp(o.gid):xePick(G);if(!g0)return null;gr.push({gid:g0.id,gn:g0.name});
-   if(Math.random()<.3){const T=(g0.teams||[]).filter(t=>S.members.some(m=>isAct(m)&&m.tid==t.id));xePick([1,2]);T.sort(()=>Math.random()-.5).slice(0,xeR(1,2)).forEach(t=>gr.push({gid:g0.id,tid:t.id,tn:t.name}))}
+  else{const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay)),gr=[];const g0=o.gid!=null?grp(o.gid):xePick(G);if(!g0)return null;gr.push({gid:g0.id,gn:g0.name});
+   if(Math.random()<.3){const T=(g0.teams||[]).filter(t=>S.members.some(m=>isPlay(m)&&m.tid==t.id));xePick([1,2]);T.sort(()=>Math.random()-.5).slice(0,xeR(1,2)).forEach(t=>gr.push({gid:g0.id,tid:t.id,tn:t.name}))}
    if(Math.random()<.2&&G.length>1){const g2=xePick(G.filter(g=>g.id!=g0.id));if(g2)gr.push({gid:g2.id,gn:g2.name})}r.gr=gr;r.n=Math.max(2,Math.min(24,Math.round(3+lv*2.2+Math.random()*3)));
    const free=xeTake(xeScope(r).sort(()=>Math.random()-.5),id=>xeFree(id,day),r.n);if(free.length<Math.min(r.n,3))continue;r.n=Math.min(r.n,free.length)}
   r.prep=xePrep(r);if(day-S.day<=r.prep)continue;r.ok=1;break}
@@ -17548,7 +17550,7 @@ function xeMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(act.length<
 function xeCond(r){return['Fixed fee — no negotiation. Paid after the event.',`The company covers transport, accommodation, staff and equipment (estimated ${yen(xeExp(r).t)}).`,'Cancellation by the company without a valid reason: 30% of the fee as a contract penalty.','Cancellation by the organizer: no penalty; expenses already incurred are reimbursed.',
  r.mode=='org'?'The organizer named the members: they cannot be replaced, added or removed.':'The company chooses the members from the requested group(s).',...(r.acts.includes('live')?['Songs from the company\'s released Song Library only.']:[]),...(r.acts.includes('cm')||r.acts.includes('photo')?['Images may be used by the organizer for 12 months.']:[])]}
 // ---- daily: refresh board, direct offers, expiry ----------------------------------------------------------------------------
-function xeDaily(){const X=xeS();if(!X||!S.groups||!S.groups.length||!(S.members||[]).some(isAct))return;
+function xeDaily(){const X=xeS();if(!X||!S.groups||!S.groups.length||!(S.members||[]).some(isPlay))return;
  X.list.forEach(r=>{if(r.status=='open'&&r.dl<S.day){r.status='expired';r.end=S.day}});
  const open=X.list.filter(r=>r.status=='open'&&r.ch=='board').length,want=3+Math.floor(xeCoRep()/18);
  for(let i=0,k=0;i<3&&open+k<want;i++)if(Math.random()<.55&&xeMake('board'))k++;
@@ -20277,7 +20279,7 @@ xeCzHtml=function(r){const ids=xeM(r).slice(0,8);return`<div class="c xecz"><h3>
 // ---- fans: conversion per category (rebalanced: a good event brings more new group fans than a Theater show) ---------------------------------------------------------------------------------------------
 try{Object.keys(XE_REACH).forEach(k=>{if(!XE_REACH[k].x9){XE_REACH[k][1]*=.9;XE_REACH[k].x9=1}})}catch(e){console.error(e)}
 // ---- Media Senbatsu -------------------------------------------------------------------------------------------------------------------
-function xmMembersFor(p){try{const mn=S.songs[p.mainId];return elig(mn).filter(m=>isAct(m))}catch(e){return[]}}
+function xmMembersFor(p){try{const mn=S.songs[p.mainId];return elig(mn).filter(m=>isPlay(m))}catch(e){return[]}}
 function xmOpen(){const p=S.pj;if(!p)return;ui.xmP={sel:(p.media||[]).slice()};ui.mod={t:'html',xm:1,h:xmHtml()};render()}
 function xmHtml(){const p=S.pj,P=ui.xmP;if(!p||!P)return'';const mn=S.songs[p.mainId],TT=(mn&&mn.slots||[]).filter(Boolean),M=xmMembersFor(p).sort((a,b)=>(TT.includes(b.id)?1:0)-(TT.includes(a.id)?1:0)||b.pop-a.pop);
  return`<h2 class="ht">📣 Media Senbatsu</h2><p class="st">The members who perform at festivals and live events while this single is the latest one (other events draw members by skill). Optional — without a Media Senbatsu, every member of the group can be sent. Events take members in this order; busy members are replaced by General Election rank (or fanbase).</p>
@@ -20293,10 +20295,10 @@ function xmSave(){const p=S.pj,P=ui.xmP;if(!p||!P)return;p.media=P.sel.length?P.
 function xmBase(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(!x)return;const mn=S.songs[x.mainId];let TT=[];
   if(mn&&mn.fm&&mn.fm.sl){try{TT=slotOrder(mn.fm).map(k=>mn.fm.sl[k].m).filter(v=>v!=null)}catch(e){}}if(!TT.length)TT=((x.tt&&x.tt.members)||(mn&&mn.slots)||[]).filter(v=>v!=null);
   L=(x.media&&x.media.length)?x.media.slice().sort((a,b)=>{const ia=TT.indexOf(a),ib=TT.indexOf(b);return(ia<0?999:ia)-(ib<0?999:ib)}):TT})}catch(e){console.error(e)}return L}
-function xmRankList(gid){const M=gsMem(gid).filter(m=>isAct(m));let ed=-1;M.forEach(m=>(m.geRec||[]).forEach(h=>{if(h.rank&&(h.ed||0)>ed)ed=h.ed||0}));
+function xmRankList(gid){const M=gsMem(gid).filter(m=>isPlay(m));let ed=-1;M.forEach(m=>(m.geRec||[]).forEach(h=>{if(h.rank&&(h.ed||0)>ed)ed=h.ed||0}));
  const rk=m=>{if(ed<0)return null;const h=(m.geRec||[]).find(z=>(z.ed||0)==ed&&z.rank);return h?h.rank:null};
  return M.map(m=>({m,r:rk(m)})).sort((a,b)=>(a.r==null?1e9:a.r)-(b.r==null?1e9:b.r)||(b.m.fans||0)-(a.m.fans||0)).map(z=>z.m.id)}
-function xmIds(gid,n,day,except){const out=[],ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)};
+function xmIds(gid,n,day,except){const out=[],ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)};
  const B=xmBase(gid),L=xmSpread(B,day,except);for(const id of L){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}
  if(out.length<n)for(const id of xmRankList(gid)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}return out}
 const xmGid=r=>{const g=(r.gr||[])[0];if(g&&g.gid!=null)return g.gid;const q=(r.req||[])[0];return q?q.gid:gsAg()};
@@ -20313,7 +20315,7 @@ let XM_IN=0,XM_GEN=0;
 const xmMonth=d=>{const t=dayDate(d);return t.getFullYear()*12+t.getMonth()};
 function xmGenerate(){const X=xeS();if(!X)return;X.mq=X.mq||{};const mo=xmMonth(S.day),t=dayDate(S.day),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),left=dim-t.getDate()+1;
  for(const k in X.mq)if(+k.split('|')[1]<mo-2)delete X.mq[k];
- S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct)).forEach(g=>{const key=g.id+'|'+mo,Q=X.mq[key]=X.mq[key]||{q:Math.random()<.5?1:2,n:0};if(Q.n>=Q.q)return;
+ S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay)).forEach(g=>{const key=g.id+'|'+mo,Q=X.mq[key]=X.mq[key]||{q:Math.random()<.5?1:2,n:0};if(Q.n>=Q.q)return;
   if(Math.random()>=(Q.q-Q.n)/left)return;const ch=Math.random()<.4?'direct':'board',good=Object.values(X.orgs||{}).filter(o=>o.sat>=62&&o.cat=='music'),org=ch=='direct'&&good.length&&Math.random()<.6?xePick(good):null;
   XM_GEN=1;let r=null;try{r=xeMake(ch,{gid:g.id,cat:'music',...(org&&org.cat=='music'?{org}:{})})}finally{XM_GEN=0}
   if(r){Q.n++;if(ch=='direct')xeNote(`📨 Festival / live offer for <b>${esc(g.name)}</b> from <b>${esc(r.orgNm)}</b>: ${esc(r.name)} · ${yen(r.pay)}.`,r.id)}})}
@@ -20353,7 +20355,7 @@ function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>
 
 // Without a Media Senbatsu every member of the group can be sent (the work is spread: fewest recent jobs first, then popularity with some chance)
 {const f=xmBase;xmBase=function(gid){let media=null;try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(x&&x.media&&x.media.length)media=x.media.slice()})}catch(e){}
- if(media)return f.apply(this,arguments);try{return gsMem(gid).filter(m=>isAct(m)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}catch(e){return f.apply(this,arguments)}}}
+ if(media)return f.apply(this,arguments);try{return gsMem(gid).filter(m=>isPlay(m)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}catch(e){return f.apply(this,arguments)}}}
 // ---- who goes (final rule) -------------------------------------------------------------------------------------------------------------
 //  · Performance events (festivals / live events with songs): the Media Senbatsu; without one, any member of the group
 //    (fewest recent jobs first, then popularity with some chance).
@@ -20363,24 +20365,24 @@ function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>
 function xmFit(r,m){const CR=(typeof XE_EVAL!='undefined'&&XE_EVAL[r.cat])||[];if(!CR.length)return 50;const c={song:50,coord:50,eff:1,brand:x=>((x.aff||{})[r.brand])??50};let s=0,w=0;
  CR.forEach(([n,f,k])=>{let v=50;try{v=+f(m,c);if(!Number.isFinite(v))v=50}catch(e){}s+=Math.max(0,Math.min(100,v))*k;w+=k});return w?s/w:50}
 {const f=xmIds;xmIds=function(gid,n,day,except){const r=except?xeGet(except):null;if(!r)return f.apply(this,arguments);
- const ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)},out=[];
+ const ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&(typeof gsGid!='function'||gsGid(m)==gid||(m.kn&&m.kn.gid==gid))&&xeFree(id,day,except)},out=[];
  if((r.acts||[]).includes('live')){for(const id of xmSpread(xmBase(gid),day,except)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}}
  else{const C=xmLoad(day,except),pool=gsMem(gid).filter(m=>ok(m.id)).map(m=>({id:m.id,w:Math.pow(Math.max(5,xmFit(r,m)),2.2)/(1+(C[m.id]||0)*.5)}));
   while(out.length<n&&pool.length){const T=pool.reduce((a,z)=>a+z.w,0);let x=Math.random()*T,k=0;for(;k<pool.length-1;k++){x-=pool[k].w;if(x<=0)break}out.push(pool[k].id);pool.splice(k,1)}}
  if(out.length<n)for(const id of xmRankList(gid)){if(out.length>=n)break;if(!out.includes(id)&&ok(id))out.push(id)}return out}}
 // offers keep their lineup once drawn (no daily re-draw), unless a member became unavailable
-{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&!size){const ids=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(ids.length&&ids.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)}))return true}}catch(e){}return f.apply(this,arguments)}}
+{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&!size){const ids=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(ids.length&&ids.every(id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)}))return true}}catch(e){}return f.apply(this,arguments)}}
 // ---- performance events: the whole Media Senbatsu, or else the latest single's Title Track Senbatsu; only the members who
 //      cannot come are replaced (General Election rank, then fanbase), and a replacement takes the position of the member
 //      she replaces (Center included) ----------------------------------------------------------------------------------------------
 function xmTT(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1)[0];if(!x)return;if(x.media&&x.media.length){L=x.media.slice();return}const mn=S.songs[x.mainId];
   if(mn&&mn.fm&&mn.fm.sl){try{L=slotOrder(mn.fm).map(k=>mn.fm.sl[k].m).filter(v=>v!=null)}catch(e){}}if(!L.length)L=((x.tt&&x.tt.members)||(mn&&mn.slots)||[]).filter(v=>v!=null)})}catch(e){}return L}
 {const f=xmIds;xmIds=function(gid,n,day,except){const r=except?xeGet(except):null;if(!r||!(r.acts||[]).includes('live'))return f.apply(this,arguments);
- const ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,day,except)},B=xmTT(gid);if(!B.length)return f.apply(this,arguments);
+ const ok=id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,day,except)},B=xmTT(gid);if(!B.length)return f.apply(this,arguments);
  const out=[],subs={},rank=xmRankList(gid).filter(id=>!B.includes(id));B.forEach(id=>{if(ok(id)){out.push(id);return}const rep=rank.find(x=>!out.includes(x)&&ok(x));if(rep!=null){out.push(rep);subs[rep]=id}});
  r.subs=subs;return out}}
 {const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&(r.acts||[]).includes('live')&&!(typeof bkOpen=='function'&&bkOpen(r))){const B=xmTT(xmGid(r));if(B.length)size=B.length;
-  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
+  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
   if(r.draft&&r.draft.songs)r.draft.songs=[]}}catch(e){}return f.call(this,r,size)}}
 // positions: a replacement stands where the member she replaces stood
 let XM_SUBS=null;
@@ -20799,7 +20801,7 @@ function awTick(){if(!S||!S.ind)return;const[mo,d]=awMD(S.day),y=awY(S.day);if(m
 try{delete NW_POS.nominate;NW_AWARD.splice(0,NW_AWARD.length,AW_NAME)}catch(e){}
 // ---- preparation ------------------------------------------------------------------------------------------------------------
 function awCurY(){const A=awS(),ys=Object.keys(A.years).map(Number).sort((a,b)=>b-a);return ys.length?A.years[ys[0]]:null}
-function awAtt(Y){const P=Y.prep;if(!P.att){const C=awCount(Y);P.att=Object.keys(C.m).map(Number).filter(id=>get(id));if(!P.att.length)P.att=S.members.filter(m=>isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}return P.att}
+function awAtt(Y){const P=Y.prep;if(!P.att){const C=awCount(Y);P.att=Object.keys(C.m).map(Number).filter(id=>get(id));if(!P.att.length)P.att=S.members.filter(m=>isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}return P.att}
 function awTog(id){const Y=awCurY();if(!Y||Y.win)return;const L=awAtt(Y),i=L.indexOf(id);if(i>=0)L.splice(i,1);else L.push(id);if(Y.prep.rep==id&&i>=0)Y.prep.rep=null;render()}
 function awSetCz(v){const Y=awCurY();if(!Y||Y.win)return;Y.prep.cz=v;render()}
 function awSetRep(v){const Y=awCurY();if(!Y||Y.win)return;Y.prep.rep=v===''?null:+v;render()}
@@ -20890,7 +20892,7 @@ function rwAnswer(ok){const Y=rwCur();if(!Y||!Y.inv||Y.inv.st!='pending')return;
 // songs of the invited group that were released (or debuted on the Theater stage)
 function rwSongs(gid){const SG=gsCtx(gid,'songs')||{};return Object.values(SG).filter(o=>o&&(o.rel||o.relDay!=null)).sort((a,b)=>(b.pref&&b.pref.s||0)-(a.pref&&a.pref.s||0)||(b.relDay||0)-(a.relDay||0))}
 function rwSong(gid,id){return id?(gsCtx(gid,'songs')||{})[id]||null:null}
-function rwFree(Y,m){const d=rwDay(Y.y),ev=Y.inv&&Y.inv.ev;let b=[];try{b=gsWith(Y.inv.gid,()=>busy(m.id,[d],ev))}catch(e){}return{ok:!b.length&&(m.en|0)>=30&&isAct(m),why:b.length?`busy: ${b[0].title||b[0].type}`:(m.en|0)<30?`energy ${m.en|0}`:''}}
+function rwFree(Y,m){const d=rwDay(Y.y),ev=Y.inv&&Y.inv.ev;let b=[];try{b=gsWith(Y.inv.gid,()=>busy(m.id,[d],ev))}catch(e){}return{ok:!b.length&&(m.en|0)>=30&&isPlay(m),why:b.length?`busy: ${b[0].title||b[0].type}`:(m.en|0)<30?`energy ${m.en|0}`:''}}
 function rwAutoPrep(Y){const P=Y.prep,gid=Y.inv.gid;if(!P.song){const L=rwSongs(gid);P.song=L[0]?L[0].id:null}const o=rwSong(gid,P.song),M=gsMem(gid).filter(m=>rwFree(Y,m).ok);
  if(!P.mem.length){const orig=(o&&o.fm&&o.fm.sl||[]).map(z=>z.m).filter(id=>M.some(m=>m.id==id));P.mem=(orig.length>=3?orig:M.slice().sort((a,b)=>b.pop-a.pop).slice(0,16).map(m=>m.id)).slice(0,16)}
  if(P.cen==null||!P.mem.includes(P.cen)){const c=o&&o.fm&&(o.fm.sl||[]).find(z=>z.c&&P.mem.includes(z.m));P.cen=c?c.m:P.mem.map(get).filter(Boolean).sort((a,b)=>b.pop-a.pop).map(m=>m.id)[0]??null}}
@@ -20948,7 +20950,7 @@ V.rwfest=function(){const A=rwS(),ys=Object.keys(A.years).map(Number).sort((a,b)
  let inv='';if(Y.inv){const g=grp(Y.inv.gid)||{name:''},I=Y.inv,P=Y.prep;
   if(I.st=='pending')inv=`<div class="c rwinv"><h3>✉️ Invitation · ${esc(g.name)}</h3><p>${esc(g.name)} is invited to perform for the Red team on ${longDate(rwDay(Y.y))}. Answer by ${longDate(I.dl)}.</p><div class="row"><button class="b p" onclick="rwAnswer(1)">Accept</button><button class="b s" onclick="rwAnswer(0)">Decline</button></div></div>`;
   else if(I.st=='declined')inv=`<div class="c"><p class="st">${esc(g.name)} declined the invitation this year.</p></div>`;
-  if(I.st!='declined'&&!Y.res){const S1=rwSongs(I.gid),M=gsMem(I.gid).filter(m=>isAct(m)),o=rwSong(I.gid,P.song),lib=czLib().ds.filter(d=>d.p);
+  if(I.st!='declined'&&!Y.res){const S1=rwSongs(I.gid),M=gsMem(I.gid).filter(m=>isPlay(m)),o=rwSong(I.gid,P.song),lib=czLib().ds.filter(d=>d.p);
    inv+=`<div class="c rwprep"><h3>Preparation${I.st=='pending'?' (after accepting)':''}</h3>
    <div class="row"><label class="st">Song <select onchange="rwSet('song',this.value)"><option value="">Choose…</option>${S1.map(s=>`<option value="${s.id}" ${P.song==s.id?'selected':''}>${esc(s.title)}</option>`).join('')}</select></label>
    <label class="st">Style <select onchange="rwSet('sty',this.value)">${Object.entries(RW_STY).map(([k,v])=>`<option value="${k}" ${P.sty==k?'selected':''}>${v[0]}</option>`).join('')}</select></label>
@@ -21225,7 +21227,7 @@ awNominate=function(y){const A=awS();if(A.years[y]&&A.years[y].noms)return A.yea
 // ---- attendance: nominees locked, others up to the capacity ------------------------------------------------------------------------------
 function awMust(Y){const C=awCount(Y);return Object.keys(C.m).map(Number).filter(id=>{const m=get(id);return m&&m.status!='graduated'})}
 function awNomCats(Y,id){return Object.entries(Y.noms||{}).filter(([k,L])=>L.some(x=>x.mid==id||(x.mids||[]).includes(id))).map(([k])=>awCatName(k))}
-awAtt=function(Y){const P=Y.prep=Y.prep||{};const must=awMust(Y);if(!Array.isArray(P.att)){P.att=must.slice();if(!P.att.length)P.att=S.members.filter(m=>isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}
+awAtt=function(Y){const P=Y.prep=Y.prep||{};const must=awMust(Y);if(!Array.isArray(P.att)){P.att=must.slice();if(!P.att.length)P.att=S.members.filter(m=>isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,3).map(m=>m.id)}
  if(!Y.win)must.forEach(id=>{if(!P.att.includes(id))P.att.unshift(id)});P.att=P.att.filter((id,i,A)=>A.indexOf(id)==i&&get(id));return P.att};
 awTog=function(id){const Y=awCurY();if(!Y||Y.win)return;const L=awAtt(Y),i=L.indexOf(id);if(i>=0){if(awMust(Y).includes(id))return toast(awTh()?'ผู้เข้าชิงต้องเข้าร่วมงาน':'Nominees must attend the ceremony.','err');L.splice(i,1);Object.keys(Y.prep.reps||{}).forEach(k=>{if(Y.prep.reps[k]==id)delete Y.prep.reps[k]})}
  else{if(L.length>=AW_CAP)return toast(awTh()?`ที่นั่งเต็มแล้ว (${AW_CAP} คน)`:`The seats for your company are full (${AW_CAP}).`,'err');const m=get(id);if(!m||m.status=='graduated')return;L.push(id)}render()};
@@ -21547,7 +21549,7 @@ const jkDraft=gid=>jkS().list.find(e=>e.gid==gid&&e.st=='setup');
 const jkGrp=id=>grp(id)||{};
 const jkOg=(e,id)=>(e.og&&e.og[id]!=null)?e.og[id]:((get(id)||{}).group);
 // ---- eligibility -------------------------------------------------------------------------------------------------------
-function jkElig(gid){const main=gsMain(),G=new Set((S.groups||[]).map(g=>g.id)),ok=m=>m&&isAct(m)&&!(typeof wlAway=='function'&&wlAway(m));
+function jkElig(gid){const main=gsMain(),G=new Set((S.groups||[]).map(g=>g.id)),ok=m=>m&&isPlay(m)&&!(typeof wlAway=='function'&&wlAway(m));
  const L=S.members.filter(m=>{if(!ok(m))return false;if(main&&gid==main.id)return G.has(m.group);return m.group==gid||(m.kn&&m.kn.gid==gid)});return[...new Map(L.map(m=>[m.id,m])).values()]}
 function jkCool(gid){const J=jkS(),t=J.cd[gid];return t!=null&&S.day<t?t:null}
 // ---- costumes: the latest single of her own original group --------------------------------------------------------------
@@ -21744,7 +21746,7 @@ if(typeof awCzOf=='function')awCzOf=function(Y,m){if(!m)return null;const k=m.id
 // Casual fans have exactly one Kami Oshi and 0–5 Oshi, like every fan.
 // A cohort without a Kami Oshi takes back her former favourite (s.ck) when she is still active.
 function fcCasualize(s){if(!s||s.ft!='casual')return;s.o=s.o||{};s.u=s.u||{};
- if(s.k==null&&s.ck!=null){const m=get(s.ck);if(m&&isAct(m))s.k=s.ck}
+ if(s.k==null&&s.ck!=null){const m=get(s.ck);if(m&&isPlay(m))s.k=s.ck}
  if(s.k!=null){const g=fdGrpOf(s.k);if(g!=null)s.gs=g;s.ck=s.k;delete s.u[s.k]}
  for(const j in s.u){s.u[j]=Math.max(0,Math.min(s.n,Math.round(s.u[j])));if(!s.u[j])delete s.u[j]}}
 {const f=fdFixSeg;fdFixSeg=function(s,act,ids){if(s&&s.ft=='casual'){fcCasualize(s);f.apply(this,arguments);fcCasualize(s);return}return f.apply(this,arguments)}}
@@ -24125,7 +24127,7 @@ ovl=function(){return''};
 function cvSingleCtx(){return ui.cvCtx!='album'&&!!S.pj&&!(typeof RCCV!='undefined'&&RCCV)}
 function cvForceCz(d){if(!d||!cvSingleCtx())return;try{const o=S.songs[S.pj.mainId];if(!o)return;d.useCz=true;d.cmode='shared';delete d.sc;const ci=COS.findIndex(c=>c[3]==o.costume);d.cid=ci<0?(d.cid|0):ci;d.layers.forEach(l=>{if(l.t!='m')return;delete l.czSrc;inh(l,d)});if(typeof czLib=='function')czLib();if(typeof czCoverSync=='function')czCoverSync()}catch(e){console.error(e)}}
 function cvPoolList(){const PL=cvPool();if(!PL.ok)return{PL,ids:[]};let ids=PL.list&&PL.list.length?PL.list.slice():null;
- if(!ids){const g=typeof gsCur=='function'?null:null;ids=(S.members||[]).filter(m=>isAct(m)&&(!S.pj||!ui.gid||m.group==ui.gid)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}
+ if(!ids){const g=typeof gsCur=='function'?null:null;ids=(S.members||[]).filter(m=>isPlay(m)&&(!S.pj||!ui.gid||m.group==ui.gid)).sort((a,b)=>(b.pop||0)-(a.pop||0)).map(m=>m.id)}
  if(PL.map)ids.sort((a,b)=>((PL.map.get(a)||{}).n||99)-((PL.map.get(b)||{}).n||99));return{PL,ids:ids.filter(id=>get(id)&&PL.has(id))}}
 // ---------------------------------------------------------------- measuring & overlay
 function cvMeasure(){const s=cvSvgEl();if(!s)return;CVX.bb={};s.querySelectorAll(':scope > [data-id]').forEach(el=>{try{const id=el.dataset.id,l=cvL(id);if(!l)return;let b;
@@ -24420,7 +24422,7 @@ function prS(){if(!S)return null;if(!S.pairs||typeof S.pairs!='object')S.pairs={
 const prKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const prM=id=>get(id)||(S.alumni||[]).find(m=>m.id==id)||null;
 const prNm=m=>m?(m.stage||m.name):'?';
-const prAct=m=>!!m&&S.members.includes(m)&&isAct(m);
+const prAct=m=>!!m&&S.members.includes(m)&&isPlay(m);
 const prCl=v=>Math.max(0,Math.min(100,v));
 function prGet(a,b){return prS().p[prKey(a,b)]||null}
 function prOf(id){return Object.values(prS().p).filter(p=>p.a==id||p.b==id)}
@@ -24603,7 +24605,7 @@ function drRole(mid){const d=drDraft(),r=ui.drRole||'lead',i=d.cast.findIndex(c=
  const lim=d.type=='gl'&&r=='lead'?[2,2]:DR_LIM[r];if(drCast(d,r).length>=lim[1])return toast(drT(`${DR_ROLE[r][0]}: at most ${lim[1]}.`,`${DR_ROLE[r][0]} ได้สูงสุด ${lim[1]} คน`),'err');d.cast.push({mid,role:r});render()}
 function drErrs(d,step){const E=[];if(!d.type)E.push('Choose a production type.');if(step>=2){if(!String(d.title).trim())E.push('Give the drama a title.')}
  if(step>=3){const L=drCast(d,'lead').length;if(d.type=='gl'&&L!=2)E.push('A GL Series needs exactly two Main Leads (the GL couple).');else if(L<1)E.push('Cast at least one Main Lead.');
-  Object.entries(DR_LIM).forEach(([r,[a,b]])=>{const n=drCast(d,r).length;if(r!='lead'&&n>b)E.push(`${DR_ROLE[r][0]}: at most ${b}.`)});if(d.cast.some(c=>!isAct(get(c.mid)||{})))E.push('A cast member is no longer active.')}
+  Object.entries(DR_LIM).forEach(([r,[a,b]])=>{const n=drCast(d,r).length;if(r!='lead'&&n>b)E.push(`${DR_ROLE[r][0]}: at most ${b}.`)});if(d.cast.some(c=>!isPlay(get(c.mid)||{})))E.push('A cast member is no longer active.')}
  if(step>=4){const T=DR_TYPES[d.type];if(T&&!T.plat.includes(d.plat))E.push('This platform is not available for this production type.');const dd=drDays(d);if(d.rel!=null&&d.rel<S.day+dd.total)E.push('The release date is before the expected completion date.')}return E}
 function drStart(){const d=drDraft(),E=drErrs(d,4);if(E.length)return toast(E[0],'err');const cost=drProdCost(d),first=Math.round(cost*.3);if(!spend(first,`Drama production (pre-production): ${d.title}`))return;
  const D=drS(),dd=drDays(d),p={...JSON.parse(JSON.stringify(d)),id:'DR'+(++D.seq),gid:typeof gsAg=='function'?gsAg():null,created:S.day,status:'pre',stDay:S.day,pg:0,dd,cost,dist:Math.round(drDistCost(d)),paid:first,earned:0,
@@ -24620,8 +24622,8 @@ function drDaily(){const D=drS();if(!D)return;D.list.forEach(p=>{try{drStep(p)}c
 function drStep(p){if(p.status=='cancelled'||p.status=='done'||p.status=='plan')return;
  if(p.hold){if(p.hold=='filming'&&!drPay(p,.5,'filming'))return;if(p.hold=='post-production'&&!drPay(p,.2,'post-production'))return;if(p.hold=='release'){if(!drRelease(p))return}}
  const days={pre:p.dd.pre,film:p.dd.film,post:p.dd.post}[p.status];
- if(days){let f=1;const L=drLeads(p).map(get);if(p.status=='film'){const away=L.filter(m=>!(typeof xeOk=='function'?xeOk(m):isAct(m||{}))).length;if(away)f=away>=L.length?.2:.55;
-   (p.cast||[]).forEach(c=>{const m=get(c.mid);if(!m||!isAct(m))return;const lead=c.role=='lead'||c.role=='second';m.en=Math.max(0,(+m.en||0)-(lead?7:3));if(lead&&S.day%3==0&&typeof wlAdj=='function')wlAdj(m,{load:2},'Drama filming')})}
+ if(days){let f=1;const L=drLeads(p).map(get);if(p.status=='film'){const away=L.filter(m=>!(typeof xeOk=='function'?xeOk(m):isPlay(m||{}))).length;if(away)f=away>=L.length?.2:.55;
+   (p.cast||[]).forEach(c=>{const m=get(c.mid);if(!m||!isPlay(m))return;const lead=c.role=='lead'||c.role=='second';m.en=Math.max(0,(+m.en||0)-(lead?7:3));if(lead&&S.day%3==0&&typeof wlAdj=='function')wlAdj(m,{load:2},'Drama filming')})}
   p.pg=Math.min(1,p.pg+f/days);const late=Math.round((1-p.pg)*days/Math.max(.2,f));p.eta=Math.max(p.eta,S.day+late+(p.status=='pre'?p.dd.film+p.dd.post:p.status=='film'?p.dd.post:0));
   if(p.pg>=1){const nx={pre:'film',film:'post',post:'ready'}[p.status];p.status=nx;p.pg=0;p.stDay=S.day;p.log.push({d:S.day,t:DR_STG[nx]+' started'});
    if(nx=='film')drPay(p,.5,'filming');if(nx=='post')drPay(p,.2,'post-production');if(nx=='ready'){p.eta=S.day;p.log.push({d:S.day,t:'Ready to release'});toast(drT(`“${p.title}” is ready to release!`,`“${p.title}” พร้อมออกฉายแล้ว!`))}}}
@@ -24641,7 +24643,7 @@ function drAirDay(p){const A=p.air,k=S.day-A.start,I=p.interest,R=p.rec,r=mulb((
   earn(rev,`TV ads & sponsors (ep ${i+1}): ${p.title}`);A.eps.push({d:S.day,ep:i+1,r:+rating.toFixed(1),v:view,rev});A.rev+=rev;A.view=Math.max(A.view,view);p.earned+=rev}
  else{const base=620000*I*(.5+R)*(p.type=='gl'?1.12:1),share=full?[.42,.26,.18,.14][i]*Math.max(1,p.eps/4):1,v=Math.round(base*share*wom*noise*(full?1:.55+.45*Math.exp(-i/8))),fee=i==0?Math.round(p.cost*(.32+.28*Math.min(1,I))):0,rev=fee+Math.round(v*42);
   earn(rev,`${i==0?'Streaming license & ':'Streaming '}views: ${p.title}`);A.eps.push({d:S.day,ep:full?null:i+1,wk:full?i+1:null,v,rev,r:+(5+5*R*wom*noise).toFixed(1)});A.rev+=rev;A.view+=v;p.earned+=rev}
- A.n++;(p.cast||[]).forEach(c=>{const m=get(c.mid);if(m&&isAct(m)&&(c.role=='lead'||c.role=='second'))m.buzz=cl((m.buzz||0)+Math.round(2+6*I*R))});
+ A.n++;(p.cast||[]).forEach(c=>{const m=get(c.mid);if(m&&isPlay(m)&&(c.role=='lead'||c.role=='second'))m.buzz=cl((m.buzz||0)+Math.round(2+6*I*R))});
  if(p.type=='gl'){const L=drLeads(p);if(L.length==2&&typeof prSpark=='function')prSpark(L[0],L[1],'gl',.25+.5*R,`GL Series “${p.title}”`)}
  if(A.n>=N)drFinish(p)}
 function drGrade(x){return x>=.82?'S':x>=.68?'A':x>=.52?'B':x>=.36?'C':'D'}
@@ -24658,7 +24660,7 @@ function drFinish(p){if(p.status=='done')return;const A=p.air,I=p.interest,R=p.r
   th:{h:`“${p.title}” จบแล้ว — ${succ>=.68?'ประสบความสำเร็จ':succ>=.45?'ทำได้ดี':'จบแบบเงียบ ๆ'}`,b:`ผู้ชม ${aud.toLocaleString()} คน${p.plat=='tv'?` · เรตติ้งเฉลี่ย ${rating}%`:''} · แฟนใหม่ ${nf.toLocaleString()} คน ${profit>=0?'มีกำไร':'ขาดทุน'}`}})}catch(e){}
  toast(drT(`“${p.title}” finished its run — grade ${p.res.grade}.`,`“${p.title}” ฉายจบแล้ว — เกรด ${p.res.grade}`))}
 // ---- fans: new Casual fans (unique), some only follow acting ------------------------------------------------------------------
-function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!='function')return;const W=(p.cast||[]).map(c=>{const m=get(c.mid);return m&&isAct(m)?[m,(DR_ROLE[c.role]||DR_ROLE.sup)[1]*(.6+(m.pop||0)/150)]:null}).filter(Boolean);
+function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!='function')return;const W=(p.cast||[]).map(c=>{const m=get(c.mid);return m&&isPlay(m)?[m,(DR_ROLE[c.role]||DR_ROLE.sup)[1]*(.6+(m.pop||0)/150)]:null}).filter(Boolean);
  const T=W.reduce((a,x)=>a+x[1],0);if(!T)return;const L=drLeads(p),gl=p.type=='gl'&&L.length==2,key=gl&&typeof prKey=='function'?prKey(L[0],L[1]):null;p.res.fanBy={};
  W.forEach(([m,w])=>{let n=Math.round(N*w/T);if(n<=0)return;p.res.fanBy[m.id]=n;const g=typeof gsGid=='function'?gsGid(m):m.group,ao=Math.round(n*(.42-.15*(p.res.succ||0))),pair=gl&&L.includes(m.id)?Math.round(n*.3):0,rest=n-ao-pair;
   const mk=(k,extra)=>{if(k<=0)return null;const s=fbNew({n:k,ft:'casual',k:m.id,org:`Drama: ${p.title}`,loy:20+Math.round(10*(p.res.succ||0)),eng:42,sp:25});s.gs=g;s.src='drama';s.dr=p.id;Object.assign(s,extra||{});return s};
@@ -24674,7 +24676,7 @@ function drFans(p,N){if(!(N>0)||!S.fb||!Array.isArray(S.fb.segs)||typeof fbNew!=
 function drExposure(m){let x=0;try{const g=typeof gsGid=='function'?gsGid(m):m.group;gsWith(g,()=>{const H=S.th;const n=((H&&H.pf)||[]).filter(r=>S.day-r.day<=30&&(r.mem||[]).includes(m.id)).length;x+=Math.min(.45,n*.06);
   if((S.singles||[]).some(s=>s.relDay!=null&&S.day-s.relDay<=45&&((S.songs[s.mainId]||{}).slots||[]).includes(m.id)))x+=.3})}catch(e){}x+=Math.min(.25,(m.buzz||0)/300);return Math.min(1,x)}
 function drConvert(){const D=drS(),L=((S.fb&&S.fb.segs)||[]).filter(s=>s.src=='drama'&&!s.ao&&s.ft=='casual'&&s.n>0);let tot=0;
- L.forEach(s=>{const m=get(s.k);if(!m||!isAct(m))return;const rate=(.012+.05*drExposure(m)+.02*(m.pop||0)/100)*((s.eng||40)/60),c=Math.round(s.n*rate);if(c<=0)return;const t=fbSplit(s,c);if(t&&t.n){t.ft='oshi';t.org=`Idol fan (from drama)`;D.conv[m.id]=(D.conv[m.id]||0)+t.n;tot+=t.n;const p=drGet(s.dr);if(p&&p.res)p.res.conv=(p.res.conv||0)+t.n}});
+ L.forEach(s=>{const m=get(s.k);if(!m||!isPlay(m))return;const rate=(.012+.05*drExposure(m)+.02*(m.pop||0)/100)*((s.eng||40)/60),c=Math.round(s.n*rate);if(c<=0)return;const t=fbSplit(s,c);if(t&&t.n){t.ft='oshi';t.org=`Idol fan (from drama)`;D.conv[m.id]=(D.conv[m.id]||0)+t.n;tot+=t.n;const p=drGet(s.dr);if(p&&p.res)p.res.conv=(p.res.conv||0)+t.n}});
  if(tot){try{fdFixAll();fdWrite()}catch(e){}D.lastConv={d:S.day,n:tot}}}
 // ---- career & pairing --------------------------------------------------------------------------------------------------------
 function drCareer(p){(p.cast||[]).forEach(c=>{const m=drM(c.mid);if(!m)return;const A=drAct(m),w=(DR_ROLE[c.role]||DR_ROLE.sup)[1];A.xp=Math.round((A.xp||0)+p.eps*p.dur/60*(4+w*20));A.ap=Math.round(Math.max(0,Math.min(100,(A.ap||0)*.85+p.res.pop*(.25+w))));
@@ -24746,7 +24748,7 @@ function drStep2(d){const G=DR_GEN[d.genre]||DR_GEN.Drama,T=DR_TYPES[d.type]||DR
  <label class="drf"><span>Episode Duration <b>${d.dur} min</b></span><input type="range" min="${T.dur[0]}" max="${T.dur[1]}" step="5" value="${d.dur}" oninput="this.previousElementSibling.lastChild.textContent=this.value+' min'" onchange="drSet('dur',this.value)"></label></div>
  </div><div class="drprev">${drPoster({...d,id:'draft'},'big')}<small>Poster preview</small></div></div>`}
 function drMemCard(m,d){const c=d.cast.find(x=>x.mid==m.id),ok=typeof xeOk=='function'?xeOk(m):true,w=typeof wlOf=='function'?wlOf(m):{};return`<button class="drmem ${c?'on r-'+c.role:''}" onclick="drRole(${m.id})" style="${cardSt(m)}">${pt({...m,bgc:bgOf(m)},64)}<b>${esc(drNm(m))}</b><small>${m.age} y · ${esc((grp(m.group)||{}).name||'')}</small><span class="drmst"><i>Popularity <b>${Math.round(m.pop||0)}</b></i><i>Acting <b>${drAbility(m)}</b></i></span>${c?`<em>${DR_ROLE[c.role][0]}</em>`:''}${!ok?'<u>Unavailable now</u>':(m.en|0)<20?'<u>Tired</u>':''}</button>`}
-function drStep3(d){const r=ui.drRole||'lead',F=ui.drcf=ui.drcf||{g:'all',s:'act',q:''},gl=d.type=='gl';let L=S.members.filter(m=>isAct(m)&&(F.g=='all'||m.group==+F.g));if(F.q){const q=F.q.toLowerCase();L=L.filter(m=>m.name.toLowerCase().includes(q)||String(m.stage||'').toLowerCase().includes(q))}
+function drStep3(d){const r=ui.drRole||'lead',F=ui.drcf=ui.drcf||{g:'all',s:'act',q:''},gl=d.type=='gl';let L=S.members.filter(m=>isPlay(m)&&(F.g=='all'||m.group==+F.g));if(F.q){const q=F.q.toLowerCase();L=L.filter(m=>m.name.toLowerCase().includes(q)||String(m.stage||'').toLowerCase().includes(q))}
  L.sort((a,b)=>F.s=='pop'?(b.pop||0)-(a.pop||0):F.s=='name'?a.name.localeCompare(b.name):drAbility(b)-drAbility(a));
  const leads=drCast(d,'lead'),P=gl&&leads.length==2&&typeof prGet=='function'?prGet(leads[0].mid,leads[1].mid):null;
  const pairBox=gl?`<div class="drpairbox">${leads.length==2?`${drFace(leads[0].mid,46)}<b>♥</b>${drFace(leads[1].mid,46)}<span>${P?`Existing fan pairing · Popularity ${Math.round(P.pop)} · ${drFmt(P.pf)} Pair Fans · Trend ${Math.round(P.tr)} — their fans bring extra interest.`:'Never paired by fans before. A good series may make fans start shipping them (never an official pair).'}</span>`:'<span>Choose exactly two Main Leads — the GL couple.</span>'}</div>`:'';
@@ -25715,7 +25717,7 @@ const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.statu
 {const f=thKeys;thKeys=function(){const L=f.apply(this,arguments);try{if(!S||!S.th)return L;const H=spxS(),gids=[...new Set(L.map(k=>k.gid))],add=[];
   gids.forEach(gid=>{const g=grp(gid);if(!g)return;if(H.ga[gid])add.push({key:'ga'+gid,kind:'all',gid,label:g.name,color:g.color||'#f39ac7'});
    Object.values(H.sp).filter(p=>p.gid==gid).forEach(p=>add.push({key:'sx'+p.id,kind:'sp',gid,label:String(p.name).replace(/\s+stage$/i,'')||p.name,color:p.color||'#ffb86b',sp:p.id}))});return add.length?[...L,...add]:L}catch(e){console.error(e);return L}}}
-function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=new Set(spxTeamsOf(K.gid).map(t=>t.id));return S.members.filter(m=>m.status!='graduated'&&isAct(m)&&(m.group==K.gid&&m.tid!=null&&T.has(m.tid)||m.kn&&T.has(m.kn.tid)))}
+function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=new Set(spxTeamsOf(K.gid).map(t=>t.id));return S.members.filter(m=>m.status!='graduated'&&(isAct(m)&&(m.group==K.gid&&m.tid!=null&&T.has(m.tid)||m.kn&&T.has(m.kn.tid))||m.status=='trainee'&&m.group==K.gid))}
  const p=spxOf(key);if(!p)return[];const T=new Set(p.teams);return S.members.filter(m=>m.status!='graduated'&&(isAct(m)&&(T.has(m.tid)||m.kn&&T.has(m.kn.tid))||p.tr&&m.status=='trainee'&&m.group==p.gid))}
 {const f=thPool;thPool=function(key){if(!thIsGa(key)&&!thIsSx(key))return f.apply(this,arguments);if(typeof TH_PC!='undefined'&&TH_PC){const k='p|'+key;let v=TH_PC.get(k);if(!v){v=spxPool(key);TH_PC.set(k,v)}return v.slice()}return spxPool(key)}}
 // substitutes of a Special Stage come only from its own eligible members (participating teams, Trainees only if allowed)
@@ -25728,7 +25730,12 @@ const thLus=s=>s&&Array.isArray(s.lus)?s.lus:[];
 // the lineup of the performance being checked / performed (by Stage id, so copies of the Stage object follow it too)
 let SPX_LU=null;
 function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return fn()}finally{SPX_LU=prev}}
-{const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}return f.apply(this,arguments)}}
+{const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}
+ const r=f.apply(this,arguments);return s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr?r.filter(m=>m.status!='trainee'):r}}
+// All-Team Stage: Trainees can be chosen like any member. A Stage without a chosen lineup keeps the team members only,
+// until "Everyone" (s.luTr) or a Trainee is picked, so running Stages do not change by themselves.
+{const f=thLuTog;thLuTog=function(){const s=thEd();if(s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr&&thPool(s.k).some(m=>m.status=='trainee')){if(!thGuardEdit(s))return;s.lineup=thBase(s).map(m=>m.id)}return f.apply(this,arguments)}}
+{const f=thLuAll;thLuAll=function(){const s=thEd();if(s&&thIsGa(s.k)&&thGuardEdit(s))s.luTr=1;return f.apply(this,arguments)}}
 {const f=thCheck;thCheck=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thPlanned;thPlanned=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thShowLuHtml;thShowLuHtml=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
@@ -25785,7 +25792,7 @@ function spxDoneCheck(p){if(!p||p.status!='active')return;const D=p.dur||{},R=sp
 function spxGid(){const K=thK(thCur());return K?K.gid:gsAg()}
 function spxGaCreate(){const gid=spxGid(),g=grp(gid);if(!g)return;const H=spxS();if(!H.ga[gid])H.ga[gid]={on:1,created:S.day};thOf('ga'+gid);ui.thk='ga'+gid;ui.thCat='all';ui.ths=null;
  toast(SPX_T(`${g.name} All-Team Stage theater created. Create its Stage in Stages (or a Revival Stage) — members of every team can perform, and they stay in their own teams.`,`สร้างโรงละครออลทีมสเตจของ ${g.name} แล้ว สร้างสเตจได้ที่หน้า Stages (หรือ Revival Stage) — เมมเบอร์ทุกทีมขึ้นแสดงได้ และยังอยู่ทีมเดิม`));goView('thstage')}
-function spxNewOpen(fmt){const gid=spxGid(),T=spxTeamsOf(gid);ui.spxN={fmt:fmt||'comb',name:'',teams:fmt=='ann'?[]:T.slice(0,2).map(t=>t.id),tr:false,dt:'one',from:'',to:'',n:3,tpl:'team',team:(T[0]||{}).id||'',mid:'',date:'',theme:''};const N=ui.spxN;if(N.fmt=='ann'){N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const d=spxTplDate(N);if(d!=null)N.date=spxDayStr(d)}ui.mod={t:'html',h:spxNewHtml()};render()}
+function spxNewOpen(fmt){const gid=spxGid(),T=spxTeamsOf(gid);ui.spxN={fmt:fmt||'comb',name:'',teams:fmt=='ann'?[]:T.slice(0,2).map(t=>t.id),tr:fmt!='ann',dt:'one',from:'',to:'',n:3,tpl:'team',team:(T[0]||{}).id||'',mid:'',date:'',theme:''};const N=ui.spxN;if(N.fmt=='ann'){N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const d=spxTplDate(N);if(d!=null)N.date=spxDayStr(d)}ui.mod={t:'html',h:spxNewHtml()};render()}
 function spxNv(k,v){const N=ui.spxN;if(!N)return;if(k=='teams'){const i=N.teams.indexOf(v);if(i>=0)N.teams.splice(i,1);else N.teams.push(v)}else N[k]=v;
  if(k=='tpl'||k=='team'||k=='mid'){const sug=spxTplDate(N);if(sug!=null)N.date=spxDayStr(sug);if(N.tpl=='group')N.teams=spxTeamsOf(spxGid()).map(t=>t.id);if(N.tpl=='team'&&N.team)N.teams=[N.team];if(!N.name||N.autoName){N.name=spxTplName(N);N.autoName=1}}
  if(k=='name')N.autoName=0;if(k=='fmt'&&v=='ann'){N.tpl=N.tpl||'team';N.teams=N.team?[N.team]:[];N.name=spxTplName(N);N.autoName=1;const sug=spxTplDate(N);if(sug!=null)N.date=spxDayStr(sug)}
@@ -27793,7 +27800,7 @@ if(typeof wlProfHtml=='function'){const f=wlProfHtml;wlProfHtml=function(m){let 
 //    (type 'unit' | 'solo'), so the whole existing single / album pipeline (songs, formation, costumes, MV, cover,
 //    editions, release date, sales, chart, finances, calendar) works for it unchanged — through Production, which
 //    switches the active context to the unit (gsSelect) and back.
-//  · Membership is a roster of member ids taken from the whole company (any team, any sister group, never Trainees);
+//  · Membership is a roster of member ids taken from the whole company (any team, any sister group, Trainees included);
 //    a member keeps her main group and team. Members' m.group never points to a unit.
 //  · Unit discography lives in the unit's own context: it never counts as a Main Group single or a Senbatsu record
 //    (no Senbatsu reactions / position records for unit releases).
@@ -27813,7 +27820,7 @@ const uCur=()=>S&&S.groups?uOf(gsAg()):null;
 const uUnits=()=>(S.groups||[]).filter(g=>g.type=='unit');
 const uSolos=()=>(S.groups||[]).filter(g=>g.type=='solo');
 const uLive=m=>!!m&&S.members.includes(m)&&m.status!='graduated';
-const uOkMem=m=>uLive(m)&&m.status!='trainee'&&isAct(m);
+const uOkMem=m=>uLive(m)&&isPlay(m);
 function uRoster(g){if(!g)return[];if(g.type=='solo')return g.solo&&!g.solo.end?[g.solo.mid]:[];return(g.unit&&g.unit.roster)||[]}
 const uActive=g=>uRoster(g).map(get).filter(uOkMem);
 function uState(g){if(!g)return'';if(g.type=='solo')return g.solo&&g.solo.end?'ended':'active';return(g.unit&&g.unit.st)||'active'}
@@ -27881,7 +27888,7 @@ function uProduce(gid){const g=uOf(gid);if(!g)return;if(!uCanRelease(g)&&uState(
 // ---- create / edit ------------------------------------------------------------------------------------------------------------
 function uNewForm(){return ui.unew=ui.unew||{name:'',kind:'perm',sym:U_SYM[0],color:U_COL[uUnits().length%U_COL.length],concept:'',desc:'',debut:'',mem:[],leader:null,q:'',gf:'all'}}
 function uSet(k,v){const F=uNewForm();F[k]=v;if(k=='mem'&&!F.mem.includes(F.leader))F.leader=F.mem[0]||null;render()}
-function uTogMem(id){const F=uNewForm(),m=get(id);if(!uOkMem(m))return toast(UT('Trainees and inactive members cannot join a unit.','เด็กฝึกและเมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');if(F.mem.includes(id))F.mem=F.mem.filter(x=>x!=id);else{if(F.mem.length>=12)return toast(UT('A unit has at most 12 members.','ยูนิตมีได้สูงสุด 12 คน'),'err');F.mem.push(id)}if(!F.mem.includes(F.leader))F.leader=F.mem[0]||null;render()}
+function uTogMem(id){const F=uNewForm(),m=get(id);if(!uOkMem(m))return toast(UT('Inactive members cannot join a unit.','เมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');if(F.mem.includes(id))F.mem=F.mem.filter(x=>x!=id);else{if(F.mem.length>=12)return toast(UT('A unit has at most 12 members.','ยูนิตมีได้สูงสุด 12 คน'),'err');F.mem.push(id)}if(!F.mem.includes(F.leader))F.leader=F.mem[0]||null;render()}
 const uDayOf=s=>{if(!s)return null;try{const n=dateDay(new Date(s+'T00:00:00'));return Number.isFinite(n)?n:null}catch(e){return null}};
 const uDateStr=d=>{try{const x=dayDate(d);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}catch(e){return''}};
 function uCreate(){const F=uNewForm(),name=String(F.name||'').trim();if(!name)return toast(UT('Enter the unit name.','ใส่ชื่อยูนิต'),'err');
@@ -27895,7 +27902,7 @@ function uCreate(){const F=uNewForm(),name=String(F.name||'').trim();if(!name)re
 function uEdit(gid,k,v){const g=uOf(gid);if(!g)return;const U=g.unit;if(k=='name'){v=String(v||'').trim();if(!v)return;if(S.groups.some(x=>x!==g&&x.name.toLowerCase()==v.toLowerCase()))return toast(UT('That name is already used.','ชื่อนี้ถูกใช้แล้ว'),'err');g.name=v}
  else if(k=='desc')g.desc=String(v||'');else if(k=='sym')g.logo={...(g.logo||{}),sym:v};else if(k=='color')g.color=v;else if(U&&k=='concept')U.concept=String(v||'');else if(U&&k=='kind'&&U_KIND[v])U.kind=v;else if(U&&k=='debut')U.debut=uDayOf(v);render()}
 // ---- member management -------------------------------------------------------------------------------------------------------
-function uAddMem(gid,id){const g=uOf(gid),m=get(id);if(!g||g.type!='unit')return;const U=g.unit;if(U.st=='disbanded')return toast(UT('The unit was disbanded.','ยูนิตยุบแล้ว'),'err');if(!uOkMem(m))return toast(UT('Trainees and inactive members cannot join a unit.','เด็กฝึกและเมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');
+function uAddMem(gid,id){const g=uOf(gid),m=get(id);if(!g||g.type!='unit')return;const U=g.unit;if(U.st=='disbanded')return toast(UT('The unit was disbanded.','ยูนิตยุบแล้ว'),'err');if(!uOkMem(m))return toast(UT('Inactive members cannot join a unit.','เมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');
  if(U.roster.includes(id))return;if(U.roster.length>=12)return toast(UT('A unit has at most 12 members.','ยูนิตมีได้สูงสุด 12 คน'),'err');U.roster.push(id);U.hist.push({mid:id,from:S.day,to:null});if(U.leader==null)U.leader=id;uLog(g,UT(`${m.name} joined.`,`${m.name} เข้าร่วม`));try{hev(m,{t:'unit_join',gid:g.id,gname:g.name,txt:`Joined the unit ${g.name}`})}catch(e){}render()}
 function uRemMem(gid,id){const g=uOf(gid),m=get(id)||{name:'#'+id};if(!g||g.type!='unit')return;const U=g.unit;if(U.st=='disbanded')return;if(!U.roster.includes(id))return;if(uActive(g).length<=2&&uOkMem(get(id)))return toast(UT('A unit keeps at least 2 members (members who leave the company are removed automatically).','ยูนิตต้องมีอย่างน้อย 2 คน (เมมเบอร์ที่ออกจากบริษัทจะถูกนำออกอัตโนมัติ)'),'err');
  ask(UT(`Remove ${m.name} from ${g.name}? Her past releases stay in the unit's history.`,`นำ ${m.name} ออกจาก ${g.name}? ผลงานที่ผ่านมายังอยู่ในประวัติยูนิต`),()=>{U.roster=U.roster.filter(x=>x!=id);U.hist.forEach(h=>{if(h.mid==id&&h.to==null)h.to=S.day});if(U.leader==id){U.leader=U.roster[0]||null;if(U.leader!=null)U.lh.push({mid:U.leader,d:S.day})}uLog(g,UT(`${m.name} left the unit.`,`${m.name} ออกจากยูนิต`));try{hev(m,{t:'unit_leave',gid:g.id,gname:g.name,txt:`Left the unit ${g.name}`})}catch(e){}ui.mod=null;render()},UT('Remove','นำออก'))}
@@ -27904,7 +27911,7 @@ function uDisband(gid){const g=uOf(gid);if(!g||g.type!='unit'||g.unit.st=='disba
  ask(UT(`Disband ${g.name}? Its discography and history are kept, but it can never release again.`,`ยุบ ${g.name}? ผลงานและประวัติยังอยู่ แต่จะปล่อยผลงานใหม่ไม่ได้อีก`),()=>{g.unit.st='disbanded';g.unit.disDay=S.day;g.active=false;g.unit.hist.forEach(h=>{if(h.to==null)h.to=S.day});uLog(g,UT('Disbanded.','ยุบยูนิต'));if(gsAg()==g.id)uBack();ui.mod=null;toast(UT(`${g.name} was disbanded.`,`ยุบ ${g.name} แล้ว`));render()},UT('Disband','ยุบ'))}
 // ---- Solo Debut -----------------------------------------------------------------------------------------------------------------
 const uSoloOf=mid=>uSolos().find(g=>g.solo&&g.solo.mid==mid&&!g.solo.end);
-function uSoloDebut(mid){mid=+mid;const m=get(mid);if(!uOkMem(m))return toast(UT('Only active members (not Trainees) can debut solo.','เดบิวต์เดี่ยวได้เฉพาะเมมเบอร์ที่ทำงานอยู่ (ไม่ใช่เด็กฝึก)'),'err');if(uSoloOf(mid))return toast(UT(`${m.name} is already a Solo Artist.`,`${m.name} เป็นศิลปินเดี่ยวอยู่แล้ว`),'err');
+function uSoloDebut(mid){mid=+mid;const m=get(mid);if(!uOkMem(m))return toast(UT('Only members in activity can debut solo.','เดบิวต์เดี่ยวได้เฉพาะเมมเบอร์ที่ทำงานอยู่'),'err');if(uSoloOf(mid))return toast(UT(`${m.name} is already a Solo Artist.`,`${m.name} เป็นศิลปินเดี่ยวอยู่แล้ว`),'err');
  const F=ui.usolo||{},name=String(F.name||m.name).trim()||m.name;if(S.groups.some(g=>g.name.toLowerCase()==name.toLowerCase()))return toast(UT('That name is already used.','ชื่อนี้ถูกใช้แล้ว'),'err');
  const g={id:++S.gid,name,short:name.replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||name.slice(0,3),color:F.color||bgOf(m)||U_COL[0],teams:[],cap:null,tl:{},active:true,founded:S.day,formed:S.day,debutDay:null,type:'solo',logo:{sym:F.sym||'✦'},desc:String(F.desc||''),hq:'',solo:{mid,debut:S.day,concept:String(F.concept||''),log:[]}};
  S.groups.push(g);g.ctx=gsDefCtx(g);try{gsInit(g,S.groups.length-1)}catch(e){}uLog(g,UT(`${m.name} started her solo career.`,`${m.name} เริ่มกิจกรรมเดี่ยว`));try{hev(m,{t:'solo_debut',gid:g.id,gname:g.name,txt:`Solo debut as ${g.name}`})}catch(e){}
@@ -27928,7 +27935,7 @@ function uOpen(gid){ui.uid=+gid;ui.utab=ui.utab||'over';view='unit';render();try
 V.units=function(){const L=uUnits(),act=L.filter(g=>uState(g)=='active'),dis=L.filter(g=>uState(g)!='active');const tab=ui.unt||'list';
  const head=`<h2 class="ht">${UT('Units','ยูนิต')}</h2><div class="row gstabs"><button class="tabb ${tab=='list'?'on':''}" onclick="ui.unt='list';render()">${UT('Unit Overview','ภาพรวมยูนิต')}</button><button class="tabb ${tab=='new'?'on':''}" onclick="ui.unt='new';render()">${UT('Create Unit','สร้างยูนิต')}</button></div>`;
  if(tab=='new')return head+uNewHtml();
- return head+`<div class="c"><p class="st">${UT('Units are formed from members of any team or sister group of the company (2–12 members, no Trainees). A member keeps her group and team and can be in several units. Their releases are separate from the groups\' singles and Senbatsu records.','ยูนิตรวมเมมเบอร์จากทุกทีมและทุกวงในบริษัท (2–12 คน ไม่รวมเด็กฝึก) เมมเบอร์ยังอยู่ในวงและทีมเดิม และอยู่ได้หลายยูนิต ผลงานยูนิตแยกจากซิงเกิลของวงและสถิติเซมบัตสึ')}</p>
+ return head+`<div class="c"><p class="st">${UT('Units are formed from members of any team or sister group of the company (2–12 members, Trainees included). A member keeps her group and team and can be in several units. Their releases are separate from the groups\' singles and Senbatsu records.','ยูนิตรวมเมมเบอร์จากทุกทีมและทุกวงในบริษัท (2–12 คน รวมเด็กฝึก) เมมเบอร์ยังอยู่ในวงและทีมเดิม และอยู่ได้หลายยูนิต ผลงานยูนิตแยกจากซิงเกิลของวงและสถิติเซมบัตสึ')}</p>
  <div class="fbkv">${[[UT('Active units','ยูนิตที่ดำเนินการ'),act.length],[UT('Disbanded','ยุบแล้ว'),dis.length],[UT('Unit releases','ผลงานยูนิต'),L.reduce((a,g)=>a+uDisco(g).sg.length+uDisco(g).al.length,0)]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
  <button class="b p" onclick="ui.unt='new';render()">${UT('Create Unit','สร้างยูนิต')}</button></div>
  ${act.length?`<div class="ugrid">${act.map(uCardHtml).join('')}</div>`:`<div class="c"><p class="st">${UT('No unit yet.','ยังไม่มียูนิต')}</p></div>`}
@@ -27947,7 +27954,7 @@ function uNewHtml(){const F=uNewForm(),sel=F.mem.map(get).filter(Boolean);
  <label>${UT('Description','คำอธิบาย')}<textarea onchange="ui.unew.desc=this.value">${esc(F.desc)}</textarea></label>
  <div><small>${UT('Logo','โลโก้')}</small><div class="row">${U_SYM.map(s=>`<button class="b s ${F.sym==s?'p':''}" onclick="uSet('sym','${s}')">${s}</button>`).join('')}</div><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="uSet('color','${c}')" aria-label="${c}"></button>`).join('')}</div><div class="row">${uLogo({name:F.name||'?',color:F.color,logo:{sym:F.sym}},48)}</div></div>
  </div></div>
- <div class="c"><h3>${UT('Members','เมมเบอร์')} (${sel.length}/12)</h3><p class="st">${UT('2–12 members from any team or sister group. Trainees cannot join.','2–12 คนจากทุกทีมหรือวงน้อง เด็กฝึกเข้าร่วมไม่ได้')}</p>
+ <div class="c"><h3>${UT('Members','เมมเบอร์')} (${sel.length}/12)</h3><p class="st">${UT('2–12 members from any team or sister group. Trainees can join.','2–12 คนจากทุกทีมหรือวงน้อง เด็กฝึกเข้าร่วมได้')}</p>
  ${sel.length?`<div class="row">${sel.map(m=>`<label class="uldr"><input type="radio" name="uld" ${F.leader==m.id?'checked':''} onchange="ui.unew.leader=${m.id};render()"> ${ptc(m,30)} ${esc(m.name)} ${F.leader==m.id?`<i class="tag">${UT('Leader','ลีดเดอร์')}</i>`:''}</label>`).join('')}</div>`:''}
  ${uPickList(F.mem,'uTogMem',{f:F,path:'ui.unew'})}</div>
  <div class="c row"><button class="b p" onclick="uCreate()" ${sel.length<2?'disabled':''}>${UT('Create Unit','สร้างยูนิต')}</button><span class="st">${sel.length<2?UT('Choose at least 2 members.','เลือกอย่างน้อย 2 คน'):''}</span></div>`}
@@ -27990,7 +27997,7 @@ function uAddTog(id){const g=uOf(ui.uid);if(!g)return;if(g.unit.roster.includes(
 // Solo Management + Solo Debut + Solo Discography
 V.soloart=function(){const L=uSolos(),tab=ui.sot||'list';const head=`<h2 class="ht">${UT('Solo Artists','ศิลปินเดี่ยว')}</h2><div class="row gstabs"><button class="tabb ${tab=='list'?'on':''}" onclick="ui.sot='list';render()">${UT('Solo Management','จัดการศิลปินเดี่ยว')}</button><button class="tabb ${tab=='new'?'on':''}" onclick="ui.sot='new';render()">${UT('Solo Debut','เดบิวต์เดี่ยว')}</button></div>`;
  if(tab=='new'){const F=ui.usolo=ui.usolo||{mid:null,name:'',concept:'',desc:'',sym:'✦',color:null,q:'',gf:'all'},m=get(F.mid);
-  return head+`<div class="c"><p class="st">${UT('Eligible: active members who are not Trainees. She keeps her main group, team and units; a Solo Artist profile and its own discography are created. Solo songs inside a group single stay group releases.','มีสิทธิ์: เมมเบอร์ที่ทำงานอยู่และไม่ใช่เด็กฝึก ยังอยู่ในวงหลัก ทีม และยูนิตเดิม จะสร้างโปรไฟล์ศิลปินเดี่ยวและผลงานแยก เพลงโซโล่ในซิงเกิลของวงยังนับเป็นผลงานวง')}</p></div>
+  return head+`<div class="c"><p class="st">${UT('Eligible: active members and Trainees. She keeps her main group, team and units; a Solo Artist profile and its own discography are created. Solo songs inside a group single stay group releases.','มีสิทธิ์: เมมเบอร์ที่ทำงานอยู่และเด็กฝึก ยังอยู่ในวงหลัก ทีม และยูนิตเดิม จะสร้างโปรไฟล์ศิลปินเดี่ยวและผลงานแยก เพลงโซโล่ในซิงเกิลของวงยังนับเป็นผลงานวง')}</p></div>
   ${m?`<div class="c uform"><div class="row">${ptc(m,64)}<b>${esc(m.name)}</b><button class="b s" onclick="ui.usolo.mid=null;render()">${UT('Change','เปลี่ยน')}</button></div><div class="gsform"><label>${UT('Artist name','ชื่อศิลปิน')}<input value="${esc(F.name||m.name)}" onchange="ui.usolo.name=this.value"></label><label>${UT('Concept','คอนเซปต์')}<input value="${esc(F.concept)}" onchange="ui.usolo.concept=this.value"></label><label>${UT('Description','คำอธิบาย')}<textarea onchange="ui.usolo.desc=this.value">${esc(F.desc)}</textarea></label>
    <div><small>${UT('Logo','โลโก้')}</small><div class="row">${U_SYM.map(s=>`<button class="b s ${F.sym==s?'p':''}" onclick="ui.usolo.sym='${s}';render()">${s}</button>`).join('')}</div><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="ui.usolo.color='${c}';render()" aria-label="${c}"></button>`).join('')}</div></div></div>
    <div class="row"><button class="b p" onclick="uSoloDebut(${m.id})">${UT('Solo Debut','เดบิวต์เดี่ยว')}</button></div></div>`:
@@ -29496,7 +29503,7 @@ function dcEvents(gid){const g=grp(gid)||S.groups[0],E=[],add=e=>{if(e&&e.day!=n
  MS.filter(m=>m.dep&&m.dep.kind=='grad'&&m.dep.day!=null).forEach(m=>add({id:`grad:${m.id}`,day:m.dep.day,k:'grad',mid:m.id,maj:1}));
  return E.sort((a,b)=>a.day-b.day||(a.k=='form'?-1:b.k=='form'?1:0))}
 // popularity stories for a period: biggest rise of Kami Oshi fans, and members who keep missing out
-function dcPopStories(gid,from,to){const out=[],H=(S.fb&&S.fb.hist)||[],act=S.members.filter(m=>m.group==gid&&isAct(m));if(!act.length)return out;
+function dcPopStories(gid,from,to){const out=[],H=(S.fb&&S.fb.hist)||[],act=S.members.filter(m=>m.group==gid&&isPlay(m));if(!act.length)return out;
  try{const A=H.filter(h=>h.day>from&&h.day<=to&&h.mem);if(A.length>=2){const a=A[0].mem,b=A.at(-1).mem;const R=act.map(m=>[m,((b[m.id]||[0])[0]||0)-((a[m.id]||[0])[0]||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(R[0])out.push({id:`rise:${R[0][0].id}:${dcYear(to)}`,day:to,k:'rise',mid:R[0][0].id,gain:R[0][1],maj:0})}}catch(e){}
  const st=act.filter(m=>(m.joined??0)<to-180&&m.senRec&&(m.senRec.sel|0)==0).sort((a,b)=>(a.joined??0)-(b.joined??0))[0]||act.filter(m=>m.senRec&&(m.senRec.consNone|0)>=3).sort((a,b)=>(b.senRec.consNone|0)-(a.senRec.consNone|0))[0];
  if(st)out.push({id:`strug:${st.id}:${dcYear(to)}`,day:to,k:'struggle',mid:st.id,n:st.senRec?st.senRec.consNone|0:0,maj:0});return out}
@@ -29568,7 +29575,7 @@ function dcImgsFor(e){const I=[],x=e.rid?dcSingle(e.rid):null;
  else if(e.k=='ge'){const E=geGet(e.eid);if(E&&E.photos&&E.photos.length)I.push({k:'ge',eid:e.eid,ph:0});I.push({k:'room',bg:'election',ids:E?E.final.rows.filter(r=>r.rank&&r.rank<=5).sort((a,b)=>a.rank-b.rank).map(r=>r.id):[],latest:1})}
  else if(e.k=='concert')I.push({k:'cc',cid:e.cid});
  else if(e.k=='stage')I.push({k:'th',sid:e.sid});
- else if(e.k=='tour')I.push({k:'room',bg:'tour',ids:S.members.filter(m=>m.group==gsAg()&&isAct(m)).sort((a,b)=>b.pop-a.pop).slice(0,4).map(m=>m.id),latest:1});
+ else if(e.k=='tour')I.push({k:'room',bg:'tour',ids:S.members.filter(m=>m.group==gsAg()&&isPlay(m)).sort((a,b)=>b.pop-a.pop).slice(0,4).map(m=>m.id),latest:1});
  else if(e.k=='grad')I.push({k:'grad',mid:e.mid});
  else if(e.k=='rise'||e.k=='struggle'||e.k=='captain'||e.k=='award')I.push({k:'room',bg:e.k=='struggle'?'rehearsal':e.k=='award'?'stage':'corridor',ids:[e.mid],pr:e.k=='struggle'?1:0,latest:e.k!='struggle'});
  else if(e.k=='special'){let z=null;try{z=srxGet(e.sx)}catch(_){}if(z&&z.rec)I.push({k:'cover',sx:e.sx})}
@@ -29594,7 +29601,7 @@ function dcEventScenes(e,doc){const out=[],seed=doc.seed,nar=dcNarr(e,seed),imgs
  if(e.k=='grad'){const P=(typeof dcClosest=='function')?dcClosest(e.mid):null;if(P)addIv('grad',P);addIv('gradSelf',e.mid)}
  if(e.k=='rise')addIv('rise',e.mid);if(e.k=='struggle')addIv('struggle',e.mid);if(e.k=='captain')addIv('captain',e.mid);
  return out}
-function dcClosest(mid){try{const P=Object.values(prS().p||{}).filter(p=>(p.a==mid||p.b==mid)).sort((a,b)=>(b.pop||0)-(a.pop||0))[0];if(P){const o=P.a==mid?P.b:P.a;if(get(o))return o}}catch(e){}const m=dcMem(mid);const L=S.members.filter(x=>x.id!=mid&&x.group==(m&&m.group)&&isAct(x)&&x.gen==(m&&m.gen));return L[0]?L[0].id:null}
+function dcClosest(mid){try{const P=Object.values(prS().p||{}).filter(p=>(p.a==mid||p.b==mid)).sort((a,b)=>(b.pop||0)-(a.pop||0))[0];if(P){const o=P.a==mid?P.b:P.a;if(get(o))return o}}catch(e){}const m=dcMem(mid);const L=S.members.filter(x=>x.id!=mid&&x.group==(m&&m.group)&&isPlay(x)&&x.gen==(m&&m.gen));return L[0]?L[0].id:null}
 // ---- 5. titles ------------------------------------------------------------------------------------------------------------------------
 const DC_TITLES={group1:[['THE DREAM WE BUILT','ความฝันที่เราสร้าง'],['WHERE IT ALL BEGAN','จุดเริ่มต้นของทุกสิ่ง'],['THE ROAD WE WALKED','เส้นทางที่เราเดินมา'],['FIRST LIGHT','แสงแรก']],group:[['OUR GREATEST ERA','ยุคที่ยิ่งใหญ่ที่สุดของเรา'],['THE ROAD CONTINUES','เส้นทางยังดำเนินต่อไป'],['A NEW GENERATION','คนรุ่นใหม่'],['BEYOND THE SPOTLIGHT','เหนือแสงสปอตไลต์'],['THE SOUND OF US','เสียงของพวกเรา'],['STILL BLOOMING','ยังคงเบ่งบาน'],['THE YEARS BETWEEN','ระหว่างปีเหล่านั้น'],['NO TURNING BACK','ไม่มีทางหวนกลับ']],ge:[['BEYOND THE CROWN','เหนือมงกุฎ'],['THE NIGHT OF NAMES','ค่ำคืนแห่งรายชื่อ'],['EVERY SINGLE VOTE','ทุกคะแนนเสียง'],['THE RACE TO THE TOP','การแข่งขันสู่จุดสูงสุด']],grad:[['THE LAST CHAPTER','บทสุดท้าย'],['UNTIL WE MEET AGAIN','จนกว่าจะพบกันใหม่'],['FAREWELL, SPOTLIGHT','ลาก่อนแสงไฟ']],mem:[['HER OWN LIGHT','แสงของเธอเอง'],['THE GIRL WHO KEPT GOING','เด็กสาวที่ไม่ยอมหยุด'],['A STAR IN THE MAKING','ดาวที่กำลังก่อตัว'],['ONE STEP AT A TIME','ทีละก้าว']]};
 function dcTitle(cat,first,theme,seed,name){const D=dcS(),pool=cat=='group'?(first?DC_TITLES.group1:DC_TITLES.group):DC_TITLES[cat];let L=pool.slice();if(theme)L=[theme,...L];
@@ -29618,7 +29625,7 @@ function dcBuildGroup(){const D=dcS(),gid=gsAg(),ck=`${gid}|group`,from=D.cov[ck
   if(L.length>=4)sc.push({t:'tl',bg:'card_tl',pts:L.filter(e=>e.maj).slice(0,7).map(e=>({day:e.day,en:dcShort(e,1),th:dcShort(e,0)}))});
   L.forEach(e=>{sc.push(...dcEventScenes(e,doc));D.used.ev[e.id]=1})});
  // today: two members from different generations / popularity levels
- const now=S.members.filter(m=>m.group==gid&&isAct(m));if(now.length){const ids=dcSpread(now.map(m=>m.id),3);const gens=[...new Set(now.map(m=>m.gen))].sort((a,b)=>b-a);const young=now.filter(m=>m.gen==gens[0]).sort((a,b)=>b.pop-a.pop)[0];
+ const now=S.members.filter(m=>m.group==gid&&isPlay(m));if(now.length){const ids=dcSpread(now.map(m=>m.id),3);const gens=[...new Set(now.map(m=>m.gen))].sort((a,b)=>b-a);const young=now.filter(m=>m.gen==gens[0]).sort((a,b)=>b.pop-a.pop)[0];
   sc.push({t:'card',bg:'card_era',n:doc.list.length+1,title:{en:'Today',th:'วันนี้'},sub:{en:jd(S.day),th:jd(S.day)}});doc.list.push({ch:doc.list.length+1,title:{en:'Today',th:'วันนี้'},at:sc.length-1});
   [ids[0],young&&young.id!=ids[0]?young.id:ids[2]].filter(Boolean).forEach(id=>{const iv=dcIv('now',id,{id:'now:'+doc.id},doc.seed);if(iv)sc.push({t:'iv',bg:DC_IVBG[dcHash(id)%5],...iv})})}
  sc.push({t:'credits'});D.cov[ck]=S.day;return{doc}}
@@ -29696,7 +29703,7 @@ function dcImgUrl(spec,doc){if(!spec)return'';const k=spec.k;
 function dcFigUrl(mid,doc){return dcUrl(`fg:${mid}:${doc.ivRid}`,()=>{const m=dcMem(mid);if(!m)return'';return`<svg viewBox="0 -8 100 130" xmlns="http://www.w3.org/2000/svg">${dcFig(m,{cd:dcCzCur(doc,mid),pose:0,ex:2})}</svg>`})}
 // ---- 8. posters ---------------------------------------------------------------------------------------------------------------------------
 function dcPosterMembers(d){const gid=d.gid;if(d.cat=='mem'||d.cat=='grad')return[d.mid];if(d.cat=='ge'){const E=geGet((d.eids||[]).at(-1));return E?E.final.rows.filter(r=>r.rank).sort((a,b)=>a.rank-b.rank).slice(0,5).map(r=>r.id):[]}
- const L=S.members.filter(m=>(m.group==gid)&&isAct(m)).sort((a,b)=>b.pop-a.pop);const gens=[...new Set(L.map(m=>m.gen))];const pick=[];gens.forEach(g=>{const x=L.find(m=>m.gen==g&&!pick.includes(m));if(x)pick.push(x)});L.forEach(m=>{if(pick.length<7&&!pick.includes(m))pick.push(m)});return pick.slice(0,7).map(m=>m.id)}
+ const L=S.members.filter(m=>(m.group==gid)&&isPlay(m)).sort((a,b)=>b.pop-a.pop);const gens=[...new Set(L.map(m=>m.gen))];const pick=[];gens.forEach(g=>{const x=L.find(m=>m.gen==g&&!pick.includes(m));if(x)pick.push(x)});L.forEach(m=>{if(pick.length<7&&!pick.includes(m))pick.push(m)});return pick.slice(0,7).map(m=>m.id)}
 function dcPosterSvg(d){const W=600,H=880,ids=dcPosterMembers(d),L=ids.map(dcMem).filter(Boolean),lay=d.cat=='group'?dcHash(d.id)%3:0;
  const bgk={group:['stage','auditorium','history'][lay],ge:'election',grad:'graduation',mem:['iv_key','theater','bw'][dcHash(d.id)%3]}[d.cat],bg=DOCBG.svg(bgk,d.seed).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  let figs='';if(d.cat=='group'){const n=L.length;L.forEach((m,i)=>{const s=n>5?2.1:2.5,cx=W/2+(i-(n-1)/2)*(W/Math.max(n,1))*.95,y=H-200*s-150+(Math.abs(i-(n-1)/2)*16);figs+=`<g transform="translate(${(cx-50*s).toFixed(0)} ${y.toFixed(0)}) scale(${s})">${dcFig(m,{cd:dcCzCur(d,m.id),pose:0})}</g>`})}
@@ -29713,7 +29720,7 @@ function dcPosterUrl(d){return d?dcUrl('po:'+d.id,()=>dcPosterSvg(d)):''}
 const dcCatN=c=>({group:DC_T('Group Documentary','สารคดีวง'),mem:DC_T('Member Documentary','สารคดีเมมเบอร์'),ge:DC_T('Election Documentary','สารคดีการเลือกตั้ง'),grad:DC_T('Graduation Documentary','สารคดีจบการศึกษา')})[c];
 const dcDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 V.doc=function(){const D=dcS();if(!D)return'';const gid=gsAg(),L=D.list.filter(d=>d.gid==gid).slice().reverse(),N=ui.docNew;
- const mem=S.members.filter(m=>m.group==gid&&(isAct(m)||m.status=='trainee')).sort((a,b)=>b.pop-a.pop),grads=[...S.members.filter(m=>m.group==gid&&m.grad),...(S.alumni||[]).filter(m=>m.group==gid&&m.dep&&m.dep.kind=='grad')].filter(m=>!D.used.ev['graddoc:'+m.id]);
+ const mem=S.members.filter(m=>m.group==gid&&isPlay(m)).sort((a,b)=>b.pop-a.pop),grads=[...S.members.filter(m=>m.group==gid&&m.grad),...(S.alumni||[]).filter(m=>m.group==gid&&m.dep&&m.dep.kind=='grad')].filter(m=>!D.used.ev['graddoc:'+m.id]);
  const ck=D.cov[`${gid}|group`];
  const pick=N=='mem'?`<div class="dcpick"><b>${DC_T('Choose a member','เลือกเมมเบอร์')}</b><div class="dcmg">${mem.map(m=>`<button class="dcmb" onclick="dcCreate('mem',${m.id})">${ptc(m,44)}<span>${esc(m.name)}</span></button>`).join('')}</div></div>`:N=='grad'?`<div class="dcpick"><b>${DC_T('Choose a graduating / graduated member','เลือกเมมเบอร์ที่จบการศึกษา')}</b><div class="dcmg">${grads.map(m=>`<button class="dcmb" onclick="dcCreate('grad',${m.id})">${ptc(m,44)}<span>${esc(m.name)}</span></button>`).join('')||`<p class="st">${DC_T('No graduation to tell yet.','ยังไม่มีเรื่องการจบการศึกษา')}</p>`}</div></div>`:'';
  return`<div class="dcwrap"><div class="dchero"><span class="dckick">DOCUMENTARY · ドキュメンタリー</span><h2>${DC_T('Documentaries','สารคดี')}</h2><p>${DC_T('Films made from your group\'s real history. Each new Group Documentary continues where the last one ended.','ภาพยนตร์สารคดีที่สร้างจากประวัติศาสตร์จริงของวง สารคดีวงเรื่องใหม่จะเล่าต่อจากเรื่องล่าสุดเสมอ')}</p>
@@ -29749,7 +29756,7 @@ try{Object.assign(I18N_TH,{'Documentaries':'สารคดี','Screening Room 
 // film grain for the player, drawn once
 (function(){try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=22}x.putImageData(im,0,0);document.documentElement.style.setProperty('--dcgrain',`url(${c.toDataURL()})`)}catch(e){}})();
 // Practice Room: today's rehearsal, members in their practice wear (cz-practice.js)
-{const f=V.training;V.training=function(){let h=f.apply(this,arguments);try{if(!S||!S.members.length)return h;const L=S.members.filter(m=>m.group==gsAg()&&(isAct(m)||m.status=='trainee')&&!(m.wel&&m.wel.leave));if(!L.length)return h;
+{const f=V.training;V.training=function(){let h=f.apply(this,arguments);try{if(!S||!S.members.length)return h;const L=S.members.filter(m=>m.group==gsAg()&&isPlay(m)&&!(m.wel&&m.wel.leave));if(!L.length)return h;
  const k=S.day%Math.max(1,L.length),ids=[...L.slice(k),...L.slice(0,k)].slice(0,5).map(m=>m.id),u=dcUrl('pr:'+S.day+':'+ids.join(','),()=>dcRoomSvg({bg:'rehearsal',ids,pr:1},null));
  const pic=`<div class="c prroom"><img src="${u}" alt="" decoding="async"><span>${DC_T('Today in the practice room','วันนี้ในห้องซ้อม')} · ${ids.map(dcFirst).join(', ')}</span></div>`;const i=h.indexOf('<div class="c');return i>=0?h.slice(0,i)+pic+h.slice(i):pic+h}catch(e){console.error(e);return h}}}
 
@@ -30652,7 +30659,7 @@ const GD=[
  s:[['Sort by Fanbase, a skill or age to compare members.','เรียงตามแฟนเบส ทักษะ หรืออายุเพื่อเปรียบเทียบ'],['Open a profile and read the Stats tab.','เปิดโปรไฟล์แล้วดูแท็บสถิติ'],['Change her look in Appearance.','เปลี่ยนรูปลักษณ์ได้ที่หน้ารูปลักษณ์']],
  r:[['Skills: Vocal, Dance, Variety (0–1000) and Performance. Passion, Morale and Buzz (trend) change with events.','ทักษะ: ร้อง เต้น วาไรตี้ (0–1000) และการแสดง ส่วนแพชชั่น ขวัญกำลังใจ และกระแส (Buzz) เปลี่ยนตามเหตุการณ์']],t:[],rel:['training','care','fans']},
 {id:'trainee',c:'members',img:'groups',go:'groups',n:['Trainees & group membership','เด็กฝึกและการเป็นเมมเบอร์'],
- i:['New members start as Trainees.','เมมเบอร์ใหม่เริ่มเป็นเด็กฝึก'],w:['Trainees belong to a group but not to a team. Putting a Trainee in a team makes her an active member. Trainees have their own theater and can join some events.','เด็กฝึกอยู่ในวงแต่ยังไม่มีทีม เมื่อจัดเข้าทีมจะกลายเป็นเมมเบอร์แอคทีฟ เด็กฝึกมีเธียเตอร์ของตัวเองและร่วมบางอีเวนต์ได้'],
+ i:['New members start as Trainees.','เมมเบอร์ใหม่เริ่มเป็นเด็กฝึก'],w:['Trainees belong to a group but not to a team. Putting a Trainee in a team makes her an active member. Trainees have their own theater and can take part in the same activities as active members: singles, concerts, tours, dramas, Janken Tournament, Matsuri, events, units and more. Only team Stages, captain positions and Concurrent Positions need a team.','เด็กฝึกอยู่ในวงแต่ยังไม่มีทีม เมื่อจัดเข้าทีมจะกลายเป็นเมมเบอร์แอคทีฟ เด็กฝึกมีเธียเตอร์ของตัวเองและร่วมกิจกรรมได้เหมือนเมมเบอร์แอคทีฟ ทั้งซิงเกิล คอนเสิร์ต ทัวร์ ซีรีส์ จังเก้น มัตสึริ อีเวนต์ ยูนิต และอื่น ๆ มีเพียงสเตจของทีม ตำแหน่งกัปตัน และตำแหน่งควบวงที่ต้องอยู่ในทีม'],
  a:['Main menu › Group & Team','เมนูหลัก › กลุ่มและทีม'],s:[['Create a team.','สร้างทีม'],['Assign Trainees to it.','จัดเด็กฝึกเข้าทีม'],['Debut the group when 5 members are active.','เดบิวต์วงเมื่อมีเมมเบอร์แอคทีฟ 5 คน']],
  r:[['A group needs at least 5 active members to debut.','วงต้องมีเมมเบอร์แอคทีฟอย่างน้อย 5 คนจึงจะเดบิวต์ได้'],['Trainee salary is lower than an active member’s.','เงินเดือนเด็กฝึกต่ำกว่าเมมเบอร์แอคทีฟ']],t:[],rel:['groups']},
 // ---- Group & Team ----
@@ -30664,7 +30671,7 @@ const GD=[
  i:['Change teams in one announced move.','ปรับทีมทั้งหมดในการประกาศครั้งเดียว'],w:['Draft a new team layout (or a Shuffle), review every change, then announce it. Members react, fans discuss it and the theaters move to the new teams on the date you set.','ร่างการจัดทีมใหม่ (หรือสับเปลี่ยนทีม) ตรวจทุกการเปลี่ยนแปลง แล้วประกาศ เมมเบอร์มีปฏิกิริยา แฟนพูดถึง และเธียเตอร์เปลี่ยนตามวันที่กำหนด'],
  a:['Group & Team › Team Restructuring / Shuffle Team','กลุ่มและทีม › ปรับโครงสร้างทีม / สับเปลี่ยนทีม'],s:[['Start a draft and move members.','เริ่มร่างแล้วย้ายเมมเบอร์'],['Check the change list.','ตรวจรายการที่เปลี่ยน'],['Announce; history keeps every past structure.','ประกาศ ประวัติจะเก็บโครงสร้างเก่าทุกครั้ง']],r:[],t:[],rel:['groups','theater']},
 {id:'units',c:'group',img:'units',go:'units',n:['Units & Solo Artists','ยูนิตและศิลปินเดี่ยว'],
- i:['Smaller formations inside your company.','กลุ่มย่อยภายในบริษัท'],w:['A unit (2–12 members from any team or sister group, no Trainees) or a Solo Artist releases its own singles and albums; members stay in their group and team.','ยูนิต (2–12 คน จากทีมใดหรือวงน้องสาวก็ได้ ไม่รวมเด็กฝึก) หรือศิลปินเดี่ยวปล่อยซิงเกิลและอัลบั้มของตัวเอง เมมเบอร์ยังอยู่วงและทีมเดิม'],
+ i:['Smaller formations inside your company.','กลุ่มย่อยภายในบริษัท'],w:['A unit (2–12 members from any team or sister group, Trainees included) or a Solo Artist releases its own singles and albums; members stay in their group and team.','ยูนิต (2–12 คน จากทีมใดหรือวงน้องสาวก็ได้ รวมเด็กฝึก) หรือศิลปินเดี่ยวปล่อยซิงเกิลและอัลบั้มของตัวเอง เมมเบอร์ยังอยู่วงและทีมเดิม'],
  a:['Group & Team › Units / Solo Artists','กลุ่มและทีม › ยูนิต / ศิลปินเดี่ยว'],s:[['Create a unit and choose members.','สร้างยูนิตและเลือกเมมเบอร์'],['Switch to it with the group selector to plan its releases.','สลับไปที่ยูนิตด้วยตัวเลือกวงเพื่อวางแผนผลงาน']],r:[],t:[],rel:['groups','single']},
 // ---- Training & Care ----
 {id:'training',c:'care',img:'training',go:'training',n:['Training & skills','การฝึกซ้อมและทักษะ'],
@@ -41487,7 +41494,7 @@ function ssvGo(c,to){const i=ssvIx(c);if(SSV_ST[i+1]!==to)return false;
 // ---- create / configure ----------------------------------------------------------------------------------------------------------
 function ssvNew(th){const X=ssvS();th=SSV_TH[th]?th:'season';const T=SSV_TH[th],G=ssvGroups(),d=S.day;if(!G.length)return null;
  const c={id:'sv'+(++X.seq),no:X.seq,v:1,st:'draft',made:d,host:(G.find(g=>g.id==(gsMain()||{}).id)||G[0]).id,title:SV_T(T[2],T[3]),desc:SV_T(T[4],T[5]),theme:th,con:T[8],poster:{bg:T[6],col:T[7].slice()},
-  pos:Math.min(7,Math.max(1,S.members.filter(isAct).length)),groups:G.map(g=>g.id),elig:{tr:0,days:0,age:0,sex:''},app:{vol:1,inv:1,man:0,dec:1},
+  pos:Math.min(7,Math.max(1,S.members.filter(isPlay).length)),groups:G.map(g=>g.id),elig:{tr:1,days:0,age:0,sex:''},app:{vol:1,inv:1,man:0,dec:1},
   vote:{m:{cd:1,tk:1,merch:0,promo:1,mis:0},chg:1,disp:'full'},win:{cen:'first',all:1,n:0},fmt:'cd',rules:'',d:{ann:d,ao:d+1,ac:d+8,vo:d+11,vc:d+20,res:d+22,prod:d+24,rel:d+58},
   ap:{},hist:[],news:[],cand:[],tx:[],ts:0,sr:0,rej:[],votes:{},rk:[],ev:[],done:{},skip:{},beh:{one:0,div:0},inc:0,yen:0};
  X.list.push(c);return c}
@@ -43055,9 +43062,9 @@ const DTO_ST={plan:['Planning','วางแผน'],book:['Booking','กำล�
 function dtoStatus(T){if(T.rec)return T.rec.st;const L=dtoAct(T);if(T.cx||(!L.length&&T.stops.length&&dtoStops(T).length))return'cancel';if(!L.length)return'plan';const dn=L.filter(c=>c.status=='done').length;if(dn==L.length)return'done';if(dn||L.some(c=>c.status=='live'))return'live';if(L.every(c=>c.status!='plan'))return L[0].start-S.day<=30||L.some(c=>c.status=='sales')?'up':'conf';return L.some(c=>c.status!='plan')||L.every(c=>c.vid)?'book':'plan'}
 
 // ---- create and edit -------------------------------------------------------------------------------------------------------------
-const dtoGroups=()=>S.groups.filter(g=>!g.dis&&!g.ext&&g.type!='unit'&&g.type!='solo'&&S.members.some(m=>gsGid(m)==g.id&&isAct(m)));
+const dtoGroups=()=>S.groups.filter(g=>!g.dis&&!g.ext&&g.type!='unit'&&g.type!='solo'&&S.members.some(m=>gsGid(m)==g.id&&isPlay(m)));
 const dtoCan=m=>!!m&&m.status!='graduated'&&!wlAway(m);
-const dtoPool=gid=>S.members.filter(m=>gsGid(m)==gid&&isAct(m)&&dtoCan(m));
+const dtoPool=gid=>S.members.filter(m=>gsGid(m)==gid&&isPlay(m)&&dtoCan(m));
 const dtoTrainees=gid=>S.members.filter(m=>gsGid(m)==gid&&m.status=='trainee'&&dtoCan(m));
 function dtoCreate(o){const g=grp(+o.gid),nm=dtoTxt(o.name);if(!g||!dtoGroups().includes(g))return toast(CV_T('Choose an active group with members.','เลือกวงที่ยังทำกิจกรรมและมีเมมเบอร์'),'err'),null;if(!nm)return toast(CV_T('Enter the tour name.','กรอกชื่อทัวร์'),'err'),null;
  if(!(o.start>=S.day+CC_LEAD))return toast(CV_T(`The tour can start on ${jd(S.day+CC_LEAD)} at the earliest.`,`ทัวร์เริ่มได้เร็วที่สุดวันที่ ${jd(S.day+CC_LEAD)}`),'err'),null;if(!(o.end>=o.start))return toast(CV_T('The end date must be after the start date.','วันจบต้องอยู่หลังวันเริ่ม'),'err'),null;
@@ -43257,11 +43264,11 @@ function dtoStopCard(T,C,n){const V=ccV(C.vid),pl=C.status=='plan',E=pl?ccErrs(C
  <div class="row">${pl?`<button class="b s ${V?'':'p'}" onclick="dtoStopPg('${C.id}','venue')">${V?CV_T('Change venue','เปลี่ยนสถานที่'):CV_T('Choose venue','เลือกสถานที่')}</button>`:''}${['plan','conf','sales'].includes(C.status)?`<button class="b s" onclick="dtoStopPg('${C.id}','set')">${CV_T('Setlist','เซ็ตลิสต์')}</button>`:''}${pl?`<button class="b s" onclick="dtoStopPg('${C.id}','sched')">${CV_T('Shows and times','รอบและเวลา')}</button><button class="b s" ${V?'':'disabled'} onclick="dtoStopPg('${C.id}','tix')">${CV_T('Tickets','บัตร')}</button>`:`<button class="b s p" onclick="dtoStopPg('${C.id}','${C.status=='done'?'rep':'sales'}')">${C.status=='done'?CV_T('Results','ผลการแสดง'):CV_T('Ticket sales','ยอดขายบัตร')}</button>`}${pl&&V?`<button class="b s p" ${E.length?'disabled':''} onclick="dtoBookAsk('${C.id}')">${CV_T('Book','จอง')}</button>`:''}${['plan','conf','sales'].includes(C.status)?`<button class="b s warn" onclick="dtoDel('${C.id}')">${pl?CV_T('Remove','ลบ'):CV_T('Cancel','ยกเลิก')}</button>`:''}</div></article>`}
 // ---- members ---------------------------------------------------------------------------------------------------------------------------------
 function dtoRole(T,m){const g=grp(T.gid)||{};if(g.cap==m.id)return CV_T('Captain','กัปตัน');if(g.vcap==m.id)return CV_T('Vice captain','รองกัปตัน');const l=(g.tl||{})[m.tid]||{};return l.cap==m.id?CV_T('Team captain','กัปตันทีม'):l.vice==m.id?CV_T('Team vice captain','รองกัปตันทีม'):''}
-function dtoMemHtml(T){const ed=!dtoStops(T).length||dtoStops(T).some(C=>C.status=='plan'),all=[...dtoPool(T.gid),...(ui.dttr?dtoTrainees(T.gid):[])],on=new Set(T.parts),L=[...new Set([...all,...T.parts.map(get).filter(Boolean)])].sort((a,b)=>on.has(b.id)-on.has(a.id)||b.pop-a.pop),aw=S.members.filter(m=>gsGid(m)==T.gid&&isAct(m)&&wlAway(m)),tr=dtoTrainees(T.gid).length;const M=T.parts.map(get).filter(Boolean),av=f=>M.length?Math.round(avg(M.map(f))):0,k=dtoAct(T).filter(C=>C.status!='done'&&C.vid).map(C=>[C,dtoDense(T,C)]).sort((a,b)=>b[1]-a[1])[0];
+function dtoMemHtml(T){const ed=!dtoStops(T).length||dtoStops(T).some(C=>C.status=='plan'),all=[...dtoPool(T.gid),],on=new Set(T.parts),L=[...new Set([...all,...T.parts.map(get).filter(Boolean)])].sort((a,b)=>on.has(b.id)-on.has(a.id)||b.pop-a.pop),aw=S.members.filter(m=>gsGid(m)==T.gid&&isPlay(m)&&wlAway(m));const M=T.parts.map(get).filter(Boolean),av=f=>M.length?Math.round(avg(M.map(f))):0,k=dtoAct(T).filter(C=>C.status!='done'&&C.vid).map(C=>[C,dtoDense(T,C)]).sort((a,b)=>b[1]-a[1])[0];
  return`<div class="dto-ks">${dtoK(CV_T('On the tour','ร่วมทัวร์'),M.length)}${dtoK(CV_T('Average Energy','พลังงานเฉลี่ย'),av(m=>m.en))}${dtoK(CV_T('Physical Health','สุขภาพกาย'),av(m=>wlOf(m).ph))}${dtoK(CV_T('Mental Health','สุขภาพใจ'),av(m=>wlOf(m).mh))}${k?dtoK(CV_T('Busiest 7 days','7 วันที่หนักที่สุด'),`${k[1]} ${CV_T('shows','รอบ')}`,dtoCityOf(k[0])):''}</div>
  <div class="dto-box"><h3>${dtoI('ppl')}${CV_T('Tour roster','รายชื่อเมมเบอร์ทัวร์')}</h3><p class="st">${ed?CV_T('Tap a member to take her out or bring her back. Members on leave or graduated never join by themselves. The roster applies to stops that are not booked yet.','แตะเพื่อนำออกหรือเพิ่มกลับ เมมเบอร์ที่ลาพักหรือจบการศึกษาแล้วจะไม่เข้าร่วมเอง รายชื่อนี้ใช้กับจุดที่ยังไม่จอง'):CV_T('Every stop is booked, so the roster is fixed. A member who goes on leave sits out automatically.','จองครบทุกจุดแล้ว รายชื่อจึงล็อก หากเมมเบอร์ลาพักจะไม่ขึ้นแสดงโดยอัตโนมัติ')}</p>
  <div class="dto-mem">${L.map(m=>{const w=wlOf(m),r=dtoRole(T,m),i=on.has(m.id),a=wlAway(m);return`<button class="${i?'on':''}" ${ed?'':'disabled'} aria-pressed="${i}" onclick="dtoMemTog(${m.id})">${ptc(m,54)}<b>${esc(m.name)}</b>${r||m.status=='trainee'||a?`<em>${a?CV_T('On leave','ลาพัก'):r||CV_T('Trainee','เทรนี')}</em>`:''}<span>${CV_T('Popularity','ความนิยม')} ${Math.round(m.pop)}</span>${[['en',m.en],['ph',w.ph],['mh',w.mh]].map(([c,v])=>`<i class="${c}"><s style="width:${dtoCl(v,0,100)}%"></s></i>`).join('')}</button>`}).join('')}</div><p class="dto-leg2"><i class="en"></i>${CV_T('Energy','พลังงาน')} <i class="ph"></i>${CV_T('Physical','กาย')} <i class="mh"></i>${CV_T('Mental','ใจ')}</p>
- ${ed?`<div class="row"><button class="b s" onclick="dtoDo(T=>dtoRoster(T,dtoPool(T.gid).map(m=>m.id)))">${CV_T('All active members','เมมเบอร์ที่ทำกิจกรรมทั้งหมด')}</button>${tr?`<button class="b s ${ui.dttr?'p':''}" onclick="ui.dttr=!ui.dttr;render()">${CV_T('Show trainees','แสดงเทรนี')} (${tr})</button>`:''}</div>`:''}${aw.length?`<p class="st">${CV_T('On leave','ลาพัก')}: ${aw.map(m=>esc(m.name)).join(', ')}</p>`:''}</div>`}
+ ${ed?`<div class="row"><button class="b s" onclick="dtoDo(T=>dtoRoster(T,dtoPool(T.gid).map(m=>m.id)))">${CV_T('All active members','เมมเบอร์ที่ทำกิจกรรมทั้งหมด')}</button></div>`:''}${aw.length?`<p class="st">${CV_T('On leave','ลาพัก')}: ${aw.map(m=>esc(m.name)).join(', ')}</p>`:''}</div>`}
 // ---- tickets ------------------------------------------------------------------------------------------------------------------------------------
 function dtoSpark(H,cap){if(!H||H.length<2)return'';const W=220,h=44,mx=Math.max(1,cap),n=H.length-1;return`<svg class="dto-sp" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 ${h}${H.map((v,i)=>`L${(i/n*W).toFixed(1)} ${(h-Math.min(1,v/mx)*(h-3)).toFixed(1)}`).join('')}L${W} ${h}Z"/></svg>`}
 function dtoTixPg(T){const L=dtoAct(T).filter(C=>C.vid),P=L.some(C=>C.status=='plan');return`${P?`<div class="dto-box"><h3>${dtoI('tik')}${CV_T('Pricing for planned stops','ราคาบัตรของจุดที่ยังไม่จอง')}</h3><div class="dto-set"><label>${CV_T('Price level','ระดับราคา')}<select onchange="dtoUp('pm',this.value)">${[[.75,'Low','ต่ำ'],[.9,'Slightly low','ค่อนข้างต่ำ'],[1,'Recommended','ตามที่แนะนำ'],[1.15,'Slightly high','ค่อนข้างสูง'],[1.35,'High','สูง']].map(z=>`<option value="${z[0]}" ${z[0]==T.pm?'selected':''}>${CV_T(z[1],z[2])} (${Math.round(z[0]*100)}%)</option>`).join('')}</select></label><label>${CV_T('Ticket sale opens','เปิดขายบัตรล่วงหน้า')}<select onchange="dtoUp('lead',this.value)">${[60,45,30,20].map(n=>`<option value="${n}" ${n==T.lead?'selected':''}>${n} ${CV_T('days before','วันก่อนแสดง')}</option>`).join('')}</select></label></div><p class="st">${CV_T('Higher prices earn more per ticket but fewer people buy. Set each category and quantity on the stop’s ticket page.','ราคาสูงได้เงินต่อใบมากขึ้นแต่คนซื้อน้อยลง ตั้งราคาและจำนวนรายประเภทได้ในหน้าบัตรของแต่ละจุด')}</p></div>`:''}
@@ -43741,7 +43748,7 @@ function matUse(T){const h=matHall(T),F=matFloor(T);if(!h||!F)return null;const 
  let conc=Math.floor(free/2)+(F.st?Math.floor(T.con.aud*.8):0);if(h.cap)conc=Math.min(conc,Math.floor(h.cap*.8));return{m2:h.m2,booth,back,store,rec,exit,stage,free,conc,day:Math.floor(conc*2.2)}}
 
 // ---- members -------------------------------------------------------------------------------------------------------------
-function matCan(m){if(!m)return CV_T('Not in the company','ไม่อยู่ในค่ายแล้ว');if(m.status=='graduated')return CV_T('Graduated','จบการศึกษาแล้ว');if(m.status=='trainee'||!isAct(m))return CV_T('Not an active member yet','ยังไม่ใช่เมมเบอร์ที่ทำกิจกรรม');if(wlAway(m))return CV_T('On leave','พักงานอยู่');try{if(!bsDeb(m))return CV_T('Her group has not debuted','วงยังไม่เดบิวต์')}catch(e){}return''}
+function matCan(m){if(!m)return CV_T('Not in the company','ไม่อยู่ในค่ายแล้ว');if(m.status=='graduated')return CV_T('Graduated','จบการศึกษาแล้ว');if(!isPlay(m))return CV_T('Not an active member yet','ยังไม่ใช่เมมเบอร์ที่ทำกิจกรรม');if(wlAway(m))return CV_T('On leave','พักงานอยู่');try{if(!bsDeb(m))return CV_T('Her group has not debuted','วงยังไม่เดบิวต์')}catch(e){}return''}
 let MAT_SELF=null,MAT_BZ={k:'',M:new Map()};
 function matBusy(T,id){const k=[S.day,T.id,T.start,T.days,ccS().list.length,matS().list.map(x=>x.st).join('')].join();if(MAT_BZ.k!=k)MAT_BZ={k,M:new Map()};if(MAT_BZ.M.has(id))return MAT_BZ.M.get(id);let r='';MAT_SELF=T.id;try{const c=gsCommits(id,T.start,T.start+T.days-1).find(c=>(c.s??0)<1110&&(c.e??1440)>540);if(c)r=`${matD(c.day)}: ${c.label||c.type}`}catch(e){console.error(e)}finally{MAT_SELF=null}MAT_BZ.M.set(id,r);return r}
 const matWhy=(T,m)=>matCan(m)||matBusy(T,m.id);
@@ -43828,7 +43835,7 @@ function matSat(){const L=matS().list.filter(T=>T.rec&&T.rec.st=='done').slice(-
 function matPop(T){const M=matParts(T);return M.length?avg(M.map(m=>m.pop)):0}
 let MAT_DM={};
 function matDemand(T){const key=[S.day,T.id,T.start,T.days,T.vid,T.parts.length,T.parts[0],T.booths.length,!!T.con,Object.keys(T.promo).join(),Object.values(T.tix).map(t=>t.price+''+t.on).join()].join('|');if(MAT_DM.k==key)return MAT_DM.v;
- const v=matV(T.vid),P=new Set(T.parts),fb=S.fb,G={};S.members.forEach(m=>{if(isAct(m)){const g=gsGid(m);G[g]=G[g]||[0,0];G[g][1]+=m.pop+5;if(P.has(m.id))G[g][0]+=m.pop+5}});const share=avg(Object.values(G).filter(z=>z[0]).map(z=>z[0]/z[1]))||0,wf={casual:.007,oshi:.04,dedicated:.1,hardcore:.17,collector:.13,dormant:.001};let fans=0;
+ const v=matV(T.vid),P=new Set(T.parts),fb=S.fb,G={};S.members.forEach(m=>{if(isPlay(m)){const g=gsGid(m);G[g]=G[g]||[0,0];G[g][1]+=m.pop+5;if(P.has(m.id))G[g][0]+=m.pop+5}});const share=avg(Object.values(G).filter(z=>z[0]).map(z=>z[0]/z[1]))||0,wf={casual:.007,oshi:.04,dedicated:.1,hardcore:.17,collector:.13,dormant:.001};let fans=0;
  if(fb)fb.segs.forEach(s=>{if(!(s.n>0))return;let i=s.k!=null?(P.has(s.k)?1:.12):.4*share;if(s.k==null||!P.has(s.k)){let o=0;for(const j in s.o)if(P.has(+j))o+=s.o[j];i=Math.max(i,.7*Math.min(1,o/s.n))}fans+=s.n*(wf[s.ft]||.01)*i*(s.reg&&s.reg!='Japan'?.03:1)*(.6+(s.eng??50)/120)});
  const acc=v?(CC_ACC[v.pref]||({Chiba:.92,Kyoto:.78,Hyogo:.78,Hiroshima:.52,Miyagi:.55}[v.pref])||.5):.6,pb=1+Object.keys(T.promo).reduce((a,k)=>a+(MAT_PR[k]?MAT_PR[k][3]:0),0),ps=matSat(),near=matS().list.filter(x=>x!==T&&x.st!='plan'&&x.st!='cancel'&&Math.abs((x.start??(x.rec||{}).start)-T.start)<75).length,att=1+Math.min(.35,T.booths.length*.018)+(T.con?.18:0);
  const gen=130*acc*(1+matPop(T)/35)*pb,we=[...Array(T.days)].map((_,d)=>(ccWE(T.start+d)?1:.55)*Math.pow(.86,d)),base=(fans*acc*pb+gen)*(ps==null?1:.7+ps/160)*Math.pow(.72,near)*att;
@@ -44354,11 +44361,11 @@ function bkHeat(gid){let h=0;try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-
 const bkGScore=gid=>xeGRep(gid)+bkHeat(gid);
 // ---- Push Members ------------------------------------------------------------------------------------------------------------------
 const bkPushed=id=>{const B=bkS();return!!B&&B.push.includes(id)};
-function bkPushList(){const B=bkS();if(!B)return[];const L=B.push.filter(id=>{const m=get(id);return m&&isAct(m)});return L}
+function bkPushList(){const B=bkS();if(!B)return[];const L=B.push.filter(id=>{const m=get(id);return m&&isPlay(m)});return L}
 // attention is shared: up to 3 members per group get the full effect
 function bkPushMul(id){if(!bkPushed(id))return 1;const g=gsGid(get(id)),n=bkPushList().filter(x=>gsGid(get(x))==g).length;return 1+.9*Math.min(1,3/n)}
 const bkPushAdd=id=>(bkPushMul(id)-1)*22;
-function bkPushTog(id){const B=bkS(),m=get(id);if(!B||!m)return;const i=B.push.indexOf(id);if(i>=0)B.push.splice(i,1);else{if(!isAct(m))return toast(CV_T('This member is not active.','เมมเบอร์คนนี้ไม่ได้ทำงานอยู่'),'err');B.push.push(id)}render()}
+function bkPushTog(id){const B=bkS(),m=get(id);if(!B||!m)return;const i=B.push.indexOf(id);if(i>=0)B.push.splice(i,1);else{if(!isPlay(m))return toast(CV_T('This member is not active.','เมมเบอร์คนนี้ไม่ได้ทำงานอยู่'),'err');B.push.push(id)}render()}
 // ---- fit and selection ------------------------------------------------------------------------------------------------------------------
 function bkFit(r,m){const J=bkJ(r),CR=J?J.crit:XE_EVAL[r.cat]||[];if(!CR.length)return 50;const c={song:50,coord:50,eff:()=>1,brand:x=>+((x.aff||{})[r.brand]??50)};if(J)c.brand=r.brand;let s=0,w=0;CR.forEach(([,f,k])=>{let v=50;try{v=+f(m,c);if(!Number.isFinite(v))v=50}catch(e){}s+=cl(v)*k;w+=k});return w?s/w:50}
 const bkNew=m=>{const d=m.joined;return Number.isFinite(+d)&&S.day-d<240};
@@ -44367,7 +44374,7 @@ function bkConflict(mid,r){if(!r||!r.ind||!r.con)return null;const B=bkS();retur
 function bkWeight(r,m,C){const J=bkJ(r),pw=J?J.pw:.2,B=bkS(),n=(B.cnt[m.id]||{}).n||0,same=C.same&&C.same[m.id]||0;let w=Math.pow(Math.max(8,bkFit(r,m)),2.4);
  w*=(1-pw)+pw*Math.max(.15,bkStar(m)/45);w/=1+(C.load[m.id]||0)*.6;w/=1+same*.8;if(bkNew(m))w*=1.15;if(!n)w*=1.2;return w*bkPushMul(m.id)}
 function bkCtx(r,day){const same={};try{xeS().list.forEach(z=>{if(z.id==r.id||!['accepted','done'].includes(z.status)||Math.abs(z.day-day)>75)return;if(r.bk?z.bk==r.bk:z.type==r.type)(z.sel||[]).forEach(id=>{same[id]=(same[id]||0)+1})})}catch(e){}return{load:xmLoad(day,r.id),same}}
-const bkFree=(r,id,day)=>{const m=get(id),J=bkJ(r);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,day,r.id)&&!bkConflict(id,r)&&(r.status!='open'||r.req||!J||(+m.en||0)>=J.en*.5)};
+const bkFree=(r,id,day)=>{const m=get(id),J=bkJ(r);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,day,r.id)&&!bkConflict(id,r)&&(r.status!='open'||r.req||!J||(+m.en||0)>=J.en*.5)};
 function bkDraw(r,pool,n,day){const C=bkCtx(r,day),P=pool.filter(m=>bkFree(r,m.id,day)).map(m=>({m,w:bkWeight(r,m,C)})),out=[];
  // a booking for several people keeps about a third of its places for members with little booking work so far
  const cnt=id=>((bkS().cnt[id]||{}).n||0)+(C.load[id]||0),keep=n>=4?Math.floor(n/3):0;const take=(L)=>{const T=L.reduce((a,z)=>a+z.w,0);let x=Math.random()*T,k=0;for(;k<L.length-1;k++){x-=L[k].w;if(x<=0)break}return L[k]};
@@ -44389,7 +44396,7 @@ function bkCond(r){const J=bkJ(r),C=xeCond(r).filter(c=>!/chooses the members|na
 const bkPickW=(L,w)=>{const W=L.map(w),T=W.reduce((a,b)=>a+b,0);if(!(T>0))return null;let x=Math.random()*T;for(let i=0;i<L.length;i++){x-=W[i];if(x<=0)return L[i]}return L[L.length-1]};
 function bkJobW(J,stage,L){let w=J.f;const d=J.lv[0]-stage;w*=d<=0?1:d==1?.3:.04;if(stage>J.lv[1]+1)w*=.35;const same=L.filter(r=>r.bk==J.k);if(same.some(r=>r.status=='open'))w*=.12;w/=1+same.filter(r=>S.day-r.made<30).length*.5;
  const done=same.filter(r=>r.res);if(done.length)w*=.7+avg(done.slice(-4).map(r=>r.res.overall))/130;return w}
-function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length||!S.groups.length)return null;const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isAct));if(!G.length)return null;const live=!!o.live;
+function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length||!S.groups.length)return null;const G=S.groups.filter(g=>!g.dis&&gsMem(g.id).some(isPlay));if(!G.length)return null;const live=!!o.live;
  const g0=o.gid!=null?grp(o.gid):bkPickW(G,g=>12+bkGScore(g.id));if(!g0)return null;if((live||(o.bk&&BKJ[o.bk].live))&&!gsWith(g0.id,()=>Object.keys(S.songs||{}).length))return null; // no songs yet: nothing to perform
  const gs=bkGScore(g0.id),st=bkStage(gs);
  // interest: better known groups are asked more often, nobody is asked every time
@@ -44400,7 +44407,7 @@ function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length
  const sc=o.sc||(solo?'solo':J.sc[0]+J.sc[1]<=0?'solo':Math.random()<J.sc[0]/(J.sc[0]+J.sc[1])?'group':'sel');
  const os=xePick(J.org).split('|'),org=o.org||xeOrg(J.cat,os[0]),ind=J.con?(os[0]==org.nm?os[1]:'')||(['cosmetics','drinks','snacks','fashion'][org.nm.length%4]):null;
  const r={id:'xe'+(++X.seq),ch,bk:J.k,sc,cat:J.cat,type:J.n,org:org.id,orgNm:org.nm,acts:J.acts.slice(),mode:J.live?'player':'org',made:S.day,status:'open',excl:!!o.excl,brand:xePick(J.img)};if(J.con){r.ind=ind;r.con=J.con}
- const pool=sc=='solo'?S.members.filter(m=>isAct(m)&&(o.gid==null||gsGid(m)==o.gid)):gsMem(g0.id).filter(isAct);let gid=g0.id,who=null;
+ const pool=sc=='solo'?S.members.filter(m=>isPlay(m)&&(o.gid==null||gsGid(m)==o.gid)):gsMem(g0.id).filter(isPlay);let gid=g0.id,who=null;
  for(let k=0;k<6;k++){const day=o.day!=null?o.day:S.day+xeR(ch=='direct'?12:10,ch=='direct'?40:45);r.day=day;
   if(sc=='solo'){const id=o.mid!=null?(bkFree(r,o.mid,day)?o.mid:null):bkDraw(r,pool,1,day)[0];if(id==null)continue;who=id;gid=gsGid(get(id))}
   const base=sc=='solo'?gs*.35+bkStar(get(who))*.65+6:gs,lv=Math.max(J.lv[0],Math.min(J.lv[1],bkStage(base)+(Math.random()<.22?1:Math.random()<.3?-1:0)));r.lv=o.lv!=null?o.lv:lv;
@@ -44433,7 +44440,7 @@ function bkMake(ch,o={}){const X=xeS(),act=S.members.filter(xeOk);if(!act.length
 {const f=xeCancel;xeCancel=function(r){const out=f.apply(this,arguments);try{if(r&&r.status=='cancelled'){const B=bkS();B.con=B.con.filter(c=>c.rid!=r.id)}}catch(e){}return out}}
 // booking counters: each finished job once (also the jobs of older saves), kept after old records are cleared
 function bkScan(){const B=bkS();if(!B)return;xeS().list.forEach(r=>{if(r.status!='done'||r.bc||r.ch=='mp')return;r.bc=1;const ids=((r.res&&r.res.mem)||[]).map(z=>z.id),L=ids.length?ids:(r.sel||[]);L.forEach(id=>{const c=B.cnt[id]=B.cnt[id]||{n:0,s:0};c.n++;if(L.length==1)c.s++})})}
-{const f=tick;tick=function(){const out=f.apply(this,arguments);try{const B=bkS();if(B){bkScan();for(const k in B.rec){B.rec[k]=+(B.rec[k]*.9975).toFixed(3);if(B.rec[k]<.05)delete B.rec[k]}if(B.con.length)B.con=B.con.filter(c=>c.until>S.day);B.push=B.push.filter(id=>{const m=get(id);return m&&isAct(m)})}}catch(e){console.error(e)}return out}}
+{const f=tick;tick=function(){const out=f.apply(this,arguments);try{const B=bkS();if(B){bkScan();for(const k in B.rec){B.rec[k]=+(B.rec[k]*.9975).toFixed(3);if(B.rec[k]<.05)delete B.rec[k]}if(B.con.length)B.con=B.con.filter(c=>c.until>S.day);B.push=B.push.filter(id=>{const m=get(id);return m&&isPlay(m)})}}catch(e){console.error(e)}return out}}
 
 // =====================================================================================
 //  UI
@@ -44464,7 +44471,7 @@ function bkPushCard(m){const on=bkPushed(m.id),c=bkCnt(m.id),n=xeS().list.filter
  ${n?`<small class="st">${CV_T(`${n} accepted job(s) ahead`,`มีงานที่รับไว้แล้ว ${n} งาน`)}</small>`:''}<button class="b s ${on?'':'p'}" onclick="bkPushTog(${m.id})">${on?CV_T('Stop promoting','เลิกดัน'):CV_T('Promote','ดันเมมเบอร์คนนี้')}</button></div>`}
 V.xepush=function(){try{bkScan()}catch(e){}const F=ui.bkpf=ui.bkpf||{q:'',g:'',s:'pop'},q=(F.q||'').toLowerCase(),on=bkPushList().map(get),G=S.groups.filter(g=>!g.dis);
  const key={pop:m=>-(+m.pop||0),few:m=>bkCnt(m.id).n*1000+(+m.pop||0),many:m=>-bkCnt(m.id).n,solo:m=>-bkCnt(m.id).s,name:null}[F.s];
- let L=S.members.filter(m=>isAct(m)&&!bkPushed(m.id)&&(!F.g||gsGid(m)==+F.g)&&(!q||m.name.toLowerCase().includes(q)));L.sort(F.s=='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>key(a)-key(b));const N=ui.bkpn||48;
+ let L=S.members.filter(m=>isPlay(m)&&!bkPushed(m.id)&&(!F.g||gsGid(m)==+F.g)&&(!q||m.name.toLowerCase().includes(q)));L.sort(F.s=='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>key(a)-key(b));const N=ui.bkpn||48;
  return`<div class="bkpush" data-notr><h2 class="ht">${CV_T('Push Members','ดันเมมเบอร์')}</h2><p class="st">${CV_T('Members you promote are considered more often for every kind of booking. The job still has to suit them, and nobody is guaranteed a place.','เมมเบอร์ที่คุณดันจะถูกพิจารณาบ่อยขึ้นในงานจ้างทุกแบบ แต่ยังต้องเหมาะกับงาน และไม่ได้การันตีว่าจะได้งานเสมอ')}</p>
  <div class="c"><h3>${CV_T('Currently promoted','เมมเบอร์ที่กำลังดัน')} (${on.length})</h3>${G.filter(g=>on.filter(m=>gsGid(m)==g.id).length>3).map(g=>`<p class="st thwarn">${esc(CV_T(`${g.name}: more than 3 promoted members share the attention, so each one gets a smaller boost.`,`${g.name}: ดันเกิน 3 คน แรงดันจะถูกแบ่งกัน แต่ละคนจึงได้ผลน้อยลง`))}</p>`).join('')}${on.length?`<div class="bkpg">${on.map(bkPushCard).join('')}</div>`:`<p class="st">${CV_T('Nobody yet. Choose members below.','ยังไม่มี เลือกเมมเบอร์จากรายการด้านล่างได้เลย')}</p>`}</div>
  <div class="c"><h3>${CV_T('Members','เมมเบอร์')}</h3><div class="row bkpfl"><input placeholder="${CV_T('Search name','ค้นหาชื่อ')}" value="${esc(F.q)}" onchange="ui.bkpf.q=this.value;render()"><select onchange="ui.bkpf.g=this.value;render()"><option value="">${CV_T('All groups','ทุกวง')}</option>${G.map(g=>`<option value="${g.id}" ${F.g==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
