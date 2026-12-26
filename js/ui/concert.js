@@ -53,7 +53,7 @@ const CC_V=[
  {id:'kdome',n:'Kyocera Dome Osaka',city:'Nishi',pref:'Osaka',cat:'dome',cap:{seat:55000},cfg:'Dome concert configuration (max. 55,000)',src:'est',tax:'incl',r:{perf:{wd:30000000,we:38000000},prep:{wd:14000000,we:17000000}},prest:96,acc:'Dome-mae Chiyozaki / Osaka Dome-mae stations.'},
  {id:'vdome',n:'Vantelin Dome Nagoya',city:'Higashi',pref:'Aichi',cat:'dome',cap:{seat:49692},cfg:'Dome (max. 49,692)',src:'est',tax:'incl',r:{perf:{wd:26000000,we:32000000},prep:{wd:12000000,we:14500000}},prest:92,acc:'Nagoya Dome-mae Yada Station.'},
  {id:'fdome',n:'Mizuho PayPay Dome Fukuoka',city:'Fukuoka',pref:'Fukuoka',cat:'dome',cap:{seat:50000},cfg:'Dome concert configuration (approx. 50,000; formerly Fukuoka PayPay Dome)',src:'est',tax:'incl',r:{perf:{wd:26000000,we:32000000},prep:{wd:12000000,we:14500000}},prest:92,acc:'Momochi seaside — Tojinmachi Station.'}];
-const ccV=id=>CC_V.find(v=>v.id==id)||null;
+const ccV=id=>CC_V.find(v=>v.id==id)||(typeof id=='string'&&id.startsWith('mat:')?matCcV(id):null);
 const ccTax=(v,a)=>v.tax=='excl'?Math.round(a*1.1):a;
 // Japanese national holidays on fixed dates (moving holidays such as Coming of Age Day are not modelled)
 const CC_HOL=new Set(['1-1','2-11','2-23','4-29','5-3','5-4','5-5','8-11','11-3','11-23']);

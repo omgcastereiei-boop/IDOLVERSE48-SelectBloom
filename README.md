@@ -1456,6 +1456,17 @@ Events › Concerts › **Domestic Tour**. Code: `js/ui/dtour.js` (rules) and `j
 - Every tour posting goes through `finPost`, and a tour's net result equals the sum of its postings.
 - Travel, hotel, campaign and goods prices are in-game estimates. Venue data and price sources come from the Japan venue database.
 
+## MATSURI (祭り)
+
+Events › **MATSURI (祭り)**: a festival where members run their own booths. Code: `js/ui/matsuri-venues.js` (venue data), `js/ui/matsuri.js` (rules), `js/ui/matsuri-ui.js` (screens).
+
+- State: `S.mat = {list, inv}`. A finished festival keeps `T.rec` (the full report) and drops its planning data. Older saves have no `S.mat` and need no change.
+- Venues: 25 real exhibition venues in Japan, checked 26 December 2026. To update a price or add a hall, edit `matsuri-venues.js` only. A hall without a published fee is priced from its floor area and always shown as “Estimated”.
+- Timeline: confirm 30+ days ahead (venue rental is paid) · 21 days: booths and goods are paid · 14 days: announcement, promotion, ticket sales · 7 days: the plan is fixed.
+- Money: every payment is one `finPost` with a unique key. Ticket income is posted once, when the festival ends.
+- Mini Concert: an ordinary concert record with `C.mat` and the virtual venue `mat:<id>`, performed by `ccPerform` at price 0. Its status becomes `matdone`, so it is not counted in concert history or attendance.
+- Schedule: confirmed festivals appear in `gsCommits`, the calendar and the decision list.
+
 ## Costume props & band uniforms
 
 Costume Studio › **Props**. Code: `js/art/cz-props.js` (drawing, garments) and `js/ui/cz-props-ui.js` (category, pose lock, looks, Thai).

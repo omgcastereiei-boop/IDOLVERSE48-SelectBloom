@@ -51,7 +51,7 @@ function i18nNameList(rx){const H=new Set(),Q=new Set(),RX=rx||/[A-Za-z]{2}/,ok=
  const ctx=c=>{if(!c)return;each(c.songs,song);each(c.singles,rel);each(c.albums,rel);if(c.pj)rel(c.pj);if(c.al)rel(c.al);each(c.ge&&c.ge.list,e=>{add(e.name);each(e.groups,g=>add(g.name))})};
  ctx(S);each(S.groups,g=>{add(g.name);add(g.short);each(g.teams,t=>add(t.name));if(g.id!=S.ag)ctx(g.ctx)});
  part(()=>{const T=S.th;if(!T)return;each(T.T,t=>{add(t.name);each(t.pk,p=>add(p.name))});each(T.st,x=>{add(x.name);items(x.items);items(x.enc&&x.enc.items);each(x.units,u=>add(u.name));each(x.lus,l=>add(l.name))})});
- part(()=>each(S.cc&&S.cc.list,C=>{add(C.name);each(C.sets,x=>{add(x.name);items(x.items);if(x.ov)add(x.ov.name)})}));part(()=>each(S.tour&&S.tour.list,x=>add(x.name)));
+ part(()=>each(S.cc&&S.cc.list,C=>{add(C.name);each(C.sets,x=>{add(x.name);items(x.items);if(x.ov)add(x.ov.name)})}));part(()=>each(S.tour&&S.tour.list,x=>add(x.name)));part(()=>each(S.mat&&S.mat.list,x=>{add(x.name);each(x.booths,b=>{add(b.name);each(b.prod,p=>add(p.nm))})}));
  part(()=>each(S.rh&&S.rh.list,x=>add(x.name)));part(()=>each(S.jk&&S.jk.list,x=>add(x.name)));part(()=>each(S.ssv&&S.ssv.list,x=>add(x.title)));
  part(()=>{const D=S.drama;if(!D)return;each(D.list,x=>add(x.title));if(D.draft)add(D.draft.title)});part(()=>each(S.gm&&S.gm.progs,p=>{add(p.name);each(p.eps,e=>add(e.title))}));
  part(()=>{const R=S.rec;if(!R)return;each(R.sr,x=>add(x.name));each(R.dvd,x=>{add(x.name);if(x.dcv)['group','team','stage','sub'].forEach(k=>add(x.dcv[k]))})});
