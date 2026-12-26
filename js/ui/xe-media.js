@@ -67,7 +67,7 @@ function xmAuto(){const X=xeS();if(!X||!X.auto)return;X.list.filter(r=>r.status=
   if(r.mode=='org')ids=r.req.map(q=>q.mid);else{const D=xeSelOf(r);ids=D.sel.slice();if(r.songs&&!(D.songs&&D.songs.length))D.songs=xmAutoSongs(r);set=(D.songs||[]).map(z=>({gid:z.gid,song:z.song,title:z.title,center:z.center,c2:z.c2,o:z.o.filter(id=>ids.includes(id))}))}
   if(xeCheck(r,ids).length)return;if(ids.some(id=>((get(id)||{}).en|0)<40))return;if(xeDoAccept(r,ids,set)){xeNote(`🤝 Auto-accepted: <b>${esc(r.name)}</b> · ${jd(r.day)} · ${ids.length} member(s) · ${yen(r.pay)}.`,r.id)}}catch(e){console.error(e)}})}
 function xmAutoTog(){const X=xeS();X.auto=!X.auto;toast(X.auto?'Auto-accept on: offers are accepted automatically when everything is ready.':'Auto-accept off.');if(X.auto)xmAuto();render()}
-const xmAutoBar=()=>{const X=xeS();return`<div class="c xmauto"><label class="row"><input type="checkbox" ${X.auto?'checked':''} onchange="xmAutoTog()"> <b>Auto-accept offers</b></label><small class="st">Performance events (festivals / live events): 1–2 a month per group; other events (corporate, media, talk …) as before. Members are the Festivals / live events: Media Senbatsu (or anyone in the group); other events: drawn by skill; busy members are replaced by General Election rank, or fanbase.</small></div>`};
+const xmAutoBar=()=>{const X=xeS();return`<div class="c xmauto"><label class="row"><input type="checkbox" ${X.auto?'checked':''} onchange="xmAutoTog()"> <b>Auto-accept offers</b></label><small class="st" data-notr>${CV_T('Live shows: 1–2 a month per group, with the Media Senbatsu or the Title Track Senbatsu. Local festivals and mall events are open to every member. For other jobs the organizer chooses members who suit the job.','งานแสดงสด: วงละ 1–2 งานต่อเดือน ใช้มีเดียเซ็มบัตสึหรือเซ็มบัตสึเพลงหลัก ส่วนงานเทศกาลท้องถิ่นกับอีเวนต์ในห้างเปิดให้เมมเบอร์ทุกคน งานอื่น ๆ ผู้จัดจะเลือกเมมเบอร์ที่เหมาะกับงาน')}</small></div>`};
 ['xeboard','xedirect','xeov'].forEach(v=>{const f=V[v];if(typeof f!='function')return;V[v]=function(){const h=f.apply(this,arguments);try{const i=h.indexOf('</h2>');return i>=0?h.slice(0,i+5)+xmAutoBar()+h.slice(i+5):xmAutoBar()+h}catch(e){return h}}});
 // ---- accepting by hand: the lineup is automatic ----------------------------------------------------------------------------------------
 {const f=xeAccept;xeAccept=function(id){const r=xeGet(id);if(r&&r.status=='open'&&!xmApply(r))return toast('Nobody in the group is free that day.','err');return f.apply(this,arguments)}}
@@ -88,7 +88,7 @@ function xmAutoMp(){const X=xeS();if(!X)return;X.list.filter(r=>r.status=='open'
 
 // ---- spread the work: when an event needs fewer members than the list, members with fewer recent jobs go first ----------------------
 function xmLoad(day,except){const C={};try{xeS().list.forEach(r=>{if(r.id==except||!['accepted','done'].includes(r.status)||Math.abs((r.day|0)-day)>30)return;(r.sel||[]).forEach(id=>{C[id]=(C[id]||0)+1})})}catch(e){}return C}
-function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>{const m=get(id)||{};return{id,c:C[id]||0,w:(m.pop||0)+Math.random()*45}}).sort((a,b)=>a.c-b.c||b.w-a.w).map(z=>z.id)}
+function xmSpread(B,day,except){const C=xmLoad(day,except);return B.map((id,i)=>{const m=get(id)||{};return{id,c:C[id]||0,w:(m.pop||0)+Math.random()*45+(typeof bkPushAdd=='function'?bkPushAdd(id):0)}}).sort((a,b)=>a.c-b.c||b.w-a.w).map(z=>z.id)}
 // ---- negative Energy: no new jobs until it is back to 0 or more (jobs already accepted still happen) ----------------------------------
 {const f=xeCheck;xeCheck=function(r,sel){const E=f.apply(this,arguments);try{if(r&&r.status=='open'){const ids=r.mode=='org'?(r.req||[]).map(q=>q.mid):(sel||[]);ids.forEach(id=>{const m=get(id);if(m&&(+m.en||0)<0)E.push(`${m.name} has negative Energy (${m.en|0}): no new jobs until she has rested.`)})}}catch(e){}return E}}
 
@@ -120,8 +120,8 @@ function xmTT(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1
  const ok=id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,day,except)},B=xmTT(gid);if(!B.length)return f.apply(this,arguments);
  const out=[],subs={},rank=xmRankList(gid).filter(id=>!B.includes(id));B.forEach(id=>{if(ok(id)){out.push(id);return}const rep=rank.find(x=>!out.includes(x)&&ok(x));if(rep!=null){out.push(rep);subs[rep]=id}});
  r.subs=subs;return out}}
-{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&(r.acts||[]).includes('live')){const B=xmTT(xmGid(r));if(B.length)size=B.length;
-  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
+{const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&(r.acts||[]).includes('live')&&!(typeof bkOpen=='function'&&bkOpen(r))){const B=xmTT(xmGid(r));if(B.length)size=B.length;
+  const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isAct(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
   if(r.draft&&r.draft.songs)r.draft.songs=[]}}catch(e){}return f.call(this,r,size)}}
 // positions: a replacement stands where the member she replaces stood
 let XM_SUBS=null;

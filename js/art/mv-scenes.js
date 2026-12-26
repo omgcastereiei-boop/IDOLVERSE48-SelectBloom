@@ -107,12 +107,14 @@ const MVX=(()=>{const W=320,H=180,list=[],by={};
   d.wx=d.wx||(d.type=='studio'||d.win===false?null:d.type=='in'?['sunny','cloudy','rainy','snowy']:MVX_WX.map(x=>x[0]).filter(w=>!(d.nosnow&&w=='snowy')));d.lt=d.type=='studio'||d.win===false?MVX_LT.map(x=>x[0]):null;list.push(d);by[d.id]=d;return d}
  // drop repeated attributes inside one tag (strict SVG parsers used for <img> previews reject them)
  const dd=s=>s.replace(/<([a-zA-Z]+)(\s[^<>]*?)(\/?)>/g,(m,t,a,sl)=>{const seen=new Set();return`<${t}${a.replace(/\s([a-zA-Z:-]+)="[^"]*"/g,(x,k)=>seen.has(k)?'':(seen.add(k),x))}${sl}>`});
- function svg(id,tod,wx,lt){const d=by[id];if(!d)return'';const T=MVX_T[d.tod&&d.tod.includes(tod)?tod:(d.tod?d.tod[d.type=='in'?2:2]||'afternoon':'afternoon')]||MVX_T.afternoon,Wx=MVX_W[d.wx&&d.wx.includes(wx)?wx:'sunny']||{},u='mx'+(++PTC[0])+'_';
-  const K=kit(d.type=='studio'||d.win===false?{...MVX_T.afternoon,lamp:1,dark:0,st:0}:T,d.type=='studio'||d.win===false?{}:Wx,u,lt||'std');let body='';try{body=dd(d.d(K))}catch(e){console.error('mv scene',id,e);body=`<rect width="${W}" height="${H}" fill="#ccc"/>`}
+ function svg(id,tod,wx,lt){const d=by[id];return d?draw(d,tod,wx,lt):''}
+ // draw a scene definition that is not registered as an MV location (used by the booking artwork)
+ function draw(d,tod,wx,lt){const T=MVX_T[d.tod&&d.tod.includes(tod)?tod:(d.tod?d.tod[d.type=='in'?2:2]||'afternoon':'afternoon')]||MVX_T.afternoon,Wx=MVX_W[d.wx&&d.wx.includes(wx)?wx:'sunny']||{},u='mx'+(++PTC[0])+'_';
+  const K=kit(d.type=='studio'||d.win===false?{...MVX_T.afternoon,lamp:1,dark:0,st:0}:T,d.type=='studio'||d.win===false?{}:Wx,u,lt||'std');let body='';try{body=dd(d.d(K))}catch(e){console.error('mv scene',d.id,e);body=`<rect width="${W}" height="${H}" fill="#ccc"/>`}
   return`<defs><filter id="${u}blur"><feGaussianBlur stdDeviation="2"/></filter>${K.defs}</defs>${body}${weather(K,d.type=='in')}${grade(K,d.type=='studio'||d.win===false?'studio':d.type)}`}
  // overlays alone (classic scenes): weather + time grade on the 320×180 board
  function over(type,tod,wx,lt){const T=MVX_T[tod]||MVX_T.afternoon,Wx=type=='out'?(MVX_W[wx]||{}):{},u='mo'+(++PTC[0])+'_',K=kit(type=='out'?T:{...T,lamp:1,dark:0},Wx,u,lt||'std');const b=weather(K,false)+grade(K,type=='out'?'out':'studio');return`<defs>${K.defs}</defs>${b}`}
- return{add,svg,over,list,by,W,H}})();
+ return{add,svg,draw,over,list,by,W,H}})();
 // ---- scenes: School & Education ----------------------------------------------------------------------------------------
 (function(){const A=MVX.add,S='school';const cv=(k,v,t,dy)=>K=>`<g transform="translate(0 ${dy}) scale(.625)">${CVLOC.svg(k,v,{morning:'m',noon:'a',afternoon:'a',golden:'e',sunset:'e',evening:'e',night:'e',midnight:'e'}[Object.keys(MVX_T).find(x=>MVX_T[x]===K.T)]||'a','cv'+K.u)}</g>`;
  A({id:'classroom',n:'Classroom',cat:S,type:'in',cost:'tk',city:'Saitama',d:K=>K.room(70,40,250,118,{fl:'#c99d70',wl:'#e9dfd0',bw:'#f2eadd'})+K.window(8,30,44,70,{tree:1})+K.board(100,52,120,44)+K.R(150,100,20,8,'#a87a52')+K.desks(3,4,126,14,1.7)+K.R(70,40,180,4,'#fff','opacity=".4"')});

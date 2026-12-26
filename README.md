@@ -1542,3 +1542,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 - `legApart` (`js/art/characters.js`): when trousers or shorts are worn the legs stand slightly apart, so each leg is centred in its own trouser leg. Skirts and dresses keep the usual stance.
 - All trousers and shorts, old and new, are drawn by `s6Pt` as one garment (`k2Pants` passes its options on; the basic ones are listed at the end of `cz-bottom6.js`). Ids, colours and variants are unchanged.
+
+## Booking jobs and Push Members
+
+- `js/ui/xe-book.js` extends the External Events system (`xevents.js`, `xevents2.js`, `xe-media.js`). `BKJ` lists 34 jobs, each with levels, frequency, scope, activities, pay, criteria, organizers and venues. A job belongs to an existing category (`cat`), so payment, history and filters are shared. To add a job: one `J(...)` line and one scene.
+- Offers (`bkMake`, called through `xeMake`): the group's stage (`bkStage`: reputation, fans, popularity, recent activity) decides which jobs and levels are likely. Personal offers use the member's own popularity and recognition. About 15% of offers are still the older event types.
+- Members (`bkWeight`): fit for the job × a small popularity part (`pw`) × recent workload × newcomer chance × Push. Live shows keep the Media / Title Track Senbatsu; Local Festival and Shopping Mall Event are open to all members.
+- `S.xe.bk`: `push` (member ids), `cnt` (jobs per member), `rec` (public recognition from bookings, fades slowly), `con` (advertising contracts that block rival brands). Older saves get it on first use; past jobs are counted once (`r.bc`).
+- Artwork: `js/art/xe-scenes.js` has one scene per job, drawn with the MV scene kit (`MVX.draw`) and reused as an image. The scenes are not in the MV or Cover libraries.
