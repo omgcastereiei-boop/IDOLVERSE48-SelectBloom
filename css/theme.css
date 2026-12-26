@@ -2497,3 +2497,8 @@ img.ptth{pointer-events:none;user-select:none}
 .hscard{padding:9px}.hscg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;margin:7px 0 4px}.hscg small{display:block;font-size:11px;color:var(--mut)}.hscg b{font-size:14.5px;font-variant-numeric:tabular-nums}.hssort{gap:5px;margin:6px 0}
 .hsfx{margin:12px 0}.hsfb{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.hsfb i,.hsfl i{display:block}.hsfx .hq1{background:#2f8f62}.hsfx .hq2{background:#cfc6b8}.hsfx .hq3{background:#c4513a}.hsfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:5px}.hsfl i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
 .hscost{margin:8px 0}.hscost summary{cursor:pointer;font-weight:700;padding:8px 0}
+
+/* Theater: open positions */
+.tvac .tvr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-top:1px dashed rgba(120,90,140,.25)}
+.tvac .tvr>div{flex:1;min-width:150px}.tvac .tvr small{display:block}.tvac select,.tvpick select{max-width:100%}
+.tvpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}

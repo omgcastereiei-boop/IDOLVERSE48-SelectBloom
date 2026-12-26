@@ -9,10 +9,10 @@
 //    out of the Stage (the Song Library record is kept).
 //  · Center picker: member cards (portrait, team / Trainee, stats) with the shared sort &
 //    filter bar and profiles, instead of a list of names.
-//  · Performance days: before the first round of a day, every round of that team on that day
+//  · Performance days: before each round its lineup
 //    is checked. Unavailable lineup members are replaced by available members of the same
-//    team (bench) first, then by Trainees. If any round cannot reach the Stage's required
-//    number of performers, every round of that day is cancelled (no audience, revenue, fans,
+//    team (bench) first, then by Trainees. If a round cannot reach the Stage's required
+//    number of performers, that round is cancelled (no audience, revenue, fans,
 //    rewards or costs) and the reason is recorded.
 //  · Reschedule: any scheduled performance (automatic or manual) can be moved to another
 //    date / slot after validation; it keeps its id and history (no duplicate).
@@ -70,14 +70,14 @@ function thCenSet(mid){const c=ui.thcp2,s=thEd();if(!c||!s)return;if(c.id=='g'){
  h=h.replace(/<select aria-label="Second Center" onchange="thSongCen2\('([^']+)',this.value\)">[\s\S]*?<\/select>/g,(a,id)=>{const it=thItem(id),c=it&&thCen2(s,it);return`<button class="b s thcbtn" onclick="thCenPick('${id}',2)">${c?'👑 '+nm(c):'+ 2nd Center'}</button>`});
  h=h.replace(/<select onchange="thSet\('center',this.value\)">[\s\S]*?<\/select>/,()=>`<button class="b s thcbtn" onclick="thCenPick('g',1)">👑 ${s.center&&nm(s.center)||'Choose…'}</button>`);
  h=h.replace(/<select onchange="thSetC2\(this.value\)">[\s\S]*?<\/select>/,()=>`<button class="b s thcbtn" onclick="thCenPick('g',2)">${s.center2&&nm(s.center2)?'👑 '+nm(s.center2):'+ 2nd Center'}</button>`)}catch(e){console.error(e)}return h}}
-// ---- 3. availability: whole day, bench first, then Trainees; otherwise cancel the day ------------------------
+// ---- 3. availability: bench first, then Trainees; otherwise cancel that round ------------------------
 const TH_TIME={a:[840,960],e:[1080,1200]};
 // commitments of the member on that day (any group) that overlap the performance time make her unavailable
 {const f=thWhy;thWhy=function(m,x){const r=f.apply(this,arguments);if(r||!m||!x||typeof gsCommits!='function')return r;try{const t=TH_TIME[x.sl]||[0,1440],C=gsCommits(m.id,x.day,x.day).filter(c=>c.src!='th'&&c.s<t[1]&&t[0]<c.e);if(C.length)return`Busy: ${C[0].label}`}catch(e){}return r}}
-function thDayEval(key,day){const T=thOf(key);return thS().sh.filter(z=>z.k==key&&z.day==day&&z.st=='sched').sort((a,b)=>(a.sl=='a'?0:1)-(b.sl=='a'?0:1)).map(z=>{const s=thStageFor(T,z);if(!s)return{z,ok:true,none:1};const C=thCheck(z),need=C.B.length,short=C.miss.filter(m=>!C.rp[m.id]);return{z,s,ok:short.length==0&&need>0,need,have:need-short.length,short,miss:C.miss,rp:C.rp}})}
-{const f=thPerform;thPerform=function(x){if(!x||x.st!='sched')return f.apply(this,arguments);try{const T=thOf(x.k),s=thStageFor(T,x);if(s&&!thForbid(x.day)&&x.dayOk!==x.day){const R=thDayEval(x.k,x.day),bad=R.filter(r=>!r.ok&&!r.none);
+function thDayEval(key,day){const T=thOf(key);return thS().sh.filter(z=>z.k==key&&z.day==day&&z.st=='sched').sort((a,b)=>(a.sl=='a'?0:1)-(b.sl=='a'?0:1)).map(z=>{const s=thStageFor(T,z);if(!s)return{z,ok:true,none:1};const C=thCheck(z),need=C.B.length,short=C.miss.filter(m=>!C.rp[m.id]);return{z,s,ok:short.length==0&&need>0,need,have:need-short.length,short,miss:C.miss,rp:C.rp,tcap:C.tcap}})}
+{const f=thPerform;thPerform=function(x){if(!x||x.st!='sched')return f.apply(this,arguments);try{const T=thOf(x.k),s=thStageFor(T,x);if(s&&!thForbid(x.day)&&x.dayOk!==x.day){const R=thDayEval(x.k,x.day).filter(r=>r.z===x),bad=R.filter(r=>!r.ok&&!r.none);
  if(bad.length){const b=bad[0];R.forEach(r=>{r.z.st='cancel';r.z.why='Not enough available members';r.z.cx={day:x.day,need:b.need,have:b.have,short:b.short.map(z=>[z.id,z.why])}});
-  thN(`<li>🎭 <b>${esc(thLabel(x.k))}</b> — ${jd(x.day)} (${R.map(r=>TH_SLOT[r.z.sl]).join(' & ')}) <b>cancelled</b>: ${b.have}/${b.need} performers. ${esc(thWhyShort(b.short))}</li>`);return}
+  thN(`<li>🎭 <b>${esc(thLabel(x.k))}</b> — ${jd(x.day)} (${R.map(r=>TH_SLOT[r.z.sl]).join(' & ')}) <b>cancelled</b>: ${b.have}/${b.need} performers. ${esc(thWhyShort(b.short))}${b.tcap!=null?` · ${TF_T(`Trainee limit reached: ${b.tcap} per show (20% of the team)`,`เทรนนีครบโควตาแล้ว: รอบละ ${b.tcap} คน (20% ของทีม)`)}`:''}${s.vac&&b.short.some(z=>s.vac[z.id])?` · ${TF_T('Fill the open positions in Theater › Overview','จัดการตำแหน่งว่างได้ที่ เธียเตอร์ › ภาพรวม')}`:''}</li>`);return}
  R.forEach(r=>{r.z.dayOk=x.day})}}catch(e){console.error(e)}return f.apply(this,arguments)}}
 // ---- 4. reschedule -------------------------------------------------------------------------------------------
 const thDateStr=d=>{const t=dayDate(d);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};

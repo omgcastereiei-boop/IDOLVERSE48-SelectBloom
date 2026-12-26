@@ -2587,6 +2587,11 @@ img.ptth{pointer-events:none;user-select:none}
 .hsfx{margin:12px 0}.hsfb{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.hsfb i,.hsfl i{display:block}.hsfx .hq1{background:#2f8f62}.hsfx .hq2{background:#cfc6b8}.hsfx .hq3{background:#c4513a}.hsfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:5px}.hsfl i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
 .hscost{margin:8px 0}.hscost summary{cursor:pointer;font-weight:700;padding:8px 0}
 
+/* Theater: open positions */
+.tvac .tvr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-top:1px dashed rgba(120,90,140,.25)}
+.tvac .tvr>div{flex:1;min-width:150px}.tvac .tvr small{display:block}.tvac select,.tvpick select{max-width:100%}
+.tvpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+
 </style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
@@ -10230,7 +10235,7 @@ const thNoTxt=s=>s&&s.no?`${thLabel(s.k)} ${ordN(s.no)} Stage`:`${thLabel(s?s.k:
 function thPool(key){const K=thK(key);if(!K)return[];return S.members.filter(m=>m.status!='graduated'&&(K.kind=='team'?isAct(m)&&m.tid==K.tid:m.status=='trainee'&&m.group==K.gid))}
 function thBase(s){return thPool(s.k)} // the whole team (or all Trainees) assigned to the Stage
 const thUnits=s=>(s.units=Array.isArray(s.units)?s.units:[]),thUnitOf=(s,id)=>thUnits(s).find(u=>u.id==id)||null;
-const thUnitIds=(s,u)=>{const P=new Set(thPool(s.k).map(m=>m.id));return u?u.ids.filter(id=>P.has(id)):[]};
+const thUnitIds=(s,u)=>{const P=new Set(tvPool(s).map(m=>m.id));return u?u.ids.filter(id=>P.has(id)):[]};
 const thPt=it=>it.pt=='unit'?'unit':'team';
 function thPerf(s){const set=new Set();thAll(s).forEach(it=>thMem(s,it).forEach(id=>set.add(id)));const P=thPool(s.k);return P.filter(m=>set.has(m.id))} // everyone who performs at least one song
 const thSongs=s=>s.items.filter(i=>i.k=='song');
@@ -10325,7 +10330,7 @@ function thSnapId(items){const H=thS(),j=JSON.stringify(items),h='sn'+thHash(j);
 function thPerform(x){if(x.st!='sched')return;const H=thS(),T=thOf(x.k),f=thForbid(x.day);if(T.bill==null)thMonthly(x.k);if(f){x.st='cancel';x.why=f;thN(`<li>🎭 ${esc(thLabel(x.k))} — the ${TH_SLOT[x.sl]} performance on ${jd(x.day)} was cancelled: ${esc(f)}.</li>`);return}
  let s=thStageFor(T,x);if(s&&T.trans&&s.id==T.trans.stage&&T.active!=s.id){if(!thDebut(T,s,x))return}
  if(!s||s.status!='active'){x.st='cancel';x.why='No active Stage';if(!T._nsw||T._nsw<S.day-6){T._nsw=S.day;thN(`<li>🎭 <b>${esc(thLabel(x.k))}</b> has no active Stage, so the performance on ${jd(x.day)} was cancelled. Create a Stage and schedule its debut in Theater › Stages.</li>`)}return}
- const C=thCheck(x),out=new Set(C.miss.map(z=>z.id)),sub=C.rp,notes=[];C.miss.forEach(z=>{const m=get(z.id);if(sub[z.id])notes.push(`${get(sub[z.id]).name}${get(sub[z.id]).status=='trainee'?' (Trainee)':''} replaced ${m?m.name:'#'+z.id} — ${z.why}`);else notes.push(`${m?m.name:'#'+z.id} could not perform (${z.why}); no Trainee replacement`)});
+ const C=thCheck(x),out=new Set(C.miss.map(z=>z.id)),sub=C.rp,notes=[];C.miss.forEach(z=>{const m=ctMem(z.id);if(sub[z.id])notes.push(`${get(sub[z.id]).name}${get(sub[z.id]).status=='trainee'?' (Trainee)':''} replaced ${m?m.name:'#'+z.id} — ${z.why}`);else notes.push(`${m?m.name:'#'+z.id} could not perform (${z.why}); no Trainee replacement`)});
  const res={},used=new Set();thAll(s).forEach(it=>{const R=thSubRes(s,it,x,out,sub,notes);res[it.id]=R;R.ids.forEach(i=>used.add(i))}); // substitutes: Keep original positions or Shift positions (theater-subs.js)
  const L=[...used].map(get).filter(Boolean);if(!L.length){x.st='cancel';x.why='No available performers';thN(`<li>🎭 ${esc(thLabel(x.k))} — no member could perform on ${jd(x.day)}; the performance was cancelled.</li>`);return}
  // energy & quality: existing setlist rules (per-song intensity, MC recovery, low-energy performance factor)
@@ -10459,7 +10464,7 @@ function thName(v){const T=thOf(thCur());const n=String(v).replace(/[<>]/g,'').t
 function thRmode(v){thOf(thCur()).rmode=v=='manual'?'manual':'auto';render()}
 
 // ---- presentation helpers -----------------------------------------------------------------------------------
-const thMini=(id,sz=30)=>{const m=get(id);return m?`<span class="thmi" title="${esc(m.name)}">${ptc(m,sz)}</span>`:''};
+const thMini=(id,sz=30)=>{const m=ctMem(id);return m?`<span class="thmi" title="${esc(m.name)}">${ptc(m,sz)}</span>`:''};
 const thStBadge=s=>{if(s&&s.gst)return`<span class="tag g4tag">🎓 ${s.status=='gradone'?'Graduation Stage · performed':'Graduation Stage'}</span>`;const k=s.status=='active'?'act':s.status=='upcoming'?'up':s.status=='retired'?'ret':s.status=='archived'?'arc':'dr';const t={act:'ACTIVE',up:'UPCOMING',ret:'RETIRED',arc:'ARCHIVED',dr:'DRAFT'}[k];return`<span class="thsb ${k}">${t}</span>${s.reuse?'<span class="thsb reu">REUSED</span>':''}${s.adopted?'<span class="thsb ado">ADOPTED</span>':''}`};
 function thArt(s,it,w){const F=s&&it?thForm(s,it):{o:[],rows:[]};const L=F.o.map(get).filter(Boolean);const p=it?thCzP(thStageCz(s)||it.cz):null,W=900,H=360;let fg='';const rows=[];{let a=0;F.rows.forEach(c=>{rows.push(L.slice(a,a+c));a+=c})}
  const RN=rows.length;rows.slice().reverse().forEach((row,ri)=>{const back=RN-1-ri,sc=1-back*.12,fw=Math.min(110,(W-60)/Math.max(1,row.length)/.86)*sc,y=95-back*38,ord=thArr(row);const x0=W/2-fw*.86*(ord.length-1)/2;
@@ -10476,7 +10481,7 @@ const thKpi=(a,b,c)=>`<div class="gek"><small>${a}</small><b>${b}</b>${c?`<span>
 function thEmpty(){return`<div class="c">${emptyBox('Theaters belong to teams and Trainees. Create a group and a team (Groups & Teams), or recruit members through an audition first.','🎭')}</div>`}
 V.thov=function(){const key=thCur();if(!key)return thEmpty();thGen(key);const T=thOf(key),a=thStage(T.active),A=thAvgs(key),nx=thNext(key),wk=thWeek(S.day),week=thShowsOf(key).filter(x=>x.day>=wk&&x.day<wk+7&&x.st!='cancel'),subs=Object.values(T.subs).reduce((a,b)=>a+b,0),mrev=T.subH.length?T.subH.at(-1).rev:0,tr=T.trans,ts=tr&&thStage(tr.stage);
  const P=thS().pf.filter(p=>p.k==key).slice(-6).reverse(),SL=thStages(key).filter(s=>s.no).sort((x,y)=>x.no-y.no);
- return thBar()+thHead(key)+`<div class="g2"><div class="c thlobby">${a?thArt(a,thSongs(a)[0]):thArt(null,null)}<div class="row"><label class="st">Theater name <input value="${esc(T.name)}" maxlength="40" onchange="thName(this.value)"></label></div></div>
+ return thBar()+thHead(key)+`<div class="g2"><div class="c thlobby">${a?thArt(a,thCoverIt(a)):thArt(null,null)}<div class="row"><label class="st">Theater name <input value="${esc(T.name)}" maxlength="40" onchange="thName(this.value)"></label></div></div>
  <div class="c"><h3>Current Setlist</h3>${a?thCurSl(a):`<p class="st">No active Stage.</p><button class="b p" onclick="thNewStage()">✦ Create a Stage</button>`}
  ${ts?`<div class="thtrb">🔁 ${ts.no?'Return':'Debut'} of “${esc(ts.name)}” on <b>${jd(tr.dday)}</b>${tr.fday!=null?` · current Stage ends ${jd(tr.fday)}`:''}</div>`:''}</div></div>
  <div class="gekg">${thKpi('Next performance',nx?thSlotTxt(nx):'—',nx?esc((thStageFor(T,nx)||{}).name||'No Stage'):'')}${thKpi('Performances this week',week.length,week.map(x=>TH_DOW[dowOf(x.day)]+' '+TH_SLOT[x.sl][0]).join(' · '))}${thKpi('Avg. attendance',`${A.att}/${TH_CAP}`,'last 20 shows')}${thKpi('Avg. online viewers',A.on.toLocaleString())}${thKpi('Avg. ticket revenue',yen(A.rev))}${thKpi('Online members',subs.toLocaleString(),'active subscriptions')}${thKpi('Membership revenue',yen(mrev),'last month')}${thKpi('Total performances',A.n,A.n?`avg. satisfaction ${A.sat}%`:'')}</div>
@@ -10564,7 +10569,7 @@ V.thsched=function(){const key=thCur();if(!key)return thEmpty();thGen(key);const
  <div class="c"><h3>Upcoming performances · availability</h3><div class="row"><span class="st">Trainee replacement</span><button class="b s ${T.rmode=='auto'?'on':''}" onclick="thRmode('auto')">Automatic</button><button class="b s ${T.rmode=='manual'?'on':''}" onclick="thRmode('manual')">Manual</button></div>
  ${soon.map(x=>{const C=thCheck(x);if(!C.s)return`<div class="thchk"><b>${thSlotTxt(x)}</b> <span class="thwarn st">No Stage will be active</span></div>`;const tn=thTrainees(x,C.s),cid=thCen(C.s,thSongs(C.s)[0]||{});
   return`<div class="thchk"><div class="row"><b>${thSlotTxt(x)}</b><span class="st">${esc(C.s.name)} · ${C.B.length-C.miss.length}/${C.B.length} available</span>${x.pin?'<span class="tag">Stage transition</span>':''}<button class="b s" onclick="thShowCancel('${x.id}')">Cancel</button></div>
-  ${C.miss.map(z=>`<div class="row thmiss">${thMini(z.id,26)}<span>${esc((get(z.id)||{}).name||'')} — ${esc(z.why)}${z.id==cid?' · <b>Center</b>':''}</span>${T.rmode=='manual'?`<select onchange="thRp('${x.id}',${z.id},this.value)"><option value="">No replacement</option>${tn.map(t=>`<option value="${t.id}" ${x.rp&&x.rp[z.id]==t.id?'selected':''}>${esc(t.name)} (Trainee)</option>`).join('')}</select>`:C.rp[z.id]?`<span class="tag">→ ${esc(get(C.rp[z.id]).name)} (auto)</span>`:'<span class="thwarn st">no Trainee available</span>'}</div>`).join('')||'<div class="st">Everyone is available (energy is checked on the day).</div>'}
+  ${C.miss.map(z=>`<div class="row thmiss">${thMini(z.id,26)}<span>${esc((ctMem(z.id)||{}).name||'')} — ${esc(z.why)}${z.id==cid?' · <b>Center</b>':''}</span>${T.rmode=='manual'?`<select onchange="thRp('${x.id}',${z.id},this.value)"><option value="">No replacement</option>${tn.map(t=>`<option value="${t.id}" ${x.rp&&x.rp[z.id]==t.id?'selected':''}>${esc(t.name)} (Trainee)</option>`).join('')}</select>`:C.rp[z.id]?`<span class="tag">→ ${esc(get(C.rp[z.id]).name)} (auto)</span>`:'<span class="thwarn st">no Trainee available</span>'}</div>`).join('')||'<div class="st">Everyone is available (energy is checked on the day).</div>'}
   ${C.miss.some(z=>z.id==cid)?`<div class="row"><span class="st">Center for this performance</span><select onchange="thCenOv('${x.id}',this.value)"><option value="">Automatic replacement</option>${C.B.filter(m=>!C.miss.some(z=>z.id==m.id)).map(m=>`<option value="${m.id}" ${x.cen==m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`:''}</div>`}).join('')||'<p class="st">No performances in the next 3 weeks.</p>'}</div>`};
 V.thaud=function(){const key=thCur();if(!key)return thEmpty();const T=thOf(key),P=thS().pf.filter(p=>p.k==key),R=P.slice(-12).reverse(),A=thAvgs(key),last=T.subH.at(-1),subs=Object.values(T.subs).reduce((a,b)=>a+b,0);
  return thBar()+thHead(key,'Audience & Online Membership')+`<div class="g2"><div class="c"><h3>Ticket sales</h3><div class="row"><label class="st">Ticket price <input type="number" min="500" max="20000" step="100" value="${T.price}" onchange="thPrice(this.value)" style="width:100px"></label><span class="tag">Capacity ${TH_CAP} seats</span></div>
@@ -10902,7 +10907,7 @@ thCheck=function(x){const T=thOf(x.k),s=thStageFor(T,x);if(!s)return{s:null,miss
  if(T.rmode=='auto')Object.assign(rp,thAutoPick(x,s,miss.map(z=>z.id).filter(id=>!rp[id]),taken));return{s,miss,rp,B}};
 thRp=function(sid,out,inn){const x=thS().sh.find(z=>z.id==sid);if(!x||x.st!='sched')return;x.rp=x.rp||{};if(!inn){delete x.rp[out];if(x.sw)delete x.sw[out];return render()}const t=get(+inn),s=thStageFor(thOf(x.k),x);
  if(!t||!s||!thTrainees(x,s).some(m=>m.id==t.id))return toast('Only available bench members or Trainees can replace a member.','err');if(Object.entries(x.rp).some(([o,n])=>n==+inn&&o!=out))return toast(`${t.name} already replaces another member in this performance.`,'err');
- x.rp[out]=+inn;if(x.sw&&x.sw[out])x.sw[out]=+inn;toast(`${t.name} will replace ${get(+out).name}${t.status=='trainee'?' (she stays a Trainee)':''}.`);render()};
+ x.rp[out]=+inn;if(x.sw&&x.sw[out])x.sw[out]=+inn;toast(`${t.name} will replace ${(ctMem(+out)||{}).name}${t.status=='trainee'?' (she stays a Trainee)':''}.`);render()};
 // per-performance lineup
 function thShowLu(sid){const x=thS().sh.find(z=>z.id==sid);if(!x||x.st!='sched')return;ui.mod={t:'html',h:thShowLuHtml(x)};render()}
 function thShowLuHtml(x){const T=thOf(x.k),s=thStageFor(T,x);if(!s)return'<h2 class="ht">Lineup</h2><p class="st">No Stage will be active for this performance.</p>';const B=thPerf(s),cand=thTrainees(x,s),sw=x.sw||{},used=new Set(Object.values(sw).map(Number)),P=new Set(thPool(s.k).map(m=>m.id));
@@ -10990,7 +10995,7 @@ function thStageSvg(o,ids,rows,nc,cdOf,poseOf,mic,hue,w){const L=ids.map(get).fi
 thArt=function(s,it,w){const F=s&&it?thForm(s,it):{o:[],rows:[]},sc=s&&thStageCz(s);return thStageSvg(++PTC[0],F.o,F.rows,F.c2?2:F.c!=null?1:0,id=>sc?(thStageCzOf(s,id)||thCzOf(it,id)):thCzOf(it,id),()=>null,0,null,w)};
 // ---- snapshots: exact costume of every member, double Centers, no Center for 1–2 members ---------------------------
 const thPoolCz=p=>{const H=thS();H.czp=H.czp||{};const h='cz'+thHash(JSON.stringify(p));if(!H.czp[h])H.czp[h]=czClone(p);return h};
-{const f=thSnapItems;thSnapItems=function(s,res){const r=f.apply(this,arguments);try{const src=[...s.items,...thEnc(s)];r.forEach((x,i)=>{const it=src[i];if(!it||x.k!='song')return;const cm={};(x.mem||[]).forEach(id=>{const p=thCzOf(it,id)||(TH_INV[id]!=null&&thCzOf(it,TH_INV[id]))||thCzAny(it);if(p)cm[id]=thPoolCz(p)});x.cm=cm;
+{const f=thSnapItems;thSnapItems=function(s,res){const r=f.apply(this,arguments);try{const src=thSeq(s);r.forEach((x,i)=>{const it=src[i];if(!it||x.k!='song')return;const cm={};(x.mem||[]).forEach(id=>{const p=thCzOf(it,id)||(TH_INV[id]!=null&&thCzOf(it,TH_INV[id]))||thCzAny(it);if(p)cm[id]=thPoolCz(p)});x.cm=cm;
  if((x.mem||[]).length<=2){x.center=null;x.c2=null}else{const F=thForm(s,it,res&&res[it.id]?res[it.id].ids:null);x.c2=F.c2!=null&&x.mem[1]==F.c2?F.c2:null}})}catch(e){console.error(e)}return r}}
 thItemsHtml=function(items,res){let n=0,e=0,eh=0;const P=(S.th&&S.th.czp)||{};return`<ol class="thtl ro">${items.map(it=>{if(it.k=='ov')return`<li class="thov"><span class="thnum">OV</span><b>${esc(it.name||'Overture')}</b></li>`;if(it.k=='mc')return`${it.enc&&!eh++?'<li class="thench"><b>ENCORE</b><span class="st">アンコール</span></li>':''}<li class="thmc"><span class="thnum">MC</span><b>${esc(it.name)}</b><span class="st">${esc(it.desc||'')}</span><span class="thmcm">${(it.mem||[]).map(id=>thMini(id,20)).join('')}</span></li>`;const hd=it.enc&&!eh++?'<li class="thench"><b>ENCORE</b><span class="st">アンコール</span></li>':'';if(it.enc)e++;else n++;
  const v=it.cz&&it.cz.ver&&S.th.ver[it.cz.ver],c=get(it.center),c2=get(it.c2),cm=it.cm||{},nc=Object.keys(cm).length,cd=c&&cm[c.id]?P[cm[c.id]]:v?v.p:null,mem=it.mem||[];
@@ -11172,10 +11177,10 @@ function thFmAuto(){const C=thFmCtx();if(!C||!thGuardEdit(C.s))return;const a=ui
 //    out of the Stage (the Song Library record is kept).
 //  · Center picker: member cards (portrait, team / Trainee, stats) with the shared sort &
 //    filter bar and profiles, instead of a list of names.
-//  · Performance days: before the first round of a day, every round of that team on that day
+//  · Performance days: before each round its lineup
 //    is checked. Unavailable lineup members are replaced by available members of the same
-//    team (bench) first, then by Trainees. If any round cannot reach the Stage's required
-//    number of performers, every round of that day is cancelled (no audience, revenue, fans,
+//    team (bench) first, then by Trainees. If a round cannot reach the Stage's required
+//    number of performers, that round is cancelled (no audience, revenue, fans,
 //    rewards or costs) and the reason is recorded.
 //  · Reschedule: any scheduled performance (automatic or manual) can be moved to another
 //    date / slot after validation; it keeps its id and history (no duplicate).
@@ -11233,14 +11238,14 @@ function thCenSet(mid){const c=ui.thcp2,s=thEd();if(!c||!s)return;if(c.id=='g'){
  h=h.replace(/<select aria-label="Second Center" onchange="thSongCen2\('([^']+)',this.value\)">[\s\S]*?<\/select>/g,(a,id)=>{const it=thItem(id),c=it&&thCen2(s,it);return`<button class="b s thcbtn" onclick="thCenPick('${id}',2)">${c?'👑 '+nm(c):'+ 2nd Center'}</button>`});
  h=h.replace(/<select onchange="thSet\('center',this.value\)">[\s\S]*?<\/select>/,()=>`<button class="b s thcbtn" onclick="thCenPick('g',1)">👑 ${s.center&&nm(s.center)||'Choose…'}</button>`);
  h=h.replace(/<select onchange="thSetC2\(this.value\)">[\s\S]*?<\/select>/,()=>`<button class="b s thcbtn" onclick="thCenPick('g',2)">${s.center2&&nm(s.center2)?'👑 '+nm(s.center2):'+ 2nd Center'}</button>`)}catch(e){console.error(e)}return h}}
-// ---- 3. availability: whole day, bench first, then Trainees; otherwise cancel the day ------------------------
+// ---- 3. availability: bench first, then Trainees; otherwise cancel that round ------------------------
 const TH_TIME={a:[840,960],e:[1080,1200]};
 // commitments of the member on that day (any group) that overlap the performance time make her unavailable
 {const f=thWhy;thWhy=function(m,x){const r=f.apply(this,arguments);if(r||!m||!x||typeof gsCommits!='function')return r;try{const t=TH_TIME[x.sl]||[0,1440],C=gsCommits(m.id,x.day,x.day).filter(c=>c.src!='th'&&c.s<t[1]&&t[0]<c.e);if(C.length)return`Busy: ${C[0].label}`}catch(e){}return r}}
-function thDayEval(key,day){const T=thOf(key);return thS().sh.filter(z=>z.k==key&&z.day==day&&z.st=='sched').sort((a,b)=>(a.sl=='a'?0:1)-(b.sl=='a'?0:1)).map(z=>{const s=thStageFor(T,z);if(!s)return{z,ok:true,none:1};const C=thCheck(z),need=C.B.length,short=C.miss.filter(m=>!C.rp[m.id]);return{z,s,ok:short.length==0&&need>0,need,have:need-short.length,short,miss:C.miss,rp:C.rp}})}
-{const f=thPerform;thPerform=function(x){if(!x||x.st!='sched')return f.apply(this,arguments);try{const T=thOf(x.k),s=thStageFor(T,x);if(s&&!thForbid(x.day)&&x.dayOk!==x.day){const R=thDayEval(x.k,x.day),bad=R.filter(r=>!r.ok&&!r.none);
+function thDayEval(key,day){const T=thOf(key);return thS().sh.filter(z=>z.k==key&&z.day==day&&z.st=='sched').sort((a,b)=>(a.sl=='a'?0:1)-(b.sl=='a'?0:1)).map(z=>{const s=thStageFor(T,z);if(!s)return{z,ok:true,none:1};const C=thCheck(z),need=C.B.length,short=C.miss.filter(m=>!C.rp[m.id]);return{z,s,ok:short.length==0&&need>0,need,have:need-short.length,short,miss:C.miss,rp:C.rp,tcap:C.tcap}})}
+{const f=thPerform;thPerform=function(x){if(!x||x.st!='sched')return f.apply(this,arguments);try{const T=thOf(x.k),s=thStageFor(T,x);if(s&&!thForbid(x.day)&&x.dayOk!==x.day){const R=thDayEval(x.k,x.day).filter(r=>r.z===x),bad=R.filter(r=>!r.ok&&!r.none);
  if(bad.length){const b=bad[0];R.forEach(r=>{r.z.st='cancel';r.z.why='Not enough available members';r.z.cx={day:x.day,need:b.need,have:b.have,short:b.short.map(z=>[z.id,z.why])}});
-  thN(`<li>🎭 <b>${esc(thLabel(x.k))}</b> — ${jd(x.day)} (${R.map(r=>TH_SLOT[r.z.sl]).join(' & ')}) <b>cancelled</b>: ${b.have}/${b.need} performers. ${esc(thWhyShort(b.short))}</li>`);return}
+  thN(`<li>🎭 <b>${esc(thLabel(x.k))}</b> — ${jd(x.day)} (${R.map(r=>TH_SLOT[r.z.sl]).join(' & ')}) <b>cancelled</b>: ${b.have}/${b.need} performers. ${esc(thWhyShort(b.short))}${b.tcap!=null?` · ${TF_T(`Trainee limit reached: ${b.tcap} per show (20% of the team)`,`เทรนนีครบโควตาแล้ว: รอบละ ${b.tcap} คน (20% ของทีม)`)}`:''}${s.vac&&b.short.some(z=>s.vac[z.id])?` · ${TF_T('Fill the open positions in Theater › Overview','จัดการตำแหน่งว่างได้ที่ เธียเตอร์ › ภาพรวม')}`:''}</li>`);return}
  R.forEach(r=>{r.z.dayOk=x.day})}}catch(e){console.error(e)}return f.apply(this,arguments)}}
 // ---- 4. reschedule -------------------------------------------------------------------------------------------
 const thDateStr=d=>{const t=dayDate(d);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
@@ -11519,7 +11524,7 @@ function thSubRes(s,it,x,out,sub,notes){const F=thForm(s,it),o=F.o.slice(),n=o.l
 let TH_SUBRES=null;
 {const f=thSnapItems;thSnapItems=function(s,res){const r=f.apply(this,arguments);try{if(res){const L=[...s.items,...thEncSeq(s)];r.forEach((x,i)=>{const it=L[i],R=it&&res[it.id];if(!R||x.k!='song'||!R.o)return;x.mem=R.o.slice();x.center=R.c;x.c2=(R.o.length>2&&R.c2!=null)?R.c2:null;x.sub=(R.sub||[]).map(p=>p.slice());x.subm=R.mode})}}catch(e){console.error(e)}return r}}
 // performance record: the substitution mode and every replacement (original main member → actual performer)
-{const f=thPerform;thPerform=function(x){const H=thS(),n0=H.pf.length,mode=x&&thSubMode(x,thStageFor(thOf(x.k),x));const r=f.apply(this,arguments);try{if(H.pf.length>n0){const rec=H.pf.at(-1);rec.subm=mode;rec.subs=(rec.rp||[]).map(([o,n])=>({o:+o,n:+n,on:(get(o)||{}).name||'',nn:(get(n)||{}).name||''}));
+{const f=thPerform;thPerform=function(x){const H=thS(),n0=H.pf.length,mode=x&&thSubMode(x,thStageFor(thOf(x.k),x));const r=f.apply(this,arguments);try{if(H.pf.length>n0){const rec=H.pf.at(-1);rec.subm=mode;rec.subs=(rec.rp||[]).map(([o,n])=>({o:+o,n:+n,on:(ctMem(o)||{}).name||'',nn:(get(n)||{}).name||''}));
   if(typeof resNote=='function')resNote(`<div class="row"><button class="b s" onclick="thOpenPerf('${rec.id}')">📸 Photos &amp; performance report — ${esc(thNoTxt(thStage(rec.st)||{k:rec.k,no:rec.no}))}</button></div>`)}}catch(e){console.error(e)}return r}}
 // ---- choose the substitute mode -------------------------------------------------------------------
 function thSubSet(sid,mode){const x=thS().sh.find(z=>z.id==sid);if(!x||x.st!='sched'||!TH_SUBM[mode])return;x.fmo=mode;if(ui.mod&&ui.mod.t=='html'&&ui.thsl==sid)ui.mod.h=thShowLuHtml(x);render()}
@@ -11529,7 +11534,7 @@ const thSubBtns=(x,s)=>{const m=thSubMode(x,s);return`<div class="row thsubm"><s
 function thSubPlan(x){const T=thOf(x.k),s=thStageFor(T,x);if(!s)return null;const C=thCheck(x),out=new Set(C.miss.map(z=>z.id)),sub=C.rp,n=[];return{s,out,sub,R:thAll(s).map(it=>[it,thSubRes(s,it,x,out,sub,n)])}}
 function thSubPlanHtml(x){const P=thSubPlan(x);if(!P||!P.out.size)return'';const subIds=new Set(Object.values(P.sub).map(Number));
  return`<div class="c thsubp"><h3>Formation for this performance</h3><p class="st">${esc(TH_SUBM[thSubMode(x,P.s)][1])}</p>${P.R.filter(([it,R])=>R.sub.length||R.ids.some(id=>subIds.has(id))).map(([it,R])=>{const F=thForm(P.s,it,R.ids),rows=F.rows&&F.rows.reduce((a,b)=>a+b,0)==R.o.length?F.rows:[R.o.length];let i=0;
-  return`<div class="thsubs"><b>${thLbl(P.s,it)} ${esc((S.songs[it.song]||{}).title||'')}</b>${rows.map(k=>`<div class="thsubr">${R.o.slice(i,i+=k).map(id=>{const m=get(id),isS=subIds.has(id),orig=isS?R.sub.find(p=>p[1]==id):null;return`<span class="thsubf ${isS?'sub':''} ${id==R.c||id==R.c2?'cen':''}" title="${esc(m?m.name:'')}${orig?` (for ${esc((get(orig[0])||{}).name||'')})`:''}">${m?ptc(m,30):''}${isS?'<i>SUB</i>':''}${id==R.c||id==R.c2?'<i class="c">C</i>':''}</span>`}).join('')}</div>`).join('')}</div>`}).join('')||'<p class="st">No song changes.</p>'}</div>`}
+  return`<div class="thsubs"><b>${thLbl(P.s,it)} ${esc((S.songs[it.song]||{}).title||'')}</b>${rows.map(k=>`<div class="thsubr">${R.o.slice(i,i+=k).map(id=>{const m=get(id),isS=subIds.has(id),orig=isS?R.sub.find(p=>p[1]==id):null;return`<span class="thsubf ${isS?'sub':''} ${id==R.c||id==R.c2?'cen':''}" title="${esc(m?m.name:'')}${orig?` (for ${esc((ctMem(orig[0])||{}).name||'')})`:''}">${m?ptc(m,30):''}${isS?'<i>SUB</i>':''}${id==R.c||id==R.c2?'<i class="c">C</i>':''}</span>`}).join('')}</div>`).join('')}</div>`}).join('')||'<p class="st">No song changes.</p>'}</div>`}
 {const f=thShowLuHtml;thShowLuHtml=function(x){let h=f.apply(this,arguments);try{ui.thsl=x.id;const s=thStageFor(thOf(x.k),x);if(s){const i=h.lastIndexOf('<div class="row"><button class="b s" onclick="thSwReset');const add=thSubBtns(x,s)+thSubPlanHtml(x);h=i>=0?h.slice(0,i)+add+h.slice(i):h+add}}catch(e){console.error(e)}return h}}
 {const f=V.thsched;V.thsched=function(){let h=f.apply(this,arguments);try{h=h.replace(/<button class="b s" onclick="thMoveOpen\('([^']+)'\)">📅 Move<\/button>/g,(a,id)=>{const x=thS().sh.find(z=>z.id==id);if(!x)return a;const s=thStageFor(thOf(x.k),x);let miss=0;try{miss=thCheck(x).miss.length}catch(e){}return miss&&s?a+'</div>'+thSubBtns(x,s)+'<div class="row">':a})}catch(e){console.error(e)}return h}}
 // Stage default (Units & Performers tab)
@@ -11546,7 +11551,7 @@ function thPerfPicsHtml(rec){const L=thPerfPics(rec);if(!L.length)return'';const
 function thPerfPicBig(pid,i){const rec=thS().pf.find(z=>z.id==pid),p=rec&&thPerfPics(rec)[i];if(!p)return;const subs=new Set((rec.subs||[]).map(z=>z.n));ui.mod={t:'html',h:`<h2 class="ht">${p.grp?'📸 Stage photo':`${p.lbl} ${esc(p.title)}`}</h2><p class="st">${esc(rec.nm||'')} · ${wd(rec.day)} · ${TH_SLOT[rec.sl]}${p.unit?' · Unit '+esc(p.unit):''}</p><div class="thpicbig">${thPicSvg(p)}</div>
  <div class="row thpicm">${p.o.map(id=>{const m=get(id);return m?`<span class="thmfc ${subs.has(id)?'bt':''}">${esc(m.name)}${subs.has(id)?' · substitute':''}</span>`:''}).join('')}</div><div class="row"><button class="b s" onclick="thOpenPerf('${pid}')">◀ Performance report</button></div>`};render()}
 // substitutions in the report: original main member → actual performer
-function thSubsHtml(rec){const L=rec.subs||(rec.rp||[]).map(([o,n])=>({o:+o,n:+n}));if(!L.length)return'';return`<h3>Substitutions</h3><p class="st">${esc(TH_SUBM[rec.subm||'keep'][0])}: ${esc(TH_SUBM[rec.subm||'keep'][1])}</p><div class="thsubl">${L.map(z=>{const a=get(z.o),b=get(z.n);return`<div class="thsubi"><span>${a?ptc(a,30):''}<small>Main member</small><b>${esc(a?a.name:z.on||'#'+z.o)}</b></span><i>→</i><span>${b?ptc(b,30):''}<small>Performed</small><b>${esc(b?b.name:z.nn||'#'+z.n)}</b>${b&&b.status=='trainee'?'<small>Trainee</small>':''}</span></div>`}).join('')}</div>`}
+function thSubsHtml(rec){const L=rec.subs||(rec.rp||[]).map(([o,n])=>({o:+o,n:+n}));if(!L.length)return'';return`<h3>Substitutions</h3><p class="st">${esc(TH_SUBM[rec.subm||'keep'][0])}: ${esc(TH_SUBM[rec.subm||'keep'][1])}</p><div class="thsubl">${L.map(z=>{const a=ctMem(z.o),b=ctMem(z.n);return`<div class="thsubi"><span>${a?ptc(a,30):''}<small>Main member</small><b>${esc(a?a.name:z.on||'#'+z.o)}</b></span><i>→</i><span>${b?ptc(b,30):''}<small>Performed</small><b>${esc(b?b.name:z.nn||'#'+z.n)}</b>${b&&b.status=='trainee'?'<small>Trainee</small>':''}</span></div>`}).join('')}</div>`}
 {const f=thOpenPerf;thOpenPerf=function(id){const r=f.apply(this,arguments);try{const rec=thS().pf.find(z=>z.id==id);if(rec&&ui.mod&&ui.mod.h){const s=thStage(rec.st);let h=ui.mod.h;if(rec.pics&&s){const old=thPicsHtml(s);if(old)h=h.split(old).join('')}const add=thPerfPicsHtml(rec)+thSubsHtml(rec),k=h.indexOf('<h3>Setlist as performed</h3>');h=k>=0?h.slice(0,k)+add+h.slice(k):h+add;ui.mod.h=h;render()}}catch(e){console.error(e)}return r}}
 // ---- Member Profile: Stage Performance Statistics (from the completed performance records) -----------
 let THST_C={n:-1,id:null,m:null};
@@ -13187,7 +13192,7 @@ function orgTrFirst(pid,key,xid){const p=orgP(pid),t=p&&p.tr[key];if(!t||!t.fina
  if(t.opt=='B'&&x.day<S.day+14)return toast(`A new Setlist Stage must debut at least 14 days from today (${jd(S.day+14)} or later).`,'err');t.first={id:x.id,day:x.day,sl:x.sl};render()}
 // Option A: edit the existing Setlist for the new team (formation, Centers, Units) — songs, order and costumes stay
 function orgTrEditA(pid,key){const p=orgP(pid),t=p&&p.tr[key];if(!t||!t.final||!t.first)return toast('Choose the final and the first new-team performance first.','err');const s=thStage(t.sid);if(!s)return;
- orgGo(key);if(!s.cfgEd)s.cfgEd={base:thCfgSnap(s)};const pool=new Set(thPool(key).map(m=>m.id));if(Array.isArray(s.lineup)){const keep=s.lineup.filter(id=>pool.has(id));s.lineup=[...keep,...[...pool].filter(id=>!keep.includes(id))]}
+ orgGo(key);ui.orgEd={pid,key};if(!s.cfgEd)s.cfgEd={base:thCfgSnap(s)};const pool=new Set(thPool(key).map(m=>m.id));if(Array.isArray(s.lineup)){const keep=s.lineup.filter(id=>pool.has(id));s.lineup=[...keep,...[...pool].filter(id=>!keep.includes(id))]}
  try{thLuPrune(s)}catch(e){}if(s.center&&!pool.has(s.center))s.center=null;if(s.center2&&!pool.has(s.center2))s.center2=null;thAll(s).forEach(it=>{if(it.center&&!pool.has(it.center))it.center=null;if(it.center2&&!pool.has(it.center2))it.center2=null;if(it.form&&Array.isArray(it.form.sl))it.form.sl.forEach(z=>{if(z.m&&!pool.has(z.m))z.m=null})});
  ui.orgEd={pid,key};ui.ths=s.id;view='thset';toast('Edit the formation, Centers and Units for the new team. Songs, song order and costumes stay as they are. Then press “Save the new-team Setlist”.');render()}
 function orgTrSaveA(){const E=ui.orgEd,p=E&&orgP(E.pid),t=p&&p.tr[E.key],s=t&&thStage(t.sid);if(!s)return;const er=thErr(s);if(er.length)return toast('The Setlist is not complete: '+er[0],'err');
@@ -13219,11 +13224,11 @@ function orgTrCard(p,t){const s=thStage(t.sid),SH=orgShows(t.key),fOk=SH.filter(
  <p class="st">Current Stage: <b>${s?esc(thNoTxt(s))+' “'+esc(s.name)+'”':'—'}</b> · ${s?(s.perfs|0):0} performance(s)</p>
  <div class="orgtrl"><div><small>Old lineup (until the final performance)</small><div class="orgchips sm rtpm">${t.lu.map(id=>{const m=get(id);return m?`<span>${ptc(m,30)}</span>`:''}).join('')}</div></div><div><small>New team</small><div class="orgchips sm rtpm">${newPool.map(m=>`<span>${ptc(m,30)}</span>`).join('')}</div></div></div>
  <h4>1 · Final performance of the old team</h4>${lock?`<p><b>${t.final?shTxt(t.final):'—'}</b></p>`:fOk.length?`<div class="orgshl">${fOk.slice(0,14).map(x=>`<button class="b s ${t.final&&t.final.id==x.id?'on':''}" onclick="orgTrFinal('${p.id}','${t.key}','${x.id}')">${shTxt(x)}</button>`).join('')}</div>`:'<p class="st">No performance is scheduled 14 days or more after the announcement yet — add one:</p>'}${lock?'':add}
- ${t.final?`<h4>2 · The new team</h4><div class="row"><button class="b s ${t.opt=='A'?'on':''}" ${lock?'disabled':''} onclick="orgTrOpt('${p.id}','${t.key}','A')">A · Continue the current Setlist Stage</button><button class="b s ${t.opt=='B'?'on':''}" ${lock?'disabled':''} onclick="orgTrOpt('${p.id}','${t.key}','B')">B · Create a new Setlist Stage</button></div>
-  ${t.opt=='A'?`<p class="st">Same Stage, songs, song order and costumes; the performance count continues from ${s?s.perfs|0:0}. You must edit the formation, Centers and Units for the new team. The first new-team performance can be right after the final performance.</p>`:t.opt=='B'?`<p class="st">A completely new Setlist Stage (its count starts at 0). Its debut must be at least 14 days from today and after the final performance.</p>`:''}
-  ${t.opt?`<h4>3 · First ${t.opt=='B'?'performance of the new Stage':'new-team performance'}</h4>${lock?`<p><b>${t.first?shTxt(t.first):'—'}</b></p>`:after.length?`<div class="orgshl">${after.slice(0,14).map(x=>`<button class="b s ${t.first&&t.first.id==x.id?'on':''}" onclick="orgTrFirst('${p.id}','${t.key}','${x.id}')">${shTxt(x)}</button>`).join('')}</div>`:'<p class="st">No suitable performance yet — add one:</p>'}${lock?'':add}`:''}
+ ${t.final?`<h4>2 · The new team</h4><div class="row"><button class="b s ${t.opt=='A'?'on':''}" ${lock?'disabled':''} onclick="orgTrOpt('${p.id}','${t.key}','A')">A · Continue the current Setlist Stage</button><button class="b s ${t.opt=='B'?'on':''}" ${lock?'disabled':''} onclick="orgTrOpt('${p.id}','${t.key}','B')">${TF_T('B · Choose another Stage','B · เลือกสเตจอื่น')}</button></div>
+  ${t.opt=='A'?`<p class="st">Same Stage, songs, song order and costumes; the performance count continues from ${s?s.perfs|0:0}. You must edit the formation, Centers and Units for the new team. The first new-team performance can be right after the final performance.</p>`:t.opt=='B'?`<p class="st" data-notr>${TF_T('A new Stage, a draft, a Revival or a Stage this team performed before.','สร้างใหม่ ใช้สเตจที่ดราฟไว้ ทำรีไววัล หรือนำสเตจเดิมของทีมกลับมา')}</p><p class="st" data-notr>${TF_T('Its debut must be at least 14 days from today and after the final performance.','วันเปิดตัวต้องห่างจากวันนี้อย่างน้อย 14 วัน และอยู่หลังรอบสุดท้ายของทีมเดิม')}</p>`:''}
+  ${t.opt?`<h4 data-notr>3 · ${t.opt=='B'?TF_T('First performance of the new Stage','รอบแรกของสเตจใหม่'):TF_T('First new-team performance','รอบแรกของทีมใหม่')}</h4>${lock?`<p><b>${t.first?shTxt(t.first):'—'}</b></p>`:after.length?`<div class="orgshl">${after.slice(0,14).map(x=>`<button class="b s ${t.first&&t.first.id==x.id?'on':''}" onclick="orgTrFirst('${p.id}','${t.key}','${x.id}')">${shTxt(x)}</button>`).join('')}</div>`:`<p class="st" data-notr>${TF_T('No suitable performance yet — add one:','ยังไม่มีรอบที่เลือกได้ เพิ่มรอบใหม่:')}</p>`}${lock?'':add}`:''}
   ${t.opt=='A'&&!lock?`<h4>4 · Edit the Setlist for the new team</h4><button class="b p" ${t.first?'':'disabled'} onclick="orgTrEditA('${p.id}','${t.key}')">Edit formation, Centers and Units</button>`:''}
-  ${t.opt=='B'&&!lock?`<h4>4 · New Setlist Stage</h4><div class="row"><button class="b p" onclick="orgTrNewB('${p.id}','${t.key}')">${ns?'Edit the new Stage “'+esc(ns.name||'')+'”':'Create the new Stage'}</button>${ns?`<button class="b p" ${t.first?'':'disabled'} onclick="orgTrSchedB('${p.id}','${t.key}')">Schedule its debut</button>`:''}</div>${ns&&thErr(ns).length?`<p class="st">To complete: ${esc(thErr(ns)[0])}</p>`:''}`:''}`:''}
+  ${t.opt=='B'&&!lock?`<h4 data-notr>4 · ${TF_T('Choose the Stage','เลือกสเตจ')}</h4>${orgTrPickHtml(p,t)}<div class="row">${ns?`<button class="b p" onclick="orgTrNewB('${p.id}','${t.key}')">${TF_T('Edit','แก้ไข')} “${esc(ns.name||'')}”</button>`:''}${ns?`<button class="b p" ${t.first?'':'disabled'} onclick="orgTrSchedB('${p.id}','${t.key}')">Schedule its debut</button>`:''}</div>${ns&&thErr(ns).length?`<p class="st">To complete: ${esc(thErr(ns)[0])}</p>`:''}`:''}`:''}
  ${t.st=='set'?`<p class="st">✔ ${t.opt=='A'?`The old lineup performs until ${shTxt(t.final)}; the new team performs the edited Setlist from ${shTxt(t.first)}.`:`“${esc(s?s.name:'')}” ends ${shTxt(t.final)}; the new Stage debuts ${shTxt(t.first)}.`} Performances in between are suspended.</p>`:''}${t.st=='done'?`<p class="st">✔ Completed ${t.doneDay!=null?jd(t.doneDay):''}.</p>`:''}</div>`}
 // Stage editor banner while editing for a restructuring
 {const f=V.thset;V.thset=function(){let h=f.apply(this,arguments);try{const E=ui.orgEd,p=E&&orgP(E.pid),t=p&&p.tr[E.key];if(t&&thCur()==E.key){const ban=E.b?`<div class="c orgban"><b>Team restructuring · new Setlist Stage</b><span class="st">Build the Stage with the new team, then schedule its debut in the Theater transition.</span><button class="b s p" onclick="ui.orgEd=null;ui.orgp='${p.id}';goView('orgtr')">← Theater transition</button></div>`
@@ -31159,6 +31164,133 @@ function ptImg(svg,cls,w,h){try{if(typeof svg!='string'||svg.indexOf('<svg')!=0|
 // concert report pictures: the big stage illustration (~1.5 MB of SVG per performance) is shown as a cached image
 function ptOuterSvg(h,start){let i=start,d=0;const re=/<svg\b|<\/svg>/g;re.lastIndex=start;let m;while((m=re.exec(h))){if(m[0]=='</svg>'){d--;if(d==0)return re.lastIndex}else d++}return-1}
 {const f=ccPicHtml;ccPicHtml=function(){const h=f.apply(this,arguments);try{const a=h.indexOf('<svg class="ccart"');if(a<0)return h;const e=ptOuterSvg(h,a);if(e<0)return h;return h.slice(0,a)+ptImg(h.slice(a,e),'ptth ccart')+h.slice(e)}catch(e){return h}}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Theater: open positions, substitutes, Trainee limit, cover picture
+// -------------------------------------------------------------------------------------
+//  · Open positions. When a performer of an active Stage graduates or leaves the team, nobody else moves: her
+//    position (rows, Centers, Units) stays open and a substitute stands in it at every show, until the player fills
+//    it for good, closes it or schedules a new formation. s.vac = {member id: {day, nm, why}}.
+//  · Substitutes: Under members (team members outside the lineup) first, then Trainees. Trainees may be at most
+//    20 % of the team (Under members count as team members). When that is not enough, that show is cancelled.
+//  · Who: a member who already performed that position in this theater comes first. Trainees take turns: a Trainee who
+//    covered in both of the last two shows with Trainees rests, and experience stops counting for one who already
+//    covered more often than her skill calls for (one who has had too few turns is next in line); otherwise Vocal / Dance skill raises the chance and
+//    every recent cover lowers it. The draw is fixed per show, so the plan shown is the one performed.
+//  · During a restructuring transition the old lineup stays complete everywhere (Units too) until its final show.
+//  · Theater overview picture: the song whose costumes are the Stage costume, in that song's own formation.
+//  · Encore songs after an Encore MC were recorded without their costumes: records are repaired once on load.
+// =====================================================================================
+const TV_TR=.2;
+let TV=null; // the show being checked / performed
+const tvRx=s=>{const T=s&&S.th&&S.th.T[s.k],rx=T&&T.rx;return rx&&rx.sid==s.id?rx:null};
+// is the old lineup of a restructuring still the one that performs this Stage?
+fxFrozen=function(s){try{const rx=tvRx(s);if(!rx)return false;const x=TV||ORG_X||TH5_X;if(x)return x.k==s.k&&(!rx.final||thSlotLe(x,rx.final));
+ const E=ui.orgEd;if(E&&!E.b&&E.key==s.k)return false;return!rx.final||S.day<=rx.final.day}catch(e){return false}};
+const tvNow=s=>({id:'_tv',k:s.k,day:S.day,sl:'a',st:'sched'});
+function tvIn(x,fn){const p=TV;TV=x;try{return fn()}finally{TV=p}}
+// open positions that apply to show x (a formation scheduled after she left replaces them from its first show)
+function tvOpen(s,x){if(!s||!s.vac||s.status!='active')return[];const rx=fxFrozen(s)?tvRx(s):null,L=rx?rx.lu:SPX_LU&&SPX_LU.sid==s.id?[...SPX_LU.ids]:s.lineup||null;
+ return Object.keys(s.vac).map(Number).filter(id=>(!L||L.includes(id))&&!(x&&(s.cfgQ||[]).some(q=>q.made>=s.vac[id].day&&thSlotLe(q.eff,x))))}
+{const f=thBase;thBase=function(s){let r;const rx=s&&fxFrozen(s)?tvRx(s):null;if(rx){r=rx.lu.map(get).filter(m=>m&&m.status!='graduated');if(!r.length)r=f.apply(this,arguments)}else r=f.apply(this,arguments);
+ if(!TV||!s||TV.k!=s.k||!s.vac)return r;const have=new Set(r.map(m=>m.id)),add=tvOpen(s,TV).filter(id=>!have.has(id)).map(ctMem).filter(Boolean);return add.length?[...r,...add]:r}}
+// members a Unit may consist of (see thUnitIds in theater.js)
+const tvPool=s=>{const P=thPool(s.k);if(!(TV&&TV.k==s.k)&&!fxFrozen(s))return P;const h=new Set(P.map(m=>m.id));return[...P,...thBase(s).filter(m=>!h.has(m.id))]};
+{const f=thPerf;thPerf=function(s){if(!s||!TV||TV.k!=s.k||!s.vac)return f.apply(this,arguments);const I=new Set();thAll(s).forEach(it=>thMem(s,it).forEach(id=>I.add(id)));return thBase(s).filter(m=>I.has(m.id))}}
+{const f=thWhy;thWhy=function(m,x){try{if(TV&&m&&x&&x.k==TV.k){const s=thStageFor(thOf(x.k),x),v=s&&s.vac&&s.vac[m.id];if(v&&!(fxFrozen(s)&&m.status!='graduated')&&!thPool(x.k).some(z=>z.id==m.id))return m.status=='graduated'?TF_T('Graduated · position open','แกรดแล้ว · ตำแหน่งว่าง'):TF_T('Left the team · position open','ออกจากทีมแล้ว · ตำแหน่งว่าง')}}catch(e){}return f.apply(this,arguments)}}
+// members of other shows never include somebody who already left
+{const f=thPlanned;thPlanned=function(){const a=arguments,t=this;return tvIn(null,()=>f.apply(t,a))}}
+
+// ---- a performer leaves: keep every position as it is ---------------------------------------------------------------
+// run fn on every configuration of the Stage (current, unsaved draft, planned changes)
+function tvCfgs(s,fn){const live=thCfgSnap(s),run=c=>{thCfgApply(s,c);fn();return thCfgSnap(s)};if(s.cfgEd&&s.cfgEd.base)s.cfgEd.base=run(s.cfgEd.base);(s.cfgQ||[]).forEach(q=>{if(q.cfg)q.cfg=run(q.cfg);if(q.prev)q.prev=run(q.prev)});thCfgApply(s,live);fn()}
+const tvGl=s=>({k:'song',pt:'team',id:'g',center:s.center,center2:s.center2});
+function tvFreeze(s){tvIn(tvNow(s),()=>{if(!Array.isArray(s.lineup))s.lineup=thBase(s).map(m=>m.id);const add=(o,F)=>[...(o||[]),...F.o.filter(id=>!(o||[]).includes(id))];
+ thAll(s).forEach(it=>{const own=(s.fmode=='song'||it.fo)&&it.form;if(!own&&thPt(it)!='unit')return;const F=thForm(s,it);if(own)it.form.o=add(it.form.o,F);else{it.fo=1;it.form={o:F.o.slice(),fr:F.fr,...(F.auto?{}:{rows:F.rows.slice()})}}});
+ s.gform=s.gform||{o:[],fr:0};s.gform.o=add(s.gform.o,thForm(s,tvGl(s)))})}
+function tvLeave(m,only){if(!S||!S.th||!m)return;try{thAllK(()=>thKeysAll().forEach(K=>{if(K.kind=='tr'||only&&!only(K))return;const T=S.th.T[K.key],s=T&&thStage(T.active);if(!s||s.status!='active'||!thBase(s).some(z=>z.id==m.id))return;
+ tvCfgs(s,()=>tvFreeze(s));s.vac=s.vac||{};s.vac[m.id]={day:S.day,nm:m.stage||m.name}}))}catch(e){console.error(e)}}
+{const f=setTeamOf;setTeamOf=function(m,t){if(m&&m.tid&&(t?t.id:null)!==m.tid){const old='t'+m.tid;tvLeave(m,K=>K.key==old||!t&&(K.kind=='all'||K.kind=='sp'))}return f.apply(this,arguments)}}
+{const f=gsKnEnd;gsKnEnd=function(mid,quiet){const m=get(mid);if(quiet&&m&&m.kn){const k='t'+m.kn.tid;tvLeave(m,K=>K.key==k)}return f.apply(this,arguments)}}
+// open positions right now, with their number in the formation
+function tvList(s){if(!s||!s.vac)return[];return tvIn(tvNow(s),()=>{const P=new Set(thBase(s).map(m=>m.id)),pool=new Set(thPool(s.k).map(m=>m.id)),fr=fxFrozen(s);return tvOpen(s,TV).filter(id=>{const m=ctMem(id);return m&&P.has(id)&&!pool.has(id)&&!(fr&&m.status!='graduated')}).map(id=>({id,...s.vac[id],pos:tvPos(s,id)})).sort((a,b)=>a.pos-b.pos)})}
+// position number (1 = Center) in the formation of the Stage's first whole-team song
+const tvLead=s=>thAll(s).find(it=>thPt(it)!='unit')||null;
+function tvPos(s,id){const it=tvLead(s)||tvGl(s);let i=thForm(s,it).o.indexOf(id);if(i<0)i=thForm(s,tvGl(s)).o.indexOf(id);return i<0?99:i+1}
+// a formation planned after she left takes effect: the open positions it replaces are gone
+function tvDue(x){const s=thStageFor(thOf(x.k),x);if(!s||!s.vac)return;const D=(s.cfgQ||[]).filter(q=>thSlotLe(q.eff,x));Object.keys(s.vac).forEach(id=>{if(D.some(q=>q.made>=s.vac[id].day))delete s.vac[id]});if(!Object.keys(s.vac).length)delete s.vac}
+// change every place a member stands in: replaced by nw, or closed (nw = null)
+function tvSwap(s,old,nw){const L=a=>{if(!Array.isArray(a)||!a.includes(old))return a;return nw==null?a.filter(i=>i!=old):a.filter(i=>i!=nw).map(i=>i==old?nw:i)};
+ tvCfgs(s,()=>{const F=thForm(s,tvGl(s)).o.filter(i=>i!=old);s.lineup=L(s.lineup);thUnits(s).forEach(u=>{u.ids=L(u.ids)});if(s.gform)s.gform.o=L(s.gform.o);if(s.center==old)s.center=nw??F.find(i=>i!=s.center2)??null;if(s.center2==old)s.center2=nw;
+  [...thSongs(s),...thEncO(s).items.filter(i=>i.k=='song')].forEach(it=>{if(it.form){it.form.o=L(it.form.o);if(Array.isArray(it.form.sl))it.form.sl.forEach(z=>{if(z.m==old)z.m=nw})}if(it.center==old)it.center=nw;if(it.center2==old)it.center2=nw})});
+ thLus(s).forEach(l=>{l.ids=L(l.ids)});[...s.items,...thEncO(s).items].forEach(it=>{if(it.k=='mc')it.mem=L(it.mem);else if(it.k=='song'&&nw!=null){const p=thCzOf(it,old);if(p)thSetOwn(it,nw,p)}});
+ delete s.vac[old];if(!Object.keys(s.vac).length)delete s.vac}
+function tvFill(sid,old,nw){const s=thStage(sid),m=get(+nw);if(!s||!s.vac||!s.vac[old]||!m)return;const o=s.vac[old].nm;tvSwap(s,+old,+nw);toast(TF_T(`${m.name} takes over ${o}'s position for good (same place, Units and costumes).`,`${m.name} รับตำแหน่งของ ${o} เป็นตัวจริงแล้ว (ตำแหน่ง ยูนิต และชุดเดิม)`));render()}
+function tvClose(sid){const s=thStage(sid),L=tvList(s);if(!L.length)return;ask(TF_T(`Close ${L.length} open position(s)? The remaining members move together and the Stage performs with fewer members.`,`ปิดตำแหน่งว่าง ${L.length} ตำแหน่งไหม? เมมเบอร์ที่เหลือจะขยับเข้าหากัน และสเตจนี้จะแสดงด้วยจำนวนคนที่น้อยลง`),()=>{L.forEach(z=>tvSwap(s,z.id,null));render()},TF_T('Close positions','ปิดตำแหน่ง'))}
+function tvForm(sid){const s=thStage(sid);if(!s)return;ui.ths=sid;ui.thst='form';ui.thsi=null;goView('thset')}
+function tvHtml(s){const L=tvList(s);if(!L.length)return'';const B=thBench(s),nx=thNext(s.k),C=nx&&thStageFor(thOf(s.k),nx)===s?thCheck(nx):null,ro=fxFrozen(s);
+ return`<div class="c tvac" data-notr><h3>${TF_T(`Open positions (${L.length})`,`ตำแหน่งว่าง (${L.length})`)}</h3><p class="st">${TF_T(`Nobody else moves. Under members cover first, then Trainees (at most 20% of the team). A show without enough people is cancelled.`,`เมมเบอร์คนอื่นยืนตำแหน่งเดิม อันเดอร์ขึ้นแทนก่อน แล้วจึงเป็นเทรนนี (ไม่เกิน 20% ของทีม) ถ้าคนไม่พอ รอบนั้นจะงดแสดง`)}</p>
+ ${L.map(z=>{const m=ctMem(z.id),c=C&&C.rp[z.id]&&get(C.rp[z.id]);return`<div class="tvr">${ptc(m,38)}<div><b>${esc(z.nm)}</b><small>${z.pos<99?TF_T(`Position ${z.pos}`,`ตำแหน่ง ${z.pos}`)+' · ':''}${m.status=='graduated'?TF_T('graduated','แกรดแล้ว'):TF_T('left the team','ออกจากทีม')} ${jd(z.day)}</small>${nx?`<small>${TF_T('Next show','รอบถัดไป')}: ${c?esc(c.name):`<span class="thwarn">${TF_T('nobody available','ยังไม่มีคนแทน')}</span>`}</small>`:''}</div>
+ ${!ro&&B.length?`<select aria-label="${TF_T('Choose a new main member','เลือกตัวจริงคนใหม่')}" onchange="if(this.value)tvFill('${s.id}',${z.id},this.value)"><option value="">${TF_T('New main member…','เลือกตัวจริงคนใหม่…')}</option>${B.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}</div>`}).join('')}
+ ${ro?'':`<div class="row"><button class="b s p" onclick="tvForm('${s.id}')">${TF_T('Change the formation','ปรับตำแหน่งเต้นใหม่')}</button><button class="b s" onclick="tvClose('${s.id}')">${TF_T('Close the open positions','ปิดตำแหน่งว่าง')}</button></div>`}</div>`}
+{const f=V.thov;V.thov=function(){let h=f.apply(this,arguments);try{const k=thCur(),s=k&&thStage(thOf(k).active),c=s?tvHtml(s):'';if(c){const i=h.indexOf('<div class="g2">');h=i<0?h+c:h.slice(0,i)+c+h.slice(i)}}catch(e){console.error(e)}return h}}
+{const f=V.thsched;V.thsched=function(){let h=f.apply(this,arguments);try{const k=thCur(),s=k&&thStage(thOf(k).active);if(k&&!thTr(k)){const n=tvCap(k,s);h=h.replace(/(onclick="thRmode\('manual'\)">[^<]*<\/button><\/div>)/,`$1<p class="st" data-notr>${TF_T(`Under members cover first, then at most ${n} Trainee(s) per show (20% of the team). Trainees take turns. If that is not enough, only that show is cancelled.`,`อันเดอร์ขึ้นแทนก่อน แล้วจึงเป็นเทรนนี ไม่เกินรอบละ ${n} คน (20% ของทีม) โดยสลับกันขึ้น ถ้ายังไม่พอจะยกเลิกเฉพาะรอบนั้น`)}</p>`)}}catch(e){console.error(e)}return h}}
+
+// ---- substitutes ----------------------------------------------------------------------------------------------------
+const tvIsTr=(P,id)=>{const m=get(+id);return!!m&&m.status=='trainee'&&!P.has(m.id)};
+const tvCap=(key,s)=>{if(thTr(key)||thIsSx(key))return Infinity;const I=new Set(thPool(key).map(m=>m.id));if(s&&fxFrozen(s))thBase(s).forEach(m=>{if(m.status!='graduated')I.add(m.id)});return Math.floor(I.size*TV_TR+1e-9)};
+// recent shows of the group with Trainees: how often each covered (28 days), and who covered in both of the last two
+let TV_RC=null;
+function tvRecent(key){const P=thS().pf,K=thKAny(key),gid=K?K.gid:null,sig=[P.length,(P.at(-1)||{}).id,S.day,gid].join('|');if(TV_RC&&TV_RC.S===S&&TV_RC.sig==sig)return TV_RC;const keys=new Set(thAllK(()=>thKeysAll().filter(z=>z.gid==gid&&z.kind!='tr').map(z=>z.key))),n={},L=[];
+ for(let i=P.length-1;i>=0&&P[i].day>=S.day-28;i--){const p=P[i];if(!keys.has(p.k))continue;const t=(p.rp||[]).map(r=>+r[1]).filter(id=>(get(id)||{}).status=='trainee');if(!t.length)continue;t.forEach(id=>n[id]=(n[id]|0)+1);if(L.length<2)L.push(t)}
+ return TV_RC={S,sig,n,rest:new Set(L.length==2?L[0].filter(id=>L[1].includes(id)):[])}}
+thAutoPick=function(x,s,missing,taken){const P=new Set(thPool(s.k).map(m=>m.id)),bench=new Set(thBench(s).map(m=>m.id)),C=thTrainees(x,s).filter(m=>!taken.has(m.id)),cap=tvCap(s.k,s),X=thOf(s.k).px||{},R={};let tr=[...taken].filter(id=>tvIsTr(P,id)).length;
+ const pos=new Map(missing.map(id=>[id,tvPos(s,id)])),rd=(m,id)=>{const p=spForSub(m.id,s,id);return p>=SPR.READY?2:p>=SPR.ALMOST?1:0},best=Math.max(1,...C.map(m=>skV(m,'cha')));let rc=null;
+ missing.slice().sort((a,b)=>pos.get(a)-pos.get(b)).forEach(id=>{const n=pos.get(id),ex=m=>X[n]&&X[n][m.id]?1:0,F=C.filter(m=>!taken.has(m.id)),U=F.filter(m=>bench.has(m.id)||P.has(m.id));let c=null;
+  if(U.length)c=U.map(m=>({m,k:[-ex(m),-rd(m,id),-skV(m,'dance'),m.id]})).sort((a,b)=>{for(let i=0;i<4;i++)if(a.k[i]!=b.k[i])return a.k[i]-b.k[i];return 0})[0].m;
+  else if(F.length&&tr<cap){rc=rc||tvRecent(s.k);const sk=Math.max(1,avg(F.map(q=>skV(q,'cha')))),even=F.reduce((q,m)=>q+(rc.n[m.id]|0),0)/F.length,g=m=>rc.rest.has(m.id)?2:(rc.n[m.id]|0)<=(even+(ex(m)?.5:-1.5))*Math.pow(skV(m,'cha')/sk,1.2)?0:1,draw=m=>{const w=Math.pow(.2+skV(m,'cha')/best,2)*Math.pow(.8,rc.n[m.id]|0)*(1+.25*rd(m,id));return-Math.log(Math.max(1e-6,thSeed(x.id+'|'+m.id+'|'+n)()))/w};
+   c=F.map(m=>({m,g:g(m),d:draw(m)})).sort((a,b)=>a.g-b.g||a.d-b.d||a.m.id-b.m.id)[0].m;tr++}
+  if(c){R[id]=c.id;taken.add(c.id)}});return R};
+{const f=thCheck;thCheck=thScoped(function(x){if(!x)return f.apply(this,arguments);return tvIn(x,()=>{const C=f.apply(this,arguments);try{const s=C&&C.s;if(!s||!C.miss.length)return C;const T=thOf(x.k),P=new Set(thPool(s.k).map(m=>m.id));
+  // open positions are always covered automatically, also with manual replacement
+  if(T.rmode!='auto'&&!thIsSx(x.k)&&s.vac){const L=C.miss.filter(z=>s.vac[z.id]&&!C.rp[z.id]&&!P.has(z.id)).map(z=>z.id);if(L.length)thWithLu(x,()=>Object.assign(C.rp,thAutoPick(x,s,L,new Set(Object.values(C.rp).map(Number)))))}
+  const cap=tvCap(s.k,s),tr=Object.entries(C.rp).filter(([,n])=>tvIsTr(P,n));if(tr.length>cap)tr.sort((a,b)=>tvPos(s,+a[0])-tvPos(s,+b[0])).slice(cap).forEach(([o])=>delete C.rp[o]);
+  if(tr.length>=cap&&C.miss.some(z=>!C.rp[z.id]))C.tcap=cap}catch(e){console.error(e)}return C})})}
+{const f=thShowLuHtml;thShowLuHtml=function(x){const a=arguments,t=this;return tvIn(x,()=>f.apply(t,a))}}
+{const f=thSubPlan;thSubPlan=function(x){const a=arguments,t=this;return tvIn(x,()=>f.apply(t,a))}}
+// a manual choice cannot go over the Trainee limit either
+function tvOver(sid,out,inn){const x=thS().sh.find(z=>z.id==sid),s=x&&thStageFor(thOf(x.k),x);if(!inn||!s)return false;const P=new Set(thPool(s.k).map(m=>m.id));if(!tvIsTr(P,inn))return false;const miss=new Set(thCheck(x).miss.map(z=>z.id)),L=new Set(Object.entries({...(x.rp||{}),...(x.sw||{})}).filter(([o,n])=>+o!=+out&&miss.has(+o)&&tvIsTr(P,n)).map(([,n])=>+n)),cap=tvCap(s.k,s);
+ if(L.size+1<=cap)return false;toast(TF_T(`At most ${cap} Trainee(s) can cover in one show (20% of the team).`,`เทรนนีขึ้นแทนได้ไม่เกินรอบละ ${cap} คน (20% ของทีม)`),'err');return true}
+{const f=thRp;thRp=function(sid,out,inn){if(tvOver(sid,out,inn))return render();return f.apply(this,arguments)}}
+{const f=thSwSet;thSwSet=function(sid,out,inn){if(tvOver(sid,out,inn))return render();return f.apply(this,arguments)}}
+// who has performed which position (kept per theater)
+function tvLog(p){const L=(S.th.snap[p.snap]||[]).find(z=>z.k=='song'&&z.pt!='unit'),T=S.th.T[p.k];if(!L||!T)return;(L.sub||[]).forEach(([,n])=>{const i=(L.mem||[]).indexOf(+n)+1;if(!i)return;T.px=T.px||{};const q=T.px[i]=T.px[i]||{};q[n]=(q[n]|0)+1})}
+{const f=thPerform;thPerform=function(x){if(!x||x.st!='sched')return f.apply(this,arguments);const H=thS(),n0=H.pf.length;try{tvDue(x)}catch(e){console.error(e)}
+ const r=tvIn(x,()=>f.apply(this,arguments));try{if(H.pf.length>n0)tvLog(H.pf.at(-1))}catch(e){console.error(e)}return r}}
+
+// ---- overview picture ------------------------------------------------------------------------------------------------
+function thCoverIt(s){const m=String(s.scz||'').match(/^thz:(.+)$/);return m&&thAll(s).find(it=>it.id==m[1])||tvLead(s)||thSongs(s)[0]}
+
+// ---- restructuring: choose the Stage of the new team ------------------------------------------------------------------
+function orgTrPick(pid,key,v){const p=orgP(pid),t=p&&p.tr[key];if(!t||!v||t.st=='set'||t.st=='done')return;const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);
+ const back=()=>{const o=t.reuse&&thStage(t.reuse);if(o&&o.status=='draft')o.status='retired';delete t.reuse};
+ if(k=='d'){back();t.newSid=id}
+ else if(k=='r'){back();const s=thStage(id);if(!s)return;s.status='draft';t.reuse=id;t.newSid=id}
+ else{orgGo(key);const s=k=='v'?thRevival(id):(thNewStage(),thEd());if(!s||!s.id)return;back();t.newSid=s.id;ui.ths=s.id;ui.orgEd={pid,key,b:1};view='thset'}render()}
+function orgTrPickHtml(p,t){return thAllK(()=>{const M=thStages(t.key),D=M.filter(s=>s.status=='draft'),R=M.filter(s=>s.no&&(s.status=='retired'||s.status=='archived')),V0=Object.values(thS().st).filter(s=>s.no&&!s.gst&&!thRevSrc(s)&&thKAny(s.k)).sort((a,b)=>(a.k==t.key?0:1)-(b.k==t.key?0:1)||String(a.k).localeCompare(String(b.k))||a.no-b.no);
+ const og=(n,L,k,f)=>L.length?`<optgroup label="${n}">${L.map(s=>`<option value="${k}:${s.id}" ${k!='v'&&s.id==t.newSid?'selected':''}>${esc(f(s))}</option>`).join('')}</optgroup>`:'';
+ return`<label class="st tvpick" data-notr>${TF_T('Stage of the new team','สเตจของทีมใหม่')} <select onchange="orgTrPick('${p.id}','${t.key}',this.value)"><option value="">${TF_T('Choose…','เลือก…')}</option><option value="n:">${TF_T('✦ Create a new Stage','✦ สร้างสเตจใหม่')}</option>${og(TF_T('Drafts','สเตจที่ดราฟไว้'),D,'d',s=>s.name)}${og(TF_T('Revival (a new version of a debuted Stage)','รีไววัล (นำสเตจที่เคยเปิดตัวมาทำใหม่)'),V0,'v',s=>`${thLabelAny(s.k)} ${ordN(s.no)} · ${s.name}`)}${og(TF_T("Bring back this team's own Stage",'นำสเตจเดิมของทีมกลับมาแสดง'),R,'r',s=>`${ordN(s.no)} · ${s.name}`)}</select></label>`})}
+
+// ---- repair: Encore costumes recorded one place off ------------------------------------------------------------------
+function tvEncFix(){const H=S&&S.th;if(!H||H.encFix)return;H.encFix=1;const bad=L=>{let mc=0;return(L||[]).filter(z=>{if(!z.enc)return false;if(z.k=='mc')mc=1;return z.k=='song'&&mc})},seen=new Set();
+ const cm=(s,z,mem,sub)=>{const it=thEnc(s).find(i=>i.song==z.song)||[...s.items].find(i=>i.k=='song'&&i.song==z.song);if(!it)return null;const inv=Object.fromEntries((sub||[]).map(([o,n])=>[n,o])),o={};mem.forEach(id=>{const p=thCzOf(it,id)||(inv[id]!=null&&thCzOf(it,+inv[id]))||thCzAny(it);if(p)o[id]=thPoolCz(p)});return Object.keys(o).length?o:null};
+ const fix=(s,L)=>{if(!Array.isArray(L)||seen.has(L))return;seen.add(L);bad(L).forEach(z=>{const c=cm(s,z,z.mem||[],z.sub);if(c)z.cm=c})};
+ Object.values(H.st).forEach(s=>{const P=H.pf.filter(p=>p.st==s.id),first=s.orig||(P[0]&&H.snap[P[0].snap]);P.forEach(p=>fix(s,H.snap[p.snap]));const E=(first||[]).filter(z=>z.enc&&z.k=='song'),B=new Set(bad(first));fix(s,s.orig);
+  (s.debutPics||[]).forEach(q=>{const m=String(q.lbl).match(/^E(\d+)$/),z=m&&E[+m[1]-1];if(z&&B.has(z)){const c=cm(s,z,q.o||[]);if(c)q.cm=c}});
+  const fp=typeof rcS=='function'&&rcS().fps[s.id];if(fp){let n=0;bad(fp.items).forEach(z=>{const c=cm(s,z,z.mem||[]);if(c){z.cm=c;if(z.mem.every(id=>c[id]))z.miss=(z.miss||[]).filter(k=>k!='costumes');n++}});if(n&&!fp.items.some(z=>z.k=='song'&&(z.miss||[]).includes('costumes'))){fp.miss=fp.miss.filter(k=>!/^Costumes were not recorded/.test(k));fp.ok.dvd=!fp.miss.length}}})}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.th){tvEncFix();Object.values(S.th.T).forEach(T=>{if(!T.px){T.px={};S.th.pf.filter(p=>p.k==T.key).forEach(tvLog)}})}}catch(e){console.error(e)}return r}}
 
 </script>
 <script>

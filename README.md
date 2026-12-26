@@ -58,6 +58,7 @@ expressions, poses and costumes) and `tools/scene-preview.html` (all environment
 | `js/ui/rs-planner.js` | Roadshow Tour Planner (multi-location, sources, requirements, ranking, Balanced / Grouped / Random distribution, manual editing) and Roadshow Performance Efficiency |
 | `js/ui/handshake-stats.js` | Handshake Events: individual member sessions and unique visitors, event attendees, results table |
 | `js/ui/members-ui.js` | Game-wide member profile overlay (tap a face) and the shared sort / filter bar for member lists |
+| `js/ui/th-cover.js` | Theater: open positions after a graduation or transfer, substitute choice and Trainee limit, Stage choice after a restructuring, overview picture, Encore costume record repair |
 | `js/ui/theater.js` | Theater Management: per-team and Trainee theaters, Stages and numbering, Setlist editor, Units, Centers, formations, costumes with versions, schedules, availability and Trainee replacement, audience, online membership, transitions, reuse, adoption, archive |
 | `js/ui/mv.js` | Music Video production: per-song MV choice, style / location / storyline planning, itemised dynamic budget, Week 3 filming, Release Day publication, daily views and Buzz, MV library |
 | `js/ui/stability.js` | Save safety (IndexedDB mirror, validation & repair, backups, recovery screen, auto-resume) and runtime guards |
@@ -498,9 +499,10 @@ Open **Theater** in the menu. Every team and the Trainees of each group run thei
   - Choose the first performance that should use them, at least 7 days from today, and press **Save for this performance**. Before that date the previous Formation and Center are used; from it, the new ones. You can also **Discard changes**.
   - The Stage, its name, Setlist, history and performance count stay the same: the next show is number 26, not 1.
   - Stage details list the current Formation and Center, the planned changes (which can be cancelled) and the configuration history. Past performances keep the Formation and Center they were performed with.
-- **Member availability on performance days.** Before the first round of a day, every round of that theater on that day is checked against every member's schedule in all groups (MV filming, events, other theaters, reservations, illness and so on).
-  - Unavailable lineup members are replaced by available members of the same team who are not in the lineup first, then by Trainees. Trainees stay Trainees.
-  - If any round cannot reach the Stage's lineup size, **every round of that day is cancelled**. A cancelled day has no audience, revenue, fans, rewards or operating costs.
+- **Member availability on performance days.** Before each round, its lineup is checked against every member's schedule in all groups (MV filming, events, other theaters, reservations, illness and so on).
+  - Unavailable lineup members are replaced by available members of the same team who are not in the lineup first, then by Trainees. Trainees stay Trainees and may be at most 20% of the team (Under members count as team members). A member who has already performed that position comes first; Trainees take turns, with better Vocal / Dance raising the chance.
+  - When a performer graduates or leaves the team, nobody else moves: her position stays open and is covered at every show until the player fills it, closes it or schedules a new formation (Theater › Overview › Open positions).
+  - If a round cannot reach the Stage's lineup size, **that round is cancelled**. A cancelled round has no audience, revenue, fans, rewards or operating costs.
   - The reason and the missing members are recorded and shown in Theater › Schedule under **Cancelled performances**, and a notice appears.
 - **Move a performance.** **📅 Move** in Theater › Schedule (and on the theater rows of Company › Calendar) moves any scheduled performance, automatic or manual, to another date and slot.
   - The dialog shows the original and new date and time, how many performers are available, the replacements and every problem: a past date, a blocked day, a slot already taken, a Stage transition, or not enough members.
