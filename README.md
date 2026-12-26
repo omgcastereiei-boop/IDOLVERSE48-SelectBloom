@@ -105,6 +105,9 @@ card, the modal frame) and every control calls the original game functions.
   `fem-hair-photo-data.js`): 8 groups of 12 (long, short, medium, braids, twin tails, straight, ponytails, fantasy) under
   Back Hair. Bangs stay a separate choice:
   the 96 fringes are also listed under Bangs and fit any back hair, and any bangs fit these back hairs (`ap.bk` + `ap.ft`).
+* **Thai voice for male members** (`js/ui/voice-male.js`) — lines are written once in the female voice; when a male member
+  is the speaker the screen shows ผม / ครับ instead of หนู / ฉัน / ค่ะ. New speech can carry `data-vm="member id"`;
+  otherwise the member named on the card is the speaker. Fans, hosts and typed names are not changed.
 * **Male visual pass** (`js/art/male-hair.js`):
   * 5 body types for the male base (`ap.bt`): Slim / Delicate, Slim Athletic, Average, Athletic, Broad — shoulder
     width, shoulder-to-waist ratio, arms, legs and neck change; the head is drawn ~7% smaller on male figures.

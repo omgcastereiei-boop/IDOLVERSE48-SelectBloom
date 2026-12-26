@@ -42,7 +42,7 @@ function i18nPhr(s){const D=I18N_TH,X=I18N.kx,n=s.length;let out='',last=0,prev=
 // costume designs, Type / MC / VTR names … Names the game itself fills in ("Type A", "MC 1", "Under Girls") still follow the language.
 const I18N_NM={t:0,k:null,ix:null,set:new Set()},I18N_NM_KEEP=new Set(['Center','Senbatsu','Theater','Single','Album','Concert','Main','Team','Under Girls','Trainee','Solo','Duet','Unit']),
  I18N_NM_GEN=/^(?:(?:Type|Encore MC|MC|VTR|PV|Unit|Lineup|Setlist|Show|Day|Group) ?(?:\d+|[A-H])?|Overture|New (?:Stage|design(?: \d+)?|Song|Single|Album)|(?:Next|Future|Upcoming|Rising|Dream) Girls|(?:\d+(?:st|nd|rd|th) )?General Election|(?:Basic|Premium) Online Membership|(?:Stage |Single |Graduation )?[Cc]ostume|Unranked|Withdrawn|No group)$/;
-function i18nNameList(){const H=new Set(),Q=new Set(),ok=v=>typeof v=='string'&&(v=v.trim()).length>1&&/[A-Za-z]{2}/.test(v)?v:'';
+function i18nNameList(rx){const H=new Set(),Q=new Set(),RX=rx||/[A-Za-z]{2}/,ok=v=>typeof v=='string'&&(v=v.trim()).length>1&&RX.test(v)?v:'';
  // Q: only kept inside quotation marks (two-letter names, and names that are also basic words of the interface)
  const add=v=>{v=ok(v);if(v&&!I18N_NM_GEN.test(v))(v.length<3||I18N_NM_KEEP.has(v)?Q:H).add(v)};
  const each=(o,fn)=>{if(o&&typeof o=='object')for(const k in o){const x=o[k];if(x&&typeof x=='object')try{fn(x)}catch(e){}}},part=fn=>{try{fn()}catch(e){}};
