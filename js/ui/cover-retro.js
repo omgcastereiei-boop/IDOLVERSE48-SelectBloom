@@ -11,7 +11,7 @@ const rvId=x=>x&&(x.rid||x.id);
 function rvRecs(rid){const L=[...(S.singles||[]),...(S.albums||[])];try{((srxS()||{}).list||[]).forEach(p=>{if(p.rec)L.push(p.rec)})}catch(e){}return[...new Set(L)].filter(x=>x&&(x.rid==rid||x.id==rid))}
 function rvKeys(x){const K=Object.keys(x.covers||{});return K.length?K:[x.kind=='album'||!x.num?'Album Cover':'Type A']}
 // the studio fills in the default framing of the background; that alone is not a change
-const rvKey=d=>{const g={bz:1,bx:0,by:0,...(d.bg||{})};return JSON.stringify([Object.keys(g).sort().map(k=>[k,g[k]]),d.layers,d.ar])},rvSame=(a,b)=>!!a&&!!b&&rvKey(a)==rvKey(b);
+const rvKey=d=>{const g={bz:1,bx:0,by:0,...(d.bg||{})};return JSON.stringify([Object.keys(g).sort().map(k=>[k,g[k]]),d.layers,d.ar,d.fx||0])},rvSame=(a,b)=>!!a&&!!b&&rvKey(a)==rvKey(b);
 function rvClean(d,keep){const c=JSON.parse(JSON.stringify(d));(c.layers||[]).forEach(l=>{if(keep){if(l.t=='m')l.rvm=l.mid}else delete l.rvm});return c}
 function rvOpen(rid,ed){const x=rvRecs(rid)[0];if(!x)return;if(RVCV)rvExit(1);if(typeof RCCV!='undefined'&&RCCV)rcCvExit(0);const K=rvKeys(x);
  RVCV={S,rid,x,keys:K,bak:{cov:S.cov,al:S.al,wip:S.cvWip,ctx:ui.cvCtx,ed:ui.ed,view,get,at:HX_AT}};

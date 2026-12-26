@@ -12,12 +12,12 @@
 // =====================================================================================
 const CVM_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 let CVM_NOWIP=0;const cvmIsMob=()=>window.innerWidth<720;
-function cvmDirty(){if(!ui.cd)return false;const s=S.cov&&S.cov[ui.ed];try{if(!s)return(ui.cd.layers||[]).length>0&&(ui.hu||[]).length>0;return JSON.stringify({bg:s.bg,l:s.layers})!==JSON.stringify({bg:ui.cd.bg,l:ui.cd.layers})}catch(e){return true}}
+function cvmDirty(){if(!ui.cd)return false;const s=S.cov&&S.cov[ui.ed];try{if(!s)return(ui.cd.layers||[]).length>0&&(ui.hu||[]).length>0;return JSON.stringify({bg:s.bg,l:s.layers,f:s.fx})!==JSON.stringify({bg:ui.cd.bg,l:ui.cd.layers,f:ui.cd.fx})}catch(e){return true}}
 // ---- Back to Production: navigation only; unsaved work is parked, never saved or confirmed ----------------------------
 function cvBackProd(){if(typeof RCCV!='undefined'&&RCCV){rcCvExit(1);render();return}
  try{if(cvmDirty()){S.cvWip={ed:ui.ed,ctx:ui.cvCtx||null,cd:JSON.stringify(ui.cd),day:S.day};toast(CVM_T('Your unsaved changes are kept. Reopen the cover to continue editing.','เก็บการแก้ไขที่ยังไม่บันทึกไว้แล้ว เปิดปกนี้อีกครั้งเพื่อแก้ต่อได้'))}}catch(e){console.error(e)}
  view=ui.cvCtx=='album'?'albums':'music';render()}
-{const f=initCov;initCov=function(ed){const r=f.apply(this,arguments);try{const W=S.cvWip;if(!CVM_NOWIP&&W&&W.ed==ed&&(W.ctx||null)==(ui.cvCtx||null)){ui.cd=JSON.parse(W.cd);ui.hu=[];ui.hr=[];delete S.cvWip;toast(CVM_T('Unsaved changes restored. Save or confirm when you are ready.','กู้คืนการแก้ไขที่ยังไม่บันทึกแล้ว กดบันทึกหรือยืนยันเมื่อพร้อม'))}}catch(e){console.error(e)}return r}}
+{const f=initCov;initCov=function(ed){const r=f.apply(this,arguments);try{const W=S.cvWip;if(!CVM_NOWIP&&W&&W.ed==ed&&(W.ctx||null)==(ui.cvCtx||null)){ui.cd=JSON.parse(W.cd);cvArMatch(ui.cd,ed);ui.hu=[];ui.hr=[];delete S.cvWip;toast(CVM_T('Unsaved changes restored. Save or confirm when you are ready.','กู้คืนการแก้ไขที่ยังไม่บันทึกแล้ว กดบันทึกหรือยืนยันเมื่อพร้อม'))}}catch(e){console.error(e)}return r}}
 {const f=saveDraft;saveDraft=function(){const r=f.apply(this,arguments);try{if(S.cvWip&&S.cvWip.ed==ui.ed)delete S.cvWip}catch(e){}return r}}
 {const f=confirmCov;confirmCov=function(){const ed=ui.ed,r=f.apply(this,arguments);try{if(S.cvWip&&S.cvWip.ed==ed&&S.cov[ed]&&S.cov[ed].status=='confirmed')delete S.cvWip}catch(e){}return r}}
 // ---- Random Cover inside the studio: the existing generator, undoable, the saved cover untouched ------------------------
@@ -39,12 +39,12 @@ function cvStudioRand(){if(typeof RCCV!='undefined'&&RCCV){try{snap();ui.cd=rcCv
   h=h.replace('<div class="cvx">',`<div class="cvx ${cvmIsMob()?'cvmob':''}">`)}catch(e){console.error(e)}return h}}
 // ---- sizing: the workspace fills the visible screen between the app header and the bottom tab bar -------------------------
 function cvmLayout(){const x=document.querySelector('.cvx');if(!x)return;const mob=cvmIsMob();x.classList.toggle('cvmob',mob);const st=document.getElementById('cvstage');
- if(!mob){x.style.height='';x.style.top='';x.style.removeProperty('--cvmain');if(st){st.style.paddingLeft='';st.style.paddingRight=''}return}
+ if(!mob){x.style.height='';x.style.top='';x.style.removeProperty('--cvmain');if(st){/* portrait (album) covers: the whole cover is visible at 100 % */const cs=cvEH()>512?Math.max(10,(st.clientWidth-(window.innerHeight*.74-20)*512/cvEH())/2)+'px':'';st.style.paddingLeft=cs;st.style.paddingRight=cs;if(cs)try{cvOverlay()}catch(e){}}return}
  const vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,hd=document.querySelector('.hd'),nav=document.querySelector('.nav'),hdB=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,
   navH=nav&&getComputedStyle(nav).display!='none'&&vh>=window.innerHeight*.8?nav.getBoundingClientRect().height:0,avail=Math.max(320,vh-hdB-navH-6),kb=vv&&vv.height<window.innerHeight*.75;
  x.style.top=hdB+'px';x.style.height=avail+'px';const top=x.querySelector('.cvtop'),rail=x.querySelector('.cvrail'),act=x.querySelector('.cvact'),tH=top?top.offsetHeight:44,rH=rail?rail.offsetHeight:56,aH=act?act.offsetHeight:0,W=x.clientWidth;
- const ideal=W*CVH/512+aH+16,room=avail-tH-rH-18,mainH=Math.max(150,Math.min(ideal,room*(kb?.42:.72)));x.style.setProperty('--cvmain',Math.round(mainH)+'px');
- if(st){const sh=mainH-aH-4,fitW=Math.min(W-16,(sh-16)*512/CVH),pad=Math.max(8,(W-fitW)/2);st.style.paddingLeft=pad+'px';st.style.paddingRight=pad+'px'}
+ const ideal=W*cvEH()/512+aH+16,room=avail-tH-rH-18,mainH=Math.max(150,Math.min(ideal,room*(kb?.42:.72)));x.style.setProperty('--cvmain',Math.round(mainH)+'px');
+ if(st){const sh=mainH-aH-4,fitW=Math.min(W-16,(sh-16)*512/cvEH()),pad=Math.max(8,(W-fitW)/2);st.style.paddingLeft=pad+'px';st.style.paddingRight=pad+'px'}
  cvmTrim(x,hdB);try{cvOverlay()}catch(e){}}
 // the page must not scroll the editor under the header: nothing is left below the aligned workspace
 function cvmTrim(x,hdB){const w=x.closest('.cvxw')||x;const cur=parseFloat(w.style.marginBottom)||0,aligned=window.scrollY+x.getBoundingClientRect().top-hdB,extra=document.documentElement.scrollHeight-(aligned+window.innerHeight);if(Math.abs(extra)>1)w.style.marginBottom=Math.min(0,cur-extra)+'px'}

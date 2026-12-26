@@ -83,7 +83,7 @@ function cvRandMem(){const M=cvMs();if(!M.length)return toast('There is no membe
 function cvRandPos(){const M=cvMs();if(!M.length)return toast('There is no member on this cover yet.','err');snap();const n=M.length,T=Math.floor(Math.random()*3);let P=[];
  if(n==1)P=[[rnd(170,340),rnd(260,320),+(1.5+Math.random()*.4).toFixed(2)]];
  else if(T==0){const st=Math.min(150,400/Math.max(1,n-1));P=M.map((_,i)=>[256-st*(n-1)/2+st*i,rnd(280,330),+(Math.max(.8,1.7-n*.12)).toFixed(2)])}
- else if(T==1){const f=Math.ceil(n/2),b=n-f;P=[...Array(b)].map((_,i)=>[256-(110*(b-1))/2+110*i,250,+(Math.max(.75,1.3-n*.07)).toFixed(2)]).concat([...Array(f)].map((_,i)=>[256-(130*(f-1))/2+130*i,340,+(Math.max(.85,1.55-n*.08)).toFixed(2)]))}
+ else if(T==1){const f=Math.ceil(n/2),b=n-f,sb=Math.min(110,400/Math.max(1,b-1)),sf=Math.min(130,400/Math.max(1,f-1));P=[...Array(b)].map((_,i)=>[256-(sb*(b-1))/2+sb*i,250,+(Math.max(.75,1.3-n*.07)).toFixed(2)]).concat([...Array(f)].map((_,i)=>[256-(sf*(f-1))/2+sf*i,340,+(Math.max(.85,1.55-n*.08)).toFixed(2)]))}
  else{P=M.map(()=>[rnd(110,400),rnd(240,350),+(Math.max(.8,1.6-n*.1)+Math.random()*.2).toFixed(2)])}
  const ord=M.slice().sort(()=>Math.random()-.5);ord.forEach((l,i)=>{const q=P[i]||P[0];l.x=Math.round(q[0]);l.y=Math.round(q[1]);l.s=q[2]});
  // draw back members first

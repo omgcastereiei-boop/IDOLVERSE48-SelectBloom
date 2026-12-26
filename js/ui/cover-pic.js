@@ -9,10 +9,10 @@
 const CVP_JOB=new Map(),CVP_URL=new Map();let CVP_BUSY=0,CVP_T=0;
 function cvpHash(t){let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)+t.length.toString(36)}
 function cvPic(d,o={}){if(!d)return'';const H=cvHt(d),w=o.w||0,px=w&&w<=70?210:w&&w<=130?400:/slbig|slart/.test(o.cls||'')?640:210;cvFontNeed(d);
- const key=cvpHash(JSON.stringify([d.bg,d.layers,H])),runs=[];let run={art:1,L:[]};runs.push(run);
+ const key=cvpHash(JSON.stringify(d.fx?[d.bg,d.layers,H,d.fx]:[d.bg,d.layers,H])),runs=[];let run={art:1,L:[]};runs.push(run);
  (d.layers||[]).filter(l=>l&&!l.hide).forEach(l=>{const art=l.t!='x';if(!!run.art!=art){run={art,L:[]};runs.push(run)}run.L.push(l)});
  const body=runs.map((r,i)=>{if(!r.art)return coverSvg(d,{only:r.L,nobg:1}).replace(/id=""/,'');
-  const k=key+'-'+i+'-'+px;CVP_JOB.set(k,{d,L:r.L,nobg:i>0,px,H});const u=CVP_URL.get(k);return`<img data-cvp="${k}" alt="" draggable="false"${u?` src="${u}"`:''}>`}).join('');
+  const k=key+'-'+i+'-'+px;CVP_JOB.set(k,{d,L:r.L,nobg:i>0,px,H});const u=CVP_URL.get(k);return`<img data-cvp="${k}" alt="" draggable="false"${u?` src="${u}"`:''}>`}).join('')+(d.fx&&cvFxTop(d)?coverSvg(d,{only:[],nobg:1,fxTop:1}).replace(/id=""/,''):'');
  if(CVP_JOB.size>3000)[...CVP_JOB.keys()].slice(0,1000).forEach(k=>CVP_JOB.delete(k));cvpSoon();
  return`<span class="cvpic ${o.cls||''}"${w?` style="width:${w}px;height:${Math.round(w*H/512)}px"`:''}><span class="cvpin" style="aspect-ratio:512/${H}">${body}</span></span>`}
 function cvpSoon(){if(CVP_T)return;CVP_T=setTimeout(()=>{CVP_T=0;cvpScan()},0)}
