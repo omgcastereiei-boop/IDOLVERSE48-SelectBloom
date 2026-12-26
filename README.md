@@ -64,6 +64,7 @@ expressions, poses and costumes) and `tools/scene-preview.html` (all environment
 | `js/ui/stability.js` | Save safety (IndexedDB mirror, validation & repair, backups, recovery screen, auto-resume) and runtime guards |
 | `js/ui/event-visuals.js` | Event images (Release Day Mini Concert, Roadshow, Handshake Event) and Roadshow ↔ latest released single synchronization |
 | `js/ui/cover-fx.js` | CD Cover Studio: 40 picture filters with strength, manual adjustments, background-only mode and background blur (`d.fx`), Replace member (same pose, face, place, size, crop) |
+| `js/ui/body-pick.js` | Body type pictures (full figure + muscle close-up) in the Character Creator, member profile and producer; "Take the shirt off / Put the shirt back on" in Costume Studio › Tops (men 18+) |
 | `js/i18n/` | Language layer (English / ภาษาไทย): `i18n.js` translates the rendered screen; `th.js` … `th-ct.js` hold the Thai text and sentence templates, `th-ui3.js` (costumes, concepts, genres, lyrics, bookings, Theater, toasts) and `th-voice.js` (everything members say) are loaded last |
 | `css/base.css` | Original structural CSS, verbatim |
 | `css/theme.css` | New visual identity (pastel pink · lavender · sky blue · champagne · ivory · warm beige) |

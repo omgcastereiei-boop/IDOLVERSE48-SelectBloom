@@ -2632,5 +2632,11 @@ img.ptth{pointer-events:none;user-select:none}
 .dpscn .tag{background:#fff0c8!important;color:#5a3a00!important}
 .bggrid.m-drama{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.bgbig.m-drama{width:100%}.bgcmp.m-drama{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 /* body & muscle picker */
-.mmg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-.mmc svg{width:100%;height:auto;display:block;border-radius:8px;background:#fdf6fb}
+.bpkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 12px}
+.bpkc{border:2px solid #eadff0;border-radius:12px;background:#fff;padding:5px;cursor:pointer;color:var(--ink);min-width:0}.bpkc.on{border-color:#ff5fa8;background:#fff0f7}.bpkc small{display:block;font:700 12.5px/1.25 Quicksand,'Kanit';padding:5px 2px 2px}
+.bpkp{display:grid;grid-template-columns:36fr 64fr;gap:4px;align-items:center}.bpkf,.bpkt{display:block;min-width:0}.bpkf img,.bpkf svg,.bpkt img,.bpkt svg{width:100%;height:auto;display:block;border-radius:8px;background:#fdf6fb}
+.bpkbig{display:grid;grid-template-columns:36fr 64fr;gap:10px;align-items:center;max-width:420px;margin:0 auto 8px}.bpkbig b{display:block;text-align:center;padding-top:8px;font:800 17px Quicksand,'Kanit'}
+.bpkrow{flex:1 1 100%;min-width:0}.bpkbtn{display:grid;grid-template-columns:44px 96px 1fr;gap:8px;align-items:center;width:100%;max-width:340px;border:2px solid #eadff0;border-radius:12px;background:#fff;padding:5px;text-align:left;color:var(--ink);cursor:pointer}.bpkn small,.bpkn b,.bpkn i{display:block}.bpkn small{color:var(--mut);font:600 12px Quicksand,'Kanit'}.bpkn b{font:800 15px Quicksand,'Kanit'}.bpkn i{font:700 13px Quicksand,'Kanit';color:#c2347f}
+.bpkpan{margin-top:8px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #eadff0;border-radius:12px;padding:8px;background:#fffafd}
+.bpkoff{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}.bpkoff small{flex:1 1 140px;font:600 12px/1.3 Quicksand,'Kanit';color:var(--mut)}
+.gdprd .bpkbtn{grid-template-columns:38px 1fr}.gdprd .bpkbtn .bpkn{grid-column:1/-1;text-align:center}.gdprd .bpkg{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.gdprd .bpkpan{padding:5px}.gdprd .bpkpan .bpkp{grid-template-columns:1fr}.gdprd .bpkpan .bpkf{width:56%;margin:0 auto}.bpkn{min-width:0;overflow-wrap:anywhere}

@@ -2721,8 +2721,14 @@ img.ptth{pointer-events:none;user-select:none}
 .dpscn .tag{background:#fff0c8!important;color:#5a3a00!important}
 .bggrid.m-drama{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.bgbig.m-drama{width:100%}.bgcmp.m-drama{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 /* body & muscle picker */
-.mmg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-.mmc svg{width:100%;height:auto;display:block;border-radius:8px;background:#fdf6fb}
+.bpkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 12px}
+.bpkc{border:2px solid #eadff0;border-radius:12px;background:#fff;padding:5px;cursor:pointer;color:var(--ink);min-width:0}.bpkc.on{border-color:#ff5fa8;background:#fff0f7}.bpkc small{display:block;font:700 12.5px/1.25 Quicksand,'Kanit';padding:5px 2px 2px}
+.bpkp{display:grid;grid-template-columns:36fr 64fr;gap:4px;align-items:center}.bpkf,.bpkt{display:block;min-width:0}.bpkf img,.bpkf svg,.bpkt img,.bpkt svg{width:100%;height:auto;display:block;border-radius:8px;background:#fdf6fb}
+.bpkbig{display:grid;grid-template-columns:36fr 64fr;gap:10px;align-items:center;max-width:420px;margin:0 auto 8px}.bpkbig b{display:block;text-align:center;padding-top:8px;font:800 17px Quicksand,'Kanit'}
+.bpkrow{flex:1 1 100%;min-width:0}.bpkbtn{display:grid;grid-template-columns:44px 96px 1fr;gap:8px;align-items:center;width:100%;max-width:340px;border:2px solid #eadff0;border-radius:12px;background:#fff;padding:5px;text-align:left;color:var(--ink);cursor:pointer}.bpkn small,.bpkn b,.bpkn i{display:block}.bpkn small{color:var(--mut);font:600 12px Quicksand,'Kanit'}.bpkn b{font:800 15px Quicksand,'Kanit'}.bpkn i{font:700 13px Quicksand,'Kanit';color:#c2347f}
+.bpkpan{margin-top:8px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #eadff0;border-radius:12px;padding:8px;background:#fffafd}
+.bpkoff{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}.bpkoff small{flex:1 1 140px;font:600 12px/1.3 Quicksand,'Kanit';color:var(--mut)}
+.gdprd .bpkbtn{grid-template-columns:38px 1fr}.gdprd .bpkbtn .bpkn{grid-column:1/-1;text-align:center}.gdprd .bpkg{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.gdprd .bpkpan{padding:5px}.gdprd .bpkpan .bpkp{grid-template-columns:1fr}.gdprd .bpkpan .bpkf{width:56%;margin:0 auto}.bpkn{min-width:0;overflow-wrap:anywhere}
 
 </style>
 </head><body>
@@ -38416,7 +38422,7 @@ const MM_FIT=new Set(['tee','plaintee','s5tee','s5teein','sleeveless','tank','ta
 // ---- picture for the picker: neck to waist, no face --------------------------------------------------------------------------------------
 const mmShoulder=(k,sk)=>{const x=v=>Q(50-k*(50-SHL[0]+v));return`<path d="M${x(2.500)} 52.300Q${x(2.200)} 49.300 ${x(-1)} 48.400Q${x(-4.500)} 47.600 ${x(-7.500)} 47.600L${x(-6.500)} 53Q${x(-3.900)} 54.200 ${x(-3.300)} 52.600Z" fill="${sk[0]}"/>`};
 function mmCard(bt,a,D,s=92){const sk=apSkinC(a,D),b0=ML_BT;ML_BT=bt;try{return mlWith(true,()=>{const O={sleeve:'none'},K=MB_K[bt],o=mmOf(bt)||{c:bt==3||bt==4?1.4:1},l=sk[2],tw=!!o.tw,arm=armBuild(SHL,-4,-2,sk,O).s,arr=armBuild(SHR,4,2,sk,O).s,id='mc'+bt+'_'+(++PTC[0]);
-  return`<svg viewBox="26 35.500 48 41" width="${s}" xmlns="http://www.w3.org/2000/svg"><clipPath id="${id}"><path d="${torsoD}"/></clipPath><g${tw?' transform="translate(50 0) scale(.9 1) translate(-50 0)"':''}><path d="M${50-K[5]} 34L${50+K[5]} 34L${50+K[5]+1.2} 46.500L${50-K[5]-1.2} 46.500Z" fill="${sk[0]}" stroke="${l}" stroke-width=".3"/><path d="${torsoD}" fill="${sk[0]}" stroke="${l}" stroke-width=".34"/><path d="M${50-K[5]-.7} 45.200L${50+K[5]+.7} 45.200L${50+K[5]+1.400} 47.200Q50 48.600 ${50-K[5]-1.4} 47.200Z" fill="${sk[0]}"/><path d="M${50-K[5]+.2} 35L${50+K[5]-.2} 35L${50+K[5]-.2} 38Q50 42 ${50-K[5]+.2} 38Z" fill="${sk[1]}"/><g clip-path="url(#${id})">${mmBody(o,sk)}<path d="M20 73.200H80V84H20Z" fill="#4a4763"/><path d="M20 73.200H80M20 75.800H80" stroke="#2f2c45" stroke-width=".35"/></g>${arm}${arr}${mmShoulder(1,sk)+mmShoulder(-1,sk)}</g></svg>`})}finally{ML_BT=b0}}
+  return`<svg viewBox="26 35.500 48 41" width="${s}" xmlns="http://www.w3.org/2000/svg"><clipPath id="${id}"><path d="${torsoD}"/></clipPath><g${tw?' transform="translate(50 0) scale(.9 1) translate(-50 0)"':''}><path d="M${50-K[5]} 34L${50+K[5]} 34L${50+K[5]+1.2} 46.500L${50-K[5]-1.2} 46.500Z" fill="${sk[0]}" stroke="${l}" stroke-width=".3"/><path d="${torsoD}" fill="${sk[0]}" stroke="${l}" stroke-width=".34"/><path d="M${50-K[5]-.7} 45.200L${50+K[5]+.7} 45.200L${50+K[5]+1.400} 47.200Q50 48.600 ${50-K[5]-1.4} 47.200Z" fill="${sk[0]}"/><path d="M${50-K[5]+.2} 35L${50+K[5]-.2} 35L${50+K[5]-.2} 38Q50 42 ${50-K[5]+.2} 38Z" fill="${sk[1]}"/><g clip-path="url(#${id})">${mmBody(o,[sk[0],mixc(sk[1],sk[2],.3),mixc(sk[2],'#5a2f38',.4)])}<path d="M20 73.200H80V84H20Z" fill="#4a4763"/><path d="M20 73.200H80M20 75.800H80" stroke="#2f2c45" stroke-width=".35"/></g>${arm}${arr}${mmShoulder(1,sk)+mmShoulder(-1,sk)}</g></svg>`})}finally{ML_BT=b0}}
 try{Object.assign(I18N_TH,Object.fromEntries(MM_L.map(x=>[x[0],x[1]])))}catch(e){}
 // ---- a shirt worn open, so the muscles can be seen in the game. Only on the male base of members aged 18 or over;
 //      everybody else wears a plain tank top (second colour) under the same shirt ------------------------------------------------
@@ -39205,8 +39211,8 @@ function gdrSetM(id,v){const m=get(id);if(!m||!GDR_N[v])return;const g=grp(m.gro
  if(v=='m'&&was!='m')m.ap=gdrMaleAp({...m.ap,cd:m.ap&&m.ap.cd});else if(v=='f'&&m.ap&&m.ap.gd=='m'){m.ap={...m.ap};delete m.ap.gd}render()}
 function gdrSetBase(id,v){const m=get(id);if(!m||!m.ap)return;m.ap={...m.ap};if(v=='m')m.ap.gd='m';else delete m.ap.gd;render()}
 function gdrSetBt(id,v){const m=get(id);if(!m||!m.ap)return;m.ap={...m.ap,bt:+v};render()}
-const gdrBtSel=(v,on)=>`<label class="st">${GDR_T('Body type','รูปร่าง')} <select onchange="${on}">${MB_N.map((n,i)=>`<option value="${i}" ${mbBt({bt:v})==i?'selected':''}>${GDR_T(n[0],n[1])}</option>`).join('')}</select></label>`;
-function gdrProfRow(m){const g=mGd(m),b=m.ap&&m.ap.gd=='m'?'m':'f';return`<div class="row gdprof"><b>${GDR_T('Gender','เพศ')}</b><select onchange="gdrSetM(${m.id},this.value)">${['f','m','x'].map(k=>`<option value="${k}" ${g==k?'selected':''}>${gdrName(k)}</option>`).join('')}</select>${g=='x'?`<label class="st">${GDR_T('Body base','รูปร่าง')} <select onchange="gdrSetBase(${m.id},this.value)"><option value="f" ${b=='f'?'selected':''}>${GDR_T('Female base','แบบหญิง')}</option><option value="m" ${b=='m'?'selected':''}>${GDR_T('Male base','แบบชาย')}</option></select></label>`:''}${b=='m'?gdrBtSel(m.ap.bt,`gdrSetBt(${m.id},this.value)`):''}</div>`}
+let gdrBtSel=(v,on)=>`<label class="st">${GDR_T('Body type','รูปร่าง')} <select onchange="${on}">${MB_N.map((n,i)=>`<option value="${i}" ${mbBt({bt:v})==i?'selected':''}>${GDR_T(n[0],n[1])}</option>`).join('')}</select></label>`;
+function gdrProfRow(m){const g=mGd(m),b=m.ap&&m.ap.gd=='m'?'m':'f';return`<div class="row gdprof"><b>${GDR_T('Gender','เพศ')}</b><select onchange="gdrSetM(${m.id},this.value)">${['f','m','x'].map(k=>`<option value="${k}" ${g==k?'selected':''}>${gdrName(k)}</option>`).join('')}</select>${g=='x'?`<label class="st">${GDR_T('Body base','รูปร่าง')} <select onchange="gdrSetBase(${m.id},this.value)"><option value="f" ${b=='f'?'selected':''}>${GDR_T('Female base','แบบหญิง')}</option><option value="m" ${b=='m'?'selected':''}>${GDR_T('Male base','แบบชาย')}</option></select></label>`:''}${b=='m'?gdrBtSel(m.ap.bt,`gdrSetBt(${m.id},this.value)`,m,'p'+m.id):''}</div>`}
 {const f=profHtml;profHtml=function(m,cand){const h=f.apply(this,arguments);try{if(!m)return h;if(cand||!S.members.includes(m))return h.replace(/(<\/h2>)/,`$1<div class="st gdprof">${GDR_T('Gender','เพศ')}: ${gdrName(mGd(m))}</div>`);return h.replace(/(<\/h2>)/,'$1'+gdrProfRow(m))}catch(e){}return h}}
 
 // ---- producer character -------------------------------------------------------------------------------------------------------------
@@ -39221,7 +39227,7 @@ function gdrPrdEdit(P,inGame){if(!P)P={};if(!P.ap||typeof P.ap!="object"){const 
  const m={id:770001,hue:210,name:'Producer',ap:a,_x:1};
  return`<div class="gdprd ${inGame?'':'ttfld'}"><div class="gdprdv">${chFull(m,2,3)}</div><div class="gdprdf"><b>${GDR_T('Producer character','ตัวละครโปรดิวเซอร์')}</b>
  <label class="st">${GDR_T('Gender','เพศ')}<select onchange="gdrPrdSet('gender',this.value)"><option value="m" ${P.gender=='m'?'selected':''}>${gdrName('m')}</option><option value="f" ${P.gender!='m'?'selected':''}>${gdrName('f')}</option></select></label>
- ${P.gender=='m'?gdrBtSel(a.bt,"gdrPrdSet('bt',this.value)"):''}${sel('fc',AP_FCN,GDR_T('Face shape','รูปหน้า'))}${sel('bk',BKN,GDR_T('Hairstyle','ทรงผม'))}${sel('ft',FTN,GDR_T('Fringe','หน้าม้า'))}${sel('hc',HC,GDR_T('Hair color','สีผม'))}${sel('ey',EYN,GDR_T('Eye shape','รูปตา'))}${sel('ec',EC,GDR_T('Eye color','สีตา'))}${sel('br',BRN,GDR_T('Eyebrows','คิ้ว'))}${sel('sk',['Fair','Light','Medium','Tan','Deep'],GDR_T('Skin tone','สีผิว'))}${sel('mo',['Gentle smile','Happy (eyes closed)','Calm','Pout','Sparkle'],GDR_T('Expression','สีหน้า'))}
+ ${P.gender=='m'?gdrBtSel(a.bt,"gdrPrdSet('bt',this.value)",{...m,age:30},'prd'):''}${sel('fc',AP_FCN,GDR_T('Face shape','รูปหน้า'))}${sel('bk',BKN,GDR_T('Hairstyle','ทรงผม'))}${sel('ft',FTN,GDR_T('Fringe','หน้าม้า'))}${sel('hc',HC,GDR_T('Hair color','สีผม'))}${sel('ey',EYN,GDR_T('Eye shape','รูปตา'))}${sel('ec',EC,GDR_T('Eye color','สีตา'))}${sel('br',BRN,GDR_T('Eyebrows','คิ้ว'))}${sel('sk',['Fair','Light','Medium','Tan','Deep'],GDR_T('Skin tone','สีผิว'))}${sel('mo',['Gentle smile','Happy (eyes closed)','Calm','Pout','Sparkle'],GDR_T('Expression','สีหน้า'))}
  <label class="st">${GDR_T('Outfit','ชุด')}<select onchange="gdrPrdSet('out',this.value)">${GDR_PRD_OUT.map(([k,en,th])=>`<option value="${k}" ${a.out==k?'selected':''}>${GDR_T(en,th)}</option>`).join('')}</select></label>
  ${inGame?`<div class="row"><button class="b p" onclick="ui.mod=null;render()">${GDR_T('Done','เสร็จ')}</button></div>`:''}</div></div>`}
 if(typeof ttNewHtml=='function'){const f=ttNewHtml;ttNewHtml=function(pg){let h=f.apply(this,arguments);try{const ng=ui.ng=ui.ng||{};
@@ -43869,9 +43875,7 @@ const h7Worn=(p,but)=>{const L=[];['a.hat','a.mortar'].forEach(q=>{if(cz3On(p,q)
 {const f=cz3Check;cz3Check=function(p,cat,key){const r=f.apply(this,arguments);try{if(r&&!r.block&&p&&key!='none'&&(h7Full(cat,key)||cz3IsHat(cat+'.'+key)))r.rm=[...new Set([...(r.rm||[]),...h7Worn(p,cat+'.'+key)])];if(r&&!r.block&&p&&cat=='top'&&key=='mmnone')r.rm=[...new Set([...(r.rm||[]),...['sleeve','collar'].filter(q=>cz3On(p,q))])]}catch(e){console.error(e)}return r}}
 {const f=cz3Resolve;cz3Resolve=function(p){const r=f.apply(this,arguments);try{if(r)h7Worn(r).slice(0,-1).forEach(q=>cz3Take(r,q))}catch(e){console.error(e)}return r}}
 // ---- body types ------------------------------------------------------------------------------------------------------------------
-{const f=apBody;apBody=function(cat){if(cat!='body')return f.apply(this,arguments);const d=ui.draft,m=get(ui.cm);if(!d||!m||!mlIs(d))return'';const D=dz({...m,_x:1,ap:d}),cur=mbBt(d),
- card=i=>`<button class="tb mmc ${cur==i?'on':''}" aria-pressed="${cur==i}" onclick="apPick('bt',${i})">${mmCard(i,d,D)}<small data-notr>${esc(GDR_T(MB_N[i][0],MB_N[i][1]))}</small></button>`,N=MB_N.map((_,i)=>i);
- return`<div class="c" data-notr><b>${GDR_T('Muscle types','ลักษณะกล้ามเนื้อ')}</b><p class="st">${GDR_T('Changes shoulders, chest, waist and arms in every outfit. Muscle lines show wherever the clothes leave the skin open.','เปลี่ยนไหล่ อก เอว และแขนในทุกชุด ส่วนเส้นกล้ามเนื้อจะเห็นตรงที่ชุดเปิดให้เห็นผิว')}</p><div class="th apth mmg">${N.filter(i=>i>=MM0).map(card).join('')}</div></div><div class="c" data-notr><b>${GDR_T('Basic builds','รูปร่างพื้นฐาน')}</b><div class="th apth mmg">${N.filter(i=>i<MM0).map(card).join('')}</div></div>`}}
+// (the page itself: js/ui/body-pick.js)
 {const f=V.creator;V.creator=function(){try{const m=get(ui.cm)||S.members[0],on=!!m&&mlIs(ui.draft&&get(ui.cm)?ui.draft:ap(m)),i=AP_CATS.findIndex(c=>c[0]=='body');if(on&&i<0){const j=AP_CATS.findIndex(c=>c[0]=='skin');AP_CATS.splice(j<0?AP_CATS.length:j,0,['body','Body & muscles'])}else if(!on&&i>=0)AP_CATS.splice(i,1)}catch(e){console.error(e)}return f.apply(this,arguments)}}
 try{Object.assign(I18N_TH,{'Body & muscles':'รูปร่างและกล้ามเนื้อ'})}catch(e){}
 
@@ -46291,6 +46295,50 @@ function cvFigBox(l){const m=get(l.mid);if(!m)return null;const k=JSON.stringify
  const h=document.createElement('div');h.style.cssText='position:absolute;left:-9999px;top:0;width:100px;height:200px;visibility:hidden;pointer-events:none';h.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200" width="100" height="200"><g>${g}</g></svg>`;document.body.appendChild(h);
  try{const q=h.firstChild.firstChild.getBBox();b={x:q.x-50,y:q.y-100,w:q.width,h:q.height}}finally{h.remove()}if(!(b.w>5&&b.h>5))return null;if(CVFX_BB.size>400)CVFX_BB.clear();CVFX_BB.set(k,b);return b}
 if(PT_WK){const f=cvMeasure;cvMeasure=function(){const r=f.apply(this,arguments);try{if(ui.cd)ui.cd.layers.forEach(l=>{if(l.t!='m'||l.hide||!CVX.bb[l.id]||PSX[l.pose|0])return;const b=cvFigBox(l);if(b)CVX.bb[l.id]={...b}})}catch(e){console.error(e)}return r}}
+
+</script>
+<script>
+// =====================================================================================
+//  Body type pictures & "take the shirt off"
+//  · Every place that chooses a body type (Character Creator, member profile, producer) shows a full figure and a
+//    close-up of the muscles for each type instead of a list of names. ap.bt and its numbers are unchanged.
+//  · Costume Studio › Tops: a "Take the shirt off / Put the shirt back on" button above the list for men aged 18 or
+//    over, and "No shirt" / "Shirt worn open" as the first two pieces. Same pieces as before (top `mmnone`, `mmopen`).
+//  Under 18 every picture wears a tank top.
+// =====================================================================================
+const BPK_MEM=new Map();
+const bpkCd=()=>{const P=czPiece,N={t:'none'};return{top:P('mmnone','#f8f7fb','#ffffff','#cfd4dc'),sleeve:N,collar:N,outer:N,bottom:P('shorts','#4a4763','#ffffff','#cfd4dc'),over:N,shoes:P('sneakers','#ffffff','#cfd4dc'),legs:N,x:{},a:{}}};
+const bpkAdult=m=>(+(m&&m.age)||0)>=18;
+// one picture: k = 'f' whole figure, 't' torso
+function bpkPic(bt,m,a,k){const A={...a,gd:'m',bt};delete A.cd;const ad=bpkAdult(m),key=k+bt+(ad?'a':'y')+(m.hue||0)+JSON.stringify(A);if(BPK_MEM.has(key))return BPK_MEM.get(key);let s='';const raw=PT_RAW;
+ try{PT_RAW=1;if(k=='t'&&ad)s=mmCard(bt,A,dz({...m,_x:1,ap:A}),120);
+  else{const cd=bpkCd(),x={...m,_x:1,ap:{...A,cd}};s=`<svg viewBox="${k=='t'?'26 35.5 48 41':'14 -4 72 204'}" xmlns="http://www.w3.org/2000/svg">${fig(x,{pose:0,of:a.of,oh:a.oh,ex:2,cd})}</svg>`}
+  s=ptImg(s,'bpkimg')}catch(e){console.error(e);s=''}finally{PT_RAW=raw}
+ if(BPK_MEM.size>160)BPK_MEM.delete(BPK_MEM.keys().next().value);BPK_MEM.set(key,s);return s}
+const bpkName=i=>GDR_T(MB_N[i][0],MB_N[i][1]);
+// picture cards in two groups; on(i) = the code a card runs
+function bpkCards(m,a,on){const cur=mbBt(a),card=i=>`<button class="bpkc ${cur==i?'on':''}" aria-pressed="${cur==i}" onclick="${on(i)}"><span class="bpkp"><span class="bpkf">${bpkPic(i,m,a,'f')}</span><span class="bpkt">${bpkPic(i,m,a,'t')}</span></span><small>${esc(bpkName(i))}</small></button>`,N=MB_N.map((_,i)=>i);
+ return`<div data-notr><b>${GDR_T('Basic builds','รูปร่างพื้นฐาน')}</b><div class="bpkg">${N.filter(i=>i<MM0).map(card).join('')}</div><b>${GDR_T('Muscle types','ลักษณะกล้ามเนื้อ')}</b><div class="bpkg">${N.filter(i=>i>=MM0).map(card).join('')}</div></div>`}
+// large pictures of the chosen type
+const bpkBig=(m,a)=>`<div class="bpkbig" data-notr><span class="bpkf">${bpkPic(mbBt(a),m,a,'f')}</span><span class="bpkt">${bpkPic(mbBt(a),m,a,'t')}<b>${esc(bpkName(mbBt(a)))}</b></span></div>`;
+// ---- Character Creator page ------------------------------------------------------------------------------------------------------
+{const f=apBody;apBody=function(cat){if(cat!='body')return f.apply(this,arguments);const d=ui.draft,m=get(ui.cm);if(!d||!m||!mlIs(d))return'';
+ return`<div class="c">${bpkBig(m,d)}<p class="st" data-notr>${bpkAdult(m)?GDR_T('The body shape changes every outfit. Muscle lines show where the clothes leave the skin open. To take the shirt off: Costume Studio › Tops.','รูปร่างมีผลกับทุกชุด ส่วนเส้นกล้ามเนื้อจะเห็นตรงที่ชุดเปิดผิว ถ้าอยากถอดเสื้อ ไปที่สตูดิโอชุด › เสื้อ'):GDR_T('The body shape changes every outfit. Members under 18 are shown in a tank top.','รูปร่างมีผลกับทุกชุด สมาชิกอายุต่ำกว่า 18 จะแสดงในเสื้อกล้าม')}</p>${bpkAdult(m)&&typeof pczOpen=='function'?`<button class="b s" data-notr onclick="pczOpen(${m.id});ui.czUC='u_top';render()">${GDR_T('Open Tops in the Costume Studio','เปิดหมวดเสื้อในสตูดิโอชุด')}</button>`:''}</div><div class="c">${bpkCards(m,d,i=>`apPick('bt',${i})`)}</div>`}}
+// ---- profile and producer: a picture button that opens the cards ----------------------------------------------------------------------
+function bpkToggle(k){ui.bpkO=ui.bpkO==k?null:k;if(ui.mod&&ui.mod.prd&&S&&S.prdc)ui.mod.h=gdrPrdEdit(S.prdc,1);render()}
+gdrBtSel=function(v,on,m,k){const a=m.ap,open=ui.bpkO==k;return`<div class="bpkrow" data-notr><button class="bpkbtn" aria-expanded="${open}" onclick="bpkToggle('${k}')"><span class="bpkf">${bpkPic(mbBt(a),m,a,'f')}</span><span class="bpkt">${bpkPic(mbBt(a),m,a,'t')}</span><span class="bpkn"><small>${GDR_T('Body type','รูปร่าง')}</small><b>${esc(bpkName(mbBt(a)))}</b><i>${open?GDR_T('Close','ปิด'):GDR_T('Change','เปลี่ยน')}</i></span></button>${open?`<div class="bpkpan">${bpkCards(m,a,i=>on.replace('this.value',i))}</div>`:''}</div>`};
+// ---- Costume Studio › Tops --------------------------------------------------------------------------------------------------------------
+const bpkMan=()=>{try{const m=czPrevMember();return!!(m&&mlIs(ap(m))&&bpkAdult(m))}catch(e){return false}};
+{const f=cztList;cztList=function(){const L=f.apply(this,arguments);try{if(bpkMan()){const u=L.find(x=>x.k=='u_top');if(u){const at=k=>u.items.find(x=>x[0]=='top'&&x[1]==k),A=[at('mmnone'),at('mmopen')].filter(Boolean);
+ u.items=[...A.map(x=>[x[0],x[1],x[1]=='mmnone'?'No shirt':'Shirt worn open']),...u.items.filter(x=>!A.includes(x))]}}}catch(e){}return L}}
+const BPK_KEEP=['top','sleeve','collar','outer','dr'];
+function bpkShirt(){const E=ui.czE;if(!E||!E.p||(typeof czCanEdit=='function'&&!czCanEdit()))return;const p=E.p,bare=p.top&&p.top.t=='mmnone';
+ if(bare){const o=E.bpk||czStarter();cz3Quiet(()=>czItem('top',o.top&&o.top.t!='none'&&o.top.t!='mmnone'?o.top.t:'tee'));BPK_KEEP.forEach(k=>{if(o[k])E.p[k]=czClone(o[k]);else if(k=='dr')delete E.p[k]});delete E.bpk}
+ else{const o={};BPK_KEEP.forEach(k=>{if(p[k])o[k]=czClone(p[k])});cz3Quiet(()=>czItem('top','mmnone'));['sleeve','collar','outer','dr'].forEach(k=>{if(E.p[k])E.p[k]={t:'none'}});E.bpk=o}
+ E.dirty=1;E.cat='top';E.sel='top';render()}
+{const f=cztItemsHtml;cztItemsHtml=function(E){const h=f.apply(this,arguments);try{if(!E||!E.p||cztCur(E,cztList())!='u_top'||!bpkMan())return h;const bare=E.p.top&&E.p.top.t=='mmnone'&&!(E.p.dr&&E.p.dr.t&&E.p.dr.t!='none');
+ return`<div class="bpkoff" data-notr><button class="b ${bare?'':'p'}" onclick="bpkShirt()">${bare?GDR_T('Put the shirt back on','ใส่เสื้อกลับ'):GDR_T('Take the shirt off','ถอดเสื้อ')}</button><small>${bare?GDR_T('No shirt is worn. A jacket can still be added.','ตอนนี้ไม่ได้ใส่เสื้อ ใส่แจ็กเก็ตทับได้'):GDR_T('Also takes off sleeves, collar, jacket and dress.','ถอดแขนเสื้อ ปก แจ็กเก็ต และเดรสออกด้วย')}</small></div>`+h}catch(e){console.error(e)}return h}}
+try{Object.assign(I18N_TH,{'No shirt':'ถอดเสื้อ','Shirt worn open':'เสื้อเปิดอก'})}catch(e){}
 
 </script>
 </body></html>
