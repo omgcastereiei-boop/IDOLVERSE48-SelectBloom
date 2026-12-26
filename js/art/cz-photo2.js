@@ -175,14 +175,9 @@ k2Out('k2royalc','Royal court coat','#ffffff','#d3a640','#ffffff',{},(U,f,l)=>{c
 
 // ---- bottoms --------------------------------------------------------------------------------------------------------------------------
 // o: w(t) extra width · kx, ax: how far knee / ankle move outward · len · deco(F,k,i) · st: contrast stitching · pk: jeans pockets · band: waistband colour · slouch: folds above the hem
-function k2Pants(B,f,l,id,o){const st=o.st,w0=k2Hw(70)+.5,band=o.band||f,svg=prWaist(B,f,l,id,0)+(o.noband?'':k2P(`M${Q(50-w0)} 68.6Q50 70 ${Q(50+w0)} 68.6L${Q(50+w0)} 71.4Q50 72.8 ${Q(50-w0)} 71.4Z`,band,l,.32)+[-6.4,6.4].map(x=>k2P(`M${50+x-.5} 68.8h1v3h-1z`,band,l,.22)).join(''))
-  +k2S('M50 72.4V79Q51.6 78.6 52 76V72.4',st||l,.26)+(o.pk?k2Both(k=>k2S(`M${50-k*4.4} 72.2Q${50-k*5.4} 76 ${Q(50-k*(k2Hw(76)+.6))} 76.4`,st||l,.3)):'')+(o.noband?'':k2Btn(50,70.8,.5,B.c3||'#cfd4dc'))+(o.svg||'');
- return{svg,hem:0,pf:LJ=>LJ.map((J0,i)=>{const k=i?1:-1,J=[J0[0],[J0[1][0]+k*(o.kx||0),J0[1][1]],[J0[2][0]+k*(o.ax||0),J0[2][1]+(o.dy||0)]],F=k2F(J,t=>legProf(t)+o.w(t)+Math.max(0,.2-t)*9,28),to=o.len||1;
-  let s=`<path d="${F.tube(0,to,.15,.35)}" fill="${f}" stroke="${l}" stroke-width=".38" stroke-linejoin="round"/><path d="M${F.pt(.1,-k*.98)}L${F.line(.1,-k*.95,to-.01,-k*.55).slice(1)}L${F.line(to-.01,-k*.98,.1,-k*.98).slice(1)}Z" fill="#1a1424" opacity=".08"/><path d="${F.lens(.1,to*.9,k*.4,.16)}" fill="#fff" opacity=".07"/>`;
-  if(o.crease)s+=k2S(F.line(.12,0,to-.01,0),l,.26,'opacity=".6"');if(st)s+=k2S(F.line(.03,k*.88,to-.02,k*.88),st,.22,'stroke-dasharray=".7 .4"')+k2S(F.cross(to-.025),st,.22,'stroke-dasharray=".7 .4"');
-  if(o.slouch)s+=[[.74,-.95,.1],[.8,.95,-.3],[.86,-.95,.5],[.92,.95,-.4]].map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.035,(u+v)/2)} ${F.pt(t+.012,v)}`,l,.36,'opacity=".7"')).join('');
-  s+=[[.3,k*.95,k*.1],[.5,-k*.95,0]].filter(z=>z[0]<to-.08).map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.025,(u+v)/2)} ${F.pt(t-.01,v)}`,l,.26,'opacity=".45"')).join('');
-  return s+(o.deco?o.deco(F,k,i):'')}).join('')}}
+// every pair of trousers / shorts is one garment from waist to hem (s6Pt in cz-bottom6.js)
+function k2Pants(B,f,l,id,o){const to=o.len||1,d0=o.deco,st=o.st;return s6Pt(B,f,l,id,{...o,bf:o.band,big:to<.3&&o.w(.15)>7,d:F=>(st?k2S(F.line(.03,.88,to-.02,.88)+F.line(.03,-.88,to-.02,-.88),st,.22,'stroke-dasharray=".7 .4"')+k2S(F.cross(to-.025),st,.22,'stroke-dasharray=".7 .4"'):'')
+ +(o.slouch?[[.74,-.95,.1],[.8,.95,-.3],[.86,-.95,.5],[.92,.95,-.4]].map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.035,(u+v)/2)} ${F.pt(t+.012,v)}`,l,.36,'opacity=".7"')).join(''):''),ex:d0})}
 const k2Bot=(k,n,c1,c2,c3,o,fn,vars)=>{CZX_BOT[k]=fn;k2Def('bottom',k,n,c1,c2,c3,o,vars)};
 const k2Fade=(F,a=.06,b=.6,o=.15)=>[[0,.6],[.04,.44],[.08,.26]].map(([d,w])=>`<path d="${F.lens(a+d,b-d,0,w)}" fill="#fff" opacity="${Q(o*.8)}"/>`).join('');
 const k2WD={w:t=>4.6+t*7.4,kx:1.2,ax:2.6,dy:3,slouch:1}; // very wide, stacked on the shoe

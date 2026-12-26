@@ -246,6 +246,9 @@ const TORSO_L=[[47.6,44.8],[43.6,46],[40,47.2],[38,49],[37.8,52],[38.6,55.6],[39
 let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));const torsoD0=torsoD;
 let armProf=t=>t<.5?5.4-t*2.6:t<.85?4.1-(t-.5)*1.4:3.6-(t-.85)*3.4;
 let legProf=t=>t<.45?12.2-t*13:t<.52?6.2:t<.66?6.2+(t-.52)*8:t<.92?7.3-(t-.66)*12:4.1;
+// trousers and shorts: the feet stand a little apart, so each leg sits in the middle of its own trouser leg
+const LEG_AP={0:[.5,2.500,3.200,.5,2.500,3.200],1:[.5,.8,.6,.5,.8,.6],2:[.5,2,2.600,.5,1.800,2.200],3:[.4,1,.8,.4,1,.8],4:[.4,.6,.4,.4,.6,.4],5:[.5,1.600,1.800,.5,.6,0]};
+function legApart(L,st,on){if(!on)return L;const A=LEG_AP[st]||LEG_AP[0];return L.map((J,i)=>J.map(([x,y],j)=>[x+(i?1:-1)*A[i*3+j],y]))}
 function legJ(st,lf){const k=v=>80+(v-80)*lf;switch(st){
  case 1:return[[[45.6,80],[43,k(127)],[40,k(174)]],[[54.4,80],[57,k(127)],[60,k(174)]]];
  case 2:return[[[45.8,80],[47.6,k(127)],[51.6,k(174)]],[[54.2,80],[54.6,k(127)],[55.4,k(174)]]];
@@ -347,7 +350,7 @@ function legBuild(J,sk,O,left){const S=limbPts(J,legProf,16),L=O.leg||{};
  return s+`<g transform="translate(${N2(A[0])} ${N2(A[1]-.6)}) rotate(${N2(dir*.6)}) scale(1.4)">${shoe}</g>`}
 
 function bodyParts(m,a,pose,id,D,sk){const Pz=(z=>typeof z=='function'?z():z)(NPOSE[pose|0]||NPOSE[0]),C=ocol(a),o=a.of|0,O=a.cd?modOutfit(a.cd,id,D,sk):outfit(o,C,id,D);
- const LJ=legJ(Pz[3],D.lf),legs=legBuild(LJ[0],sk,O,1)+legBuild(LJ[1],sk,O,0)+(O.pantsFn?O.pantsFn(LJ):'');
+ const LJ=legApart(legJ(Pz[3],D.lf),Pz[3],O.pantsFn&&!O.hemY),legs=legBuild(LJ[0],sk,O,1)+legBuild(LJ[1],sk,O,0)+(O.pantsFn?O.pantsFn(LJ):'');
  const neck=`<path d="M47.6 34L52.4 34L53 46L47 46Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".28"/><path d="M47.4 37Q50 41.6 52.6 37L52.8 41Q50 44 47.2 41Z" fill="${sk[1]}"/>`;
  const torsoSkin=`<path d="${torsoD}" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".32"/>`;
  const body=torsoSkin+(O.cover?(O.skirt||'')+(O.top||''):(O.top||'')+(O.vestL||'')+(O.skirt||''))+(O.mid||'')+(O.outer||'');

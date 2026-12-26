@@ -111,6 +111,7 @@ const CZ3_UL_NOPANTS=new Set(['bikinib','hwbikini','nobot','denimsh']);
 function cz3Under(O,c,id){if(!O||!c)return;const T=c.top||{},D=c.dr&&c.dr.t&&c.dr.t!='none'?c.dr:null;
  const P=D||(T.t=='dress'?T:c.bottom);if(!P||!P.t)return;let hem=O.hemY||0;if(O.skB&&O.skB.y>hem)hem=O.skB.y;
  // pants and shorts: the same smooth hip line over the waist-to-thigh step (fabric ends at the leg openings, so only down to 88)
+ if(!hem&&(O.skirt||'').includes('class="s6pt"'))return; // one-piece trousers already cover the hips
  let pants=false;if(!hem&&O.pantsFn&&!CZ3_UL_NOPANTS.has(P.t)&&!(P.t=='__shorts3'&&P.ln=='xs')){hem=88.6;pants=true}
  if(!hem||hem<74)return;
  const r=czPat(id+'Zul',P);if(r.d)O.defs=(O.defs||'')+r.d;const f=r.f,l=czLine(P.c1||'#ffffff'),yH=Math.min(hem-.6,90),hipOnly=CZ3_UL_HIPONLY.has(P.t);

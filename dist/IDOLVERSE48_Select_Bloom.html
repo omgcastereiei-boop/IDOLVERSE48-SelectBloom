@@ -3218,6 +3218,9 @@ const TORSO_L=[[47.6,44.8],[43.6,46],[40,47.2],[38,49],[37.8,52],[38.6,55.6],[39
 let torsoD=symShape(TORSO_L.map(([x,y])=>[50+(x-50)*1.16,y]));const torsoD0=torsoD;
 let armProf=t=>t<.5?5.4-t*2.6:t<.85?4.1-(t-.5)*1.4:3.6-(t-.85)*3.4;
 let legProf=t=>t<.45?12.2-t*13:t<.52?6.2:t<.66?6.2+(t-.52)*8:t<.92?7.3-(t-.66)*12:4.1;
+// trousers and shorts: the feet stand a little apart, so each leg sits in the middle of its own trouser leg
+const LEG_AP={0:[.5,2.500,3.200,.5,2.500,3.200],1:[.5,.8,.6,.5,.8,.6],2:[.5,2,2.600,.5,1.800,2.200],3:[.4,1,.8,.4,1,.8],4:[.4,.6,.4,.4,.6,.4],5:[.5,1.600,1.800,.5,.6,0]};
+function legApart(L,st,on){if(!on)return L;const A=LEG_AP[st]||LEG_AP[0];return L.map((J,i)=>J.map(([x,y],j)=>[x+(i?1:-1)*A[i*3+j],y]))}
 function legJ(st,lf){const k=v=>80+(v-80)*lf;switch(st){
  case 1:return[[[45.6,80],[43,k(127)],[40,k(174)]],[[54.4,80],[57,k(127)],[60,k(174)]]];
  case 2:return[[[45.8,80],[47.6,k(127)],[51.6,k(174)]],[[54.2,80],[54.6,k(127)],[55.4,k(174)]]];
@@ -3319,7 +3322,7 @@ function legBuild(J,sk,O,left){const S=limbPts(J,legProf,16),L=O.leg||{};
  return s+`<g transform="translate(${N2(A[0])} ${N2(A[1]-.6)}) rotate(${N2(dir*.6)}) scale(1.4)">${shoe}</g>`}
 
 function bodyParts(m,a,pose,id,D,sk){const Pz=(z=>typeof z=='function'?z():z)(NPOSE[pose|0]||NPOSE[0]),C=ocol(a),o=a.of|0,O=a.cd?modOutfit(a.cd,id,D,sk):outfit(o,C,id,D);
- const LJ=legJ(Pz[3],D.lf),legs=legBuild(LJ[0],sk,O,1)+legBuild(LJ[1],sk,O,0)+(O.pantsFn?O.pantsFn(LJ):'');
+ const LJ=legApart(legJ(Pz[3],D.lf),Pz[3],O.pantsFn&&!O.hemY),legs=legBuild(LJ[0],sk,O,1)+legBuild(LJ[1],sk,O,0)+(O.pantsFn?O.pantsFn(LJ):'');
  const neck=`<path d="M47.6 34L52.4 34L53 46L47 46Z" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".28"/><path d="M47.4 37Q50 41.6 52.6 37L52.8 41Q50 44 47.2 41Z" fill="${sk[1]}"/>`;
  const torsoSkin=`<path d="${torsoD}" fill="${sk[0]}" stroke="${sk[2]}" stroke-width=".32"/>`;
  const body=torsoSkin+(O.cover?(O.skirt||'')+(O.top||''):(O.top||'')+(O.vestL||'')+(O.skirt||''))+(O.mid||'')+(O.outer||'');
@@ -5443,6 +5446,7 @@ const CZ3_UL_NOPANTS=new Set(['bikinib','hwbikini','nobot','denimsh']);
 function cz3Under(O,c,id){if(!O||!c)return;const T=c.top||{},D=c.dr&&c.dr.t&&c.dr.t!='none'?c.dr:null;
  const P=D||(T.t=='dress'?T:c.bottom);if(!P||!P.t)return;let hem=O.hemY||0;if(O.skB&&O.skB.y>hem)hem=O.skB.y;
  // pants and shorts: the same smooth hip line over the waist-to-thigh step (fabric ends at the leg openings, so only down to 88)
+ if(!hem&&(O.skirt||'').includes('class="s6pt"'))return; // one-piece trousers already cover the hips
  let pants=false;if(!hem&&O.pantsFn&&!CZ3_UL_NOPANTS.has(P.t)&&!(P.t=='__shorts3'&&P.ln=='xs')){hem=88.6;pants=true}
  if(!hem||hem<74)return;
  const r=czPat(id+'Zul',P);if(r.d)O.defs=(O.defs||'')+r.d;const f=r.f,l=czLine(P.c1||'#ffffff'),yH=Math.min(hem-.6,90),hipOnly=CZ3_UL_HIPONLY.has(P.t);
@@ -5715,14 +5719,9 @@ k2Out('k2royalc','Royal court coat','#ffffff','#d3a640','#ffffff',{},(U,f,l)=>{c
 
 // ---- bottoms --------------------------------------------------------------------------------------------------------------------------
 // o: w(t) extra width · kx, ax: how far knee / ankle move outward · len · deco(F,k,i) · st: contrast stitching · pk: jeans pockets · band: waistband colour · slouch: folds above the hem
-function k2Pants(B,f,l,id,o){const st=o.st,w0=k2Hw(70)+.5,band=o.band||f,svg=prWaist(B,f,l,id,0)+(o.noband?'':k2P(`M${Q(50-w0)} 68.6Q50 70 ${Q(50+w0)} 68.6L${Q(50+w0)} 71.4Q50 72.8 ${Q(50-w0)} 71.4Z`,band,l,.32)+[-6.4,6.4].map(x=>k2P(`M${50+x-.5} 68.8h1v3h-1z`,band,l,.22)).join(''))
-  +k2S('M50 72.4V79Q51.6 78.6 52 76V72.4',st||l,.26)+(o.pk?k2Both(k=>k2S(`M${50-k*4.4} 72.2Q${50-k*5.4} 76 ${Q(50-k*(k2Hw(76)+.6))} 76.4`,st||l,.3)):'')+(o.noband?'':k2Btn(50,70.8,.5,B.c3||'#cfd4dc'))+(o.svg||'');
- return{svg,hem:0,pf:LJ=>LJ.map((J0,i)=>{const k=i?1:-1,J=[J0[0],[J0[1][0]+k*(o.kx||0),J0[1][1]],[J0[2][0]+k*(o.ax||0),J0[2][1]+(o.dy||0)]],F=k2F(J,t=>legProf(t)+o.w(t)+Math.max(0,.2-t)*9,28),to=o.len||1;
-  let s=`<path d="${F.tube(0,to,.15,.35)}" fill="${f}" stroke="${l}" stroke-width=".38" stroke-linejoin="round"/><path d="M${F.pt(.1,-k*.98)}L${F.line(.1,-k*.95,to-.01,-k*.55).slice(1)}L${F.line(to-.01,-k*.98,.1,-k*.98).slice(1)}Z" fill="#1a1424" opacity=".08"/><path d="${F.lens(.1,to*.9,k*.4,.16)}" fill="#fff" opacity=".07"/>`;
-  if(o.crease)s+=k2S(F.line(.12,0,to-.01,0),l,.26,'opacity=".6"');if(st)s+=k2S(F.line(.03,k*.88,to-.02,k*.88),st,.22,'stroke-dasharray=".7 .4"')+k2S(F.cross(to-.025),st,.22,'stroke-dasharray=".7 .4"');
-  if(o.slouch)s+=[[.74,-.95,.1],[.8,.95,-.3],[.86,-.95,.5],[.92,.95,-.4]].map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.035,(u+v)/2)} ${F.pt(t+.012,v)}`,l,.36,'opacity=".7"')).join('');
-  s+=[[.3,k*.95,k*.1],[.5,-k*.95,0]].filter(z=>z[0]<to-.08).map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.025,(u+v)/2)} ${F.pt(t-.01,v)}`,l,.26,'opacity=".45"')).join('');
-  return s+(o.deco?o.deco(F,k,i):'')}).join('')}}
+// every pair of trousers / shorts is one garment from waist to hem (s6Pt in cz-bottom6.js)
+function k2Pants(B,f,l,id,o){const to=o.len||1,d0=o.deco,st=o.st;return s6Pt(B,f,l,id,{...o,bf:o.band,big:to<.3&&o.w(.15)>7,d:F=>(st?k2S(F.line(.03,.88,to-.02,.88)+F.line(.03,-.88,to-.02,-.88),st,.22,'stroke-dasharray=".7 .4"')+k2S(F.cross(to-.025),st,.22,'stroke-dasharray=".7 .4"'):'')
+ +(o.slouch?[[.74,-.95,.1],[.8,.95,-.3],[.86,-.95,.5],[.92,.95,-.4]].map(([t,u,v])=>k2S(`M${F.pt(t,u)}Q${F.pt(t+.035,(u+v)/2)} ${F.pt(t+.012,v)}`,l,.36,'opacity=".7"')).join(''):''),ex:d0})}
 const k2Bot=(k,n,c1,c2,c3,o,fn,vars)=>{CZX_BOT[k]=fn;k2Def('bottom',k,n,c1,c2,c3,o,vars)};
 const k2Fade=(F,a=.06,b=.6,o=.15)=>[[0,.6],[.04,.44],[.08,.26]].map(([d,w])=>`<path d="${F.lens(a+d,b-d,0,w)}" fill="#fff" opacity="${Q(o*.8)}"/>`).join('');
 const k2WD={w:t=>4.6+t*7.4,kx:1.2,ax:2.6,dy:3,slouch:1}; // very wide, stacked on the shoe
@@ -7046,11 +7045,11 @@ s6K('k40','High-waist skirt, front slit','เรียบเอวสูงผ�
 // Drawn as one garment from waist to hem (s6PantsFit puts it where the skirt is drawn), so folds, prints and straps run through without a seam.
 // o: w(t) extra width, len, d = details clipped to the leg, ex = details that stick out (pockets, tails), svg = waist details, noband
 const s6P=(k,en,th,c1,c2,c3,o,fn)=>s6B('p'+k,en,th,c1,c2,c3,o,(B,f,l0,id)=>{const l=s6l(B.c1);return fn(B,f,l,id,s6h(B.c1))});
-function s6Pt(B,f,l,id,o){const to=o.len||1,sh=to<.3,full=LJ=>{const L=LJ.map((J0,i)=>{const J=sh&&J0[1][1]-J0[0][1]<20?[J0[0],[J0[0][0]+(J0[1][0]-J0[0][0])*.6,127],[J0[0][0]+(J0[1][0]-J0[0][0])*.7,174]]:sh&&Math.abs(J0[1][0]-J0[0][0])<14?[J0[0],[J0[0][0]+(J0[1][0]-J0[0][0])*.25,J0[1][1]],J0[2]]:J0,k=i?1:-1,w=t=>sh?1.1+o.w(t)*.24:o.w(t),iw=t=>Math.min(1.1,w(t)*.28),n=30,S=limbPts(J,legProf,n),
+function s6Pt(B,f,l,id,o){const to=o.len||1,sh=to<.3,full=LJ=>{const L=LJ.map((J9,i)=>{const kq=i?1:-1,J0=o.kx||o.ax?[J9[0],[J9[1][0]+kq*(o.kx||0),J9[1][1]],[J9[2][0]+kq*(o.ax||0),J9[2][1]]]:J9;const J=sh&&J0[1][1]-J0[0][1]<20?[J0[0],[J0[0][0]+(J0[1][0]-J0[0][0])*.6,127],[J0[0][0]+(J0[1][0]-J0[0][0])*.7,174]]:sh?(()=>{const[x,y]=J0[0],dx=J0[1][0]-x,dy=J0[1][1]-y,L=Math.hypot(dx,dy)||1,g=v=>[x+dx/L*v,y+dy/L*v];return[J0[0],g(47),g(94)]})():J0,k=i?1:-1,w=t=>sh&&!o.big?1+o.w(t)*.05:o.w(t),iw=t=>Math.min(1.1,w(t)*.28),n=30,S=limbPts(J,legProf,n),
    J2=S.map(q=>[q.p[0]+k*(w(q.t)-iw(q.t))/2,q.p[1]+(o.dy||0)*q.t]),G=k2F(J2,t=>legProf(t)+w(t)+iw(t),n),seat=J[1][1]-J[0][1]<20,
-   hip=y=>50+k*(k2Hw(Math.min(80,y))+(sh?1.35:.9)+(Math.max(0,y-80))*.12),cl=(t,x)=>{if(!sh)return x;const v=k*(x-50),n=.05+t/to*1.200;return 50+k*(v<n?n:n+(v-n)*Math.min(1,t/to))};
-   const out=[],inn=[];for(let j=0;j<=n;j++){const t=to*j/n,p=G.at(t,-k),q=G.at(t,k),A=k>0?p:q,Z=k>0?p:q;const e1=G.at(t,1),e2=G.at(t,-1),oX=k*(e1.x-e2.x)>0?e1:e2,iX=oX===e1?e2:e1,bl=Math.min(1,t/(sh?to:.1));let ox=oX.x;const hx=hip(oX.y);if(sh){if(bl<1)ox=hx*(1-bl*bl*(3-2*bl))+ox*bl*bl*(3-2*bl)}else if(bl<1)ox=k>0?Math.max(hx,hx*(1-bl)+ox*bl):Math.min(hx,hx*(1-bl)+ox*bl);out.push([ox,oX.y]);if(t>(seat?.02:.045))inn.push([cl(t,iX.x),iX.y])}
-   const o0=out.filter(q=>q[1]>78),e=o0[o0.length-1],h=inn[inn.length-1],mx=(e[0]+h[0])/2,my=(e[1]+h[1])/2+(sh?1.100:.9);let up='';for(let y=69;y<78;y+=1.5)up+=`L${Q(50+k*(k2Hw(y)+(sh&&y>71?1.300:.8)))} ${Q(y)}`;
+   hip=y=>50+k*(k2Hw(Math.min(80,y))+(sh?1:.9)+(Math.max(0,y-80))*.12),cl=(t,x)=>{if(!sh)return x;const v=k*(x-50),n=.05+t/to*.4;return 50+k*(v<n?n:n+(v-n)*Math.min(1,t/to))};
+   const out=[],inn=[];for(let j=0;j<=n;j++){const t=to*j/n,p=G.at(t,-k),q=G.at(t,k),A=k>0?p:q,Z=k>0?p:q;const e1=G.at(t,1),e2=G.at(t,-1),oX=k*(e1.x-e2.x)>0?e1:e2,iX=oX===e1?e2:e1,bl=Math.min(1,t/(sh?to:.2)),sm=bl*bl*(3-2*bl);const hx=hip(oX.y),ox=hx*(1-sm)+oX.x*sm;out.push([ox,oX.y]);if(t>(seat?.02:.045))inn.push([cl(t,iX.x),iX.y])}
+   const o0=out.filter(q=>q[1]>78),e=o0[o0.length-1],h=inn[inn.length-1],mx=(e[0]+h[0])/2,my=(e[1]+h[1])/2+(sh?1.700:.9);let up='';for(let y=69;y<78;y+=1.5)up+=`L${Q(50+k*(k2Hw(y)+(sh&&y>71?.95:.8)))} ${Q(y)}`;
    G.sd=`M${Q(50+k*(k2Hw(69)+1))} 69`+(up+o0.map(q=>`L${Q(q[0])} ${Q(q[1])}`).join(''));const d=`M50 69.500${up}${o0.map(q=>`L${Q(q[0])} ${Q(q[1])}`).join('')}Q${Q(mx)} ${Q(my)} ${Q(h[0])} ${Q(h[1])}${inn.slice(0,-1).reverse().map(q=>`L${Q(q[0])} ${Q(q[1])}`).join('')}L50 ${seat?81:82.500}Z`,c=id+'s6'+i;
    const cp=`<clipPath id="${c}"><path d="${d}"/></clipPath>`;return{k,i,G,d,cp,c,J}});
   const F=o.f?o.f:()=>f,shd=(J,k)=>{const S=k2F(J,t=>legProf(t),20);return`<path d="${S.strip(to-.01,to+.016,-k*.6,k*.97,4)}" fill="#8a4a3c" opacity=".2"/>`};
@@ -7059,7 +7058,7 @@ function s6Pt(B,f,l,id,o){const to=o.len||1,sh=to<.3,full=LJ=>{const L=LJ.map((J
    +(o.d?o.d(G,k,i):'')+'</g>';return s+(o.ex?o.ex(G,k,i):'')}).join('')
    +k2S('M50 71V81.500',l,.34)+(o.pk?k2Both(k=>k2S(`M${50+k*5} 71.500Q${50+k*6} 76.500 ${Q(50+k*(k2Hw(78)+.8))} 78.500`,l,.32)+k2S(`M${50+k*4.500} 71.700Q${50+k*5.500} 77 ${Q(50+k*(k2Hw(78)+.7))} 79.100`,o.st||l,.22,'stroke-dasharray=".7 .35"')):'')+(o.nofly?'':k2S('M50 79.500Q52.200 79 52.500 76V72',o.st||s6h(B.c1),.24,o.st?'stroke-dasharray=".7 .35"':''))
    +(o.noband?'':s6Wb(o.bf||f,l,2.8,68.200)+k2Both(k=>k2P(`M${50+k*6.200-.5} 67.900h1v3.900h-1z`,o.bf||f,l,.24))+(o.nobtn?'':k2Btn(50,70.700,.5,B.c3)))+(o.svg||'')+(o.o6?`<g class="s6o">${o.o6}</g>`:'')};
- const base=legJ(0,1);return{svg:`<g class="s6pt">${full(base)}</g>`,hem:0,pf:LJ=>`<g class="s6pt">${full(LJ)}</g>`}}
+ const base=legApart(legJ(0,1),0,1);return{svg:`<g class="s6pt">${full(base)}</g>`,hem:0,pf:LJ=>`<g class="s6pt">${full(LJ)}</g>`}}
 const s6Belt=(B,l,c,y=68.300)=>s6Wb(c,l,2.8,y)+s6BuckB(50,y+2.300,B.c3,1.050)+k2Both(k=>k2P(`M${50+k*6-.5} ${y-.3}h1.100v3.700h-1.100z`,c,l,.24));
 const s6Hem=(F,to,c)=>k2S(F.cross(to-.022),c,.22);
 const s6Sh=(B,f,l,id,o)=>s6Pt(B,f,l,id,{w:t=>3+t*22,len:.17,...o,d:(F,k,i)=>(o.hem===0?'':s6Hem(F,.17,s6h(B.c1)))+(o.d?o.d(F,k,i):'')});
@@ -7097,6 +7096,16 @@ s6P('22','Shorts with baroque embroidery','ขาสั้นปักลาย�
 s6P('23','Two-layer pocket cargo shorts','ขาสั้นกระเป๋าข้างสองชั้น','#7e7566','#7e7566','#5c5548',{},(B,f,l0,id,h)=>{const l=k2D(B.c1,.6);return s6Sh(B,f,l,id,{len:.175,svg:k2Both(k=>k2S(`M${50+k*3.800} 72.500L${50+k*4} 83H${50+k*9}L${Q(50+k*9)} 74Q${50+k*7.500} 74 ${50+k*6.500} 72`,l,.28)),d:(F,k)=>s6Carg(F,.1,k*.66,f,l,1.200)+F.put(.115,k*.62,`<path d="M-1.700 -1.200H1.700V2.600Q0 3.300 -1.700 2.600Z" fill="${B.c1}" stroke="${l}" stroke-width=".28"/>`,1)})});
 s6P('24','Wide trousers, front pleats','กางเกงขากว้างจับจีบหน้า',K6,K6,SV6,{},(B,f,l,id,h)=>s6Pt(B,f,l,id,{w:t=>4.600+t*7.500,d:(F,k)=>k2S(`M${50+k*5.800} 71.500L${F.line(.1,k*.05,1,k*.05,12).slice(1)}M${50+k*3.300} 71.500L${F.line(.1,-k*.3,.8,-k*.2,10).slice(1)}`,l,.32)+`<path d="${F.lens(.3,1,k*.1,.16)}" fill="#0a0812" opacity=".16"/><path d="${F.lens(.45,1,-k*.45,.14)}" fill="#0a0812" opacity=".16"/>`}));
 s6P('25','Slacks with sparkling chain stripe','กางเกงสแล็กแถบโซ่ระยิบระยับ',K6,K6,'#dcdde4',{},(B,f,l,id,h)=>{return s6Pt(B,f,l,id,{w:t=>2.300+t*1.600,crease:1,o6:k2Both(k=>k2ChainC(s6Line(50+k*6,71.500,50+k*9.800,80,.6),B.c3,.5)),d:(F,k)=>k2ChainC([...Array(20)].map((_,i)=>{const p=F.at(.045+i/20,k*.86);return[p.x,p.y]}),B.c3,.5)+[.1,.25,.4,.55,.7,.85].map(t=>{const p=F.at(t,k*.9);return czxStar(p.x,p.y,.55,'#fff',4,.3)}).join('')});});
+
+// ---- the older basic trousers and shorts, on the same construction (ids, colours and lengths unchanged) --------------------------------------
+{const X=(k,o,sv)=>CZX_BOT[k]=(B,f,l,id)=>{const c2=B.c2||'#ffffff',to=o.len||1,w=Q(k2Hw(70)+.6);return s6Pt(B,f,l,id,{...o,noband:1,nofly:1,svg:k2S(`M${50-w} 70.200Q50 71.500 ${50+w} 70.200`,c2,o.bw||1.200)+(sv?sv(B,l):''),d:(F,k)=>(o.stripe?k2S(F.line(-.02,k*.86,to,k*.86,14),c2,o.stripe):'')+(o.seam?k2S(F.line(.06,k*.05,to-.02,k*.05,12),l,.18,'opacity=".5"'):'')+(o.hem?k2P(F.strip(to-o.hem,to+.04,-1.15,1.15,3),c2,l,.2):''),
+ ex:(F,k)=>(o.cuff?`<path d="${F.strip(to-.05,to+.004,-1.02,1.02,3)}" fill="${c2}" stroke="${l}" stroke-width=".3" stroke-linejoin="round"/>`+k2S([-.7,-.35,0,.35,.7].map(u=>`M${F.pt(to-.044,u)}L${F.pt(to-.004,u)}`).join(''),l,.16,'opacity=".6"'):'')+(o.pocket?F.put(.3,k*.45,`<rect x="-2.400" y="-2" width="4.800" height="4.400" rx=".5" fill="${c2}" stroke="${l}" stroke-width=".28"/><path d="M-2.400 -.6h4.800" stroke="${l}" stroke-width=".25"/>`):'')})},bt=(B,l)=>k2Btn(50,70.900,.6,B.c3);
+X('shorts',{w:t=>3,len:.2,hem:.02},bt);{const g=CZX_BOT.__shorts3;CZX_BOT.__shorts3=function(B,f,l,id){const n=CZ3_SH[B.ln]||.2;if(B.ln=='xs')return g.apply(this,arguments);X('_s3',{w:t=>n<.3?3:1.300+t*2,len:n,hem:.02},bt);return CZX_BOT._s3(B,f,l,id)}}X('pants',{w:t=>1.500},bt);X('wide',{w:t=>2.200+t*9},bt);
+X('athshorts',{w:t=>4,len:.22,hem:.026});X('bikeshorts',{w:t=>.5,len:.36,stripe:1});
+X('joggers',{w:t=>2.500+(t<.7?.6:.6-(t-.7)*5),len:.97,cuff:1,seam:1},(B)=>k2S('M48.600 71.400l-.4 3.400M51.400 71.400l.4 3.400',B.c3||'#ffffff',.35));
+X('sweatpants',{w:t=>3.200,len:.98,cuff:1});X('leggings',{w:t=>.4,len:.95});X('flareleg',{w:t=>.4+Math.max(0,t-.6)*16,seam:1});X('baggy',{w:t=>5+t*4,seam:1});
+X('cargo',{w:t=>3.600,pocket:1,seam:1},(B,l)=>k2S('M41.600 72Q44 75.400 47 74.800M58.400 72Q56 75.400 53 74.800',l,.3));X('trackpants',{w:t=>2.400,stripe:1.500});
+X('trousers',{w:t=>2.600,seam:1},(B)=>k2P('M49.200 70.300h1.600v1.200h-1.600z',B.c3||'#cfd4dc',s6l(B.c1),.16))}
 
 </script>
 <script>

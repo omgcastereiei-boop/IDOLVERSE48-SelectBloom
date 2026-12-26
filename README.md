@@ -1521,3 +1521,8 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 - `earSvg` / `earEdge` in `js/art/characters.js` attach the ears to the sampled outline of the face shape being worn, so all face shapes have ears that touch the face.
 - Characters no longer get earrings on their own. The basic earrings are drawn only when the player picked them (`a.earrings.own`); random outfits and presets never add any.
+
+## Trousers on the figure
+
+- `legApart` (`js/art/characters.js`): when trousers or shorts are worn the legs stand slightly apart, so each leg is centred in its own trouser leg. Skirts and dresses keep the usual stance.
+- All trousers and shorts, old and new, are drawn by `s6Pt` as one garment (`k2Pants` passes its options on; the basic ones are listed at the end of `cz-bottom6.js`). Ids, colours and variants are unchanged.
