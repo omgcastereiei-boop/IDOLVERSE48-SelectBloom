@@ -37,7 +37,7 @@ function lgSnapGC(){let n=0;try{const ctxs=[];const push=T=>{if(T&&T.snap&&typeo
 // day-to-day logs of their active years (pay slips, loyalty and hint logs) are dropped
 const LG_FORMER=['payH','loyLog','hints'];
 function lgMembers(){(S.members||[]).forEach(m=>{if(m&&m.status&&m.status!='active'&&m.status!='trainee'&&m.gradDay!=null&&S.day-m.gradDay>730&&!m.lgF){LG_FORMER.forEach(k=>delete m[k]);m.lgF=1}
-if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_BD_IMG).forEach(b=>{if(!b)return;['img','songs','cz','setl'].forEach(k=>delete b[k])})}})}
+if(Array.isArray(m.bdh)&&m.bdh.length>LG_BD_IMG){m.bdh.slice(0,m.bdh.length-LG_BD_IMG).forEach(b=>{if(!b)return;['img','cz','setl'].forEach(k=>delete b[k]);if(Array.isArray(b.songs))b.songs=b.songs.filter(Boolean).map(z=>({title:z.title,center:z.center??null}))})}})}
 // External Events: finished bookings older than 1 year (Music Programs: 2 years) keep their record, result and picture
 // scene, without the costume detail of the picture and the planning notes
 function lgXe(){const X=S.xe;if(!X||!Array.isArray(X.list))return;X.list.forEach(r=>{if(!r||r.lg||r.status=='open'||r.status=='accepted')return;const mp=r.ch=='mp'||r.cat=='mp',end=r.end!=null?r.end:r.day;if(end==null||S.day-end<=(mp?730:365))return;if(r.art&&typeof r.art=='object'){r.art={...r.art,cd:[]}}['selN','cond','plan'].forEach(k=>delete r[k]);r.lg=1})}
