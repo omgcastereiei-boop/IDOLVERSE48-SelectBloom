@@ -1244,7 +1244,7 @@ Fan Community section: All / Main Group / Sister Groups / Trending, threads with
 ## Formation & history labels (sb-update.js)
 - Centers selector has **No Center** (fm.nc = 0): no center slot, the song releases with no Center.
 - Member history: 1 member (Solo) · 2 members (Duet with name) · double Center: Center (Duet with name) · 3+ Centers: Center (1 in N Centers). Theater / concert 2-member unit songs: Duet with name.
-- Thai: names chosen by the player (members, songs, singles, albums, groups, teams, units, stages, concerts) are never translated; genre / concept / lyrics descriptions in the library picker and under the selectors are translated.
+- Thai: names chosen by the player (members, songs, singles, albums, groups, teams, units, theaters, stages, lineups, concerts, tours, setlists, elections, vote campaigns, Request Hour, dramas, programs, recordings, DVDs, costume designs, renamed Types / MCs / VTRs) are never translated (`i18nNameList` in `i18n.js`; no limit on the number of names); names the game fills in itself ("Type A", "MC 1", "Under Girls") follow the language; genre / concept / lyrics descriptions in the library picker and under the selectors are translated.
 
 ## Fandom Drama & Fan Wars (community-drama.js)
 Part of the Fan Community: a drama is a normal thread whose replies come from several accounts on different sides (defend / other side / neutral / calming).
