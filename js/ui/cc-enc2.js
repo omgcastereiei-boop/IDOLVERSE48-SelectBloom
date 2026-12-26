@@ -53,10 +53,16 @@ function ccItemTo2(iid,to){const C=ccCur(),r=C&&ccItem(C,iid);if(!ccEdit(C)||!r)
 //  added before they joined, they were removed and added again, or an older version left the position empty. Members the player took
 //  out of that song (it.rm) stay out. Only empty positions are used: her own one, else an empty one in her original row.
 let CC_EDIT=0;
+//  The Center comes first; nobody else's original place and no Center place is given to another member. Stand-ins (z.f: put
+//  there by “fill empty positions” or a tour's automatic setlist) give the place back.
 function ccRefill(C){if(!C||!C.sets||CC_EDIT)return 0;const P=new Set((C.parts||[]).map(String));let n=0;
- Object.values(C.sets).forEach(s=>(s.items||[]).forEach(it=>{if(it.k!='song'||!Array.isArray(it.pos)||!it.pos.some(z=>z.m==null))return;const rm=new Set((it.rm||[]).map(String)),used=new Set(it.pos.filter(z=>z.m!=null).map(z=>String(z.m)));
-  (it.orig||[]).forEach(o=>{if(o.m==null)return;const k=String(o.m);if(!P.has(k)||used.has(k)||rm.has(k))return;const m=ccMem(o.m);if(!m||m.status=='graduated')return;
-   const z=it.pos.find(z=>z.m==null&&z.o!=null&&String(z.o)==k)||it.pos.find(z=>z.m==null&&(z.o==null||z.why=='graduated'||!P.has(String(z.o)))&&z.r==o.r);if(!z)return;
+ Object.values(C.sets).forEach(s=>(s.items||[]).forEach(it=>{if(it.k!='song'||!Array.isArray(it.pos)||!it.pos.some(z=>z.m==null||z.f))return;const rm=new Set((it.rm||[]).map(String)),used=new Set(it.pos.filter(z=>z.m!=null).map(z=>String(z.m)));
+  const O=it.orig||[],same=O.length==it.pos.length&&O.every((o,i)=>o.r==it.pos[i].r),free=z=>z.m==null||z.f;
+  O.map((o,i)=>[o,i]).sort((a,b)=>(b[0].c?1:0)-(a[0].c?1:0)).forEach(([o,i])=>{if(o.m==null)return;const k=String(o.m);if(!P.has(k)||rm.has(k))return;const at=it.pos.find(z=>z.m!=null&&String(z.m)==k);if(at&&!at.f)return;const m=ccMem(o.m);if(!m||m.status=='graduated')return;
+   const own=it.pos.find(z=>z.o!=null&&String(z.o)==k),nobody=z=>z.m==null&&(z.o==null||z.why=='graduated'||!P.has(String(z.o)));let z=null;
+   if(own){if(free(own))z=own}else if(same&&it.pos[i].o==null&&free(it.pos[i]))z=it.pos[i];
+   if(!z&&!at)z=it.pos.find(z=>nobody(z)&&z.r==o.r&&!!z.c==!!o.c)||(o.c?it.pos.find(z=>nobody(z)&&z.r==o.r):null);if(!z||z===at)return;
+   if(at){at.m=null;delete at.f}if(z.m!=null)used.delete(String(z.m));delete z.f;
    z.m=(C.parts||[]).find(x=>String(x)==k);if(z.m==null)z.m=o.m;z.o=z.o??o.m;z.why='';if(o.c&&!it.pos.some(q=>q!==z&&q.c))z.c=true;used.add(k);n++})}));return n}
 const ccMemOf=it=>new Set((it&&it.pos||[]).filter(z=>z.m!=null).map(z=>String(z.m)));
 // player edits of one song: members she takes out stay out (it.rm), members she puts in are no longer "taken out"

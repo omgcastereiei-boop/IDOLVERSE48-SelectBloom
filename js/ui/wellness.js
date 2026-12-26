@@ -49,7 +49,7 @@ function wlLeaveEnd(m){const w=wlOf(m),L=w.leave;if(!L)return;L.causes.forEach(k
  wlN(`<li>✿ <b>${esc(m.name)}</b> returned from ${WLT[L.type]}. Physical Health ${Math.round(w.ph)} · Mental Health ${Math.round(w.mh)} · Energy ${m.en}. She is available for activities again.</li>`)}
 // members on leave are removed from everything still to come (draft formations, events, plans)
 function wlStrip(){const A=new Set(S.members.filter(wlAway).map(m=>m.id));if(!A.size)return;
- const p=S.pj;if(p&&p.status=='draft')Object.values(S.songs).forEach(o=>{if(!o||!o.fm||lockedSong(o.id)||o.ge)return;let ch=0;o.fm.sl.forEach(x=>{if(x.m&&A.has(x.m)){x.m=null;ch=1}});if(ch)fmSync(o)});
+ const p=S.pj;if(p&&p.status=='draft')Object.values(S.songs).forEach(o=>{if(!o||!o.fm||o.rel||o.relDay!=null||lockedSong(o.id)||o.ge)return;let ch=0;o.fm.sl.forEach(x=>{if(x.m&&A.has(x.m)){x.m=null;ch=1}});if(ch)fmSync(o)});
  if(p&&p.hs){if(Array.isArray(p.hs.members))p.hs.members=p.hs.members.filter(id=>!A.has(id));(p.hs.groups||[]).forEach(g=>{if(Array.isArray(g.m))g.m=g.m.filter(id=>!A.has(id))})}
  (S.cal||[]).forEach(e=>{if(e.done||e.type=='release'||e.type=='anniv')return;if(e.type=='handshake'&&e.r1)return;if(e.type=='road'&&(e.d1||e.res))return;if(Array.isArray(e.members))e.members=e.members.filter(id=>!A.has(id));(e.groups||[]).forEach(g=>{if(Array.isArray(g.m))g.m=g.m.filter(id=>!A.has(id))})});
  if(ui.rsp&&Array.isArray(ui.rsp.sel))ui.rsp.sel=ui.rsp.sel.filter(id=>!A.has(id));if(ui.rs&&Array.isArray(ui.rs.sel))ui.rs.sel=ui.rs.sel.filter(id=>!A.has(id));if(ui.mod&&ui.mod.t=='ev'&&Array.isArray(ui.mod.sel))ui.mod.sel=ui.mod.sel.filter(id=>!A.has(id))}

@@ -8120,7 +8120,8 @@ const TL=()=>(S.set&&S.set.tr)||'Trainee',TLm=m=>m&&m.reg&&(m.status||'active')=
 const tint=(h,k)=>{if(!/^#[0-9a-f]{6}$/i.test(h||''))return'#eee';const n=parseInt(h.slice(1),16);return'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*k))+')'};
 function apEff(m){const a=ap(m);if(m._x)return a;const c=m.cosOv!=null?(m.cosOv>=0?m.cosOv:null):teamCos(m);if(c==null||!COS[c])return a;return{...a,of:COS[c][1],oh:COS[c][2]}}
 function fmMigrate(o){o.rep=o.rep||{};o.tm=o.tm||null;if(o.tm=='Trainees')o.tm=null;const ids=[...new Set((o.slots||[]).filter(x=>x&&get(x)))];
- if(o.fm&&o.fm.sl){const seen=new Set();let lost=0;o.fm.sl.forEach(x=>{if(x.m&&(!get(x.m)||seen.has(x.m)||(o.tm&&!tmOk(get(x.m),o.tm)))){x.m=null;lost++}if(x.m)seen.add(x.m)});o.fm.size=o.fm.sl.length;fmSync(o,o.fm.saved&&!lost&&!fmCheck(o).length)}
+ if(o.fm&&o.fm.sl){const seen=new Set();let lost=0;const out=!!o.rel||o.relDay!=null; // a released song keeps its performers: leaving a team or graduating does not rewrite it
+ o.fm.sl.forEach(x=>{if(x.m&&(!out&&!get(x.m)||seen.has(x.m)||(!out&&o.tm&&!tmOk(get(x.m),o.tm)))){x.m=null;lost++}if(x.m)seen.add(x.m)});o.fm.size=o.fm.sl.length;fmSync(o,o.fm.saved&&!lost&&!fmCheck(o).length)}
  else{const old=o.center&&ids.includes(o.center)?o.center:null,size=Math.max(1,Math.min(CFG.maxSen,ids.length||8));o.fm={size,nc:1,sl:genForm(size,1),saved:false};const ord=slotOrder(o.fm);(old?[old,...ids.filter(i=>i!=old)]:ids).forEach((id,k)=>{o.fm.sl[ord[k]].m=id});fmSync(o,!!old&&ids.length>0)}
  if(!o.fm.v&&!o.rel&&o.fm.nc>=1&&o.fm.nc<=o.fm.size){const ex=genForm(o.fm.size,o.fm.nc);if(rowCounts(ex)!=rowCounts(o.fm.sl)){const ids2=orderedIds(o.fm),sv0=o.fm.saved;o.fm.sl=ex;const ord=slotOrder(o.fm);ids2.forEach((id,k)=>{o.fm.sl[ord[k]].m=id});fmSync(o,sv0)}}
  if(o.rel)o.rep.rel=1}
@@ -10453,7 +10454,7 @@ function wlLeaveEnd(m){const w=wlOf(m),L=w.leave;if(!L)return;L.causes.forEach(k
  wlN(`<li>✿ <b>${esc(m.name)}</b> returned from ${WLT[L.type]}. Physical Health ${Math.round(w.ph)} · Mental Health ${Math.round(w.mh)} · Energy ${m.en}. She is available for activities again.</li>`)}
 // members on leave are removed from everything still to come (draft formations, events, plans)
 function wlStrip(){const A=new Set(S.members.filter(wlAway).map(m=>m.id));if(!A.size)return;
- const p=S.pj;if(p&&p.status=='draft')Object.values(S.songs).forEach(o=>{if(!o||!o.fm||lockedSong(o.id)||o.ge)return;let ch=0;o.fm.sl.forEach(x=>{if(x.m&&A.has(x.m)){x.m=null;ch=1}});if(ch)fmSync(o)});
+ const p=S.pj;if(p&&p.status=='draft')Object.values(S.songs).forEach(o=>{if(!o||!o.fm||o.rel||o.relDay!=null||lockedSong(o.id)||o.ge)return;let ch=0;o.fm.sl.forEach(x=>{if(x.m&&A.has(x.m)){x.m=null;ch=1}});if(ch)fmSync(o)});
  if(p&&p.hs){if(Array.isArray(p.hs.members))p.hs.members=p.hs.members.filter(id=>!A.has(id));(p.hs.groups||[]).forEach(g=>{if(Array.isArray(g.m))g.m=g.m.filter(id=>!A.has(id))})}
  (S.cal||[]).forEach(e=>{if(e.done||e.type=='release'||e.type=='anniv')return;if(e.type=='handshake'&&e.r1)return;if(e.type=='road'&&(e.d1||e.res))return;if(Array.isArray(e.members))e.members=e.members.filter(id=>!A.has(id));(e.groups||[]).forEach(g=>{if(Array.isArray(g.m))g.m=g.m.filter(id=>!A.has(id))})});
  if(ui.rsp&&Array.isArray(ui.rsp.sel))ui.rsp.sel=ui.rsp.sel.filter(id=>!A.has(id));if(ui.rs&&Array.isArray(ui.rs.sel))ui.rs.sel=ui.rs.sel.filter(id=>!A.has(id));if(ui.mod&&ui.mod.t=='ev'&&Array.isArray(ui.mod.sel))ui.mod.sel=ui.mod.sel.filter(id=>!A.has(id))}
@@ -16552,8 +16553,8 @@ function ccPosCen(iid,k){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,i
 function ccPosRow(iid,k,dr){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const z=r.it.pos[k];if(!z)return;z.r=Math.max(0,Math.min(5,z.r+dr));r.it.pos.sort((a,b)=>a.r-b.r);ccRender()}
 function ccPosAdd(iid,row){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;if(r.it.pos.length>=48)return toast('48 positions at most.','err');r.it.pos.push({m:null,r:+row||0,c:false,o:null,why:''});r.it.pos.sort((a,b)=>a.r-b.r);ccRender()}
 function ccPosDel(iid,k){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;r.it.pos.splice(k,1);ccRender()}
-function ccPosReset(iid){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const o=ccSong(r.it.gid,r.it.song);if(!o)return toast('The original song is no longer in the library.','err');r.it.pos=ccCopyPos(C,o);toast('Formation reset to the original song (participants only).');ccRender()}
-function ccPosFill(iid){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const used=new Set(r.it.pos.map(z=>z.m).filter(x=>x!=null));const free=C.parts.filter(id=>!used.has(id)&&get(id));r.it.pos.forEach(z=>{if(z.m==null&&free.length)z.m=free.shift()});ccRender()}
+function ccPosReset(iid){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const o=ccSong(r.it.gid,r.it.song);if(!o)return toast('The original song is no longer in the library.','err');r.it.pos=ccCopyPos(C,o);r.it.orig=ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c}));toast('Formation reset to the original song (participants only).');ccRender()}
+function ccPosFill(iid){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const used=new Set(r.it.pos.map(z=>z.m).filter(x=>x!=null));const free=C.parts.filter(id=>!used.has(id)&&get(id));r.it.pos.forEach(z=>{if(z.m==null&&free.length){z.m=free.shift();z.f=1}});ccRender()}
 function ccPosAll(iid){const C=ccCur();if(!ccEdit(C))return;const r=ccItem(C,iid);if(!r)return;const used=new Set(r.it.pos.map(z=>z.m).filter(x=>x!=null));C.parts.filter(id=>!used.has(id)&&get(id)).forEach(id=>r.it.pos.push({m:id,r:Math.max(0,...r.it.pos.map(z=>z.r),0),c:false,o:null,why:''}));ccRender()}
 const ccPerf=it=>(it.pos||[]).filter(z=>z.m!=null).map(z=>z.m);
 function ccRowsOf(it){const R=[...new Set((it.pos||[]).map(z=>z.r))].sort((a,b)=>a-b);return R}
@@ -18645,13 +18646,14 @@ function ccVtrRow(C,s,it,i){const ed=ccEdit(C);return`<li class="thmc ccvtr ${it
 function ccThPos(C,gid,sid,song){let out=null;try{gsWith(gid,()=>{let s=sid&&thStage(sid);if(!s){const L=Object.values((S.th&&S.th.st)||{}).filter(x=>!x.revOf&&!x.adopted&&thAll(x).some(it=>it.song==song)).sort((a,b)=>(a.debut??1e9)-(b.debut??1e9));s=L[0]}if(!s)return;
   // the Stage's own lineup and formation as they are now (its main members), not the first performance
   let mem=null,cen=[],rows=null;const it0=thAll(s).find(q=>q.song==song);
-  if(it0){try{const F=thForm(s,it0);mem=(F&&F.o&&F.o.length?F.o:thMem(s,it0)).slice();rows=F&&F.rows&&F.rows.reduce((a,b)=>a+b,0)==mem.length?F.rows.slice():null}catch(e){mem=thMem(s,it0).slice()}const c=thCen(s,it0),c2=typeof thCen2=='function'?thCen2(s,it0):null;cen=[c,c2].filter(x=>x!=null)}
+  const rec=coStageRec(s,it0,song);if(rec){mem=rec.mem.slice();cen=rec.cen;rows=rec.rows}
+  else if(it0){try{const F=thForm(s,it0);mem=(F&&F.o&&F.o.length?F.o:thMem(s,it0)).slice();rows=F&&F.rows&&F.rows.reduce((a,b)=>a+b,0)==mem.length?F.rows.slice():null}catch(e){mem=thMem(s,it0).slice()}const c=thCen(s,it0),c2=typeof thCen2=='function'?thCen2(s,it0):null;cen=[c,c2].filter(x=>x!=null)}
   else{const fp=typeof rcEnsure=='function'?rcEnsure(s.id):null,z=fp&&(fp.items||[]).find(q=>q.k=='song'&&q.song==song);if(!z||!z.mem||!z.mem.length)return;mem=z.mem.slice();cen=[z.center,z.c2].filter(x=>x!=null);rows=z.rows&&z.rows.reduce((a,b)=>a+b,0)==mem.length?z.rows:null}
   if(!mem||!mem.length)return;rows=rows||fxRows(mem.length,1);const P=new Set(C.parts);let a=0;out={sid:s.id,pos:[]};
   rows.forEach((n,r)=>{const L=thArr(mem.slice(a,a+n));a+=n;L.forEach(id=>{const m=ccMem(id),ok=P.has(id)&&m&&m.status!='graduated';out.pos.push({m:ok?id:null,r,c:cen.includes(id),o:id,why:ok?'':!m||m.status=='graduated'?'graduated':'not in this concert'})})})})}catch(e){console.error(e)}return out}
 function ccThApply(C,it,sid){const o=ccSong(it.gid,it.song);if(!o)return;const orig=ccOrigPos(o);if(orig.length&&!sid)return;const T=ccThPos(C,it.gid,sid,it.song);if(!T)return;it.pos=T.pos;it.orig=T.pos.map(z=>({m:z.o,r:z.r,c:z.c}));it.thsid=T.sid}
 {const f=ccAddSong;ccAddSong=function(key,sid){const C=ccCur(),s=C&&C.sets[ui.ccs],n=s?s.items.length:0,before=s?s.items.slice():[];const r=f.apply(this,arguments);try{if(s&&s.items.length>n){const it=s.items.find(x=>x.k=='song'&&x.gid+':'+x.song==key&&!before.includes(x));if(it)ccThApply(C,it,sid||null)}}catch(e){console.error(e)}return r}}
-{const f=ccPosReset;ccPosReset=function(iid){const C=ccCur(),r=C&&ccItem(C,iid);if(r&&ccEdit(C)){const o=ccSong(r.it.gid,r.it.song);if(r.it.thsid||(o&&!ccOrigPos(o).length)){const T=ccThPos(C,r.it.gid,r.it.thsid,r.it.song);if(T){r.it.pos=T.pos;toast('Formation reset to the first performance (participants only).');return render()}}}return f.apply(this,arguments)}}
+{const f=ccPosReset;ccPosReset=function(iid){const C=ccCur(),r=C&&ccItem(C,iid);if(r&&ccEdit(C)){const o=ccSong(r.it.gid,r.it.song);if(r.it.thsid||(o&&!ccOrigPos(o).length)){const T=ccThPos(C,r.it.gid,r.it.thsid,r.it.song);if(T){r.it.pos=T.pos;r.it.orig=T.pos.map(z=>({m:z.o,r:z.r,c:z.c}));toast('Formation reset to the first performance (participants only).');return render()}}}return f.apply(this,arguments)}}
 function ccPickAddSt(k,sid){ccAddSong(k,sid);const C=ccCur(),s=C&&C.sets[ui.ccs];const it=s&&s.items.filter(x=>x.k=='song').at(-1);toast(`Added “${it?it.title:''}” with the Stage lineup.`);ui.mod={t:'html',ccpk:1,h:ccPickHtml()};render()}
 // ---- song picker: Group · Single · Stage (group → team → stage no., no Revival Stages) ----------------------------------------
 {const f0=ccPickData;ccPickData=function(){const D=f0.apply(this,arguments),all=ccSongsAll(),idx=new Map(all.map(x=>[x.gid+':'+x.o.id,x])),G=S.groups.filter(g=>!g.dis),st=[];
@@ -22997,7 +22999,7 @@ function geMakeCc(e,day){if(!e||geCcOf(e))return geCcOf(e);const X=ccS(),id='cc'
  const act=S.members.filter(m=>m.status!='graduated'&&(isAct(m)||m.status=='trainee')&&(typeof gsGid=='function'?gsGid(m):m.group)==gid).map(m=>m.id);
  const C={id,name:`${e.name} — ${gpT('Pre-ceremony Concert','คอนเสิร์ตก่อนประกาศผล')}`.slice(0,100),type:'ge',host:gid,anni:null,grad:[],vid:null,vcfg:'seat',start:day,pf:[],parts:act,sets:{},snap:{},status:'plan',created:S.day,log:[],ge:{gid,eid:e.id}};
  const sid='s1_'+Date.now().toString(36).slice(-4),items=[];
- geCcSongs(gid).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})});
+ geCcSongs(gid).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}});coFix(C,items)});
  C.sets[sid]={id:sid,name:gpT('Election Concert setlist','เซ็ตลิสต์คอนเสิร์ตเลือกตั้ง'),items};C.pf.push(ccPfNew(C,0,'a'));C.pf[0].set=sid;try{ccRenum(C)}catch(x){}
  X.list.push(C);e.cc=id;try{ccLog(C,'Created for the General Election ceremony.')}catch(x){}return C}
 function geCcDrop(e){const C=e&&e.cc?ccGet(e.cc):null;if(C&&C.status=='plan')ccS().list=ccS().list.filter(c=>c!==C);if(e)delete e.cc}
@@ -23575,6 +23577,7 @@ function geCcAutoConfirm(e){const C=geCcOf(e);if(!C||C.status!='plan')return;con
  let set=C.sets[(C.pf[0]||{}).set];if(!set){const sid=Object.keys(C.sets)[0];if(sid){C.pf[0].set=sid;set=C.sets[sid]}}
  if(!set){const sid='s1_'+Date.now().toString(36).slice(-4);C.sets[sid]=set={id:sid,name:g2T('Election Concert setlist','เซ็ตลิสต์คอนเสิร์ตเลือกตั้ง'),items:[]};C.pf[0].set=sid}
  if(!set.items.some(i=>i.k=='song'))geCcSongs(C.host).forEach(sg=>{const o=ccSong(C.host,sg);if(o)set.items.push({id:ccIid(),k:'song',gid:C.host,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})});
+ coFix(C,set.items);
  C.pf.forEach(p=>ccTixDef(C,p));const K=ccCost(C),open=S.day+1,first=C.start;if(open>=first)return;
  if(!spend(K.rent.total,`Concert venue rental: ${C.name} (${V.n})`))return toast(g2T('Not enough money for the concert venue — confirm it later in Concert.','เงินไม่พอจ่ายค่าเช่าสถานที่ ไปยืนยันภายหลังที่หน้าคอนเสิร์ต'),'err');
  ccSnap(C);C.status='conf';C.conf=S.day;C.sale={open,close:first-1};C.est={G:JSON.parse(JSON.stringify(K.G)),total:K.total,rent:K.rent.total,sched:K.sched,stream:ccStreamCost(C)};C.paid={venue:K.rent.total};
@@ -23632,7 +23635,7 @@ function geCcParts(e){const C=geCcOf(e);if(!C||['done','cancel','live'].includes
  Object.values(C.sets||{}).forEach(s=>(s.items||[]).forEach(it=>{if(it.k=='song')(it.pos||[]).forEach(z=>{if(z.m==null&&z.o!=null&&A.has(z.o)){z.m=z.o;z.why=''}})}));
  // still planning: the latest main songs of each sister group that takes part join the setlist
  if(C.status=='plan'){const set=C.sets[(C.pf[0]||{}).set]||Object.values(C.sets)[0];if(set){const gids=[...new Set(add.map(id=>gsGid(get(id))).filter(g=>g!=null&&g!=C.host))];
-  gids.forEach(gid=>{if(set.items.some(it=>it.gid==gid))return;geCcSongs(gid).slice(-3).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;set.items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})})});try{ccRenum(C)}catch(x){}}}
+  gids.forEach(gid=>{if(set.items.some(it=>it.gid==gid))return;geCcSongs(gid).slice(-3).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;set.items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})})});coFix(C,set.items);try{ccRenum(C)}catch(x){}}}
  try{ccSnap(C)}catch(x){}}
 function geCcPartsAll(){try{gsAllGE().forEach(({g,G})=>(G.list||[]).forEach(e=>{if(e&&e.cc&&e.st!='done')try{gsWith(g.id,()=>geCcParts(e))}catch(x){console.error(x)}}))}catch(x){}}
 {const f=geCcSync;geCcSync=function(e){try{geCcParts(e)}catch(x){console.error(x)}return f.apply(this,arguments)}}
@@ -28208,7 +28211,7 @@ function ghRepair(){let n=0;if(!S||!S.groups)return 0;(S.groups||[]).forEach(g=>
    m.grad={kind:'grad',reason:d.reason,ann:d.ann,target:d.target,early:d.early,fee:d.fee||0,songs:d.songs||[],singles:d.singles||[],obl:{ev:[],pj:[],ge:[]},hold:{since:S.day,o:{},L:[]}};delete m.dep;delete m.gradDay;delete m.career;
    try{if(m.ct&&m.ct.end<S.day+1)m.ct.end=S.day+90}catch(x){}hev(m,{t:'grad_hold',txt:'Returned until her election single is released and sold'});n++});
   // her empty positions: the songs of the single take her back (by election rank)
-  usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||!o.fm||!o.fm.sl)return;const empty=o.fm.sl.filter(z=>!z.m);if(!empty.length)return;const have=new Set(o.fm.sl.map(z=>z.m).filter(Boolean));const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m);
+  usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||!o.fm||!o.fm.sl||o.rel||o.relDay!=null)return;const empty=o.fm.sl.filter(z=>!z.m);if(!empty.length)return;const have=new Set(o.fm.sl.map(z=>z.m).filter(Boolean));const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m);
    back.filter(m=>!have.has(m.id)).forEach((m,k)=>{if(ord[k])ord[k].m=m.id});try{fmSync(o,!fmCheck(o).length)}catch(x){console.error(x)}});
   if(back.length)CTQ.push(`<div class="ctbd">🎓 ${esc(GH_T(`${back.map(m=>m.name).join(', ')} stay${back.length==1?'s':''} until “${p.title}” is released and its CDs are sold, then graduate${back.length==1?'s':''}.`,`${back.map(m=>m.name).join(', ')} จะอยู่ต่อจนปล่อย “${p.title}” และขายซีดีจบ แล้วจึงจบการศึกษา`))}</div>`)})}catch(e){console.error(e)}});try{if(n&&typeof leadFix=='function')leadFix(true)}catch(e){}return n}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{const n=ghRepair();if(n)console.log('graduation hold repair:',n)}catch(e){console.error(e)}return r}}
@@ -28231,7 +28234,7 @@ const ghGeSong=o=>!!(o&&(o.ge||o.geSub));
 function ghGePj(p){try{return!!(p&&(p.ge||p.geSub||usedSongs(p).some(i=>ghGeSong(S.songs[i]))))}catch(e){return false}}
 function ghFill(gid){let n=0;const run=()=>{const p=S.pj;if(!ghGePj(p)||!(p.status=='producing'||p.status=='draft'))return;const s0=usedSongs(p).map(i=>S.songs[i]).find(o=>o&&o.ge),eid=p.ge||(s0&&s0.ge&&s0.ge.eid);let e=null;try{e=typeof geGet=='function'&&eid?geGet(eid):null}catch(x){}
   if(!e&&eid)try{(S.groups||[]).some(g=>{const L=(gsCtx(g.id,'ge')||{}).list||[];e=L.find(z=>z.id==eid)||null;return!!e})}catch(x){}
-  const songs=usedSongs(p).map(i=>S.songs[i]).filter(o=>o&&o.fm&&o.fm.sl);const used=new Set(songs.flatMap(o=>o.fm.sl.map(z=>z.m).filter(Boolean)));
+  const songs=usedSongs(p).map(i=>S.songs[i]).filter(o=>o&&o.fm&&o.fm.sl&&!o.rel&&o.relDay==null);const used=new Set(songs.flatMap(o=>o.fm.sl.map(z=>z.m).filter(Boolean)));
   const ok=m=>m&&S.members.includes(m)&&m.status!='graduated'&&!(m.grad&&!m.grad.hold&&m.grad.kind=='dismiss');
   const ranked=((e&&e.final&&e.final.rows)||[]).filter(r=>r.rank).sort((a,b)=>a.rank-b.rank).map(r=>get(r.id)).filter(ok);
   songs.forEach(o=>{const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m||!ok(get(z.m)));if(!ord.length)return;const E=new Set(elig(o).map(m=>m.id));
@@ -29544,10 +29547,16 @@ function ccItemTo2(iid,to){const C=ccCur(),r=C&&ccItem(C,iid);if(!ccEdit(C)||!r)
 //  added before they joined, they were removed and added again, or an older version left the position empty. Members the player took
 //  out of that song (it.rm) stay out. Only empty positions are used: her own one, else an empty one in her original row.
 let CC_EDIT=0;
+//  The Center comes first; nobody else's original place and no Center place is given to another member. Stand-ins (z.f: put
+//  there by “fill empty positions” or a tour's automatic setlist) give the place back.
 function ccRefill(C){if(!C||!C.sets||CC_EDIT)return 0;const P=new Set((C.parts||[]).map(String));let n=0;
- Object.values(C.sets).forEach(s=>(s.items||[]).forEach(it=>{if(it.k!='song'||!Array.isArray(it.pos)||!it.pos.some(z=>z.m==null))return;const rm=new Set((it.rm||[]).map(String)),used=new Set(it.pos.filter(z=>z.m!=null).map(z=>String(z.m)));
-  (it.orig||[]).forEach(o=>{if(o.m==null)return;const k=String(o.m);if(!P.has(k)||used.has(k)||rm.has(k))return;const m=ccMem(o.m);if(!m||m.status=='graduated')return;
-   const z=it.pos.find(z=>z.m==null&&z.o!=null&&String(z.o)==k)||it.pos.find(z=>z.m==null&&(z.o==null||z.why=='graduated'||!P.has(String(z.o)))&&z.r==o.r);if(!z)return;
+ Object.values(C.sets).forEach(s=>(s.items||[]).forEach(it=>{if(it.k!='song'||!Array.isArray(it.pos)||!it.pos.some(z=>z.m==null||z.f))return;const rm=new Set((it.rm||[]).map(String)),used=new Set(it.pos.filter(z=>z.m!=null).map(z=>String(z.m)));
+  const O=it.orig||[],same=O.length==it.pos.length&&O.every((o,i)=>o.r==it.pos[i].r),free=z=>z.m==null||z.f;
+  O.map((o,i)=>[o,i]).sort((a,b)=>(b[0].c?1:0)-(a[0].c?1:0)).forEach(([o,i])=>{if(o.m==null)return;const k=String(o.m);if(!P.has(k)||rm.has(k))return;const at=it.pos.find(z=>z.m!=null&&String(z.m)==k);if(at&&!at.f)return;const m=ccMem(o.m);if(!m||m.status=='graduated')return;
+   const own=it.pos.find(z=>z.o!=null&&String(z.o)==k),nobody=z=>z.m==null&&(z.o==null||z.why=='graduated'||!P.has(String(z.o)));let z=null;
+   if(own){if(free(own))z=own}else if(same&&it.pos[i].o==null&&free(it.pos[i]))z=it.pos[i];
+   if(!z&&!at)z=it.pos.find(z=>nobody(z)&&z.r==o.r&&!!z.c==!!o.c)||(o.c?it.pos.find(z=>nobody(z)&&z.r==o.r):null);if(!z||z===at)return;
+   if(at){at.m=null;delete at.f}if(z.m!=null)used.delete(String(z.m));delete z.f;
    z.m=(C.parts||[]).find(x=>String(x)==k);if(z.m==null)z.m=o.m;z.o=z.o??o.m;z.why='';if(o.c&&!it.pos.some(q=>q!==z&&q.c))z.c=true;used.add(k);n++})}));return n}
 const ccMemOf=it=>new Set((it&&it.pos||[]).filter(z=>z.m!=null).map(z=>String(z.m)));
 // player edits of one song: members she takes out stay out (it.rm), members she puts in are no longer "taken out"
@@ -29560,6 +29569,59 @@ function ccTrackEdit(name,iidArg){const f=window[name];if(typeof f!='function')r
 {const f=ccPartSet;ccPartSet=function(){const r=f.apply(this,arguments);try{if(ccRefill(ccCur()))render()}catch(e){console.error(e)}return r}}
 if(typeof ccGradTog=='function'){const f=ccGradTog;ccGradTog=function(){const r=f.apply(this,arguments);try{if(ccRefill(ccCur()))render()}catch(e){console.error(e)}return r}}
 {const f=render;render=function(){try{if(S&&view=='concert'&&typeof ccCur=='function'){const C=ccCur();if(C&&C.status!='done'&&C.sets)ccRefill(C)}}catch(e){}return f.apply(this,arguments)}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Original positions of a song in concerts
+// -------------------------------------------------------------------------------------
+//  · coSongs(): released songs whose lineup lost members (older versions emptied the place of a member who changed team,
+//    graduated or went on leave) get them back from the members' own release history (song, release, position).
+//  · coItem(): positions + original lineup of a song for a concert; Stage songs use their Stage lineup everywhere
+//    (tours, election concerts, saved setlists), not only when added by hand.
+//  · coStageRec(): a Stage that has ended, or whose Center is no longer in it, uses the record of its first performance.
+//  · coConcerts(): concerts still to come take the repaired originals and put the members back in their places.
+//  · "Original positions for every song" button on the setlist page.
+// =====================================================================================
+const CO_T=(en,th)=>typeof UIP!='undefined'&&UIP.lang=='th'?th:en;
+const coReleases=()=>{const L=[];[...(S.singles||[]),...(S.albums||[]),...((S.srx&&S.srx.list)||[]).flatMap(z=>z?[z,z.rec]:[])].forEach(x=>{if(x)L.push(x.rid,x.id)});return new Set(L.filter(x=>x!=null).map(String))};
+// one group (inside its own context)
+function coSongs(){let n=0;const by={},R=coReleases(),ag=gsAg();[...(S.members||[]),...(S.alumni||[])].forEach(m=>(m&&m.hist||[]).forEach(h=>{if(h&&h.song!=null&&h.pos!=null&&h.rid!=null&&h.status!='removed')(by[h.song]=by[h.song]||[]).push([h,m.id])}));
+ Object.values(S.songs||{}).forEach(o=>{if(!o||!(o.rel||o.relDay!=null)||!o.fm||!Array.isArray(o.fm.sl)||!by[o.id])return;let H=by[o.id].filter(([h])=>R.has(String(h.rid))&&(h.title==o.title||h.gid==ag));if(!H.length)return;
+  const first=H.slice().sort((a,b)=>(a[0].day??0)-(b[0].day??0))[0][0].rid;H=H.filter(([h])=>h.rid==first);const known=new Set(H.map(x=>x[1]));let c=0;
+  H.forEach(([h,id])=>{if(o.fm.sl.some(z=>z.m==id))return;const z=o.fm.sl.find(z=>z.n==h.pos&&z.r==h.row);if(!z||(z.m!=null&&z.m!==0&&known.has(z.m)))return;z.m=id;c++});
+  if(c){n+=c;fmSync(o,o.fm.saved)}});return n}
+const coLost=o=>{const p=ccOrigPos(o);return!p.length};
+function coItem(C,gid,o){const it={gid,song:o.id,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c}))};try{if(coLost(o))ccThApply(C,it)}catch(e){console.error(e)}return it}
+// songs just put into a setlist by the game: Stage songs without positions take their Stage lineup
+function coFix(C,items){(items||[]).forEach(it=>{if(it.k!='song'||(it.pos||[]).some(z=>z.m!=null||z.o!=null)||(it.rm||[]).length||(it.orig||[]).some(z=>z.m!=null))return;try{const o=ccSong(it.gid,it.song);if(o)ccThApply(C,it,it.thsid||null)}catch(e){console.error(e)}})}
+// the first performance of a Stage song: {mem,cen,rows} — null while the Stage's own configuration is still valid
+function coStageRec(s,it0,song){try{const fp=typeof rcEnsure=='function'?rcEnsure(s.id):null,z=fp&&(fp.items||[]).find(q=>q.k=='song'&&q.song==song);if(!z||!z.mem||!z.mem.length)return null;
+ const cen=[z.center,z.c2].filter(x=>x!=null),rows=z.rows&&z.rows.reduce((a,b)=>a+b,0)==z.mem.length?z.rows.slice():null,R={mem:z.mem,cen,rows};if(!it0||s.status!='active')return R;
+ const M=thMem(s,it0),set=it0.center!=null?it0.center:s.cmode=='setlist'?s.center:null;
+ if(set!=null)return M.includes(set)?null:R; // the player's own Center choice, while she is in the Stage
+ return cen.length&&M.length>2&&thCen(s,it0)!=cen[0]?R:null}catch(e){console.error(e);return null}}
+// concerts that have not been held: originals from the repaired songs, then everybody back in her place
+function coConcerts(){const X=typeof ccS=='function'?ccS():null;let n=0;((X&&X.list)||[]).forEach(C=>{if(!C||!C.sets||['done','cancel','live'].includes(C.status))return;const P=new Set(C.parts||[]);
+ Object.values(C.sets).forEach(s=>(s.items||[]).forEach(it=>{if(it.k!='song'||!Array.isArray(it.pos))return;const o=ccSong(it.gid,it.song);if(!o)return;
+  if(!it.thsid){const F=ccOrigPos(o);if(!F.length){const had=(it.orig||[]).some(z=>z.m!=null);if(!had){if(it.pos.some(z=>z.m!=null)){const T=ccThPos(C,it.gid,null,it.song);if(T){it.orig=T.pos.map(z=>({m:z.o,r:z.r,c:z.c}));it.thsid=T.sid}}else coFix(C,[it])}}
+   else{const O=it.orig=it.orig||[];if(!O.length)it.orig=F.map(z=>({m:z.m,r:z.r,c:z.c}));else if(O.length==F.length)F.forEach((z,i)=>{const q=O[i];if(q.m==null&&z.m!=null&&q.r==z.r){q.m=z.m;q.c=z.c;const p=it.pos.length==F.length?it.pos[i]:null;if(p&&p.r==z.r&&p.o==null){p.o=z.m;if(p.m==null){p.c=z.c;p.why=P.has(z.m)?'':'not in this concert'}}}})}}
+  else if(!it.coF&&!(it.rm||[]).length&&(it.orig||[]).length==it.pos.length&&it.pos.every((z,i)=>z.m==null||z.m==it.orig[i].m)){const c0=it.orig.filter(z=>z.c).map(z=>z.m).join(),T=ccThPos(C,it.gid,it.thsid,it.song);if(T&&T.pos.filter(z=>z.c).map(z=>z.o).join()!=c0){it.pos=T.pos;it.orig=T.pos.map(z=>({m:z.o,r:z.r,c:z.c}));n++}}
+  // an older version could seat the Center in another place and leave the Center's place empty
+  if(!it.coF){it.coF=1;const O=it.orig||[];if(O.length==it.pos.length)O.forEach((o,i)=>{const z=it.pos[i];if(!o.c||o.m==null||!z||!z.c||z.m!=null||z.r!=o.r)return;const j=it.pos.findIndex(q=>q.m==o.m);if(j<0||it.pos[j].c)return;it.pos[j].m=null;if(it.pos[j].o==o.m)it.pos[j].o=O[j].m??null;z.m=o.m;z.o=o.m;z.why='';n++})}}));
+ n+=ccRefill(C)});return n}
+function coRepair(){let n=0;(S.groups||[]).forEach(g=>{try{n+=gsWith(g.id,coSongs)||0}catch(e){console.error(e)}});let c=0;try{c=coConcerts()}catch(e){console.error(e)}return[n,c]}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)coRepair()}catch(e){console.error(e)}return r}}
+// saved setlists: Stage songs keep the Stage lineup
+{const f=ccLibUse;ccLibUse=function(){const r=f.apply(this,arguments);try{const C=ccCur(),s=C&&C.sets[ui.ccs];if(s&&ccEdit(C)){s.items.forEach(it=>{if(it.k!='song')return;it.rm=[];if(it.thsid){it.orig=[];const o=ccSong(it.gid,it.song);if(o)ccThApply(C,it,it.thsid)}});coFix(C,s.items);render()}}catch(e){console.error(e)}return r}}
+// a member the player puts somewhere is not a stand-in any more
+{const f=ccPosSet;ccPosSet=function(iid,k){const r=f.apply(this,arguments);try{const C=ccCur(),q=C&&ccItem(C,iid),z=q&&q.it.pos[k];if(z)delete z.f}catch(e){}return r}}
+// ---- every song of the setlist back to its original positions ------------------------------------------------------------------
+function coAll(){const C=ccCur(),s=C&&C.sets[ui.ccs];if(!s)return;ask(CO_T('Put every song of this setlist back to its original positions and Center? Members you placed yourself are replaced. Members who are not in this concert leave their place empty.','คืนทุกเพลงในเซ็ตลิสต์นี้เป็นตำแหน่งและเซ็นเตอร์ต้นฉบับไหม? ตำแหน่งที่คุณจัดเองจะถูกแทนที่ ส่วนคนที่ไม่ได้ร่วมคอนเสิร์ตนี้จะเว้นตำแหน่งว่างไว้'),()=>{
+ const t=toast,d=render,p=CC_SETOK;let n=0;toast=()=>{};render=()=>{};CC_SETOK=1;try{s.items.filter(x=>x.k=='song').forEach(x=>{ccPosReset(x.id);n++})}finally{toast=t;render=d;CC_SETOK=p}
+ toast(CO_T(`${n} song(s) back to the original positions.`,`คืนตำแหน่งต้นฉบับแล้ว ${n} เพลง`));render()},CO_T('Original positions','ใช้ตำแหน่งต้นฉบับ'))}
+{const f=ccSetHtml;ccSetHtml=function(C){let h=f.apply(this,arguments);try{const s=C&&C.sets[ui.ccs],p=CC_SETOK;CC_SETOK=1;let ed;try{ed=ccEdit(C)}finally{CC_SETOK=p}
+ if(s&&ed&&!C.rh&&s.items.some(x=>x.k=='song')){const b=`<div class="row coall"><button class="b s" onclick="coAll()">↺ ${CO_T('Original positions for every song','ใช้ตำแหน่งต้นฉบับทุกเพลง')}</button></div>`;const i=h.search(/<(ol|ul)\b/);h=i<0?h+b:h.slice(0,i)+b+h.slice(i)}}catch(e){console.error(e)}return h}}
 
 </script>
 <script>
@@ -43695,7 +43757,7 @@ function dtoRoster(T,ids){T.parts=[...new Set(ids)].filter(id=>{const m=get(id);
 // a setlist from the group's own released songs; empty positions are filled so every member performs
 function dtoSetAuto(T){const all=ccSongsAll().filter(x=>x.gid==T.gid);if(!all.length)return toast(CV_T('This group has no released song yet.','วงนี้ยังไม่มีเพลงที่ปล่อยแล้ว'),'err'),false;const plan=dtoStops(T).filter(c=>c.status=='plan');if(!plan.length)return false;
  const L=all.map(x=>[ccSongPop(x.gid,x.o.id)+Math.random()*8,x]).sort((a,b)=>b[0]-a[0]).slice(0,16).map(z=>z[1]),hit=L.shift();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}L.push(hit);
- plan.forEach(C=>{const items=[];const seen=new Set();L.forEach((x,i)=>{const pos=ccCopyPos(C,x.o),orig=ccOrigPos(x.o).map(z=>({m:z.m,r:z.r,c:z.c})),used=new Set(pos.map(z=>z.m).filter(z=>z!=null)),q=C.parts.filter(id=>!used.has(id)).sort((a,b)=>(seen.has(a)?1:0)-(seen.has(b)?1:0));if(!pos.length)q.splice(0,Math.min(16,q.length)).forEach((m,k)=>pos.push({m,r:k>7?1:0,c:k==0,o:null,why:''}));pos.forEach(z=>{if(z.m==null&&q.length)z.m=q.shift()});pos.forEach(z=>z.m!=null&&seen.add(z.m));items.push({id:ccIid(),k:'song',gid:x.gid,song:x.o.id,title:x.o.title,pos,orig,cz:{mode:'orig'}});if(i==0||(i%5==4&&i<L.length-2))items.push({id:ccIid(),k:'mc',name:'MC '+(items.filter(z=>z.k=='mc').length+1),all:true,mem:[]})});
+ plan.forEach(C=>{const items=[];const seen=new Set();L.forEach((x,i)=>{const X0=coItem(C,x.gid,x.o),pos=X0.pos,orig=X0.orig,used=new Set(pos.map(z=>z.m).filter(z=>z!=null)),q=C.parts.filter(id=>!used.has(id)).sort((a,b)=>(seen.has(a)?1:0)-(seen.has(b)?1:0));if(!pos.length)q.splice(0,Math.min(16,q.length)).forEach((m,k)=>pos.push({m,r:k>7?1:0,c:k==0,o:null,why:''}));pos.forEach(z=>{if(z.m==null&&q.length){z.m=q.shift();z.f=1}});pos.forEach(z=>z.m!=null&&seen.add(z.m));items.push({id:ccIid(),k:'song',gid:x.gid,song:x.o.id,title:x.o.title,pos,orig,...(X0.thsid?{thsid:X0.thsid}:{}),cz:{mode:'orig'}});if(i==0||(i%5==4&&i<L.length-2))items.push({id:ccIid(),k:'mc',name:'MC '+(items.filter(z=>z.k=='mc').length+1),all:true,mem:[]})});
   const id='s1_'+Date.now().toString(36).slice(-4);C.sets={[id]:{id,name:CV_T('Tour setlist','เซ็ตลิสต์ทัวร์'),items}};C.pf.forEach(p=>p.set=id)});return true}
 function dtoSetCopy(T,C){dtoStops(T).forEach(c=>{if(c===C||c.status!='plan')return;const old=c.pf.map(p=>p.set);c.sets=JSON.parse(JSON.stringify(C.sets));const k=Object.keys(c.sets)[0];c.pf.forEach((p,i)=>p.set=c.sets[old[i]]?old[i]:c.sets[(C.pf[i]||C.pf[0]).set]?(C.pf[i]||C.pf[0]).set:k)})}
 // run an existing action that normally asks first (the tour asked once for everything)

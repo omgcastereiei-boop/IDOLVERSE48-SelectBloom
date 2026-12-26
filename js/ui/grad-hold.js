@@ -33,7 +33,7 @@ function ghRepair(){let n=0;if(!S||!S.groups)return 0;(S.groups||[]).forEach(g=>
    m.grad={kind:'grad',reason:d.reason,ann:d.ann,target:d.target,early:d.early,fee:d.fee||0,songs:d.songs||[],singles:d.singles||[],obl:{ev:[],pj:[],ge:[]},hold:{since:S.day,o:{},L:[]}};delete m.dep;delete m.gradDay;delete m.career;
    try{if(m.ct&&m.ct.end<S.day+1)m.ct.end=S.day+90}catch(x){}hev(m,{t:'grad_hold',txt:'Returned until her election single is released and sold'});n++});
   // her empty positions: the songs of the single take her back (by election rank)
-  usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||!o.fm||!o.fm.sl)return;const empty=o.fm.sl.filter(z=>!z.m);if(!empty.length)return;const have=new Set(o.fm.sl.map(z=>z.m).filter(Boolean));const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m);
+  usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||!o.fm||!o.fm.sl||o.rel||o.relDay!=null)return;const empty=o.fm.sl.filter(z=>!z.m);if(!empty.length)return;const have=new Set(o.fm.sl.map(z=>z.m).filter(Boolean));const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m);
    back.filter(m=>!have.has(m.id)).forEach((m,k)=>{if(ord[k])ord[k].m=m.id});try{fmSync(o,!fmCheck(o).length)}catch(x){console.error(x)}});
   if(back.length)CTQ.push(`<div class="ctbd">🎓 ${esc(GH_T(`${back.map(m=>m.name).join(', ')} stay${back.length==1?'s':''} until “${p.title}” is released and its CDs are sold, then graduate${back.length==1?'s':''}.`,`${back.map(m=>m.name).join(', ')} จะอยู่ต่อจนปล่อย “${p.title}” และขายซีดีจบ แล้วจึงจบการศึกษา`))}</div>`)})}catch(e){console.error(e)}});try{if(n&&typeof leadFix=='function')leadFix(true)}catch(e){}return n}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{const n=ghRepair();if(n)console.log('graduation hold repair:',n)}catch(e){console.error(e)}return r}}
@@ -56,7 +56,7 @@ const ghGeSong=o=>!!(o&&(o.ge||o.geSub));
 function ghGePj(p){try{return!!(p&&(p.ge||p.geSub||usedSongs(p).some(i=>ghGeSong(S.songs[i]))))}catch(e){return false}}
 function ghFill(gid){let n=0;const run=()=>{const p=S.pj;if(!ghGePj(p)||!(p.status=='producing'||p.status=='draft'))return;const s0=usedSongs(p).map(i=>S.songs[i]).find(o=>o&&o.ge),eid=p.ge||(s0&&s0.ge&&s0.ge.eid);let e=null;try{e=typeof geGet=='function'&&eid?geGet(eid):null}catch(x){}
   if(!e&&eid)try{(S.groups||[]).some(g=>{const L=(gsCtx(g.id,'ge')||{}).list||[];e=L.find(z=>z.id==eid)||null;return!!e})}catch(x){}
-  const songs=usedSongs(p).map(i=>S.songs[i]).filter(o=>o&&o.fm&&o.fm.sl);const used=new Set(songs.flatMap(o=>o.fm.sl.map(z=>z.m).filter(Boolean)));
+  const songs=usedSongs(p).map(i=>S.songs[i]).filter(o=>o&&o.fm&&o.fm.sl&&!o.rel&&o.relDay==null);const used=new Set(songs.flatMap(o=>o.fm.sl.map(z=>z.m).filter(Boolean)));
   const ok=m=>m&&S.members.includes(m)&&m.status!='graduated'&&!(m.grad&&!m.grad.hold&&m.grad.kind=='dismiss');
   const ranked=((e&&e.final&&e.final.rows)||[]).filter(r=>r.rank).sort((a,b)=>a.rank-b.rank).map(r=>get(r.id)).filter(ok);
   songs.forEach(o=>{const ord=slotOrder(o.fm).map(k=>o.fm.sl[k]).filter(z=>!z.m||!ok(get(z.m)));if(!ord.length)return;const E=new Set(elig(o).map(m=>m.id));

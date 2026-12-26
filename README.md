@@ -1608,3 +1608,7 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 
 - **Save to library** (`js/ui/cz-keep.js`): a button of its own beside Save in every costume editor. It asks for a name and keeps an independent copy (`keep:1` in `S.czLib.ds`), written to the device at once. Automatic clean-up and renaming never touch these designs; only Delete in the library does. They form the first group of every library list.
 - **Gradients** (`js/art/cz-grad.js`, `js/ui/cz-grad-ui.js`): 2–8 colours, 16 ready-made ones, direction, soft or clear bands. Data on the piece: `pat:'gradient'`, `c1`, `pc`, `gc:[…]`, `pr` (angle), `ga`, `gh`. Two-colour gradients from older saves look the same as before.
+
+## Original positions of a song in concerts
+
+`js/ui/cc-orig.js`. A released song keeps its performers: changing team, graduating or going on leave no longer empties a position. Songs already damaged are repaired on load from the members' release history, and concerts still to come take the repaired positions. Original members get their own place back (the Center first); stand-ins (`z.f`) step aside, choices the player made stay. Stage songs use their Stage lineup in tours, election concerts and saved setlists too. “Original positions for every song” resets a whole setlist.

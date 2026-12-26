@@ -80,6 +80,7 @@ function geCcAutoConfirm(e){const C=geCcOf(e);if(!C||C.status!='plan')return;con
  let set=C.sets[(C.pf[0]||{}).set];if(!set){const sid=Object.keys(C.sets)[0];if(sid){C.pf[0].set=sid;set=C.sets[sid]}}
  if(!set){const sid='s1_'+Date.now().toString(36).slice(-4);C.sets[sid]=set={id:sid,name:g2T('Election Concert setlist','เซ็ตลิสต์คอนเสิร์ตเลือกตั้ง'),items:[]};C.pf[0].set=sid}
  if(!set.items.some(i=>i.k=='song'))geCcSongs(C.host).forEach(sg=>{const o=ccSong(C.host,sg);if(o)set.items.push({id:ccIid(),k:'song',gid:C.host,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})});
+ coFix(C,set.items);
  C.pf.forEach(p=>ccTixDef(C,p));const K=ccCost(C),open=S.day+1,first=C.start;if(open>=first)return;
  if(!spend(K.rent.total,`Concert venue rental: ${C.name} (${V.n})`))return toast(g2T('Not enough money for the concert venue — confirm it later in Concert.','เงินไม่พอจ่ายค่าเช่าสถานที่ ไปยืนยันภายหลังที่หน้าคอนเสิร์ต'),'err');
  ccSnap(C);C.status='conf';C.conf=S.day;C.sale={open,close:first-1};C.est={G:JSON.parse(JSON.stringify(K.G)),total:K.total,rent:K.rent.total,sched:K.sched,stream:ccStreamCost(C)};C.paid={venue:K.rent.total};
@@ -137,7 +138,7 @@ function geCcParts(e){const C=geCcOf(e);if(!C||['done','cancel','live'].includes
  Object.values(C.sets||{}).forEach(s=>(s.items||[]).forEach(it=>{if(it.k=='song')(it.pos||[]).forEach(z=>{if(z.m==null&&z.o!=null&&A.has(z.o)){z.m=z.o;z.why=''}})}));
  // still planning: the latest main songs of each sister group that takes part join the setlist
  if(C.status=='plan'){const set=C.sets[(C.pf[0]||{}).set]||Object.values(C.sets)[0];if(set){const gids=[...new Set(add.map(id=>gsGid(get(id))).filter(g=>g!=null&&g!=C.host))];
-  gids.forEach(gid=>{if(set.items.some(it=>it.gid==gid))return;geCcSongs(gid).slice(-3).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;set.items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})})});try{ccRenum(C)}catch(x){}}}
+  gids.forEach(gid=>{if(set.items.some(it=>it.gid==gid))return;geCcSongs(gid).slice(-3).forEach(sg=>{const o=ccSong(gid,sg);if(!o)return;set.items.push({id:ccIid(),k:'song',gid,song:sg,title:o.title,pos:ccCopyPos(C,o),orig:ccOrigPos(o).map(z=>({m:z.m,r:z.r,c:z.c})),cz:{mode:'orig'}})})});coFix(C,set.items);try{ccRenum(C)}catch(x){}}}
  try{ccSnap(C)}catch(x){}}
 function geCcPartsAll(){try{gsAllGE().forEach(({g,G})=>(G.list||[]).forEach(e=>{if(e&&e.cc&&e.st!='done')try{gsWith(g.id,()=>geCcParts(e))}catch(x){console.error(x)}}))}catch(x){}}
 {const f=geCcSync;geCcSync=function(e){try{geCcParts(e)}catch(x){console.error(x)}return f.apply(this,arguments)}}

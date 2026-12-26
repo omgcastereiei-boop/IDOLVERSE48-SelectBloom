@@ -264,7 +264,8 @@ const TL=()=>(S.set&&S.set.tr)||'Trainee',TLm=m=>m&&m.reg&&(m.status||'active')=
 const tint=(h,k)=>{if(!/^#[0-9a-f]{6}$/i.test(h||''))return'#eee';const n=parseInt(h.slice(1),16);return'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*k))+')'};
 function apEff(m){const a=ap(m);if(m._x)return a;const c=m.cosOv!=null?(m.cosOv>=0?m.cosOv:null):teamCos(m);if(c==null||!COS[c])return a;return{...a,of:COS[c][1],oh:COS[c][2]}}
 function fmMigrate(o){o.rep=o.rep||{};o.tm=o.tm||null;if(o.tm=='Trainees')o.tm=null;const ids=[...new Set((o.slots||[]).filter(x=>x&&get(x)))];
- if(o.fm&&o.fm.sl){const seen=new Set();let lost=0;o.fm.sl.forEach(x=>{if(x.m&&(!get(x.m)||seen.has(x.m)||(o.tm&&!tmOk(get(x.m),o.tm)))){x.m=null;lost++}if(x.m)seen.add(x.m)});o.fm.size=o.fm.sl.length;fmSync(o,o.fm.saved&&!lost&&!fmCheck(o).length)}
+ if(o.fm&&o.fm.sl){const seen=new Set();let lost=0;const out=!!o.rel||o.relDay!=null; // a released song keeps its performers: leaving a team or graduating does not rewrite it
+ o.fm.sl.forEach(x=>{if(x.m&&(!out&&!get(x.m)||seen.has(x.m)||(!out&&o.tm&&!tmOk(get(x.m),o.tm)))){x.m=null;lost++}if(x.m)seen.add(x.m)});o.fm.size=o.fm.sl.length;fmSync(o,o.fm.saved&&!lost&&!fmCheck(o).length)}
  else{const old=o.center&&ids.includes(o.center)?o.center:null,size=Math.max(1,Math.min(CFG.maxSen,ids.length||8));o.fm={size,nc:1,sl:genForm(size,1),saved:false};const ord=slotOrder(o.fm);(old?[old,...ids.filter(i=>i!=old)]:ids).forEach((id,k)=>{o.fm.sl[ord[k]].m=id});fmSync(o,!!old&&ids.length>0)}
  if(!o.fm.v&&!o.rel&&o.fm.nc>=1&&o.fm.nc<=o.fm.size){const ex=genForm(o.fm.size,o.fm.nc);if(rowCounts(ex)!=rowCounts(o.fm.sl)){const ids2=orderedIds(o.fm),sv0=o.fm.saved;o.fm.sl=ex;const ord=slotOrder(o.fm);ids2.forEach((id,k)=>{o.fm.sl[ord[k]].m=id});fmSync(o,sv0)}}
  if(o.rel)o.rep.rel=1}
