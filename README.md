@@ -1565,8 +1565,6 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - Special Single Voting drafts and new Combined / Limited Special Stages allow Trainees by default (the switch stays). In an All-Team Stage Trainees can be put in the lineup; a Stage without a chosen lineup keeps the team members until "Whole team" or a Trainee is picked (`s.luTr`).
 - Still tied to a team: team Stage rosters (Trainees substitute), Captain positions and Concurrent Positions.
 
-## Donation card
-- `js/ui/donate.js`: last card of Management & Settings with the developer's PromptPay QR (embedded PNG), a save button and a thank-you line. No effect on the game or the save.
 
 ## Poses and expressions
 80 poses (standing, gentle, side and dance, sitting and kneeling, lying down) and 52 facial expressions were added to the 16 poses and 12 expressions (`js/art/poses-x.js`, pickers in `js/ui/pose-ui.js`). They are used in the Cover Studio and the Costume Studio, for every member (female and male), hairstyle and costume. Existing ids are unchanged, so old covers look the same. A pose brings the face that suits it until the player chooses one. Expressions with hands (chin, cheek, “shh”, praying …) show the hands with the two plain standing poses. True profiles and back views are drawn as three-quarter turns, because hair and costumes only have a front view.
@@ -1584,3 +1582,7 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/art/cz-head7.js`, `js/ui/cz-head7-ui.js` — 76 recolourable headpieces in three Costume Studio groups (girls 24, boys 24 + 28). Pieces with `full` count as hats: only one is worn at a time.
 - `js/art/male-muscle.js` — 20 muscle types added to `ap.bt` (5–24; 0–4 are unchanged). Picker: Character Creator → Body & muscles (male base).
 - `js/art/male-bare.js` — hairstyles Bald head / Buzz cut, top `mmnone` (no shirt). `mmnone` and `mmopen` show skin only on the male base at age 18+; everyone else wears a tank top.
+
+## Editing the past
+- `js/ui/cover-retro.js`: cover editing mode in the Discography. Opens the Cover Studio on a released single, album or special release; `x.cov0` keeps the original cover.
+- `js/ui/hist-edit.js`: history editing mode in the member profile (Discography & Achievements) and Former Members. Edits live on the records (`px`) or in `m.hxo` and only change what the profile shows.
