@@ -11,7 +11,7 @@ const matTxt=(v,n)=>String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim()
 const matD=(d,th)=>dayDate(d).toLocaleDateString((th??CV_T(0,1))?'th-TH-u-ca-gregory':'en-GB',{day:'numeric',month:'short',year:'numeric'});
 const matH=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 function matS(){if(!S)return null;let X=S.mat;if(!X||typeof X!='object'||Array.isArray(X))X=S.mat={v:1,seq:0,list:[],inv:[]};if(!Array.isArray(X.list))X.list=[];if(!Array.isArray(X.inv))X.inv=[];return X}
-const matGet=id=>{const X=matS();return X?X.list.find(T=>T.id==id)||null:null};
+let matGet=id=>{const X=matS();return X?X.list.find(T=>T.id==id)||null:null};
 const matOf=C=>C&&C.mat?matGet(C.mat):null;
 const matLive=T=>['conf','sale','live'].includes(T.st);
 const matProj=T=>'matsuri:'+T.name;
@@ -38,7 +38,7 @@ function matVenueErr(T,start,days){const h=matHall(T);if(!h)return CV_T('Choose 
 const MAT_SZ={s:[1,1,'3 × 3 m'],m:[2,1,'6 × 3 m'],l:[2,2,'6 × 6 m'],xl:[3,2,'9 × 6 m']};
 function matFloor(T){const h=matHall(T);if(!h)return null;const cells=Math.floor(h.m2/9),W=Math.max(5,Math.round(Math.sqrt(h.m2*1.5)/3)),H=Math.max(4,Math.floor(cells/W)),zt=Math.max(1,Math.round(H*.08)),mw=W>=26?2:W>=8?1:0,mid=Math.floor((W-mw)/2),F={W,H,zt,mid:[mid,mw],m2:h.m2,st:null};
  if(T.con){const g=MAT_STG[T.con.stage]||MAT_STG.s,need=Math.ceil((g[2]+T.con.aud*.9)/9),rows=H-zt-2,w=Math.max(2,Math.ceil(need/Math.max(1,rows)));F.st={x:W-w,w,y:zt,h:rows,m2:g[2]+Math.round(T.con.aud*.9)}}return F}
-const matBox=(b,x,y)=>{const z=MAT_SZ[b.size]||MAT_SZ.s;return{x:x??b.x,y:y??b.y,w:z[0],h:z[1]}};
+const matBox=(b,x,y)=>{const z=MAT_SZ[b.size]||MAT_SZ.s;return{x:x??b.x,y:y??b.y,w:z[b.rot?1:0],h:z[b.rot?0:1]}};
 function matFitErr(T,b,x,y,F){F=F||matFloor(T);if(!F)return CV_T('Choose a hall first.','เลือกฮอลล์ก่อน');const r=matBox(b,x,y);if(r.x<0||r.x+r.w>F.W||r.y<F.zt||r.y+r.h>F.H-2)return CV_T('That spot is outside the booth area.','ตำแหน่งนี้อยู่นอกพื้นที่วางบูธ');
  if(F.mid[1]&&r.x<F.mid[0]+F.mid[1]&&r.x+r.w>F.mid[0])return CV_T('The main aisle to the emergency exits must stay clear.','ต้องเว้นทางเดินหลักไปทางหนีไฟ');if(F.st&&r.x+r.w>F.st.x-1)return CV_T('That spot belongs to the Mini Concert area.','ตำแหน่งนี้เป็นพื้นที่มินิคอนเสิร์ต');
  for(const o of T.booths){if(o===b||o.id==b.id||o.x==null)continue;const q=matBox(o);if(r.x<q.x+q.w&&r.x+r.w>q.x&&!(r.y+r.h+1<=q.y||q.y+q.h+1<=r.y))return CV_T(`Keep a 3 m walkway from “${o.name}”.`,`ต้องเว้นทางเดิน 3 เมตรจาก “${o.name}”`)}return''}
