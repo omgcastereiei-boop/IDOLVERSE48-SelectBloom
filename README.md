@@ -1666,3 +1666,13 @@ Data on a cover: layers carry `gz` (`bg` `lay` `cell` `mem` `over` `dec` `tx` `l
 - News: `rmStory` turns events into stories of the existing news system. The main person runs through `n.nf` (news-fame.js); partner, betrayed and third person get their own impact (`n.rm.ps`). `n.rm.done` and `e.main` keep an answer from being applied twice. Elections read the same fan cohorts.
 - Head-shaving proposal: only sometimes after a cheating scandal or an exposed lie, only for members aged 20+; the member may refuse. An accepted one changes the hairstyle for 120 days.
 
+
+## Dance Formation Editor
+
+Music → Dance Formation (also a button in the Senbatsu page, the song details, the Song Library and the Stage formation tab). `js/ui/dance-form.js`.
+
+- One set of coordinates per song (`song.df`, centimetres; origin = centre line × front edge) drives the Top View and the Front View. Lineup, Center and popularity shares still come from the Dance Positions (`fm.sl`, `lib.form`, Stage formation), which are never changed by the editor.
+- A song without `df` is converted from its Dance Positions when it is opened and written only when saved. An unreadable `df` is kept as `dfOld`.
+- Lineup changes: a replacement takes the place of the member who left, other new members get a free place, nobody else moves; positions of members who left are kept in `df.out`.
+- Row / free mode, whole-row move, pair and uniform distances, lock, mirror, center, equal spacing, undo / redo, hints, stage size; leaving with unsaved changes asks first.
+- Costumes come from `czFor` / the Stage costume, otherwise `prOutfit`. Release-day concert and music program pictures use the saved formation when it covers everybody in the picture.
