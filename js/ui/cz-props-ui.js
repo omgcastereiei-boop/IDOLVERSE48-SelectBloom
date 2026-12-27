@@ -32,11 +32,11 @@ CZZ_IC['Props']='guitar';
 {const f=czStageSvg;czStageSvg=function(){const E=ui.czE;if(!E||!E.p||!E.p.prop||!ztxOpen())return f.apply(this,arguments);const old=E.p;E.p={...old};delete E.p.prop;try{return f.apply(this,arguments)}finally{E.p=old}}}
 // ---- pose lock ----------------------------------------------------------------------------------------------------------------------
 const ppLockMsg=k=>PP_T(`Pose locked: ${ppNm(k)} is worn. Take the instrument off to change the pose.`,`ล็อกท่าไว้: ใส่${ppNm(k)}อยู่ ถอดเครื่องดนตรีก่อนจึงจะเปลี่ยนท่าได้`);
-{const f=czGridHtml;czGridHtml=function(E){const h=f.apply(this,arguments),k=E&&E.p&&ppInst(E.p);if(!k)return h;
+{const f=czGridHtml;czGridHtml=function(E){const h=f.apply(this,arguments),k=E&&E.p&&ppLock(E.p);if(!k)return h;
  return h.replace(/<label class="st">Pose <select onchange="ui\.czE\.pose=\+this\.value;render\(\)">[\s\S]*?<\/select><\/label>/,`<label class="st pplk">Pose <select disabled data-notr title="${esc(ppLockMsg(k))}"><option>🔒 ${esc(PP_T('Playing: ','กำลังเล่น')+ppNm(k))}</option></select></label>`)}}
-{const f=setPose;setPose=function(i){const l=SEL(),m=l&&get(l.mid),k=l&&l.t=='m'&&ppInst(ppCd(m,l));if(k)return toast(ppLockMsg(k),'err');return f.apply(this,arguments)}}
+{const f=setPose;setPose=function(i){const l=SEL(),m=l&&get(l.mid),k=l&&l.t=='m'&&ppLock(ppCd(m,l));if(k)return toast(ppLockMsg(k),'err');return f.apply(this,arguments)}}
 {const f=cvProps;cvProps=function(){let h=f.apply(this,arguments);try{const l=SEL();if(!l||l.t!='m')return h;const cd=ppCd(get(l.mid),l),k=ppInst(cd),mk=ppMic(cd);if(!k&&!mk)return h;
- if(k)h=h.replace(/<div class="th cvposes">[\s\S]*?<\/div>/,`<p class="st pplock" data-notr>🔒 ${esc(ppLockMsg(k))}</p>`);
+ if(k&&!ppFree(cd))h=h.replace(/<div class="th cvposes">[\s\S]*?<\/div>/,`<p class="st pplock" data-notr>🔒 ${esc(ppLockMsg(k))}</p>`);
  h=h.replace(/<label class="st">Prop <select[\s\S]*?<\/select><\/label>/,k?'':`<label class="st">Prop <select onchange="chg('prop',+this.value)">${[[0,'None'],[2,'Light stick']].map(([i,n])=>`<option value="${i}" ${l.prop==i?'selected':''}>${n}</option>`).join('')}</select></label>`)}catch(e){console.error(e)}return h}}
 // ---- ready-made looks from the stage photos ---------------------------------------------------------------------------------------
 const PP_LOOKS=(()=>{const N={t:'none'},W='#ffffff',PK='#f9dfe2',NVY='#1c2036',CR='#a11a26',DK='#8f1b26',L=[];
