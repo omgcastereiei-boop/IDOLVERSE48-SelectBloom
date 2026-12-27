@@ -1690,3 +1690,8 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 
 - "Edit profile" in a member's profile and in Former Members: names, gender, birthday / year / age (kept in agreement), nationality, second nationality, heritage, generation, join date, rarity, traits, specialty, skills, concept affinity, condition, Buzz.
 - Age limits of other systems hold (`peErr`): not under 18 with a private-life record or an 18+ role. Fans, team, status and contract keep their own systems.
+
+## H2 outfits, part 2 (`js/art/cz-h2c.js`, `js/ui/cz-h2c-ui.js`)
+
+- Eight more looks in the preset group "H2" (35 in all): navy uniform with pink piping, bell leg covers and a heart bag (beret / bow clips); four different ivory lace dresses; fur jacket, crop top and layered denim mini (black / red).
+- Every part is a normal costume piece (recolourable, usable alone). New headpieces are on the page "H2 headpieces".
