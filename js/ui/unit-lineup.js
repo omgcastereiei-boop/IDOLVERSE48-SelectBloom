@@ -49,3 +49,18 @@ function uRows(R,msg){const o=S.songs[ui.es];applyReshape(o,R,o.fm.nc,msg)}
  h=h.replace(/<button class="b s"[^>]*onclick="fmClear\(\)">[^<]*<\/button>/,'').replace(/<label>Members <select[\s\S]*?<\/select><\/label>/,`<span class="tag">${UT(`All ${o.fm.size} members of the unit`,`เมมเบอร์ทั้งยูนิต ${o.fm.size} คน`)}</span>`).replace(/<button class="b s"[^>]*onclick="fmRemove\([^"]*">[^<]*<\/button>/,'')
   .replace(/<div class="c"><h3>Senbatsu tools<\/h3>[\s\S]*?<\/button><\/div><\/div>/,'').replace('Pick members, choose the Center, arrange Front / Middle / Back rows, then save and return.',UT('Every member of the unit sings the main song. Arrange positions, rows and Center.','เพลงหลักร้องโดยเมมเบอร์ทุกคนในยูนิต จัดตำแหน่ง แถว และเซ็นเตอร์ได้')).replace('⚡ Auto-select',UT('⚡ Arrange by popularity','⚡ จัดตามความนิยม'))}catch(e){console.error(e)}return h}}
 {const f=plSenBox;plSenBox=function(p,o){let h=f.apply(this,arguments);try{if(uFixed(o))h=h.replace(/<button class="b s"[^>]*onclick="openCp\([^"]*"[^>]*>[^<]*<\/button>/g,'').replace('👥 Select Senbatsu',UT('👥 Positions & Center','👥 จัดตำแหน่งและเซ็นเตอร์')).replace('<div class="plsenb">',`<div class="plsenb"><div class="st">${UT('Main song: every member of the unit.','เพลงหลัก: เมมเบอร์ทุกคนในยูนิต')}</div>`)}catch(e){console.error(e)}return h}}
+// ---- no Senbatsu records for a unit / solo artist: no "First Time / Continuing / Returned" labels anywhere ------------------------
+const uSongG=o=>{if(!o)return null;const g=o.gid!=null?uOf(o.gid):null;if(g)return g;const c=uCur();return c&&S.songs[o.id]===o?c:null};
+{const f=senStatus;senStatus=function(){return uCur()?null:f.apply(this,arguments)}}
+['slListHtml','slCardsHtml'].forEach(n=>{const f=window[n];if(typeof f!='function')return;window[n]=function(o,opt){return f.call(this,o,uSongG(o)?{...(opt||{}),main:0,first:null}:opt)}});
+{const f=plRelRecord;plRelRecord=function(){if(uCur())return;return f.apply(this,arguments)}}
+// a member's profile always shows the Title Track record of her own group, also while a unit is being produced
+{const f=plSenRec;plSenRec=function(m){const c=uCur();if(!c)return f.apply(this,arguments);const g=grp(gsGid(m))||gsMain();return gsWith(uIs(g)?gsMain().id:g.id,()=>f.call(this,m))}}
+// songs of a unit belong to the unit in the member's history, not to her group's Senbatsu
+function uTagHist(){const U=(S.groups||[]).filter(uIs);if(!U.length)return;const by=new Map();U.forEach(g=>Object.keys(gsCtx(g.id,'songs')||{}).forEach(id=>by.set(id,g)));if(!by.size)return;
+ [...S.members,...(S.alumni||[])].forEach(m=>(m.hist||[]).forEach(h=>{const g=by.get(String(h.song));if(g&&h.gid!=g.id){h.gid=g.id;h.gname=g.name}}))}
+['doRelease','migrate'].forEach(n=>{const f=window[n];window[n]=function(){const r=f.apply(this,arguments);try{if(S)uTagHist()}catch(e){console.error(e)}return r}});
+{const f=pfSenHtml;pfSenHtml=function(m){const H=(m&&m.hist)||[],un=H.filter(h=>uOf(h.gid));if(!un.length)return f.apply(this,arguments);
+ const a=f.call(this,{...m,hist:H.filter(h=>!un.includes(h))});let b=f.call(this,{...m,hist:un});b=b.replace('<h3>Senbatsu</h3>',`<h3>${UT('Units & Solo','ยูนิตและโซโล่')}</h3>`).replace(/(<div class="shist pfsen"><h4><span>[^<]*<\/span>) <span>Senbatsu<\/span>/g,'$1');return a+b}}
+// a Center position in a unit is not a Center of the group's single
+if(typeof sr2CenBefore=='function'){const f=sr2CenBefore;sr2CenBefore=function(m,r){return f.call(this,{...m,hist:(m.hist||[]).filter(h=>!uOf(h.gid))},r)}}
