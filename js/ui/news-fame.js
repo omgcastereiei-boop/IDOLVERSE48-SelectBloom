@@ -63,7 +63,7 @@ function nfRise(m,x,cas){const d=nfD();if(!(x>0))return d;nfSync();const gid=fdG
 function nfStart(n,first){const m=n.mid!=null?get(n.mid):null,P=NF_K[n.k];if(!m||!P||n.nf||!S.fb||!S.fb.segs)return;const heat=pdyH()[m.id]||0,c=nzCtx(m),big=1+(c.top?.5:0)+Math.min(.5,heat/120);
  const R=nzW(NF_R.map((r,i)=>[i,r[1]*(i>=2?big:1)])),f={r:R,x:P[0]*NF_R[R][0]*nzRnd(.8,1.25)*(P[0]<0?1+.1*Math.min(4,c.neg||0):1),w:0,b:nfSnap(m),d:nfD()};n.nf=f;
  if(first&&P[1]){f.w=1;nfAdd(f.d,f.x<0?nfHit(m,Math.min(.3,-f.x*.3),nfLove(n),n.sev):nfRise(m,Math.min(.6,f.x*.3)))}f.a=nfSnap(m)}
-const nfLove=n=>/^(sc_date|sc_rumor|int_love)$/.test(n.k);
+const nfLove=n=>/^(sc_date|sc_rumor|int_love|rm_\w+)$/.test(n.k);
 {const f=nzMake;nzMake=function(T,c){const n=f.apply(this,arguments);try{if(n&&n.mid!=null){nfGender(n);nfStart(n,1)}}catch(e){console.error('news fame',e)}return n}}
 // male members: the story texts are written for "she"
 function nfGender(n){const m=get(n.mid);if(!m||mGd(m)!='m')return;const en=s=>s.replace(/mystery man/g,'mystery woman').replace(/a young man/g,'a young woman').replace(/\bhe is a family friend/g,'they are family friends').replace(/\bShe\b/g,'He').replace(/\bshe\b/g,'he').replace(/\bherself\b/g,'himself').replace(/\b(for|to|at|with|on|about|of|let|give|push|protect|suspend|support|asked|made|sent|back|behind|help|put|keep|made) her(?=[ ,.;!?—]*(?:$|[,.;!?—]|a |an |the |in |on |and |as |for |to |while |more |publicly|through ))/gi,'$1 him').replace(/\bHer\b/g,'His').replace(/\bher\b/g,'his'),

@@ -1646,3 +1646,12 @@ Data on a cover: layers carry `gz` (`bg` `lay` `cell` `mem` `over` `dec` `tx` `l
 - Every story about a member has an impact of its own (`NF_K`) times how far it travels (`NF_R`: among fans → biggest story of the year). 30% reaches her fans when it breaks; the response (`NF_NEG` / `NF_POS`) sizes the main wave and can backfire; weekly waves may follow (`S.nz.af`).
 - All changes are written to the real cohorts (`S.fb.segs`): fans leave (`fxFormer`), change their Kami Oshi or cool down one fan type; good news brings mostly Casual fans who become Regular over the following weeks. Elections read the same cohorts, so no election code was changed.
 - After a scandal a part of the lost fans can be won back (`S.nz.mem[id].rec`), only while she is active. Each story stores its waves (`n.nf.w`, `n.nf.main`, `af.next`), so nothing is applied twice. `S.nz.mem[id].log` feeds the member profile.
+
+## Romance & private life (`js/ui/romance.js`, `romance-news.js`, `romance-ui.js`)
+
+- Autonomous, once a week: crush → getting closer → dating (secret / public) → conflict → breakup → possible reconciliation. Chances come from personality, shared interests, bonds (`rel.js`), time together, mood and earlier relationships. The Producer never pairs members.
+- Everybody involved is 18 or older. Both under 20: at most 2 years apart; 20 or older only with 20 or older (`rmOk`, asked at every start). Under-18 members never take part.
+- Records: `S.rom.p["a-b"]` (couples with all earlier periods), `S.rom.x` (people outside the company, permanent characters with negative ids), `S.rom.ch` (cheating), `S.rom.rl` (unverified rumours; false ones never touch a couple record). Former idols keep their relationships and history but do not start new ones.
+- News: `rmStory` turns events into stories of the existing news system. The main person runs through `n.nf` (news-fame.js); partner, betrayed and third person get their own impact (`n.rm.ps`). `n.rm.done` and `e.main` keep an answer from being applied twice. Elections read the same fan cohorts.
+- Head-shaving proposal: only sometimes after a cheating scandal or an exposed lie, only for members aged 20+; the member may refuse. An accepted one changes the hairstyle for 120 days.
+

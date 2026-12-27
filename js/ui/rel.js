@@ -13,7 +13,7 @@
 //    kindness, sensitivity, independence, romance tendency, interests) shape probabilities, not outcomes.
 //  · Feelings, dynamics, events, milestones, Social Circles and news emerge from these records.
 //  · Effects are moderate and use existing systems only (stress via wlAdj, Passion for rivalry).
-//  · Romance: only between adult members (18+), rare, non-explicit; feelings stay private until shown.
+//  · Romance: moved to romance.js (18+, age rules, couples, news); this file only shows feelings friends noticed.
 // =====================================================================================
 const REL_LV=[[90,'Deeply Connected'],[75,'Close Friends'],[60,'Friends'],[40,'Familiar'],[20,'Acquaintances'],[0,'Barely Acquainted']];
 const relLv=v=>(REL_LV.find(([t])=>v>=t)||REL_LV.at(-1))[1];
@@ -91,7 +91,7 @@ function relEvents(P,A,B,EV,act){const add=(k,pr,cd,go)=>{if(relCool(P,k,cd))EV.
   // rivalry → motivation / respect
   if(P.r>=40&&Math.random()<.3)add('rmot'+d,2,60,()=>{relHist(P,'ev','Motivated by a rival',relTxt('rmot',m,o,P));if(Math.random()<.5)m.pas=cl((m.pas||50)+1);relFeel(P,d,'res',10,'o')});
   // romance (adults only, rare, private until shown)
-  if((m.age||0)>=18&&(o.age||0)>=18&&b>=70&&P.cp>.55&&rp.rom>.6&&!relFv(P,d,'rom')&&Math.random()<.05)add('rom'+d,1,365,()=>{relFeel(P,d,'rom',55,'p');relHist(P,'ev','Special feelings',`${relNm(m)} has started to feel something special for ${relNm(o)}.`,1);relHist(P,'ms','Developed Romantic Feelings','',1)});
+  if(typeof rmS!='function'&&(m.age||0)>=18&&(o.age||0)>=18&&b>=70&&P.cp>.55&&rp.rom>.6&&!relFv(P,d,'rom')&&Math.random()<.05)add('rom'+d,1,365,()=>{relFeel(P,d,'rom',55,'p');relHist(P,'ev','Special feelings',`${relNm(m)} has started to feel something special for ${relNm(o)}.`,1);relHist(P,'ms','Developed Romantic Feelings','',1)});
   if(relFv(P,d,'rom')>=50&&!P.fl['rh'+d]&&Math.random()<.2)add('romh'+d,1.5,120,()=>{P.fl['rh'+d]=1;relHist(P,'ev','Nervous',`${relNm(m)} gets unusually flustered whenever ${relNm(o)} is around.`);relFeel(P,d,'rom',5,'i')});
   if(relFv(P,d,'rom')>0&&relFv(P,1-d,'rom')<20&&b<60){const F=P.f[d];F.rom.v=Math.max(0,F.rom.v-8);if(F.rom.v<5){delete F.rom;relHist(P,'ev','Feelings faded','',1)}}});
  const r0=relFv(P,0,'rom'),r1=relFv(P,1,'rom');if(r0>=55&&r1>=55&&!P.fl.romObs&&Math.random()<.25)add('romm',2,365,()=>{P.fl.romObs=1;['rom'].forEach(k=>{P.f[0].rom.s='i';P.f[1].rom.s='i'});P.f[0].rom.v=Math.max(P.f[0].rom.v,62);P.f[1].rom.v=Math.max(P.f[1].rom.v,62);relHist(P,'ms','Feelings reciprocated',`${relNm(A)} and ${relNm(B)} seem to share feelings for each other — something the two of them keep to themselves.`);relNews(P,'Something special?',`${relNm(A)} and ${relNm(B)} have grown remarkably close. Their friends have noticed, though nobody says it out loud.`)});
