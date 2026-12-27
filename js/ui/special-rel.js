@@ -170,4 +170,4 @@ function srxOutside(v){if(SRX_VIEWS.includes(v))return false;try{const sec=SECS.
 (function(){try{const M=SECS.find(s=>s.k=='music');if(M&&!M.v.some(v=>v[0]=='srx'))M.v.push(['srx','Special Releases']);if(typeof SUBLOC!='undefined')SUBLOC.srx='Recording Studio · Special Releases'}catch(e){console.error(e)}})();
 try{Object.assign(I18N_TH,{'Special Releases':'งานพิเศษ','Recording Studio · Special Releases':'สตูดิโอบันทึกเสียง · งานพิเศษ','Download store & streaming platform fees':'ค่าธรรมเนียมร้านดาวน์โหลดและแพลตฟอร์มสตรีมมิง'})}catch(e){}
 // the Under Girls costume dresses every member outside the Title Track — a Special Release only concerns its participants
-{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&p.srx&&Array.isArray(r))return r.filter(x=>!/Under Girls/.test(String(x)))}catch(e){}return r}}
+{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&p.srx&&Array.isArray(r))return r.filter(x=>!String(x).includes(ugN()))}catch(e){}return r}}

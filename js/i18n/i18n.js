@@ -40,8 +40,8 @@ function i18nPhr(s){const D=I18N_TH,X=I18N.kx,n=s.length;let out='',last=0,prev=
 // names the player chose are never translated: members, songs, singles, albums, groups, teams, units, theaters, Stages,
 // lineups, concerts and tours, setlists, elections, vote campaigns, Request Hour, dramas, programs, recordings, DVDs,
 // costume designs, Type / MC / VTR names … Names the game itself fills in ("Type A", "MC 1", "Under Girls") still follow the language.
-const I18N_NM={t:0,k:null,ix:null,set:new Set()},I18N_NM_KEEP=new Set(['Center','Senbatsu','Theater','Single','Album','Concert','Main','Team','Under Girls','Trainee','Solo','Duet','Unit']),
- I18N_NM_GEN=/^(?:(?:Type|Encore MC|MC|VTR|PV|Unit|Lineup|Setlist|Show|Day|Group) ?(?:\d+|[A-H])?|Overture|New (?:Stage|design(?: \d+)?|Song|Single|Album)|(?:Next|Future|Upcoming|Rising|Dream) Girls|(?:\d+(?:st|nd|rd|th) )?General Election|(?:Basic|Premium) Online Membership|(?:Stage |Single |Graduation )?[Cc]ostume|Unranked|Withdrawn|No group)$/;
+const I18N_NM={t:0,k:null,ix:null,set:new Set()},I18N_NM_KEEP=new Set(['Center','Senbatsu','Theater','Single','Album','Concert','Main','Team','Under Girls','Under Boys','Under Members','Trainee','Solo','Duet','Unit']),
+ I18N_NM_GEN=/^(?:(?:Type|Encore MC|MC|VTR|PV|Unit|Lineup|Setlist|Show|Day|Group) ?(?:\d+|[A-H])?|Overture|New (?:Stage|design(?: \d+)?|Song|Single|Album)|(?:Next|Future|Upcoming|Rising|Dream) (?:Girls|Boys|Members)|(?:\d+(?:st|nd|rd|th) )?General Election|(?:Basic|Premium) Online Membership|(?:Stage |Single |Graduation )?[Cc]ostume|Unranked|Withdrawn|No group)$/;
 function i18nNameList(rx){const H=new Set(),Q=new Set(),RX=rx||/[A-Za-z]{2}/,ok=v=>typeof v=='string'&&(v=v.trim()).length>1&&RX.test(v)?v:'';
  // Q: only kept inside quotation marks (two-letter names, and names that are also basic words of the interface)
  const add=v=>{v=ok(v);if(v&&!I18N_NM_GEN.test(v))(v.length<3||I18N_NM_KEEP.has(v)?Q:H).add(v)};
@@ -49,7 +49,7 @@ function i18nNameList(rx){const H=new Set(),Q=new Set(),RX=rx||/[A-Za-z]{2}/,ok=
  const song=o=>{add(o.title);add(o.sname)},rel=x=>{add(x.title);each(x.types,t=>add(t.name));each(x.hs&&x.hs.groups,g=>add(g.name))},items=L=>each(L,i=>{if(i.k!='song')add(i.name);add(i.unit);each(i.units,u=>add(u.name))});
  part(()=>{each(S.members,m=>{add(m.name);add(m.real);add(m.stage)});each(S.alumni,m=>{add(m.name);add(m.real);add(m.stage)});add(S.co);add(S.producer&&(S.producer.name||S.producer));add(S.trl);if(typeof TL=='function')add(TL())});
  const ctx=c=>{if(!c)return;each(c.songs,song);each(c.singles,rel);each(c.albums,rel);if(c.pj)rel(c.pj);if(c.al)rel(c.al);each(c.ge&&c.ge.list,e=>{add(e.name);each(e.groups,g=>add(g.name))})};
- ctx(S);each(S.groups,g=>{add(g.name);add(g.short);each(g.teams,t=>add(t.name));if(g.id!=S.ag)ctx(g.ctx)});
+ ctx(S);each(S.groups,g=>{add(g.name);add(g.ug);add(g.short);each(g.teams,t=>add(t.name));if(g.id!=S.ag)ctx(g.ctx)});
  part(()=>{const T=S.th;if(!T)return;each(T.T,t=>{add(t.name);each(t.pk,p=>add(p.name))});each(T.st,x=>{add(x.name);items(x.items);items(x.enc&&x.enc.items);each(x.units,u=>add(u.name));each(x.lus,l=>add(l.name))})});
  part(()=>each(S.cc&&S.cc.list,C=>{add(C.name);each(C.sets,x=>{add(x.name);items(x.items);if(x.ov)add(x.ov.name)})}));part(()=>each(S.tour&&S.tour.list,x=>add(x.name)));part(()=>each(S.mat&&S.mat.list,x=>{add(x.name);each(x.booths,b=>{add(b.name);each(b.prod,p=>add(p.nm))})}));
  part(()=>each(S.rh&&S.rh.list,x=>add(x.name)));part(()=>each(S.jk&&S.jk.list,x=>add(x.name)));part(()=>each(S.ssv&&S.ssv.list,x=>add(x.title)));

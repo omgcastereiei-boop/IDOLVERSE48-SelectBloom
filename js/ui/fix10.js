@@ -81,7 +81,7 @@ try{Object.assign(I18N_TH,{"Kami Oshi & Oshi":"คามิโอชิ & โอ
 // ---- 8. Roadshow pictures: Title Track Senbatsu members wear their title track costume; everyone else wears the
 //         single's costume for members outside the Senbatsu (Single Costume, x.scz) — never a coupling-song costume ----
 function f10RsSongs(x){const o=[];if(!x)return o;const mn=S.songs[x.mainId];if(mn)o.push(mn);const ids=[...new Set((x.types||[]).flatMap(t=>t.songs||[]))].filter(id=>id!=x.mainId);
- const U=ids.map(id=>S.songs[id]).filter(s=>s&&s.sname&&SNAMES.indexOf(s.sname)>0).sort((a,b)=>SNAMES.indexOf(a.sname)-SNAMES.indexOf(b.sname));return[...o,...U]}
+ const U=ids.map(id=>S.songs[id]).filter(s=>s&&s.sname&&ugIx(s.sname)>0).sort((a,b)=>ugIx(a.sname)-ugIx(b.sname));return[...o,...U]}
 function f10RsDress(sp){if(!sp||sp.k!='road'||!Array.isArray(sp.m)||!sp.rid)return sp;const x=(S.singles||[]).find(s=>s.rid==sp.rid);if(!x)return sp;const L=f10RsSongs(x),mn=L[0];if(!mn)return sp;
  const keys=[],cds=[],add=cd=>{const k=JSON.stringify(cd);let i=keys.indexOf(k);if(i<0){keys.push(k);cds.push(JSON.parse(k));i=cds.length-1}return i};
  const back=(mn.slots||[]).filter(Boolean).slice().reverse().map(get).filter(Boolean),fb=(()=>{for(const m of back){const c=evCostume(mn,m);if(c&&c.cd)return c.cd}return null})();
@@ -128,7 +128,7 @@ V.crisis=function(){view='news';return V.news.apply(this,arguments)};
 // ---- 12. Team Song: the Senbatsu screens show only what applies to a team song ------------------------------------------------
 //  Everyone of that team may sing it (also Title Track members), so the "Under Girls" and "not in another song" filters
 //  are hidden (and switched off) for team songs; a short note explains who can be chosen.
-function f10TeamClean(h,o){h=h.replace(/<label class="plnm">(?:(?!<\/label>)[\s\S])*?(?:Under Girls|not yet in any other song)[\s\S]*?<\/label>/g,'');return h}
+function f10TeamClean(h,o){h=h.replace(/<label class="plnm" data-ug>[\s\S]*?<\/label>/g,'').replace(/<label class="plnm">(?:(?!<\/label>)[\s\S])*?not yet in any other song[\s\S]*?<\/label>/g,'');return h}
 function f10TeamNote(o){const n=elig(o).length,th=typeof UIP!='undefined'&&UIP.lang=='th';return`<p class="st f10tm">👥 ${th?`เพลงทีม: เลือกได้เฉพาะสมาชิก ${esc(tmName(o.tm))} (${n} คน) รวมถึงคนที่อยู่ในเซ็มบัตสึเพลงหลักด้วย`:`Team Song: only ${esc(tmName(o.tm))} members can sing it (${n} eligible), Title Track members included.`}</p>`}
 {const f=selUI;selUI=function(){const o=S.songs[ui.es];if(o&&o.tm){ui.sf=ui.sf||{};ui.sf.nf=0;ui.sf.nm=0}let h=f.apply(this,arguments);try{if(o&&o.tm)h=f10TeamNote(o)+f10TeamClean(h,o)}catch(e){}return h}}
 {const f=autoPanel;autoPanel=function(o,dis){if(o&&o.tm){ui.aa=ui.aa||{};ui.aa.nf=0;ui.aa.nt=0}let h=f.apply(this,arguments);try{if(o&&o.tm)h=f10TeamClean(h,o).replace('<h3>Auto Select</h3>','<h3>Auto Select</h3>'+f10TeamNote(o))}catch(e){}return h}}

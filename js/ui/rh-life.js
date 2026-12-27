@@ -25,7 +25,7 @@ const rhsRng=k=>mulb(rhSeedN('rhs|'+rhsS().sl+'|'+k));
 // ---- category of a song in Request Hour (fixed by how it was first released) --------------------------------------------
 //  main · cpl · ug (Under Girls) · tsingle (team song on a single) · stage (full-team theater song) · unit · solo · duet · alb
 const RHS_CAT={main:['Main Single','เพลงหลัก'],cpl:['Coupling','เพลงรอง'],ug:['Under Girls','Under Girls'],tsingle:['Team Song (Single)','เพลงทีมในซิงเกิล'],stage:['Team Stage Song','เพลงสเตจทีม'],unit:['Theater Unit','ยูนิตเธียเตอร์'],solo:['Solo','โซโล่'],duet:['Duet','ดูเอ็ท'],alb:['Album Song','เพลงในอัลบั้ม']};
-const rhsCatN=c=>RHS_CAT[c]?RHL_T(...RHS_CAT[c]):'';
+const rhsCatN=c=>c=='ug'?ugN():RHS_CAT[c]?RHL_T(...RHS_CAT[c]):'';
 const rhsSis=gid=>{const g=rhGrp(gid);return!!(g&&g.type=='sister')};
 const rhsIn=(id,gid)=>{const m=get(id);return!!m&&((typeof gsGid=='function'?gsGid(m):m.group)==gid||m.group==gid||!!(m.kn&&m.kn.gid==gid))};
 const rhsM=id=>get(id)||(S.alumni||[]).find(a=>a.id==id)||null;

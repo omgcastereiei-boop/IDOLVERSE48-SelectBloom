@@ -81,7 +81,7 @@ V.hof=function(){const U=HFU(),H=hfS();if(U.g!='all'&&!grp(U.g))U.g='all';
  return`<div class="hof"><div class="hfhero"><small>殿堂 · HALL OF FAME</small><h2>${U.k=='center'?hfT('Center Hall of Fame','หอเกียรติยศเซ็นเตอร์'):hfT('Senbatsu Hall of Fame','หอเกียรติยศเซ็มบัตสึ')}</h2>
  <div class="hfkind">${tab('k','center',hfT('Center','เซ็นเตอร์'))}${tab('k','sen',hfT('Senbatsu','เซ็มบัตสึ'))}</div></div>
  <div class="hfbar"><div class="hfseg">${tab('g','all',hfT('Overall','รวมทุกวง'))}${(S.groups||[]).map(g=>tab('g',g.id,esc(g.name))).join('')}</div>
- ${U.k=='center'?`<div class="hfseg f">${tab('f','all',hfT('Overall','ทั้งหมด'))}${tab('f','main',hfT('Main Songs','เพลงหลัก'))}${tab('f','coup',hfT('Coupling Songs','เพลงรอง'))}</div>`:`<p class="st">${hfT('Main Song Senbatsu only — coupling and Under Girls lineups never count as Senbatsu.','นับเฉพาะเซ็มบัตสึเพลงหลัก เพลงรองและอันเดอร์ไม่นับเป็นเซ็มบัตสึ')}</p>`}
+ ${U.k=='center'?`<div class="hfseg f">${tab('f','all',hfT('Overall','ทั้งหมด'))}${tab('f','main',hfT('Main Songs','เพลงหลัก'))}${tab('f','coup',hfT('Coupling Songs','เพลงรอง'))}</div>`:`<p class="st">${hfT(`Main Song Senbatsu only — coupling and ${esc(ugN())} lineups never count as Senbatsu.`,`นับเฉพาะเซ็มบัตสึเพลงหลัก เพลงรองและ ${esc(ugN())} ไม่นับเป็นเซ็มบัตสึ`)}</p>`}
  <label class="hfsp"><input type="checkbox" ${H.sp?'checked':''} onchange="hfS().sp=this.checked;render()"> ${hfT('Include Special Singles in Center & Senbatsu statistics','นับซิงเกิลพิเศษในสถิติเซ็นเตอร์และเซ็มบัตสึ')}</label></div>
  ${U.mid!=null?hfDetail():hfList()}</div>`};
 try{const C=SECS.find(s=>s.k=='charts');if(C&&!C.v.some(x=>x[0]=='hof'))C.v.push(['hof','Hall of Fame']);SUBLOC.hof='Broadcast Studio · Hall of Fame';SC_VIEW.hof='charts'}catch(e){}

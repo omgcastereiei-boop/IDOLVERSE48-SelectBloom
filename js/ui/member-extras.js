@@ -45,7 +45,7 @@ const _mxMig=migrate;migrate=function(){const r=_mxMig.apply(this,arguments);try
 const _mxApEff=apEff;apEff=function(m){const a=ap(m);if(!m||m._x)return a;return m.profCz&&m.profCz.p?{...a,cd:m.profCz.p}:a}; // team costumes removed: no team / individual costume override
 const _mxFull=CH.full;CH.full=function(m,w,ex,pose=0,of){if(!of&&m){const e=apEff(m);if(e.cd){const a=ap(m);return`<svg class="chf" viewBox="10 -2 80 200" ${w?`width="${w}"`:''} role="img" aria-label="${esc(m.name||'Idol')}" xmlns="http://www.w3.org/2000/svg">${fig(m,{pose,of:e.of,oh:e.oh,ac:a.ac,ex,cd:e.cd})}</svg>`}}return _mxFull.apply(this,arguments)};
 // profile outfit card wording
-plProfExtra=(f=>function(m){return f(m).replace('<h3>Current Single Costume</h3>',`<h3>Profile outfit</h3><p class="st">${m.profCz&&m.profCz.kind=='title'?'Title Track Senbatsu costume':'Single Costume (Under Girls)'} of the latest released single</p>`)})(plProfExtra);
+plProfExtra=(f=>function(m){return f(m).replace('<h3>Current Single Costume</h3>',`<h3>Profile outfit</h3><p class="st">${m.profCz&&m.profCz.kind=='title'?'Title Track Senbatsu costume':`Single Costume (${esc(ugN(m.group))})`} of the latest released single</p>`)})(plProfExtra);
 
 // ---- 4. Roadshow: Not Planned / Planned / Participated ------------------------------------------------
 function rsPlanned(rid){const M=new Map();(S.cal||[]).forEach(e=>{if(e.type!='road'||e.rid!=rid||e.done||e.d1)return;(e.members||[]).forEach(id=>{const L=M.get(id)||[];L.push({id:e.id,loc:e.loc,day:e.day});M.set(id,L)})});M.forEach(L=>L.sort((a,b)=>a.day-b.day));return M}
