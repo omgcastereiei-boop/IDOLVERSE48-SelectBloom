@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="c9fbc5424c">
+<meta name="art-v" content="e3bc4b170c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -15,7 +15,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@500;700&family=Pacifico&family=Dela+Gothic+One&family=Shippori+Mincho:wght@700&family=DotGothic16&family=Mitr:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@500;700;800&display=swap" rel="stylesheet">
 <!-- styles: original structural CSS, then the new visual identity -->
 <link rel="stylesheet" href="css/base.css?v=73418ab0">
-<link rel="stylesheet" href="css/theme.css?v=63b67e40">
+<link rel="stylesheet" href="css/theme.css?v=33924cfa">
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
 <!-- load order mirrors the original single-file script: base → art → systems → scenes → UI -->
@@ -203,9 +203,9 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/ge-motiv.js?v=20809390"></script>
 <script src="js/ui/grad-cz.js?v=32a787c7"></script>
 <script src="js/ui/sp-fix.js?v=395d4b74"></script>
-<script src="js/art/cover-els.js?v=22de52ef"></script>
+<script src="js/art/cover-els.js?v=487bc329"></script>
 <script src="js/art/cover-locs.js?v=276b2dc6"></script>
-<script src="js/ui/cover-canva.js?v=826bf171"></script>
+<script src="js/ui/cover-canva.js?v=8a0b165c"></script>
 <script src="js/ui/pairing.js?v=1a0bc9a6"></script>
 <script src="js/ui/drama.js?v=f687e56f"></script>
 <script src="js/ui/drama-ui.js?v=51c5983e"></script>
@@ -258,7 +258,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/special-rel.js?v=8538767b"></script>
 <script src="js/ui/pl-libpick.js?v=88c7f1e3"></script>
 <script src="js/ui/documentary.js?v=bf94e192"></script>
-<script src="js/ui/my-collection.js?v=94942825"></script>
+<script src="js/ui/my-collection.js?v=3df26301"></script>
 <script src="js/ui/nav-v2.js?v=b9008171"></script>
 <script src="js/ui/group-media.js?v=95b78ab0"></script>
 <script src="js/ui/group-media-ui.js?v=05aaf59c"></script>
@@ -333,8 +333,14 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/art/fem-hair-photo-data.js?v=7a4e940a"></script>
 <script src="js/art/fem-hair-photo.js?v=d4529cc5"></script>
 <script src="js/ui/cz-songs.js?v=802342ce"></script>
-<script src="js/art/cz-text.js?v=1ee7ac79"></script>
-<script src="js/ui/cz-text-ui.js?v=60735fea"></script>
+<script src="js/art/cz-text.js?v=1221e0ef"></script>
+<script src="js/art/logo-art.js?v=192af134"></script>
+<script src="js/art/logo-tpl.js?v=9a1afbf4"></script>
+<script src="js/ui/logo-store.js?v=470c50c8"></script>
+<script src="js/ui/logo-studio.js?v=016f84a0"></script>
+<script src="js/ui/cz-text-ui.js?v=a4d0a8fa"></script>
+<script src="js/ui/logo-cloth.js?v=6fda6185"></script>
+<script src="js/ui/logo-cover.js?v=1398dd7d"></script>
 <script src="js/ui/cz-photo2-ui.js?v=3d1b9f02"></script>
 <script src="js/ui/ssv-core.js?v=e74c16c5"></script>
 <script src="js/ui/ssv-text.js?v=bb8ea5c5"></script>
@@ -361,7 +367,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/cz-orig48-ui.js?v=d62b2a38"></script>
 <script src="js/ui/th-czoff.js?v=6298c8e7"></script>
 <script src="js/ui/matsuri-venues.js?v=bdd3ffd5"></script>
-<script src="js/ui/matsuri.js?v=b9f5315c"></script>
+<script src="js/ui/matsuri.js?v=3c9cf9e1"></script>
 <script src="js/ui/matsuri-ui.js?v=cfc98bd7"></script>
 <script src="js/art/xe-scenes.js?v=ee518c71"></script>
 <script src="js/ui/xe-book.js?v=e6a1d696"></script>
@@ -378,5 +384,6 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/cover-retro.js?v=b95e7eb4"></script>
 <script src="js/ui/hist-edit.js?v=8972a1fa"></script>
 <script src="js/ui/cover-fx.js?v=025ee99c"></script>
+<script src="js/ui/logo-use.js?v=977b9bc7"></script>
 <script src="js/ui/body-pick.js?v=bca33eda"></script>
 </body></html>

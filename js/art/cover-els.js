@@ -116,6 +116,6 @@ const CVEL=(()=>{
  return{E,OLD,list:cat=>cat=='shape'?Object.keys(OLD).map(k=>({k:'stk:'+k,n:OLD[k]})):Object.entries(E).filter(([k,v])=>v.c==cat).map(([k,v])=>({k,n:v.n}))}})();
 // markup for a sticker/element layer (centred on 0,0). Old layers keep k='star' etc. → STK.
 // layers made before this update have no 'ev' flag and always use the classic sticker art.
-function cvElSvg(l,uid){const k=l.k||'star';if(!l.ev||k.startsWith('stk:'))return`<g fill="${l.col||'#ffd966'}">${STK[k.replace('stk:','')]||''}</g>`;
+function cvElSvg(l,uid){if(l.lg&&typeof lgIn2=='function')return lgIn2(l.lg,-50,-50,100,100,'cl'+(uid||'')+l.id);const k=l.k||'star';if(!l.ev||k.startsWith('stk:'))return`<g fill="${l.col||'#ffd966'}">${STK[k.replace('stk:','')]||''}</g>`;
  const e=CVEL.E[k];if(!e)return`<g fill="${l.col||'#ffd966'}">${STK.star}</g>`;return e.d(l.col||e.c1,l.col2||e.c2||e.c1).split('§').join(uid||'e')}
 const cvElInfo=(k,ev)=>ev&&k&&!k.startsWith('stk:')&&CVEL.E[k]?CVEL.E[k]:{c:'shape',rc:1,n:CVEL.OLD[String(k).replace('stk:','')]||k};

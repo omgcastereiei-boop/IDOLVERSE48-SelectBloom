@@ -7,7 +7,7 @@ let ZTX_DRAG=null,ZTX_FR=[];
 const ZT=(en,th)=>UIP.lang=='th'?th:en;
 Object.assign(CZI,{text:'<path d="M5 7V4.6h14V7M12 4.6V19.4M8.8 19.4h6.4"/>',lockOn:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/>',lockOff:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.6a4 4 0 0 1 7.6-1.7"/>',plus:'<path d="M12 5v14M5 12h14"/>',zoom:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>'});
 const ztxCl=()=>ui.cztxCl==null?czzMob():!!ui.cztxCl;
-const ztxOpen=()=>!!(ui.czE&&ui.czE.p&&(czzMob()?ui.czzT=='text':ui.cztxO));
+const ztxOpen=()=>!!(ui.czE&&ui.czE.p&&(czzMob()?ui.czzT=='text'||ui.czzT=='logo':ui.cztxO));
 const ztxL=()=>{const E=ui.czE;if(!E||!E.p)return[];if(!Array.isArray(E.p.TX))return ztxArr(E.p.TX);return E.p.TX};
 const ztxX=id=>ztxL().find(X=>X.id==(id||ui.cztxS));
 const ztxEd=()=>typeof czCanEdit!='function'||czCanEdit();
@@ -35,7 +35,7 @@ function ztxMake(q){const X={id:ztxNid(),t:q.t,f:q.f||'sans',z:q.z||ui.cztxZn||'
 function ztxAdd(){if(!ztxEd())return;const L=ztxL().slice();if(L.length>=ZTX_NMAX)return toast(ZT('This outfit already has the maximum number of texts.','ชุดนี้มีข้อความครบจำนวนสูงสุดแล้ว'),'err');
  const X=ztxMake({t:'BLOOM',c:'#e2558f'});L.push(X);ztxPut(L);ui.cztxS=X.id;render();setTimeout(()=>{const a=document.querySelector('.cztxta');if(a&&!czzMob()){a.focus();a.select()}},40)}
 function ztxPreset(i){if(!ztxEd())return;const Q=ZTX_PRE[i][2],cur=ztxX();
- if(ui.cztxPm=='st'&&cur&&!cur.lk){const q=Q[0],keep={id:cur.id,n:cur.n,t:cur.t,z:cur.z,x:cur.x,y:cur.y,r:cur.r};for(const k in cur)delete cur[k];for(const k in keep)if(keep[k]!=null)cur[k]=keep[k];for(const k in q)if(!['t','z','dy','k','s','r'].includes(k))cur[k]=q[k];cur.s=ztxFit(cur);cur.az=1;ui.czE.dirty=1;return render()}
+ if(ui.cztxPm=='st'&&cur&&!cur.lk&&!cur.lg){const q=Q[0],keep={id:cur.id,n:cur.n,t:cur.t,z:cur.z,x:cur.x,y:cur.y,r:cur.r};for(const k in cur)delete cur[k];for(const k in keep)if(keep[k]!=null)cur[k]=keep[k];for(const k in q)if(!['t','z','dy','k','s','r'].includes(k))cur[k]=q[k];cur.s=ztxFit(cur);cur.az=1;ui.czE.dirty=1;return render()}
  const L=ztxL().slice();if(L.length+Q.length>ZTX_NMAX)return toast(ZT('This outfit already has the maximum number of texts.','ชุดนี้มีข้อความครบจำนวนสูงสุดแล้ว'),'err');Q.forEach(q=>{ztxPut(L);const X=ztxMake(q);L.push(X)});ztxPut(L);ui.cztxS=L[L.length-Q.length].id;render()}
 
 // ---- changes --------------------------------------------------------------------------------------------------------------
@@ -60,8 +60,8 @@ function ztxAlign(k,d){const X=ztxX();if(!X||!ztxEd()||X.lk)return;const Z=ZTX_Z
 const ztxNudge=(k,d)=>{const X=ztxX();if(X)ztxSet(k,ztxV(X,k)+d)};
 function ztxFitNow(){const X=ztxX();if(!X||X.lk||!ztxEd())return;X.s=ztxFit(X);X.az=1;ui.czE.dirty=1;render()}
 function ztxSec(k,o){ui.cztxSec=ui.cztxSec||{};ui.cztxSec[k]=o?1:0}
-function ztxToggle(){if(czzMob())return czzTab(ui.czzT=='text'?'items':'text');ui.cztxO=ui.cztxO?0:1;render()}
-{const f=czzTab;czzTab=function(t){const was=ui.czzT,r=f.apply(this,arguments);if((t=='text')!=(was=='text'))render();return r}}
+function ztxToggle(k='text'){if(czzMob())return czzTab(ui.czzT==k?'items':k);const same=(ui.cztxM||'text')==k;ui.cztxO=ui.cztxO&&same?0:1;ui.cztxM=k;render()}
+{const f=czzTab;czzTab=function(t){const was=ui.czzT,r=f.apply(this,arguments);if(t!=was&&(/text|logo/.test(t)||/text|logo/.test(was)))render();return r}}
 
 // ---- preview: close-up, selection box ---------------------------------------------------------------------------
 {const f=czStageSvg;czStageSvg=function(){const E=ui.czE,open=ztxOpen();const m=czPrevMember();if(!m||!E.p)return f.apply(this,arguments);ZTX_FR=[];
@@ -126,10 +126,10 @@ function ztxPrev(Q,i){const rd=Q.every(q=>ztxReady(q.f,q.b?1:0,q.t));if(rd&&ZTX_
  const lt=['#ffffff'].includes(Q[0].c);s=`<svg viewBox="0 0 60 32" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="32" rx="5" fill="${lt?'#5f7fc4':'#fbf4f8'}"/>${s}</svg>`;if(rd)ZTX_PC.set(i,s);return s}
 
 // ---- into the studio screens -------------------------------------------------------------------------------------------------------
-{const f=cz3ToolHtml;cz3ToolHtml=function(){const h=f.apply(this,arguments);return czzMob()?h:h.replace(/<\/div>$/,`<button class="cz3t ${ui.cztxO?'on':''}" onclick="ztxToggle()" title="${ZT('Add text to the clothing','ใส่ข้อความบนเสื้อผ้า')}">${czIco('text')}<small>${ZT('Text','ข้อความ')}</small></button></div>`)}}
+{const f=cz3ToolHtml;cz3ToolHtml=function(){const h=f.apply(this,arguments);return czzMob()?h:h.replace(/<\/div>$/,`<button class="cz3t ${ui.cztxO&&ui.cztxM!='logo'?'on':''}" onclick="ztxToggle()" title="${ZT('Add text to the clothing','ใส่ข้อความบนเสื้อผ้า')}">${czIco('text')}<small>${ZT('Text','ข้อความ')}</small></button></div>`)}}
 {const f=czGridHtml;czGridHtml=function(E){const L=E&&E.p&&E.p.TX;if(L&&!Array.isArray(L))E.p.TX=ztxArr(L);if(ui.cztxFor!==E){ui.cztxFor=E;ui.cztxS=null;ui.cztxCl=null;ui.cztxZn=null}if(ztxOpen()){if(!ztxX()&&ztxL().length){const c=ztxL().filter(X=>!ZTX_ZONES[X.z][3]==!ui.cztxB);ui.cztxS=c.length?c[c.length-1].id:null}if(!ZTX_FS.all){ZTX_FS.all=1;ZTX_FONTS.forEach(q=>ztxCss(q[0]))}}
  let h=f.apply(this,arguments);try{if(!E||!E.p)return h;const on=ztxOpen();if(!on)return h;const pn=`<div class="cztxp">${ztxHtml()}</div>`;return czzMob()?h.replace(/<\/div>\s*$/,pn+'</div>'):h.replace('<div class="czpanel c">',`<div class="czpanel c cztxon">${pn}`)}catch(e){console.error(e)}return h}}
-{const f=czzBuild;czzBuild=function(){const g=document.querySelector('.czgrid'),tp=g&&czzMob()&&!g.closest('.czz')?g.querySelector('.cztxp'):null;if(tp)tp.remove();const r=f.apply(this,arguments);try{const z=document.querySelector('.czz');if(r&&z){const pn=z.querySelector('.czzpanel'),gr=z.querySelector('.czzgr');if(pn){const d=document.createElement('div');d.dataset.tab='text';if(tp)d.appendChild(tp);pn.appendChild(d)}
+{const f=czzBuild;czzBuild=function(){const g=document.querySelector('.czgrid'),tp=g&&czzMob()&&!g.closest('.czz')?g.querySelector('.cztxp'):null;if(tp)tp.remove();const r=f.apply(this,arguments);try{const z=document.querySelector('.czz');if(r&&z){const pn=z.querySelector('.czzpanel'),gr=z.querySelector('.czzgr');if(pn){const d=document.createElement('div');d.dataset.tab=ui.czzT=='logo'?'logo':'text';if(tp)d.appendChild(tp);pn.appendChild(d)}
   if(gr){const n=ztxL().length,b=document.createElement('button');b.className='czzx';b.dataset.t='text';b.setAttribute('onclick',"czzTab('text')");b.innerHTML=`<span class="czzic">${czIco('text')}</span><small>${ZT('Text','ข้อความ')}</small>${n?`<i>${n}</i>`:''}`;const q=gr.querySelector('.czzx[data-t="equip"]')||gr.querySelector('.czzg');q?q.before(b):gr.appendChild(b)}}}catch(e){console.error(e)}return r}}
 // texts are written into the page as plain text after the studio removed its emojis, so symbols the player typed stay
 {const f=render;render=function(){const r=f.apply(this,arguments);try{const st=document.getElementById('czstage');if(st){ztxDragInit();if(ztxOpen()){st.classList.add('czdrag');const X=ztxX(),a=document.querySelector('.cztxta'),n=document.querySelector('.cztxni');if(a&&X)a.value=X.t;if(n&&X){n.value=X.n||'';n.placeholder=ztxName({t:X.t})}document.querySelectorAll('[data-txn]').forEach(b=>{const Y=ztxX(b.dataset.txn);if(Y)b.textContent=ztxName(Y)})}}}catch(e){console.error(e)}return r}}

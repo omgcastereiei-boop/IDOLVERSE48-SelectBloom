@@ -1613,3 +1613,13 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 ## Original positions of a song in concerts
 
 `js/ui/cc-orig.js`. A released song keeps its performers: changing team, graduating or going on leave no longer empties a position. Songs already damaged are repaired on load from the members' release history, and concerts still to come take the repaired positions. Original members get their own place back (the Center first); stand-ins (`z.f`) step aside, choices the player made stay. Stage songs use their Stage lineup in tours, election concerts and saved setlists too. “Original positions for every song” resets a whole setlist.
+
+## Group Logo Studio
+
+Group & Team → Logo Studio (also the "Logo" button of each group). Every group has its own library, versions and one official logo.
+
+- `js/art/logo-art.js` drawing (fonts, symbols, effects, one-colour versions), `js/art/logo-tpl.js` 25 templates, the built-in generator, the five variations and the logos of rival groups
+- `js/ui/logo-store.js` records in the save: `S.lgo = {L: logos with versions, off: official logo per group, hist: history, x: logos brought in with shared costumes, md: goods designs}`. A saved version never changes; designs keep `{g, l, v, k, m}` (group, logo, version, variation, colour version), so a new official logo does not touch finished covers, costumes or ordered goods
+- `js/ui/logo-studio.js` library, templates, generator and the layer editor
+- `js/ui/logo-cloth.js` logos on costumes (entries of the clothing-text list `p.TX` with `lg`): printed, embroidered or fabric patch
+- `js/ui/logo-cover.js` logo layers in the Cover Studio; `js/ui/logo-use.js` goods, concerts, tours, theater, posters, rankings, profiles, releases

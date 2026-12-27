@@ -13,7 +13,7 @@ const MYC_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const MCOL={d:null,loading:null};
 const MCOL_MAX={cz:400,sl:120,st:150};
 const mcolTxt=(v,n=40)=>String(v==null?'':v).replace(/[<>"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
-const mcolH=p=>{try{return thHash(JSON.stringify(p))}catch(e){return String(Math.random())}};
+const mcolH=p=>{try{return thHash(JSON.stringify(typeof lgStrip=="function"?lgStrip(p):p))}catch(e){return String(Math.random())}};
 const mcolId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // only plain values survive: no markup, no script, nothing that can break out of an SVG attribute
 function mcolClean(v,dep=0){if(dep>10)return undefined;if(typeof v=='number')return isFinite(v)?v:0;if(typeof v=='boolean')return v;if(v==null)return undefined;

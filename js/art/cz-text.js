@@ -22,10 +22,10 @@ const ZTX_FONTS=[
  ['vintage','Vintage','วินเทจ',['Abril Fatface','Chonburi','Kaisei Decol','Gugi'],['Abril+Fatface','Chonburi','Kaisei+Decol:wght@700','Gugi'],400],
  ['college','College','คอลเลจ',['Graduate','Prompt','RocknRoll One','Do Hyeon'],['Graduate','Prompt:wght@700;800','RocknRoll+One','Do+Hyeon'],400],
  ['brush','Street brush','พู่กันสตรีท',['Permanent Marker','Charmonman','Reggae One','East Sea Dokdo'],['Permanent+Marker','Charmonman:wght@700','Reggae+One','East+Sea+Dokdo'],400]];
-const ztxFont=k=>ZTX_FONTS.find(f=>f[0]==k)||ZTX_FONTS[0];
+const ztxFont=k=>ZTX_FONTS.find(f=>f[0]==k)||(typeof LG_FX!='undefined'&&LG_FX.find(f=>f[0]==k))||ZTX_FONTS[0]; // LG_FX: logo typefaces (logo-art.js)
 // printing areas: key, English, Thai, garment, side ('b' = printed on the back: not shown and not offered any more, kept so older outfits load), widest text, default size, default rotation
 const ZTX_ZONES={
- front:['Front','ด้านหน้า','top','',19,4.4,0],chl:['Chest (left in picture)','อกซ้ายในภาพ','top','',7.4,1.8,0],chr:['Chest (right in picture)','อกขวาในภาพ','top','',7.4,1.8,0],back:['Back','ด้านหลัง','top','b',19,4.4,0],
+ front:['Front','ด้านหน้า','top','',19,4.4,0],chl:['Chest (left in picture)','อกซ้ายในภาพ','top','',7.4,1.8,0],chr:['Chest (right in picture)','อกขวาในภาพ','top','',7.4,1.8,0],chc:['Centre of the chest','กลางอก','top','',11,2.6,0],hem:['Shirt hem','ชายเสื้อ','top','',9,1.7,0],back:['Back','ด้านหลัง','top','b',19,4.4,0],
  sll:['Sleeve (left in picture)','แขนซ้ายในภาพ','sleeve','',10,2.6,90],slr:['Sleeve (right in picture)','แขนขวาในภาพ','sleeve','',10,2.6,90],
  ofr:['Outerwear front','หน้าเสื้อนอก','outer','',19,4,0],ocl:['Outerwear chest (left)','อกซ้ายเสื้อนอก','outer','',6.6,1.7,0],ocr:['Outerwear chest (right)','อกขวาเสื้อนอก','outer','',6.6,1.7,0],obk:['Outerwear back','หลังเสื้อนอก','outer','b',19,4.4,0],
  skf:['Skirt front','หน้ากระโปรง','skirt','',18,4,0],skb:['Skirt back','หลังกระโปรง','skirt','b',18,4,0],
@@ -40,7 +40,7 @@ const ZTX_COL={c:'#3b3346',oc:'#ffffff',o2c:'#3b3346',hc:'#3b3346',gc:'#ff9ec4'}
 // a safe copy of any stored / imported text list
 function ztxClean(L){const out=[],ids=new Set();ztxArr(L).slice(0,ZTX_NMAX).forEach((v,i)=>{if(!v||typeof v!='object')return;const o={};let id=/^[\w-]{1,16}$/.test(v.id||'')?v.id:'t'+i;while(ids.has(id))id+='_';ids.add(id);o.id=id;
   const tx=s=>[...String(s==null?'':s).replace(/[\u0000-\u0009\u000b-\u001f\u007f\u2028\u2029]/g,'')];o.t=tx(v.t).slice(0,ZTX_MAX).join('');if(v.n)o.n=tx(v.n).slice(0,24).join('');o.f=ztxFont(v.f)[0];o.z=Object.prototype.hasOwnProperty.call(ZTX_ZONES,v.z)?v.z:'front';if(v.al=='l'||v.al=='r')o.al=v.al;
-  for(const k in ZTX_NUM)if(v[k]!=null){const[a,b,d]=ZTX_NUM[k];o[k]=ztxC(v[k],a,b,d)}ZTX_FLAG.forEach(k=>{if(v[k])o[k]=1});for(const k in ZTX_COL)if(ztxHex(v[k]))o[k]=v[k].toLowerCase();out.push(o)});return out}
+  for(const k in ZTX_NUM)if(v[k]!=null){const[a,b,d]=ZTX_NUM[k];o[k]=ztxC(v[k],a,b,d)}ZTX_FLAG.forEach(k=>{if(v[k])o[k]=1});for(const k in ZTX_COL)if(ztxHex(v[k]))o[k]=v[k].toLowerCase();if(v.lg&&typeof lgRefClean=='function'){const L=lgRefClean(v.lg);if(!L)return;o.lg=L;o.t='LOGO'}out.push(o)});return out}
 const ztxV=(X,k)=>k in ZTX_NUM?ztxC(X[k]==null?ZTX_NUM[k][2]:X[k],...ZTX_NUM[k]):ztxHex(X[k],ZTX_COL[k]);
 
 // ---- fonts -----------------------------------------------------------------------------------------------------------
@@ -80,7 +80,7 @@ function ztxGlyph(k,b,ch,ready){const key=k+(b?'b|':'|')+ch;let g=ZTX_G.get(key)
  g={w:w/ZTX_EM,p:ztxTrace(A,W,W).map(P=>ztxSimp(P,.42)).filter(P=>P.length>2).map(P=>P.map(([a,c])=>[(a+.5-ox)/ZTX_EM,(c+.5-oy)/ZTX_EM]))};if(ready){ZTX_G.set(key,g);if(ZTX_G.size>1500)ZTX_G.delete(ZTX_G.keys().next().value)}return g}
 const ZTX_TURN=/^[ー〜～\-–—_~…()（）「」『』【】\[\]]$/;
 // a whole text laid out around (0,0) in em units: contours + box
-function ztxLayout(X){const v=k=>ztxV(X,k),f=ztxFont(X.f)[0],b=X.b?1:0,t=String(X.t||'').slice(0,ZTX_MAX*4),ls=v('ls'),lh=v('lh'),cv=v('cv')*Math.PI/180,key=JSON.stringify([f,b,X.i?1:0,t,ls,lh,cv,X.al||'',X.vt?1:0,X.st?1:0]);let L=ZTX_L.get(key);if(L)return L;
+function ztxLayout(X){if(X.lg)return lgClLay(X);const v=k=>ztxV(X,k),f=ztxFont(X.f)[0],b=X.b?1:0,t=String(X.t||'').slice(0,ZTX_MAX*4),ls=v('ls'),lh=v('lh'),cv=v('cv')*Math.PI/180,key=JSON.stringify([f,b,X.i?1:0,t,ls,lh,cv,X.al||'',X.vt?1:0,X.st?1:0]);let L=ZTX_L.get(key);if(L)return L;
  ZTX_FS.used=1;const ready=ztxReady(f,b,t),x=ztxCtx(),sk=X.i?.22:0,out=[];x.font=ztxSpec(f,b,ZTX_EM);const m=s=>x.measureText(s).width/ZTX_EM;
  const lines=(X.st?t.split(/\s+/):t.split('\n')).map(s=>s.trim()).filter(Boolean);
  if(X.vt){const cg=lines.map(ztxSplit),step=1+ls,n=cg.length;cg.forEach((G,li)=>{const cx=((n-1)/2-li)*lh,h=G.length*step,mx=Math.max(...cg.map(q=>q.length))*step,y0=X.al=='l'?-mx/2:X.al=='r'?mx/2-h:-h/2;G.forEach((ch,i)=>{if(!ch.trim())return;const g=ztxGlyph(f,b,ch,ready),cy=y0+(i+.5)*step,rt=ZTX_TURN.test(ch);x.font=ztxSpec(f,b,ZTX_EM);
@@ -91,7 +91,7 @@ function ztxLayout(X){const v=k=>ztxV(X,k),f=ztxFont(X.f)[0],b=X.b?1:0,t=String(
    else{const Rd=W/cv,ph=c0/Rd,sn=Math.sin(ph),cs=Math.cos(ph);g.p.forEach(P=>out.push(P.map(([a,c])=>{const u=a-g.w/2-sk*c,rr=Rd-(y0+c);return[sn*rr+u*cs,Rd-cs*rr+u*sn]})))}})})}
  let a=1e9,c=1e9,d=-1e9,e=-1e9;out.forEach(P=>P.forEach(([p,q])=>{if(p<a)a=p;if(p>d)d=p;if(q<c)c=q;if(q>e)e=q}));if(a>d){a=c=-.3;d=e=.3}const mx=(a+d)/2,my=(c+e)/2;
  L={p:out.map(P=>P.map(([p,q])=>[p-mx,q-my])),w:d-a,h:e-c,ready};if(ready){ZTX_L.set(key,L);if(ZTX_L.size>300)ZTX_L.delete(ZTX_L.keys().next().value)}return L}
-const ztxFit=X=>{let Z=ZTX_ZONES[X.z];const L=ztxLayout(X);if(Z[2]=='pants'&&ui.czE&&ui.czE.p&&/short/.test((ui.czE.p.bottom||{}).t||''))Z=[0,0,'pants','',13,2.4];const lim=Z[2]=='sleeve'||Z[2]=='pants'?6:Z[4]*.9;return Math.max(.6,Math.round(Math.min(Z[5],Z[4]/Math.max(.2,L.w),lim/Math.max(.2,L.h))*100)/100)};
+const ztxFit=X=>{let Z=ZTX_ZONES[X.z];const L=ztxLayout(X);if(Z[2]=='pants'&&ui.czE&&ui.czE.p&&/short/.test((ui.czE.p.bottom||{}).t||''))Z=[0,0,'pants','',13,2.4];const lim=Z[2]=='sleeve'||Z[2]=='pants'?6:Z[4]*.9;if(X.lg)return Math.max(.6,Math.round(Math.min(Z[4]*.86/L.w,X.z=='hem'?2.6:Z[2]=='sleeve'?4.6:Z[2]=='pants'?5:Z[4]>12?Z[4]*.62:Z[4]*.66)*100)/100);return Math.max(.6,Math.round(Math.min(Z[5],Z[4]/Math.max(.2,L.w),lim/Math.max(.2,L.h))*100)/100)};
 
 // ---- one text on its printing area -----------------------------------------------------------------------------------
 let ZTX_REC=null;
@@ -99,6 +99,7 @@ let ZTX_REC=null;
 function ztxOne(X,F,id){const v=k=>ztxV(X,k),s=v('s'),L=ztxLayout(X);if(!L.p.length)return'';const n=z=>Math.round(z*1000)/1000,rr=v('r')*Math.PI/180,cr=Math.cos(rr),sr=Math.sin(rr),ca=Math.cos(F.a||0),sa=Math.sin(F.a||0),x0=v('x'),y0=v('y'),R=F.R,
   put=(x,y,wp)=>{let a=(x*cr-y*sr)*s+x0,b=(x*sr+y*cr)*s+y0;if(wp){const q=Math.max(-Math.PI/2,Math.min(Math.PI/2,a/R));b+=(F.k||0)*Math.min(a*a,R*R);a=R*Math.sin(q)}return[F.x+a*ca-b*sa,F.y+a*sa+b*ca]};
  if(ZTX_REC){const w=L.w/2+.12,h=L.h/2+.12;ZTX_REC.push({id:X.id,z:X.z,a:F.a||0,o:put(0,0,1),k:[[-w,-h],[w,-h],[w,h],[-w,h]].map(p=>put(p[0],p[1],0)),c0:put(0,0,0)})}
+ if(X.lg){const g=lgOnCloth(X,L,(x,y)=>put(x,y,1),id,s),o=v('o');return g&&o<1?`<g opacity="${n(o)}">${g}</g>`:g}
  const path=fn=>L.p.map(P=>{let d='';for(let i=0;i<P.length;i++){const[x,y]=fn(P[i][0],P[i][1]);d+=(i?'L':'M')+n(x)+' '+n(y)}return d+'Z'}).join('');
  const ow=X.ho1&&!v('ow')?.05:v('ow'),o2=v('o2w'),U=X.rp?1:s;
  const paint=d=>{let g='';const J='stroke-linejoin="round" stroke-linecap="round"',ed=(ow+o2)*2*U;
@@ -124,7 +125,7 @@ const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z
   if(!ztxArr(cd.TX).length)return O;const w=SHR[0]-50;
   const fy=typeof czFy=='function'?czFy(cd.top||{}):46,hem=O.topHem||71,yc=(Math.max(47,fy)+hem)/2,area=(z,y)=>/l$/.test(z)&&z!='sll'?{x:50-w*.5,y,R:w*.9,k:0}:/r$/.test(z)&&z!='ofr'?{x:50+w*.5,y,R:w*.9,k:0}:{x:50,y,R:w+.8,k:.004};
   let L=ztxList(cd,'top');if(L.length&&O.top&&!(cd.top&&cd.top.t=='none'&&!cd.dr)){const skin=(O.top.match(/<path[^>]*\/>/g)||[]).filter(q=>q.includes(`fill="${sk[0]}"`)).join(''),lite=`<path d="M54 45H68V${hem}H54Z" fill="#2e2038" opacity=".06"/>`;
-   const r=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
+   const r=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:X.z=='hem'?(hem>73?hem:68.6)-2.1:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
   L=ztxList(cd,'outer');if(L.length&&O.outer){const r=ztxPrint(L,X=>area(X.z=='ocl'?'l':X.z=='ocr'?'r':X.z,X.z=='ofr'?60:54),id+'tB',O.outer,[8,34,84,130]);O.outer=r.g+r.s}
   L=ztxList(cd,'skirt');const tr=O.pantsFn&&!O.hemY;if(L.length&&O.skirt&&!tr){const h=Math.max(80,O.skB&&O.skB.y>74?O.skB.y:O.hemY||90),y=71+(h-71)*.56,r=ztxPrint(L,()=>({x:50,y,R:11+(y-69)*.5,k:.006,b:[-40,-40,80,130]}),id+'tC',O.skirt,[4,64,92,136]);O.skirt=r.g+r.s}
   L=ztxList(cd,'pants');if(L.length&&tr){const Lp=L,f0=O.pantsFn,sh=/short/.test((cd.bottom||{}).t||'');O.pantsFn=LJ=>{const g=f0(LJ);try{const r=ztxPrint(Lp,X=>{const J=LJ[X.z=='lgl'?0:1],S2=limbPts(J,legProf,32),t0=sh?.155:.27,q=S2.reduce((a,b)=>Math.abs(b.t-t0)<Math.abs(a.t-t0)?b:a),i=t0<.5?0:1,an=Math.atan2(J[i+1][1]-J[i][1],J[i+1][0]-J[i][0])-Math.PI/2;return{x:q.p[0],y:q.p[1],a:an,R:q.w/2+1,k:0,b:[-9,-40,18,110]}},id+'tD',g,[0,64,100,136]);return r.g+r.s}catch(e){console.error(e);return g}}}
