@@ -3,7 +3,7 @@
 // Company / producer / group names are replaced with neutral ones so no personal names end up in the guide.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const SCROLL={audition:'main .g2',music:'main .msteps',gscompany:'main .gscards',training:'main .c',ctc:'main .c:nth-of-type(2)'};
-const SHOTS={dash:'dash',manage:'manage',gscompany:'gscompany',finances:'finances',audition:'audition',members:'members',groups:'groups',orgrs:'orgrs',units:'units',training:'training',care:'care',rel:'rel',music:'music',songlib:'songlib',costume:'costume',mvlib:'mvlib',fanbase:'fanbase',community:'community',charts:'charts',awards:'awards',thov:'thov',thset:'thset',recsr:'recsr',concert:'concert',roadshow:'roadshow',promo:'promo',ge:'ge',rh:'rh',janken:'janken',xeboard:'xeboard',gmedia:'gmedia',doc:'doc',drama:'drama',ctc:'ctc'};
+const SHOTS={dash:'dash',manage:'manage',gscompany:'gscompany',finances:'finances',audition:'audition',members:'members',groups:'groups',orgrs:'orgrs',units:'units',training:'training',care:'care',rel:'rel',music:'music',songlib:'songlib',costume:'costume',mvlib:'mvdept',fanbase:'fanbase',community:'community',charts:'charts',awards:'awards',thov:'thov',thset:'thset',recsr:'recsr',concert:'concert',roadshow:'roadshow',promo:'promo',ge:'ge',rh:'rh',janken:'janken',xeboard:'xeboard',gmedia:'gmedia',doc:'doc',drama:'drama',ctc:'ctc'};
 (async()=>{const b=await chromium.launch();const out={};
  for(const lang of ['en','th']){const p=await b.newPage({viewport:{width:390,height:720},deviceScaleFactor:1});
   await p.goto('http://localhost:8048/');await p.waitForTimeout(1500);
