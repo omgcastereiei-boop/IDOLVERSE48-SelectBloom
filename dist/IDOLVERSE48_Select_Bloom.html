@@ -2829,6 +2829,11 @@ body.czfs .czz .hzbar{min-width:0}@media (min-width:720px){body.czfs .czz .hzbar
 .rmtog{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.rmtog input{width:20px;height:20px}
 .tag.rmun{background:#fff1d9;color:#8a5a12}.rmnt{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(226,85,127,.09);font-size:13px;line-height:1.5}.rmps{margin-top:10px}.rmprof h4{margin:12px 0 4px}
 
+/* Drama Studio: Top / Bottom and 18+ */
+.rttb .rtrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line)}.rttb .rtrow>div{flex:1;min-width:110px;display:flex;flex-direction:column}.rttb .rtrow small{color:var(--mut);font:600 11px Quicksand}.rttb .rtrow em{font:700 11.5px Quicksand;color:var(--mut)}.rttb .rtrow em.on{color:#a0306a;background:#ffe6f0;border-radius:999px;padding:3px 12px}
+.rtpair{text-align:center;font:700 14px Quicksand;margin:8px 0 2px}.rtpair small{color:#c0407a}.tag.rt18{background:#d6284b;color:#fff}.drmem.rtno{opacity:.5}
+.rtages>div{display:grid;grid-template-columns:78px 1fr 84px;gap:8px;align-items:center;font:700 12px Quicksand;margin:5px 0}.rtages i{height:12px;border-radius:6px;background:#f1e8f5;overflow:hidden}.rtages u{display:block;height:100%;background:linear-gradient(90deg,#ff8fbf,#a993e0)}.rtages .no{color:var(--mut)}.rtages .no b{color:#d6284b}
+
 </style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
@@ -25600,7 +25605,7 @@ function drPosterSvg(p,W=300,H=420){const G=DR_GEN[p.genre]||DR_GEN.Drama,u='dp'
  // film-strip edges
  s+=[0,W-9].map(x=>`<rect x="${x}" y="0" width="9" height="${H}" fill="#0c0a12" opacity=".75"/>${Array.from({length:Math.floor(H/18)},(_,i)=>`<rect x="${x+2}" y="${5+i*18}" width="5" height="9" rx="1.5" fill="#fff" opacity=".55"/>`).join('')}`).join('');
  return s}
-function drPoster(p,cls){const v=[p.id,p.title,p.genre,p.type,p.plat,p.concept,(p.cast||[]).map(c=>c.mid+c.role+(c.cz?c.cz.k:'')).join(',')].join('|');return`<span class="drposter ${cls||''}">${cvImg('drp:'+v,()=>p.ext?acbPosterSvg(p):drPosterSvg(p),300,420)}</span>`}
+function drPoster(p,cls){const v=[p.id,p.title,p.genre,p.type,p.plat,p.concept,p.r18||0,(p.cast||[]).map(c=>c.mid+c.role+(c.cz?c.cz.k:'')).join(',')].join('|');return`<span class="drposter ${cls||''}">${cvImg('drp:'+v,()=>p.ext?acbPosterSvg(p):drPosterSvg(p),300,420)}</span>`}
 
 </script>
 <script>
@@ -47447,7 +47452,8 @@ function acbNew(o){o=o||{};const X=acbS(),R=Math.random,pick=a=>a[Math.floor(R()
  if(o.dir!==0&&R()<.3){const C=[];roles.filter(r=>r.role!='extra').forEach(r=>M.forEach(m=>{if(!acbReq(b,r,m).length)C.push([r,m,acbFit(b,r,m)+R()*25])}));C.sort((a,z)=>z[2]-a[2]);if(C[0]){const[r,m]=C[0];b.dir=m.id;b.ap.push({rk:r.k,mid:m.id,st:'pass',dir:1,exp:dl})}}
  X.list.unshift(b);return b}
 // ---- 2. requirements, suitability, chance ----------------------------------------------------------------------------------------
-function acbReq(b,r,m){const E=[],g=mGd(m);if(!isPlay(m))E.push(AT('Not active','ไม่ได้ทำงานอยู่'));if(r.g!='any'&&g!='x'&&g!=r.g)E.push(r.g=='m'?AT('Male role','บทผู้ชาย'):AT('Female role','บทผู้หญิง'));if(r.age&&(m.age<r.age[0]||m.age>r.age[1]))E.push(AT(`Age ${r.age[0]}–${r.age[1]}`,`อายุ ${r.age[0]}–${r.age[1]}`));
+const acbAge=r=>r.age[1]>=99?AT(`Age ${r.age[0]}+`,`อายุ ${r.age[0]} ปีขึ้นไป`):AT(`Age ${r.age[0]}–${r.age[1]}`,`อายุ ${r.age[0]}–${r.age[1]}`);
+function acbReq(b,r,m){const E=[],g=mGd(m);if(!isPlay(m))E.push(AT('Not active','ไม่ได้ทำงานอยู่'));if(r.g!='any'&&g!='x'&&g!=r.g)E.push(r.g=='m'?AT('Male role','บทผู้ชาย'):AT('Female role','บทผู้หญิง'));if(r.age&&(m.age<r.age[0]||m.age>r.age[1]))E.push(acbAge(r));
  if((m.pop||0)<r.pop)E.push(AT(`Popularity ${r.pop}+`,`ความนิยม ${r.pop}+`));if(drAbility(m)<r.sk)E.push(AT(`Acting ${r.sk}+`,`การแสดง ${r.sk}+`));return E}
 const acbSuit=(r,m)=>r.role=='extra'||r.role=='guest'?.7:((ACB_AR[r.ar]||[])[2]||[]).includes(m.pers)?1:.4;
 function acbFit(b,r,m){const A=drAct(m),sk=Math.min(1,(acPerf(m)+4)/(r.sk*.8+44)),pop=Math.min(1,((m.pop||0)+12)/(r.pop+34)),car=Math.min(1,(A.works||[]).length/5+(A.xp||0)/900);return Math.round(100*(sk*.42+pop*.24+car*.12+acbSuit(r,m)*.22))}
@@ -47513,7 +47519,7 @@ function acbPosterSvg(p,W=300,H=420){const G=DR_GEN[p.genre]||DR_GEN.Drama,u='ab
 {const X=SECS.find(s=>s.k=='xevents');if(X){const i=X.v.findIndex(v=>v[0]=='xemp');X.v.splice(i<0?X.v.length:i,0,['xeact','Acting Booking']);X.hid=[...(X.hid||[]),'xeactd']}
  Object.assign(SUBLOC,{xeact:'Booking Desk · Acting Booking',xeactd:'Booking Desk · Casting Sheet'});Object.assign(I18N_TH,{'Acting Booking':'งานแสดง','Booking Desk · Acting Booking':'ฝ่ายรับงาน · งานแสดง','Booking Desk · Casting Sheet':'ฝ่ายรับงาน · ใบคัดเลือกนักแสดง'})}
 const acbNeed=()=>S&&S.xe&&S.xe.act?acbS().list.filter(b=>['open','wait'].includes(b.status)&&b.ap.some(a=>a.st=='pass')):[];
-const acbRq=r=>[r.g=='any'?AT('Any gender','ทุกเพศ'):r.g=='m'?AT('Male','ชาย'):AT('Female','หญิง'),r.age?AT(`Age ${r.age[0]}–${r.age[1]}`,`อายุ ${r.age[0]}–${r.age[1]}`):AT('Any age','ทุกอายุ'),r.pop?AT(`Popularity ${r.pop}+`,`ความนิยม ${r.pop}+`):AT('Newcomers welcome','รับหน้าใหม่'),r.sk?AT(`Acting ${r.sk}+`,`การแสดง ${r.sk}+`):AT('No acting skill needed','ไม่ต้องมีทักษะการแสดง')];
+const acbRq=r=>[r.g=='any'?AT('Any gender','ทุกเพศ'):r.g=='m'?AT('Male','ชาย'):AT('Female','หญิง'),r.age?acbAge(r):AT('Any age','ทุกอายุ'),r.pop?AT(`Popularity ${r.pop}+`,`ความนิยม ${r.pop}+`):AT('Newcomers welcome','รับหน้าใหม่'),r.sk?AT(`Acting ${r.sk}+`,`การแสดง ${r.sk}+`):AT('No acting skill needed','ไม่ต้องมีทักษะการแสดง')];
 function acbCard(b){const p=b.roles.map(r=>r.pay),need=b.ap.some(a=>a.st=='pass')&&['open','wait'].includes(b.status),best=b.status=='open'?b.roles.filter(r=>S.members.some(m=>isPlay(m)&&!acbReq(b,r,m).length)).length:0;
  return`<button class="acbk ${need?'need':''}" onclick="acGo('${b.id}')">${drPoster(b)}<span class="acbi"><em class="acst s-${b.status}">${need?AT('Your answer is needed','รอคำตอบจากคุณ'):b.dir&&b.status=='open'?AT('Direct offer','ติดต่อตรง'):acbSt(b)}</em><b>${esc(b.title)}</b><small>${acType(b.type)} · ${acGen(b.genre)} · ${esc(b.co)}</small>
   <small>${b.type=='movie'?AT(`${b.dur} min`,`${b.dur} นาที`):AT(`${b.eps} episodes × ${b.dur} min`,`${b.eps} ตอน × ${b.dur} นาที`)} · ${acbReach(b)}</small>
@@ -49129,6 +49135,69 @@ function ugMale(){(S.groups||[]).forEach(g=>{if(gGd(g)!='m'||g.ugm)return;g.ugm=
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.groups)ugMale()}catch(e){console.error('under name',e)}return r}}
 {const f=gdrGroupSet;gdrGroupSet=function(gid,v){const g=grp(gid),a=g&&ugN(g),w=g&&ugW(g);const r=f.apply(this,arguments);try{if(g&&ugW(g)!=w){const map={};if(a!=ugN(g))map[a]=ugN(g);UG_SET.forEach(x=>map[x+' '+w]=x+' '+ugW(g));ugApply(g,map);render()}}catch(e){console.error(e)}return r}}
 Object.assign(I18N_TH,{'Under Boys':'อันเดอร์บอยส์','Under Members':'อันเดอร์เมมเบอร์','Next Boys':'เน็กซ์บอยส์','Future Boys':'ฟิวเจอร์บอยส์','Upcoming Boys':'อัปคัมมิงบอยส์','Theater Boys':'เธียเตอร์บอยส์','Rising Boys':'ไรซิงบอยส์','Dream Boys':'ดรีมบอยส์','Bloom Boys':'บลูมบอยส์'});
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Drama Studio: Top / Bottom of the BL / GL leads, and the 18+ rating
+// -------------------------------------------------------------------------------------
+//  · cast[].tb = 't' | 'b' | 'v' (Main Roles of BL / GL Series only). Only for adult actors in a story about adults:
+//    never for someone under 18, a Youth story or a school concept. A matching couple adds a little interest.
+//  · p.r18 = 1: the 18+ rating (mature themes such as violence and crime; nothing explicit is ever shown). Every cast member
+//    must be 18 or older, stories about school or teenagers cannot use it, and viewers under 18 are not admitted: a smaller
+//    audience, a late-night slot on TV. Outside productions (Acting Booking) can be rated 18+ as well (b.r18).
+// =====================================================================================
+const RT_TB={t:['Top','รุก'],b:['Bottom','รับ'],v:['Versatile','ได้ทั้งสองแบบ']};
+const RT_TEEN=/school|classmate|student|dorm|teen|exam year|graduation summer|magical girl|โรงเรียน|นักเรียน|มัธยม|วัยรุ่น|ชมรม/i;
+const rtAge=m=>m&&m.age!=null?+m.age:0,rtAdult=id=>rtAge(drM(id))>=18;
+const rtTeen=p=>p.genre=='Youth'||RT_TEEN.test(p.concept||'');
+const rtLove=p=>p&&(p.type=='bl'||p.type=='gl');
+const rtTb=(p,c)=>rtLove(p)&&c.role=='lead'&&RT_TB[c.tb]&&!rtTeen(p)&&rtAdult(c.mid)?c.tb:null;
+function rtMatch(p){const L=drCast(p,'lead').map(c=>rtTb(p,c));if(L.length<2||L.some(x=>!x))return false;return L.some((x,i)=>x!='b'&&L.some((y,j)=>j!=i&&y!='t'))}
+// ---- 18+ ------------------------------------------------------------------------------------------------------------------------------
+const RT_AUD={tv:.68,stream:.88,screen:.82,cinema:.8},RT_GN={Crime:1.06,Horror:1.06,Mystery:1.04,Drama:1.04,Romance:1};
+{const f=drInterest;drInterest=function(p){let i=f.apply(this,arguments);if(rtMatch(p))i+=.03;if(p.r18)i*=(RT_AUD[p.plat]||.85)*(RT_GN[p.genre]||.96);return Math.max(.08,Math.min(1.2,i))}}
+{const f=drDistCost;drDistCost=function(p){const c=f.apply(this,arguments);return p.r18&&p.plat=='tv'?c*.8:c}} // late-night slot
+{const f=drErrs;drErrs=function(d,step){const E=f.apply(this,arguments);if(!d.r18)return E;if(step>=2&&rtTeen(d))E.unshift(AT('An 18+ production cannot be a Youth or school story. Change the genre or the concept.','เรื่องเรต 18+ เป็นแนววัยรุ่นหรือเรื่องในโรงเรียนไม่ได้ กรุณาเปลี่ยนแนวหรือคอนเซปต์'));
+ if(step>=3){const Y=d.cast.filter(c=>!rtAdult(c.mid));if(Y.length)E.unshift(AT(`18+ production: ${Y.map(c=>drNm(drM(c.mid))).slice(0,4).join(', ')} must be 18 or older.`,`เรื่องเรต 18+: ${Y.map(c=>drNm(drM(c.mid))).slice(0,4).join(', ')} อายุยังไม่ถึง 18 ปี`))}return E}}
+function rtSet(v){const d=drDraft();if(v){if(d.genre=='Youth')return toast(AT('Youth stories cannot be rated 18+. Choose another genre first.','แนววัยรุ่นตั้งเรต 18+ ไม่ได้ เลือกแนวอื่นก่อน'),'err');d.r18=1;if(rtTeen(d))d.concept='';
+  const Y=d.cast.filter(c=>!rtAdult(c.mid));if(Y.length){d.cast=d.cast.filter(c=>rtAdult(c.mid));toast(AT(`Removed from the cast (under 18): ${Y.map(c=>drNm(drM(c.mid))).join(', ')}`,`นำออกจากทีมนักแสดงเพราะอายุไม่ถึง 18: ${Y.map(c=>drNm(drM(c.mid))).join(', ')}`))}}else delete d.r18;render()}
+{const f=drSet;drSet=function(k,v){const d=drDraft();if(d.r18&&(k=='genre'&&v=='Youth'||k=='concept'&&RT_TEEN.test(v||''))){toast(AT('Not available for an 18+ production.','ใช้กับเรื่องเรต 18+ ไม่ได้'),'err');return render()}return f.apply(this,arguments)}}
+{const f=drRole;drRole=function(mid){const d=drDraft();if(d.r18&&!d.cast.some(c=>c.mid==mid)&&!rtAdult(mid))return toast(AT(`${drNm(drM(mid))} is under 18 and cannot appear in an 18+ production.`,`${drNm(drM(mid))} อายุไม่ถึง 18 ปี แสดงเรื่องเรต 18+ ไม่ได้`),'err');return f.apply(this,arguments)}}
+{const f=drMemCard;drMemCard=function(m,d){const h=f.apply(this,arguments);return d.r18&&rtAge(m)<18?h.replace('class="drmem','class="drmem rtno').replace(/<\/button>$/,`<u data-notr>${AT('Under 18','อายุไม่ถึง 18')}</u></button>`):h}}
+{const f=drStart;drStart=function(){(drDraft().cast||[]).forEach(c=>{if(c.tb&&!rtTb(drDraft(),c))delete c.tb});return f.apply(this,arguments)}}
+// who watches: share of each age group (display); viewers under 18 are never admitted to 18+ works
+function rtAges(p){const r=mulb(acHash(p.id+'age')|0);r();const y={Youth:1.5,Fantasy:1.2,Comedy:1.1,Crime:.6,Family:.8}[p.genre]||1,k=p.plat=='tv'?[.7,.8,1,1.2,1.4]:p.plat=='stream'?[1.1,1.3,1.1,.8,.5]:[.8,1.2,1.2,.9,.6];
+ const W=[16*y,24,27,20,13].map((x,i)=>(p.r18&&!i?0:x*k[i]*(.88+r()*.24))),T=W.reduce((a,b)=>a+b,0),Q=W.map(x=>Math.round(x/T*100));Q[2]+=100-Q.reduce((a,b)=>a+b,0);return Q}
+const RT_AG=[['Under 18','ต่ำกว่า 18'],['18–24','18–24'],['25–34','25–34'],['35–49','35–49'],['50+','50 ขึ้นไป']];
+function rtAgeHtml(p){if(!p.air||!p.air.eps||!p.air.eps.length)return'';const Q=rtAges(p);return`<div class="c" data-notr><h3>${AT('Audience by age','ผู้ชมแยกตามอายุ')}</h3><div class="rtages">${Q.map((q,i)=>`<div class="${!i&&p.r18?'no':''}"><span>${AT(...RT_AG[i])}</span><i><u style="width:${q}%"></u></i><b>${!i&&p.r18?AT('Not admitted','ห้ามรับชม'):q+'%'}</b></div>`).join('')}</div></div>`}
+const rtTag=p=>p.r18?` <span class="tag rt18" data-notr>18+</span>`:'';
+const rtRule=()=>AT('Mature themes such as violence, crime and intense suspense; no explicit scenes. Every cast member must be 18 or older, and nobody under 18 may watch: a smaller audience, and a cheaper late-night slot on TV. Crime, Horror, Mystery and Drama suit this rating best.','เนื้อหาสำหรับผู้ใหญ่ เช่น ความรุนแรง อาชญากรรม และความระทึกเข้มข้น ไม่มีฉากโจ่งแจ้ง นักแสดงทุกคนต้องอายุ 18 ปีขึ้นไป และคนดูอายุไม่ถึง 18 รับชมไม่ได้ ฐานคนดูจึงเล็กลง ส่วนทีวีจะฉายช่วงดึกซึ่งค่าเวลาถูกกว่า เหมาะกับแนวอาชญากรรม สยองขวัญ ลึกลับ และดราม่า');
+{const f=drStep2;drStep2=function(d){let h=f.apply(this,arguments);if(d.r18)h=h.replace(/<button class="cvchip[^>]*>([^<]*)<\/button>/g,(x,t)=>RT_TEEN.test(t)?'':x).replace(/<button class="drgen[^>]*>Youth<\/button>/,'');
+ return h.replace('<div class="drf2">',()=>`<div class="drf" data-notr><span>${AT('Age rating','เรตอายุ')}</span><div class="cvchips"><button class="cvchip ${d.r18?'':'on'}" onclick="rtSet(0)">${AT('General audience','ทั่วไป')}</button><button class="cvchip ${d.r18?'on':''}" onclick="rtSet(1)">🔞 18+</button></div>${d.r18?`<p class="acwarn soft">${rtRule()}</p>`:''}</div><div class="drf2">`)}}
+// ---- Top / Bottom --------------------------------------------------------------------------------------------------------------------------
+const rtOpen=p=>!p.id||['pre','film','post','ready'].includes(p.status);
+function rtTbSet(id,mid,v){const p=id?drGet(id):drDraft(),c=p&&drCast(p,'lead').find(c=>c.mid==mid);if(!c||!rtLove(p)||!rtOpen(p)||rtTeen(p)||!rtAdult(mid))return;if(c.tb==v)delete c.tb;else c.tb=v;render()}
+function rtTbRandom(id){const p=id?drGet(id):drDraft();if(!p||!rtOpen(p)||rtTeen(p))return;const o=Math.random()<.5?1:0;drCast(p,'lead').filter(c=>rtAdult(c.mid)).forEach((c,i)=>{c.tb=i>1&&Math.random()<.3?'v':(i+o)%2?'b':'t'});render()}
+function rtTbHtml(p){if(!rtLove(p))return'';const L=drCast(p,'lead'),open=rtOpen(p),id=p.id||'';if(!L.length)return'';
+ if(rtTeen(p))return open?`<p class="acwarn soft" data-notr>${AT('Top / Bottom is only available for stories about adults, not for Youth or school stories.','Top / Bottom ใช้ได้เฉพาะเรื่องของตัวละครผู้ใหญ่ ไม่ใช้กับแนววัยรุ่นหรือเรื่องในโรงเรียน')}</p>`:'';if(!open&&!L.some(c=>rtTb(p,c)))return'';
+ const ps=[...L].sort((a,b)=>'tvb'.indexOf(rtTb(p,a)||'v')-'tvb'.indexOf(rtTb(p,b)||'v')),nm=c=>esc(String(c.ch||drNm(drM(c.mid))).split(' ')[0]);
+ return`<div class="c rttb" data-notr><div class="row"><h3>${AT('Top & Bottom of the Main Roles','Top & Bottom ของตัวหลัก')}</h3>${open&&L.some(c=>rtAdult(c.mid))?`<button class="b s" onclick="rtTbRandom('${id}')">🎲 ${AT('Random','สุ่ม')}</button>`:''}</div>
+ ${L.map(c=>{const m=drM(c.mid),ok=rtAdult(c.mid),v=rtTb(p,c);return`<div class="rtrow">${drFace(c.mid,38)}<div><b>${esc(c.ch||drNm(m))}</b><small>${esc(drNm(m))}</small></div>${!ok?`<em>${AT('Only for actors aged 18 or older','เลือกได้เมื่อนักแสดงอายุ 18 ปีขึ้นไป')}</em>`:open?`<span class="cvchips">${Object.entries(RT_TB).map(([k,x])=>`<button class="cvchip ${v==k?'on':''}" aria-pressed="${v==k}" onclick="rtTbSet('${id}',${c.mid},'${k}')">${AT(x[0],k=='v'?x[1]:`${x[0]} (${x[1]})`)}</button>`).join('')}</span>`:`<em class="on">${v?AT(...RT_TB[v]):'—'}</em>`}</div>`}).join('')}
+ ${rtMatch(p)?`<p class="rtpair">💞 ${ps.map(c=>`<b>${nm(c)}</b> <small>${AT(...RT_TB[rtTb(p,c)])}</small>`).join(' × ')}</p><p class="st">${AT('The roles match: fans are a little more interested in this couple.','ตำแหน่งเข้าคู่กัน แฟน ๆ จะสนใจคู่นี้เพิ่มขึ้นเล็กน้อย')}</p>`:open?`<p class="st">${AT('Optional. When every lead has a role and they match, fans are a little more interested.','ไม่บังคับ ถ้าเลือกครบทุกตัวหลักและเข้าคู่กัน แฟน ๆ จะสนใจเพิ่มขึ้นเล็กน้อย')}</p>`:''}</div>`}
+{const f=drStep3;drStep3=function(d){let h=f.apply(this,arguments);const a=d.r18?`<p class="acwarn soft" data-notr>🔞 ${AT('18+ production: only actors aged 18 or older.','เรื่องเรต 18+: เลือกได้เฉพาะนักแสดงอายุ 18 ปีขึ้นไป')}</p>`:'';return h.replace('<div class="row"><input placeholder="Search name"',()=>a+rtTbHtml(d)+'<div class="row"><input placeholder="Search name"')}}
+{const f=drStep6;drStep6=function(d){return f.apply(this,arguments).replace('<h3>Production Budget</h3>',x=>(d.r18?`<p class="acwarn soft" data-notr>🔞 ${rtRule()}</p>`:'')+x)}}
+{const f=V.drdet;V.drdet=function(){let h=f.apply(this,arguments);try{const p=drGet(ui.drd);if(p){const t=`<span class="tag">${DR_TYPES[p.type].n}</span>`;if(p.r18)h=h.replace(t,()=>t+rtTag(p));h=h.replace(/<div class="c"><h3>Production log<\/h3>/,x=>rtTbHtml(p)+rtAgeHtml(p)+x)}}catch(e){console.error(e)}return h}}
+// ---- posters: 18+ mark -----------------------------------------------------------------------------------------------------------------------
+const rtMark=(p,W=300)=>p.r18?`<g transform="translate(${W-34} 52)"><circle r="17" fill="#d6284b" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="13" fill="#fff">18+</text></g>`:'';
+{const f=drPosterSvg;drPosterSvg=function(p,W){return f.apply(this,arguments)+rtMark(p,W)}}
+{const f=acbPosterSvg;acbPosterSvg=function(p,W){return f.apply(this,arguments)+rtMark(p,W)}}
+// ---- Acting Booking: outside productions rated 18+ ---------------------------------------------------------------------------------------------
+{const f=acbNew;acbNew=function(o){const b=f.apply(this,arguments);try{if(b&&(o&&o.r18||['Crime','Horror','Drama'].includes(b.genre)&&Math.random()<.24)){b.r18=1;b.reach=+Math.max(.08,b.reach*(RT_AUD[b.plat]||.85)).toFixed(2);
+  b.roles.forEach(r=>{r.age=r.age?[Math.max(18,r.age[0]),Math.max(21,r.age[1])]:[18,99];if(r.role=='extra'&&r.ar==1)r.ar=0;if(r.role!='extra'&&r.role!='guest'&&r.ar==8)r.ar=2});
+  b.ap=b.ap.filter(a=>rtAdult(a.mid)&&!acbReq(b,acbRole(b,a.rk),get(a.mid)).length);if(b.dir&&!b.ap.length)delete b.dir}}catch(e){console.error(e)}return b}}
+{const f=acbReq;acbReq=function(b,r,m){const E=f.apply(this,arguments);if(b&&b.r18&&rtAge(m)<18&&!r.age)E.push(AT('Age 18+','อายุ 18 ปีขึ้นไป'));return E}}
+{const f=V.xeactd;V.xeactd=function(){let h=f.apply(this,arguments);try{const b=acbGet(ui.acb);if(b&&b.r18)h=h.replace('<div class="acfacts">',()=>`<p class="acwarn soft">🔞 ${AT('Rated 18+: cast and viewers must be 18 or older. Mature themes, no explicit scenes.','เรต 18+: นักแสดงและผู้ชมต้องอายุ 18 ปีขึ้นไป เนื้อหาสำหรับผู้ใหญ่ ไม่มีฉากโจ่งแจ้ง')}</p><div class="acfacts">`)}catch(e){console.error(e)}return h}}
 
 </script>
 </body></html>

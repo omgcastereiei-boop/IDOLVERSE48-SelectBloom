@@ -2738,3 +2738,8 @@ body.czfs .czz .hzbar{min-width:0}@media (min-width:720px){body.czfs .czz .hzbar
 .rmcard{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;border-left:4px solid #c9c4dd}.rmcard.on{border-color:#e2557f}.rmcard.soft{border-color:#f3b0c8}.rmcard .rmf{cursor:pointer;line-height:0;flex:none}.rmcard .rmh{color:#e2557f;font-size:18px}.rmcard.ex .rmh{color:#9a94b0}.rmcard .rmi{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.rmcard .ms{margin:4px 0}
 .rmtog{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.rmtog input{width:20px;height:20px}
 .tag.rmun{background:#fff1d9;color:#8a5a12}.rmnt{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(226,85,127,.09);font-size:13px;line-height:1.5}.rmps{margin-top:10px}.rmprof h4{margin:12px 0 4px}
+
+/* Drama Studio: Top / Bottom and 18+ */
+.rttb .rtrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line)}.rttb .rtrow>div{flex:1;min-width:110px;display:flex;flex-direction:column}.rttb .rtrow small{color:var(--mut);font:600 11px Quicksand}.rttb .rtrow em{font:700 11.5px Quicksand;color:var(--mut)}.rttb .rtrow em.on{color:#a0306a;background:#ffe6f0;border-radius:999px;padding:3px 12px}
+.rtpair{text-align:center;font:700 14px Quicksand;margin:8px 0 2px}.rtpair small{color:#c0407a}.tag.rt18{background:#d6284b;color:#fff}.drmem.rtno{opacity:.5}
+.rtages>div{display:grid;grid-template-columns:78px 1fr 84px;gap:8px;align-items:center;font:700 12px Quicksand;margin:5px 0}.rtages i{height:12px;border-radius:6px;background:#f1e8f5;overflow:hidden}.rtages u{display:block;height:100%;background:linear-gradient(90deg,#ff8fbf,#a993e0)}.rtages .no{color:var(--mut)}.rtages .no b{color:#d6284b}

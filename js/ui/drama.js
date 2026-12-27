@@ -160,4 +160,4 @@ function drPosterSvg(p,W=300,H=420){const G=DR_GEN[p.genre]||DR_GEN.Drama,u='dp'
  // film-strip edges
  s+=[0,W-9].map(x=>`<rect x="${x}" y="0" width="9" height="${H}" fill="#0c0a12" opacity=".75"/>${Array.from({length:Math.floor(H/18)},(_,i)=>`<rect x="${x+2}" y="${5+i*18}" width="5" height="9" rx="1.5" fill="#fff" opacity=".55"/>`).join('')}`).join('');
  return s}
-function drPoster(p,cls){const v=[p.id,p.title,p.genre,p.type,p.plat,p.concept,(p.cast||[]).map(c=>c.mid+c.role+(c.cz?c.cz.k:'')).join(',')].join('|');return`<span class="drposter ${cls||''}">${cvImg('drp:'+v,()=>p.ext?acbPosterSvg(p):drPosterSvg(p),300,420)}</span>`}
+function drPoster(p,cls){const v=[p.id,p.title,p.genre,p.type,p.plat,p.concept,p.r18||0,(p.cast||[]).map(c=>c.mid+c.role+(c.cz?c.cz.k:'')).join(',')].join('|');return`<span class="drposter ${cls||''}">${cvImg('drp:'+v,()=>p.ext?acbPosterSvg(p):drPosterSvg(p),300,420)}</span>`}
