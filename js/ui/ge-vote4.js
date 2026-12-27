@@ -54,10 +54,10 @@ function gv4Ref(e){if(e.mvRef)return e.mvRef;GV4.busy=1;let w=0,l=0;try{geProfs(
   P.p=+p.toFixed(4);P.q=D.mean;P.d=D;P.mk=1;P.mot=1;P.v4=1;P.cap=cap}catch(x){console.error(x)}return P}}
 // release day: fans' own release-day purchases (no scaling to the CD sales)
 {const f=geRelAttr;geRelAttr=function(e,units){if(!e||!gv4On(e))return f.apply(this,arguments);e.k2=1;const T=Math.max(1,e.vEnd-e.vStart),PR=geProfs(e),W={};let R=0;
- PR.forEach((P,i)=>{const w=P.n*P.p*P.q*GE2.R0*geR0f(P.st)/geZ(P.st,T);W[i]=w;R+=w});const give=Math.min(units,Math.round(R)),sp=geSplit(give,W),FW=geFloatW(e);PR.forEach((P,i)=>geGive(e,P,sp[i]||0,FW));
+ PR.forEach((P,i)=>{const w=P.n*P.p*P.q*GE2.R0*geR0f(P.st)/geZ(P.st,T);W[i]=w;R+=w});const give=Math.min(units,Math.round(R)),sp=geSplit(give,W),FW=geFloatW(e);GE_REL++;try{PR.forEach((P,i)=>geGive(e,P,sp[i]||0,FW))}finally{GE_REL--}
  e.rc=R>units?{left:Math.round(R-units),days:7}:null;e.unused=(e.unused||0)+Math.max(0,units-give);return units}}
 // release-day demand that exceeded the CDs sold is bought over the following week
-{const f=geBuyDay;geBuyDay=function(e,x,d){const u=f.apply(this,arguments);try{if(e&&e.v4&&e.rc&&e.rc.left>0&&e.rc.days>0){const c=Math.ceil(e.rc.left/e.rc.days);e.rc.left-=c;e.rc.days--;const PR=geProfs(e),W={};PR.forEach((P,i)=>W[i]=P.n*P.p*P.q);const sp=geSplit(c,W),FW=geFloatW(e);let g=0;PR.forEach((P,i)=>{if(sp[i])g+=geGive(e,P,sp[i],FW)});return u+g}}catch(z){console.error(z)}return u}}
+{const f=geBuyDay;geBuyDay=function(e,x,d){const u=f.apply(this,arguments);try{if(e&&e.v4&&e.rc&&e.rc.left>0&&e.rc.days>0){const c=Math.min(Math.ceil(e.rc.left/e.rc.days),geStockLeft(x));e.rc.left-=c;e.rc.days--;const PR=geProfs(e),W={};PR.forEach((P,i)=>W[i]=P.n*P.p*P.q);const sp=geSplit(c,W),FW=geFloatW(e);let g=0;PR.forEach((P,i)=>{if(sp[i])g+=geGive(e,P,sp[i],FW)});return u+g}}catch(z){console.error(z)}return u}}
 // ---- statistics recording (replaces the class pool estimate for v4 elections) ---------------------------------------------
 {const f=geVxRec;geVxRec=function(e,P,b0,FW){if(!e||!e.v4||!P||!P.d)return f.apply(this,arguments);if(e.final||e.st=='done')return;
  const X=e.vx=e.vx||{from:S.day,c:{}},s=P.s,ft=gv4FtOf(s.ft||'casual'),n=s.n||0,V=n*P.p,D=P.d;X.v4=1;X.sv=X.sv||{};X.sv[s.id]=Math.max(X.sv[s.id]||0,V);
@@ -94,3 +94,18 @@ const gv4Sup=e=>{const live=new Set(geLive(e)),M={};let all=0,el=0;geSegs().forE
    cells[4]=cells[4].replace(/<\/td>$/,'')+avgD+'</td>';cells.splice(1,0,N(r.sup),turn);return`<tr class="${cls}"><td class="gevm">${cells.join('</td><td>')}</tr>`});
   h=h.replace('Unique Voters count each fan once per member (a fan who supported several members counts once for each).','Supporters are the unique fans who support a member (Kami Oshi or Oshi); only Regular, Dedicated and Hardcore fans buy voting CDs. Unique Voters count each fan once per member (a fan who voted for several members counts once for each; the group total counts her once). Turnout = Unique Voters ÷ eligible supporters.');
  }catch(x){console.error(x)}return h}}
+// ---- CDs sold out (5,000,000 limit or Limited stock): no more CD sales, but fans still use the codes of CDs already sold ------
+let GE_FREE=null;
+{const f=geStockLeft;geStockLeft=function(x){return GE_FREE!=null?GE_FREE:f.apply(this,arguments)}}
+{const f=geBuyDay;geBuyDay=function(e,x,d){const left=e&&e.v4&&x&&x.cd?Math.min(CD_MAX-(x.cd.units||0),geStockLeft(x)):1;if(left>0||!(e.unused>0))return f.apply(this,arguments);
+ GE_FREE=e.unused;GE_REL++;try{e.unused=Math.max(0,e.unused-(f.apply(this,arguments)||0))}finally{GE_FREE=null;GE_REL--}return 0}}
+// A running election whose single reached the limit on release day got no vote at all (older versions): count it again from day 1.
+function gv4Heal(e){if(!e||e.st!='voting'||!e.v2||!e.v4||e.final||!(e.salesDay>=e.vStart))return false;const x=geSingleOf(e);if(!x||!x.cd||!(x.cd.units>0)||Object.values(e.buy||{}).some(v=>v>0)||Object.values(e.votes||{}).some(v=>v>0)||!geLive(e).length||!geSegs().some(s=>s.n>0))return false;
+ const day=S.day,end=e.salesDay,U=x.cd.units,D=new Map((e.daily||[]).map(z=>[z.day,z])),bl=geSegs().map(s=>[s,s.bl]),tx=typeof fxTx=='function'?fxTx():null,tx0=tx&&JSON.stringify(tx),u0={mod:ui.mod,modNext:ui.modNext,geN:ui.geN,t:ui.t};
+ try{ui.t=1;ui.geN=[];Object.assign(e,{votes:{},last:{},ts:0,cast:0,pend:{},buy:{},kb:{},mot:{},prelim:[],unused:0,rc:null});delete e.vx;delete e._cd;delete e._cu;if(e.mv)e.mv.react={};const dv=(d,v)=>{const z=D.get(d);if(z)z.votes=v};
+  S.day=e.vStart;geRelAttr(e,U);dv(e.vStart,geCast2(e,e.vStart));
+  for(let d=e.vStart+1;d<=end;d++){S.day=d;for(const k in e.mot)e.mot[k]=+(1+(e.mot[k]-1)*.985).toFixed(4);geBuyDay(e,x,d);dv(d,geCast2(e,d));if(d==e.p1)gePrelimN(e,1);if(d==e.p2)gePrelimN(e,2)}
+ }finally{S.day=day;Object.assign(ui,u0);bl.forEach(([s,v])=>{s.bl=v});if(tx){for(const k in tx)delete tx[k];Object.assign(tx,JSON.parse(tx0))}}
+ return true}
+{const f=geDay;geDay=function(e){try{gv4Heal(e)}catch(x){console.error(x)}return f.apply(this,arguments)}}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.groups)S.groups.forEach(g=>gsWith(g.id,()=>(geS().list||[]).forEach(gv4Heal)))}catch(x){console.error(x)}return r}}

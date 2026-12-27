@@ -106,7 +106,7 @@ let GE_LIM=null;
 {const f=doRelease;doRelease=function(){const p=S.pj;let P=null;try{if(p&&p.ge&&p.status=='producing'&&p.sale){P=p;const act=p.sale.eds.filter(e=>!e.off);GE_LIM=act.some(e=>e.kind=='reg')?null:{cap:act.reduce((a,e)=>a+(+e.cap||0),0)};p.sale.eds=act;p.sale._off=p.sale.eds.length}}catch(x){}
  try{return f.apply(this,arguments)}finally{GE_LIM=null;void P}}}
 {const f=geStartVoting;geStartVoting=function(e,x){try{if(GE_LIM&&x&&x.cd&&x.cd.units>GE_LIM.cap){x.cd.units=GE_LIM.cap;x.sales=Math.min(x.sales||0,GE_LIM.cap)}}catch(z){}return f.apply(this,arguments)}}
-const geStockLeft=x=>{if(!x||!x.geEds||x.geEds.some(e=>e.kind=='reg'))return Infinity;return Math.max(0,x.geEds.reduce((a,e)=>a+(+e.cap||0),0)-((x.cd&&x.cd.units)||0))};
+let geStockLeft=x=>{if(!x||!x.geEds||x.geEds.some(e=>e.kind=='reg'))return Infinity;return Math.max(0,x.geEds.reduce((a,e)=>a+(+e.cap||0),0)-((x.cd&&x.cd.units)||0))};
 {const f=geBuyDay;geBuyDay=function(e,x,d){const R=geStockLeft(x);if(R<=0)return 0;if(R==Infinity)return f.apply(this,arguments);const B0={...(e.buy||{})},K0={...(e.kb||{})};let u=f.apply(this,arguments);
  if(u>R){const s=R/u;let kept=0;const ids=Object.keys(e.buy||{});ids.forEach(k=>{const add=(e.buy[k]||0)-(B0[k]||0);if(add<=0)return;const keep=Math.floor(add*s),cut=add-keep;e.buy[k]-=cut;e.pend[k]=Math.max(0,(e.pend[k]||0)-cut);kept+=keep;
   if(e.kb&&e.kb[k]!=null){const ka=(e.kb[k]||0)-(K0[k]||0);if(ka>0)e.kb[k]-=Math.min(ka,cut)}});u=kept}return u}}
