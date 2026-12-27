@@ -1640,3 +1640,9 @@ Data on a cover: layers carry `gz` (`bg` `lay` `cell` `mem` `over` `dec` `tx` `l
 
 - `js/ui/prof-def.js`: Audition page → "Default profile costume" per group (female and male base), stored in `S.pdc[group id] = {on, f, m}` and read live by `apEff`. New members wear it until a release gives them a costume of their own; `profSync` skips members who joined after the release, and `pdcFix` repairs older saves. Election frames on portraits: `S.set.noGef` (the big Member Profile always keeps its frame).
 - `js/ui/song-hair2.js`: the hairstyle editor is a tab of the Costume Studio with its own scrolling list; "Save + use in profile" also writes the hairstyle to the member's appearance and keeps the earlier one in `m.hzBak`.
+
+## Popularity-changing news (`js/ui/news-fame.js`, extends `news-resp.js`)
+
+- Every story about a member has an impact of its own (`NF_K`) times how far it travels (`NF_R`: among fans → biggest story of the year). 30% reaches her fans when it breaks; the response (`NF_NEG` / `NF_POS`) sizes the main wave and can backfire; weekly waves may follow (`S.nz.af`).
+- All changes are written to the real cohorts (`S.fb.segs`): fans leave (`fxFormer`), change their Kami Oshi or cool down one fan type; good news brings mostly Casual fans who become Regular over the following weeks. Elections read the same cohorts, so no election code was changed.
+- After a scandal a part of the lost fans can be won back (`S.nz.mem[id].rec`), only while she is active. Each story stores its waves (`n.nf.w`, `n.nf.main`, `af.next`), so nothing is applied twice. `S.nz.mem[id].log` feeds the member profile.
