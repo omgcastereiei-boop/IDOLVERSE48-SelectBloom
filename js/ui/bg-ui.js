@@ -16,7 +16,7 @@ function mvOfBg(id){const d=BGLIB.by[id];if(!d)return null;return d.mv||('bl_'+b
 function bgOfCover(b){if(!b)return null;if(b.type=='lib')return b.lib;if(b.type=='loc')return'cl:'+(b.loc||'school');if(BGT.includes(b.type))return'cg:'+b.type;return null}
 // every library asset is selectable as an MV location (existing ones are already there)
 BGLIB.on(d=>{const mid=mvOfBg(d.id);if(!mid||MV_LOC.some(l=>l.id==mid))return;
- if(d.id.startsWith('mx:')){const x=MVX.by[d.id.slice(3)];if(!x)return;const c=MVX_COST[x.cost]||MVX_COST.tk;MV_LOC.push({id:mid,n:x.n,city:x.city||'Tokyo',country:'Japan',kind:'x:'+x.id,rent:c[0],trav:c[1],hotel:c[2],coord:c[3],build:c[4]||0,ovs:false,x});return}
+ if(d.id.startsWith('mx:')){const x=MVX.by[d.id.slice(3)];if(!x)return;const c=MVX_COST[x.cost]||MVX_COST.tk;MV_LOC.push({id:mid,n:x.n,city:x.city||'Tokyo',country:x.ctryN||'Japan',kind:'x:'+x.id,rent:c[0],trav:c[1],hotel:c[2],coord:c[3],build:c[4]||0,ovs:!!x.ctryN&&x.ctryN!='Japan',x});return}
  if(d.src=='mv')return;const gfx=d.kind=='gfx',c=gfx?[35000,0,0,0,60000]:(MVX_COST[d.tier||'tk']||MVX_COST.tk);
  MV_LOC.push({id:mid,n:d.n,city:gfx?'Tokyo studio lot':(d.city||'Tokyo'),country:'Japan',kind:'b:'+d.id,rent:c[0],trav:c[1],hotel:c[2],coord:c[3],build:c[4]||0,ovs:false,lib:d.id,
   x:{id:d.id,lib:d.id,n:d.n,cat:d.cat,type:gfx?'studio':d.setting,tod:d.tods,wx:d.wxs,lt:gfx?(d.lts||MVX_LT.map(x=>x[0])):d.lts}})});

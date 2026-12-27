@@ -31,7 +31,7 @@ const BGLIB=(()=>{const list=[],by={},subs=[];let U=0;
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
  function norm(d,st){st=st||{};const o={v:cl(st.v|0,0,d.vars.length-1),tod:null,wx:null,lt:null};
   if(d.tods)o.tod=d.tods.includes(st.tod)?st.tod:(d.tods.includes('afternoon')?'afternoon':d.tods.includes('a')?'a':d.tods[0]);
-  if(d.wxs)o.wx=d.wxs.includes(st.wx)?st.wx:'sunny';if(d.lts)o.lt=d.lts.includes(st.lt)?st.lt:'std';return o}
+  if(d.ses)o.se=d.ses.includes(st.se)?st.se:'';if(d.wxs)o.wx=d.wxs.includes(st.wx)?st.wx:'sunny';if(d.lts)o.lt=d.lts.includes(st.lt)?st.lt:'std';return o}
  // size of the drawn art at zoom z and the pan room it leaves (canvas px)
  function geo(d,W,H,fr){const z=cl(+((fr||{}).z)||1,1,4),fit=(fr||{}).fit=='fit';if(d.adapt)return{s:1,nw:W,nh:H,w:W*z,h:H*z,ox:(W*z-W)/2,oy:(H*z-H)/2,z,fit:false};
   const nw=d.W||320,nh=d.H||180,s=(fit?Math.min(W/nw,H/nh):Math.max(W/nw,H/nh))*z,w=nw*s,h=nh*s;return{s,nw,nh,w,h,ox:Math.max(0,(w-W)/2),oy:Math.max(0,(h-H)/2),z,fit}}
@@ -65,7 +65,7 @@ const bgCatN=k=>(BG_CATS.find(c=>c[0]==k)||[k,k])[1],bgColN=k=>(BG_COLS.find(c=>
 // ---- MV scene library (MVX) — existing and every future MVX.add() ---------------------------------------------------
 const BG_MVCOL={school:['school'],urban:['city'],nature:['nature'],trad:['japanese'],indoor:[],ent:['stage'],s_fan:['fantasy','cute'],s_lux:['luxury','elegant'],s_ret:['retro'],s_dark:['dark'],s_fut:['cool'],s_art:['cool'],s_sea:[]};
 function bgFromMvx(d){const extra=/sakura|cherry|spring|flower/i.test(d.n)?['spring']:/autumn|maple/i.test(d.n)?['autumn']:/snow|christmas|winter/i.test(d.n)?['winter']:/beach|summer|sunflower|pool|festival|firework/i.test(d.n)?['summer']:[];
- return BGLIB.add({id:'mx:'+d.id,n:d.n,kind:'loc',src:'mv',cat:d.cat,setting:d.type,col:[...(BG_MVCOL[d.cat]||[]),...extra],tods:d.tod||null,wxs:d.wx||null,lts:d.lt||null,ltIn:true,W:MVX.W,H:MVX.H,city:d.city,draw:(o)=>MVX.svg(d.id,o.tod,o.wx,o.lt),mv:'x_'+d.id})}
+ return BGLIB.add({id:'mx:'+d.id,n:d.n,kind:'loc',src:'mv',cat:d.cat,setting:d.type,col:[...(BG_MVCOL[d.cat]||[]),...extra],tods:d.tod||null,wxs:d.wx||null,lts:d.lt||null,ses:d.type=='out'&&!d.trop?['','spring','summer','autumn','winter']:null,ltIn:true,W:MVX.W,H:MVX.H,city:d.city,draw:(o)=>MVX.svg(d.id,o.tod,o.wx,o.lt,o.se),mv:'x_'+d.id})}
 MVX.list.forEach(bgFromMvx);
 {const f=MVX.add;MVX.add=function(d){const r=f.apply(this,arguments);try{bgFromMvx(r||d)}catch(e){console.error(e)}return r}}
 // ---- classic MV locations (MV_LOC) ---------------------------------------------------------------------------------------

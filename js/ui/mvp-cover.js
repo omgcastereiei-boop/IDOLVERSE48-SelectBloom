@@ -1,0 +1,55 @@
+// =====================================================================================
+//  MV Production Department — MV cover composition (any number of members)
+// -------------------------------------------------------------------------------------
+//  v.cov = {ids:[…] (empty = the whole Senbatsu), sc: scene index, lay:'auto'|'line'|'arch'|'focus', pose, ttl, sd}.
+//  The cover is only a picture: it never changes who takes part in the MV, and the CD cover is separate.
+//  Sizes, rows, spacing and depth are computed from the number of members, so solo, duo, units, a full Senbatsu or a whole
+//  group stay readable. MVs published before this version keep the seven-member picture they had until it is edited.
+// =====================================================================================
+const mvpMemAny=id=>{try{return get(id)||(typeof hxAny=='function'?hxAny(id):null)}catch(e){return null}};
+const mvpCast=o=>{const v=mvOf(o),F=v.film;return F&&F.mem&&F.mem.length?F.mem:mvSen(o).map(m=>m.id)};
+function mvpCovIds(o){const v=mvOf(o),A=mvpCast(o),c=v.cov;if(c&&Array.isArray(c.ids)&&c.ids.length){const L=c.ids.filter(id=>mvpMemAny(id));if(L.length)return L}if(!c&&v.st=='published'&&!v.n2)return A.slice(0,7);return A}
+// rows (back to front) for n members: [scale of the figures, members per row]
+function mvpRows(n,lay){if(n<=1)return{h:[236],r:[[0]]};if(lay=='line'&&n<=14)return{h:[Math.min(188,Math.max(116,300/n*2.05))],r:[Array.from({length:n},(_,i)=>i)]};
+ const R=n<=2?1:n<=6?1:n<=14?2:n<=27?3:n<=44?4:n<=62?5:6,W=[];let left=n;for(let i=0;i<R;i++){const k=Math.round(left/(R-i)-(R>1&&i<R/2?.5*(R-1-2*i)/R:0));W.push(Math.max(1,Math.min(left,k)));left-=W[i]}if(left>0)W[0]+=left;W.sort((a,b)=>a-b);
+ const front=n==2?212:n==3?196:n<=6?172:n<=14?152:n<=27?132:n<=44?112:n<=62?98:86;let i=0;const r=W.map(k=>Array.from({length:k},()=>i++));return{h:W.map((_,k)=>front*(1-.075*k)),r}}
+function mvpFigs(o,ids,opt){opt=opt||{};const v=mvOf(o),F=v.film,cen=F&&F.cen?F.cen:(o.centers||[]),n=ids.length,ord=[...ids].sort((a,b)=>(cen.includes(b)?1:0)-(cen.includes(a)?1:0));if(!n)return'';
+ const lay=opt.lay||'auto',M=lay=='focus'&&n>=4?(()=>{const m=mvpRows(n-1,'auto');return{h:[Math.max(186,m.h[0]*1.24),...m.h.map(h=>h*.86)],r:[[0],...m.r.map(r=>r.map(i=>i+1))]}})():mvpRows(n,lay);
+ let out='';const base=184;for(let k=M.r.length-1;k>=0;k--){const row=M.r[k],h=M.h[k],w=h*.4,m=row.length,span=Math.min(312-w*.7,m>1?(w*(m<=3?.92:.8))*(m-1):0),gap=m>1?span/(m-1):0,up=M.r.length>1?k*(M.r.length>=5?20:M.r.length>=4?23:M.r.length==3?27:30):0;
+  // the best positions are in the middle of the row; every other row is shifted by half a step
+  const pos=Array.from({length:m},(_,i)=>i).sort((a,b)=>Math.abs(a-(m-1)/2)-Math.abs(b-(m-1)/2)),pl=row.map((ri,i)=>({id:ord[ri],i:pos[i]})).sort((a,b)=>Math.abs(b.i-(m-1)/2)-Math.abs(a.i-(m-1)/2));
+  if(k<M.r.length-1)out+=`<rect x="0" y="${(base-h*.55-up).toFixed(0)}" width="320" height="${(h*.62).toFixed(0)}" fill="url(#mvsh)" opacity=".5"/>`;
+  pl.forEach(({id,i})=>{const mm=mvpMemAny(id);if(!mm)return;const a=ap(mm),p=F&&F.cz&&F.cz[id]&&S.mvCz?S.mvCz[F.cz[id]]:czFor(o,id),arch=lay=='arch'||m>6?Math.pow(Math.abs(i-(m-1)/2)/Math.max(1,(m-1)/2),2)*7:0,x=160+(i-(m-1)/2)*gap,big=n==1?1.16:1,H=h*big,W=H*.4,y=base-up-arch-(n==1?172:n<=3?H*.86:n<=6?H*.9:H*.94);
+   const pose=opt.pose!=null&&opt.pose!==''?+opt.pose:POSE_OK[(parseInt(thHashS(o.id+':'+id+':'+(opt.sd||0)),36))%POSE_OK.length];
+   out+=`<svg x="${(x-W/2).toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="10 -2 80 200" overflow="visible">${fig(mm,{pose,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(p?{cd:p}:{})})}</svg>`})}
+ return`<defs><linearGradient id="mvsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171334" stop-opacity="0"/><stop offset=".6" stop-color="#171334" stop-opacity=".34"/><stop offset="1" stop-color="#171334" stop-opacity="0"/></linearGradient></defs>`+out}
+function mvpSceneFor(o){const v=mvOf(o),L=mvxScenes(v),c=v.cov;return(c&&c.sc!=null&&L[c.sc])||L.find(s=>s.id==v.loc)||L[0]}
+const mvpGname=()=>{try{return gsName()}catch(e){return''}};
+function mvpCoverInner(o){const v=mvOf(o),c=v.cov||{},sc=mvpSceneFor(o),ids=mvpCovIds(o),t=String(o.title||''),fs=Math.max(9,Math.min(19,300/Math.max(9,t.length)*1.5));let bg='';try{bg=mvxSceneSvg(sc)}catch(e){console.error(e)}
+ const tl=c.ttl===0?'':`<linearGradient id="mvtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a24" stop-opacity="0"/><stop offset="1" stop-color="#0d0a24" stop-opacity=".78"/></linearGradient><rect x="0" y="134" width="320" height="46" fill="url(#mvtg)"/><text x="12" y="166" font-family="Quicksand,Noto Sans Thai,Noto Sans JP,sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" fill="#fff">${esc(t)}</text><text x="12" y="${174.5}" font-family="Quicksand,sans-serif" font-weight="600" font-size="6.4" letter-spacing="1" fill="#ffe3b8">${esc((mvpGname()+' · '+MV_STY[v.style].n).toUpperCase())}</text>`;
+ return`<g>${bg}</g>${mvpFigs(o,ids,{lay:c.lay,pose:c.pose,sd:c.sd})}${tl}`}
+function mvpCovKey(o){const v=mvOf(o),ids=mvpCovIds(o),F=v.film;return'mvcv:'+thHashS(JSON.stringify([o.id,o.title,v.style,v.st=='published'?v.pub:0,mvxKey(mvpSceneFor(o)),v.cov||0,ids.map(id=>{const m=mvpMemAny(id);if(!m)return 0;const p=F&&F.cz&&F.cz[id]?F.cz[id]:czFor(o,id);return[id,ap(m),p]}),o.centers]))}
+function mvpCover(o,w){return cvImg(mvpCovKey(o),()=>{let r;if(typeof PT_RAW!='undefined')PT_RAW++;try{r=mvpCoverInner(o)}finally{if(typeof PT_RAW!='undefined')PT_RAW--}return r},320,180)}
+// mvThumb keeps its name and arguments: an <img> card everywhere, a complete drawing for exported pictures (documentary)
+mvThumb=function(o,w=160){const prev=typeof CZS_MV!='undefined'?CZS_MV:null;try{CZS_MV=o;const go=()=>w>=500?`<svg class="mvth" viewBox="0 0 320 180" width="${w}" xmlns="http://www.w3.org/2000/svg">${mvpCoverInner(o)}</svg>`:`<span class="mvth mvcv" style="width:${w}px">${mvpCover(o,w)}</span>`;return typeof hxRun=='function'&&mvOf(o).st=='published'?hxRun(hxMvAt(o),go,null,[]):go()}finally{CZS_MV=prev}};
+// scene preview: the whole lineup standing in the selected scene
+mvxPreview=function(o,sc){const prev=CZS_MV;CZS_MV=o;try{const ids=mvSen(o).map(m=>m.id),k='mvpv:'+thHashS(JSON.stringify([mvxKey(sc),ids,ids.map(id=>[ap(get(id)),czFor(o,id)])]));
+ return`<span class="mvxbig">${cvImg(k,()=>{PT_RAW++;try{return`<g>${mvxSceneSvg(sc)}</g>`+(ids.length?mvpFigs(o,ids,{lay:'auto'}):'')}finally{PT_RAW--}},320,180)}</span>`}finally{CZS_MV=prev}};
+// ---- editing ---------------------------------------------------------------------------------------------------------------------
+function mvpCov(){const o=mvSg(ui.mvs);if(!o)return null;const v=mvOf(o);v.cov=v.cov&&typeof v.cov=='object'?v.cov:{ids:v.st=='published'&&!v.n2?mvpCast(o).slice(0,7):[]};v.cov.ids=Array.isArray(v.cov.ids)?v.cov.ids:[];return{o,v,c:v.cov,A:mvpCast(o)}}
+function mvpCovSet(k,val){const X=mvpCov();if(!X)return;X.c[k]=val;render()}
+function mvpCovTog(id){const X=mvpCov();if(!X)return;let L=X.c.ids.length?X.c.ids:X.A.slice();const i=L.indexOf(id);if(i>=0){if(L.length<=1)return toast(MVP_T('The cover needs at least one member.','ปกต้องมีเมมเบอร์อย่างน้อยหนึ่งคน'),'err');L=L.filter(x=>x!=id)}else L=[...L,id];X.c.ids=L;render()}
+const mvpShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mvpCovPick(m){const X=mvpCov();if(!X)return;const A=X.A,cen=(X.v.film&&X.v.film.cen)||X.o.centers||[];if(m=='all')X.c.ids=A.slice();else if(m=='cen')X.c.ids=A.filter(id=>cen.includes(id)).length?A.filter(id=>cen.includes(id)):A.slice(0,1);else if(m=='none')X.c.ids=[A.find(id=>cen.includes(id))||A[0]];
+ else{const n=Math.max(1,Math.min(A.length,+(ui.mvcn||Math.min(7,A.length)))),keep=m=='rest'?(X.c.ids||[]).slice(0,n):[];X.c.ids=[...keep,...mvpShuf(A.filter(id=>!keep.includes(id)))].slice(0,n)}render()}
+// a group cover may also show members who are not in the MV (cover only)
+function mvpCovAdd(id){const X=mvpCov();if(!X||!get(id))return;if(!X.c.ids.length)X.c.ids=X.A.slice();if(!X.c.ids.includes(id))X.c.ids.push(id);render()}
+function mvpCovHtml(o){const v=mvOf(o),c=v.cov||{ids:[]},A=mvpCast(o),on=mvpCovIds(o),L=mvxScenes(v),n=Math.min(A.length,+(ui.mvcn||Math.min(7,A.length)))||1;ui.mvs=o.id;
+ const cell=id=>{const m=mvpMemAny(id);return m?`<button class="mvpm ${on.includes(id)?'on':''}" onclick="mvpCovTog(${id})">${ptc(m,46)}<span>${esc(m.name)}</span></button>`:''};
+ const extra=ui.mvcx?S.members.filter(m=>isAct(m)&&(typeof gsGid!='function'||gsGid(m)==gsAg())&&!A.includes(m.id)).map(m=>m.id):[];
+ return`<div class="mvpcov"><div class="mvpcovp">${mvThumb(o,480)}<small class="st">${MVP_T(`${on.length} member(s) on the cover. Only the picture changes: everyone chosen for the MV still takes part.`,`บนปก ${on.length} คน เปลี่ยนแค่ภาพปก ทุกคนที่อยู่ใน MV ยังถ่ายครบเหมือนเดิม`)}</small></div>
+ <div class="mvpcovc"><div class="row"><button class="b s" onclick="mvpCovPick('all')">${MVP_T('Everyone','ทุกคน')}</button><button class="b s" onclick="mvpCovPick('cen')">${MVP_T('Center only','เฉพาะเซ็นเตอร์')}</button><label class="st">${MVP_T('Number','จำนวน')} <input type="number" min="1" max="${A.length}" value="${n}" style="width:64px" onchange="ui.mvcn=+this.value;render()"></label><button class="b s" onclick="mvpCovPick('rand')">${MVP_T('Random','สุ่ม')}</button><button class="b s" onclick="mvpCovPick('rest')">${MVP_T('Keep chosen, randomise the rest','คงคนที่เลือก สุ่มที่เหลือ')}</button></div>
+ <div class="mvpms">${A.map(cell).join('')}${on.filter(id=>!A.includes(id)).map(cell).join('')}</div>
+ <label class="st"><input type="checkbox" ${ui.mvcx?'checked':''} onchange="ui.mvcx=this.checked?1:0;render()"> ${MVP_T('Also show other members of the group (cover only)','แสดงเมมเบอร์คนอื่นในวงด้วย (เฉพาะปก)')}</label>${extra.length?`<div class="mvpms">${extra.filter(id=>!on.includes(id)).map(id=>`<button class="mvpm" onclick="mvpCovAdd(${id})">${ptc(get(id),46)}<span>${esc(get(id).name)}</span></button>`).join('')}</div>`:''}
+ <div class="mvpr"><b>${MVP_T('Arrangement','การจัดวาง')}</b><div class="cvchips">${[['auto','Automatic rows','จัดแถวอัตโนมัติ'],['focus','Center in front','เซ็นเตอร์อยู่หน้า'],['arch','Arch','แถวโค้ง'],['line','One line (up to 14)','แถวเดียว (ไม่เกิน 14)']].map(([k,e,t])=>`<button class="cvchip ${(c.lay||'auto')==k?'on':''}" onclick="mvpCovSet('lay','${k}')">${MVP_T(e,t)}</button>`).join('')}<button class="cvchip" onclick="mvpCovSet('sd',${(c.sd|0)+1})">${MVP_T('New poses','เปลี่ยนท่าโพส')}</button><button class="cvchip ${c.ttl===0?'':'on'}" onclick="mvpCovSet('ttl',${c.ttl===0?1:0})">${MVP_T('Title on the cover','ชื่อเพลงบนปก')}</button></div></div>
+ ${L.length>1?`<div class="mvpr"><b>${MVP_T('Background scene','ฉากพื้นหลังปก')}</b><div class="mvpscs">${L.map((s,i)=>`<button class="mvpsc ${mvpSceneFor(o)===s?'on':''}" onclick="mvpCovSet('sc',${i})">${mvxThumb(s,'sm')}</button>`).join('')}</div></div>`:''}</div></div>`}

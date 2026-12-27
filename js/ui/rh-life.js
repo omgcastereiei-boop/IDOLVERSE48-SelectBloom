@@ -96,7 +96,7 @@ const rhsFloor=s=>4+s.af*.18+s.pk*.14;
 function rhsWeek(){rhsPoolAll().forEach(z=>{let M;try{M=rhMeta(z)}catch(e){return}const s=rhsGet(M);if(s.lw==S.day)return;s.lw=S.day;
   const floor=rhsFloor(s),seen=Math.max(s.pr||-1e9,(s.pc&&s.pc.last)??-1e9),near=S.day-seen<60;s.aw=floor+(s.aw-floor)*(near?.995:.988);
   // MV exposure: new views since last week
-  const mv=(M.o&&M.o.mv&&M.o.mv.st=='published'&&M.o.mv.v)||0;if(mv>0){const w0=s.mv||0;if(mv>w0*1.002)s.aw+=Math.min(2.2,.5*Math.log10(1+(mv-w0)/20000));s.mv=mv}
+  const mv=((M.o&&M.o.mv&&M.o.mv.st=='published'&&M.o.mv.v)||0)+(typeof mvpRetroViews=='function'?mvpRetroViews(M.gid,M.id):0);if(mv>0){const w0=s.mv||0;if(mv>w0*1.002)s.aw+=Math.min(2.2,.5*Math.log10(1+(mv-w0)/20000));s.mv=mv}
   if(rhInActive(M)){s.aw+=M.kind=='unit'?.24:.2;let pr=null;try{gsWith(M.gid,()=>{const T=rhOrigTh(M.gid,M.id),st=T&&thStage(T.sid);pr=st&&st.prefs&&st.prefs[M.id]?st.prefs[M.id].s:null})}catch(e){}if(pr!=null&&pr>62&&(s.afT||0)<4){const g=.06*(pr-62)/20;s.af+=g;s.afT=(s.afT||0)+g}}
   // affection never falls because of age alone (only an almost invisible settling over decades)
   s.af=s.af*.99993+.00007*20;

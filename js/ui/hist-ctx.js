@@ -19,7 +19,7 @@ hxWrap('slSingleHtml',x=>hxSingleAt(x));
 hxWrap('coverSvg');
 // Music Videos: each MV as it was when it was published
 const hxMvAt=o=>{const v=o&&o.mv;return v&&v.st=='published'?{rid:v.rid,day:v.pub}:null};
-hxWrap('mvThumb',o=>hxMvAt(o));hxWrap('mvOpen',id=>hxMvAt(S.songs[id]));
+hxWrap('mvThumb',o=>hxMvAt(o));hxWrap('mvOpen',id=>hxMvAt(mvSg(id)));
 hxWrap('plSongInfo',id=>{const o=S.songs[id];if(!o)return null;const x=S.singles.find(s=>s.mainId==id||(s.coup||[]).includes(id)||(s.tracks||[]).some(t=>t.id==id));return x?hxSingleAt(x):(o.relDay!=null?{day:o.relDay}:null)});
 // election ceremony pictures
 hxWrap('geScenes',e=>e?{day:(e.cer&&e.cer.day)||e.vEnd||S.day}:null);
@@ -36,7 +36,7 @@ if(typeof geProfRank=='function'){const f=geProfRank;geProfRank=function(m){try{
 // ---- Music Videos: a song set to "Music Video" always gets its MV on release (the older Video menu set only the song) -----
 {const f=doRelease;doRelease=function(){try{const p=S.pj;if(p&&p.status=='producing')usedSongs(p).forEach(i=>{const o=S.songs[i];if(o&&o.video=='mv'){const v=mvOf(o);if(v&&!v.on&&v.st!='published')v.on=true}})}catch(e){console.error(e)}return f.apply(this,arguments)}}
 // repair: released songs set to "Music Video" whose MV was never published get it (dated to their release)
-function hxMvRepair(){try{if(!S||!S.songs)return 0;let n=0;S.singles.forEach(x=>{[x.mainId,...(x.coup||[]),...((x.tracks||[]).map(t=>t.id))].filter((id,k,A)=>id&&A.indexOf(id)==k).forEach(id=>{const o=S.songs[id];if(!o||o.video!='mv')return;const v=mvOf(o);if(!v||v.st=='published')return;
+function hxMvRepair(){try{if(!S||!S.songs)return 0;let n=0;S.singles.forEach(x=>{[x.mainId,...(x.coup||[]),...((x.tracks||[]).map(t=>t.id))].filter((id,k,A)=>id&&A.indexOf(id)==k).forEach(id=>{const o=S.songs[id];if(!o||o.video!='mv')return;const v=mvOf(o);if(!v||v.st=='published')return;if(v.st!='plan'&&(v.tl||v.rel))return;// produced on its own schedule (mvp-release.js)
   v.on=true;if(!v.film)try{v.film=mvSnap(o);v.film.day=x.relDay??x.day}catch(e){}v.st='published';v.pub=x.relDay??x.day??S.day;v.rid=x.rid;v.single=x.title;v.track=id==x.mainId?'title':'coupling';v.v=0;v.dh=[];v.ev=[];v.bz=0;v.carry=0;try{mvInit(o,x)}catch(e){}n++})});return n}catch(e){console.error(e);return 0}}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{const n=hxMvRepair();if(n)console.log('MV repair:',n)}catch(e){}return r}}
 // ---- iPhone / iPad (WebKit): pictures turned into an image file keep their characters ---------------------------------

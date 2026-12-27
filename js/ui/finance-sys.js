@@ -40,7 +40,7 @@ function finScan(){if(!S)return;
  // singles (recording: per song), music videos (per filming day), elections (ceremony, revenue sharing)
  finCtx(()=>{(S.singles||[]).forEach(x=>{if(x.fj)return;x.fj=1;const per={};((x.ann&&x.ann.tracks)||[]).forEach(t=>(t.songs||[]).forEach(s=>(s.members||[]).forEach(id=>{if(id==null)return;per[id]=per[id]||new Set();per[id].add(s.id)})));
    const ids=Object.keys(per).map(Number);if(ids.length)finJob(ids,'rec',{key:'rec:'+(x.rid||x.pid||x.title),units:id=>per[id].size,desc:x.title,lbl:'recording',proj:'single:'+x.title})});
-  Object.values(S.songs||{}).forEach(o=>{const v=o.mv;if(!v||!v.film||v.fj)return;v.fj=1;const days=Math.max(1,Math.ceil(((MV_STY[v.style]||{}).days||1)*(Array.isArray(v.scenes)?1+.5*(new Set(v.scenes.map(s=>s.id)).size-1):1)));finJob(v.film.mem||[],'mv',{key:`mv:${o.id}:${v.film.day}`,units:days,desc:o.title,lbl:'MV filming',proj:'single:'+(v.single||o.title)})});
+  mvEvery().forEach(o=>{const v=o.mv;if(!v||!v.film||v.fj)return;v.fj=1;const days=v.cost&&v.cost.trip?Math.max(1,v.cost.trip.total):Math.max(1,Math.ceil(((MV_STY[v.style]||{}).days||1)*(Array.isArray(v.scenes)?1+.5*(new Set(v.scenes.map(s=>s.id)).size-1):1)));finJob(v.film.mem||[],'mv',{key:`mv:${o.id}:${v.film.day}`,units:days,desc:o.title,lbl:'MV filming',proj:'single:'+(v.single||o.title)})});
   ((S.ge&&S.ge.list)||[]).forEach(e=>{if(e.st=='done'&&!e.fj)finGeSettle(e)})});
  // drama: by role, when filming is over (release)
  try{(drS().list||[]).forEach(p=>{if(p.fj||!['air','done'].includes(p.status))return;p.fj=1;const ids=(p.cast||[]).map(c=>c.mid);finJob(ids,'drama',{key:'dr:'+p.id,units:id=>FIN_DR_UNITS[((p.cast||[]).find(c=>c.mid==id)||{}).role]||3,desc:p.title,lbl:'drama',proj:'drama:'+p.title})})}catch(e){}
@@ -59,7 +59,7 @@ function finGeSettle(e){e.fj=1;const V=e.votes||{},ids=Object.keys(V).filter(k=>
 // ---- 4. project estimates (shown before confirming; compared with the actual result) -----------------------------------------
 {const f=startSingle;startSingle=function(){const p=S.pj,t=p&&p.title;let est=null;try{if(p&&p.status=='draft'){const last=(S.singles||[]).at(-1),u=last?(last.sales||0):Math.round((S.fans||0)*.12);est={rev:u*FIN_CD_ALLOC,exp:cost(p).t}}}catch(e){}const r=f.apply(this,arguments);try{if(est&&S.pj&&S.pj.status=='producing')finEst('single:'+t,est.rev,est.exp,t)}catch(e){}return r}}
 {const f=ccConfirm;ccConfirm=function(){const C=ccCur();const r=f.apply(this,arguments);try{if(C&&C.status!='plan'){let rev=0;C.pf.forEach(p=>{Object.keys(p.tix||{}).forEach(k=>{const T=p.tix[k];rev+=(T.n||T.cap||0)*(T.price||0)*.8})});let exp=0;try{exp=ccRent(C).total}catch(e){}finEst('concert:'+C.name,rev,exp,C.name)}}catch(e){}return r}}
-{const f=mvConfirm;mvConfirm=function(id){const r=f.apply(this,arguments);try{const o=S.songs[id];if(o&&o.mv&&o.mv.st!='plan'){const k='single:'+(S.pj?S.pj.title:o.title),P=finS().proj[k];finEst(k,P?P.er:0,(P?P.ee:0)+mvCost(o).t,P&&P.lbl)}}catch(e){}return r}}
+{const f=mvConfirm;mvConfirm=function(id){const r=f.apply(this,arguments);try{const o=mvSg(id);if(o&&o.mv&&o.mv.st!='plan'){const k='single:'+(S.pj&&!o.retro?S.pj.title:o.title),P=finS().proj[k];finEst(k,P?P.er:0,(P?P.ee:0)+mvCost(o).t,P&&P.lbl)}}catch(e){}return r}}
 // ---- 5. daily: scan finished work; monthly cycle is called from tick() -----------------------------------------------------------
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{finScan()}catch(e){console.error('finance scan',e)}return r}}
 // ---- 6. migration of older saves (once) ---------------------------------------------------------------------------------------
@@ -69,7 +69,7 @@ function finMigrate(){if(!S)return;const X=finS();S.members.forEach(m=>finEmpSta
   if(nw!=old)finPost({a:nw-old,l:`Economy rebalance adjustment (${yen(old)} → ${yen(nw)})`,cat:'adj',key:'mig:v1',proj:null});
   // work completed before the overhaul is never paid again
   try{(xeS().list||[]).forEach(r=>{if(r.status=='done')r.fj=1;else if(r.status=='open'||r.status=='accepted'){if(r.pay)r.pay=Math.max(30000,Math.round(r.pay*.2/10000)*10000)}})}catch(e){}
-  finCtx(()=>{(S.singles||[]).forEach(x=>x.fj=1);Object.values(S.songs||{}).forEach(o=>{if(o.mv&&o.mv.film)o.mv.fj=1});((S.ge&&S.ge.list)||[]).forEach(e=>{if(e.st=='done'){e.fj=1;e.share=e.share||{legacy:1}}})});
+  finCtx(()=>{(S.singles||[]).forEach(x=>x.fj=1);mvEvery().forEach(o=>{if(o.mv&&o.mv.film)o.mv.fj=1});((S.ge&&S.ge.list)||[]).forEach(e=>{if(e.st=='done'){e.fj=1;e.share=e.share||{legacy:1}}})});
   try{(drS().list||[]).forEach(p=>{if(['air','done'].includes(p.status))p.fj=1})}catch(e){}try{Object.values((S.aw&&S.aw.years)||{}).forEach(Y=>{if(Y.done)Y.fj=1})}catch(e){}}}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{finMigrate();finTrim()}catch(e){console.error('finance migrate',e)}return r}}
 // all-time group totals include the archived (older than 400 days) transactions

@@ -10,7 +10,7 @@ var PL_STEP7=1;
 // ---- steps 4 · 5 · 6 -------------------------------------------------------------------------------------------------------
 function plMvDone(p,all){return all.every(id=>{const o=S.songs[id];if(!o||plReused(p,o))return true;const v=mvOf(o);return!v.on||v.st!='plan'})}
 function plMvStepHtml(p,all,dis){const alb=plAlb(p);
- return`<div data-step="4"><h3 class="sth">4 · Music Video</h3><p class="st">Choose for each song whether it gets a Music Video and plan it. The MV is filmed during production and published on Release Day. The Senbatsu and costumes chosen in steps 2–3 appear in the MV.</p>${all.map(id=>{const o=S.songs[id];if(!o)return'';const tg=`<span class="tag ${id==p.mainId?'tmain':'tcoup'}">${PL_ROLE(p,id)}</span>`;
+ return`<div data-step="4"><h3 class="sth">4 · Music Video</h3><p class="st">Choose for each song whether it gets a Music Video and plan it. The MV is filmed during production and released on the same day as the single, or on a date of its own. The Senbatsu and costumes chosen in steps 2–3 appear in the MV.</p>${all.map(id=>{const o=S.songs[id];if(!o)return'';const tg=`<span class="tag ${id==p.mainId?'tmain':'tcoup'}">${PL_ROLE(p,id)}</span>`;
   if(plReused(p,o))return`<div class="c songc"><div class="sh2">${tg}<b>${esc(o.title)}</b></div><p class="st">Released song: no new video.</p></div>`;
   return`<div class="c songc ${id==p.mainId?'main':''}"><div class="sh2">${tg}<b>${esc(o.title)}</b></div>${mvCardHtml(o,p,dis)}</div>`}).join('')}</div>`}
 function plSaleDone(p){if(plAlb(p)||p.ge)return true;try{return!seErrs(p).length}catch(e){return true}}

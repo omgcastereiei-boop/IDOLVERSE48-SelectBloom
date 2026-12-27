@@ -407,7 +407,7 @@ CFG.hsGap=30;CFG.debutMin=5;
 CFG.roadDest=[{id:'hok',n:'Hokkaido',kind:'dom'},{id:'toh',n:'Tohoku',kind:'dom'},{id:'kan',n:'Kanto',kind:'dom'},{id:'chu',n:'Chubu',kind:'dom'},{id:'kns',n:'Kansai',kind:'dom'},{id:'cgk',n:'Chugoku',kind:'dom'},{id:'shk',n:'Shikoku',kind:'dom'},{id:'kyu',n:'Kyushu & Okinawa',kind:'dom'},...['TH','CN','KR','TW','PH','US','UK'].map(c=>({id:'i'+c,n:NAT[c].n,kind:'intl'}))];
 const dowOf=d=>new Date(2026,3,1+d).getDay(),wd=d=>d==null?'—':new Date(2026,3,1+d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 const evDays=e=>e.type=='handshake'?[e.day,e.day2]:e.type=='road'?Array.from({length:e.dur||1},(_,i)=>e.day+i):[e.day];
-const busy=(mid,days,exId)=>(S.cal||[]).filter(e=>!e.done&&e.id!=exId&&e.type!='release'&&(e.members||[]).includes(mid)&&evDays(e).some(d=>days.includes(d)));
+const busy=(mid,days,exId)=>(S.cal||[]).filter(e=>!e.done&&e.id!=exId&&e.type!='release'&&(e.members||[]).includes(mid)&&evDays(e).some(d=>days.includes(d))).concat(typeof mvpAwayEv=='function'?mvpAwayEv(mid,days):[]);
 const uniq=a=>[...new Set(a)],singleMembersP=p=>uniq(usedSongs(p).flatMap(i=>S.songs[i].slots||[])).filter(id=>get(id)),singleMembersX=x=>uniq([x.mainId,...(x.types||[]).flatMap(t=>t.songs)].filter(i=>i&&S.songs[i]).flatMap(i=>S.songs[i].slots||[])).filter(id=>get(id));
 const hsDates=e=>`${wd(e.day)} & ${wd(e.day2)}`;
 function calTrim(){const D=S.cal.filter(e=>e.done);if(D.length>120){const drop=new Set(D.sort((a,b)=>a.day-b.day).slice(0,D.length-120).map(e=>e.id));S.cal=S.cal.filter(e=>!drop.has(e.id))}}

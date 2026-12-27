@@ -39,7 +39,7 @@ let CZS_MV=null; // the song whose MV is being drawn
 function czsMvCz(o,mid){const v=o&&o.mv,z=v&&v.cz&&v.cz[mid];if(!z||z=='song')return null;if(z.startsWith('lib:')){const d=czD(z.slice(4));return d?d.p:null}return null}
 {const f=czFor;czFor=function(o,mid){if(CZS_MV&&o===CZS_MV){const p=czsMvCz(o,mid);if(p)return p}return f.apply(this,arguments)}}
 ['mvSnap','mvxPreview','mvThumb'].forEach(n=>{const f=window[n];if(typeof f!='function')return;window[n]=function(o){const prev=CZS_MV;CZS_MV=o;try{return f.apply(this,arguments)}finally{CZS_MV=prev}}});
-function czsMvSet(id,mid,val){const o=S.songs[id];if(!o||!mvGuard(o))return;const v=mvOf(o);if(v.st!='plan')return toast(CZS_T('The MV budget is confirmed. Press “Revise plan” to change it.','ยืนยันงบ MV แล้ว กด “แก้ไขแผน” ก่อนเปลี่ยน'),'err');v.cz=v.cz||{};
+function czsMvSet(id,mid,val){const o=mvSg(id);if(!o||!mvGuard(o))return;const v=mvOf(o);if(v.st!='plan')return toast(CZS_T('The MV budget is confirmed. Press “Revise plan” to change it.','ยืนยันงบ MV แล้ว กด “แก้ไขแผน” ก่อนเปลี่ยน'),'err');v.cz=v.cz||{};
  if(mid==null){mvSen(o).forEach(m=>{if(val=='song')delete v.cz[m.id];else v.cz[m.id]=val})}else{if(val=='song')delete v.cz[mid];else v.cz[mid]=val}render()}
 function czsMvHtml(o,ed){const v=mvOf(o),M=mvSen(o),L=czLib().ds,dis=ed?'':'disabled';if(!M.length)return'';
  const opts=cur=>`<option value="song" ${!cur?'selected':''}>${CZS_T('Song costume','ชุดของเพลง')}</option>`+L.map(d=>`<option value="lib:${d.id}" ${cur=='lib:'+d.id?'selected':''}>${esc(d.name)}</option>`).join('');

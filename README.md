@@ -61,6 +61,8 @@ expressions, poses and costumes) and `tools/scene-preview.html` (all environment
 | `js/ui/th-cover.js` | Theater: open positions after a graduation or transfer, substitute choice and Trainee limit, Stage choice after a restructuring, overview picture, Encore costume record repair |
 | `js/ui/theater.js` | Theater Management: per-team and Trainee theaters, Stages and numbering, Setlist editor, Units, Centers, formations, costumes with versions, schedules, availability and Trainee replacement, audience, online membership, transitions, reuse, adoption, archive |
 | `js/ui/mv.js` | Music Video production: per-song MV choice, style / location / storyline planning, itemised dynamic budget, Week 3 filming, Release Day publication, daily views and Buzz, MV library |
+| `js/ui/mvp-*.js` | MV Production Department: location and permit data, storylines, planner rules, trip cost engine, covers, release dates and retrospective MVs, screens |
+| `js/art/mv-finish.js`, `mv-japan.js`, `mv-asia.js`, `mv-west.js` | MV scenes: lighting / season finish, Japan, Asia, Europe, America and Oceania |
 | `js/ui/stability.js` | Save safety (IndexedDB mirror, validation & repair, backups, recovery screen, auto-resume) and runtime guards |
 | `js/ui/event-visuals.js` | Event images (Release Day Mini Concert, Roadshow, Handshake Event) and Roadshow ↔ latest released single synchronization |
 | `js/ui/cover-fx.js` | CD Cover Studio: 40 picture filters with strength, manual adjustments, background-only mode and background blur (`d.fx`), Replace member (same pose, face, place, size, crop) |
@@ -539,20 +541,27 @@ Open **Theater** in the menu. Every team and the Trainees of each group run thei
 
 ## Music Videos
 
-For every song of a new single (Songs & tracklist step), choose **Produce Music Video** or **No Music Video**. Each MV has its own plan:
+For every song of a new single choose **Music Video (MV)**, **Dance Performance Video**, **PV** or **No Video**; Main and Coupling songs are independent. **Music Production › MV Department** is the home of all MV work: dashboard, productions, retrospective MVs, filming locations, storylines, release calendar and history.
 
-- **Style** (exactly one): Performance, Story, Cinematic, Conceptual, Location or Special Visual.
-- **Filming location**: 14 domestic (studios, school, street, beach, forest, garden, rooftop, amusement park, palace, Kyoto, snowfield, custom set …) or 12 overseas (Seoul, Bangkok, Shanghai, Taipei, Singapore, Hong Kong, Paris, London, Rome, Los Angeles, Hawaii, Bali). Each card shows its rent, travel and hotel costs and the estimated total.
-- **Storyline**: optional; a Story MV unlocks extra storylines. Genre and Concept never restrict any choice.
-- **Participants**: the song's own Senbatsu (Title Track and coupling songs have their own lineups), wearing the costumes assigned to that song in Costume Designer.
+Each MV is planned in seven steps:
 
-The budget is itemised from these choices: location rental, crew, sets, props and equipment, cast, VFX, travel and accommodation, coordination, post-production and other costs (set-up, equipment and effects follow the chosen style and storyline). The MV cover shows the Senbatsu in random poses against an illustrated backdrop of the location. Overseas shoots add flights, hotels and extra days.
+- **Style**: Performance, Story, Cinematic, Conceptual, Location or Special Visual.
+- **Story**: a Story MV starts from one of 147 concepts in 20 genres (synopsis, premise, suggested scene sequence, roles, atmosphere and visual direction). The other styles do not need one.
+- **Scenes**: up to 12, each with a purpose (Opening, Narrative, Solo, Group, Dance, Ending), time of day, weather and season. Scene sets can be saved and reused.
+- **Design**: set design, props, crew size, special equipment, visual effects, extra cast.
+- **Members**: regular MVs always use the song's whole Senbatsu in the song's costume.
+- **Cover**: any number of members, chosen by hand, at random, or part and part. It changes only the picture, never the casting.
+- **Budget & release**: itemised cost, route, schedule and release date.
 
-- Confirming pays it once through the ledger, and insufficient funds block confirmation.
-- Revising the plan, or changing the Senbatsu size, charges or refunds only the difference.
-- Cancelling before production refunds the budget.
+**Locations.** The Japan library, a separate International library (Korea, Thailand, Taiwan, Hong Kong, Singapore, China, France, Italy, UK, USA, Australia, Switzerland) and studio sets. Each place lists its character, suitable stories, seasons, difficulty, permits, hours, crew limit and an example estimate. A place that does not accept filming is blocked and offers alternatives.
 
-Filming happens in Week 3 and the production check in Week 4 of the unchanged 28-day schedule. The MV is published on its song's Release Day. Views are simulated every day: first-day interest from popularity, fans, Buzz, song sales, Senbatsu and Center, budget and choices, then decay, a long tail, and occasional viral or renewed-interest spikes (budget helps but guarantees nothing). Views add Buzz to the participating members. All MVs with their full history are listed under **Music Production › Music Videos** and in the Song Library.
+**Costs** are computed from flights, distance, headcount, nights, crew, equipment, rental, permits, local partners, insurance, meals, taxes and season. Several destinations form one route. Figures are game estimates from reference prices and assumed exchange rates, not quotations. Confirming pays once through the ledger, revising charges or refunds the difference, and a higher cost does not raise views.
+
+**Timing.** The standard production takes 28 days; trips abroad can take longer. An MV can be released before, with or after its single, never before it is finished, and an MV that is late never delays the single. Members on an overnight shoot are not available for theater shows or roadshows on those days.
+
+**Retrospective MVs.** A released song without an MV can get one **Original Version** (the remaining members of the original Senbatsu; missing members are shown, never replaced) and one **New Version** (any current members). The single, its Senbatsu history, track list and release date are not changed.
+
+Views are simulated every day from popularity, fans, Buzz, the song, creative fit, timing and chance, then decay with a long tail and occasional viral or renewed interest. Views add Buzz and fans.
 
 ## Member profiles & sorting (game-wide)
 

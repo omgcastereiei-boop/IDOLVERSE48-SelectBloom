@@ -14,11 +14,11 @@ function mv2Fix(v){if(!v||v.st!='plan')return v;if(!MV2_STY.includes(v.style))v.
 {const f=mvxSync;mvxSync=function(v){try{if(v&&Array.isArray(v.scenes)&&v.scenes.length>1)v.scenes=v.scenes.slice(0,1)}catch(e){}return f.apply(this,arguments)}}
 mvxAdd=function(){toast(MV2_T('An MV has one scene. Change the location instead.','MV มีซีนเดียว เปลี่ยนสถานที่แทนได้'),'err')};
 mvxDup=mvxAdd;
-{const f=mvSet;mvSet=function(id,k,val){if(k=='style'&&!MV2_STY.includes(val))return;const r=f.apply(this,arguments);try{const o=S.songs[id];if(o&&o.mv)mv2Fix(o.mv)}catch(e){}return r}}
+{const f=mvSet;mvSet=function(id,k,val){if(k=='style'&&!MV2_STY.includes(val))return;const r=f.apply(this,arguments);try{const o=mvSg(id);if(o&&o.mv)mv2Fix(o.mv)}catch(e){}return r}}
 // random location (any location except the current one)
-function mv2RandLoc(){const o=S.songs[ui.mvs];if(!o)return;const v=mvOf(o),cur=mvxScenes(v)[0].id;const L=MV_LOC.filter(l=>l.id!=cur&&(!ui.mv2ovs?!l.ovs:true));const X=L[Math.floor(Math.random()*L.length)];if(!X)return;ui.mvxi=0;mvxPick(X.id)}
+function mv2RandLoc(){const o=mvSg(ui.mvs);if(!o)return;const v=mvOf(o),cur=mvxScenes(v)[0].id;const L=MV_LOC.filter(l=>l.id!=cur&&(!ui.mv2ovs?!l.ovs:true));const X=L[Math.floor(Math.random()*L.length)];if(!X)return;ui.mvxi=0;mvxPick(X.id)}
 // random story concept
-function mv2RandStory(){const o=S.songs[ui.mvs];if(!o)return;const v=mvOf(o),c=ui.mv2cat;let L=MV_SC.map((x,i)=>i).filter(i=>i!==v.sc);if(c!=null&&c!=='all')L=L.filter(i=>Math.floor(i/10)==c);const i=L[Math.floor(Math.random()*L.length)];if(i==null)return;ui.mv2cat=Math.floor(i/10);mvScPick(i)}
+function mv2RandStory(){const o=mvSg(ui.mvs);if(!o)return;const v=mvOf(o),c=ui.mv2cat;let L=MV_SC.map((x,i)=>i).filter(i=>i!==v.sc);if(c!=null&&c!=='all')L=L.filter(i=>Math.floor(i/10)==c);const i=L[Math.floor(Math.random()*L.length)];if(i==null)return;ui.mv2cat=Math.floor(i/10);mvScPick(i)}
 // Story Concept picker: categories like the genre picker
 mvxConceptSection=function(o,v,ed){const F=ui.mvscf=ui.mvscf||{q:''},cur=mvScOf(v.sc),dis=ed?'':'disabled',q=(F.q||'').toLowerCase();
  if(ui.mv2cat==null)ui.mv2cat=v.sc!=null&&cur?Math.floor(v.sc/10):0;const cat=ui.mv2cat;
@@ -29,7 +29,7 @@ mvxConceptSection=function(o,v,ed){const F=ui.mvscf=ui.mvscf||{q:''},cur=mvScOf(
  <div class="row mv2act">${ed?`<button class="b s p" onclick="mv2RandStory()">🎲 ${MV2_T('Random story','สุ่มสตอรี่')}</button>`:''}<input class="mvscq" placeholder="Search concepts" value="${esc(F.q||'')}" oninput="ui.mvscf.q=this.value;clearTimeout(window.__mvsq);window.__mvsq=setTimeout(()=>{render();const i=document.querySelector('.mvscq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></div>
  <div class="mv2cats">${cats}</div>
  <div class="mvscgrid">${items.map(([x,i])=>`<button class="mvscc ${v.sc===i?'on':''}" ${dis} onclick="mvScPick(${i})"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join('')||'<p class="st">No concept matches.</p>'}</div></div>`};
-{const f=V.mvplan;V.mvplan=function(){let h=f.apply(this,arguments);try{const o=S.songs[ui.mvs],p=S.pj;if(!o||!p||!o.mv)return h;const v=mvOf(o),ed=!lockedSong(o.id)&&v.st=='plan';
+{const f=V.mvplan;V.mvplan=function(){let h=f.apply(this,arguments);try{const o=mvSg(ui.mvs),p=S.pj;if(!o||!p||!o.mv)return h;const v=mvOf(o),ed=!lockedSong(o.id)&&v.st=='plan';
   // styles: Performance / Story only
   h=h.replace(/<button class="mvcard[^"]*"[^>]*onclick="mvSet\('[^']+','style','(cine|concept|loc|sfx)'\)">[\s\S]*?<\/button>/g,'');
   h=h.replace('<div class="c"><h3>1 · MV Style <small class="st">choose one</small></h3><div class="mvgrid">',`<div class="c mv2sec"><h3><span class="mv2n">1</span> MV Style <small class="st">${MV2_T('Performance MV has no storyline','Performance MV ไม่มีสตอรี่')}</small></h3><div class="mvgrid mv2sty">`);
@@ -46,7 +46,7 @@ mvxConceptSection=function(o,v,ed){const F=ui.mvscf=ui.mvscf||{q:''},cur=mvScOf(
 // MV Library: sort by release date / views
 {const f=V.mvlib;V.mvlib=function(){let h=f.apply(this,arguments);try{const k=ui.mvSort||'new',a=h.indexOf('<div class="mvlib">');if(a<0)return h;
   const re=/<button class="c mvli" onclick="mvOpen\('([^']+)'\)">[\s\S]*?<\/button>/g,B=[];let m;while((m=re.exec(h)))B.push({id:m[1],h:m[0],i:m.index,e:m.index+m[0].length});if(!B.length)return h;
-  const val=id=>{const v=(S.songs[id]||{}).mv||{};return k=='new'||k=='old'?(v.pub|0):(v.v||0)};const sorted=[...B].sort((x,y)=>k=='old'||k=='low'?val(x.id)-val(y.id):val(y.id)-val(x.id));
+  const val=id=>{const v=(mvSg(id)||{}).mv||{};return k=='new'||k=='old'?(v.pub|0):(v.v||0)};const sorted=[...B].sort((x,y)=>k=='old'||k=='low'?val(x.id)-val(y.id):val(y.id)-val(x.id));
   h=h.slice(0,B[0].i)+sorted.map(x=>x.h).join('')+h.slice(B[B.length-1].e);
   const opts=[['new',MV2_T('Newest','ปล่อยล่าสุด')],['old',MV2_T('Oldest','ปล่อยเก่าสุด')],['views',MV2_T('Most views','ยอดวิวมากสุด')],['low',MV2_T('Fewest views','ยอดวิวน้อยสุด')]];
   h=h.replace('<div class="mvlib">',`<div class="row mv2sort"><span class="st">${MV2_T('Sort','เรียง')}</span>${opts.map(([x,n])=>`<button class="cvchip ${k==x?'on':''}" onclick="ui.mvSort='${x}';render()">${n}</button>`).join('')}</div><div class="mvlib">`)}catch(e){console.error(e)}return h}}
