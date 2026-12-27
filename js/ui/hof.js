@@ -52,15 +52,15 @@ function hfList(){const U=HFU(),L0=hfRank(U.k,U.g,U.f);hfOAAll();
  const by={rank:(a,b)=>b.tot-a.tot||(U.k=='center'?b.main-a.main:b.cen-a.cen)||a.last-b.last,name:(a,b)=>String((hfMem(a.mid)||{}).name).localeCompare((hfMem(b.mid)||{}).name),
   og:(a,b)=>{const x=hfOA(hfMem(a.mid)),y=hfOA(hfMem(b.mid));return(x?0:1)-(y?0:1)||(x&&y?(hfGName(x.gid).localeCompare(hfGName(y.gid))||x.gen-y.gen):0)||b.tot-a.tot}};
  const ranked=L0.slice().sort(by.rank),rk=new Map();let prev=null,pr=0;ranked.forEach((a,i)=>{const key=a.tot+'|'+(U.k=='center'?a.main:a.cen);if(key!==prev){pr=i;prev=key}rk.set(a.mid,pr)});
- L.sort(by[U.sort]||by.rank);
+ L.sort(ageS(U.sort,a=>hfMem(a.mid))||by[U.sort]||by.rank);
  const ogs=[...new Map(L0.map(a=>{const o=hfOA(hfMem(a.mid));return[hfOAKey(o),hfOAName(o)]})).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
  const top=U.sort=='rank'&&U.og=='all'?L.slice(0,3):[],rest=U.sort=='rank'&&U.og=='all'?L.slice(3):L;
  const card=(a,i)=>{const m=hfMem(a.mid);if(!m)return'';const o=hfOA(m),r=rk.get(a.mid);
-  return`<button class="hfrow ${r<3?'t'+r:''}" onclick="hfSet('mid',${a.mid})">${hfMedal(r)}<span class="hfpt">${ptc(m,52)}</span><span class="hfnm"><b>${esc(m.name)}</b><small>${esc(hfOAName(o))}</small></span>
+  return`<button class="hfrow ${r<3?'t'+r:''}" onclick="hfSet('mid',${a.mid})">${hfMedal(r)}<span class="hfpt">${ptc(m,52)}</span><span class="hfnm"><b>${esc(m.name)}</b><small>${U.sort.startsWith('age')?ageTag(m)+' · ':''}${esc(hfOAName(o))}</small></span>
   <span class="hfnum"><b>${a.tot}</b><small>${U.k=='center'?hfT('Centers','เซ็นเตอร์'):hfT('Senbatsu','เซ็มบัตสึ')}</small></span>
   <span class="hfsub">${U.k=='center'?`<i>${hfT('Main','เพลงหลัก')} <b>${a.main}</b></i><i>${hfT('Coupling','เพลงรอง')} <b>${a.coup}</b></i>`:`<i>${hfT('Center','เซ็นเตอร์')} <b>${a.cen}</b></i><i>${hfT('Under','อันเดอร์')} <b>${a.und}</b></i>`}</span></button>`};
  const pod=top.length?`<div class="hfpod">${[1,0,2].filter(i=>top[i]).map(i=>{const a=top[i],m=hfMem(a.mid),r=rk.get(a.mid);return m?`<button class="hfpc p${r}" onclick="hfSet('mid',${a.mid})"><span class="hfcrown">${hfMedal(r)}</span><div class="hfpf">${hfFig(m,r)}</div><b>${esc(m.name)}</b><small>${esc(hfOAName(hfOA(m)))}</small><em>${a.tot} <small>${U.k=='center'?hfT('centers','ครั้ง'):hfT('selections','ครั้ง')}</small></em></button>`:''}).join('')}</div>`:'';
- return`<div class="hftools"><label>${hfT('Sort','เรียง')} <select onchange="hfSet('sort',this.value)">${[['rank',hfT('Ranking','อันดับ')],['name',hfT('Name','ชื่อ')],['og',hfT('Original audition generation','รุ่นออดิชั่นเดิม')]].map(([k,n])=>`<option value="${k}" ${U.sort==k?'selected':''}>${n}</option>`).join('')}</select></label>
+ return`<div class="hftools"><label>${hfT('Sort','เรียง')} <select onchange="hfSet('sort',this.value)">${[['rank',hfT('Ranking','อันดับ')],['name',hfT('Name','ชื่อ')],['og',hfT('Original audition generation','รุ่นออดิชั่นเดิม')],...ageOp()].map(([k,n])=>`<option value="${k}" ${U.sort==k?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>${hfT('Original generation','รุ่นออดิชั่นเดิม')} <select onchange="hfSet('og',this.value)"><option value="all">${hfT('All','ทั้งหมด')}</option>${ogs.map(([k,n])=>`<option value="${esc(k)}" ${U.og==k?'selected':''}>${esc(n)}</option>`).join('')}</select></label><span class="st">${L.length} ${hfT('members','คน')}</span></div>
   ${pod}<div class="hflist">${rest.map(card).join('')||(top.length?'':`<p class="hfempty">${hfT('No records yet for this selection.','ยังไม่มีสถิติในหมวดนี้')}</p>`)}</div>`}
 // her profile outfit: the latest single costume, or the player's own profile design (apEff)

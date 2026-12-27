@@ -779,7 +779,7 @@ svg.mpf{cursor:zoom-in}svg.mpf:hover{filter:brightness(1.05) drop-shadow(0 0 3px
 .thsls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.thsln{font:800 11px Quicksand;color:#8f80a6;min-width:28px}.thsls .thptb{font-size:9px}.thsls .thmcm{display:inline-flex;flex-wrap:wrap;gap:2px}
 /* Center picker: only the value the list is sorted by */
 .thcpk .thfv{display:none}
-.thcpk[data-mlsort="fans"] .thfv[data-k="fans"]{display:inline-block}
+.thcpk[data-mlsort="age"] .thfv[data-k="age"]{display:inline-block}.thcpk[data-mlsort="fans"] .thfv[data-k="fans"]{display:inline-block}
 .thcpk[data-mlsort="buzz"] .thfv[data-k="buzz"]{display:inline-block}
 .thcpk[data-mlsort="pop"] .thfv[data-k="pop"]{display:inline-block}
 .thcpk[data-mlsort="sing"] .thfv[data-k="sing"]{display:inline-block}
