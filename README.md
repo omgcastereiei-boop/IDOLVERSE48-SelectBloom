@@ -1700,3 +1700,13 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 
 - 22 more looks in the preset group "H2" (57 in all): dark blazer with gold and red piping (buttoned / open); four wedding dresses with flowers in the hair, long gloves and a bow behind; four fringed western designs, each in yellow, orange, red and blue.
 - `CZX_LAP.<piece>.drape` (`h2Drape`): a floor-length gown is drawn as one cloth over both legs in sitting poses.
+
+## Single & Senbatsu Announcement (`js/ui/sa-core.js`, `sa-lines.js`, `sa-show.js`, `sa-ui.js`, `js/art/sa-art.js`)
+
+- Before production starts the producer books an announcement (step "Senbatsu Announcement"): an event of the group that EVERY active member attends (handshake, 2-Shot, road show, concert, MATSURI, external event, Theater) or a special event in the group's own Theater on a day when everybody is free. Formats: VTR or Producer.
+- State: `S.pj.sa` (`st: 'sched' | 'done'`, `day`, `ev`, `fmt`; after the show `songs[].seq` and `re`, one reaction per member). It moves to `single.sa` on release, for the recap and the replay.
+- `saLocked(p)` locks costumes, MV, sales, covers and `startSingle` until it was held. `saNeed(p)` lists the releases without an announcement: albums, special releases, units, the election result single and the Janken single.
+- `saCommit(p)` is the only place that announces: it fixes the project id (`sa.pid`), runs `wlReact` and `fbOnAnnounce` once, and stores the results. Production uses the same id, so nothing is counted twice.
+- `saTick` follows the event: moved → new date, cancelled or a member drops out → a new booking is needed. "Next day" waits for today's announcement; when several days are played at once it is held as booked.
+- Emotions: `saEmoOf` (mood, situation, personality, expectations, friends and rivals) → 13 emotions; `saLine` picks a comment that fits the member's situation and never repeats one while another is left.
+- Old saves: a draft whose costumes, MV or cover had begun is treated as already announced.

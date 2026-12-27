@@ -10,7 +10,7 @@
 //    except those who were in that group's previous Title Track Senbatsu.
 // =====================================================================================
 // which group a project / single key belongs to
-function srKeyMap(){const M=new Map();S.groups.forEach(g=>{(gsCtx(g.id,'singles')||[]).forEach(x=>{if(x.pid)M.set(x.pid,g.id);if(x.rid)M.set(x.rid,g.id)});const pj=gsCtx(g.id,'pj');if(pj&&pj.id)M.set(pj.id,g.id)});return M}
+function srKeyMap(){const M=new Map();S.groups.forEach(g=>{(gsCtx(g.id,'singles')||[]).forEach(x=>{if(x.pid)M.set(x.pid,g.id);if(x.rid)M.set(x.rid,g.id)});const pj=gsCtx(g.id,'pj');if(pj&&(pj.id||(pj.sa&&pj.sa.pid)))M.set(pj.id||pj.sa.pid,g.id)});return M}
 const srBlank=()=>({sel:0,cen:0,front:0,mid:0,back:0,none:0,cons:0,consNone:0,bestCons:0,prev:null,lastCen:null,firstSen:null,firstCen:null,keys:[],log:[]});
 // a member's Senbatsu record for one group (built from her overall record the first time)
 function srG(m,gid,KM){m.senRecG=m.senRecG||{};if(m.senRecG[gid])return m.senRecG[gid];const all=srOf(m),own=gsGid(m),kg=e=>KM.get(e.key)??own;

@@ -6,7 +6,7 @@ const idx=path.join(root,'index.html'),src=fs.readFileSync(idx,'utf8');
 const ver=f=>f+'?v='+require('crypto').createHash('sha1').update(fs.readFileSync(path.join(root,f))).digest('hex').slice(0,8);
 let html=src.replace(/(<link rel="stylesheet" href="|<script src=")((?:css|js)\/[^"?]+)(?:\?v=\w*)?"/g,(_,a,f)=>`${a}${ver(f)}"`);
 // art version: pictures of members kept on the players' devices stay valid until a file that draws characters changes
-const artF=fs.readdirSync(path.join(root,'js/art')).filter(f=>!/^(doc-bg|gm-art|cover-|mv-|bg-|xe-)/.test(f)).map(f=>'js/art/'+f).concat(['appearance-ui','costume-designer2','cz-acc','cz-layers','cz-studio3','grad2','naevis','song-hair'].map(f=>`js/ui/${f}.js`)).sort();
+const artF=fs.readdirSync(path.join(root,'js/art')).filter(f=>!/^(doc-bg|gm-art|sa-art|cover-|mv-|bg-|xe-)/.test(f)).map(f=>'js/art/'+f).concat(['appearance-ui','costume-designer2','cz-acc','cz-layers','cz-studio3','grad2','naevis','song-hair'].map(f=>`js/ui/${f}.js`)).sort();
 const artV=require('crypto').createHash('sha1').update(artF.map(f=>fs.readFileSync(path.join(root,f))).join('\n')).digest('hex').slice(0,10);
 html=html.replace(/<meta name="art-v" content="\w*">/,`<meta name="art-v" content="${artV}">`);
 if(html!=src)fs.writeFileSync(idx,html);

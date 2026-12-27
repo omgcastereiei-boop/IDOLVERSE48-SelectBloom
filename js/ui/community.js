@@ -111,7 +111,7 @@ function cmRecent(d,w){return d!=null&&d<=S.day&&d>=S.day-(w??1)}
 function cmCollect(){const E=[],main=cmMainId(),C=cmS();
  cmReal().forEach(g=>{const gid=g.id,H=cmHist(gid),gn=g.name,M=cmGMembers(gid).filter(m=>isAct(m)&&m.status!='trainee');
   // announced Senbatsu (the project is public once production started)
-  const p=gsCtx(gid,'pj');if(p&&p.status=='producing'){const so=gsCtx(gid,'songs')||{},o=so[p.mainId];if(o){const L=(o.slots||[]).filter(Boolean),cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(v=>v!=null),key='sen:'+gid+':'+(p.id||p.title);
+  const p=gsCtx(gid,'pj');if(p&&(p.status=='producing'||(p.status=='draft'&&p.sa&&p.sa.st=='done'&&p.sa.pid))){const so=gsCtx(gid,'songs')||{},o=so[p.mainId];if(o){const L=(o.slots||[]).filter(Boolean),cen=(o.centers&&o.centers.length?o.centers:[o.center]).filter(v=>v!=null),key='sen:'+gid+':'+(p.id||(p.sa&&p.sa.pid)||p.title);
    if(L.length&&C.seen[key]==null){const its=[],t=p.title||o.title,prev=H[H.length-1],sen=L.filter(id=>get(id));
     cen.forEach(c=>{if(!H.some(h=>h.cen.includes(c)))its.push({i:'firstCenter',sub:c,v:{m:c},w:3});else{const k=cmStreakCen(H,c)+1;if(k>=2)its.push({i:'repeatCenter',sub:c,v:{m:c,k},w:2})}});
     sen.filter(id=>!H.some(h=>cmIn(h,id))).slice(0,3).forEach(id=>its.push({i:'firstSen',sub:id,v:{m:id},w:2.5}));
@@ -228,7 +228,7 @@ function cmCampPost(x,first){const C=cmS(),g=grp(x.gid);if(!g)return 0;let H=[];
 // ---- trending --------------------------------------------------------------------------------------------------------------------
 function cmTrend(){const C=cmS(),T={};C.posts.filter(p=>S.day-p.d<=2).forEach(p=>{const k=p.top;if(!k)return;const w=[1,.6,.35][S.day-p.d]||.3,t=T[k]=T[k]||{k,lb:p.lb,tag:p.tag&&p.top==p.tag?p.tag:(p.tag||null),gid:p.gid,acc:new Set(),rp:0,lk:0,n:0,camp:p.cat=='camp'};
   t.acc.add(p.a);p.rp.forEach(r=>t.acc.add(r.a));t.rp+=p.rp.length*w;t.lk+=p.lk*w;t.n++});
- const cur=new Set();cmReal().forEach(g=>{const p=gsCtx(g.id,'pj');if(p&&p.status=='producing')cur.add('sen:'+g.id+':'+(p.id||p.title))});
+ const cur=new Set();cmReal().forEach(g=>{const p=gsCtx(g.id,'pj');if(p&&(p.status=='producing'||(p.sa&&p.sa.pid)))cur.add('sen:'+g.id+':'+(p.id||(p.sa&&p.sa.pid)||p.title))});
  const L=Object.values(T).map(t=>{let sc=t.acc.size*4+t.rp*2+t.lk/40;if(cur.has(t.k))sc*=1.3;if(t.camp)sc*=1.15;return{k:t.k,lb:t.lb,tag:t.tag,gid:t.gid,acc:t.acc.size,n:t.n,sc:Math.round(sc),camp:t.camp}}).filter(t=>t.acc>=3&&t.n>=2&&t.sc>=30).sort((a,b)=>b.sc-a.sc).slice(0,6);
  C.trend={d:S.day,L}}
 // ---- impact: aggregated, small, rate-limited, through the existing popularity formula ----------------------------------------
