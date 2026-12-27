@@ -2708,3 +2708,21 @@ body.lgfull{overflow:hidden}.lgstu{position:fixed;inset:0;z-index:19;background:
 /* member pictures inside table cells: a cell gives an svg no width of its own, so it collapsed to almost nothing (zero specificity: any other rule wins) */
 :where(td,th) :where(svg[data-ms="22"]){width:22px;height:auto;min-width:22px;vertical-align:middle}:where(td,th) :where(svg[data-ms="24"]){width:24px;height:auto;min-width:24px;vertical-align:middle}:where(td,th) :where(svg[data-ms="26"]){width:26px;height:auto;min-width:26px;vertical-align:middle}:where(td,th) :where(svg[data-ms="28"]){width:28px;height:auto;min-width:28px;vertical-align:middle}:where(td,th) :where(svg[data-ms="30"]){width:30px;height:auto;min-width:30px;vertical-align:middle}:where(td,th) :where(svg[data-ms="32"]){width:32px;height:auto;min-width:32px;vertical-align:middle}:where(td,th) :where(svg[data-ms="34"]){width:34px;height:auto;min-width:34px;vertical-align:middle}:where(td,th) :where(svg[data-ms="36"]){width:36px;height:auto;min-width:36px;vertical-align:middle}:where(td,th) :where(svg[data-ms="38"]){width:38px;height:auto;min-width:38px;vertical-align:middle}:where(td,th) :where(svg[data-ms="40"]){width:40px;height:auto;min-width:40px;vertical-align:middle}:where(td,th) :where(svg[data-ms="44"]){width:44px;height:auto;min-width:44px;vertical-align:middle}:where(td,th) :where(svg[data-ms="46"]){width:46px;height:auto;min-width:46px;vertical-align:middle}:where(td,th) :where(svg[data-ms="50"]){width:50px;height:auto;min-width:50px;vertical-align:middle}
 .cctab td:has(>svg[data-ms]){width:46px}
+
+/* default profile costume (Audition) */
+.pdccard{margin-top:8px}.pdcrow{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.pdcb{display:flex;gap:10px;align-items:center;flex:1 1 220px}.pdcfig{width:64px;height:auto;flex:none;border-radius:12px;background:linear-gradient(#fdf3f8,#eef4fd)}.gefrow{margin:4px 0 8px}
+/* hairstyle tab of the costume studio */
+.hzstage,.hzbar{display:none}.czz.czhairon .hzstage{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding:6px 6px 0}
+.czz.czhairon .czzst{flex-basis:calc(var(--czzst,40%)*.72)}.czz.czhairon .czzst>*:not(.hzstage){display:none!important}
+.hzstage #apprev{height:100%}.hzstage .approw{height:100%;align-items:stretch}.hzstage .approw>svg,.hzstage .apfull,.hzstage .apfull svg{height:100%!important;width:auto!important}
+.czz.czhairon .hzbar{display:flex;flex:none;flex-direction:column;gap:5px}.czz.czhair .czzact{display:none!important}
+.hzbar .row{flex-wrap:nowrap;gap:5px;margin:0;overflow-x:auto;scrollbar-width:none}.hzbar .row .b{flex:none;padding:7px 11px;font-size:12.5px;white-space:nowrap}
+.hzbar .apnav,.hzjump{flex-wrap:nowrap;display:flex;gap:5px;overflow-x:auto;margin:0;scrollbar-width:none}.hzbar .apnav .b{flex:none}.hzjump button{flex:none;border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:5px 10px;font:800 11px Quicksand;color:var(--ink);white-space:nowrap}
+.hzbar ::-webkit-scrollbar{display:none}.czz.czhairon #shz>h3,.czz.czhairon #shz>.st{display:none}.czz .hzed{display:block;margin:0}.czz .hzed .apth{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.czz .hzed .apth .tb{width:auto}
+body.czfs .czz .hzbar{min-width:0}@media (min-width:720px){body.czfs .czz .hzbar{grid-column:2;grid-row:3}body.czfs .czz.czhairon .czzst{height:auto}}
+.czz.czhairon .czzst{flex-basis:calc(var(--czzst,40%)*.6)}.czz.czhairon .czzgr button{min-height:34px;padding:3px 10px}.czz.czhairon .czzgr button .czzic{display:none}
+.czz .hzed .c{padding:6px;margin:0 0 6px;box-shadow:none}.czz.czhairon #shz{padding:4px;margin:0}.czz .hzed .bhg{margin:6px 0 4px;font-size:13px}
+.hzlay>summary{cursor:pointer;font:800 12.5px Quicksand;padding:6px 4px}.czz.czhairon .hzed .c>b:first-child,.czz.czhairon .hzed .c>b:first-child+.st,.czz.czhairon #shz>.row:has(>span.st:only-child){display:none}
+@media(min-width:900px){body.czfs .hzstage .approw{flex-direction:column;align-items:center;justify-content:center;gap:10px}body.czfs .hzstage .approw>svg{height:42%!important;border-radius:18px}body.czfs .hzstage .apfull{height:55%!important}}
+#shz{scroll-margin-top:90px}
+@media(min-width:701px){.hzed{display:grid;gap:14px;align-items:start}.hzed .apside{max-width:320px}.hzed>*{min-width:0}}

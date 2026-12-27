@@ -1635,3 +1635,8 @@ CD Cover Studio → "Smart cover" tab. It fills the normal editable cover design
 - `js/ui/cover-bged.js` background editor and own presets (`S.cvBgP`)
 
 Data on a cover: layers carry `gz` (`bg` `lay` `cell` `mem` `over` `dec` `tx` `logo`), palette links in `pi`; `d.gen` holds id, Type, concepts, members, visual center, background, layout, arrangement, text style, palette and logo; `d.pc = {all, mem}` holds photoshoot costumes. Settings of the running project: `S.pj.cvg.t[type]`. Regenerating a part replaces only unlocked layers of that part.
+
+## Default profile costume, hairstyle tab, election frame switch
+
+- `js/ui/prof-def.js`: Audition page → "Default profile costume" per group (female and male base), stored in `S.pdc[group id] = {on, f, m}` and read live by `apEff`. New members wear it until a release gives them a costume of their own; `profSync` skips members who joined after the release, and `pdcFix` repairs older saves. Election frames on portraits: `S.set.noGef` (the big Member Profile always keeps its frame).
+- `js/ui/song-hair2.js`: the hairstyle editor is a tab of the Costume Studio with its own scrolling list; "Save + use in profile" also writes the hairstyle to the member's appearance and keeps the earlier one in `m.hzBak`.
