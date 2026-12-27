@@ -49,7 +49,7 @@ const TU_CH=[
   {sel:'main',en:'CD sales and the monthly chart compare you with rival groups. Music Awards and the year-end festival are here too.',th:'ยอดขายซีดีและชาร์ตรายเดือนเทียบกับวงคู่แข่ง รางวัลเพลงและเทศกาลปลายปีก็อยู่ที่นี่'}]},
  {id:'shows',en:'Activities & Performances',th:'กิจกรรมและการแสดง',steps:[
   {sel:tuNav('theater'),tap:1,en:'Tap Theater.',th:'แตะ “เธียเตอร์”'},
-  {sel:'main',en:'Each team (and the Trainees) has its own Theater: build a Stage (setlist, units, formation, costumes), debut it and perform it on a schedule.',th:'แต่ละทีม (และเด็กฝึก) มีเธียเตอร์ของตัวเอง สร้างสเตจ (เซ็ตลิสต์ ยูนิต ฟอร์เมชัน ชุด) เปิดตัวแล้วแสดงตามตาราง'},
+  {sel:'main',en:'Your group needs its own theater first: choose a design and build it. Then build a Stage (setlist, units, formation, costumes), debut it and perform it on a schedule.',th:'วงต้องมีเธียเตอร์ของตัวเองก่อน เลือกแบบแล้วสร้าง จากนั้นสร้างสเตจ (เซ็ตลิสต์ ยูนิต ฟอร์เมชัน ชุด) เปิดตัวแล้วแสดงตามตาราง'},
   {sel:tuNav('events'),tap:1,en:'Tap Events.',th:'แตะ “อีเวนต์”'},
   {sel:'main .evhub',en:'Roadshows, Concerts, Request Hour, the General Election and the Janken Tournament. Handshake events come with your singles.',th:'โรดโชว์ คอนเสิร์ต Request Hour เลือกตั้งทั่วไป และจังเก้นทัวร์นาเมนต์ งานจับมือมาพร้อมซิงเกิล'},
   {sel:tuNav('xevents'),en:'Bookings: TV, radio, magazine and brand offers for your members. Media holds your own shows, documentaries and dramas.',th:'งานจ้าง: ข้อเสนอทีวี วิทยุ นิตยสาร และแบรนด์สำหรับเมมเบอร์ ส่วนเมนูสื่อมีรายการของวงเอง สารคดี และละคร'}]},
