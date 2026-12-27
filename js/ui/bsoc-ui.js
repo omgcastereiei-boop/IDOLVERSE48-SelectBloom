@@ -123,7 +123,9 @@ function bsComm(){let L=[];try{L=cmFeedAll(()=>true).slice(0,30)}catch(e){}const
 const BS_TABS=[['home','Home','หน้าแรก'],['members','Members','สมาชิก'],['live','Live','ไลฟ์'],['videos','Videos','วิดีโอ'],['voice','Voice','เสียง'],['theater','Theater','เธียเตอร์'],['gifts','Gifts','ของขวัญ'],['camp','Campaigns','แคมเปญ'],['sched','Schedule','ตารางงาน'],['comm','Community','คอมมูนิตี้']];
 function bsGo(t,mid){const U=BSU();U.tab=t;U.open=null;U.n=8;if(mid!=null){U.mid=mid;U.ptab='posts'}if(view!='bsoc'){U.prev=view;view='bsoc'}render();try{const el=document.querySelector('.bsmain');if(el)el.scrollTop=0}catch(e){}}
 function bsOpen(id){BSU().open='p:'+id;render()}function bsOpenL(id){BSU().open='l:'+id;render()}
-function bsClose(to){const U=BSU();view=to||U.prev||'dash';if(view=='bsoc')view='dash';render()}
+// the app covers the whole screen (its own section tabs too), so its back arrow is the only way out: it returns to the page it was
+// opened from — the Fanbase when that is unknown — and the menu never reopens it by itself (a section remembers its last game page)
+function bsClose(to){const U=BSU(),pv=U.prev&&U.prev!='bsoc'&&V[U.prev]?U.prev:'fanbase';U.prev=null;goView(to||pv)}
 V.bsoc=function(){const U=BSU(),B=bsS();let main='';
  if(!(S.groups||[]).some(g=>{try{return dbcDeb(g)}catch(e){return true}}))main=`<div class="bssplash"><h2>Bloom Social</h2><p>${bsT('Member accounts open on the day your group officially debuts. Until then there is no public fan activity.','บัญชีสมาชิกจะเปิดในวันที่วงเดบิวต์อย่างเป็นทางการ ก่อนหน้านั้นจะยังไม่มีความเคลื่อนไหวจากแฟน')}</p></div>`;
  else if(U.open&&U.open.startsWith('p:')){const id=U.open.slice(2),p=bsAllPosts(x=>x.id==id)[0];main=p?`<button class="bsback" onclick="ui.bs.open=null;render()">${bsI('back')}${bsT('Back','กลับ')}</button>${bsPostCard(p,1)}`:''}
@@ -219,6 +221,7 @@ try{Object.assign(I18N_TH,{'Bloom Social':'Bloom Social'})}catch(e){}
 .bscmf .cmp{background:#fff;border-radius:14px;margin-bottom:8px}
 `;const st=document.createElement('style');st.id='bsoc-css';st.textContent=css;document.head.appendChild(st)})();
 
+{const f=goView;goView=function(v){if(v=='bsoc'&&view!='bsoc')BSU().prev=view;return f.apply(this,arguments)}}
 // the app lives on <body> so no animated game container can trap the fixed layer
 {const f=render;render=function(){const r=f.apply(this,arguments);try{const old=document.body.querySelector(':scope>.bsapp');const inner=document.querySelector('#app .bsapp');
  if(view=='bsoc'&&inner){const st=old&&old.querySelector('.bsmain')?old.querySelector('.bsmain').scrollTop:0,same=old&&old.dataset.k==inner.dataset.k;if(old)old.remove();document.body.appendChild(inner);if(same){const mm=inner.querySelector('.bsmain');if(mm)mm.scrollTop=st}}
