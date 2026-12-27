@@ -1695,3 +1695,8 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 
 - Eight more looks in the preset group "H2" (35 in all): navy uniform with pink piping, bell leg covers and a heart bag (beret / bow clips); four different ivory lace dresses; fur jacket, crop top and layered denim mini (black / red).
 - Every part is a normal costume piece (recolourable, usable alone). New headpieces are on the page "H2 headpieces".
+
+## H2 outfits, part 3 (`js/art/cz-h2d.js`, `js/ui/cz-h2d-ui.js`)
+
+- 22 more looks in the preset group "H2" (57 in all): dark blazer with gold and red piping (buttoned / open); four wedding dresses with flowers in the hair, long gloves and a bow behind; four fringed western designs, each in yellow, orange, red and blue.
+- `CZX_LAP.<piece>.drape` (`h2Drape`): a floor-length gown is drawn as one cloth over both legs in sitting poses.
