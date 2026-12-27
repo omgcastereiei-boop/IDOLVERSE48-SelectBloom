@@ -1623,3 +1623,15 @@ Group & Team → Logo Studio (also the "Logo" button of each group). Every group
 - `js/ui/logo-studio.js` library, templates, generator and the layer editor
 - `js/ui/logo-cloth.js` logos on costumes (entries of the clothing-text list `p.TX` with `lg`): printed, embroidered or fabric patch
 - `js/ui/logo-cover.js` logo layers in the Cover Studio; `js/ui/logo-use.js` goods, concerts, tours, theater, posters, rankings, profiles, releases
+
+## Smart CD Cover Generator
+
+CD Cover Studio → "Smart cover" tab. It fills the normal editable cover design; nothing is flattened and every older cover opens as before.
+
+- `js/art/cover-gfx.js` 161 graphic elements (shapes, patterns, textures, decorations, frames, backdrops); `js/art/cover-bgs.js` 82 jacket backgrounds in 17 categories, three colour versions each. Add one with a `J(id, English, Thai, category, concepts, palettes, draw)` line. They also appear in the shared background library and MV Mode
+- `js/ui/cover-gen.js` engine: 21 concepts, 20 text styles, 12 layouts, 12 photo arrangements, member choice, costume colours → palette, layout measuring (faces, texts, logo, decorations). Each run tries several candidates and keeps the cleanest
+- `js/ui/cover-genui.js` tab, settings per Type, all-Types preview, quality check before Confirm (advice only)
+- `js/ui/cover-shoot.js` photoshoot costumes of one cover; the release, stage and equipped outfits never change
+- `js/ui/cover-bged.js` background editor and own presets (`S.cvBgP`)
+
+Data on a cover: layers carry `gz` (`bg` `lay` `cell` `mem` `over` `dec` `tx` `logo`), palette links in `pi`; `d.gen` holds id, Type, concepts, members, visual center, background, layout, arrangement, text style, palette and logo; `d.pc = {all, mem}` holds photoshoot costumes. Settings of the running project: `S.pj.cvg.t[type]`. Regenerating a part replaces only unlocked layers of that part.

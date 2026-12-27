@@ -30,12 +30,12 @@ function cvStudioRand(){if(typeof RCCV!='undefined'&&RCCV){try{snap();ui.cd=rcCv
  toast(CVM_T('Random cover created. Undo brings back your previous design.','สุ่มปกใหม่แล้ว กดย้อนกลับเพื่อกลับไปใช้แบบเดิมได้'));render()}
 // ---- page structure ----------------------------------------------------------------------------------------------------------
 {const f=V.cover;V.cover=function(){let h=f.apply(this,arguments);try{if(!h.includes('class="cvx"'))return h;
-  const rc=typeof RCCV!='undefined'&&RCCV,back=`<button class="cvtb t cvback" onclick="cvBackProd()" title="${rc?'Back to Studio Recording':'Back to Production'}">◀ <span>${rc?'Back to Studio Recording':'Back to Production'}</span></button>`,rnd=`<button class="cvtb t cvrand" onclick="cvStudioRand()" title="Random Cover">🎲 <span>Random Cover</span></button>`;
+  const rc=typeof RCCV!='undefined'&&RCCV,back=`<button class="cvtb t cvback" onclick="cvBackProd()" title="${rc?'Back to Studio Recording':'Back to Production'}">◀ <span>${rc?'Back to Studio Recording':'Back to Production'}</span></button>`,rnd=`<button class="cvtb t cvrand" onclick="cvStudioRand()" title="${CVM_T('Smart cover','สร้างปก')}">${cvI('gen')} <span data-notr>${CVM_T('Smart cover','สร้างปก')}</span></button>`;
   h=h.replace('<div class="cvtop">','<div class="cvtop">'+back).replace('<span class="cvsp"></span><button class="cvtb t" onclick="showPrev()">','<span class="cvsp"></span>'+rnd+'<button class="cvtb t" onclick="showPrev()">');
   // group drawer + properties + cover tools into one scrolling panel
   const cut=(s,a,b)=>{const i=s.indexOf(a);if(i<0)return[s,'',-1];const j=s.indexOf(b,i);if(j<0)return[s,'',-1];return[s.slice(0,i)+s.slice(j+b.length),s.slice(i,j+b.length),i]};
   let dr,pr,pt,at;[h,dr]=cut(h,'<aside class="cvdrawer','</aside>');[h,pr,at]=cut(h,'<aside class="cvprops','</aside>');[h,pt]=cut(h,'<details class="c cvprod"','</details>');
-  if(at>=0)h=h.slice(0,at)+`<div class="cvpanel cvkeep" data-k="pn">${pr}${dr}${pt}</div>`+h.slice(at);
+  if(at>=0)h=h.slice(0,at)+`<div class="cvpanel cvkeep" data-k="pn">${!cvSelIds().length&&!ui.cvCrop&&ui.cd.bg.type=='jk'||ui.cvTab=='gen'?dr+pr:pr+dr}${pt}</div>`+h.slice(at);
   h=h.replace('<div class="cvx">',`<div class="cvx ${cvmIsMob()?'cvmob':''}">`)}catch(e){console.error(e)}return h}}
 // ---- sizing: the workspace fills the visible screen between the app header and the bottom tab bar -------------------------
 function cvmLayout(){const x=document.querySelector('.cvx');if(!x)return;const mob=cvmIsMob();x.classList.toggle('cvmob',mob);const st=document.getElementById('cvstage');

@@ -28,7 +28,7 @@ function rcCvOpen(pid){const p=srGet(pid),fp=p&&rcS().fps[p.sid];if(!p||!fp)retu
  ui.cvCtx='album';EDS.length=0;EDS.push('Album Cover');ui.cd=p.cover?JSON.parse(JSON.stringify(p.cover)):rcCvDesign(p,fp,false);ui.ed='Album Cover';ui.hu=[];ui.hr=[];ui.sel=(ui.cd.layers.find(l=>l.t=='m')||{}).id||'bg';view='cover';render();try{window.scrollTo(0,0)}catch(e){}}
 function rcCvExit(go){if(!RCCV)return;const p=srGet(RCCV.pid),st=S.cov['Album Cover'];if(p&&ui.cd){const c=JSON.parse(JSON.stringify(ui.cd)),same=st&&JSON.stringify(st.layers)==JSON.stringify(c.layers)&&JSON.stringify(st.bg)==JSON.stringify(c.bg)&&JSON.stringify(st.fx||0)==JSON.stringify(c.fx||0);c.status=same?st.status:'draft';p.cover=c;p.cvv=(p.cvv||0)+1}
  const b=RCCV.bak;S.cov=b.cov;S.al=b.al;ui.cvCtx=b.ctx;ui.ed=b.ed;ui.cd=null;EDS.length=0;RCCV=null;if(go&&p){ui.rcp=p.id;view='recsr'}}
-{const f=render;render=function(){if(RCCV&&view!='cover')rcCvExit(0);return f.apply(this,arguments)}}
+{const f=render;render=function(){if(RCCV&&view!='cover'&&view!='covcz')rcCvExit(0);return f.apply(this,arguments)}}
 {const f=save;save=function(){if(!RCCV)return f.apply(this,arguments);const cur={cov:S.cov,al:S.al};S.cov=RCCV.bak.cov;S.al=RCCV.bak.al;try{return f.apply(this,arguments)}finally{S.cov=cur.cov;S.al=cur.al}}}
 {const f=tick;tick=function(){if(RCCV){rcCvExit(0);if(view=='cover')view='recsr'}return f.apply(this,arguments)}}
 {const f=newDesign;newDesign=function(ed){if(RCCV){const p=srGet(RCCV.pid),fp=p&&rcS().fps[p.sid];if(fp)return rcCvDesign(p,fp,false)}return f.apply(this,arguments)}}

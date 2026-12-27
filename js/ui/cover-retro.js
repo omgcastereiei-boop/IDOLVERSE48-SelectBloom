@@ -11,7 +11,7 @@ const rvId=x=>x&&(x.rid||x.id);
 function rvRecs(rid){const L=[...(S.singles||[]),...(S.albums||[])];try{((srxS()||{}).list||[]).forEach(p=>{if(p.rec)L.push(p.rec)})}catch(e){}return[...new Set(L)].filter(x=>x&&(x.rid==rid||x.id==rid))}
 function rvKeys(x){const K=Object.keys(x.covers||{});return K.length?K:[x.kind=='album'||!x.num?'Album Cover':'Type A']}
 // the studio fills in the default framing of the background; that alone is not a change
-const rvKey=d=>{const g={bz:1,bx:0,by:0,...(d.bg||{})};return JSON.stringify([Object.keys(g).sort().map(k=>[k,g[k]]),d.layers,d.ar,d.fx||0])},rvSame=(a,b)=>!!a&&!!b&&rvKey(a)==rvKey(b);
+const rvKey=d=>{const g={bz:1,bx:0,by:0,...(d.bg||{})};return JSON.stringify([Object.keys(g).sort().map(k=>[k,g[k]]),d.layers,d.ar,d.fx||0,d.pc||0])},rvSame=(a,b)=>!!a&&!!b&&rvKey(a)==rvKey(b);
 function rvClean(d,keep){const c=JSON.parse(JSON.stringify(d));(c.layers||[]).forEach(l=>{if(keep){if(l.t=='m')l.rvm=l.mid}else delete l.rvm});return c}
 function rvOpen(rid,ed){const x=rvRecs(rid)[0];if(!x)return;if(RVCV)rvExit(1);if(typeof RCCV!='undefined'&&RCCV)rcCvExit(0);const K=rvKeys(x);
  RVCV={S,rid,x,keys:K,bak:{cov:S.cov,al:S.al,wip:S.cvWip,ctx:ui.cvCtx,ed:ui.ed,view,get,at:HX_AT}};
@@ -29,7 +29,7 @@ function rvBack(keep){if(!RVCV)return;const v=RVCV.bak.view,n=rvExit(keep);view=
 function rvDiscard(){ask(RV_T('Discard the changes made since the last save?','ยกเลิกการแก้ไขที่ยังไม่ได้บันทึก?'),()=>{ui.mod=null;rvBack(0)},RV_T('Discard','ยกเลิกการแก้ไข'))}
 function rvOrig(){const o=RVCV&&rvRecs(RVCV.rid).map(x=>x.cov0&&x.cov0[ui.ed]).find(Boolean);if(!o)return;snap();ui.cd=rvClean(o,1);ui.sel='bg';toast(RV_T('Original cover is back. Save to use it.','นำปกเดิมกลับมาแล้ว กดบันทึกเพื่อใช้'));render()}
 {const f=syncEds;syncEds=function(){if(!RVCV)return f.apply(this,arguments);EDS.length=0;EDS.push(...RVCV.keys);if(ui.cd&&!EDS.includes(ui.ed))ui.cd=null}}
-{const f=render;render=function(){if(RVCV&&(view!='cover'||RVCV.S!==S)){const n=rvExit(1);if(n)rvMsg(n)}return f.apply(this,arguments)}}
+{const f=render;render=function(){if(RVCV&&((view!='cover'&&view!='covcz')||RVCV.S!==S)){const n=rvExit(1);if(n)rvMsg(n)}return f.apply(this,arguments)}}
 {const f=tick;tick=function(){if(RVCV){const v=RVCV.bak.view;rvExit(1);if(view=='cover')view=v&&v!='cover'?v:'music'}return f.apply(this,arguments)}}
 {const f=save;save=function(){if(!RVCV||RVCV.S!==S)return f.apply(this,arguments);const c={cov:S.cov,al:S.al,w:S.cvWip};try{rvCommit()}catch(e){console.error(e)}S.cov=RVCV.bak.cov;S.al=RVCV.bak.al;if(RVCV.bak.wip)S.cvWip=RVCV.bak.wip;else delete S.cvWip;try{return f.apply(this,arguments)}finally{S.cov=c.cov;S.al=c.al;if(c.w)S.cvWip=c.w;else delete S.cvWip}}}
 {const g=()=>{const n=rvCommit();ui.cd.status='confirmed';rvMsg(n);render()},a=saveDraft,b=confirmCov,c=cvBackProd;
