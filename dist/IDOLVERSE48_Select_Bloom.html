@@ -13721,7 +13721,7 @@ function gsTrConfirm(){const T=ui.gstr||{},m=get(+T.mid),dst=grp(+T.dst);if(!m||
   try{const tr2=(m.traits||[]).some(t=>/Energetic|Cheerful|Ambitious|Curious/i.test(t));if(typeof wlMood=='function')wlMood(m,tr2?'Excited':'Nervous',7)}catch(e){}
   ui.gstr={};toast(`${m.name} transferred to ${dst.name}${tName?' · '+tName:' as a Trainee'}. Her history in ${src?src.name:'the previous group'} is kept.`);render()},'Transfer')}
 // ---- groups: creation, identity, migration ---------------------------------------------------------
-function gsLogo(g,sz=40){if(!g)return'';const L=g.logo||{};return`<span class="gslogo" style="--gc:${g.color};width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.3)}px" title="${esc(g.name)}"><i>${esc(L.sym||'★')}</i><b>${esc(gsShort(g))}</b></span>`}
+function gsLogo(g,sz=40){if(!g)return'';const L=g.logo||{};return`<span class="gslogo" style="--gc:${g.color};width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.3)}px" title="${esc(g.name)}">${g.type=='unit'||g.type=='solo'?'':`<i>${esc(L.sym||'★')}</i>`}<b>${esc(gsShort(g))}</b></span>`}
 function gsInit(g,i){if(!g.type)g.type=i==0?'main':'sister';if(g.short==null)g.short=gsShort(g);g.logo=g.logo||{sym:GS_LOGO[i%GS_LOGO.length]};if(g.desc==null)g.desc='';if(g.formed==null)g.formed=g.founded??S.day;if(g.hq==null)g.hq='';}
 function gsMigrate(){if(!S||!Array.isArray(S.groups))return;S.groups.forEach(gsInit);if(S.ag==null||!grp(S.ag))S.ag=S.groups[0]?S.groups[0].id:null;S.groups.forEach(g=>{if(g.id!=S.ag&&!g.ctx)g.ctx=gsDefCtx(g);if(g.id==S.ag&&g.ctx){delete g.ctx}});
  if(S.ge&&Array.isArray(S.ge.list))S.ge.list.forEach(e=>{if(e.gid==null)e.gid=S.ag});gsFin();gsSched();S.members.forEach(m=>{if(m.kn&&!gsTeam(m.kn.tid))m.kn=null});if(!S.fin.tagged){S.led.forEach(e=>{e._t=1});S.fin.tagged=1}}
@@ -26295,7 +26295,7 @@ function czzDeEmoji(root){if(!root)return;const w=document.createTreeWalker(root
  root.querySelectorAll('option').forEach(o=>{if(CZ_EMO_RE.test(o.textContent)){CZ_EMO_RE.lastIndex=0;o.textContent=o.textContent.replace(CZ_EMO_RE,'').trim()}CZ_EMO_RE.lastIndex=0});
  root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el=>['title','placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&CZ_EMO_RE.test(v)){CZ_EMO_RE.lastIndex=0;el.setAttribute(a,v.replace(CZ_EMO_RE,'').trim())}CZ_EMO_RE.lastIndex=0}))}
 // ---- navigation ----------------------------------------------------------------------------------------------------------------
-function czzBack(){const all=[...document.querySelectorAll('.gebanner button,.plback button,.c.gebanner button,.czzpanel [data-tab="setup"] button,.plczh button')];
+function czzBack(){const all=[...document.querySelectorAll('.gebanner button,.plback button,.c.gebanner button,.czzpanel [data-tab="setup"] button,.plczh button')].filter(x=>!x.closest('.ubar'));
  const b=all.find(x=>/^\s*(?:[←◀]|Back\b|กลับ)/.test(x.textContent)||x.querySelector('.czicw svg path[d="M15 5 8 12l7 7"]')&&/Back|กลับ|Stage|Theater|Concert|Single|Election|Graduation/.test(x.textContent));
  czzFsExit();if(b){b.click();return}ui.czE=null;goView(view=='thcz'?'thset':view=='cccz'?'concert':view=='gradcz'?'former':'music')}
 function czzTab(t,g){ui.czzT=t;if(g!=null)ui.czzG=g;czzApply();if(t=='items'&&g!=null){const row=document.querySelectorAll('.czzsub .czsr')[g];if(row&&!row.querySelector('.on')){const b=row.querySelector('button');if(b)b.click()}}}
@@ -26316,7 +26316,7 @@ function czzBuild(){const g=document.querySelector('.czgrid');if(!g||!czzMob()||
  const lib=cz?root.querySelector(':scope > .czlib'):null,head=cz?root.querySelector(':scope > .czhead'):null,asg=cz?root.querySelector(':scope > .czasg'):null,nav=g.querySelector('.czcats'),sw=g.querySelector('.czstagewrap'),panel=g.querySelector('.czpanel');if(!nav||!sw||!panel)return false;
  const stage=sw.querySelector('.czstage'),pose=sw.querySelector('.czpose'),act=sw.querySelector('.czact'),d=cz&&czEditing&&czEditing(),h2=root.querySelector(':scope > h2.ht');
  // workflow controls of the other studios (member picker, presets, random, copy to members, hairstyle ...) stay as they are
- const setup=cz?[]:[...root.children].filter(c=>c!==g&&c!==h2&&!c.matches('.gssw,.locb,.gebanner,.czz,.czfsbar,script,style'));
+ const setup=cz?[]:[...root.children].filter(c=>c!==g&&c!==h2&&!c.matches('.gssw,.ubar,.locb,.gebanner,.czz,.czfsbar,script,style'));
  const title=cz?CZZ_T('Costume Studio','สตูดิโอชุด'):((h2&&h2.textContent.replace(CZ_EMO_RE,'').trim())||CZZ_T('Costume Studio','สตูดิโอชุด')),subt=cz?(d?d.name:''):(ui.czE&&ui.czE.mid&&get(ui.czE.mid)?get(ui.czE.mid).name:'');
  const z=document.createElement('div');z.className='czz';z.dataset.v=view;
  // 1 · top bar
@@ -29395,7 +29395,6 @@ if(typeof wlProfHtml=='function'){const f=wlProfHtml;wlProfHtml=function(m){let 
 // =====================================================================================
 const UT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const U_KIND={perm:['Permanent Unit','ยูนิตถาวร'],special:['Special Unit','ยูนิตพิเศษ'],shuffle:['Shuffle Unit','ยูนิตชัฟเฟิล']};
-const U_SYM=['◆','✦','❖','✧','◇','✶','✷','✸','☆','♢'];
 const U_COL=['#e05a8a','#5a8ae0','#8a5ae0','#3fb58f','#e0a23a','#d4485c','#2fa3c9','#9b6b4a','#6c7a89','#c45ac4'];
 const uIs=g=>!!g&&(g.type=='unit'||g.type=='solo');
 const uOf=gid=>{const g=S&&grp(gid);return uIs(g)?g:null};
@@ -29462,14 +29461,17 @@ function uBlockHtml(){const g=uCur();return`<div class="c ublk"><h2 class="ht">$
 function uInstallBlocks(){const names=new Set(U_BLOCK_V);SECS.forEach(s=>{if(!U_BLOCK_SEC.includes(s.k))return;s.v.forEach(x=>names.add(x[0]));(s.hid||[]).forEach(v=>names.add(v))});
  names.forEach(n=>{const f=V[n];if(typeof f!='function'||f._ub)return;const w=function(){if(uCur())return uBlockHtml();return f.apply(this,arguments)};w._ub=1;V[n]=w})}
 // group lists / switchers: real groups only
-['chrome'].forEach(n=>{const f=window[n];window[n]=function(){const args=arguments;let h=uScope(()=>f.apply(this,args),true);try{const g=uCur();if(g){const bar=`<div class="ubar"><span>${UT('Producing for','กำลังผลิตให้')} <b>${esc(g.name)}</b> · ${uTypeName(g)}</span><button class="b s" onclick="uOpen(${g.id})">${UT('Profile','โปรไฟล์')}</button><button class="b s p" onclick="uBack()">${UT('Back to the Main Group','กลับไปวงหลัก')}</button></div>`;const i=h.indexOf('<main'),j=i>=0?h.indexOf('>',i):-1;h=j>=0?h.slice(0,j+1)+bar+h.slice(j+1):bar+h}}catch(e){}return h}});
+['chrome'].forEach(n=>{const f=window[n];window[n]=function(){const args=arguments;let h=uScope(()=>f.apply(this,args),true);try{const g=uCur();if(g){const bar=`<div class="ubar"><span>${UT('Producing for','กำลังผลิตให้')} <b>${esc(g.name)}</b> · ${uTypeName(g)}</span><button class="b s" onclick="uOpen(${g.id})">${UT('Profile','โปรไฟล์')}</button>${U_WORK.includes(view)?`<button class="b s p" onclick="uWork()">${UT('Back to Single Production','กลับไปหน้าทำซิงเกิล')}</button>`:`<button class="b s p" onclick="uBack()">${UT('Back to the Main Group','กลับไปวงหลัก')}</button>`}</div>`;const i=h.indexOf('<main'),j=i>=0?h.indexOf('>',i):-1;h=j>=0?h.slice(0,j+1)+bar+h.slice(j+1):bar+h}}catch(e){}return h}});
 function uScopeV(n){const f=V[n];if(typeof f!='function'||f._us)return;const w=function(){const args=arguments;return uScope(()=>f.apply(this,args),true)};w._us=1;w._ub=f._ub;V[n]=w}
 ['groups','gscompany','gsroster','gstransfer','gskn','gsfin','gsrep','gscal','audition','janken','orgrs','orgsh','orghr','dash','manage','members','training','skills','drama','contracts','ctc'].forEach(uScopeV);
 if(typeof gsShares=='function'){const f=gsShares;gsShares=function(){const args=arguments;return uScope(()=>f.apply(this,args),false)}}
+// costume / Senbatsu / cover / MV pages of a unit's plan: the way back is the unit's own Single Production, never the main group
+const U_WORK=['senbatsu','songcz','costume','cover','mvplan'];
+function uWork(){const go=()=>{ui.czFrom=null;if(ui.scz||view=='costume'||view=='songcz')ui.czE=null;goView('music')};if((view=='songcz'||view=='costume')&&typeof czConfirmLeave=='function')czConfirmLeave(go);else if(view=='cover'&&typeof cvBackProd=='function')cvBackProd();else go()}
 function uBack(){const m=gsMain();ui.uView=1;try{gsSelect(m.id)}finally{ui.uView=0}}
 function uProduce(gid){const g=uOf(gid);if(!g)return;if(!uCanRelease(g)&&uState(g)!='active')return toast(UT('No new releases for this artist.','ศิลปินนี้ปล่อยผลงานใหม่ไม่ได้'),'err');if(gsAg()!=g.id){ui.uView=1;try{gsSelect(g.id)}finally{ui.uView=0}}view='music';render()}
 // ---- create / edit ------------------------------------------------------------------------------------------------------------
-function uNewForm(){return ui.unew=ui.unew||{name:'',kind:'perm',sym:U_SYM[0],color:U_COL[uUnits().length%U_COL.length],concept:'',desc:'',debut:'',mem:[],leader:null,q:'',gf:'all'}}
+function uNewForm(){return ui.unew=ui.unew||{name:'',kind:'perm',color:U_COL[uUnits().length%U_COL.length],concept:'',desc:'',debut:'',mem:[],leader:null,q:'',gf:'all'}}
 function uSet(k,v){const F=uNewForm();F[k]=v;if(k=='mem'&&!F.mem.includes(F.leader))F.leader=F.mem[0]||null;render()}
 function uTogMem(id){const F=uNewForm(),m=get(id);if(!uOkMem(m))return toast(UT('Inactive members cannot join a unit.','เมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');if(F.mem.includes(id))F.mem=F.mem.filter(x=>x!=id);else{if(F.mem.length>=12)return toast(UT('A unit has at most 12 members.','ยูนิตมีได้สูงสุด 12 คน'),'err');F.mem.push(id)}if(!F.mem.includes(F.leader))F.leader=F.mem[0]||null;render()}
 const uDayOf=s=>{if(!s)return null;try{const n=dateDay(new Date(s+'T00:00:00'));return Number.isFinite(n)?n:null}catch(e){return null}};
@@ -29478,12 +29480,12 @@ function uCreate(){const F=uNewForm(),name=String(F.name||'').trim();if(!name)re
  if(S.groups.some(g=>g.name.toLowerCase()==name.toLowerCase()))return toast(UT('That name is already used.','ชื่อนี้ถูกใช้แล้ว'),'err');
  const mem=F.mem.filter(id=>uOkMem(get(id)));if(mem.length<2||mem.length>12)return toast(UT('A unit needs 2 to 12 members.','ยูนิตต้องมีเมมเบอร์ 2–12 คน'),'err');
  const leader=mem.includes(F.leader)?F.leader:mem[0],deb=uDayOf(F.debut);
- const g={id:++S.gid,name,short:name.replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||name.slice(0,3),color:F.color,teams:[],cap:null,tl:{},active:true,founded:S.day,formed:S.day,debutDay:null,type:'unit',logo:{sym:F.sym},desc:String(F.desc||''),hq:'',
+ const g={id:++S.gid,name,short:name.replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||name.slice(0,3),color:F.color,teams:[],cap:null,tl:{},active:true,founded:S.day,formed:S.day,debutDay:null,type:'unit',logo:{},desc:String(F.desc||''),hq:'',
   unit:{kind:F.kind,concept:String(F.concept||''),debut:deb,leader,lh:[{mid:leader,d:S.day}],roster:mem.slice(),hist:mem.map(mid=>({mid,from:S.day,to:null})),st:'active',log:[]}};
  S.groups.push(g);g.ctx=gsDefCtx(g);try{gsInit(g,S.groups.length-1)}catch(e){}uLog(g,UT(`${uTypeName(g)} formed with ${mem.length} members.`,`ก่อตั้ง${uTypeName(g)} สมาชิก ${mem.length} คน`));
  mem.forEach(id=>{const m=get(id);try{hev(m,{t:'unit_join',gid:g.id,gname:g.name,txt:`Joined the unit ${g.name}`})}catch(e){}});ui.unew=null;ui.uid=g.id;view='unit';toast(UT(`${name} was formed.`,`ก่อตั้ง ${name} แล้ว`));render()}
 function uEdit(gid,k,v){const g=uOf(gid);if(!g)return;const U=g.unit;if(k=='name'){v=String(v||'').trim();if(!v)return;if(S.groups.some(x=>x!==g&&x.name.toLowerCase()==v.toLowerCase()))return toast(UT('That name is already used.','ชื่อนี้ถูกใช้แล้ว'),'err');g.name=v}
- else if(k=='desc')g.desc=String(v||'');else if(k=='sym')g.logo={...(g.logo||{}),sym:v};else if(k=='color')g.color=v;else if(U&&k=='concept')U.concept=String(v||'');else if(U&&k=='kind'&&U_KIND[v])U.kind=v;else if(U&&k=='debut')U.debut=uDayOf(v);render()}
+ else if(k=='desc')g.desc=String(v||'');else if(k=='color')g.color=v;else if(U&&k=='concept')U.concept=String(v||'');else if(U&&k=='kind'&&U_KIND[v])U.kind=v;else if(U&&k=='debut')U.debut=uDayOf(v);render()}
 // ---- member management -------------------------------------------------------------------------------------------------------
 function uAddMem(gid,id){const g=uOf(gid),m=get(id);if(!g||g.type!='unit')return;const U=g.unit;if(U.st=='disbanded')return toast(UT('The unit was disbanded.','ยูนิตยุบแล้ว'),'err');if(!uOkMem(m))return toast(UT('Inactive members cannot join a unit.','เมมเบอร์ที่ไม่ได้ทำงานเข้าร่วมยูนิตไม่ได้'),'err');
  if(U.roster.includes(id))return;if(U.roster.length>=12)return toast(UT('A unit has at most 12 members.','ยูนิตมีได้สูงสุด 12 คน'),'err');U.roster.push(id);U.hist.push({mid:id,from:S.day,to:null});if(U.leader==null)U.leader=id;uLog(g,UT(`${m.name} joined.`,`${m.name} เข้าร่วม`));try{hev(m,{t:'unit_join',gid:g.id,gname:g.name,txt:`Joined the unit ${g.name}`})}catch(e){}render()}
@@ -29496,7 +29498,7 @@ function uDisband(gid){const g=uOf(gid);if(!g||g.type!='unit'||g.unit.st=='disba
 const uSoloOf=mid=>uSolos().find(g=>g.solo&&g.solo.mid==mid&&!g.solo.end);
 function uSoloDebut(mid){mid=+mid;const m=get(mid);if(!uOkMem(m))return toast(UT('Only members in activity can debut solo.','เดบิวต์เดี่ยวได้เฉพาะเมมเบอร์ที่ทำงานอยู่'),'err');if(uSoloOf(mid))return toast(UT(`${m.name} is already a Solo Artist.`,`${m.name} เป็นศิลปินเดี่ยวอยู่แล้ว`),'err');
  const F=ui.usolo||{},name=String(F.name||m.name).trim()||m.name;if(S.groups.some(g=>g.name.toLowerCase()==name.toLowerCase()))return toast(UT('That name is already used.','ชื่อนี้ถูกใช้แล้ว'),'err');
- const g={id:++S.gid,name,short:name.replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||name.slice(0,3),color:F.color||bgOf(m)||U_COL[0],teams:[],cap:null,tl:{},active:true,founded:S.day,formed:S.day,debutDay:null,type:'solo',logo:{sym:F.sym||'✦'},desc:String(F.desc||''),hq:'',solo:{mid,debut:S.day,concept:String(F.concept||''),log:[]}};
+ const g={id:++S.gid,name,short:name.replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||name.slice(0,3),color:F.color||bgOf(m)||U_COL[0],teams:[],cap:null,tl:{},active:true,founded:S.day,formed:S.day,debutDay:null,type:'solo',logo:{},desc:String(F.desc||''),hq:'',solo:{mid,debut:S.day,concept:String(F.concept||''),log:[]}};
  S.groups.push(g);g.ctx=gsDefCtx(g);try{gsInit(g,S.groups.length-1)}catch(e){}uLog(g,UT(`${m.name} started her solo career.`,`${m.name} เริ่มกิจกรรมเดี่ยว`));try{hev(m,{t:'solo_debut',gid:g.id,gname:g.name,txt:`Solo debut as ${g.name}`})}catch(e){}
  ui.usolo=null;ui.uid=g.id;view='unit';toast(UT(`${m.name} is now a Solo Artist (${name}). She stays in her group, team and units.`,`${m.name} เป็นศิลปินเดี่ยว (${name}) แล้ว ยังอยู่ในวง ทีม และยูนิตเดิม`));render()}
 // ---- migrate (older saves have no units; nothing to change) / repair rosters --------------------------------------------------
@@ -29535,7 +29537,7 @@ function uNewHtml(){const F=uNewForm(),sel=F.mem.map(get).filter(Boolean);
  <label>${UT('Concept','คอนเซปต์')}<input value="${esc(F.concept)}" onchange="ui.unew.concept=this.value"></label>
  <label>${UT('Debut date (planned)','วันเดบิวต์ (วางแผน)')}<input type="date" value="${esc(F.debut||'')}" min="${uDateStr(S.day)}" onchange="ui.unew.debut=this.value"></label>
  <label>${UT('Description','คำอธิบาย')}<textarea onchange="ui.unew.desc=this.value">${esc(F.desc)}</textarea></label>
- <div><small>${UT('Logo','โลโก้')}</small><div class="row">${U_SYM.map(s=>`<button class="b s ${F.sym==s?'p':''}" onclick="uSet('sym','${s}')">${s}</button>`).join('')}</div><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="uSet('color','${c}')" aria-label="${c}"></button>`).join('')}</div><div class="row">${uLogo({name:F.name||'?',color:F.color,logo:{sym:F.sym}},48)}</div></div>
+ <div><small>${UT('Unit colour','สีประจำยูนิต')}</small><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="uSet('color','${c}')" aria-label="${c}"></button>`).join('')}</div><p class="st">${UT('Design the logo in the Logo Studio after this.','ออกแบบโลโก้ได้ในสตูดิโอโลโก้หลังจากนี้')}</p></div>
  </div></div>
  <div class="c"><h3>${UT('Members','เมมเบอร์')} (${sel.length}/12)</h3><p class="st">${UT('2–12 members from any team or sister group. Trainees can join.','2–12 คนจากทุกทีมหรือวงน้อง เด็กฝึกเข้าร่วมได้')}</p>
  ${sel.length?`<div class="row">${sel.map(m=>`<label class="uldr"><input type="radio" name="uld" ${F.leader==m.id?'checked':''} onchange="ui.unew.leader=${m.id};render()"> ${ptc(m,30)} ${esc(m.name)} ${F.leader==m.id?`<i class="tag">${UT('Leader','ลีดเดอร์')}</i>`:''}</label>`).join('')}</div>`:''}
@@ -29559,8 +29561,8 @@ V.unit=function(){const g=uOf(ui.uid);if(!g)return V.units();const solo=g.type==
    ${aw.length?`<div class="c"><h3>${UT('Awards','รางวัล')}</h3><ul class="ms">${aw.map(a=>`<li>${a.y} · <b>${esc(a.cat)}</b> · ${esc(a.nm||'')}</li>`).join('')}</ul></div>`:''}
    ${!solo&&st=='active'?`<div class="c uedit"><h3>${UT('Edit unit','แก้ไขยูนิต')}</h3><div class="gsform"><label>${UT('Name','ชื่อ')}<input value="${esc(g.name)}" onchange="uEdit(${g.id},'name',this.value)"></label><label>${UT('Type','ประเภท')}<select onchange="uEdit(${g.id},'kind',this.value)">${Object.entries(U_KIND).map(([k,n])=>`<option value="${k}" ${U.kind==k?'selected':''}>${UT(...n)}</option>`).join('')}</select></label>
     <label>${UT('Concept','คอนเซปต์')}<input value="${esc(U.concept||'')}" onchange="uEdit(${g.id},'concept',this.value)"></label><label>${UT('Debut date (planned)','วันเดบิวต์ (วางแผน)')}<input type="date" value="${U.debut!=null?uDateStr(U.debut):''}" onchange="uEdit(${g.id},'debut',this.value)" ${g.debut1?'disabled':''}></label><label>${UT('Description','คำอธิบาย')}<textarea onchange="uEdit(${g.id},'desc',this.value)">${esc(g.desc||'')}</textarea></label>
-    <div><small>${UT('Logo','โลโก้')}</small><div class="row">${U_SYM.map(s=>`<button class="b s ${(g.logo||{}).sym==s?'p':''}" onclick="uEdit(${g.id},'sym','${s}')">${s}</button>`).join('')}</div><div class="row">${U_COL.map(c=>`<button class="ucol ${g.color==c?'on':''}" style="background:${c}" onclick="uEdit(${g.id},'color','${c}')" aria-label="${c}"></button>`).join('')}</div></div></div>
-    <div class="row"><button class="b s warn" onclick="uDisband(${g.id})">${UT('Disband unit','ยุบยูนิต')}</button></div></div>`:''}`}
+    <div><small>${UT('Unit colour','สีประจำยูนิต')}</small><div class="row">${U_COL.map(c=>`<button class="ucol ${g.color==c?'on':''}" style="background:${c}" onclick="uEdit(${g.id},'color','${c}')" aria-label="${c}"></button>`).join('')}</div></div></div>
+    <div class="row"><button class="b s p" onclick="lgGo(${g.id})">${UT('Logo Studio','สตูดิโอโลโก้')}</button><button class="b s warn" onclick="uDisband(${g.id})">${UT('Disband unit','ยุบยูนิต')}</button></div></div>`:''}`}
  if(tab=='mem'&&!solo){const ro=st!='active',past=U.hist.filter(x=>x.to!=null),P=ui.umem=ui.umem||{q:'',gf:'all'};
   h+=`<div class="c"><h3>${UT('Current members','เมมเบอร์ปัจจุบัน')} (${M.length}/12)</h3><div class="umems">${M.map(m=>{const t=teamOf(m),gg=grp(gsGid(m));return`<div class="umem">${ptc(m,52)}<div style="flex:1"><b onclick="mpOpen(${m.id})">${esc(m.name)}</b>${U.leader==m.id?` <i class="tag">${UT('Leader','ลีดเดอร์')}</i>`:''}<div class="st">${esc(gg?gg.name:'')}${t?' · '+esc(t.name):''}</div></div>${ro?'':`${U.leader==m.id?'':`<button class="b s" onclick="uSetLeader(${g.id},${m.id})">${UT('Make leader','ตั้งเป็นลีดเดอร์')}</button>`}<button class="b s warn" onclick="uRemMem(${g.id},${m.id})">${UT('Remove','นำออก')}</button>`}</div>`}).join('')||`<p class="st">${UT('No active member.','ไม่มีเมมเบอร์')}</p>`}</div></div>
   ${ro?'':`<div class="c"><h3>${UT('Add members','เพิ่มเมมเบอร์')}</h3>${uPickList(U.roster,`uAddTog`,{f:P,path:'ui.umem'})}</div>`}
@@ -29579,10 +29581,10 @@ V.unit=function(){const g=uOf(ui.uid);if(!g)return V.units();const solo=g.type==
 function uAddTog(id){const g=uOf(ui.uid);if(!g)return;if(g.unit.roster.includes(id))return uRemMem(g.id,id);uAddMem(g.id,id)}
 // Solo Management + Solo Debut + Solo Discography
 V.soloart=function(){const L=uSolos(),tab=ui.sot||'list';const head=`<h2 class="ht">${UT('Solo Artists','ศิลปินเดี่ยว')}</h2><div class="row gstabs"><button class="tabb ${tab=='list'?'on':''}" onclick="ui.sot='list';render()">${UT('Solo Management','จัดการศิลปินเดี่ยว')}</button><button class="tabb ${tab=='new'?'on':''}" onclick="ui.sot='new';render()">${UT('Solo Debut','เดบิวต์เดี่ยว')}</button></div>`;
- if(tab=='new'){const F=ui.usolo=ui.usolo||{mid:null,name:'',concept:'',desc:'',sym:'✦',color:null,q:'',gf:'all'},m=get(F.mid);
+ if(tab=='new'){const F=ui.usolo=ui.usolo||{mid:null,name:'',concept:'',desc:'',color:null,q:'',gf:'all'},m=get(F.mid);
   return head+`<div class="c"><p class="st">${UT('Eligible: active members and Trainees. She keeps her main group, team and units; a Solo Artist profile and its own discography are created. Solo songs inside a group single stay group releases.','มีสิทธิ์: เมมเบอร์ที่ทำงานอยู่และเด็กฝึก ยังอยู่ในวงหลัก ทีม และยูนิตเดิม จะสร้างโปรไฟล์ศิลปินเดี่ยวและผลงานแยก เพลงโซโล่ในซิงเกิลของวงยังนับเป็นผลงานวง')}</p></div>
   ${m?`<div class="c uform"><div class="row">${ptc(m,64)}<b>${esc(m.name)}</b><button class="b s" onclick="ui.usolo.mid=null;render()">${UT('Change','เปลี่ยน')}</button></div><div class="gsform"><label>${UT('Artist name','ชื่อศิลปิน')}<input value="${esc(F.name||m.name)}" onchange="ui.usolo.name=this.value"></label><label>${UT('Concept','คอนเซปต์')}<input value="${esc(F.concept)}" onchange="ui.usolo.concept=this.value"></label><label>${UT('Description','คำอธิบาย')}<textarea onchange="ui.usolo.desc=this.value">${esc(F.desc)}</textarea></label>
-   <div><small>${UT('Logo','โลโก้')}</small><div class="row">${U_SYM.map(s=>`<button class="b s ${F.sym==s?'p':''}" onclick="ui.usolo.sym='${s}';render()">${s}</button>`).join('')}</div><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="ui.usolo.color='${c}';render()" aria-label="${c}"></button>`).join('')}</div></div></div>
+   <div><small>${UT('Artist colour','สีประจำศิลปิน')}</small><div class="row">${U_COL.map(c=>`<button class="ucol ${F.color==c?'on':''}" style="background:${c}" onclick="ui.usolo.color='${c}';render()" aria-label="${c}"></button>`).join('')}</div><p class="st">${UT('Design the logo in the Logo Studio after this.','ออกแบบโลโก้ได้ในสตูดิโอโลโก้หลังจากนี้')}</p></div></div>
    <div class="row"><button class="b p" onclick="uSoloDebut(${m.id})">${UT('Solo Debut','เดบิวต์เดี่ยว')}</button></div></div>`:
   `<div class="c"><h3>${UT('Choose the member','เลือกเมมเบอร์')}</h3>${uPickList([],'uSoloPick',{f:F,path:'ui.usolo'})}</div>`}`}
  const act=L.filter(g=>uState(g)=='active'),end=L.filter(g=>uState(g)!='active');
@@ -32327,7 +32329,7 @@ const GD=[
  a:['Group & Team › Team Restructuring / Shuffle Team','กลุ่มและทีม › ปรับโครงสร้างทีม / สับเปลี่ยนทีม'],s:[['Start a draft and move members.','เริ่มร่างแล้วย้ายเมมเบอร์'],['Check the change list.','ตรวจรายการที่เปลี่ยน'],['Announce; history keeps every past structure.','ประกาศ ประวัติจะเก็บโครงสร้างเก่าทุกครั้ง']],r:[],t:[],rel:['groups','theater']},
 {id:'units',c:'group',img:'units',go:'units',n:['Units & Solo Artists','ยูนิตและศิลปินเดี่ยว'],
  i:['Smaller formations inside your company.','กลุ่มย่อยภายในบริษัท'],w:['A unit (2–12 members from any team or sister group, Trainees included) or a Solo Artist releases its own singles and albums; members stay in their group and team.','ยูนิต (2–12 คน จากทีมใดหรือวงน้องสาวก็ได้ รวมเด็กฝึก) หรือศิลปินเดี่ยวปล่อยซิงเกิลและอัลบั้มของตัวเอง เมมเบอร์ยังอยู่วงและทีมเดิม'],
- a:['Group & Team › Units / Solo Artists','กลุ่มและทีม › ยูนิต / ศิลปินเดี่ยว'],s:[['Create a unit and choose members.','สร้างยูนิตและเลือกเมมเบอร์'],['Switch to it with the group selector to plan its releases.','สลับไปที่ยูนิตด้วยตัวเลือกวงเพื่อวางแผนผลงาน']],r:[],t:[],rel:['groups','single']},
+ a:['Group & Team › Units / Solo Artists','กลุ่มและทีม › ยูนิต / ศิลปินเดี่ยว'],s:[['Create a unit and choose members.','สร้างยูนิตและเลือกเมมเบอร์'],['Switch to it with the group selector to plan its releases.','สลับไปที่ยูนิตด้วยตัวเลือกวงเพื่อวางแผนผลงาน'],['The main song is sung by every member of the unit; arrange positions and Center. Coupling songs can use fewer members.','เพลงหลักใช้เมมเบอร์ทุกคนในยูนิต จัดตำแหน่งและเซ็นเตอร์ได้ ส่วนเพลงรองเลือกเมมเบอร์บางคนได้']],r:[],t:[],rel:['groups','single']},
 // ---- Training & Care ----
 {id:'training',c:'care',img:'training',go:'training',n:['Training & skills','การฝึกซ้อมและทักษะ'],
  i:['Members grow by practising and by working.','เมมเบอร์เก่งขึ้นจากการซ้อมและการทำงานจริง'],w:['The Practice Room shows today’s self and group practice and each member’s motivation. Real work — theater, concerts, events, handshakes — gives Vocal, Dance or Variety experience.','ห้องซ้อมแสดงการซ้อมเองและซ้อมกลุ่มของวันนี้ และแรงจูงใจของแต่ละคน งานจริง เช่น เธียเตอร์ คอนเสิร์ต อีเวนต์ งานจับมือ ให้ประสบการณ์ร้อง เต้น หรือวาไรตี้'],
@@ -51151,6 +51153,60 @@ mvOpen=function(id){const o=mvSg(id),v=o&&o.mv;if(!v||v.st!='published')return;c
 {const f=mvpGo;mvpGo=function(id){ui.mod=null;return f.apply(this,arguments)}}
 // the chosen step stays visible in the tab strip on phones
 {const f=render;render=function(){const r=f.apply(this,arguments);if(view=='mvplan'||view=='mvdept')try{const b=document.querySelector('.mvptabs'),t=b&&b.querySelector('.on');if(t&&b.scrollWidth>b.clientWidth)b.scrollLeft=t.offsetLeft-b.offsetLeft-(b.clientWidth-t.offsetWidth)/2}catch(e){}return r}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Units: Senbatsu of a unit / solo release
+//   · the default Senbatsu name of every song is the unit's own name (it can still be renamed)
+//   · the main song is always sung by every active member of the unit: nobody is picked or left out,
+//     only positions, rows and Centers are arranged. The lineup follows the unit's roster while the plan is a draft
+//   · inside a unit's costume / Senbatsu / cover pages the way back leads to the unit's own Single Production
+//  Coupling songs keep their free choice among the unit's members.
+// =====================================================================================
+const uSenName=g=>String(g.name||'').replace(/[<>"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,30)||'Senbatsu';
+// the main song of the unit's draft (decided lineups — votes, elections, reused songs — are left alone)
+function uFixed(o){const g=uCur(),p=S&&S.pj;return!!(g&&p&&o&&o.fm&&o.id==p.mainId&&p.status=='draft'&&!p.ssv&&!o.ge&&!o.jk&&!plReused(p,o)&&!lockedSong(o.id))}
+function uFixLine(o){const E=elig(o);if(!E.length)return;const f=o.fm,want=E.map(m=>m.id),W=new Set(want),have=f.sl.map(x=>x.m).filter(Boolean),H=new Set(have);let ch=false;
+ if(o.tm){o.tm=null;ch=true}
+ if(f.sl.length!=want.length||have.length!=want.length||H.size!=have.length||have.some(id=>!W.has(id))){ch=true;const seen=new Set();f.sl.forEach(x=>{if(x.m&&(!W.has(x.m)||seen.has(x.m)))x.m=null;if(x.m)seen.add(x.m)});
+  const n=want.length,nc=Math.min(f.nc??1,CFG.maxCenters,n),add=E.filter(m=>!seen.has(m.id)).sort((a,b)=>b.pop-a.pop||a.id-b.id).map(m=>m.id);
+  if(f.sl.length!=n||f.nc!=nc){const P=planReshape(f,defRows(n,nc),nc);f.sl=P.sl;f.nc=nc;P.dropped.forEach(id=>{if(id&&!add.includes(id))add.unshift(id)})}
+  f.size=f.sl.length;slotOrder(f).forEach(k=>{if(!f.sl[k].m&&add.length)f.sl[k].m=add.shift()});if(ui.es==o.id){ui.fslot=null;ui.sw=null}}
+ if(ch||!f.saved){fmSync(o,!fmCheck(o).length);syncSaved()}}
+function uPlanSync(){const g=uCur(),p=S&&S.pj;if(!g||!p||p.status!='draft')return;const nm=uSenName(g);
+ [p.mainId,...(p.coup||[])].forEach(i=>{const o=S.songs[i];if(!o||plReused(p,o)||o.ge||o.jk||p.ssv)return;if(o.sname=='Senbatsu'||!o.sname||(o.usn&&o.sname==o.usn))o.sname=nm;o.usn=nm;if(o.tm)o.tm=null});
+ const o=S.songs[p.mainId];if(uFixed(o))uFixLine(o)}
+const uPlanTry=()=>{try{uPlanSync()}catch(e){console.error(e)}};
+{const f=newPj;newPj=function(){const r=f.apply(this,arguments);uPlanTry();return r}}
+{const f=render;render=function(){uPlanTry();return f.apply(this,arguments)}}
+{const f=startSingle;startSingle=function(){uPlanTry();return f.apply(this,arguments)}}
+// ---- editing: same members, other places ----------------------------------------------------------------------------------------
+const uFixMsg=()=>toast(UT('The main song is sung by every member of the unit. Arrange positions and Center only.','เพลงหลักของยูนิตใช้เมมเบอร์ทุกคนเสมอ จัดได้เฉพาะตำแหน่งและเซ็นเตอร์'),'err');
+const uFixCur=()=>S&&ui.es&&uFixed(S.songs[ui.es]);
+['fmRemove','fmClear','setSize','fmRandom','fmAuto'].forEach(n=>{const f=window[n];if(typeof f!='function')return;window[n]=function(){if(uFixCur()){uFixMsg();return render()}return f.apply(this,arguments)}});
+{const f=openCp;openCp=function(id){if(uFixed(S.songs[id]))return uFixMsg();return f.apply(this,arguments)}}
+// tapping / dropping a member moves her to the chosen position; the two members trade places
+function uFixPut(id,k){const o=S.songs[ui.es],a=o.fm.sl.findIndex(x=>x.m==id);if(a<0)return;if(k==null||!o.fm.sl[k]){ui.fslot=a;return render()}if(a==k)return;fmSwap(a,k)}
+{const f=fmAssign;fmAssign=function(id){if(uFixCur())return uFixPut(id,ui.fslot);return f.apply(this,arguments)}}
+{const f=fmDrop;fmDrop=function(e,k){if(uFixCur()){const d=(e.dataTransfer&&e.dataTransfer.getData('text/plain'))||'';if(d.startsWith('m:')){if(e.preventDefault)e.preventDefault();return uFixPut(+d.slice(2),k)}}return f.apply(this,arguments)}}
+// rows: a position added to one row comes from another row, so the number of members never changes
+const uRowTake=(R,not,nc)=>{let t=-1;R.forEach((n,r)=>{if(r!=not&&n>(r==0?Math.max(1,nc):1)&&(t<0||n>R[t]||(n==R[t]&&r>0)))t=r});return t};
+function uRows(R,msg){const o=S.songs[ui.es];applyReshape(o,R,o.fm.nc,msg)}
+{const f=rowAdj;rowAdj=function(r,d){if(!uFixCur())return f.apply(this,arguments);const o=S.songs[ui.es],nc=o.fm.nc,R=rowsOf(o.fm.sl);
+ if(d>0){const t=uRowTake(R,r,nc);if(t<0)return toast(UT('No other row can give a position.','ไม่มีแถวอื่นที่ย้ายตำแหน่งมาได้'),'err');R[t]--;R[r]++}
+ else{if(R[r]<=(r==0?Math.max(1,nc):1))return toast(UT('This row cannot be smaller.','แถวนี้ลดลงอีกไม่ได้'),'err');if(R.length<2)return toast(UT('Add a row first.','เพิ่มแถวก่อน'),'err');const t=r+1<R.length?r+1:r-1;R[r]--;R[t]++}
+ uRows(R,UT(`Rows: ${R.join('-')} (front first).`,`แถว ${R.join('-')} (เริ่มจากแถวหน้า)`))}}
+{const f=addRow;addRow=function(){if(!uFixCur())return f.apply(this,arguments);const o=S.songs[ui.es],R=rowsOf(o.fm.sl);if(R.length>=CFG.maxRows)return f.apply(this,arguments);const t=uRowTake(R,-1,o.fm.nc);if(t<0)return toast(UT('Not enough members for another row.','เมมเบอร์ไม่พอสำหรับแถวใหม่'),'err');R[t]--;R.push(1);uRows(R,UT(`Rows: ${R.join('-')} (front first).`,`แถว ${R.join('-')} (เริ่มจากแถวหน้า)`))}}
+{const f=rmRow;rmRow=function(r){if(!uFixCur())return f.apply(this,arguments);const o=S.songs[ui.es],R=rowsOf(o.fm.sl);if(R.length<2||r==0)return f.apply(this,arguments);const n=R.splice(r,1)[0];R[r-1]+=n;uRows(R,UT(`Rows: ${R.join('-')} (front first).`,`แถว ${R.join('-')} (เริ่มจากแถวหน้า)`))}}
+// ---- pages ------------------------------------------------------------------------------------------------------------------------
+{const f=autoPanel;autoPanel=function(){return uFixCur()?'':f.apply(this,arguments)}}
+{const f=selUI;selUI=function(){if(!uFixCur())return f.apply(this,arguments);const o=S.songs[ui.es];
+ return`<p class="st">${UT('Tap a position above, then a member: the two members trade places.','แตะตำแหน่งด้านบน แล้วแตะเมมเบอร์ ทั้งสองคนจะสลับที่กัน')}</p><div class="upick">${o.fm.sl.slice().sort((a,b)=>a.n-b.n).map(x=>{const m=get(x.m);return m?`<button class="upk ${o.fm.sl[ui.fslot]===x?'on':''}" onclick="fmAssign(${m.id})">${ptc(m,48)}<b>${esc(m.name)}</b><small>#${x.n}${x.c?' ★':''}</small></button>`:''}).join('')}</div>`}}
+{const f=V.senbatsu;V.senbatsu=function(){let h=f.apply(this,arguments);try{h=h.replace(`view=ui.back||'music';render()">Back</button>`,`view=ui.back||'music';render()">◀ ${UT('Back','กลับ')}</button>`);const o=S.songs[ui.es];if(!uCur()||!o)return h;const dis=lockedSong(o.id)?'disabled':'';h=h.split(partUI(o,dis)).join('');if(!uFixed(o))return h;
+ h=h.replace(/<button class="b s"[^>]*onclick="fmClear\(\)">[^<]*<\/button>/,'').replace(/<label>Members <select[\s\S]*?<\/select><\/label>/,`<span class="tag">${UT(`All ${o.fm.size} members of the unit`,`เมมเบอร์ทั้งยูนิต ${o.fm.size} คน`)}</span>`).replace(/<button class="b s"[^>]*onclick="fmRemove\([^"]*">[^<]*<\/button>/,'')
+  .replace(/<div class="c"><h3>Senbatsu tools<\/h3>[\s\S]*?<\/button><\/div><\/div>/,'').replace('Pick members, choose the Center, arrange Front / Middle / Back rows, then save and return.',UT('Every member of the unit sings the main song. Arrange positions, rows and Center.','เพลงหลักร้องโดยเมมเบอร์ทุกคนในยูนิต จัดตำแหน่ง แถว และเซ็นเตอร์ได้')).replace('⚡ Auto-select',UT('⚡ Arrange by popularity','⚡ จัดตามความนิยม'))}catch(e){console.error(e)}return h}}
+{const f=plSenBox;plSenBox=function(p,o){let h=f.apply(this,arguments);try{if(uFixed(o))h=h.replace(/<button class="b s"[^>]*onclick="openCp\([^"]*"[^>]*>[^<]*<\/button>/g,'').replace('👥 Select Senbatsu',UT('👥 Positions & Center','👥 จัดตำแหน่งและเซ็นเตอร์')).replace('<div class="plsenb">',`<div class="plsenb"><div class="st">${UT('Main song: every member of the unit.','เพลงหลัก: เมมเบอร์ทุกคนในยูนิต')}</div>`)}catch(e){console.error(e)}return h}}
 
 </script>
 <script>

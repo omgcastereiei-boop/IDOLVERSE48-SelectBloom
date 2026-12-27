@@ -42,7 +42,7 @@ function czzDeEmoji(root){if(!root)return;const w=document.createTreeWalker(root
  root.querySelectorAll('option').forEach(o=>{if(CZ_EMO_RE.test(o.textContent)){CZ_EMO_RE.lastIndex=0;o.textContent=o.textContent.replace(CZ_EMO_RE,'').trim()}CZ_EMO_RE.lastIndex=0});
  root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el=>['title','placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&CZ_EMO_RE.test(v)){CZ_EMO_RE.lastIndex=0;el.setAttribute(a,v.replace(CZ_EMO_RE,'').trim())}CZ_EMO_RE.lastIndex=0}))}
 // ---- navigation ----------------------------------------------------------------------------------------------------------------
-function czzBack(){const all=[...document.querySelectorAll('.gebanner button,.plback button,.c.gebanner button,.czzpanel [data-tab="setup"] button,.plczh button')];
+function czzBack(){const all=[...document.querySelectorAll('.gebanner button,.plback button,.c.gebanner button,.czzpanel [data-tab="setup"] button,.plczh button')].filter(x=>!x.closest('.ubar'));
  const b=all.find(x=>/^\s*(?:[←◀]|Back\b|กลับ)/.test(x.textContent)||x.querySelector('.czicw svg path[d="M15 5 8 12l7 7"]')&&/Back|กลับ|Stage|Theater|Concert|Single|Election|Graduation/.test(x.textContent));
  czzFsExit();if(b){b.click();return}ui.czE=null;goView(view=='thcz'?'thset':view=='cccz'?'concert':view=='gradcz'?'former':'music')}
 function czzTab(t,g){ui.czzT=t;if(g!=null)ui.czzG=g;czzApply();if(t=='items'&&g!=null){const row=document.querySelectorAll('.czzsub .czsr')[g];if(row&&!row.querySelector('.on')){const b=row.querySelector('button');if(b)b.click()}}}
@@ -63,7 +63,7 @@ function czzBuild(){const g=document.querySelector('.czgrid');if(!g||!czzMob()||
  const lib=cz?root.querySelector(':scope > .czlib'):null,head=cz?root.querySelector(':scope > .czhead'):null,asg=cz?root.querySelector(':scope > .czasg'):null,nav=g.querySelector('.czcats'),sw=g.querySelector('.czstagewrap'),panel=g.querySelector('.czpanel');if(!nav||!sw||!panel)return false;
  const stage=sw.querySelector('.czstage'),pose=sw.querySelector('.czpose'),act=sw.querySelector('.czact'),d=cz&&czEditing&&czEditing(),h2=root.querySelector(':scope > h2.ht');
  // workflow controls of the other studios (member picker, presets, random, copy to members, hairstyle ...) stay as they are
- const setup=cz?[]:[...root.children].filter(c=>c!==g&&c!==h2&&!c.matches('.gssw,.locb,.gebanner,.czz,.czfsbar,script,style'));
+ const setup=cz?[]:[...root.children].filter(c=>c!==g&&c!==h2&&!c.matches('.gssw,.ubar,.locb,.gebanner,.czz,.czfsbar,script,style'));
  const title=cz?CZZ_T('Costume Studio','สตูดิโอชุด'):((h2&&h2.textContent.replace(CZ_EMO_RE,'').trim())||CZZ_T('Costume Studio','สตูดิโอชุด')),subt=cz?(d?d.name:''):(ui.czE&&ui.czE.mid&&get(ui.czE.mid)?get(ui.czE.mid).name:'');
  const z=document.createElement('div');z.className='czz';z.dataset.v=view;
  // 1 · top bar
