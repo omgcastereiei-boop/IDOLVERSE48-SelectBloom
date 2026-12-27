@@ -1678,3 +1678,15 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Lineup changes: a replacement takes the place of the member who left, other new members get a free place, nobody else moves; positions of members who left are kept in `df.out`.
 - Row / free mode, whole-row move, pair and uniform distances, lock, mirror, center, equal spacing, undo / redo, hints, stage size; leaving with unsaved changes asks first.
 - Costumes come from `czFor` / the Stage costume, otherwise `prOutfit`. Release-day concert and music program pictures use the saved formation when it covers everybody in the picture.
+
+## One-performance Stages, Graduation Stage counting, Combined Teams (`js/ui/th-once.js`)
+
+- `spxOnce(p)`: a Special Stage with one performance has no Stage number (`s.once`, `s.no = null`), no second Stage, reuse or Revival. When it is over it leaves the Special Stage list (`spxHid`); its report is in Stage Archive and in the performers' profiles. `thOnceSync` also converts old saves (runs in `migrate`).
+- Performed Graduation Stages are not on the Theater pages; the report opens from the member's profile / Former Members (`oncGrad`).
+- `thRecRef(rec)` decides what a performance counts for: an early Graduation Stage counts as the team's own Stage (also added once to that Stage's totals, `gst.cnt`); a Graduation Stage with its own Setlist and one-performance Special Stages share one "Special Stage" row. Profile units skip early Graduation Stages the same way.
+- Combined Team (`fmt: 'comb'`): the name is the special team's name (renamed on its Overview), its Stages are numbered and it can create original songs, released with their first performance.
+
+## Edit profile (`js/ui/prof-edit.js`)
+
+- "Edit profile" in a member's profile and in Former Members: names, gender, birthday / year / age (kept in agreement), nationality, second nationality, heritage, generation, join date, rarity, traits, specialty, skills, concept affinity, condition, Buzz.
+- Age limits of other systems hold (`peErr`): not under 18 with a private-life record or an 18+ role. Fans, team, status and contract keep their own systems.
