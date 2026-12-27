@@ -3,6 +3,7 @@
 // -------------------------------------------------------------------------------------
 //  saEnv(ev, W, H) → {svg, feet, back}: the real venue of the event, filling a W × H stage picture.
 //   concerts        ccStageSvg of the booked venue (concert-art.js)
+//   rehearsal room  SCN('rehearsal'), without an audience
 //   Theater / own   the group's Theater stage (SCN('stage'))
 //   road show       evRoadSvg of the booked place (event-visuals.js)
 //   MATSURI         mzDraw of that festival's hall (mz-scenes.js)
@@ -48,6 +49,7 @@ function saEnv(a,W,H){const e=(a.ev&&a.ev.env)||{t:'sp'},u='sa'+(++PTC[0]),mn=(a
  const full=x=>saIn(x,0,0,W,H);
  try{if(e.t=='cc'){const cp=ccPal;ccPal=()=>P;try{s=full(ccStageSvg({vid:e.vid,id:'sa'},{id:'sa',res:{}},{items:[{k:'song',gid:a.gid,song:mn.id,id:'sa',title:mn.t||a.t||'',pos:[]}]},0).replace(/<text[^>]*>No performer<\/text>/,''))}finally{ccPal=cp}s+=`<ellipse cx="${W/2}" cy="${H*.885}" rx="${W*.44}" ry="${H*.05}" fill="${P.c}" opacity=".2"/>`;deck=0;feet=.925;back=.8}
   else if(e.t=='th'||e.t=='sp'){s=full(String(SCN('stage')).replace(/<text[^>]*>[^<]*BLOOM[^<]*<\/text>/g,''));deck=0;feet=.755;back=.64}
+  else if(e.t=='pr'){s=full(SCN('rehearsal'))+`<ellipse cx="${W/2}" cy="${H*.86}" rx="${W*.44}" ry="${H*.07}" fill="#fff" opacity=".28"/>`;deck=0;feet=.92;back=.7}
   else if(e.t=='road'){const id=typeof evRoadSvg=='function';if(id){s=full(`<svg viewBox="0 0 800 450">${evRoadSvg({k:'road',m:[],t:a.ev.n,loc:e.loc,vt:e.vt||'Outdoor Event Stage',day:a.day,cd:[]})}</svg>`);light=1}}
   else if(e.t=='mat'){const T=S.mat&&S.mat.list.find(z=>String(z.id)==String(e.id));if(T){const z=mzDraw(T,mzD(T),'vhall',0);s=full(/^\s*<svg/.test(z.svg)?z.svg:`<svg viewBox="0 0 960 640">${z.svg}</svg>`);light=1}}
   else if(e.t=='xs'){let k=e.k;if(typeof k=='string'&&k.startsWith('bk_'))k=k.slice(3);if(!XSC[k])k=null;const r=S.xe&&S.xe.list.find(z=>z.id==a.ev.id);if(!k&&r)try{k=bkScene(r)}catch(x){}s=full(xsSvg(XSC[k]?k:'corp'))}}catch(x){console.error('announcement place',x);s=''}

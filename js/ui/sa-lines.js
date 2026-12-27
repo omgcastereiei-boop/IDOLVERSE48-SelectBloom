@@ -111,12 +111,14 @@ function saCtx(m,x,a,St){const r=srOf(m),mn=a.songs[0],c={pos:x.pos,s:x.sit,was0
  c.exp=typeof sr2Exp=='function'?sr2Exp(m,r):'mid';c.hiPop=(m.pop||0)>=St.hi;c.lowPop=(m.pop||0)<=St.lo;const q=c.cp.find(z=>z.pos=='center')||c.cp[0];c.cpC=!!(q&&q.pos=='center');c.q=q?q.title:'';
  const nm=i=>{const z=i&&get(i);return z?relNm(z):''},co=mn.cen.find(i=>i!=m.id)||mn.lead.find(i=>i!=m.id);c.V=l=>({t:mn.t,n:c.n,cn:c.cc+1,out:c.out,out1:c.out+1,cons:c.cons,cons1:c.cons+1,d:nm(c.duo),f:nm(c.fid),r:nm(c.rid),cen:nm(co),q:c.q,ven:a.ev.ven||'',was:(SA_PN[x.was]||SA_PN.none)[l],now:(SA_PN[x.pos]||SA_PN.none)[l]});c.co=!!co;return c}
 const saFill=(s,V)=>s.replace(/\{(\w+)\}/g,(_,k)=>V[k]??'');
-function saLine(m,x,e,c,used){const tone=SA_EMO[e][2],pr=[];SA_L.forEach((z,i)=>{let ok=false;try{ok=z[0](c)&&z[1].includes(tone)&&!(z[2].includes('{cen}')&&!c.co)}catch(q){}if(ok&&!used.has('L'+i))pr.push(['L'+i,z[2],z[3],z[4]||(z[2].includes('{')?1.4:1)])});
- const gen=SA_G[e].map((z,i)=>[e+i,z[1],z[2],.8,z[0]]).filter(z=>!used.has(z[0])&&(z[4]==2||z[4]==(c.sel?1:0)));let L=pr.length&&Math.random()<.78?pr:gen;if(!L.length)L=pr.length?pr:gen;
+// in the rehearsal room there is no audience and no stage
+const SA_NOPR=/audience|fans came|on a stage like|from the stage|microphone|stay here a little longer|So many eyes|counting the seats|clapped from the side/;
+function saLine(m,x,e,c,used){const tone=SA_EMO[e][2],pr=[],no=s=>c.ev=='pr'&&SA_NOPR.test(s);SA_L.forEach((z,i)=>{let ok=false;try{ok=z[0](c)&&z[1].includes(tone)&&!(z[2].includes('{cen}')&&!c.co)}catch(q){}if(ok&&!used.has('L'+i)&&!no(z[2]))pr.push(['L'+i,z[2],z[3],z[4]||(z[2].includes('{')?1.4:1)])});
+ const gen=SA_G[e].map((z,i)=>[e+i,z[1],z[2],.8,z[0]]).filter(z=>!used.has(z[0])&&!no(z[1])&&(z[4]==2||z[4]==(c.sel?1:0)));let L=pr.length&&Math.random()<.78?pr:gen;if(!L.length)L=pr.length?pr:gen;
  const g=(WL.mood[x.em]||[])[1],fit=x.line&&!used.has(x.line)&&I18N_TH[x.line]&&(g=='pos'?tone=='pos':g=='neg'?tone=='neg'||tone=='sad':tone=='neu'||tone=='nrv');
  if(!L.length||(fit&&Math.random()<.1)){if(fit){used.add(x.line);return[[x.line,I18N_TH[x.line]||x.line],e]}
   // every line of this emotion was used: a close emotion with a line left, so nobody repeats another member
-  if(!L.length)for(const q of SA_NEAR[tone]){const G=SA_G[q].map((z,i)=>[q+i,z[1],z[2],1,z[0]]).filter(z=>!used.has(z[0])&&(z[4]==2||z[4]==(c.sel?1:0)));if(q!=e&&G.length){e=q;L=G;break}}
+  if(!L.length)for(const q of SA_NEAR[tone]){const G=SA_G[q].map((z,i)=>[q+i,z[1],z[2],1,z[0]]).filter(z=>!used.has(z[0])&&!no(z[1])&&(z[4]==2||z[4]==(c.sel?1:0)));if(q!=e&&G.length){e=q;L=G;break}}
   if(!L.length)L=SA_G.neu.filter(z=>z[0]==(c.sel?1:0)).map((z,i)=>['n'+i,z[1],z[2],1])}
  const k=+saWPick(Object.fromEntries(L.map((z,i)=>[i,z[3]||1]))),z=L[k]||L[0];used.add(z[0]);return[[saFill(z[1],c.V(0)),saFill(z[2],c.V(1))],e]}
 const SA_NEAR={pos:['hap','rel','pri','exc','sur','ner','neu'],sad:['rel','sad','hap','dis','ner','neu'],neg:['dis','frc','sad','fru','neu','cry','ang'],nrv:['sur','rel','hap','neu','sad'],neu:['pri','rel','hap','dis','sad','frc']};

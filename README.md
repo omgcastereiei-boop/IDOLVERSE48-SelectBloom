@@ -1703,7 +1703,7 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 
 ## Single & Senbatsu Announcement (`js/ui/sa-core.js`, `sa-lines.js`, `sa-show.js`, `sa-ui.js`, `js/art/sa-art.js`)
 
-- Before production starts the producer books an announcement (step "Senbatsu Announcement"): an event of the group that EVERY active member attends (handshake, 2-Shot, road show, concert, MATSURI, external event, Theater) or a special event in the group's own Theater on a day when everybody is free. Formats: VTR or Producer.
+- Before production starts the producer books an announcement (step "Senbatsu Announcement"): an event of the group that EVERY active member attends (handshake, 2-Shot, road show, concert, MATSURI, external event, Theater) or a special event in the group's own Theater on a day when everybody is free, or the rehearsal room (`k: 'pr'`, free, any date from today). Members wear their profile costume (`apEff`; replays use the costume of that day). Formats: VTR or Producer.
 - State: `S.pj.sa` (`st: 'sched' | 'done'`, `day`, `ev`, `fmt`; after the show `songs[].seq` and `re`, one reaction per member). It moves to `single.sa` on release, for the recap and the replay.
 - `saLocked(p)` locks costumes, MV, sales, covers and `startSingle` until it was held. `saNeed(p)` lists the releases without an announcement: albums, special releases, units, the election result single and the Janken single.
 - `saCommit(p)` is the only place that announces: it fixes the project id (`sa.pid`), runs `wlReact` and `fbOnAnnounce` once, and stores the results. Production uses the same id, so nothing is counted twice.
