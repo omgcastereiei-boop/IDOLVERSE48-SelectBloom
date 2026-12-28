@@ -30,11 +30,20 @@ czDesignThumb=(d,m,w=70)=>!d||!m?'':csImg(d.p,w,m);
 const csUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(/xmlns=/.test(s.slice(0,200))?s:s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'));
 function csSet(k,u){document.querySelectorAll(`img.cslz[data-cs="${k}"]`).forEach(i=>{i.src=u;if(i.dataset.sl)CS_LAST[i.dataset.sl]=u})}
 function csDraw(k){const J=CS_JOB.get(k);if(!J)return;CS_JOB.delete(k);
- if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){csKeep(k,u);csSet(k,u)}return}
+ if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){if(csBmp(k,u))return;csKeep(k,u);csSet(k,u)}return}
  const raw=PT_RAW;let u='';PT_RAW=1;try{const a=ap(J.m);u=csUrl(`<svg viewBox="10 -2 80 200" width="128" height="320">${fig(J.m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:J.p})}</svg>`)}catch(e){console.error(e)}finally{PT_RAW=raw}if(!u)return;
+ if(csBmp(k,u,128,320))return;
  const im=new Image();im.onload=()=>{let r=u;try{const c=document.createElement('canvas');c.width=128;c.height=320;c.getContext('2d').drawImage(im,0,0,128,320);const q=c.toDataURL('image/webp',.88);if(q.length>200)r=q}catch(e){}csKeep(k,r);csSet(k,r)};im.onerror=()=>csSet(k,u);im.src=u}
+// phones: the background threads (pt-worker.js) turn the drawing into a small bitmap, so the page neither draws nor carries the full SVG
+let CS_BN=0;
+function csBmp(k,u,w,h){if(!PT_WK||typeof PTW=='undefined'||!PTW.ok)return 0;let s;try{s=decodeURIComponent(u.slice(u.indexOf(',')+1))}catch(e){return 0}
+ if(!w){const v=(/viewBox="([^"]+)"/.exec(s)||[])[1],b=v&&v.trim().split(/[\s,]+/).map(Number);if(!b||!(b[2]>0&&b[3]>0))return 0;const q=Math.min(480,Math.round(80*Math.min(3,Math.max(2,window.devicePixelRatio||2))));w=q;h=Math.round(q*b[3]/b[2]);if(h>w*3)return 0}
+ CS_BN++;const old=()=>{csKeep(k,u);csSet(k,u)},end=()=>{CS_BN--;csGo()};
+ ptRaster(s,w,h).then(b=>{if(!b){old();return end()}const f=new FileReader();f.onload=()=>{csKeep(k,f.result);csSet(k,f.result);end()};f.onerror=()=>{old();end()};f.readAsDataURL(b)});return 1}
 let CS_Q=[],CS_RUN=0;
-function csPump(){CS_RUN=0;const t=performance.now();while(CS_Q.length&&performance.now()-t<10){const i=CS_Q.shift();if(i.isConnected&&!CS_PIC.has(i.dataset.cs))csDraw(i.dataset.cs)}if(CS_Q.length)csGo()}
+// pictures scrolled past before their turn wait until they are on screen again
+function csPump(){CS_RUN=0;if(CS_Q.length>12&&CS_IO){const H=innerHeight;CS_Q=CS_Q.filter(i=>{if(!i.isConnected||CS_PIC.has(i.dataset.cs))return false;const r=i.getBoundingClientRect();if(r.width&&(r.bottom<-200||r.top>H+200)){CS_IO.observe(i);return false}return true})}
+ const t=performance.now();while(CS_Q.length&&CS_BN<8&&performance.now()-t<10){const i=CS_Q.shift();if(i.isConnected&&!CS_PIC.has(i.dataset.cs))csDraw(i.dataset.cs)}if(CS_Q.length&&CS_BN<8)csGo()}
 function csGo(){if(!CS_RUN){CS_RUN=1;requestAnimationFrame(()=>setTimeout(csPump,0))}}
 const CS_IO=typeof IntersectionObserver=='undefined'?null:new IntersectionObserver(L=>{L.forEach(e=>{if(!e.isIntersecting)return;CS_IO.unobserve(e.target);CS_Q.push(e.target)});csGo()},{rootMargin:'160px'});
 let CS_SC=0;

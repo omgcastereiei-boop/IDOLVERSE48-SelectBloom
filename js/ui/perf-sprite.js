@@ -51,8 +51,14 @@ window.addEventListener('error',e=>{const t=e.target;if(!t||!t.tagName||!/^image
 let PT_BURST=0;const PT_BY=new Map(),PT_STEP=[1,1.5,2,3];
 const ptU=svg=>URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
 const ptImgTag=(url,vb)=>`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`;
+// the plain placeholder: one tiny bitmap per shape, shared by all pictures (an SVG file for each of the 300 pictures of a
+// hairstyle page kept a phone busy for many seconds before the first picture could appear). The address stays its own.
+const PT_BL=new Map();
+function ptBlank(vb,tint){const q=40/Math.max(vb[2],vb[3]),w=Math.max(1,Math.round(vb[2]*q)),h=Math.max(1,Math.round(vb[3]*q)),k=w+'x'+h+(tint?'t':'');let b=PT_BL.get(k);
+ if(!b){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});if(tint){x.fillStyle='#fbe6f0';x.fillRect(0,0,w,h)}const t=atob(c.toDataURL('image/png').split(',')[1]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);b=new Blob([a],{type:'image/png'});PT_BL.set(k,b)}
+ return URL.createObjectURL(b)}
 function ptNew(vb,mk,o){if(!PT_BURST)setTimeout(()=>{PT_BURST=0},0);const y={vb,cb:o.cb||[vb[2],vb[3]],mk,max:o.max||3,fix:o.fix||0,pk:o.pk||null,sc:0,st:0};
- y.url=PT_BURST++<(PT_AND||ptwOn()?2:24)?ptU(mk()):ptU(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb[2]} ${vb[3]}">${o.tint?`<rect width="${vb[2]}" height="${vb[3]}" fill="#fbe6f0"/>`:''}</svg>`);
+ y.url=PT_BURST++<(PT_AND||ptwOn()?2:24)?ptU(mk()):ptBlank(vb,o.tint);
  y.u=ptImgTag(y.url,vb);PT_BY.set(y.url,y);if(y.pk&&PD.ix.has(y.pk))pdLoad(y);else ptPng(y);return y}
 // ---- finished pictures on the device ---------------------------------------------------------------------------------------
 const PD={db:null,ix:new Map(),bytes:0,get:[],put:[],cap:48e6};

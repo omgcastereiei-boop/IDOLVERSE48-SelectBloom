@@ -12,7 +12,7 @@
 function ptWorkerMain(){
  const NO=m=>{throw new Error('no:'+m)},NUM=/^\s*[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?(px)?\s*$/i;
  const num=(v,d)=>{if(v==null)return d;if(!NUM.test(v))NO('number '+v);return parseFloat(v)};
- const AT={svg:'viewBox overflow xmlns xmlns:xlink width height',g:'',path:'d',rect:'x y width height rx ry',circle:'cx cy r',ellipse:'cx cy rx ry',defs:'',clipPath:'',linearGradient:'x1 y1 x2 y2 gradientUnits gradientTransform',radialGradient:'cx cy r gradientUnits gradientTransform',stop:'offset stop-color stop-opacity',pattern:'x y width height patternUnits patternTransform'},
+ const AT={svg:'viewBox overflow xmlns xmlns:xlink width height',g:'',use:'href xlink:href',path:'d',rect:'x y width height rx ry',circle:'cx cy r',ellipse:'cx cy rx ry',defs:'',clipPath:'',linearGradient:'x1 y1 x2 y2 gradientUnits gradientTransform',radialGradient:'cx cy r gradientUnits gradientTransform',stop:'offset stop-color stop-opacity',pattern:'x y width height patternUnits patternTransform'},
   PA='id class transform clip-path fill stroke stroke-width stroke-linejoin stroke-linecap stroke-dasharray stroke-miterlimit opacity fill-opacity stroke-opacity fill-rule clip-rule'.split(' '),OK={};
  for(const k in AT)OK[k]=new Set([...AT[k].split(' '),...PA]);
  // ---- reading ----
@@ -68,10 +68,13 @@ function ptWorkerMain(){
  function clipOf(R,v){const id=(v.match(/^url\(#([^)]+)\)$/)||[])[1],c=id&&R.ids.get(id);if(!c)return null;if(c.t!='clipPath')NO('clip');if(c.k)return c.k;if(c.a['clip-path']||c.a.transform)NO('clip of clip');const L=c.c.map(n=>{if(!/^(path|rect|circle|ellipse)$/.test(n.t)||n.a['clip-path'])NO('clip child '+n.t);let p=shape(n);const m=tf(n.a.transform);if(m){const q=new Path2D();q.addPath(p,DM(m));p=q}return[p,(n.a['clip-rule']||c.a['clip-rule'])=='evenodd'?'evenodd':'nonzero']});return c.k=L}
  function kids(R,x,n,s){for(const c of n.c)node(R,x,c,s)}
  function node(R,x,n,s){const t=n.t,a=n.a;if(t=='defs'||t=='clipPath'||t=='linearGradient'||t=='radialGradient'||t=='pattern')return;if(t=='stop'||t=='svg')NO('place '+t);
+  // a copy of another part (many hairstyles draw the front hair once and use it again): drawn like a group with that part in it
+  const G=t=='g'||t=='use';if(t=='use'&&!n.c.length){const q=R.ids.get((a.href||a['xlink:href']||'').slice(1));if(!q)NO('use');n.c=[q]}
+ 
   const o=a.opacity==null?1:Math.max(0,Math.min(1,num(a.opacity)));if(o<=0)return;const st=sty(s,a),m=tf(a.transform),M0=R.M;if(m)R.M=mul(M0,m);
   const cv=a['clip-path']&&a['clip-path']!='none'?clipOf(R,a['clip-path'].trim()):null;let mask=null;if(cv){if(!cv.length){R.M=M0;return}if(cv.length>1){const Q=R.M;mask=z=>{z.setTransform(...Q);z.fillStyle='#000';cv.forEach(([p,r])=>z.fill(p,r))}}}
   x.save();if(m)x.transform(...m);if(cv&&!mask)x.clip(cv[0][0],cv[0][1]);
-  try{if(t=='g'){if(o<1||mask){if(!mask&&n.c.length==1&&n.c[0].t!='g'&&one(n.c[0],st)){R.al=o;node(R,x,n.c[0],st)}else layer(R,x,q=>kids(R,q,n,st),o,mask)}else kids(R,x,n,st)}
+  try{if(G){if(o<1||mask){if(!mask&&n.c.length==1&&n.c[0].t!='g'&&n.c[0].t!='use'&&one(n.c[0],st)){R.al=o;node(R,x,n.c[0],st)}else layer(R,x,q=>kids(R,q,n,st),o,mask)}else kids(R,x,n,st)}
    else{const al=R.al||1;R.al=0;if(mask)layer(R,x,q=>draw(R,q,n,st,1),o*al,mask);else if(o<1&&!one(n,s))layer(R,x,q=>draw(R,q,n,st,1),o*al);else draw(R,x,n,st,o*al)}}finally{x.restore();R.M=M0}}
  // only one paint: the opacity can be applied to it directly
  function one(n,s){const f=(n.a.fill||s.fill).trim()!='none',w=n.a['stroke-width']||s['stroke-width'],k=(n.a.stroke||s.stroke).trim()!='none'&&parseFloat(w)>0;return!(f&&k)}

@@ -1628,6 +1628,7 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - On phones the member pictures are drawn by an own small SVG renderer (Canvas 2D) in up to 4 Web Workers (2 on iOS) instead of one after another on the page. `ptRaster(svg,w,h)` gives the PNG, or `null` when the picture uses something the renderer does not know (text, logos, filters) or the device has no OffscreenCanvas: then the browser draws it as before. `?ptw=0` turns it off.
 - While the game is idle the portraits of all members are prepared, so lists open with the faces already there.
 - Rival logos on the chart are filled in after the page has opened (`lgRivAsk` in logo-use.js). Thai sentence templates are looked up through an index (`i18nCand` in i18n.js).
+- `js/ui/pt-near.js`: the appearance editor on phones draws only the styles near the screen; the worker also draws reused parts (`<use>`), waiting pictures share one tiny placeholder bitmap, and the Costume Studio's piece pictures are bitmaps made by the same threads.
 
 ## Member pictures on phones (perf-sprite.js)
 - On Android and iPhone / iPad every portrait / figure is one PNG. The page opens at once with placeholders; pictures in view are drawn first, then the rest of the page, then pages already left.
