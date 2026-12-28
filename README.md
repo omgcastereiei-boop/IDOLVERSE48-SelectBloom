@@ -1487,6 +1487,7 @@ Events › Concerts › **Domestic Tour**. Code: `js/ui/dtour.js` (rules) and `j
 Events › **MATSURI (祭り)**: a festival where members run their own booths. Code: `js/ui/matsuri-venues.js` (venue data), `js/ui/matsuri.js` (rules), `js/ui/matsuri-ui.js` (screens).
 
 - State: `S.mat = {list, inv}`. A finished festival keeps `T.rec` (the full report) and drops its planning data. Older saves have no `S.mat` and need no change.
+- Theater shows never block a festival (`js/ui/mat-th.js`): on confirmation the shows of every participating group on the festival days are cancelled; Graduation / Birthday Stages and first / final shows move to the nearest free day. Cancelling the festival restores them.
 - Venues: 25 real exhibition venues in Japan, checked 26 December 2026. To update a price or add a hall, edit `matsuri-venues.js` only. A hall without a published fee is priced from its floor area and always shown as “Estimated”.
 - Timeline: confirm 30+ days ahead (venue rental is paid) · 21 days: booths and goods are paid · 14 days: announcement, promotion, ticket sales · 7 days: the plan is fixed.
 - Money: every payment is one `finPost` with a unique key. Ticket income is posted once, when the festival ends.

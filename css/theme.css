@@ -2855,3 +2855,5 @@ body.nomo #saov .saconf,body.nomo #saov .saray{display:none}
 
 .osp .osr{padding:10px 12px}
 .tbcard:disabled{cursor:default;opacity:.62}
+
+.sare>img,.samb.walk,.samb.walk img,.saprd.enter,.sasw i,.saconf i{will-change:transform}.wk .sare>img{filter:none}
