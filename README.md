@@ -1617,6 +1617,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/ui/cover-retro.js`: cover editing mode in the Discography. Opens the Cover Studio on a released single, album or special release; `x.cov0` keeps the original cover.
 - `js/ui/hist-edit.js`: history editing mode in the member profile (Discography & Achievements) and Former Members. Edits live on the records (`px`) or in `m.hxo` and only change what the profile shows.
 
+## Background drawing threads (pt-worker.js)
+- On phones the member pictures are drawn by an own small SVG renderer (Canvas 2D) in up to 4 Web Workers (2 on iOS) instead of one after another on the page. `ptRaster(svg,w,h)` gives the PNG, or `null` when the picture uses something the renderer does not know (text, logos, filters) or the device has no OffscreenCanvas: then the browser draws it as before. `?ptw=0` turns it off.
+- While the game is idle the portraits of all members are prepared, so lists open with the faces already there.
+- Rival logos on the chart are filled in after the page has opened (`lgRivAsk` in logo-use.js). Thai sentence templates are looked up through an index (`i18nCand` in i18n.js).
+
 ## Member pictures on phones (perf-sprite.js)
 - On Android and iPhone / iPad every portrait / figure is one PNG. The page opens at once with placeholders; pictures in view are drawn first, then the rest of the page, then pages already left.
 - One picture per look (all display sizes share it), drawn in the size it is shown in and again larger only when it is really shown larger.

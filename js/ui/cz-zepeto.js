@@ -14,7 +14,8 @@
 // =====================================================================================
 const CZZ_VIEWS=new Set(['costume','songcz','thcz','cccz','gradcz']); // every screen that edits a costume (shared czGridHtml editor)
 const czzFs=()=>document.body.classList.contains('czfs');
-const czzMob=()=>window.innerWidth<720||czzFs();
+// a media query instead of innerWidth: reading innerWidth makes a phone lay the whole page out again each time
+const CZZ_MQ=window.matchMedia&&window.matchMedia('(max-width:719.98px)'),czzMob=()=>(CZZ_MQ?CZZ_MQ.matches:window.innerWidth<720)||czzFs();
 const CZZ_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 // ---- interface icons (no emoji anywhere in the studio) ---------------------------------------------------------------------
 const CZI={hanger:'<path d="M12 7.5a2 2 0 1 1 2-2"/><path d="M12 7.5v1.2L3.6 15.2c-.9.7-.4 2.1.7 2.1h15.4c1.1 0 1.6-1.4.7-2.1L12 8.7"/>',

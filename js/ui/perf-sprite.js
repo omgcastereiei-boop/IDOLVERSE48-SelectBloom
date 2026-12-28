@@ -52,7 +52,7 @@ let PT_BURST=0;const PT_BY=new Map(),PT_STEP=[1,1.5,2,3];
 const ptU=svg=>URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
 const ptImgTag=(url,vb)=>`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`;
 function ptNew(vb,mk,o){if(!PT_BURST)setTimeout(()=>{PT_BURST=0},0);const y={vb,cb:o.cb||[vb[2],vb[3]],mk,max:o.max||3,fix:o.fix||0,pk:o.pk||null,sc:0,st:0};
- y.url=PT_BURST++<(PT_AND?2:24)?ptU(mk()):ptU(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb[2]} ${vb[3]}">${o.tint?`<rect width="${vb[2]}" height="${vb[3]}" fill="#fbe6f0"/>`:''}</svg>`);
+ y.url=PT_BURST++<(PT_AND||ptwOn()?2:24)?ptU(mk()):ptU(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb[2]} ${vb[3]}">${o.tint?`<rect width="${vb[2]}" height="${vb[3]}" fill="#fbe6f0"/>`:''}</svg>`);
  y.u=ptImgTag(y.url,vb);PT_BY.set(y.url,y);if(y.pk&&PD.ix.has(y.pk))pdLoad(y);else ptPng(y);return y}
 // ---- finished pictures on the device ---------------------------------------------------------------------------------------
 const PD={db:null,ix:new Map(),bytes:0,get:[],put:[],cap:48e6};
@@ -76,7 +76,9 @@ function ptPng(y){if(y.st)return;y.st=2;PT_Q.push(y);ptPngNext()}
 let PT_VS=new Set(),PT_DS=new Map(),PT_VT=-1e9;
 function ptScan(){PT_VS=new Set();PT_DS=new Map();const H=innerHeight;document.querySelectorAll('image').forEach(e=>{const h=e.getAttribute('href'),r=e.getBoundingClientRect();PT_DS.set(h,Math.max(PT_DS.get(h)||0,r.width));if(r.width&&r.bottom>-60&&r.top<H+60)PT_VS.add(h)});PT_VT=performance.now()}
 function ptQTake(){try{if(performance.now()-PT_VT>400)ptScan();let i=PT_Q.findIndex(y=>PT_VS.has(y.url));if(i<0)i=PT_Q.findIndex(y=>PT_DS.has(y.url));if(i>=0)return PT_Q.splice(i,1)[0];const y=PT_Q.shift();y.bg=1;return y}catch(e){return PT_Q.shift()}}
-function ptPngNext(){while(PT_QN<(PT_AND?3:2)&&PT_Q.length){const y=ptQTake();if(y.dead)continue;PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;y.st=0;PT_QN--;if(!PT_Q.length)ptFitSoon();setTimeout(ptPngNext,y.bg?80:PT_AND?0:30)};setTimeout(fin,4000);ptPng1(y,fin)}}
+// with the background threads (pt-worker.js) two pictures wait per thread, so none of them runs dry
+const ptwOn=()=>typeof PTW!='undefined'&&PTW.ok,ptMax=()=>ptwOn()?PTW.W.length*2:PT_AND?3:2;
+function ptPngNext(){while(PT_QN<ptMax()&&PT_Q.length){const y=ptQTake();if(y.dead)continue;PT_QN++;let done=false;const fin=()=>{if(done)return;done=true;y.st=0;PT_QN--;if(!PT_Q.length)ptFitSoon();setTimeout(ptPngNext,ptwOn()?0:y.bg?80:PT_AND?0:30)};setTimeout(fin,ptwOn()?16000:4000);ptPng1(y,fin)}}
 // scale a picture needs for the size it is shown in
 function ptNeed(y){if(y.fix)return y.max;const w=PT_DS.get(y.url)||0,n=w?w*(window.devicePixelRatio||1)/y.cb[0]:1.5;return Math.min(y.max,PT_STEP.find(s=>s>=n*.94)||3)}
 // pictures now shown larger than they were drawn, or never finished: draw (again)

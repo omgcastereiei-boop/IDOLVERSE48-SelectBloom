@@ -2857,3 +2857,4 @@ body.nomo #saov .saconf,body.nomo #saov .saray{display:none}
 .tbcard:disabled{cursor:default;opacity:.62}
 
 .sare>img,.samb.walk,.samb.walk img,.saprd.enter,.sasw i,.saconf i{will-change:transform}.wk .sare>img{filter:none}
+.mod>div:has(>.mxclose)>h2:first-of-type{padding-right:46px}
