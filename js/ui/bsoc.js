@@ -128,7 +128,13 @@ function bsCm(m,why,o){try{if(typeof cmS!='function'||!bsDeb(m))return;const C=c
  const T={viral:[`โพสต์ล่าสุดของ ${n} ใน Bloom Social ไวรัลมาก คนฟอลเพิ่มเป็นพันเลย`,`${n}'s latest Bloom Social post went viral — thousands of new followers`],bad:[`โพสต์ของ ${n} ใน Bloom Social โดนวิจารณ์หนักเลย หวังว่าน้องจะโอเคนะ`,`${n}'s Bloom Social post is drawing criticism`],live:[`ไลฟ์ของ ${n} เมื่อคืนคนดูเยอะมาก หัวเราะทั้งไลฟ์ 555`,`${n}'s live last night drew a big crowd`],camp:why=='camp'?[`${BS_CK[o.k][1]}ของ ${n} สำเร็จแล้ว! ขอบคุณทุกคนที่ร่วมกันนะ`,`${n}'s ${BS_CK[o.k][0]} reached its goal!`]:null}[why];if(!T)return;
  const p={id:'cp'+(++C.seq),d:S.day,hr:Math.min(23,Math.floor(bsJ(12,24))),gid,a:a.id,h:a.h,ag:a.gid!=null?a.gid:gid,i:'bsoc',cat:'bsoc',imp:why=='viral'||why=='bad'?2:1,en:T[1],th:T[0],tone:why=='bad'?'neg':'pos',tag:null,top:'bsoc:'+(o&&o.id||why),lb:{en:'Bloom Social',th:'Bloom Social'},rel:{m:m.id,s:'Bloom Social',t:null},lk:Math.round(bsJ(20,300)*(why=='viral'?3:1)),rp:[],ev:'bsoc:'+(o&&o.id||why)};C.posts.push(p)}catch(e){console.error('bsoc cm',e)}}
 // ---- daily -------------------------------------------------------------------------------------------------------------------------------
-function bsDaily(){const B=bsS();if(!B||B.dd===S.day)return;B.dd=S.day;const act=bsAct();if(!act.length)return;
+// the producer can switch the whole platform off (B.off = the day it was switched off): no new posts, lives, gifts, campaigns, fans or money;
+// accounts, history and followers stay. Switching on moves the running dates by the days it was off, so nobody is punished for the break.
+const bsOn=()=>{const B=bsS();return!!B&&B.off==null};
+function bsSwitch(v){const B=bsS();if(!B||v==bsOn())return;if(!v)B.off=S.day;else{const n=Math.max(0,S.day-B.off);delete B.off;if(n){Object.values(B.st).forEach(x=>{x.last+=n;x.lastLv+=n});B.q.forEach(x=>x.d+=n);B.camp.forEach(c=>{if(c.st=='open'){c.o+=n;c.c+=n}});for(const k in B.boost)B.boost[k]+=n}}
+ toast(v?bsT('Bloom Social is on.','เปิดระบบ Bloom Social แล้ว'):bsT('Bloom Social is off.','ปิดระบบ Bloom Social แล้ว'));render()}
+{const f=bsPost;bsPost=function(){return bsOn()?f.apply(this,arguments):null}}
+function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.day;const act=bsAct();if(!act.length)return;
  act.forEach(m=>{if(B.open[m.id]==null){B.open[m.id]=S.day;bsReach(m);bsTL(m.id,'open','เปิดบัญชี Bloom Social','Joined Bloom Social')}});
  // posts: a sensible daily budget, chosen by personality, mood, and how long since her last post
  const budget=Math.max(2,Math.min(14,Math.round(act.length*.2+bsJ(0,2))));const W=act.map(m=>{const St=bsStat(m.id),gap=S.day-St.last,busy=bsRecent(m.id,0).length;let w=(BS_PW[m.pers]||1)*(.6+(m.mor??60)/120)*(1+Math.min(3,gap/4))*(busy?1.3:1);if(bsBday(m)||bsMile(m))w*=6;if(m.status=='leave')w*=.15;return[m,w]});
@@ -147,15 +153,16 @@ function bsDaily(){const B=bsS();if(!B||B.dd===S.day)return;B.dd=S.day;const act
   const H=B.fh[m.id]=B.fh[m.id]||[];if(!H.length||H[H.length-1][0]!=S.day){H.push([S.day,bsFol(m)]);if(H.length>30)H.shift()}});
  bsCampDaily()}
 // theater broadcasts + activity log come straight from the job payments the finance system already makes
-{const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
+{const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0&&bsOn()){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
   if((kind=='theater'||kind=='special')&&o&&!B.thb.some(x=>x.key==o.key)){const M=[...new Set(ids||[])].map(bsMem).filter(m=>m&&bsDeb(m));if(M.length){const desc=String(o.desc||'');
    const t=kind=='special'?(/birthday|วันเกิด/i.test(desc)?'bday':/grad|จบ/i.test(desc)?'grad':'special'):/revival/i.test(desc)?'revival':'regular',aud=M.reduce((a,m)=>a+bsFol(m)*bsJ(.004,.012),0);
    B.thb.push({key:o.key,d:S.day,t,desc:desc.slice(0,80),ids:M.map(m=>m.id),live:Math.round(aud),arch:Math.round(aud*bsJ(.6,1.6)),hl:bsR(M).id});if(B.thb.length>60)B.thb.shift();
    M.forEach(m=>{B.r[m.id]=bsReach(m)+Math.round(bsJ(5,30)*(t!='regular'?2:1))})}}}}catch(e){console.error('bsoc job',e)}return r}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{bsDaily()}catch(e){console.error('bsoc',e)}return r}}
 // producer actions (cost money / member energy — real consequences)
-function bsReqLive(id,t){const m=bsMem(id),B=bsS();if(!m)return;if(B.q.some(q=>q.m==id))return toast(bsT('A live is already planned for her.','มีไลฟ์ที่วางแผนไว้แล้ว'),'err');if((m.en??80)<30)return toast(bsT('She is too tired for a live right now.','ตอนนี้เหนื่อยเกินไป ยังไลฟ์ไม่ได้'),'err');
+const bsOffMsg=()=>!bsOn()&&(toast(bsT('Bloom Social is switched off.','ตอนนี้ปิดระบบ Bloom Social อยู่'),'err'),1);
+function bsReqLive(id,t){const m=bsMem(id),B=bsS();if(!m||bsOffMsg())return;if(B.q.some(q=>q.m==id))return toast(bsT('A live is already planned for her.','มีไลฟ์ที่วางแผนไว้แล้ว'),'err');if((m.en??80)<30)return toast(bsT('She is too tired for a live right now.','ตอนนี้เหนื่อยเกินไป ยังไลฟ์ไม่ได้'),'err');
  B.q.push({m:id,d:S.day+1,t:t||'special'});toast(bsT('Special Live scheduled for tomorrow.','จัดไลฟ์พิเศษพรุ่งนี้แล้ว'));render()}
-function bsBoost(id){const m=bsMem(id),B=bsS(),cost=50000;if(!m)return;if(B.boost[id]>=S.day)return toast(bsT('Already featured this week.','โปรโมตอยู่แล้วในสัปดาห์นี้'),'err');if(S.money<cost)return toast(bsT('Not enough money.','เงินไม่พอ'),'err');
+function bsBoost(id){const m=bsMem(id),B=bsS(),cost=50000;if(!m||bsOffMsg())return;if(B.boost[id]>=S.day)return toast(bsT('Already featured this week.','โปรโมตอยู่แล้วในสัปดาห์นี้'),'err');if(S.money<cost)return toast(bsT('Not enough money.','เงินไม่พอ'),'err');
  try{spend(cost,'Bloom Social · Featured member — '+m.name)}catch(e){S.money-=cost}B.boost[id]=S.day+7;B.r[id]=bsReach(m)+Math.round(bsJ(200,900));toast(bsT('Featured on Bloom Social for 7 days.','โปรโมตบน Bloom Social 7 วันแล้ว'));render()}
 const bsT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;

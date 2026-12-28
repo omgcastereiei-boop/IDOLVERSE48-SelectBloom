@@ -34,7 +34,9 @@ function awSnap(y){const A=awS(),z=A.snap[y]=A.snap[y]||{m:{},a:{},g:{}};S.membe
 function awGFans(gid){try{return S.groups.length>1&&typeof gsFans=='function'?gsFans(gid):(S.fans|0)}catch(e){return S.fans|0}}
 // ---- helpers ---------------------------------------------------------------------------------------------------------------
 const awInYr=(d,y,end)=>d!=null&&awY(d)==y&&d<=end;
-function awRel(y,end){const I=S.ind;return I?Object.values(I.R).filter(r=>awInYr(r.day,y,end)):[]}
+// inside one awards step (nominations look at every artist) the releases of a year are filtered once, not once per nominee
+let AW_RM=null;
+function awRel(y,end){const I=S.ind;if(!I)return[];const k=y+'|'+end;let v=AW_RM&&AW_RM.get(k);if(!v){v=Object.values(I.R).filter(r=>awInYr(r.day,y,end));if(AW_RM)AW_RM.set(k,v)}return AW_RM?v.slice():v}
 function awPk(r){const I=S.ind,h=I.H[(r.k=='a'?'ca':'cs')+':'+r.id];return h?h.pk:99}
 function awWks(r){const I=S.ind,h=I.H[(r.k=='a'?'ca':'cs')+':'+r.id];return h?h.wks:0}
 function awArtistName(a){if(!a)return'';if(a.cat=='player'){const gid=+String(a.id).slice(1),g=(S.groups||[]).find(x=>x.id==gid);return g?g.name:a.nm}return a.nm}
@@ -130,7 +132,7 @@ function awWinNews(Y){const W=Y.win,big=['soy','goy','single','fidol','infl'];co
 function awTick(){if(!S||!S.ind)return;const[mo,d]=awMD(S.day),y=awY(S.day);if(mo==0&&d==1||!awS().snap[y])awSnap(y);
  if(mo==11&&d>=AW_NOM[1]&&!(awS().years[y]&&awS().years[y].noms))awNominate(y);
  const Y=awS().years[y];if(Y&&Y.noms&&!Y.win&&S.day>=Y.cerDay){awRun(y);ui.awShow=y;try{toast(`Tonight: ${AW_NAME} ${y}. Open Music Awards to watch the ceremony.`)}catch(e){}}}
-{const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&!(typeof GS_SCOPED!='undefined'&&GS_SCOPED))awTick()}catch(e){console.error(e)}return r}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S&&!(typeof GS_SCOPED!='undefined'&&GS_SCOPED)){AW_RM=new Map();awTick()}}catch(e){console.error(e)}finally{AW_RM=null}return r}}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S){awS();NW_POS&&delete NW_POS.nominate}}catch(e){}return r}}
 try{delete NW_POS.nominate;NW_AWARD.splice(0,NW_AWARD.length,AW_NAME)}catch(e){}
 // ---- preparation ------------------------------------------------------------------------------------------------------------

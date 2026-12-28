@@ -47,7 +47,8 @@ function fdFixSeg(s,act,ids){s.n=Math.max(0,Math.round(s.n||0));s.o=s.o||{};s.u=
  let tot=0;for(const j in s.o)tot+=s.o[j];const cap=FD_OMAX*s.n;if(tot>cap){const L=Object.entries(s.o).sort((a,b)=>a[1]-b[1]);let over=tot-cap;for(const[j,c]of L){if(over<=0)break;const d=Math.min(c,over);s.o[j]=c-d;over-=d;if(!s.o[j])delete s.o[j]}}
  for(const j in s.u){if(+j==s.k||!ids.has(+j)||!(s.u[j]>0))delete s.u[j];else s.u[j]=Math.max(0,Math.min(s.n-(s.o[j]||0),Math.round(s.u[j])));if(!s.u[j])delete s.u[j]}
  // support for sister-group members (Oshi + other) stays a minority of the cohort: ≤ 15% of its fans in total
- {const X=[...new Set([...Object.keys(s.o),...Object.keys(s.u)])].filter(j=>fdGrpOf(+j)!=kg);const tot=X.reduce((a,j)=>a+(s.o[j]||0)+(s.u[j]||0),0);if(tot>xg){const f=xg/tot;X.forEach(j=>{if(s.o[j]){s.o[j]=Math.floor(s.o[j]*f);if(!s.o[j])delete s.o[j]}if(s.u[j]){s.u[j]=Math.floor(s.u[j]*f);if(!s.u[j])delete s.u[j]}})}}
+ let sis=0;for(const j in s.o)if(fdGrpOf(+j)!=kg){sis=1;break}if(!sis)for(const j in s.u)if(fdGrpOf(+j)!=kg){sis=1;break}
+ if(sis){const X=[...new Set([...Object.keys(s.o),...Object.keys(s.u)])].filter(j=>fdGrpOf(+j)!=kg);const tot=X.reduce((a,j)=>a+(s.o[j]||0)+(s.u[j]||0),0);if(tot>xg){const f=xg/tot;X.forEach(j=>{if(s.o[j]){s.o[j]=Math.floor(s.o[j]*f);if(!s.o[j])delete s.o[j]}if(s.u[j]){s.u[j]=Math.floor(s.u[j]*f);if(!s.u[j])delete s.u[j]}})}}
  s.h=s.h||{};s.born=s.born??S.day;s.last=s.last??S.day;fdFrFix(s)}
 function fdFixAll(){const fb=S&&S.fb;if(!fb||!Array.isArray(fb.segs))return;const act=fdAct(),ids=new Set(act.map(m=>m.id));
  // fans without a (valid) Kami Oshi: a big cohort is spread over the members (its Oshi first, then appeal), never given to one member
@@ -128,8 +129,8 @@ if(typeof fxMonthly=='function'){const f=fxMonthly;fxMonthly=function(){const r=
 // supporter trend per member (last 12 months)
 function fdTrend(){const fb=S.fb,M=fdSup();fb.trend=fb.trend||{};Object.entries(M).forEach(([id,X])=>{const L=fb.trend[id]=fb.trend[id]||[];L.push([fbMon(),X.t,X.k,X.o,X.u]);if(L.length>12)L.shift()})}
 // ---- purchases & participation are history of existing fans, never new fans ---------------------------------------------------------------
-{const f=fxPayNow;fxPayNow=function(kind,yen){const fb=S&&S.fb;const b0=fb?new Map(fb.segs.map(s=>[s,s.bl||0])):null;const r=f.apply(this,arguments);
- try{if(b0){fb.segs.forEach(s=>{const d=(b0.get(s)||0)-(s.bl||0);if(d>0){const y=Math.round(d*s.n);s.h=s.h||{};s.h[kind]=(s.h[kind]||0)+y;s.h.yen=(s.h.yen||0)+y;s.last=S.day}})}}catch(e){}return r}}
+{const f=fxPayNow;fxPayNow=function(kind,yen){const fb=S&&S.fb;const g0=fb&&fb.segs,b0=g0?g0.map(s=>s.bl||0):null;const r=f.apply(this,arguments);
+ try{if(b0){g0.forEach((s,i)=>{const d=(b0[i]||0)-(s.bl||0);if(d>0){const y=Math.round(d*s.n);s.h=s.h||{};s.h[kind]=(s.h[kind]||0)+y;s.h.yen=(s.h.yen||0)+y;s.last=S.day}})}}catch(e){}return r}}
 {const f=fxAct;fxAct=function(kind,n){const r=f.apply(this,arguments);try{const fb=S.fb,T=fb.segs.reduce((a,s)=>a+s.n*(s.ft=='dormant'?0:(.2+s.eng/100)),0);if(T>0&&n>0)fb.segs.forEach(s=>{if(s.ft=='dormant')return;const c=n*s.n*(.2+s.eng/100)/T;if(c>=.5){s.h=s.h||{};s.h['n_'+kind]=Math.round((s.h['n_'+kind]||0)+c);s.last=S.day}})}catch(e){}return r}}
 // ---- one individual fan, derived from her segment ---------------------------------------------------------------------------------------------
 function fdFan(fid){const fb=S.fb;for(const s of fb.segs){let i=0;for(const r of s.fr||[]){if(fid>=r[0]&&fid<r[0]+r[1]){i+=fid-r[0];return fdFanOf(s,i,fid)}i+=r[1]}}
@@ -222,6 +223,6 @@ fdGrpOf=function(id){if(!S)return null;if(!FD_GM||FD_GM.s!==S||FD_GM.n!==S.membe
 // (rules on every cohort + derived numbers) runs once at the end of the day instead of after each activity.
 // The signal bookkeeping (fb.lastS / fb.mf) only moves in that pass, so nothing is counted twice or lost.
 function fdFlush(){if(!FD_DIRTY||!S||!S.fb)return;FD_DIRTY=0;fdFixAll();fdWrite();S.fb.okVer=S.fb.ver}
-{const f=tick;tick=function(){const o=FD_DEFER;FD_DEFER=1;try{return f.apply(this,arguments)}finally{FD_DEFER=o;if(!o)try{fdFlush()}catch(e){console.error(e)}}}}
+{const f=tick;tick=function(){const o=FD_DEFER;FD_DEFER=1;try{return f.apply(this,arguments)}finally{FD_DEFER=o;try{fdFlush()}catch(e){console.error(e)}}}}
 // fan-type shares for the older formulas: the same all day long
 {const f=fbFactor0;const C={};fbFactor0=function(kind){if(!FD_DEFER)return f.apply(this,arguments);const k=S.day+'|'+kind;if(C.s!==S||C.d!==S.day){for(const x in C)delete C[x];C.s=S;C.d=S.day}if(!(k in C))C[k]=f.apply(this,arguments);return C[k]}}

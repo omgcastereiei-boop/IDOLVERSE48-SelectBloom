@@ -1737,3 +1737,8 @@ Management › Display, **off by default** (stored with the display options, not
 - Ages: personal attacks on a member need 18+, romantic or suggestive (never explicit) lines need 20+. Comments about younger members only criticise the company, the event, the lineup or other fans.
 - The normal text is kept, so switching off restores it at once. No `Math.random`, and nothing here feeds popularity, trends or sales: both modes play the same.
 - `X18_L` lines are stored by index: append only at the end of a list.
+
+## Faster days and the Bloom Social switch
+- `js/ui/day-flush.js` (last script that wraps `tick`): fan updates of the later systems (Bloom Social posts, lives …) are collected and the full pass over the fan cohorts runs once after them, not once per post. `js/ui/perf-day.js` is a different, older file (schedule cache).
+- Awards: releases of a year are filtered once per awards step. Rival logos are not drawn within 0.9 s of a tap.
+- Bloom Social can be switched off on its own page and in Management › Game settings (`S.bsoc.off` = the day it was switched off, saved with the game; `bsOn()`, `bsSwitch()`). While off: no posts, lives, gifts, campaigns, fans or income; history stays. Switching on shifts campaigns, plans and activity dates by the length of the break.
