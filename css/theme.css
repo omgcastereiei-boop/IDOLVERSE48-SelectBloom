@@ -2921,3 +2921,5 @@ body:has(.t-maf) #cmpop{display:none!important}
 .gdc h3{margin:0}.gdc .gdsec{border-top:1px dashed var(--lv2,#d9cdf0);margin-top:12px;padding-top:10px}.gdsec h4{margin:0 0 6px;font-size:15px}.gdf{display:block;margin:8px 0;font-size:14px}.gdf select,.gdf input{display:block;width:100%;max-width:460px;margin-top:4px;min-height:44px}.gdnow{font-size:16px}
 .gdfs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gdfs button,.gdfs span{background:none;border:0;padding:0;width:52px;text-align:center;font:inherit;color:inherit}.gdfs small{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gdart svg.thart{width:100%;height:auto;border-radius:12px;display:block}
+.hslv{display:block;width:100%;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
+.mlbar select{padding-right:34px}

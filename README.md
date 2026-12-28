@@ -59,6 +59,7 @@ expressions, poses and costumes) and `tools/scene-preview.html` (all environment
 | `js/ui/handshake-stats.js` | Handshake Events: individual member sessions and unique visitors, event attendees, results table |
 | `js/ui/members-ui.js` | Game-wide member profile overlay (tap a face) and the shared sort / filter bar for member lists |
 | `js/ui/th-cover.js` | Theater: open positions after a graduation or transfer, substitute choice and Trainee limit, Stage choice after a restructuring, overview picture, Encore costume record repair |
+| `js/ui/hs-sort.js` | Sort members by their latest Handshake Event (sessions / people), in every member list |
 | `js/ui/gen-debut.js` | Generations: recruits stay unannounced (no fans, no Bloom Social) until a debut date or group event, debut in the audition costume, date from which a generation may stand in at the theater, Generation Songs (`o.tm='@gen:<n>'`) with the first one as the debut song |
 | `js/ui/theater.js` | Theater Management: per-team and Trainee theaters, Stages and numbering, Setlist editor, Units, Centers, formations, costumes with versions, schedules, availability and Trainee replacement, audience, online membership, transitions, reuse, adoption, archive |
 | `js/ui/mv.js` | Music Video production: per-song MV choice, style / location / storyline planning, itemised dynamic budget, Week 3 filming, Release Day publication, daily views and Buzz, MV library |

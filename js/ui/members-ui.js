@@ -33,6 +33,7 @@ function mlDecorate(){const app=document.getElementById('app');if(!app||!S||ui.t
   const items=kids.map(k=>{const s=k.querySelector('svg[data-mid]'),r=s&&mlGet(s.dataset.mid);return r?{el:k,m:r.m}:null}).filter(Boolean);if(items.length<4)return;
   const key=`${view}|${ui.mod?ui.mod.t:''}|${idx++}`,c=(ui.mls||{})[key]||{k:'',d:'d',team:'all',gen:'all',rar:'all',grp:'all'};
   if(c.k){const sorted=items.slice().sort((a,b)=>{const x=mlVal(a.m,c.k),y=mlVal(b.m,c.k);let r=typeof x=='string'?String(x).localeCompare(String(y)):(y-x);if(c.d=='a')r=-r;return r||0});const marks=items.map(it=>{const cm=document.createComment('');it.el.before(cm);return cm});items.forEach(it=>it.el.remove());marks.forEach((cm,i)=>cm.replaceWith(sorted[i].el))}
+  if(c.k=='hsTm'||c.k=='hsPp')items.forEach(it=>{if(!it.el.matches('tr,li')&&!it.el.querySelector('.hslv')){const t=document.createElement('small');t.className='hslv';t.textContent='🤝 '+hslS(it.m,c.k);it.el.appendChild(t)}});
   par.dataset.mlsort=c.k||'';let shown=0;items.forEach(it=>{const m=it.m,ok=teamMatch(m,c.team)&&(c.gen=='all'||(m.gen||1)==+c.gen)&&gsGrpOk(m,c.grp);it.el.classList.toggle('mlhide',!ok);if(ok)shown++});
   const gens=gensOf(items.map(i=>i.m)),op=(l,v)=>l.map(([k,n])=>`<option value="${esc(String(k))}" ${String(k)==String(v)?'selected':''}>${esc(n)}</option>`).join('');
   const bar=document.createElement('div');bar.className='mlbar';bar.dataset.mlk=key;
