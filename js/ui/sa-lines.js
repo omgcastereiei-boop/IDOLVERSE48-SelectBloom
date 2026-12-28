@@ -47,6 +47,7 @@ const SA_L=[
  [c=>c.s=='promoted',['pos','nrv'],'From the {was} to the {now}. One step, but it is a big one for me.','จาก{was}มาอยู่{now} ขยับแค่ก้าวเดียว แต่สำหรับหนูเป็นก้าวใหญ่มากค่ะ'],
  [c=>c.s=='demoted',['neg','sad','neu'],'I was in the {was} last time. I am grateful to be here, and I want that place back.','ครั้งก่อนหนูอยู่{was} ดีใจที่ยังติดเซ็ม แต่ก็อยากได้ที่เดิมคืนค่ะ'],
  [c=>c.s=='exCenterBack',['neg','sad'],'From the Center to the {now}. The view is different here. I will learn from it.','จากเซ็นเตอร์มาอยู่{now} มองจากตรงนี้อะไร ๆ ก็ต่างไป หนูจะเรียนรู้จากมันค่ะ'],
+ [c=>c.wasC&&c.pos!='none'&&c.pos!='center',['neg','sad','neu','pos'],'I am not in the middle this time. Whoever stands there, I will support them properly, because I know how heavy it is.','ครั้งนี้ไม่ได้อยู่ตรงกลางแล้ว แต่ไม่ว่าใครจะยืนตรงนั้น หนูจะช่วยซัพพอร์ตเต็มที่ เพราะรู้ว่ามันหนักแค่ไหนค่ะ'],
  [c=>c.wasC&&c.pos!='none'&&c.pos!='center',['neg','sad','neu','pos'],'{cen} is in the middle now. I will support the Center properly, because I know how heavy it is.','ตอนนี้ตรงกลางเป็นของ {cen} แล้ว หนูจะช่วยซัพพอร์ตเต็มที่ เพราะรู้ว่ามันหนักแค่ไหนค่ะ'],
  [c=>c.sel&&c.cons>=3,['pos','neu'],'{cons1} singles in a row. The day I think it is normal, I will lose it.','ติดเซ็ม {cons1} ซิงเกิลติดแล้วค่ะ วันไหนที่หนูคิดว่าเป็นเรื่องปกติ วันนั้นคงได้หลุดแน่'],
  [c=>c.sel&&c.fIn&&!c.fOut,['pos'],'{f} was called too! We squeezed hands so hard it hurt.','{f} ก็ถูกเรียกชื่อด้วย! เราบีบมือกันจนเจ็บเลยค่ะ'],
@@ -56,6 +57,7 @@ const SA_L=[
  [c=>c.sel&&c.rCen,['neg','neu','nrv','pos'],'{r} in the middle… Good. I dance better when I have somebody to beat.','{r} ได้อยู่ตรงกลาง… ก็ดีค่ะ มีคนให้เอาชนะแล้วหนูเต้นดีขึ้น'],
  [c=>c.pos=='front'&&!c.wasC,['pos','nrv'],'Front row of “{t}”. No hiding behind anybody this time.','แถวหน้าของ “{t}” คราวนี้ไม่มีใครให้หลบหลังแล้วค่ะ'],
  [c=>c.pos=='back',['neu','pos','neg'],'Back row. The camera finds the people who never drop their energy, wherever they stand.','แถวหลังค่ะ แต่กล้องจะหาคนที่ไม่เคยแผ่วเจอเสมอ ไม่ว่ายืนตรงไหน'],
+ [c=>c.pos=='mid',['neu','pos'],'Second line: I can see everybody in front of me and hear everybody behind me. I will hold the formation together.','ยืนแถวกลาง เห็นคนข้างหน้า ได้ยินคนข้างหลัง หนูจะช่วยยึดฟอร์เมชันไว้เองค่ะ'],
  [c=>c.pos=='mid',['neu','pos'],'Second line, clear view of {cen}\'s back. I will hold the formation together.','ยืนแถวกลาง เห็นหลัง {cen} ชัดเลยค่ะ หนูจะช่วยยึดฟอร์เมชันไว้เอง'],
  [c=>c.sel&&c.lowPop,['pos','sad','nrv'],'I do not have many fans yet. Somebody still believed in me, so I will answer that.','หนูยังมีแฟนคลับไม่เยอะ แต่ก็ยังมีคนเชื่อในตัวหนู หนูจะตอบแทนให้ได้ค่ะ'],
  // coupling
@@ -104,12 +106,15 @@ const SA_PN={center:['Center','เซ็นเตอร์'],front:['front row',
 // who matters to this member: closest friend, strongest rival (existing relationship system)
 function saBonds(m){let f=null,fv=54,r=null,rv=0;try{relOf(m.id).forEach(P=>{const i=relDir(P,m.id),o=P.a==m.id?P.b:P.a;if(!get(o))return;const v=(P.x||[])[i]||0,h=relFv(P,i,'rsn')+relFv(P,i,'jea')+(P.d.some(l=>/Rival/.test(l))?55:0);if(v>fv){fv=v;f=o}if(h>rv&&h>=45){rv=h;r=o}})}catch(e){}return{f,r}}
 function saCtx(m,x,a,St){const r=srOf(m),mn=a.songs[0],c={pos:x.pos,s:x.sit,was0:x.was,cp:(x.cp&&x.cp.cps)||[],t:mn.t,ev:a.ev.k=='cal'?(a.ev.env||{}).t:a.ev.k,ven:a.ev.ven};c.sel=x.pos!='none'||c.cp.length>0;c.last=mn.seq[mn.seq.length-1]==m.id;
+ // a chosen member speaks right after her own name: she only knows the names called so far (never the Center, a friend, a rival or a
+ // coupling song that comes later). Members without a place in the title track speak after everything was announced.
+ const at=mn.seq.indexOf(m.id),know=i=>at<0||(mn.seq.includes(i)&&mn.seq.indexOf(i)<=at),all=at<0||c.last;
  // counts BEFORE this announcement (wlReact already wrote today's result)
  const on=x.pos!='none';c.n=Math.max(0,r.sel-(on?1:0));c.cc=Math.max(0,r.cen-(x.pos=='center'?1:0));const L=r.log.slice(0,-1);c.out=0;for(let i=L.length-1;i>=0&&L[i].pos=='none';i--)c.out++;c.cons=0;for(let i=L.length-1;i>=0&&L[i].pos!='none';i--)c.cons++;
- c.wasC=x.was=='center';c.cPrev=c.wasC&&x.pos=='center';c.back=x.pos=='center'&&c.cc>0&&!c.wasC;c.lost=!on&&!!x.was&&x.was!='none';c.duo=mn.cen.length>1&&x.pos=='center'?mn.cen.find(i=>i!=m.id):null;
- const B=saBonds(m),inS=i=>St.in.has(i);if(B.f){c.fIn=inS(B.f);c.fOut=!c.fIn&&St.all.has(B.f);c.fcen=mn.cen.includes(B.f);c.fid=B.f}if(B.r&&mn.cen.includes(B.r)){c.rCen=1;c.rid=B.r}
- c.exp=typeof sr2Exp=='function'?sr2Exp(m,r):'mid';c.hiPop=(m.pop||0)>=St.hi;c.lowPop=(m.pop||0)<=St.lo;const q=c.cp.find(z=>z.pos=='center')||c.cp[0];c.cpC=!!(q&&q.pos=='center');c.q=q?q.title:'';
- const nm=i=>{const z=i&&get(i);return z?relNm(z):''},co=mn.cen.find(i=>i!=m.id)||mn.lead.find(i=>i!=m.id);c.V=l=>({t:mn.t,n:c.n,cn:c.cc+1,out:c.out,out1:c.out+1,cons:c.cons,cons1:c.cons+1,d:nm(c.duo),f:nm(c.fid),r:nm(c.rid),cen:nm(co),q:c.q,ven:a.ev.ven||'',was:(SA_PN[x.was]||SA_PN.none)[l],now:(SA_PN[x.pos]||SA_PN.none)[l]});c.co=!!co;return c}
+ c.wasC=x.was=='center';c.cPrev=c.wasC&&x.pos=='center';c.back=x.pos=='center'&&c.cc>0&&!c.wasC;c.lost=!on&&!!x.was&&x.was!='none';c.duo=mn.cen.length>1&&x.pos=='center'?mn.cen.find(i=>i!=m.id&&know(i)):null;
+ const B=saBonds(m),inS=i=>St.in.has(i);if(B.f){c.fIn=inS(B.f)&&know(B.f);c.fOut=all&&!inS(B.f)&&St.all.has(B.f);c.fcen=mn.cen.includes(B.f)&&know(B.f);c.fid=B.f}if(B.r&&mn.cen.includes(B.r)&&know(B.r)){c.rCen=1;c.rid=B.r}
+ c.exp=typeof sr2Exp=='function'?sr2Exp(m,r):'mid';c.hiPop=(m.pop||0)>=St.hi;c.lowPop=(m.pop||0)<=St.lo;const q=c.cp.find(z=>z.pos=='center')||c.cp[0];c.cpC=at<0&&!!(q&&q.pos=='center');c.q=q?q.title:'';
+ const nm=i=>{const z=i&&get(i);return z?relNm(z):''},co=mn.cen.find(i=>i!=m.id&&know(i))||mn.lead.find(i=>i!=m.id&&know(i));c.V=l=>({t:mn.t,n:c.n,cn:c.cc+1,out:c.out,out1:c.out+1,cons:c.cons,cons1:c.cons+1,d:nm(c.duo),f:nm(c.fid),r:nm(c.rid),cen:nm(co),q:c.q,ven:a.ev.ven||'',was:(SA_PN[x.was]||SA_PN.none)[l],now:(SA_PN[x.pos]||SA_PN.none)[l]});c.co=!!co;return c}
 const saFill=(s,V)=>s.replace(/\{(\w+)\}/g,(_,k)=>V[k]??'');
 // in the rehearsal room there is no audience and no stage
 const SA_NOPR=/audience|fans came|on a stage like|from the stage|microphone|stay here a little longer|So many eyes|counting the seats|clapped from the side/;

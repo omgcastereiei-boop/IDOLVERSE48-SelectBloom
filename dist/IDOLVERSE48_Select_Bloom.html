@@ -42437,7 +42437,8 @@ const BS_NICK2=['love','lover','stan','daily','fan','th','official','forever','c
 //  An idol fan app built ON the existing systems — no second fan database, no second money ledger:
 //  · Followers = the member's real supporters (m.fans, fan3) + her platform reach (S.bsoc.r[id]: casual followers
 //    who only follow online). Reach grows with good content, falls with inactivity / weak or controversial posts.
-//  · Real fan gains go through fbAcquire (fan3 diminishing returns), attention through pdyHeat (pop-dyn popularity),
+//  · It never changes the group's total number of fans. It develops the fans the group already has (bsGrow): they start to support
+//    the member, choose her as Oshi or Kami Oshi, and move up (Casual → Regular → Dedicated → Hardcore); attention through pdyHeat (pop-dyn popularity),
 //    loyalty / engagement are the fan3 cohort fields of her Kami Oshi fans, morale is m.mor.
 //  · Gifts and premium content are paid out of the fans' own budgets (fxPayNow) and booked with earn(); the member's
 //    share is a Job payment through finJob (finance system).
@@ -42476,11 +42477,33 @@ function bsKamiSegs(id){return((S.fb&&S.fb.segs)||[]).filter(s=>s.k==id)}
 function bsEffect(m,q,scale,tag){const B=bsS(),fol=bsFol(m),small=1+Math.max(0,1.6-Math.log10(fol+10)/2.6);// small accounts have more room
  let d=(q-.46)*fol*.018*scale*small;if(tag=='viral')d+=fol*bsJ(.06,.2)*small+bsJ(300,1500);if(tag=='bad')d-=fol*bsJ(.01,.035);
  d=Math.round(d);B.r[m.id]=Math.max(0,bsReach(m)+Math.round(d*.75));
- if(d>0){const nf=Math.round(d*.22);if(nf>0)try{fbAcquire(nf,{mid:m.id,org:'Bloom Social',via:'bsoc'})}catch(e){}}
+ if(d>0){B.gq=B.gq||{};B.gq[m.id]=(B.gq[m.id]||0)+d*.22}
  try{pdyHeat(m.id,tag=='viral'?bsJ(8,16):tag=='bad'?-bsJ(4,9):(q-.45)*4*scale)}catch(e){}
  bsKamiSegs(m.id).forEach(s=>{if(tag=='bad'){s.loy=Math.max(0,(s.loy||50)-bsJ(.3,1.2))}else{s.loy=Math.min(100,(s.loy||50)+.04*scale*(q+.3));s.eng=Math.min(100,(s.eng||50)+.08*scale*(q+.2))}});
- if(tag=='bad')try{fdLose(Math.round(Math.max(5,(m.fans||0)*.004)),'Bloom Social: controversy')}catch(e){}
+ if(tag=='bad')try{bsUpset(m)}catch(e){console.error(e)}
  return d}
+// ---- fan development: the fans the group already has; the total never changes ---------------------------------------------------------
+const BS_DV=['u','o','k','r','d','h','x'];// new supporters, new Oshi, new Kami Oshi, → Regular, → Dedicated, → Hardcore, lost
+function bsDev(id){const B=bsS(),mon=fbMon();B.dv=B.dv||{};let D=B.dv[id];if(!D||D.k!=mon)D=B.dv[id]={k:mon,c:{},p:D&&D.k==mon-1?D.c:{}};return D}
+function bsDevAdd(id,k,n){if(n>0){const c=bsDev(id).c;c[k]=(c[k]||0)+n}}
+// spread n over the cohorts with weight w(s), never more than room(s); at most `lim` cohorts are touched
+function bsSpread(L,n,w,room,lim,f){let P=L.map(s=>[s,Math.max(0,w(s))]).filter(x=>x[1]>0),left=n,done=0;for(let i=0;i<lim&&left>0&&P.length;i++){let T=0;for(const x of P)T+=x[1];let r=Math.random()*T,j=0;for(;j<P.length-1;j++){r-=P[j][1];if(r<0)break}const s=P.splice(j,1)[0][0],c=Math.min(left,Math.floor(room(s)));if(c>0){f(s,c);left-=c;done+=c}}return done}
+function bsGrow(m,x){const fb=S.fb,id=m.id,g=fdGrpOf(id),L=fb.segs.filter(s=>s.n>0&&s.ft!='dormant'&&s.k!=null&&fdGrpOf(s.k)==g);if(!L.length)return;const N=L.reduce((a,s)=>a+s.n,0);x=Math.min(x,N*.03);
+ const F={kc:0},af=s=>(s.af&&s.af[id])??40,warm=s=>{s.af=s.af||{};s.af[id]=fbCl(af(s)+2);s.last=S.day};
+ // fans who follow an Oshi for a while may choose her as Kami Oshi: easier when they like her more than the present one, rarer when loyal
+ bsSpread(L,fbRound(x*.14),s=>s.k==id?0:(s.o[id]||0)*fbCl(1+(af(s)-((s.af&&s.af[s.k])??55))/40,.15,2.5)*(1.4-(s.loy||50)/100),s=>s.o[id]||0,3,(s,c)=>{bsDevAdd(id,'k',hbKami(s,c,id,'kc',F,{}))});
+ bsSpread(L,fbRound(x*.4),s=>s.k==id?0:(s.u[id]||0)*(.4+(s.eng||50)/100),s=>s.u[id]||0,6,(s,c)=>{s.u[id]-=c;s.o[id]=(s.o[id]||0)+c;fbLife(id,'og',c);bsDevAdd(id,'o',c);warm(s)});
+ // new supporters: fans of the group who did not follow her yet (fewer are left, slower it goes)
+ const free=s=>s.k==id?0:Math.max(0,s.n-(s.o[id]||0)-(s.u[id]||0)),FR=L.reduce((a,s)=>a+free(s),0)/N;
+ bsSpread(L,fbRound(x*1.5*FR),s=>free(s)*(.4+(s.eng||50)/100),free,8,(s,c)=>{s.u[id]=(s.u[id]||0)+c;bsDevAdd(id,'u',c);warm(s)});
+ // her own fans become more devoted, one step at a time
+ [['casual','oshi',.3,'r'],['oshi','dedicated',.12,'d'],['dedicated','hardcore',.06,'h']].forEach(([a,b,q,k])=>bsSpread(L.filter(s=>s.ft==a),fbRound(x*q),s=>(s.k==id?s.n:(s.o[id]||0)*.35)*(.3+(s.loy||50)/100),s=>s.k==id?s.n:s.o[id]||0,2,(s,c)=>{if(s.n-c<3)c=s.n;const t=c>=s.n?s:fbSplit(s,c);t.ft=b;t.loy=fbCl((t.loy||50)+5);t.eng=fbCl((t.eng||50)+5);bsDevAdd(id,k,t.n)}))}
+// a controversy costs her supporters, not the group's fans
+function bsUpset(m){const id=m.id,F={kd:0},g=fdGrpOf(id);let x=0;S.fb.segs.slice().forEach(s=>{if(s.k==id){const to=Object.keys(s.o||{}).map(Number).filter(j=>s.o[j]>0&&fdGrpOf(j)==g).sort((a,b)=>s.o[b]-s.o[a])[0],n=to==null?0:fbRound(s.n*.004*(1.4-(s.loy||50)/100));if(n>0)x+=hbKami(s,Math.min(n,s.o[to]),to,'kd',F,{});return}
+  const u=Math.min((s.u&&s.u[id])||0,fbRound(((s.u&&s.u[id])||0)*.03)),o=Math.min((s.o&&s.o[id])||0,fbRound(((s.o&&s.o[id])||0)*.015));if(u){s.u[id]-=u;x+=u}if(o){s.o[id]-=o;s.u[id]=(s.u[id]||0)+o;fbLife(id,'ol',o);x+=o}});bsDevAdd(id,'x',x);bsFanDone()}
+function bsFanDone(){const fb=S.fb;fb.ver=(fb.ver||0)+1;if(fb.segs.length>900)fbMerge();if(FD_DEFER)FD_DIRTY=1;else{fdFixAll();fdWrite()}}
+// what her posts and lives collected is applied every third day per member (fewer, larger steps)
+function bsGrowDay(){const B=bsS(),Q=B.gq;if(!Q||!S.fb||!Array.isArray(S.fb.segs))return;let n=0;for(const id in Q){if((S.day+(+id))%3)continue;const m=get(id),x=Q[id];delete Q[id];if(m&&m.status!='graduated'&&x>0)try{bsGrow(m,x);n++}catch(e){console.error('bsoc fans',e)}}if(n)bsFanDone()}
 // ---- context: what is this member living right now? ---------------------------------------------------------------------------------
 function bsBday(m){try{ctBdEnsure(m);return ctBdDay(m,ctY(S.day))==S.day}catch(e){return false}}
 function bsMile(m){return(m.mh||[]).filter(e=>S.day-e.day<=1&&BS_MILE[e.t]).slice(-1)[0]||null}
@@ -42584,7 +42607,7 @@ function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.
  // inactivity: casual followers drift away; her Kami Oshi fans get less active
  act.forEach(m=>{const St=bsStat(m.id),gap=S.day-Math.max(St.last,St.lastLv);if(gap>9){B.r[m.id]=Math.round(bsReach(m)*(1-Math.min(.02,gap*.0012)));if(gap>20)bsKamiSegs(m.id).forEach(s=>{s.eng=Math.max(0,(s.eng||50)-.05)})}
   const H=B.fh[m.id]=B.fh[m.id]||[];if(!H.length||H[H.length-1][0]!=S.day){H.push([S.day,bsFol(m)]);if(H.length>30)H.shift()}});
- bsCampDaily()}
+ bsCampDaily();bsGrowDay()}
 // theater broadcasts + activity log come straight from the job payments the finance system already makes
 {const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0&&bsOn()){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
   if((kind=='theater'||kind=='special')&&o&&!B.thb.some(x=>x.key==o.key)){const M=[...new Set(ids||[])].map(bsMem).filter(m=>m&&bsDeb(m));if(M.length){const desc=String(o.desc||'');
@@ -42681,12 +42704,15 @@ function bsProfile(){const U=BSU(),m=bsMem(U.mid);if(!m)return bsMembers();const
  else if(U.ptab=='tl')body=`<ol class="bstl">${(B.tl[m.id]||[]).slice().reverse().map(([d,k,th,en])=>`<li class="k-${k}"><small>${bsDate(d)}</small><span>${esc(UIP.lang=='th'?th:en)}</span></li>`).join('')}</ol>`;
  else if(U.ptab=='sup'){const gs={};Lv.forEach(l=>Object.entries(l.gift||{}).forEach(([k,n])=>gs[k]=(gs[k]||0)+n));const segs=bsKamiSegs(m.id),loy=segs.length?segs.reduce((a,s)=>a+(s.loy||0)*s.n,0)/Math.max(1,segs.reduce((a,s)=>a+s.n,0)):0;
   body=`<div class="bscard"><h4>${bsT('Gifts received','ของขวัญที่ได้รับ')}</h4><div class="bsgifts">${BS_GIFT.map(([k,e,th])=>`<div>${bsG(k,30)}<b>${bsK(gs[k]||0)}</b><small>${UIP.lang=='th'?th:e}</small></div>`).join('')}</div><p class="st">${bsT('Gift value (all time)','มูลค่าของขวัญทั้งหมด')}: ¥${bsK(St.gift)}</p></div>
-  <div class="bscard"><h4>${bsT('Supporters','แฟนที่ซัพพอร์ต')}</h4><p>${bsT('Kami Oshi fans','แฟนคามิโอชิ')}: <b>${bsK(segs.reduce((a,s)=>a+s.n,0))}</b> · ${bsT('Supporters','ผู้สนับสนุน')}: <b>${bsK(m.fans||0)}</b> · ${bsT('Fan loyalty','ความภักดี')}: <b>${Math.round(loy)}</b></p></div>`}
+  <div class="bscard"><h4>${bsT('Supporters','แฟนที่ซัพพอร์ต')}</h4><p>${bsT('Kami Oshi fans','แฟนคามิโอชิ')}: <b>${bsK(segs.reduce((a,s)=>a+s.n,0))}</b> · ${bsT('Supporters','ผู้สนับสนุน')}: <b>${bsK(m.fans||0)}</b> · ${bsT('Fan loyalty','ความภักดี')}: <b>${Math.round(loy)}</b></p></div>${bsDevCard(m)}`}
  else body=P.slice(0,U.n).map(p=>bsPostCard(p)).join('')||`<p class="bsempty">${bsT('No posts yet.','ยังไม่มีโพสต์')}</p>`;
  const acts=grad?'':`<div class="bsacts"><button onclick="bsReqLive(${m.id})">${bsI('live')}${bsT('Plan a Special Live','จัดไลฟ์พิเศษ')}</button><button onclick="bsBoost(${m.id})">${bsI('up')}${bsT('Feature (¥50K / 7 days)','โปรโมต (¥50K / 7 วัน)')}</button><button onclick="mpOpen(${m.id})">${bsI('members')}${bsT('Member file','ข้อมูลสมาชิก')}</button></div>`;
  return`<div class="bsprof"><div class="bscover">${bsPic(m,{bg:'special',pose:1,ex:3,vb:'-30 -6 160 80'})}</div><div class="bspid"><span class="bsbig">${ptc(m,92)}</span><div><h2>${esc(m.name)}</h2><small>@${esc(bsNick(m).toLowerCase())} · ${bsT('Gen','รุ่น')} ${m.gen||'—'} · ${esc(g?g.name:'')}${m.team&&m.team!='—'?' · '+esc(m.team):''}</small><small class="bsstat">${st}</small></div></div>
  <div class="bsnums"><div><b>${bsK(fol)}</b><small>${bsT('Followers','ผู้ติดตาม')}</small><i class="${t>=0?'up':'dn'}">${t>=0?'+':'−'}${bsK(Math.abs(t))}</i></div><div><b>${St.po}</b><small>${bsT('Posts','โพสต์')}</small></div><div><b>${St.lv}</b><small>${bsT('Lives','ไลฟ์')}</small></div><div><b>${eng.toFixed(1)}%</b><small>${bsT('Engagement','เอนเกจ')}</small></div><div><b>${rank?'#'+rank:'—'}</b><small>${bsT('Popularity','ความนิยม')}</small></div></div>
  ${bsCareer(m)}${acts}<div class="bstabs">${tabs.map(([k,e,th])=>`<button class="${U.ptab==k?'on':''}" onclick="ui.bs.ptab='${k}';render()">${bsT(e,th)}</button>`).join('')}</div>${body}</div>`}
+// what Bloom Social did for her fans (this month / last month)
+function bsDevCard(m){const D=((bsS().dv)||{})[m.id],mon=fbMon(),c=D&&D.k==mon?D.c:{},p=D?(D.k==mon?D.p:D.k==mon-1?D.c:{}):{},R=[['u','New supporters','แฟนใหม่ของเมมเบอร์'],['o','Chose as Oshi','เลือกเป็นโอชิ'],['k','Chose as Kami Oshi','เปลี่ยนมาคามิคนนี้'],['r','Casual → Regular','Casual → Regular'],['d','Regular → Dedicated','Regular → Dedicated'],['h','Dedicated → Hardcore','Dedicated → Hardcore'],['x','Lost to controversy','เสียไปเพราะดราม่า']];
+ return`<div class="bscard"><h4>${bsT('Fan development from Bloom Social','การพัฒนาแฟนคลับจาก Bloom Social')}</h4><table class="bsdv"><tr><th></th><th>${bsT('This month','เดือนนี้')}</th><th>${bsT('Last month','เดือนก่อน')}</th></tr>${R.map(([k,e,th])=>`<tr><td>${bsT(e,th)}</td><td><b>${(c[k]||0).toLocaleString()}</b></td><td>${(p[k]||0).toLocaleString()}</td></tr>`).join('')}</table><p class="st">${bsT("These are fans the group already has. Bloom Social does not add to the group's total number of fans.",'ทั้งหมดนี้คือแฟนที่วงมีอยู่แล้ว Bloom Social ไม่เพิ่มจำนวนแฟนรวมของวง')}</p></div>`}
 function bsLives(){const L=bsAllLives(),today=L.filter(l=>l.d==S.day),T=BSU().lt;const f=T?L.filter(l=>l.type==T):L;
  return`${today.length?`<h3 class="bsh3">${bsT('On air today','ออนแอร์วันนี้')}</h3><div class="bslgrid">${today.map(l=>bsLiveCard(l,1)).join('')}</div>`:`<p class="bsempty">${bsT('Nobody is live right now.','ตอนนี้ยังไม่มีใครไลฟ์')}</p>`}
  <div class="bschips"><button class="${!T?'on':''}" onclick="ui.bs.lt=null;render()">${bsT('All','ทั้งหมด')}</button>${Object.entries(BS_LT).map(([k,v])=>`<button class="${T==k?'on':''}" onclick="ui.bs.lt='${k}';render()">${bsTn(v)}</button>`).join('')}</div><div class="bslgrid">${f.slice(0,24).map(l=>bsLiveCard(l)).join('')}</div>`}
@@ -42737,10 +42763,10 @@ V.bsoc=function(){const U=BSU(),B=bsS();let main='';
  else main={home:bsHome,members:bsMembers,profile:bsProfile,live:bsLives,videos:bsVideos,voice:bsVoice,theater:bsTheater,gifts:bsGifts,camp:bsCamps,sched:bsSched,comm:bsComm}[U.tab||'home']();
  const ico={home:'home',members:'members',live:'live',videos:'videos',voice:'voice',theater:'theater',gifts:'gifts',camp:'camp',sched:'sched',comm:'comm'};
  return`<div class="bsapp" data-k="${U.tab}|${U.mid}|${U.open}"><header class="bstop"><button class="bsx" onclick="bsClose()" title="${bsT('Back to the game','กลับเข้าเกม')}">${bsI('back')}</button><div class="bslogo"><span>Bloom</span> Social</div><small>${(()=>{try{return jd(S.day)}catch(e){return''}})()}</small>${bsSwBtn()}</header>
- <nav class="bsnav">${BS_TABS.map(([k,e,th])=>`<button class="${(U.tab==k||(U.tab=='profile'&&k=='members'))&&!U.open?'on':''}" onclick="bsGo('${k}')">${bsI(ico[k])}<span>${bsT(e,th)}</span></button>`).join('')}</nav><div class="bsmain">${bsOn()?'':`<div class="bsoffn">${bsT('Bloom Social is switched off. Nothing new is posted and it brings no fans or income. Old posts stay here.','ปิดระบบ Bloom Social อยู่ จะไม่มีโพสต์หรือไลฟ์ใหม่ และไม่มีแฟนหรือรายได้จากระบบนี้ โพสต์เก่ายังดูได้')}</div>`}${main}</div></div>`};
+ <nav class="bsnav">${BS_TABS.map(([k,e,th])=>`<button class="${(U.tab==k||(U.tab=='profile'&&k=='members'))&&!U.open?'on':''}" onclick="bsGo('${k}')">${bsI(ico[k])}<span>${bsT(e,th)}</span></button>`).join('')}</nav><div class="bsmain">${bsOn()?'':`<div class="bsoffn">${bsT('Bloom Social is switched off. Nothing new is posted and it does not develop fans or bring income. Old posts stay here.','ปิดระบบ Bloom Social อยู่ จะไม่มีโพสต์หรือไลฟ์ใหม่ ไม่มีการพัฒนาแฟนคลับ และไม่มีรายได้จากระบบนี้ โพสต์เก่ายังดูได้')}</div>`}${main}</div></div>`};
 function bsSwBtn(){const on=bsOn();return`<button class="bssw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="Bloom Social" onclick="bsSwitch(${!on})"><i></i>${on?bsT('On','เปิด'):bsT('Off','ปิด')}</button>`}
 // the same switch in Management › Game settings
-{const f=V.manage;V.manage=function(){const h=f.apply(this,arguments),k='<h3 style="margin-top:8px">Display</h3>',on=bsOn();return h.replace(k,()=>`<div data-notr><div class="row"><span class="lbl">Bloom Social</span><button class="b s ${on?'on':''}" aria-pressed="${on}" onclick="bsSwitch(true)">${bsT('On','เปิด')}</button><button class="b s ${on?'':'on'}" aria-pressed="${!on}" onclick="bsSwitch(false)">${bsT('Off','ปิด')}</button></div><p class="st">${bsT('Off: members stop posting and going live, days pass a little faster, and Bloom Social brings no fans, gifts or income, so your fan count grows much more slowly or may shrink. Old posts and followers are kept. Saved with this game.','ปิดแล้วเมมเบอร์จะไม่โพสต์หรือไลฟ์ เดินวันเร็วขึ้นอีกนิด แต่จะไม่มีแฟน ของขวัญ หรือรายได้จาก Bloom Social ยอดแฟนรวมจึงโตช้าลงมากหรืออาจลดลง โพสต์เก่าและยอดผู้ติดตามยังอยู่ ค่านี้เก็บไว้กับเซฟนี้')}</p></div>`+k)}}
+{const f=V.manage;V.manage=function(){const h=f.apply(this,arguments),k='<h3 style="margin-top:8px">Display</h3>',on=bsOn();return h.replace(k,()=>`<div data-notr><div class="row"><span class="lbl">Bloom Social</span><button class="b s ${on?'on':''}" aria-pressed="${on}" onclick="bsSwitch(true)">${bsT('On','เปิด')}</button><button class="b s ${on?'':'on'}" aria-pressed="${!on}" onclick="bsSwitch(false)">${bsT('Off','ปิด')}</button></div><p class="st">${bsT('Off: members stop posting and going live, days pass a little faster, and Bloom Social brings no gifts or income and no longer develops the members’ fans (new supporters, Oshi, Kami Oshi, fan types). The group’s total fans never come from here. Old posts and followers are kept. Saved with this game.','ปิดแล้วเมมเบอร์จะไม่โพสต์หรือไลฟ์ เดินวันเร็วขึ้นอีกนิด แต่จะไม่มีของขวัญหรือรายได้จาก Bloom Social และแฟนคลับของเมมเบอร์จะไม่พัฒนาจากระบบนี้ (แฟนใหม่ โอชิ คามิ ระดับแฟน) จำนวนแฟนรวมของวงไม่ได้มาจากระบบนี้อยู่แล้ว โพสต์เก่าและยอดผู้ติดตามยังอยู่ ค่านี้เก็บไว้กับเซฟนี้')}</p></div>`+k)}}
 // entry points: Fan section tab + a launcher card on the Office
 try{const s=SECS.find(x=>x.k=='fans');if(s&&!s.v.some(v=>v[0]=='bsoc'))s.v.push(['bsoc','Bloom Social']);SUBLOC.bsoc='Bloom Social';SC_VIEW.bsoc='fanclub'}catch(e){}
 try{Object.assign(I18N_TH,{'Bloom Social':'Bloom Social'})}catch(e){}
@@ -42751,6 +42777,7 @@ try{Object.assign(I18N_TH,{'Bloom Social':'Bloom Social'})}catch(e){}
 .bslogo{font-weight:800;font-size:19px;letter-spacing:.2px;color:#3a2a4a}.bslogo span{background:linear-gradient(90deg,#ff5d8f,#a86bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bssw{border:0;border-radius:999px;display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 11px 4px 5px;font:inherit;font-size:12.5px;font-weight:700;background:#e6dfe9;color:#6a5a78;cursor:pointer}.bssw i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}.bssw.on{background:#e0477d;color:#fff;flex-direction:row-reverse;padding:4px 5px 4px 11px}
 .bsoffn{background:#fff4df;color:#7a5310;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.5}
+.bsdv{width:100%;border-collapse:collapse;font-size:13.5px}.bsdv th{font-size:11.5px;color:#9a8aa6;font-weight:600;text-align:right}.bsdv th,.bsdv td{padding:6px 8px}.bsdv td{border-top:1px solid #f4eaf3}.bsdv td+td{text-align:right;width:84px}
 .bstop small{margin-left:auto;color:#9a8aa6;font-size:12px}
 .bsi{width:20px;height:20px;flex:none;vertical-align:-4px}
 .bsx{border:0;background:#f6eef6;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;color:#5a4a6a;cursor:pointer}
@@ -52643,6 +52670,7 @@ const SA_L=[
  [c=>c.s=='promoted',['pos','nrv'],'From the {was} to the {now}. One step, but it is a big one for me.','จาก{was}มาอยู่{now} ขยับแค่ก้าวเดียว แต่สำหรับหนูเป็นก้าวใหญ่มากค่ะ'],
  [c=>c.s=='demoted',['neg','sad','neu'],'I was in the {was} last time. I am grateful to be here, and I want that place back.','ครั้งก่อนหนูอยู่{was} ดีใจที่ยังติดเซ็ม แต่ก็อยากได้ที่เดิมคืนค่ะ'],
  [c=>c.s=='exCenterBack',['neg','sad'],'From the Center to the {now}. The view is different here. I will learn from it.','จากเซ็นเตอร์มาอยู่{now} มองจากตรงนี้อะไร ๆ ก็ต่างไป หนูจะเรียนรู้จากมันค่ะ'],
+ [c=>c.wasC&&c.pos!='none'&&c.pos!='center',['neg','sad','neu','pos'],'I am not in the middle this time. Whoever stands there, I will support them properly, because I know how heavy it is.','ครั้งนี้ไม่ได้อยู่ตรงกลางแล้ว แต่ไม่ว่าใครจะยืนตรงนั้น หนูจะช่วยซัพพอร์ตเต็มที่ เพราะรู้ว่ามันหนักแค่ไหนค่ะ'],
  [c=>c.wasC&&c.pos!='none'&&c.pos!='center',['neg','sad','neu','pos'],'{cen} is in the middle now. I will support the Center properly, because I know how heavy it is.','ตอนนี้ตรงกลางเป็นของ {cen} แล้ว หนูจะช่วยซัพพอร์ตเต็มที่ เพราะรู้ว่ามันหนักแค่ไหนค่ะ'],
  [c=>c.sel&&c.cons>=3,['pos','neu'],'{cons1} singles in a row. The day I think it is normal, I will lose it.','ติดเซ็ม {cons1} ซิงเกิลติดแล้วค่ะ วันไหนที่หนูคิดว่าเป็นเรื่องปกติ วันนั้นคงได้หลุดแน่'],
  [c=>c.sel&&c.fIn&&!c.fOut,['pos'],'{f} was called too! We squeezed hands so hard it hurt.','{f} ก็ถูกเรียกชื่อด้วย! เราบีบมือกันจนเจ็บเลยค่ะ'],
@@ -52652,6 +52680,7 @@ const SA_L=[
  [c=>c.sel&&c.rCen,['neg','neu','nrv','pos'],'{r} in the middle… Good. I dance better when I have somebody to beat.','{r} ได้อยู่ตรงกลาง… ก็ดีค่ะ มีคนให้เอาชนะแล้วหนูเต้นดีขึ้น'],
  [c=>c.pos=='front'&&!c.wasC,['pos','nrv'],'Front row of “{t}”. No hiding behind anybody this time.','แถวหน้าของ “{t}” คราวนี้ไม่มีใครให้หลบหลังแล้วค่ะ'],
  [c=>c.pos=='back',['neu','pos','neg'],'Back row. The camera finds the people who never drop their energy, wherever they stand.','แถวหลังค่ะ แต่กล้องจะหาคนที่ไม่เคยแผ่วเจอเสมอ ไม่ว่ายืนตรงไหน'],
+ [c=>c.pos=='mid',['neu','pos'],'Second line: I can see everybody in front of me and hear everybody behind me. I will hold the formation together.','ยืนแถวกลาง เห็นคนข้างหน้า ได้ยินคนข้างหลัง หนูจะช่วยยึดฟอร์เมชันไว้เองค่ะ'],
  [c=>c.pos=='mid',['neu','pos'],'Second line, clear view of {cen}\'s back. I will hold the formation together.','ยืนแถวกลาง เห็นหลัง {cen} ชัดเลยค่ะ หนูจะช่วยยึดฟอร์เมชันไว้เอง'],
  [c=>c.sel&&c.lowPop,['pos','sad','nrv'],'I do not have many fans yet. Somebody still believed in me, so I will answer that.','หนูยังมีแฟนคลับไม่เยอะ แต่ก็ยังมีคนเชื่อในตัวหนู หนูจะตอบแทนให้ได้ค่ะ'],
  // coupling
@@ -52700,12 +52729,15 @@ const SA_PN={center:['Center','เซ็นเตอร์'],front:['front row',
 // who matters to this member: closest friend, strongest rival (existing relationship system)
 function saBonds(m){let f=null,fv=54,r=null,rv=0;try{relOf(m.id).forEach(P=>{const i=relDir(P,m.id),o=P.a==m.id?P.b:P.a;if(!get(o))return;const v=(P.x||[])[i]||0,h=relFv(P,i,'rsn')+relFv(P,i,'jea')+(P.d.some(l=>/Rival/.test(l))?55:0);if(v>fv){fv=v;f=o}if(h>rv&&h>=45){rv=h;r=o}})}catch(e){}return{f,r}}
 function saCtx(m,x,a,St){const r=srOf(m),mn=a.songs[0],c={pos:x.pos,s:x.sit,was0:x.was,cp:(x.cp&&x.cp.cps)||[],t:mn.t,ev:a.ev.k=='cal'?(a.ev.env||{}).t:a.ev.k,ven:a.ev.ven};c.sel=x.pos!='none'||c.cp.length>0;c.last=mn.seq[mn.seq.length-1]==m.id;
+ // a chosen member speaks right after her own name: she only knows the names called so far (never the Center, a friend, a rival or a
+ // coupling song that comes later). Members without a place in the title track speak after everything was announced.
+ const at=mn.seq.indexOf(m.id),know=i=>at<0||(mn.seq.includes(i)&&mn.seq.indexOf(i)<=at),all=at<0||c.last;
  // counts BEFORE this announcement (wlReact already wrote today's result)
  const on=x.pos!='none';c.n=Math.max(0,r.sel-(on?1:0));c.cc=Math.max(0,r.cen-(x.pos=='center'?1:0));const L=r.log.slice(0,-1);c.out=0;for(let i=L.length-1;i>=0&&L[i].pos=='none';i--)c.out++;c.cons=0;for(let i=L.length-1;i>=0&&L[i].pos!='none';i--)c.cons++;
- c.wasC=x.was=='center';c.cPrev=c.wasC&&x.pos=='center';c.back=x.pos=='center'&&c.cc>0&&!c.wasC;c.lost=!on&&!!x.was&&x.was!='none';c.duo=mn.cen.length>1&&x.pos=='center'?mn.cen.find(i=>i!=m.id):null;
- const B=saBonds(m),inS=i=>St.in.has(i);if(B.f){c.fIn=inS(B.f);c.fOut=!c.fIn&&St.all.has(B.f);c.fcen=mn.cen.includes(B.f);c.fid=B.f}if(B.r&&mn.cen.includes(B.r)){c.rCen=1;c.rid=B.r}
- c.exp=typeof sr2Exp=='function'?sr2Exp(m,r):'mid';c.hiPop=(m.pop||0)>=St.hi;c.lowPop=(m.pop||0)<=St.lo;const q=c.cp.find(z=>z.pos=='center')||c.cp[0];c.cpC=!!(q&&q.pos=='center');c.q=q?q.title:'';
- const nm=i=>{const z=i&&get(i);return z?relNm(z):''},co=mn.cen.find(i=>i!=m.id)||mn.lead.find(i=>i!=m.id);c.V=l=>({t:mn.t,n:c.n,cn:c.cc+1,out:c.out,out1:c.out+1,cons:c.cons,cons1:c.cons+1,d:nm(c.duo),f:nm(c.fid),r:nm(c.rid),cen:nm(co),q:c.q,ven:a.ev.ven||'',was:(SA_PN[x.was]||SA_PN.none)[l],now:(SA_PN[x.pos]||SA_PN.none)[l]});c.co=!!co;return c}
+ c.wasC=x.was=='center';c.cPrev=c.wasC&&x.pos=='center';c.back=x.pos=='center'&&c.cc>0&&!c.wasC;c.lost=!on&&!!x.was&&x.was!='none';c.duo=mn.cen.length>1&&x.pos=='center'?mn.cen.find(i=>i!=m.id&&know(i)):null;
+ const B=saBonds(m),inS=i=>St.in.has(i);if(B.f){c.fIn=inS(B.f)&&know(B.f);c.fOut=all&&!inS(B.f)&&St.all.has(B.f);c.fcen=mn.cen.includes(B.f)&&know(B.f);c.fid=B.f}if(B.r&&mn.cen.includes(B.r)&&know(B.r)){c.rCen=1;c.rid=B.r}
+ c.exp=typeof sr2Exp=='function'?sr2Exp(m,r):'mid';c.hiPop=(m.pop||0)>=St.hi;c.lowPop=(m.pop||0)<=St.lo;const q=c.cp.find(z=>z.pos=='center')||c.cp[0];c.cpC=at<0&&!!(q&&q.pos=='center');c.q=q?q.title:'';
+ const nm=i=>{const z=i&&get(i);return z?relNm(z):''},co=mn.cen.find(i=>i!=m.id&&know(i))||mn.lead.find(i=>i!=m.id&&know(i));c.V=l=>({t:mn.t,n:c.n,cn:c.cc+1,out:c.out,out1:c.out+1,cons:c.cons,cons1:c.cons+1,d:nm(c.duo),f:nm(c.fid),r:nm(c.rid),cen:nm(co),q:c.q,ven:a.ev.ven||'',was:(SA_PN[x.was]||SA_PN.none)[l],now:(SA_PN[x.pos]||SA_PN.none)[l]});c.co=!!co;return c}
 const saFill=(s,V)=>s.replace(/\{(\w+)\}/g,(_,k)=>V[k]??'');
 // in the rehearsal room there is no audience and no stage
 const SA_NOPR=/audience|fans came|on a stage like|from the stage|microphone|stay here a little longer|So many eyes|counting the seats|clapped from the side/;
@@ -52809,6 +52841,10 @@ function saSteps(a){const L=[],pro=a.fmt=='pro',mn=a.songs[0],n=mn.seq.length,fa
  mn.seq.forEach((id,i)=>{const c=cs.has(id);if(c&&k==i&&!L.some(z=>z.k=='build'))add('build',4,{s:0,mu:'tense',pl:k});if(pro&&!c)add('call',(i?1.7:2.6)*fast,{i,pl:k,mu:'calm',x:i?SA_PL.nx[(i*5+n)%SA_PL.nx.length]:SA_PL.first});add('name',(c?4.4:2.5)*(c?1:fast),{id,i,c,pl:k,s:0,mu:c?'joy':'calm'});add('react',(c?5:3.9)*(c?1:fast),{id,c,pl:k,s:0});k++;if(pro)add('walk',(c?2.6:1.7)*(c?1:fast),{id,c,pl:k,s:0})});
  if(cs.size>1)add('duo',4.4,{s:0,pl:n});add('line',6,{s:0,pl:n,mu:'joy'});
  a.songs.slice(1).forEach((s,j)=>{add('title',3.8,{s:j+1,pro,mu:'calm'});add('all',6.5,{s:j+1});s.lead.forEach(id=>add('react',4,{id,s:j+1,cp:1,c:s.cen.includes(id)}))});add('recap',0,{mu:'joy'});return L}
+// announcements saved before this rule: a comment that names somebody who is called later is replaced while the names are still being read
+const SA_LATE={center:['I heard my name and my mind went white. I will do my best in this place!','พอได้ยินชื่อตัวเอง หัวก็ขาวโพลนไปหมดเลยค่ะ จะทำหน้าที่ตรงนี้ให้เต็มที่!'],front:['The front row. I will not waste a single second of it.','แถวหน้าค่ะ จะไม่ปล่อยให้เสียเปล่าแม้แต่วินาทีเดียว'],mid:['The middle row. I will hold the formation together from here.','แถวกลางค่ะ หนูจะช่วยยึดฟอร์เมชันไว้จากตรงนี้เอง'],back:['The back row still has lights. I will make people look here.','แถวหลังก็มีไฟส่องถึงค่ะ หนูจะทำให้คนมองมาตรงนี้ให้ได้']};
+function saNoSpoil(l,id,a){try{const s=a.songs[0],i=s.seq.indexOf(id);if(!l||i<0)return l;const T=' '+l[0]+' ',hit=n=>{if(!n)return false;let k=T.indexOf(n);for(;k>=0;k=T.indexOf(n,k+1))if(!/[\p{L}\p{N}]/u.test(T[k-1])&&!/[\p{L}\p{N}]/u.test(T[k+n.length]))return true;return false};
+ if(s.seq.slice(i+1).some(j=>hit(saNm(j,a)))||a.songs.slice(1).some(z=>z.t&&z.t!=s.t&&l[0].includes('“'+z.t+'”')))return SA_LATE[(s.pos.find(z=>z[0]==id)||[])[1]]||SA_LATE.mid}catch(e){console.error(e)}return l}
 // ---- places of the lineup beside the Producer ----------------------------------------------------------------------------------------
 function saLay(s,W,H,env){const n=s.seq.length,nc=s.cen.length,x0=W*.17,x1=W*.975,A=x1-x0,feet=H*env.feet,back=H*env.back;let B=null;
  for(let R=1;R<=7;R++){const K=Math.ceil(n/R);if(R>1&&K<Math.max(3,nc))break;const stp=A/(K+.35),ww=Math.min(stp/.58,(feet-H*(H>W?.34:.385))/(2.52+(R-1)*.6),W*.21);if(!B||ww>B.ww*1.04)B={R,K,ww}}
@@ -52865,7 +52901,7 @@ function saGo(i,same){const o=SAO;if(!o||!o.st||o.rec&&!same)return;if(i<0)i=0;i
  else if(Z.k=='name'){const card=`<div class="sanm ${Z.c?'cen':''}"><div class="sapt"><img alt="" ${saSrc(saPt(Z.id,Z.c?2:1,pro?1:2))}></div><div class="sant"><small>${Z.c?(s.cen.length>1?SA_T('Center','เซ็นเตอร์')+` ${s.cen.indexOf(Z.id)+1}`:'CENTER'):saPosN(R.p)}</small><h2 style="--n:${Math.max(7,[...nm].length)}">${esc(nm)}</h2><p>${saSub(Z.id,a,s)}</p></div></div>`;
   if(pro){small(card,'nm');saCap(pn,nm+(SA_T(0,1)?'':'!'),SA_T('Producer','โปรดิวเซอร์'),'#8a7bd8')}else{saLedShow(1,1,s,{h:(Z.c?SA_RAYS:'')+card});saCap(nm,Z.c?SA_T(`Center of “${s.t}”`,`เซ็นเตอร์ของ “${s.t}”`):SA_T(`Selected for “${s.t}”`,`ติดเซ็มเพลง “${s.t}”`),'')}
   if(Z.c){fl.classList.add('big');sc.innerHTML=(pro?SA_RAYS:'')+saConf(40);if(pro)sc.classList.add('under');SA_AU.hit('cen')}else{fl.classList.add('soft');SA_AU.hit('name')}}
- else if(Z.k=='react'){saLedShow(0);sc.innerHTML=`<div class="sare ${Z.c?'cen':''}"><i class="sasp"></i><img alt="" ${saSrc(saBig(Z.id,R.z,R.x))}><div class="sarn"><small>${saSub(Z.id,a,s,Z.cp)}</small><b>${esc(nm)}</b>${saChip(R)}</div></div>`;saCap(nm,saSay(R.l,Z.id)||SA_T(SA_EMO[R.e][0],SA_EMO[R.e][1]),'',SA_EMO[R.e][5]);SA_AU.hit(['neg','sad'].includes(SA_EMO[R.e][2])?'low':'step')}
+ else if(Z.k=='react'){saLedShow(0);sc.innerHTML=`<div class="sare ${Z.c?'cen':''}"><i class="sasp"></i><img alt="" ${saSrc(saBig(Z.id,R.z,R.x))}><div class="sarn"><small>${saSub(Z.id,a,s,Z.cp)}</small><b>${esc(nm)}</b>${saChip(R)}</div></div>`;saCap(nm,saSay(Z.cp?R.l:saNoSpoil(R.l,Z.id,a),Z.id)||SA_T(SA_EMO[R.e][0],SA_EMO[R.e][1]),'',SA_EMO[R.e][5]);SA_AU.hit(['neg','sad'].includes(SA_EMO[R.e][2])?'low':'step')}
  else if(Z.k=='walk'){small(`<div class="satl"><small>${esc(s.t)}</small><b style="--n:${Math.max(8,[...nm].length)}">${esc(nm)}</b></div>`);saCap(nm,a.ev.k=='pr'?SA_T('Steps forward.','ก้าวออกมายืนข้างหน้า'):SA_T('Steps onto the stage.','ก้าวขึ้นมาบนเวที'),saPosN(R.p));SA_AU.hit('step')}
  else if(Z.k=='duo'){saLedShow(0);sc.innerHTML=SA_RAYS+`<div class="sadu">${s.cen.map(id=>`<div><img alt="" ${saSrc(saDuo(id,(a.re[id]||{}).x??1))}><b>${esc(saNm(id,a))}</b></div>`).join('')}<h2>${s.cen.length==2?'DOUBLE CENTER':s.cen.length+' CENTERS'}</h2></div>`+saConf(30);if(show)saForm(0,null,false);saCap(a.gn,s.cen.map(id=>saNm(id,a)).join(' · '),SA_T('Centers','เซ็นเตอร์'));SA_AU.hit('cen')}
  else if(Z.k=='line'){if(pro){small(`<div class="satl"><small>${esc(a.gn)}</small><b style="--n:${Math.max(8,[...s.t].length)}">${esc(s.t)}</b></div>`);sc.innerHTML=saConf(46);sayP(SA_PL.end)}else{saLedShow(1,1,s,{dim:1,h:saSheet(s,a)},'full');sc.innerHTML=saConf(24);saCap(a.gn,SA_T(`“${s.t}” ${s.sn}: ${s.pos.length} members`,`“${s.t}” ${s.sn} ${s.pos.length} คน`))}SA_AU.hit('clap')}

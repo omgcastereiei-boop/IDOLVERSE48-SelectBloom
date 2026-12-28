@@ -4,7 +4,8 @@
 //  An idol fan app built ON the existing systems — no second fan database, no second money ledger:
 //  · Followers = the member's real supporters (m.fans, fan3) + her platform reach (S.bsoc.r[id]: casual followers
 //    who only follow online). Reach grows with good content, falls with inactivity / weak or controversial posts.
-//  · Real fan gains go through fbAcquire (fan3 diminishing returns), attention through pdyHeat (pop-dyn popularity),
+//  · It never changes the group's total number of fans. It develops the fans the group already has (bsGrow): they start to support
+//    the member, choose her as Oshi or Kami Oshi, and move up (Casual → Regular → Dedicated → Hardcore); attention through pdyHeat (pop-dyn popularity),
 //    loyalty / engagement are the fan3 cohort fields of her Kami Oshi fans, morale is m.mor.
 //  · Gifts and premium content are paid out of the fans' own budgets (fxPayNow) and booked with earn(); the member's
 //    share is a Job payment through finJob (finance system).
@@ -43,11 +44,33 @@ function bsKamiSegs(id){return((S.fb&&S.fb.segs)||[]).filter(s=>s.k==id)}
 function bsEffect(m,q,scale,tag){const B=bsS(),fol=bsFol(m),small=1+Math.max(0,1.6-Math.log10(fol+10)/2.6);// small accounts have more room
  let d=(q-.46)*fol*.018*scale*small;if(tag=='viral')d+=fol*bsJ(.06,.2)*small+bsJ(300,1500);if(tag=='bad')d-=fol*bsJ(.01,.035);
  d=Math.round(d);B.r[m.id]=Math.max(0,bsReach(m)+Math.round(d*.75));
- if(d>0){const nf=Math.round(d*.22);if(nf>0)try{fbAcquire(nf,{mid:m.id,org:'Bloom Social',via:'bsoc'})}catch(e){}}
+ if(d>0){B.gq=B.gq||{};B.gq[m.id]=(B.gq[m.id]||0)+d*.22}
  try{pdyHeat(m.id,tag=='viral'?bsJ(8,16):tag=='bad'?-bsJ(4,9):(q-.45)*4*scale)}catch(e){}
  bsKamiSegs(m.id).forEach(s=>{if(tag=='bad'){s.loy=Math.max(0,(s.loy||50)-bsJ(.3,1.2))}else{s.loy=Math.min(100,(s.loy||50)+.04*scale*(q+.3));s.eng=Math.min(100,(s.eng||50)+.08*scale*(q+.2))}});
- if(tag=='bad')try{fdLose(Math.round(Math.max(5,(m.fans||0)*.004)),'Bloom Social: controversy')}catch(e){}
+ if(tag=='bad')try{bsUpset(m)}catch(e){console.error(e)}
  return d}
+// ---- fan development: the fans the group already has; the total never changes ---------------------------------------------------------
+const BS_DV=['u','o','k','r','d','h','x'];// new supporters, new Oshi, new Kami Oshi, → Regular, → Dedicated, → Hardcore, lost
+function bsDev(id){const B=bsS(),mon=fbMon();B.dv=B.dv||{};let D=B.dv[id];if(!D||D.k!=mon)D=B.dv[id]={k:mon,c:{},p:D&&D.k==mon-1?D.c:{}};return D}
+function bsDevAdd(id,k,n){if(n>0){const c=bsDev(id).c;c[k]=(c[k]||0)+n}}
+// spread n over the cohorts with weight w(s), never more than room(s); at most `lim` cohorts are touched
+function bsSpread(L,n,w,room,lim,f){let P=L.map(s=>[s,Math.max(0,w(s))]).filter(x=>x[1]>0),left=n,done=0;for(let i=0;i<lim&&left>0&&P.length;i++){let T=0;for(const x of P)T+=x[1];let r=Math.random()*T,j=0;for(;j<P.length-1;j++){r-=P[j][1];if(r<0)break}const s=P.splice(j,1)[0][0],c=Math.min(left,Math.floor(room(s)));if(c>0){f(s,c);left-=c;done+=c}}return done}
+function bsGrow(m,x){const fb=S.fb,id=m.id,g=fdGrpOf(id),L=fb.segs.filter(s=>s.n>0&&s.ft!='dormant'&&s.k!=null&&fdGrpOf(s.k)==g);if(!L.length)return;const N=L.reduce((a,s)=>a+s.n,0);x=Math.min(x,N*.03);
+ const F={kc:0},af=s=>(s.af&&s.af[id])??40,warm=s=>{s.af=s.af||{};s.af[id]=fbCl(af(s)+2);s.last=S.day};
+ // fans who follow an Oshi for a while may choose her as Kami Oshi: easier when they like her more than the present one, rarer when loyal
+ bsSpread(L,fbRound(x*.14),s=>s.k==id?0:(s.o[id]||0)*fbCl(1+(af(s)-((s.af&&s.af[s.k])??55))/40,.15,2.5)*(1.4-(s.loy||50)/100),s=>s.o[id]||0,3,(s,c)=>{bsDevAdd(id,'k',hbKami(s,c,id,'kc',F,{}))});
+ bsSpread(L,fbRound(x*.4),s=>s.k==id?0:(s.u[id]||0)*(.4+(s.eng||50)/100),s=>s.u[id]||0,6,(s,c)=>{s.u[id]-=c;s.o[id]=(s.o[id]||0)+c;fbLife(id,'og',c);bsDevAdd(id,'o',c);warm(s)});
+ // new supporters: fans of the group who did not follow her yet (fewer are left, slower it goes)
+ const free=s=>s.k==id?0:Math.max(0,s.n-(s.o[id]||0)-(s.u[id]||0)),FR=L.reduce((a,s)=>a+free(s),0)/N;
+ bsSpread(L,fbRound(x*1.5*FR),s=>free(s)*(.4+(s.eng||50)/100),free,8,(s,c)=>{s.u[id]=(s.u[id]||0)+c;bsDevAdd(id,'u',c);warm(s)});
+ // her own fans become more devoted, one step at a time
+ [['casual','oshi',.3,'r'],['oshi','dedicated',.12,'d'],['dedicated','hardcore',.06,'h']].forEach(([a,b,q,k])=>bsSpread(L.filter(s=>s.ft==a),fbRound(x*q),s=>(s.k==id?s.n:(s.o[id]||0)*.35)*(.3+(s.loy||50)/100),s=>s.k==id?s.n:s.o[id]||0,2,(s,c)=>{if(s.n-c<3)c=s.n;const t=c>=s.n?s:fbSplit(s,c);t.ft=b;t.loy=fbCl((t.loy||50)+5);t.eng=fbCl((t.eng||50)+5);bsDevAdd(id,k,t.n)}))}
+// a controversy costs her supporters, not the group's fans
+function bsUpset(m){const id=m.id,F={kd:0},g=fdGrpOf(id);let x=0;S.fb.segs.slice().forEach(s=>{if(s.k==id){const to=Object.keys(s.o||{}).map(Number).filter(j=>s.o[j]>0&&fdGrpOf(j)==g).sort((a,b)=>s.o[b]-s.o[a])[0],n=to==null?0:fbRound(s.n*.004*(1.4-(s.loy||50)/100));if(n>0)x+=hbKami(s,Math.min(n,s.o[to]),to,'kd',F,{});return}
+  const u=Math.min((s.u&&s.u[id])||0,fbRound(((s.u&&s.u[id])||0)*.03)),o=Math.min((s.o&&s.o[id])||0,fbRound(((s.o&&s.o[id])||0)*.015));if(u){s.u[id]-=u;x+=u}if(o){s.o[id]-=o;s.u[id]=(s.u[id]||0)+o;fbLife(id,'ol',o);x+=o}});bsDevAdd(id,'x',x);bsFanDone()}
+function bsFanDone(){const fb=S.fb;fb.ver=(fb.ver||0)+1;if(fb.segs.length>900)fbMerge();if(FD_DEFER)FD_DIRTY=1;else{fdFixAll();fdWrite()}}
+// what her posts and lives collected is applied every third day per member (fewer, larger steps)
+function bsGrowDay(){const B=bsS(),Q=B.gq;if(!Q||!S.fb||!Array.isArray(S.fb.segs))return;let n=0;for(const id in Q){if((S.day+(+id))%3)continue;const m=get(id),x=Q[id];delete Q[id];if(m&&m.status!='graduated'&&x>0)try{bsGrow(m,x);n++}catch(e){console.error('bsoc fans',e)}}if(n)bsFanDone()}
 // ---- context: what is this member living right now? ---------------------------------------------------------------------------------
 function bsBday(m){try{ctBdEnsure(m);return ctBdDay(m,ctY(S.day))==S.day}catch(e){return false}}
 function bsMile(m){return(m.mh||[]).filter(e=>S.day-e.day<=1&&BS_MILE[e.t]).slice(-1)[0]||null}
@@ -151,7 +174,7 @@ function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.
  // inactivity: casual followers drift away; her Kami Oshi fans get less active
  act.forEach(m=>{const St=bsStat(m.id),gap=S.day-Math.max(St.last,St.lastLv);if(gap>9){B.r[m.id]=Math.round(bsReach(m)*(1-Math.min(.02,gap*.0012)));if(gap>20)bsKamiSegs(m.id).forEach(s=>{s.eng=Math.max(0,(s.eng||50)-.05)})}
   const H=B.fh[m.id]=B.fh[m.id]||[];if(!H.length||H[H.length-1][0]!=S.day){H.push([S.day,bsFol(m)]);if(H.length>30)H.shift()}});
- bsCampDaily()}
+ bsCampDaily();bsGrowDay()}
 // theater broadcasts + activity log come straight from the job payments the finance system already makes
 {const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0&&bsOn()){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
   if((kind=='theater'||kind=='special')&&o&&!B.thb.some(x=>x.key==o.key)){const M=[...new Set(ids||[])].map(bsMem).filter(m=>m&&bsDeb(m));if(M.length){const desc=String(o.desc||'');
