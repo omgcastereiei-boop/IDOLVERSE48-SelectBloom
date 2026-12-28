@@ -1,5 +1,6 @@
 // Thai: music database set 3 (genre names stay in English)
 Object.assign(I18N_TH,{
+"Fast, cheerful pop with bouncy drums, bright synths and a chorus that lifts the mood at once.": "ป๊อปจังหวะเร็วสดใส กลองเด้ง ๆ ซินธ์สว่าง ๆ กับท่อนฮุกที่ทำให้อารมณ์ดีทันที",
 "Upbeat dance pop with a cool, sarcastic edge and a chorus that says no.": "แดนซ์ป๊อปจังหวะสนุก แต่เนื้อเสียงเย็นชาประชดประชัน กับท่อนฮุกที่กล้าปฏิเสธ",
 "A mid-tempo anthem that starts quietly and ends with everyone singing at full voice.": "เพลงปลุกใจจังหวะกลาง เริ่มอย่างเงียบ ๆ แล้วจบด้วยทุกคนร้องพร้อมกันสุดเสียง",
 "Fast, sunny pop with claps and shouts that push you to stretch a little further.": "ป๊อปเร็วสดใส มีเสียงปรบมือและเสียงตะโกน ผลักให้พยายามอีกนิดเดียว",

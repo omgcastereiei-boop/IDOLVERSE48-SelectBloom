@@ -1,5 +1,5 @@
 // =====================================================================================
-//  Music database, set 3: 12 Genres, 17 Concepts and 16 Lyrics themes (second set of theater-stage songs).
+//  Music database, set 3: 13 Genres, 17 Concepts and 16 Lyrics themes (second set of theater-stage songs).
 //  Entries that already exist (Emotional Ballad, Adventure Pop, Uplifting Ballad, lyrics "Confession") are not repeated.
 //  Same format as music-lib.js; loads before music2.js, which adds the entries to GENRES / CONCEPTS / LY_THEMES.
 // =====================================================================================
@@ -14,7 +14,8 @@ Melancholic Mid-tempo|ballad|.65|5|A restrained mid-tempo song in a minor key th
 Energetic Youth Pop|idol|.35|9|Racing guitars, flashing synths and choreography that never slows down.
 Warm Ballad|ballad|.8|4|A soft, close ballad with gentle strings that feels like being held.
 Rock Anthem|rock|.5|9|Loud guitars, pounding drums and a chorus made for raised fists.
-Mid-tempo Reflective Pop|pop|.6|5|Thoughtful mid-tempo pop with a cool groove and half-spoken lines.`.split('\n').map(l=>{const[n,f,v,i,d]=l.split('|');return{n,f,vw:+v,int:+i,d}}));
+Mid-tempo Reflective Pop|pop|.6|5|Thoughtful mid-tempo pop with a cool groove and half-spoken lines.
+Upbeat Pop|pop|.5|8|Fast, cheerful pop with bouncy drums, bright synths and a chorus that lifts the mood at once.`.split('\n').map(l=>{const[n,f,v,i,d]=l.split('|');return{n,f,vw:+v,int:+i,d}}));
 MU_C.push(...`No Fake Romance|cool|Turning away from a kiss that comes too soon and waiting for a love that is real.
 Undying Dream|emotional|A lone figure in a rushing crowd who refuses to let her dream die.
 One Centimeter Away|energy|Up on tiptoe, arm stretched out, with the treasure just one centimeter away.
