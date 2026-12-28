@@ -1,5 +1,5 @@
 // =====================================================================================
-//  Music database, set 3: 12 Genres, 16 Concepts and 15 Lyrics themes (second set of theater-stage songs).
+//  Music database, set 3: 12 Genres, 17 Concepts and 16 Lyrics themes (second set of theater-stage songs).
 //  Entries that already exist (Emotional Ballad, Adventure Pop, Uplifting Ballad, lyrics "Confession") are not repeated.
 //  Same format as music-lib.js; loads before music2.js, which adds the entries to GENRES / CONCEPTS / LY_THEMES.
 // =====================================================================================
@@ -30,7 +30,8 @@ Life Is Wonderful|emotional|Joy and sorrow side by side in one warm light, all o
 Blanket of Love|pure|Wrapped up in someone's kindness on the coldest night of the year.
 Life Is Rock|cool|Sweat, noise and leather: living every day like the loudest song of the night.
 Fifty Percent|elegant|Half light, half shadow: a heart that has only been given halfway.
-Heart with a Cold|emotional|A feverish, lonely night when the heart itself has caught a cold.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
+Heart with a Cold|emotional|A feverish, lonely night when the heart itself has caught a cold.
+Unforgiving Heroine|cool|A strong, ice-cold woman who has folded away her broken angel wings and will not forgive the love that betrayed her.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
 MU_L.push(...`Not That Kind of Romance|love|Almost swept away by a shallow love, she stops the hurried kiss: no romance until it is the real thing.
 Don't Let the Dream Die|dream|Lost in the crowd, she remembers the night friends spread out a map of the future, and gets up to walk again.
 Just One Centimeter More|dream|The treasure is within reach; stand on tiptoe and stretch, because giving up now would end it right here.
@@ -45,4 +46,5 @@ Glad to Be Alive|life|There are happy days and painful days, and still, being al
 Wrapped in Your Love|love|Your love covers me like a blanket on a cold night and keeps every worry outside.
 Live It Loud|life|Life is as fierce and noisy as a rock song, so turn it up and live with everything you have.
 Only Half My Heart|love|Still unsure, she gives only fifty percent and wonders what it would take to give the rest.
-Night of a Feverish Heart|heart|Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
+Night of a Feverish Heart|heart|Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.
+No Confession Needed|heart|He betrayed her again and again. Now he kneels in the rain, but she is not his mother and will not comfort him: no confession, no apology, not until this love has gone cold and rusted away.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));

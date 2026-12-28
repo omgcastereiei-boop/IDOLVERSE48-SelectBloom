@@ -72,5 +72,9 @@ Object.assign(I18N_TH,{
 "Only Half My Heart": "ให้ใจแค่ครึ่งเดียว",
 "Still unsure, she gives only fifty percent and wonders what it would take to give the rest.": "ยังลังเลอยู่เลยให้ไปแค่ห้าสิบเปอร์เซ็นต์ แล้วถามตัวเองว่าต้องมีอะไรถึงจะให้ที่เหลือได้",
 "Night of a Feverish Heart": "คืนที่หัวใจมีไข้",
-"Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.": "คืนนี้หัวใจปวดร้าวและหนาวสั่นเหมือนเป็นหวัด โหยหาความอบอุ่นสักนิด"
+"Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.": "คืนนี้หัวใจปวดร้าวและหนาวสั่นเหมือนเป็นหวัด โหยหาความอบอุ่นสักนิด",
+"Unforgiving Heroine": "หญิงแกร่งผู้ไม่ให้อภัย",
+"No Confession Needed": "ไม่ต้องการคำสารภาพ",
+"A strong, ice-cold woman who has folded away her broken angel wings and will not forgive the love that betrayed her.": "ผู้หญิงที่แข็งแกร่งและเย็นชา ปีกนางฟ้าหักลงไปแล้ว และจะไม่ยอมให้อภัยคนรักที่ทรยศ",
+"He betrayed her again and again. Now he kneels in the rain, but she is not his mother and will not comfort him: no confession, no apology, not until this love has gone cold and rusted away.": "เขาหักหลังเธอมานับครั้งไม่ถ้วน พอซมซานกลับมาคุกเข่ากลางสายฝน เธอกลับปฏิเสธอย่างเย็นชา เธอไม่ใช่แม่ที่จะคอยปลอบใจ ไม่ต้องการทั้งคำสารภาพและคำขอโทษ จนกว่ารักครั้งนี้จะเย็นลงและขึ้นสนิมไปจนหมด"
 });
