@@ -50,7 +50,7 @@ function bsEffect(m,q,scale,tag){const B=bsS(),fol=bsFol(m),small=1+Math.max(0,1
  if(tag=='bad')try{bsUpset(m)}catch(e){console.error(e)}
  return d}
 // ---- fan development: the fans the group already has; the total never changes ---------------------------------------------------------
-const BS_DV=['u','o','k','r','d','h','x'];// new supporters, new Oshi, new Kami Oshi, → Regular, → Dedicated, → Hardcore, lost
+const BS_DV=['u','o','k','r','d','h','x','i','n'];// new supporters, new Oshi, new Kami Oshi, → Regular, → Dedicated, → Hardcore, lost: controversy / inactivity, moved down a fan type
 function bsDev(id){const B=bsS(),mon=fbMon();B.dv=B.dv||{};let D=B.dv[id];if(!D||D.k!=mon)D=B.dv[id]={k:mon,c:{},p:D&&D.k==mon-1?D.c:{}};return D}
 function bsDevAdd(id,k,n){if(n>0){const c=bsDev(id).c;c[k]=(c[k]||0)+n}}
 // spread n over the cohorts with weight w(s), never more than room(s); at most `lim` cohorts are touched
@@ -66,8 +66,18 @@ function bsGrow(m,x){const fb=S.fb,id=m.id,g=fdGrpOf(id),L=fb.segs.filter(s=>s.n
  // her own fans become more devoted, one step at a time
  [['casual','oshi',.3,'r'],['oshi','dedicated',.12,'d'],['dedicated','hardcore',.06,'h']].forEach(([a,b,q,k])=>bsSpread(L.filter(s=>s.ft==a),fbRound(x*q),s=>(s.k==id?s.n:(s.o[id]||0)*.35)*(.3+(s.loy||50)/100),s=>s.k==id?s.n:s.o[id]||0,2,(s,c)=>{if(s.n-c<3)c=s.n;const t=c>=s.n?s:fbSplit(s,c);t.ft=b;t.loy=fbCl((t.loy||50)+5);t.eng=fbCl((t.eng||50)+5);bsDevAdd(id,k,t.n)}))}
 // a controversy costs her supporters, not the group's fans
-function bsUpset(m){const id=m.id,F={kd:0},g=fdGrpOf(id);let x=0;S.fb.segs.slice().forEach(s=>{if(s.k==id){const to=Object.keys(s.o||{}).map(Number).filter(j=>s.o[j]>0&&fdGrpOf(j)==g).sort((a,b)=>s.o[b]-s.o[a])[0],n=to==null?0:fbRound(s.n*.004*(1.4-(s.loy||50)/100));if(n>0)x+=hbKami(s,Math.min(n,s.o[to]),to,'kd',F,{});return}
-  const u=Math.min((s.u&&s.u[id])||0,fbRound(((s.u&&s.u[id])||0)*.03)),o=Math.min((s.o&&s.o[id])||0,fbRound(((s.o&&s.o[id])||0)*.015));if(u){s.u[id]-=u;x+=u}if(o){s.o[id]-=o;s.u[id]=(s.u[id]||0)+o;fbLife(id,'ol',o);x+=o}});bsDevAdd(id,'x',x);bsFanDone()}
+function bsUpset(m){bsLeave(m,.03,.015,.004,'x');bsFanDone()}
+// w: share of her followers / Oshi / Kami Oshi fans who turn away (all stay fans of the group)
+function bsLeave(m,wu,wo,wk,tag){const id=m.id,F={kd:0},g=fdGrpOf(id);let x=0;S.fb.segs.slice().forEach(s=>{if(s.k==id){const to=Object.keys(s.o||{}).map(Number).filter(j=>s.o[j]>0&&fdGrpOf(j)==g).sort((a,b)=>s.o[b]-s.o[a])[0],n=to==null?0:fbRound(s.n*wk*(1.4-(s.loy||50)/100));if(n>0)x+=hbKami(s,Math.min(n,s.o[to]),to,'kd',F,{});return}
+  const u=Math.min((s.u&&s.u[id])||0,fbRound(((s.u&&s.u[id])||0)*wu)),o=Math.min((s.o&&s.o[id])||0,fbRound(((s.o&&s.o[id])||0)*wo));if(u){s.u[id]-=u;x+=u}if(o){s.o[id]-=o;s.u[id]=(s.u[id]||0)+o;fbLife(id,'ol',o);x+=o}});bsDevAdd(id,tag,x);return x}
+// a member who shares nothing for more than BS_IDLE days: every third day her fans may lose interest, more likely and stronger the longer
+// it lasts. Followers and Oshi drop away, some Kami Oshi fans choose another Oshi, and some move down a fan type. Members on leave are excused.
+const BS_IDLE=10;
+function bsIdle(m){const B=bsS(),St=bsStat(m.id),lastOf=L=>L&&L.length?L[L.length-1].d:-99;return S.day-Math.max(St.last,St.lastLv,lastOf(B.vd[m.id]),lastOf(B.vo[m.id]),B.open[m.id]??S.day)}
+function bsFade(m,gap){const id=m.id,over=gap-BS_IDLE;if(!bsP(Math.min(.75,.25+over*.025)))return 0;const r=Math.min(.02,.004+over*.0006);
+ let x=bsLeave(m,r*1.6,r,r*.35,'i');const DN={hardcore:'dedicated',dedicated:'oshi',oshi:'casual'};
+ bsKamiSegs(id).forEach(s=>{const to=DN[s.ft];s.loy=fbCl((s.loy||50)-r*40);s.eng=fbCl((s.eng||50)-r*60);if(!to)return;let n=Math.min(s.n,fbRound(s.n*r*(1.5-(s.loy||50)/100)));if(n<=0)return;const t=n>=s.n?s:fbSplit(s,n);t.ft=to;t.loy=fbCl((t.loy||50)-6);bsDevAdd(id,'n',t.n);x+=t.n});return x}
+function bsFadeDay(){let n=0;if(!S.fb||!Array.isArray(S.fb.segs))return;bsAct().forEach(m=>{if((S.day+m.id)%3||m.status=='leave')return;const gap=bsIdle(m);if(gap<=BS_IDLE)return;try{n+=bsFade(m,gap)}catch(e){console.error('bsoc idle',e)}});if(n)bsFanDone()}
 function bsFanDone(){const fb=S.fb;fb.ver=(fb.ver||0)+1;if(fb.segs.length>900)fbMerge();if(FD_DEFER)FD_DIRTY=1;else{fdFixAll();fdWrite()}}
 // what her posts and lives collected is applied every third day per member (fewer, larger steps)
 function bsGrowDay(){const B=bsS(),Q=B.gq;if(!Q||!S.fb||!Array.isArray(S.fb.segs))return;let n=0;for(const id in Q){if((S.day+(+id))%3)continue;const m=get(id),x=Q[id];delete Q[id];if(m&&m.status!='graduated'&&x>0)try{bsGrow(m,x);n++}catch(e){console.error('bsoc fans',e)}}if(n)bsFanDone()}
@@ -154,7 +164,7 @@ function bsCm(m,why,o){try{if(typeof cmS!='function'||!bsDeb(m))return;const C=c
 // the producer can switch the whole platform off (B.off = the day it was switched off): no new posts, lives, gifts, campaigns, fans or money;
 // accounts, history and followers stay. Switching on moves the running dates by the days it was off, so nobody is punished for the break.
 const bsOn=()=>{const B=bsS();return!!B&&B.off==null};
-function bsSwitch(v){const B=bsS();if(!B||v==bsOn())return;if(!v)B.off=S.day;else{const n=Math.max(0,S.day-B.off);delete B.off;if(n){Object.values(B.st).forEach(x=>{x.last+=n;x.lastLv+=n});B.q.forEach(x=>x.d+=n);B.camp.forEach(c=>{if(c.st=='open'){c.o+=n;c.c+=n}});for(const k in B.boost)B.boost[k]+=n}}
+function bsSwitch(v){const B=bsS();if(!B||v==bsOn())return;if(!v)B.off=S.day;else{const n=Math.max(0,S.day-B.off);delete B.off;if(n){Object.values(B.st).forEach(x=>{x.last+=n;x.lastLv+=n});for(const k in B.open)B.open[k]+=n;['vd','vo'].forEach(k=>Object.values(B[k]||{}).forEach(L=>{const z=L[L.length-1];if(z&&n<4000)z.d=Math.min(S.day,z.d+n)}));B.q.forEach(x=>x.d+=n);B.camp.forEach(c=>{if(c.st=='open'){c.o+=n;c.c+=n}});for(const k in B.boost)B.boost[k]+=n}}
  toast(v?bsT('Bloom Social is on.','เปิดระบบ Bloom Social แล้ว'):bsT('Bloom Social is off.','ปิดระบบ Bloom Social แล้ว'));render()}
 {const f=bsPost;bsPost=function(){return bsOn()?f.apply(this,arguments):null}}
 function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.day;const act=bsAct();if(!act.length)return;
@@ -174,7 +184,7 @@ function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.
  // inactivity: casual followers drift away; her Kami Oshi fans get less active
  act.forEach(m=>{const St=bsStat(m.id),gap=S.day-Math.max(St.last,St.lastLv);if(gap>9){B.r[m.id]=Math.round(bsReach(m)*(1-Math.min(.02,gap*.0012)));if(gap>20)bsKamiSegs(m.id).forEach(s=>{s.eng=Math.max(0,(s.eng||50)-.05)})}
   const H=B.fh[m.id]=B.fh[m.id]||[];if(!H.length||H[H.length-1][0]!=S.day){H.push([S.day,bsFol(m)]);if(H.length>30)H.shift()}});
- bsCampDaily();bsGrowDay()}
+ bsCampDaily();bsGrowDay();bsFadeDay()}
 // theater broadcasts + activity log come straight from the job payments the finance system already makes
 {const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(S&&kind!='bsgift'&&r>0&&bsOn()){const B=bsS();[...new Set(ids||[])].forEach(id=>bsLog(id,kind,o&&o.desc));
   if((kind=='theater'||kind=='special')&&o&&!B.thb.some(x=>x.key==o.key)){const M=[...new Set(ids||[])].map(bsMem).filter(m=>m&&bsDeb(m));if(M.length){const desc=String(o.desc||'');
