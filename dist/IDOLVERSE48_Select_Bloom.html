@@ -2948,6 +2948,21 @@ body.nomo #saov .saconf,body.nomo #saov .saray{display:none}
 
 .sare>img,.samb.walk,.samb.walk img,.saprd.enter,.sasw i,.saconf i{will-change:transform}.wk .sare>img{filter:none}
 .mod>div:has(>.mxclose)>h2:first-of-type{padding-right:46px}
+/* Mafia Debt Collection popup */
+.mod.t-maf{background:rgba(8,3,8,.8)}
+.mod.t-maf>.mafw{max-height:94vh;background:#120a10;border:1px solid #8a6a2c;box-shadow:0 0 0 4px #120a10,0 0 0 5px #5c441a,0 26px 70px rgba(0,0,0,.7);border-radius:10px;padding:0;max-width:440px;overflow:auto;color:#f1e7da}
+.mod.t-maf>.mafw::before,.mafw>.mxclose{display:none!important}
+.mafpic{position:relative;height:clamp(170px,calc(94vh - 316px),400px);overflow:hidden;background:#16040a}.mafpic>svg{display:block;width:100%;height:100%}
+.mafpic::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#120a10);pointer-events:none}
+.mafcap{position:absolute;left:18px;bottom:2px;z-index:1;display:flex;flex-direction:column;text-shadow:0 2px 6px #000}.mafcap small{color:#d9b45a;font-size:12px}.mafcap b{font-size:20px;color:#fff;line-height:1.35}
+.mafseal{position:absolute;right:14px;top:14px;z-index:1;border:2px solid #d8323f;color:#ff5a62;background:rgba(18,4,8,.72);border-radius:6px;padding:5px 7px;font:800 17px/1.15 serif;transform:rotate(5deg)}
+.mafbd{padding:12px 18px 18px}.mafbd h2{margin:0;font-size:21px;line-height:1.4;color:#ff6a63;background:none;-webkit-text-fill-color:#ff6a63;text-shadow:none}.mafbd h2::before,.mafbd h2::after{content:none}
+.mafdt{margin:0;color:#b7a596;font-size:13px}
+.mafbd blockquote{margin:12px 0 14px;padding:2px 0 2px 14px;border-left:3px solid #c02338;font-size:18px;line-height:1.65;font-weight:700;color:#fff6ea;overflow-wrap:anywhere}
+.mafdb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;padding:10px 12px;background:#1f1119;border:1px solid #4d2a33;border-radius:8px;font-size:14px;color:#dccbbb}.mafdb small{display:block;color:#a8968a;font-size:12px}.mafdb b{font-size:23px;color:#ffcf63;font-variant-numeric:tabular-nums}
+.mafok{display:block;width:100%;margin-top:14px;min-height:48px;border-radius:8px;border:1px solid #e0525c;background:#a51d2e;color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}.mafok:hover{background:#bd2638}.mafok:focus-visible{outline:3px solid #ffcf63;outline-offset:2px}
+/* the boss speaks first: the Community notice waits behind until he is dismissed */
+body:has(.t-maf) #cmpop{display:none!important}
 
 </style>
 </head><body>
@@ -53348,6 +53363,257 @@ function mthBack(T){const H=thS();H.sh.filter(x=>x.mat==T.id).forEach(x=>{delete
 // ---- screens ---------------------------------------------------------------------------------------------------------------
 {const f=mtCal;mtCal=function(T){let h=f.apply(this,arguments);try{const t=T.st=='plan'?mthTxt(T):'';if(t)h=h.replace('<div class="mt-cn">',()=>`<p class="dto-wn">${mtE(t)}</p><div class="mt-cn">`)}catch(e){console.error(e)}return h}}
 {const f=matConfAsk;matConfAsk=function(){const a=ask,T=matCur();let t='';try{t=mthTxt(T)}catch(e){}if(!t)return f.apply(this,arguments);ask=function(q,...z){return a.call(this,q+'\n\n'+t,...z)};try{return f.apply(this,arguments)}finally{ask=a}}}
+
+</script>
+<script>
+// =====================================================================================
+//  The boss of the Kurogane family (Mafia Debt Collection popup, js/ui/mafia.js)
+//  One fixed man — slicked-back hair with grey temples, scar over one eye, goatee, coat with a fur collar — drawn with
+//  different faces (MFA_EX), things in his hand (MFA_PR) and rooms (MFA_BG). Plain SVG text, no game data.
+// =====================================================================================
+// bi / bo: height of the inner / outer end of the brow, up / lo: opening of the eye above / below its line, ix: where he looks, m: mouth
+const MFA_EX={
+ cold:{bi:0,bo:0,up:6.5,lo:4,ix:0,m:'line'},glare:{bi:5,bo:-4,up:5.5,lo:3.2,ix:0,m:'down',v:1},smirk:{bi:2,bo:-5,up:6,lo:3,ix:3,m:'smirk'},
+ rage:{bi:7,bo:-8,up:9.5,lo:5,ix:0,m:'shout',v:2,sm:1},teeth:{bi:6,bo:-6,up:7.5,lo:4,ix:0,m:'grit',v:2,sm:1},bored:{bi:-2,bo:3,up:3,lo:4,ix:-4,m:'line',half:1},
+ shut:{bi:3,bo:0,shut:1,m:'down',v:1},grin:{bi:4,bo:-7,up:6,lo:2.4,ix:0,m:'grin'}};
+const MFA_PR=['none','cigar','bill','ring','shades'],MFA_BG=['red','night','office','gold'];
+function mfaSvg(o={}){const E=MFA_EX[o.ex]||MFA_EX.cold,pr=o.pr||'none',bg=o.bg||'red',f=n=>Math.round(n*10)/10,K='#0d0a10',
+ B={red:['#5c0d18','#16040a','#ff5a4a'],night:['#1d2b52','#070a18','#7fa8ff'],office:['#4a2d17','#120a06','#ffb45e'],gold:['#5b4310','#140d03','#ffd66b']}[bg]||['#5c0d18','#16040a','#ff5a4a'],rim=B[2];
+ const mir=(s,p)=>p.replace(/(-?[\d.]+),(-?[\d.]+)/g,(_,x,y)=>`${f(200+s*x)} ${y}`);
+ // ---- room ----
+ let sc='';for(let r=0;r<9;r++)for(let c=0;c<9;c++){const x=c*50+(r%2?25:0),y=20+r*27;sc+=`M${x-25} ${y}a25 25 0 0 1 50 0M${x-16} ${y}a16 16 0 0 1 32 0M${x-7} ${y}a7 7 0 0 1 14 0`}
+ let room=`<rect width="400" height="440" fill="url(#mfaBg)"/>`;
+ if(bg=='night')room+=`<circle cx="306" cy="86" r="46" fill="#e9e4cf"/><circle cx="294" cy="78" r="46" fill="#1d2b52" opacity=".18"/><path d="M0 300V214h34v-40h40v62h30v-84h22v-16h10v16h14v110h30v70ZM400 300V196h-30v-34h-34v50h-26v-24h-30v112Z" fill="#050816"/><path d="M10 226h6v6h-6zM44 188h6v6h-6zM58 204h6v6h-6zM112 168h6v6h-6zM130 190h6v6h-6zM346 178h6v6h-6zM378 212h6v6h-6zM318 226h6v6h-6zM290 204h6v6h-6z" fill="#ffcf6b" opacity=".75"/>`;
+ else if(bg=='office'){let bl='';for(let y=26;y<270;y+=17)bl+=`M24 ${y}H376`;room+=`<rect x="24" y="16" width="352" height="258" fill="#d98a3a" opacity=".33"/><path d="${bl}" stroke="#160c06" stroke-width="9" opacity=".85"/><path d="M24 16V274M376 16V274M200 16V274" stroke="#0e0704" stroke-width="6"/>`}
+ else room+=`<path d="${sc}" fill="none" stroke="${rim}" stroke-width="1.6" opacity=".2"/><circle cx="200" cy="176" r="150" fill="${rim}" opacity=".13"/>`+(bg=='gold'?`<path d="M30 0V440M370 0V440" stroke="#ffd66b" stroke-width="3" opacity=".4"/>`:'');
+ room+=`<rect width="400" height="440" fill="url(#mfaVg)"/>`;
+ // ---- coat, suit, shirt, tie ----
+ const pin=[-150,-128,-106,-84,-62,62,84,106,128,150].map(x=>`M${200+x} ${f(330+Math.abs(x)*.12)}L${f(200+x*.86)} 440`).join('');
+ const fur=s=>{let p='',q='';const P=[[52,276],[74,284],[96,296],[118,311],[138,329],[152,350],[160,374],[163,400],[164,428]];P.forEach(([x,y],i)=>{const r=25+i*.9;for(let k=0;k<9;k++){const a=k*40+i*17,A=a*Math.PI/180,X=x+Math.cos(A)*r*.55,Y=y+Math.sin(A)*r*.55,a1=A-.42,a2=A+.42;p+=`M${f(200+s*(x+Math.cos(a1)*r*.6))} ${f(y+Math.sin(a1)*r*.6)}L${f(200+s*(x+Math.cos(A+.12)*r*1.12))} ${f(y+Math.sin(A+.12)*r*1.12)}L${f(200+s*(x+Math.cos(a2)*r*.6))} ${f(y+Math.sin(a2)*r*.6)}Z`;if(k%2)q+=`M${f(200+s*X)} ${f(Y)}l${f(s*Math.cos(A+.3)*r*.34)} ${f(Math.sin(A+.3)*r*.34)}`}p+=`M${f(200+s*x-r*.72)} ${y}a${f(r*.72)} ${f(r*.72)} 0 1 0 ${f(r*1.44)} 0a${f(r*.72)} ${f(r*.72)} 0 1 0 ${f(-r*1.44)} 0Z`});return`<path d="${p}" fill="#3a2f34" stroke="${K}" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/><path d="${q}" fill="none" stroke="#7b6a6d" stroke-width="2" stroke-linecap="round" opacity=".75"/>`};
+ const body=`<path d="M138 282C84 298 22 316 4 372L-6 440H406L396 372C378 316 316 298 262 282Z" fill="#17131c" stroke="${K}" stroke-width="3"/>
+ <path d="M150 284C116 298 84 312 76 352L70 440H330L324 352C316 312 284 298 250 284Z" fill="url(#mfaSu)" stroke="${K}" stroke-width="2.6"/><path d="${pin}" stroke="#8d86a0" stroke-width="1" opacity=".35"/>
+ <path d="M160 272L200 440L240 272Z" fill="#5a0f1d"/><path d="M160 272L176 340L200 440L176 440L140 300Z" fill="#430a15"/>
+ <path d="M190 312L210 312L215 330L208 342L222 420L200 440L178 420L192 342L185 330Z" fill="#c79a3a" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M185 330L215 330M192 342L208 342M188 366L213 380M184 392L219 408" stroke="#7d5a17" stroke-width="2"/><path d="M193 316L197 338" stroke="#ffe6a0" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M162 262L150 286L182 326L200 306L170 268ZM238 262L250 286L218 326L200 306L230 268Z" fill="#7b1829" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M150 284L112 312L118 344L100 352L176 440H200L150 300ZM250 284L288 312L282 344L300 352L224 440H200L250 300Z" fill="#221c2b" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/><path d="M114 316L120 343L105 351M286 316L280 343L295 351" fill="none" stroke="#5a5070" stroke-width="1.6"/>
+ <g transform="translate(272 366)"><circle r="8.5" fill="#d9a93f" stroke="${K}" stroke-width="2"/><path d="M-4 -4L4 4M4 -4L-4 4M0 -6V6M-6 0H6" stroke="#6d4a0d" stroke-width="1.5"/></g>${fur(-1)}<g transform="translate(400 0) scale(-1 1)">${fur(-1)}</g>`;
+ // ---- neck, ears, head ----
+ const FACE='M139 150C137 108 162 84 200 84C238 84 263 108 261 150L258 200C256 220 246 235 230 248L213 261Q200 267 187 261L170 248C154 235 144 220 142 200Z',
+ head=`<path d="M160 226L157 284L200 312L243 284L240 226Z" fill="#b98262" stroke="${K}" stroke-width="2.6"/><path d="M160 236C172 262 190 272 200 272C210 272 228 262 240 236L242 274C226 284 214 288 200 288C186 288 174 284 158 274Z" fill="#7a4a3a" opacity=".8"/><path d="M178 282L190 300M222 282L210 300" stroke="#7a4a3a" stroke-width="2" stroke-linecap="round"/>
+ ${[-1,1].map(s=>`<path d="${mir(s,'M59,164C68,152 78,158 76,174C75,190 69,204 58,203Z')}" fill="#c98f6c" stroke="${K}" stroke-width="2.6"/><path d="${mir(s,'M63,170C70,166 72,174 68,182C66,188 64,190 62,192')}" fill="none" stroke="#7a4a3a" stroke-width="1.8"/>`).join('')}<circle cx="131" cy="204" r="3.6" fill="none" stroke="#e6bd55" stroke-width="2.2"/>
+ <path d="${FACE}" fill="#d9a17c" stroke="${K}" stroke-width="3"/><clipPath id="mfaFc"><path d="${FACE}"/></clipPath>
+ <g clip-path="url(#mfaFc)"><path d="M262 80V270H200C222 252 232 236 230 216C240 200 238 184 214 178C226 160 236 140 226 84Z" fill="#8a4f45" opacity=".55"/><path d="M136 100H264V150C240 146 222 152 200 164C178 152 160 146 136 150Z" fill="#8a4f45" opacity=".22"/><path d="M142 192L168 214L176 240L166 250L138 222Z" fill="#a4654f" opacity=".6"/><path d="M258 192L232 214L224 240L234 250L262 222Z" fill="#6f3b36" opacity=".5"/>
+  <path d="M150 160C160 154 176 158 190 170L192 184C178 184 162 186 150 180ZM250 160C240 154 224 158 210 170L208 184C222 184 238 186 250 180Z" fill="#7a4038" opacity=".6"/><path d="M262 120L256 214L236 246" fill="none" stroke="${rim}" stroke-width="5" opacity=".55"/></g>`;
+ // ---- eyes ----
+ let ey='';[-1,1].forEach(s=>{const M=p=>mir(s,p);
+  if(E.shut)ey+=`<path d="${M('M14,177Q30,184 49,174')}" fill="none" stroke="${K}" stroke-width="4.2" stroke-linecap="round"/><path d="${M('M18,184Q30,189 44,183')}" fill="none" stroke="#7a4038" stroke-width="1.8" stroke-linecap="round"/>`;
+  else{const i=176+(E.half?-2:2),o=171,W=`M13,${i}C22,${f(i-E.up*.9)} 38,${f(o-E.up)} 50,${o}C42,${f(o+E.lo+4)} 26,${f(i+E.lo+1)} 13,${i}Z`,id='mfaE'+(s>0?'r':'l'),r=E.sm?4.6:6,cx=200+s*31+E.ix,cy=f(173.5+(E.lo-E.up)*.32);
+   ey+=`<clipPath id="${id}"><path d="${M(W)}"/></clipPath><path d="${M(W)}" fill="#efe3d3"/><g clip-path="url(#${id})"><circle cx="${cx}" cy="${cy}" r="${r+1.4}" fill="#2a1206"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#d08a1c"/><circle cx="${cx}" cy="${cy}" r="${f(r*.42)}" fill="#120704"/><circle cx="${cx-2}" cy="${cy-2.2}" r="1.4" fill="#fff"/><path d="${M(`M10,${i-14}H52V${f(o-E.up+4)}C38,${f(o-E.up+5)} 22,${f(i-E.up+5)} 10,${i}Z`.replace('H52V','L52,150L52,'))}" fill="#5a3030" opacity=".35"/></g>
+   <path d="${M(`M11,${i+1}C22,${f(i-E.up*.9-1)} 38,${f(o-E.up-1.5)} 53,${o-1}C40,${f(o-E.up+3.4)} 24,${f(i-E.up*.9+3)} 11,${i+1}Z`)}" fill="${K}" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/><path d="${M(`M20,${f(i+E.lo+3.5)}Q32,${f(i+E.lo+7)} 45,${f(o+E.lo+5)}`)}" fill="none" stroke="#7a4038" stroke-width="1.8" stroke-linecap="round"/>`}
+  ey+=`<path d="${M(`M7,${163+E.bi}L11,${f(155+E.bi)}C26,${f(150+E.bi*.4+E.bo*.5)} 42,${f(143+E.bo)} 57,${f(150+E.bo)}C46,${f(151+E.bo)} 32,${f(158+E.bi*.4+E.bo*.5)} 7,${163+E.bi}Z`)}" fill="#17100f" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>`});
+ ey+=`<path d="M196 ${f(150+E.bi)}L194 ${f(163+E.bi*.6)}M204 ${f(149+E.bi)}L206 ${f(163+E.bi*.6)}" stroke="#7a4038" stroke-width="2.2" stroke-linecap="round"/><path d="M172 124Q200 ${f(130+E.bi*.6)} 228 124M176 135Q200 ${f(141+E.bi*.6)} 224 135" fill="none" stroke="#8a4f45" stroke-width="1.8" stroke-linecap="round" opacity="${E.bi>3?.9:.5}"/>`;
+ const scar=`<path d="M247 132C240 152 234 176 226 214" fill="none" stroke="#7d2f2f" stroke-width="5" stroke-linecap="round"/><path d="M247 132C240 152 234 176 226 214" fill="none" stroke="#f0b9a0" stroke-width="1.8" stroke-linecap="round"/><path d="M239 143l9 4M229 196l9 3M232 186l9 3" stroke="#7d2f2f" stroke-width="2" stroke-linecap="round"/>`,
+ nose=`<path d="M206 172L212 204Q214 214 204 214L200 216Z" fill="#8a4f45" opacity=".55"/><path d="M195 176L190 203Q184 212 193 214Q200 219 207 214Q216 212 210 203" fill="none" stroke="#5e2f2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M181 209Q170 220 169 232M219 209Q230 220 231 232" fill="none" stroke="#7a4038" stroke-width="2.4" stroke-linecap="round"/><path d="M158 200L164 214M242 200L236 214" stroke="#7a4038" stroke-width="1.8" stroke-linecap="round"/>`;
+ // ---- mouth ----
+ const L='#5e2420',MO={line:`<path d="M180 234Q200 231 221 234" fill="none" stroke="${L}" stroke-width="3.2" stroke-linecap="round"/><path d="M191 241H210" stroke="#8a4f45" stroke-width="2" stroke-linecap="round"/>`,
+  down:`<path d="M178 238Q200 226 222 238" fill="none" stroke="${L}" stroke-width="3.4" stroke-linecap="round"/><path d="M190 242H211" stroke="#8a4f45" stroke-width="2" stroke-linecap="round"/>`,
+  smirk:`<path d="M179 236Q204 240 226 225" fill="none" stroke="${L}" stroke-width="3.4" stroke-linecap="round"/><path d="M226 220Q231 225 227 231M192 243H208" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`,
+  grit:`<path d="M176 230Q200 222 224 230L221 242Q200 247 179 242Z" fill="#f3ead8" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M178 236H222M185 229V242M193 227V244M201 227V245M209 227V244M216 229V242" stroke="#9a7a66" stroke-width="1.4"/>`,
+  shout:`<path d="M178 226Q200 219 222 226Q224 243 212 250Q200 254 188 250Q176 243 178 226Z" fill="#3a0c10" stroke="${K}" stroke-width="2.6"/><path d="M181 227Q200 221 219 227L217 233Q200 229 183 233Z" fill="#f3ead8"/><path d="M188 246Q200 238 212 246Q200 252 188 246Z" fill="#a63c42"/>`,
+  grin:`<path d="M174 227Q200 235 228 222Q224 242 202 243Q182 242 174 227Z" fill="#f3ead8" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M178 233Q202 240 224 230M186 231V239M195 232V242M204 232V243M213 230V240" fill="none" stroke="#9a7a66" stroke-width="1.4"/><rect x="195.500" y="233" width="8" height="8.500" fill="#e8b93c"/>`}[E.m];
+ const beard=`<path d="${E.m=='shout'?'M186 254Q200 258 214 254L210 269Q200 277 190 269Z':'M187 248Q200 244 213 248L212 262Q200 274 188 262Z'}" fill="#1b1416" stroke="${K}" stroke-width="1.6"/><path d="M176 222Q188 216 199 220Q200 221 201 220Q212 216 224 222Q212 222 200 224Q188 222 176 222Z" fill="#1b1416"/>
+  <path d="M142 196L150 226L170 247L160 224L150 200ZM258 196L250 226L230 247L240 224L250 200Z" fill="#1b1416" opacity=".28"/>`;
+ // ---- hair ----
+ const hair=`<path d="M138 176C124 140 126 96 152 70C176 46 226 44 250 70C276 96 276 140 262 176L256 150C256 132 250 120 240 110C226 104 212 104 200 116C188 104 174 104 160 110C150 120 144 132 144 150Z" fill="#15111a" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M200 114C196 92 188 72 176 58M188 106C182 90 172 76 160 68M172 105C162 94 152 88 144 86M160 110C150 106 142 106 136 110M200 114C204 92 212 72 224 58M212 106C218 90 228 76 240 68M228 105C238 94 248 88 256 86M240 110C250 106 258 106 264 110" fill="none" stroke="#4a4058" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M136 124C132 138 134 154 139 168L145 150C144 138 146 128 151 119ZM264 124C268 138 266 154 261 168L255 150C256 138 254 128 249 119Z" fill="#8f8a98"/><path d="M137 134Q138 148 141 158M263 134Q262 148 259 158" stroke="#d5d1dc" stroke-width="1.6" fill="none"/>
+ <path d="M160 70C176 56 200 52 218 56C200 60 184 66 172 78Z" fill="#6b6080" opacity=".7"/><path d="M252 74C270 94 274 124 268 150" fill="none" stroke="${rim}" stroke-width="3" opacity=".7"/>
+ <path d="M196 108C190 122 180 130 176 146C186 138 198 128 202 112Z" fill="#15111a" stroke="${K}" stroke-width="1.6"/>`;
+ const vein=E.v?`<path d="M236 112l5 6l-3 6l6 7${E.v>1?'M158 116l-4 7l4 5l-4 7':''}" fill="none" stroke="#a03a38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+ // ---- what he holds ----
+ const hand=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">`,skin='#d9a17c';let prop='',sm='';
+ const fist=`<path d="M-30 34C-36 10 -30 -8 -16 -12L20 -12C32 -8 34 10 28 34L30 90H-34Z" fill="${skin}" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/><path d="M-38 62H36V100H-40Z" fill="#7b1829" stroke="${K}" stroke-width="2.4"/><path d="M-44 76H42V110H-46Z" fill="#221c2b" stroke="${K}" stroke-width="2.4"/><circle cx="30" cy="69" r="3" fill="#e6bd55"/>`,
+ fingers=`<path d="M-28 12C-32 0 -28 -14 -20 -14C-12 -14 -12 0 -13 14C-14 24 -26 24 -28 12ZM-13 12C-15 -4 -11 -18 -4 -18C4 -18 4 -2 2 14C0 24 -12 24 -13 12ZM3 12C2 -4 5 -17 12 -16C20 -15 19 0 16 14C13 23 4 22 3 12ZM17 13C17 1 20 -11 26 -9C33 -7 31 5 28 15C25 22 17 21 17 13Z" fill="${skin}" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`,rings=`<path d="M-14 4H3" stroke="${K}" stroke-width="8"/><path d="M-14 4H3" stroke="#e6bd55" stroke-width="5"/><rect x="-9" y="-1" width="8" height="9" rx="2" fill="#c02338" stroke="${K}" stroke-width="1.4"/>`;
+ if(pr=='cigar'){prop=`<g transform="translate(226 236) rotate(14)"><rect x="0" y="-5" width="54" height="10" rx="4" fill="#7a4a24" stroke="${K}" stroke-width="2.2"/><rect x="13" y="-5" width="8" height="10" fill="#d9a93f"/><rect x="46" y="-5" width="10" height="10" rx="3" fill="#ff7a2a" stroke="${K}" stroke-width="1.6"/><path d="M52 -4V4" stroke="#ffe08a" stroke-width="2.4"/></g>`;sm=`<path d="M284 244C300 214 270 196 292 166C312 140 286 118 306 88C318 70 312 48 326 30" fill="none" stroke="#e8e4ea" stroke-width="13" stroke-linecap="round" opacity=".16"/><path d="M284 244C296 218 276 198 294 172C308 148 292 122 308 96" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>`}
+ else if(pr=='bill')prop=hand(88,322,-8)+fist+`<g transform="rotate(4)"><path d="M-46 -98H34V8H-46Z" fill="#f4ead0" stroke="${K}" stroke-width="2.6"/><path d="M-46 -98H34V-80H-46Z" fill="#9c1a28"/><path d="M-36 -89H24" stroke="#f4ead0" stroke-width="3"/><path d="M-37 -68H25M-37 -57H25M-37 -46H8M-37 -35H25M-37 -24H14" stroke="#6b5a48" stroke-width="2.6"/><g transform="translate(14 -10)"><circle r="12" fill="none" stroke="#c02338" stroke-width="3"/><path d="M-5 -5L5 5M5 -5L-5 5" stroke="#c02338" stroke-width="3"/></g></g>`+fingers+rings+'</g>';
+ else if(pr=='ring')prop=hand(306,318,8)+fist+fingers+rings+`<path d="M22 24C10 30 -6 30 -16 25C-24 32 -14 40 2 40C16 40 28 34 22 24Z" fill="${skin}" stroke="${K}" stroke-width="2.4"/></g>`;
+ const shades=pr=='shades'?`<path d="M146 164H194L191 182Q188 193 171 193Q154 193 149 182ZM206 164H254L251 182Q246 193 229 193Q212 193 209 182Z" fill="#2a0d12" fill-opacity=".72" stroke="#d9a93f" stroke-width="2.6" stroke-linejoin="round"/><path d="M194 168Q200 163 206 168M146 167L137 170M254 167L263 170" fill="none" stroke="#d9a93f" stroke-width="2.8"/><path d="M156 188L170 167M163 190L178 167M216 188L230 167" stroke="#ff9a8a" stroke-width="3" opacity=".4"/>`:'';
+ const t=o.tl||0;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Kurogane"><defs><radialGradient id="mfaBg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="${B[0]}"/><stop offset="1" stop-color="${B[1]}"/></radialGradient><radialGradient id="mfaVg" cx=".5" cy=".42" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient><linearGradient id="mfaSu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#302838"/><stop offset="1" stop-color="#17121e"/></linearGradient></defs>${room}<g transform="translate(200 230) scale(${o.zm||1.06}) translate(-200 -214)">${body}<g transform="rotate(${t} 200 270)">${head}${ey}${scar}${nose}${MO}${beard}${vein}${shades}${hair}${pr=='cigar'?prop:''}</g>${pr!='cigar'?prop:''}</g>${sm}</svg>`}
+
+</script>
+<script>
+// =====================================================================================
+//  Mafia Debt Collection: what the boss says. Always Thai, whatever the game language is.
+//  [category, levels, text, need] — levels: 1 = first visits, 2 = after several months, 3 = long unpaid.
+//  A demand · B monthly visit · C sarcasm about money · D cold one-liners · E angry · F dark comedy (said with a straight face)
+//  need: mv = the company has released an MV, cc = it has held a concert. {n} = visits so far, {m} = months in debt
+//  Do not reorder or insert in the middle: saves remember used lines by their position. Add new lines at the end.
+// =====================================================================================
+const MAF_L=[
+// ---- A ----
+['A','1','ฉันให้เวลาแกมาเกินสามเดือนแล้ว ความใจดีของฉันมีวันหมดอายุ และมันหมดไปแล้ว'],
+['A','1','เปิดบัญชีดูซะ ตัวเลขข้างบนนั่นเป็นของฉัน ไม่ใช่ของแก'],
+['A','1','ฉันไม่ถามว่าแกมีปัญหาอะไร ฉันถามว่าเงินอยู่ไหน'],
+['A','1','ตอนยื่นมือมารับเงิน มือแกไม่สั่นสักนิด แล้วตอนนี้สั่นทำไม'],
+['A','1','ลายเซ็นในสัญญาเป็นของแก หนี้ก็เป็นของแก อย่าทำหน้าเหมือนเพิ่งเคยเห็น'],
+['A','12','กูไม่ได้มาขอบริจาค กูมาเอาเงินของกูคืน'],
+['A','12','คำว่า “เดี๋ยว” ของมึง กูเอาไปจ่ายใครไม่ได้'],
+['A','12','อย่าเล่าเรื่องยาว กูอยากได้ยินคำเดียว จ่าย'],
+['A','2','กูถามครั้งสุดท้ายของเดือนนี้ มีเงินให้กูหรือมีแต่ข้ออ้าง'],
+['A','2','หนี้ร้อยล้านมันไม่ละลายไปเองหรอก ต่อให้มึงหลับตาแน่นแค่ไหน'],
+['A','2','กูรอมาหลายเดือน คนที่เคยให้กูรอนานขนาดนี้ เดี๋ยวนี้ไม่มีใครกล้าทำซ้ำ'],
+['A','23','มึงมีสองทาง จ่าย หรือจ่ายเดี๋ยวนี้'],
+['A','23','เลิกพูดว่า “กำลังหาทาง” ทางมันมีอยู่ทางเดียว ทางเข้าบัญชีกู'],
+['A','23','กูไม่สนว่าเงินมาจากไหน กูสนแค่ว่าทำไมมันยังมาไม่ถึงกู'],
+['A','3','{m} เดือน กูนับทุกวัน แล้วมึงล่ะ เคยนับบ้างไหม'],
+['A','3','ความอดทนกูหมดไปนานแล้ว ที่มึงเห็นอยู่ตอนนี้คือมารยาทล้วน ๆ'],
+['A','3','ไม่ต้องสัญญาอะไรอีก กูมีคำสัญญาของมึงเต็มลิ้นชัก ไม่มีใบไหนขึ้นเงินได้สักใบ'],
+// ---- B ----
+['B','1','สิ้นเดือนแล้ว ฉันมาตามนัด หวังว่าเงินของฉันจะมาตามนัดเหมือนกัน'],
+['B','1','จำหน้าฉันไว้ให้ดี ตราบใดที่ยอดนี้ยังอยู่ แกจะได้เห็นมันทุกสิ้นเดือน'],
+['B','1','ปฏิทินบ้านฉันวงวันสิ้นเดือนไว้ด้วยปากกาแดง ข้างใต้เขียนชื่อบริษัทแก'],
+['B','12','เดือนใหม่กำลังจะมา หนี้เก่ายังอยู่ครบ ไม่มีใครพามันออกไปเลยรึไง'],
+['B','12','ออฟฟิศสวยขึ้นทุกเดือน ยอดหนี้ไม่เห็นสวยขึ้นตาม'],
+['B','2','สิ้นเดือนทีไรต้องมาเห็นหน้ามึง กูเริ่มคิดแล้วว่ากูทำกรรมอะไรไว้'],
+['B','2','กูมาครั้งที่ {n} แล้วนะ คนเฝ้าประตูจำทะเบียนรถกูได้แล้ว'],
+['B','2','เดือนก่อนกูก็ยืนตรงนี้ พูดเรื่องนี้ กับคนหน้านี้ มึงไม่เบื่อบ้างเหรอ'],
+['B','2','หนี้มึงนี่ซื่อสัตย์ดีนะ กูมากี่ทีมันก็รออยู่ที่เดิม'],
+['B','23','ลิฟต์ตึกมึงช้า กาแฟมึงจืด หนี้มึงค้าง มาทีไรไม่มีอะไรดีขึ้นสักอย่าง'],
+['B','23','กูจำพื้นห้องนี้ได้ทุกแผ่นแล้ว ทั้งที่กูไม่เคยอยากจำ'],
+['B','3','ครั้งที่ {n} กูมาบ่อยกว่าญาติมึงอีก'],
+['B','3','ฤดูเปลี่ยน ใบไม้ร่วง เด็กฝึกมึงโตขึ้น มีแค่หนี้ก้อนนี้ที่ไม่ยอมไปไหน'],
+['B','3','กูแก่ลงทุกเดือนเพราะบริษัทมึง ค่าผมหงอกกูยังไม่ได้คิดรวมเลยนะ'],
+// ---- C ----
+['C','1','ชุดบนเวทีนั่นปักเลื่อมกี่เม็ด ฉันอยากรู้ว่าเงินฉันไปเกาะอยู่บนกระโปรงใครบ้าง'],
+['C','1','แกมีงบซื้อไฟเวที แต่ไม่มีแสงสว่างให้หนี้ของฉันเลย น่าสนใจดี'],
+['C','1','ฉันอ่านงบการเงินของแกแล้ว ถ้าเป็นนิยาย ฉันจะชมว่าจินตนาการดี'],
+['C','12','เอ็มวีถ่ายสวยดี ฉันดูจนจบ รอดูว่าฉากไหนจะเป็นฉากคืนเงิน','mv'],
+['C','12','คอนเสิร์ตไฟอลังการขนาดนั้น ส่องหาเงินกูเจอบ้างไหม','cc'],
+['C','12','โปรเจกต์ใหม่มีงบ หนี้เก่าไม่มีงบ สูตรบัญชีนี้ใครสอนมึง กูอยากเจอตัว'],
+['C','2','บริษัทมึงนี่แปลก เงินถ่ายเอ็มวีมี เงินคืนกูไม่มี หรือกูต้องไปเต้นอยู่แถวหลังถึงจะได้ตังค์','mv'],
+['C','2','ริบบิ้นบนหัวเด็กมึงใหม่ทุกเพลง ใบโอนเงินให้กูไม่เคยมีแม้แต่ใบเก่า'],
+['C','2','มึงเรียกมันว่าการลงทุน กูเรียกมันว่าเอาเงินกูไปซื้อกลิตเตอร์'],
+['C','2','เซ็นเตอร์เปลี่ยนได้ทุกซิงเกิล แต่คนโดนทวงยังเป็นมึงคนเดิม ตำแหน่งมั่นคงดีนี่'],
+['C','23','ฝ่ายบัญชีมึงยังมีชีวิตอยู่ไหม หรือลาออกไปพร้อมความรับผิดชอบแล้ว'],
+['C','23','พลุหนึ่งชุดมึงจุดห้าวิ ดอกเบี้ยกูมึงให้รอห้าเดือน เก่งเรื่องเวลาจริง ๆ','cc'],
+['C','23','มึงบริหารเงินเหมือนโปรยกระดาษสี สวยดี แล้วใครกวาด'],
+['C','3','ชุดใหม่อีกแล้วเหรอ ดี เวลากูยึดความหวังของมึง อย่างน้อยมันจะแต่งตัวสวย'],
+['C','3','มึงสอนเด็กให้ร้อง สอนเด็กให้เต้น มีใครว่างสอนมึงให้คืนเงินบ้างไหม'],
+['C','3','ถ้าความหน้าด้านขายเป็นแผ่นได้ มึงคงได้อันดับหนึ่งไปทั้งปี แล้วกูคงได้เงินคืนไปนานแล้ว'],
+// ---- D ----
+['D','1','นั่งลง เรื่องนี้ไม่นาน ถ้าแกตอบถูก'],
+['D','1','ฉันไม่เคยขึ้นเสียงกับใคร เพราะฉันไม่เคยต้องพูดซ้ำ'],
+['D','1','ฉันลืมชื่อคนง่าย แต่ไม่เคยลืมตัวเลข'],
+['D','1','เงียบทำไม เมื่อกี้หน้าห้องยังได้ยินแกหัวเราะอยู่เลย'],
+['D','12','คนฉลาดกลัวฉัน คนโง่ก็กลัวฉัน แค่ช้ากว่ากันนิดเดียว'],
+['D','12','ฉันยิ้มอยู่ แกควรกังวล'],
+['D','2','กูไม่ได้โกรธ ถ้ากูโกรธ มึงจะไม่ต้องถาม'],
+['D','2','เหงื่อมึงออกทั้งที่แอร์เย็นขนาดนี้ แปลว่าเข้าใจตรงกันแล้ว'],
+['D','2','มองตากูเวลาพูดเรื่องเงิน'],
+['D','23','ความเงียบของกูมีราคา วันนี้มึงได้ฟรี วันหลังไม่แน่'],
+['D','23','กูเดินเข้ามาเงียบ ๆ เพราะเสียงดังมันสำหรับคนที่ยังไม่มีใครกลัว'],
+['D','3','กูหมดคำพูดกับมึงแล้ว ที่เหลือมีแต่ตัวเลข'],
+['D','3','คุโรกาเนะไม่เคยตัดหนี้สูญ มีแต่คนที่คิดว่าตัวเองหายไปได้'],
+['D','3','ไม่ต้องลุก กูรู้ทางออก มึงต่างหากที่ไม่รู้'],
+// ---- E ----
+['E','2','อีกแล้วเหรอ ศูนย์เยนอีกแล้วเหรอ มึงเห็นหน้ากูเป็นตู้รับฟังปัญหารึไง'],
+['E','2','กูขับรถฝ่ารถติดมาเพื่อฟังคำว่า “ยังไม่มี” เนี่ยนะ'],
+['E','2','หุบปากเรื่องเดือนหน้า มึงใช้เดือนหน้าไปหมดทุกเดือนแล้ว'],
+['E','2','เลิกโค้งให้กู หลังมึงงอจนเก้าสิบองศา แต่ยอดหนี้ไม่ลดสักองศา'],
+['E','23','อย่าให้กูต้องพูดเรื่องเดิมเป็นครั้งที่สิบ กูเกลียดเลขสิบ'],
+['E','23','เวลากูหนึ่งชั่วโมงแพงกว่าเฟอร์นิเจอร์ทั้งห้องนี้ แล้วมึงให้กูมาเสียเปล่าทุกเดือน'],
+['E','23','กูทวงเงินมาทั้งชีวิต ไม่เคยเจอใครทำให้กูเหนื่อยเท่ามึง'],
+['E','23','จะเอายังไง! พูดมา! แล้วถ้าขึ้นต้นด้วยคำว่า “คือว่า” มึงหยุดเลย'],
+['E','3','{n} ครั้ง! กูมาที่นี่ {n} ครั้ง! ได้กลับไปแต่ปฏิทินไอดอล!'],
+['E','3','แม่งเอ๊ย กูเบื่อหน้ามึง เบื่อห้องนี้ เบื่อโปสเตอร์ยิ้ม ๆ ทุกใบบนผนังนี่!'],
+['E','3','มึงรู้ไหมว่าลูกน้องกูเลิกถามแล้วว่าได้เงินไหม พวกมันถามแค่ว่าวันนี้กูจะตะโกนกี่นาที'],
+['E','3','กูจะไม่ตะโกน กูจะไม่ตะโกน… เงินกูอยู่ไหนวะ!!'],
+['E','3','พอ! กูไม่อยากฟัง! เอาสมุดบัญชีมาวาง แล้วเอาข้ออ้างของมึงออกไปทิ้งข้างนอก!'],
+// ---- F ----
+['F','1','ลูกน้องฉันขอลายเซ็นสมาชิกวงแก ฉันอนุญาต แต่หนี้ยังเท่าเดิม'],
+['F','1','รองเท้าคู่นี้ฉันใส่เฉพาะวันทวงหนี้ แกทำให้มันสึกเร็วกว่ากำหนด'],
+['F','12','ลูกน้องฉันร้องไห้ตอนฟังเพลงวงแก มันบอกว่าซึ้ง ฉันบอกว่ามันกำลังคิดถึงเงินเรา'],
+['F','12','ฉันโหวตให้เด็กวงแกไปแล้วด้วย อย่าเข้าใจผิด ฉันแค่ดูแลทรัพย์สิน'],
+['F','2','มือขวากูซื้อแท่งไฟมาแล้ว มันบอกว่าเอาไว้ส่องหาเงินกูในตึกมึง'],
+['F','2','เมื่อกี้มีเด็กฝึกมาโค้งให้กู เรียกกูว่าคุณลุงสปอนเซอร์ กูไม่ได้แก้ให้ เพราะมันก็จริง'],
+['F','2','ลูกน้องกูสามคนทะเลาะกันเรื่องใครควรเป็นเซ็นเตอร์ กูต้องประชุมด่วนทั้งตระกูล ค่าเสียเวลามึงจ่าย'],
+['F','2','กูเคยทำให้ทั้งย่านเงียบได้ในคืนเดียว แต่กูห้ามลูกน้องฮัมเพลงวงมึงไม่ได้ กูแค้นเรื่องนี้พอ ๆ กับเรื่องหนี้'],
+['F','23','กูต่อแถวจับมือสองชั่วโมง ได้คุยสามวิ เด็กบอกให้กูสู้ ๆ กูเลยมาสู้กับมึงนี่ไง'],
+['F','23','ในตู้เซฟกูมีที่ว่างขนาดร้อยล้านพอดี ตอนนี้ลูกน้องเอาข้าวกล่องไปแช่ไว้ กูอับอายมาก'],
+['F','23','หมอสั่งให้กูลดความเครียด กูเลยลดกาแฟ ลดบุหรี่ เหลือแต่มึงที่ลดไม่ได้'],
+['F','3','กูทวงหนี้มึงนานจนได้บัตรสมาชิกแฟนคลับระดับทอง ทั้งที่กูไม่เคยสมัคร'],
+['F','3','ลูกน้องกูตั้งชื่อหนี้ก้อนนี้แล้ว ปีหน้ามันจะเข้าอนุบาล'],
+['F','3','กูฝันว่ามึงคืนเงินครบ กูตกใจตื่น เหงื่อท่วมตัว มันน่ากลัวเพราะมันไม่สมจริง'],
+['F','3','ทั้งตระกูลเต้นท่อนฮุกวงมึงได้หมดแล้ว ยกเว้นกู กูติดอยู่ท่อนที่สอง และกูโทษมึง'],
+['F','3','กูเคยขุดหลุมไว้หลังภูเขา ใจเย็น กูปลูกมะเขือเทศ หมอบอกให้หางานอดิเรกระหว่างรอเงินมึง'],
+['F','3','ถ้ามึงคืนเงินวันนี้ กูคงไม่รู้จะทำอะไรตอนสิ้นเดือน แต่กูยินดีจะเหงา'],
+// ---- more ----
+['A','12','จำยอดนี้ให้ขึ้นใจ ท่องก่อนนอน แล้วค่อยฝันถึงโปรเจกต์ใหม่'],
+['A','23','หนี้ก้อนนี้มีเจ้าของ และเจ้าของกำลังยืนอยู่ตรงหน้ามึง'],
+['B','12','ฉันไม่ต้องเคาะประตูแล้วมั้ง มาทุกเดือนขนาดนี้ ทำกุญแจให้ฉันสักดอกสิ'],
+['C','23','คอนเสิร์ตจบ คนดูกลับบ้านพร้อมรอยยิ้ม กูกลับบ้านพร้อมซองเปล่า','cc'],
+['D','12','ประธานเปลี่ยนคำตอบได้ แต่เปลี่ยนตัวเลขไม่ได้'],
+['D','3','มึงกลัวกูน้อยลง กูสังเกตเห็น อย่าเพิ่งชิน'],
+['E','2','เดือนนี้ก็ไม่มีข่าวดี น่าประทับใจ มึงทำให้กูผิดหวังได้ตรงเวลาทุกเดือน'],
+['E','3','กูเผาข้ออ้างของมึงทิ้งได้ทั้งฤดูหนาว ไม่ต้องซื้อฟืนเลยสักท่อน'],
+['F','2','กูใส่แว่นดำเพราะแสงกลิตเตอร์บริษัทมึง ไม่ได้อยากเท่ อย่าเข้าใจผิด'],
+['A','3','วันที่มึงคืนครบ กูจะจัดงานเลี้ยง แต่ดูจากหน้ามึงแล้ว กูคงต้องฝากหลานจัดแทน'],
+];
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Mafia Debt Collection (monthly popup)
+// -------------------------------------------------------------------------------------
+//  On the last day of a month the boss of the Kurogane family visits when the outstanding loans (finLiab().debt, the same
+//  number as in Company › Finances) are at least MAF_MIN and have stayed there for more than three calendar months.
+//  Only a picture and a line: nothing here writes to anything but S.maf (visit history and used lines), and Math.random
+//  is not used, so the game plays exactly the same with or without it.
+//  S.maf = {since: day the debt reached MAF_MIN (null = below), n: visits in this streak, log:[{ym,day,debt,l,ex,pr,bg}], used:[line]}
+// =====================================================================================
+const MAF_MIN=100000000,MAF_T=(en,th)=>UIP.lang=='th'?th:en;let MAF_Q=[],MAF_IN=0;
+const mafDebt=()=>{try{return Math.max(0,Math.round(finLiab().debt)||0)}catch(e){return 0}},mafYm=d=>{const t=dayDate(d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')},mafLast=d=>dayDate(d+1).getDate()==1;
+// same day three months later (31 Jan → 30 Apr)
+const mafPlus=(d,n)=>{const t=dayDate(d),x=new Date(t.getFullYear(),t.getMonth()+n,1),e=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();return dateDay(new Date(x.getFullYear(),x.getMonth(),Math.min(t.getDate(),e)))};
+const mafMonths=d=>{let n=0;while(n<1200&&mafPlus(d,n+1)<=S.day)n++;return n};
+// old saves: when did the loans still open today reach the limit? (their monthly balances are kept with each loan)
+function mafSince(){const L=(finS().loans||[]).filter(l=>l&&l.st=='active');if(mafDebt()<MAF_MIN)return null;const ev=new Set([S.day]);L.forEach(l=>{ev.add(l.start);(l.hist||[]).forEach(h=>{const[y,m]=h.ym.split('-').map(Number);ev.add(dateDay(new Date(y,m-1,1)))})});
+ const at=d=>L.reduce((a,l)=>{if(l.start>d)return a;const k=mafYm(d);let b=l.P;(l.hist||[]).forEach(h=>{if(h.ym<=k)b=h.bal});return a+b},0);let s=S.day;for(const d of[...ev].filter(d=>d<=S.day).sort((a,b)=>b-a)){if(at(d)<MAF_MIN)break;s=d}return s}
+function mafS(){let M=S.maf;if(!M||typeof M!='object'||Array.isArray(M))M=S.maf={since:mafSince(),n:0,log:[],used:[]};if(!Array.isArray(M.log))M.log=[];if(!Array.isArray(M.used))M.used=[];M.n=+M.n||0;return M}
+function mafTrack(){if(!S)return;const M=mafS();if(mafDebt()<MAF_MIN){M.since=null;M.n=0}else if(M.since==null)M.since=S.day}
+const mafDue=()=>{const M=mafS();return M.since!=null&&mafDebt()>=MAF_MIN&&mafLast(S.day)&&S.day>mafPlus(M.since,3)&&!M.log.some(x=>x.ym==mafYm(S.day))};
+// ---- what he says -------------------------------------------------------------------------------------------------------------
+const mafLv=n=>n<=2?1:n<=6?2:3;
+const mafRnd=k=>{let h=2166136261;for(const c of String(k))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296};
+function mafLine(n){const M=mafS(),lv=String(mafLv(n)),has={mv:Object.values(S.songs||{}).some(o=>o&&o.mv&&o.mv.st=='published'),cc:(S.cal||[]).some(e=>e&&e.type=='concert'&&e.result)};
+ const all=MAF_L.map((l,i)=>i).filter(i=>MAF_L[i][1].includes(lv)&&(!MAF_L[i][3]||has[MAF_L[i][3]]));let L=all.filter(i=>!M.used.includes(i));
+ // everything of this level was said: the lines heard longest ago come back first
+ if(!L.length)L=all.slice().sort((a,b)=>M.used.lastIndexOf(a)-M.used.lastIndexOf(b)).slice(0,Math.ceil(all.length/3));
+ const last=M.log.length?(MAF_L[M.log[M.log.length-1].l]||[])[0]:'',o=L.filter(i=>MAF_L[i][0]!=last);if(o.length)L=o;
+ const C=[...new Set(L.map(i=>MAF_L[i][0]))],k=S.day+'|'+(S.co||'')+'|'+M.used.length,c=C[Math.floor(mafRnd('c'+k)*C.length)],P=L.filter(i=>MAF_L[i][0]==c);return P[Math.floor(mafRnd('l'+k)*P.length)]}
+const MAF_EX={A:['cold','glare','teeth'],B:['cold','bored','shut'],C:['smirk','grin','bored'],D:['cold','glare','smirk','shut'],E:['rage','teeth','rage'],F:['cold','bored','glare']};
+function mafLook(l){const M=mafS(),p=M.log[M.log.length-1]||{},t=MAF_L[l],k=S.day+'|'+l,pk=(L,no,s)=>{const o=L.filter(x=>x!=no);return(o.length?o:L)[Math.floor(mafRnd(s+k)*(o.length||L.length))]},ex=t[0]=='E'&&t[2].includes('!')?'rage':pk(MAF_EX[t[0]],p.ex,'e');
+ return{ex,pr:pk(MFA_PR.filter(x=>!(x=='cigar'&&['rage','teeth','grin'].includes(ex))&&!(x=='shades'&&(ex=='shut'||ex=='rage'))),p.pr,'p'),bg:pk(MFA_BG,p.bg,'b')}}
+function mafVisit(){const M=mafS();M.n++;const l=mafLine(M.n),x={ym:mafYm(S.day),day:S.day,debt:mafDebt(),n:M.n,m:mafMonths(M.since),l,...mafLook(l)};M.log.push(x);M.used=M.used.filter(i=>i!=l);M.used.push(l);if(M.log.length>240)M.log=M.log.slice(-240);return x}
+// ---- the popup -----------------------------------------------------------------------------------------------------------------
+function mafHtml(x){const t=(MAF_L[x.l]||MAF_L[0])[2].replace(/\{n\}/g,x.n).replace(/\{m\}/g,x.m),lv=mafLv(x.n);
+ return`<div class="mafp" data-notr><div class="mafpic">${mfaSvg({ex:x.ex,pr:x.pr,bg:x.bg,tl:Math.round(mafRnd('t'+x.day)*4-2),zm:1.04+mafRnd('z'+x.day)*.14})}<div class="mafcap"><small>${MAF_T('Kurogane Family · Third Boss','ตระกูลคุโรกาเนะ · หัวหน้ารุ่นที่สาม')}</small><b>${MAF_T('Kurogane Tetsuo','คุโรกาเนะ เท็ตสึโอะ')}</b></div><span class="mafseal" aria-hidden="true">取<br>立</span></div>
+ <div class="mafbd"><h2>${lv==1?MAF_T('Debt Collection Notice','แจ้งทวงหนี้'):lv==2?MAF_T('Overdue Debt Notice','ทวงหนี้ค้างชำระ'):MAF_T('Final-Patience Debt Notice','ทวงหนี้ ความอดทนหมดแล้ว')}</h2><p class="mafdt">${jmpFmt(x.day,{day:'numeric',month:'long',year:'numeric'})} · ${MAF_T(`Visit ${x.n}`,`มาเยือนครั้งที่ ${x.n}`)}</p>
+ <blockquote lang="th">“${esc(t)}”</blockquote>
+ <div class="mafdb"><span>${MAF_T('Outstanding debt','หนี้คงค้าง')}<small>${MAF_T(`unpaid for ${x.m} months`,`ค้างมา ${x.m} เดือน`)}</small></span><b>${yen(x.debt)}</b></div>
+ <button class="mafok" onclick="ui.mod=null;render()">${MAF_T('Understood','รับทราบ')}</button></div></div>`}
+{const f=modal;modal=function(){const M=ui.mod;if(M&&M.maf)return`<div class="mod t-maf" onclick="if(event.target==this){ui.mod=null;render()}"><div class="mafw" role="dialog" aria-modal="true">${M.h}</div></div>`;return f.apply(this,arguments)}}
+// ---- when ----------------------------------------------------------------------------------------------------------------------
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S){mafTrack();if(mafDue())MAF_Q.push({s:S,day:S.day,m:{t:'html',maf:1,h:mafHtml(mafVisit())}})}}catch(e){console.error('mafia',e)}return r}}
+// a loan repaid and taken again on the same day starts a new count
+{const f=finLoanRepayAll;finLoanRepayAll=function(){const r=f.apply(this,arguments);try{mafTrack()}catch(e){console.error(e)}return r}}
+{const f=finLoanTake;finLoanTake=function(){try{mafTrack()}catch(e){console.error(e)}const r=f.apply(this,arguments);try{mafTrack()}catch(e){console.error(e)}return r}}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)mafS()}catch(e){console.error(e)}return r}}
+// the day's own results are shown first; with "go to a date" the visit is listed in the summary and does not stop the days
+function mafNext(){MAF_Q=MAF_Q.filter(q=>q.s===S);if(!MAF_Q.length||MAF_IN||ui.t||ui.mod||ui.modNext||typeof JMP!='undefined'&&JMP||typeof SAO!='undefined'&&SAO||document.body.classList.contains('gecer-on'))return false;ui.mod=MAF_Q.shift().m;return true}
+{const f=adv;adv=function(){MAF_IN++;let r;try{r=f.apply(this,arguments)}finally{MAF_IN--}try{if(typeof JMP!='undefined'&&JMP&&JMP.q){MAF_Q.forEach(q=>{if(q.s===S)JMP.mods.push({d:q.day,m:q.m})});MAF_Q=[]}else if(MAF_Q.length&&mafNext())render()}catch(e){console.error(e)}return r}}
+{const f=render;render=function(){try{if(MAF_Q.length&&S)mafNext()}catch(e){console.error(e)}return f.apply(this,arguments)}}
 
 </script>
 </body></html>

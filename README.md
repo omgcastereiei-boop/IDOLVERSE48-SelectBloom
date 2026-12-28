@@ -1617,6 +1617,11 @@ Never repeat an SVG attribute on one element (`k2S` already sets `stroke-linecap
 - `js/ui/cover-retro.js`: cover editing mode in the Discography. Opens the Cover Studio on a released single, album or special release; `x.cov0` keeps the original cover.
 - `js/ui/hist-edit.js`: history editing mode in the member profile (Discography & Achievements) and Former Members. Edits live on the records (`px`) or in `m.hxo` and only change what the profile shows.
 
+## Mafia Debt Collection (mafia.js, mafia-lines.js, gm-art-mafia.js)
+- On the last day of a month a popup shows the boss of the Kurogane family when the outstanding loans (`finLiab().debt`) are at least ¥100,000,000 and have been for more than three calendar months. Once per month; it stops when the debt falls below the limit, and a new count starts if it rises again.
+- 101 Thai lines in 6 categories and 3 levels (visits 1–2, 3–6, 7+). Unused lines come first (`S.maf.used`); lines are remembered by position, so add new ones at the end only.
+- Story only: it writes nothing but `S.maf` and never calls `Math.random`, so the game plays the same with or without it. With "go to a date" the visit is listed in the summary and does not stop the days.
+
 ## Background drawing threads (pt-worker.js)
 - On phones the member pictures are drawn by an own small SVG renderer (Canvas 2D) in up to 4 Web Workers (2 on iOS) instead of one after another on the page. `ptRaster(svg,w,h)` gives the PNG, or `null` when the picture uses something the renderer does not know (text, logos, filters) or the device has no OffscreenCanvas: then the browser draws it as before. `?ptw=0` turns it off.
 - While the game is idle the portraits of all members are prepared, so lists open with the faces already there.
