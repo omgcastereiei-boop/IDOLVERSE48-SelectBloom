@@ -240,8 +240,9 @@ main h3:not(.c h3):not(.mod h3){display:inline-flex;align-items:center;gap:6px;b
 .newg{text-align:left;width:100%}.newg summary{list-style:none;display:flex;gap:8px;align-items:baseline}.newg summary::-webkit-details-marker{display:none}
 .fl{display:block;color:var(--mut);font-size:13px;margin:6px 0}.fl input{width:100%;margin-top:2px}.fl input.bad{border-color:var(--err)}
 .tfoot{position:relative;z-index:3;color:#fff;font-size:11px;opacity:.8;text-shadow:0 1px 3px #0008}
-/* splash */
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,#fde3ec 45%,#e8dcf9);pointer-events:none;animation:spOut .6s ease 1s forwards}
+/* splash: covers the page until every game file has arrived (body.ldg) */
+body.ldg #splash{animation:none!important;pointer-events:auto}#splash .s3{font:600 14px 'M PLUS Rounded 1c',sans-serif;color:#8a78a8;margin-top:10px}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,#fde3ec 45%,#e8dcf9);pointer-events:none;animation:spOut .5s ease .3s forwards}
 #splash div{text-align:center}#splash .s1{font:400 40px 'Dela Gothic One',sans-serif;background:linear-gradient(90deg,#e57aa6,#9d86da,#6fb3e4);-webkit-background-clip:text;background-clip:text;color:transparent}#splash .s2{font:400 26px Pacifico,cursive;color:#e48bb0}
 #splash .fl{width:60px;height:60px;margin:0 auto 6px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes spOut{to{opacity:0;visibility:hidden}}
 /* ---------------- producer office ---------------- */
@@ -2966,7 +2967,7 @@ body:has(.t-maf) #cmpop{display:none!important}
 
 </style>
 </head><body>
-<div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div></div></div><div id="app"></div><div id="toast"></div>
+<div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div><div class="s3">กำลังโหลดเกม… · Loading…</div></div></div><script>document.body.classList.add("ldg")</script><div id="app"></div><div id="toast"></div>
 <!-- load order mirrors the original single-file script: base → art → systems → scenes → UI -->
 <script>
 // =====================================================================================
@@ -9936,7 +9937,8 @@ function render(){const a=$('#app');
  if(ui.t||!S){const ok=!!load();a.innerHTML=titleScreen(ok);document.body.dataset.view='title';return}
  if(typeof svAuto=="function")svAuto();else save();document.body.dataset.view=view;
  a.innerHTML=chrome(V[view]())+modal();rsCenter()}
-applyPrefs();render();setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},1800);
+applyPrefs();render();// a save opened before all files are loaded would be migrated by half of the game: the splash stays on top until then
+{const z=()=>{document.body.classList.remove('ldg');setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},900)};if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',z,{once:true});else z()}
 
 </script>
 <script>
@@ -17018,6 +17020,57 @@ Stealing Hearts on Stage|dream|Tonight we come for one treasure only: the heart 
 Graduating from a Crush|heart|Leaving school and a long-kept one-sided love behind on the same day.
 Living to the Fullest|life|Bloom with all your strength while you can, and leave without regret.
 A Miraculous Encounter|life|Out of the whole wide world we met here, and that alone is a miracle.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
+
+</script>
+<script>
+// =====================================================================================
+//  Music database, set 3: 12 Genres, 16 Concepts and 15 Lyrics themes (second set of theater-stage songs).
+//  Entries that already exist (Emotional Ballad, Adventure Pop, Uplifting Ballad, lyrics "Confession") are not repeated.
+//  Same format as music-lib.js; loads before music2.js, which adds the entries to GENRES / CONCEPTS / LY_THEMES.
+// =====================================================================================
+MU_G.push(...`Cynical Dance Pop|dance|.4|8|Upbeat dance pop with a cool, sarcastic edge and a chorus that says no.
+Motivational Anthem|pop|.6|7|A mid-tempo anthem that starts quietly and ends with everyone singing at full voice.
+Energetic Motivational Pop|pop|.4|8|Fast, sunny pop with claps and shouts that push you to stretch a little further.
+Emotional Mid-tempo Pop|pop|.65|5|Mid-tempo pop with an aching melody, honest vocals and a steady beat.
+Upbeat Breakup Pop|pop|.45|8|A bright, driving beat for a goodbye said with your head held high.
+Cute Sweet Pop|pop|.5|6|Light, colourful pop with sparkling bells and a melody as sweet as candy.
+Funny Pop|idol|.4|7|Comical pop with odd sounds, silly calls and a chorus you cannot sing with a straight face.
+Melancholic Mid-tempo|ballad|.65|5|A restrained mid-tempo song in a minor key that sways between holding on and letting go.
+Energetic Youth Pop|idol|.35|9|Racing guitars, flashing synths and choreography that never slows down.
+Warm Ballad|ballad|.8|4|A soft, close ballad with gentle strings that feels like being held.
+Rock Anthem|rock|.5|9|Loud guitars, pounding drums and a chorus made for raised fists.
+Mid-tempo Reflective Pop|pop|.6|5|Thoughtful mid-tempo pop with a cool groove and half-spoken lines.`.split('\n').map(l=>{const[n,f,v,i,d]=l.split('|');return{n,f,vw:+v,int:+i,d}}));
+MU_C.push(...`No Fake Romance|cool|Turning away from a kiss that comes too soon and waiting for a love that is real.
+Undying Dream|emotional|A lone figure in a rushing crowd who refuses to let her dream die.
+One Centimeter Away|energy|Up on tiptoe, arm stretched out, with the treasure just one centimeter away.
+Love over Pride|romance|Dropping all pride for someone as free and unpredictable as a stray cat.
+Strong Goodbye|cool|Wiping the tears, turning around and walking off cooler than before.
+First Jelly Beans|cute|A handful of colourful jelly beans that taste like a very first crush.
+Banana Next Door|cute|Bright yellow, a little strange and very lovable: the banana living next door.
+Memory Dilemma|dark|A maze of old photographs where every way out leads back to the same person.
+Confession|romance|One spotlight, one deep breath and the words kept inside for so long.
+Into the Forest|season|Leaving the noisy city behind to explore a deep green forest together.
+Lightning of Youth|energy|A sudden flash across the sky, as wild and electric as being young.
+Life Is Wonderful|emotional|Joy and sorrow side by side in one warm light, all of it worth living for.
+Blanket of Love|pure|Wrapped up in someone's kindness on the coldest night of the year.
+Life Is Rock|cool|Sweat, noise and leather: living every day like the loudest song of the night.
+Fifty Percent|elegant|Half light, half shadow: a heart that has only been given halfway.
+Heart with a Cold|emotional|A feverish, lonely night when the heart itself has caught a cold.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
+MU_L.push(...`Not That Kind of Romance|love|Almost swept away by a shallow love, she stops the hurried kiss: no romance until it is the real thing.
+Don't Let the Dream Die|dream|Lost in the crowd, she remembers the night friends spread out a map of the future, and gets up to walk again.
+Just One Centimeter More|dream|The treasure is within reach; stand on tiptoe and stretch, because giving up now would end it right here.
+Waiting for a Stray Cat|love|Chase and they run away, yet she keeps waiting without a glance in return, because loving means giving up pride.
+Bye-Bye with a Smile|farewell|It hurts and the tears fall, but she says goodbye with confidence, ready to forget and become a cooler self.
+Taste of a First Crush|love|Liking someone for the first time is sweet and colourful, like tasting your very first jelly bean.
+The Strange Neighbor|fun|A funny story about a neighbor who is just like a banana, and an odd friendship that is hard not to love.
+Forget or Remember|heart|Wanting to forget and wanting to remember at the same time, with no way to choose between them.
+Escape to the Forest|season|Let's leave the busy city and walk into the forest, where the wind and the trees are waiting.
+Struck by Youth|youth|A thrill that hits like lightning: too bright, too fast and impossible to stop while you are young.
+Glad to Be Alive|life|There are happy days and painful days, and still, being alive is a wonderful thing.
+Wrapped in Your Love|love|Your love covers me like a blanket on a cold night and keeps every worry outside.
+Live It Loud|life|Life is as fierce and noisy as a rock song, so turn it up and live with everything you have.
+Only Half My Heart|love|Still unsure, she gives only fifty percent and wonders what it would take to give the rest.
+Night of a Feverish Heart|heart|Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.`.split('\n').map(l=>{const[n,f,d]=l.split('|');return{n,f,d}}));
 
 </script>
 <script>
@@ -32806,7 +32859,7 @@ titleScreen=function(ok){ui._sec=null;const pg=ui.tpg||'menu';if(pg=='new'||pg==
  <div class="tlogo"><div class="tsub">IDOL AGENCY SIMULATION</div><h1 class="brand1">${GAME_T}</h1><div class="brand2">${GAME_S}</div><div class="tagl">${GAME_TAG}</div></div>
  <div class="tpanel tt2p">${rec}<button class="ttbtn cont" ${info?'':'disabled'} onclick="ttContinue()"><b>${TT_T('CONTINUE','เล่นต่อ')}</b><small>${info?`${esc(info.co)} · ${TT_T('Day','วันที่')} ${info.day+1}${info.date?' · '+esc(info.date):''} · ♥ ${info.fans.toLocaleString()}`:TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้')}</small></button>
  <button class="ttbtn ng" onclick="ttNew()"><b>${TT_T('NEW GAME','เริ่มเกมใหม่')}</b><small>${TT_T('Establish your own idol company','ก่อตั้งบริษัทไอดอลของคุณเอง')}</small></button></div><div class="tfoot">© ${GAME_T} · ${GAME_S}</div></div>${modal()}`};
-function ttContinue(){const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
+function ttContinue(){if(document.readyState=='loading')return;const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
 function ttNew(){ui.ng={pn:'',cn:'',gn:''};ui.ngErr=null;ui.tpg='new';render();try{window.scrollTo(0,0)}catch(e){}}
 function ttSet(k,v){ui.ng=ui.ng||{};ui.ng[k]=v;if(ui.ngErr)ui.ngErr=ui.ngErr.filter(x=>x!=k)}
 const TT_F=[['pn',['Producer Name','ชื่อโปรดิวเซอร์'],['You — the Producer who runs the company. Used in dialogue, documents and management screens.','ตัวคุณเอง โปรดิวเซอร์ผู้บริหารบริษัท ชื่อนี้จะปรากฏในบทสนทนา เอกสาร และหน้าการบริหาร'],['e.g. Aoi Takahashi','เช่น ทาคาฮาชิ อาโออิ']],
@@ -40237,6 +40290,85 @@ Object.assign(I18N_TH,{
 
 </script>
 <script>
+// Thai: music database set 3 (genre names stay in English)
+Object.assign(I18N_TH,{
+"Upbeat dance pop with a cool, sarcastic edge and a chorus that says no.": "แดนซ์ป๊อปจังหวะสนุก แต่เนื้อเสียงเย็นชาประชดประชัน กับท่อนฮุกที่กล้าปฏิเสธ",
+"A mid-tempo anthem that starts quietly and ends with everyone singing at full voice.": "เพลงปลุกใจจังหวะกลาง เริ่มอย่างเงียบ ๆ แล้วจบด้วยทุกคนร้องพร้อมกันสุดเสียง",
+"Fast, sunny pop with claps and shouts that push you to stretch a little further.": "ป๊อปเร็วสดใส มีเสียงปรบมือและเสียงตะโกน ผลักให้พยายามอีกนิดเดียว",
+"Mid-tempo pop with an aching melody, honest vocals and a steady beat.": "ป๊อปจังหวะกลาง ทำนองบีบหัวใจ เสียงร้องตรงไปตรงมาบนจังหวะที่มั่นคง",
+"A bright, driving beat for a goodbye said with your head held high.": "จังหวะสดใสรุกเร้า สำหรับการบอกลาอย่างเชิดหน้า",
+"Light, colourful pop with sparkling bells and a melody as sweet as candy.": "ป๊อปเบา ๆ สีสันสดใส มีเสียงกระดิ่งวิบวับ และทำนองหวานเหมือนลูกกวาด",
+"Comical pop with odd sounds, silly calls and a chorus you cannot sing with a straight face.": "ป๊อปตลก เสียงประกอบแปลก ๆ คอลขำ ๆ และท่อนฮุกที่ร้องแล้วกลั้นยิ้มไม่ได้",
+"A restrained mid-tempo song in a minor key that sways between holding on and letting go.": "เพลงจังหวะกลางคีย์ไมเนอร์ที่เก็บอารมณ์ แกว่งไปมาระหว่างยึดไว้กับปล่อยมือ",
+"Racing guitars, flashing synths and choreography that never slows down.": "กีตาร์เร่งเร้า ซินธ์วูบวาบ และท่าเต้นที่ไม่มีผ่อนแรง",
+"A soft, close ballad with gentle strings that feels like being held.": "บัลลาดนุ่มนวลใกล้ชิด เครื่องสายอ่อนโยน ฟังแล้วเหมือนถูกโอบกอด",
+"Loud guitars, pounding drums and a chorus made for raised fists.": "กีตาร์ดังกระหึ่ม กลองหนักแน่น และท่อนฮุกที่ชวนชูกำปั้นขึ้นฟ้า",
+"Thoughtful mid-tempo pop with a cool groove and half-spoken lines.": "ป๊อปจังหวะกลางชวนครุ่นคิด กรูฟเรียบ ๆ กับท่อนร้องกึ่งพูด",
+"No Fake Romance": "ไม่เอารักปลอม ๆ",
+"Turning away from a kiss that comes too soon and waiting for a love that is real.": "หันหน้าหนีจูบที่มาเร็วเกินไป แล้วรอความรักที่เป็นของจริง",
+"Undying Dream": "ฝันที่ไม่ยอมตาย",
+"A lone figure in a rushing crowd who refuses to let her dream die.": "คนคนหนึ่งกลางฝูงชนที่เร่งรีบ ผู้ไม่ยอมปล่อยให้ความฝันของตัวเองตาย",
+"One Centimeter Away": "อีก 1 เซนติเมตร",
+"Up on tiptoe, arm stretched out, with the treasure just one centimeter away.": "เขย่งปลายเท้า ยืดแขนสุดตัว สมบัติอยู่ห่างแค่ 1 เซนติเมตร",
+"Love over Pride": "รักเหนือศักดิ์ศรี",
+"Dropping all pride for someone as free and unpredictable as a stray cat.": "ยอมทิ้งศักดิ์ศรีทั้งหมดเพื่อคนที่อิสระและเดาใจไม่ถูกเหมือนแมวจร",
+"Strong Goodbye": "ลาอย่างเข้มแข็ง",
+"Wiping the tears, turning around and walking off cooler than before.": "ปาดน้ำตา หันหลัง แล้วเดินจากไปอย่างเท่กว่าเดิม",
+"First Jelly Beans": "เยลลี่บีนส์ครั้งแรก",
+"A handful of colourful jelly beans that taste like a very first crush.": "เยลลี่บีนส์หลากสีเต็มกำมือ รสชาติเหมือนการแอบชอบครั้งแรก",
+"Banana Next Door": "กล้วยข้างบ้าน",
+"Bright yellow, a little strange and very lovable: the banana living next door.": "สีเหลืองสด แปลกนิด ๆ แต่น่ารักมาก คือกล้วยที่อยู่บ้านข้าง ๆ",
+"Memory Dilemma": "ทางแยกแห่งความทรงจำ",
+"A maze of old photographs where every way out leads back to the same person.": "เขาวงกตของรูปถ่ายเก่า ที่ทางออกทุกทางพากลับไปหาคนเดิม",
+"One spotlight, one deep breath and the words kept inside for so long.": "แสงไฟดวงเดียว หายใจลึก ๆ หนึ่งครั้ง กับคำที่เก็บไว้ในใจมานาน",
+"Into the Forest": "เข้าป่ากันเถอะ",
+"Leaving the noisy city behind to explore a deep green forest together.": "ทิ้งเมืองที่วุ่นวายไว้ข้างหลัง แล้วออกสำรวจป่าเขียวลึกไปด้วยกัน",
+"Lightning of Youth": "สายฟ้าแห่งวัยเยาว์",
+"A sudden flash across the sky, as wild and electric as being young.": "แสงวาบพาดผ่านท้องฟ้า รุนแรงและเต็มไปด้วยพลังเหมือนวัยรุ่น",
+"Life Is Wonderful": "ชีวิตช่างวิเศษ",
+"Joy and sorrow side by side in one warm light, all of it worth living for.": "ความสุขและความทุกข์อยู่เคียงกันในแสงอบอุ่น และทั้งหมดนั้นคุ้มค่าที่จะมีชีวิตอยู่",
+"Blanket of Love": "ผ้าห่มแห่งรัก",
+"Wrapped up in someone's kindness on the coldest night of the year.": "ห่มตัวด้วยความอ่อนโยนของใครสักคนในคืนที่หนาวที่สุดของปี",
+"Life Is Rock": "ชีวิตคือร็อก",
+"Sweat, noise and leather: living every day like the loudest song of the night.": "เหงื่อ เสียงดัง และแจ็กเก็ตหนัง ใช้ทุกวันให้เหมือนเพลงที่ดังที่สุดของค่ำคืน",
+"Fifty Percent": "ห้าสิบเปอร์เซ็นต์",
+"Half light, half shadow: a heart that has only been given halfway.": "ครึ่งสว่าง ครึ่งเงา หัวใจที่ยอมมอบให้แค่ครึ่งเดียว",
+"Heart with a Cold": "คืนที่หัวใจเป็นหวัด",
+"A feverish, lonely night when the heart itself has caught a cold.": "ค่ำคืนที่ทั้งร้อนรุ่มและเดียวดาย เมื่อหัวใจเป็นหวัดเสียเอง",
+"Not That Kind of Romance": "รักแบบนั้นไม่เอา",
+"Almost swept away by a shallow love, she stops the hurried kiss: no romance until it is the real thing.": "เกือบหลงมนต์รักฉาบฉวย แต่เธอหยุดจูบที่รีบร้อนไว้ ถ้ายังไม่ใช่รักแท้ก็ไม่เอา",
+"Don't Let the Dream Die": "อย่าปล่อยให้ฝันตาย",
+"Lost in the crowd, she remembers the night friends spread out a map of the future, and gets up to walk again.": "หลงทางในฝูงชน เธอนึกถึงคืนที่กางแผนที่อนาคตกับเพื่อน ๆ แล้วลุกขึ้นก้าวต่อไป",
+"Just One Centimeter More": "อีกแค่ 1 เซนติเมตร",
+"The treasure is within reach; stand on tiptoe and stretch, because giving up now would end it right here.": "สมบัติอยู่แค่เอื้อม เขย่งแล้วยืดตัวอีกนิด เพราะถ้ายอมแพ้ตอนนี้ก็จบลงตรงนี้",
+"Waiting for a Stray Cat": "รอแมวจรจัด",
+"Chase and they run away, yet she keeps waiting without a glance in return, because loving means giving up pride.": "ยิ่งไล่ตามยิ่งหนี ถึงเขาไม่หันมามองก็ยังรอ เพราะความรักคือการทิ้งศักดิ์ศรี",
+"Bye-Bye with a Smile": "บ๊ายบายอย่างมั่นใจ",
+"It hurts and the tears fall, but she says goodbye with confidence, ready to forget and become a cooler self.": "ถึงเจ็บและร้องไห้ แต่ก็บอกลาอย่างมั่นใจ พร้อมจะลืมให้หมดและเป็นตัวเองที่เท่กว่าเดิม",
+"Taste of a First Crush": "รสชาติของการแอบชอบครั้งแรก",
+"Liking someone for the first time is sweet and colourful, like tasting your very first jelly bean.": "การชอบใครสักคนครั้งแรกทั้งหวานและสดใส เหมือนได้กินเยลลี่บีนส์เม็ดแรก",
+"The Strange Neighbor": "เพื่อนบ้านสุดแปลก",
+"A funny story about a neighbor who is just like a banana, and an odd friendship that is hard not to love.": "เรื่องขำ ๆ ของเพื่อนบ้านที่เหมือนกล้วย กับความสัมพันธ์แปลก ๆ ที่อดรักไม่ได้",
+"Forget or Remember": "อยากลืมหรืออยากจำ",
+"Wanting to forget and wanting to remember at the same time, with no way to choose between them.": "อยากลืมและอยากจำไปพร้อมกัน กลืนไม่เข้าคายไม่ออก เลือกทางไหนก็ไม่ได้",
+"Escape to the Forest": "หนีเมืองไปเข้าป่า",
+"Let's leave the busy city and walk into the forest, where the wind and the trees are waiting.": "ออกจากเมืองที่วุ่นวายแล้วเดินเข้าป่าด้วยกัน ที่ซึ่งสายลมและต้นไม้รออยู่",
+"Struck by Youth": "วัยรุ่นสายฟ้าฟาด",
+"A thrill that hits like lightning: too bright, too fast and impossible to stop while you are young.": "ความตื่นเต้นที่ฟาดลงมาเหมือนสายฟ้า สว่างเกินไป เร็วเกินไป และหยุดไม่ได้ในวัยนี้",
+"Glad to Be Alive": "ดีใจที่ยังมีชีวิต",
+"There are happy days and painful days, and still, being alive is a wonderful thing.": "มีทั้งวันที่สุขและวันที่ทุกข์ แต่ถึงอย่างนั้นการมีชีวิตอยู่ก็ช่างวิเศษ",
+"Wrapped in Your Love": "อุ่นไอในรักของเธอ",
+"Your love covers me like a blanket on a cold night and keeps every worry outside.": "ความรักของเธอคลุมฉันไว้เหมือนผ้าห่มในคืนหนาว กันทุกความกังวลไว้ข้างนอก",
+"Live It Loud": "ใช้ชีวิตให้สุดเสียง",
+"Life is as fierce and noisy as a rock song, so turn it up and live with everything you have.": "ชีวิตดุเดือดเหมือนเพลงร็อก เร่งเสียงให้สุดแล้วใช้ชีวิตอย่างเต็มที่",
+"Only Half My Heart": "ให้ใจแค่ครึ่งเดียว",
+"Still unsure, she gives only fifty percent and wonders what it would take to give the rest.": "ยังลังเลอยู่เลยให้ไปแค่ห้าสิบเปอร์เซ็นต์ แล้วถามตัวเองว่าต้องมีอะไรถึงจะให้ที่เหลือได้",
+"Night of a Feverish Heart": "คืนที่หัวใจมีไข้",
+"Tonight the heart aches and shivers as if it had a cold, longing for a little warmth.": "คืนนี้หัวใจปวดร้าวและหนาวสั่นเหมือนเป็นหวัด โหยหาความอบอุ่นสักนิด"
+});
+
+</script>
+<script>
 // =====================================================================================
 //  IDOLVERSE48: Select Bloom!  —  Language layer (English / ภาษาไทย)
 // -------------------------------------------------------------------------------------
@@ -42238,7 +42370,7 @@ function nzBoxHtml(){const Z=nzS();if(!Z)return'';const q=Z.q,h=Z.h.slice(0,8);i
 //  Older saves load as they are; this build reads both. Loaded first by migrate (this file is the last script).
 // =====================================================================================
 const SVK_IS=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.x&&typeof v.x=='object'&&v.top&&typeof v.top=='object'&&('bottom' in v)&&v.$d==null;
-function svPack(o){const M=new Map(),pool=[];const rep=function(k,v){if(SVK_IS(v)){const s=JSON.stringify(v);let i=M.get(s);if(i==null){i=pool.length;pool.push(v);M.set(s,i)}return{$d:i}}return v};
+function svPack(o){if(o&&o._dp)svUnpack(o);const M=new Map(),pool=[];const rep=function(k,v){if(SVK_IS(v)){const s=JSON.stringify(v);let i=M.get(s);if(i==null){i=pool.length;pool.push(v);M.set(s,i)}return{$d:i}}return v};
  const j=JSON.stringify(o,rep);if(!pool.length||j[j.length-1]!='}')return j.length?j:JSON.stringify(o);return j.slice(0,-1)+(j.length>2?',':'')+'"_dp":'+JSON.stringify(pool)+'}'}
 const svClone=typeof structuredClone=='function'?x=>structuredClone(x):x=>JSON.parse(JSON.stringify(x));
 function svUnpack(s){if(!s||typeof s!='object'||!Array.isArray(s._dp))return s;const P=s._dp;delete s._dp;const tok=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.$d!=null&&Object.keys(v).length==1&&P[v.$d];
@@ -42246,6 +42378,7 @@ function svUnpack(s){if(!s||typeof s!='object'||!Array.isArray(s._dp))return s;c
   else{for(const k in o){const v=o[k];if(v&&typeof v=='object'){if(tok(v))o[k]=svClone(P[v.$d]);else st.push(v)}}}}return s}
 // every load path ends in migrate(): restore the designs before any other migration reads the save
 {const f=migrate;migrate=function(){try{if(S&&S._dp)svUnpack(S)}catch(e){console.error('svUnpack',e)}return f.apply(this,arguments)}}
+if(typeof S!='undefined'&&S&&S._dp)svUnpack(S);
 
 </script>
 <script>
@@ -52960,7 +53093,7 @@ function saPick(k,id,day){saE().pick={k,id:String(id),day};render()}
 V.senann=function(){const p=S.pj;if(!p||(!saNeed(p)&&!(p.sa&&p.sa.songs)))return`<div class="c">${SA_T('This release does not need a Senbatsu announcement.','ผลงานนี้ไม่ต้องประกาศเซ็มบัตสึ')} <button class="b" onclick="goView('music')">${SA_T('Back to Single Production','กลับหน้าผลิตซิงเกิล')}</button></div>`;
  const u0=ui.mstep;let bar='';try{ui.mstep=2;const h=V.music(),i=h.indexOf('<div class="msteps"');bar=i<0?'':h.slice(i,h.indexOf('</div>',i)+6).replace('class="on  "','class=""').replace(/aria-selected="true" class="on/,'aria-selected="false" class="').replace(/aria-selected="false" class="( dn| )?" onclick="goView\('senann'\)"/,(t,c)=>`aria-selected="true" class="on${c||''}" onclick="goView('senann')"`)}finally{ui.mstep=u0}
  const head=`${bar}<div data-notr>`,nav=`<div class="mnav" data-notr><button class="b" onclick="mStep(2)">◀ ${SA_T('Songs & Tracklist','เพลงและรายชื่อเพลง')}</button>${saDone(p)?`<button class="b p" onclick="mStep(3)">${SA_T('Costume Design','ออกแบบชุด')} ▶</button>`:'<span></span>'}</div>`;
- if(saDone(p))return head+saStat(p)+saSeq(p.sa)+'</div>'+nav;const gid=gsAg(),E=saE(),er=saErrs(p),A=saActive(gid),C=saChoices(gid),B=saSched(p),days=saFreeDays(gid,42),sp=days.filter(d=>d<=S.day+62),pk=E.pick;
+ if(saDone(p))return head+saStat(p)+(p.sa.songs?saSeq(p.sa):`<div class="c"><p>${SA_T('This single was already in production before announcements were added, so no announcement is needed. Continue with the next steps.','ซิงเกิลนี้เริ่มผลิตก่อนมีระบบประกาศเซ็ม จึงไม่ต้องประกาศ ทำขั้นตอนถัดไปต่อได้เลย')}</p></div>`)+'</div>'+nav;const gid=gsAg(),E=saE(),er=saErrs(p),A=saActive(gid),C=saChoices(gid),B=saSched(p),days=saFreeDays(gid,42),sp=days.filter(d=>d<=S.day+62),pk=E.pick;
  const ok=e=>!e.at.miss.length,isP=e=>pk&&pk.k==e.k&&pk.id==String(e.id)&&pk.day==e.day,isB=e=>B&&B.ev.k==e.k&&String(B.ev.id)==String(e.id)&&B.day==e.day,noTh=saEvents(gid).filter(e=>e.k=='th').length-C.filter(e=>e.k=='th').length;
  const row=e=>`<button class="saev ${ok(e)?'':'off'} ${isP(e)?'on':''}" ${ok(e)?`onclick="saPick('${e.k}','${esc(String(e.id))}',${e.day})"`:'disabled'} aria-pressed="${!!isP(e)}"><span class="saty">${SA_T(...(SA_TY[e.ty]||SA_TY.xe))}</span><b>${esc(e.n)}</b><small>${esc([saDate(e.day),e.ven].filter(Boolean).join(' · '))}</small><em>${ok(e)?SA_T(`All ${e.at.all} active members attend`,`สมาชิกที่ทำงานอยู่มาครบ ${e.at.all} คน`):`${saIc('lock')}${SA_T(`${e.at.miss.length} of ${e.at.all} members do not attend`,`มี ${e.at.miss.length} จาก ${e.at.all} คนที่ไม่ได้ไป`)}: ${esc(e.at.miss.slice(0,4).map(relNm).join(', '))}${e.at.miss.length>4?'…':''}`}</em>${isB(e)?`<i>${SA_T('Booked','จองแล้ว')}</i>`:''}</button>`;
  return head+saStat(p)+`<div class="c"><h3>${SA_T('1 · Ready to announce','1 · ความพร้อมก่อนประกาศ')}</h3>${er.length?`<ul class="ms">${er.map(x=>`<li style="color:var(--err)">✗ ${esc(x)}</li>`).join('')}</ul><button class="b s" onclick="mStep(2)">${SA_T('Edit songs and lineups','จัดเพลงและรายชื่อ')}</button>`:`<ul class="ms">${saSongs(p).map(o=>`<li class="ok">✔ ${esc(o.title)}: ${o.slots.filter(Boolean).length} ${SA_T('members','คน')}${(o.centers||[]).length?` · ${SA_T('Center','เซ็นเตอร์')} ${o.centers.map(i=>esc(relNm(get(i)))).join(', ')}`:''}</li>`).join('')}</ul>`}<p class="st">${SA_T('The lineup can still be changed until the day of the announcement.','เปลี่ยนรายชื่อได้จนถึงวันประกาศ')}</p></div>
@@ -54213,6 +54346,39 @@ function x18Set(v){UIP.fan18=v?1:0;try{localStorage.setItem('iv48ui',JSON.string
 {const f=V.manage;V.manage=function(){const h=f.apply(this,arguments),T=(en,th)=>UIP.lang=='th'?th:en,on=x18On();
  const x=`<div data-notr class="x18set"><div class="row"><span class="lbl">${T('18+ Fan Comment Mode','โหมดคอมเมนต์แฟน 18+')}</span><button class="b s ${on?'on':''}" aria-pressed="${on}" onclick="x18Set(1)">${T('On','เปิด')}</button><button class="b s ${on?'':'on'}" aria-pressed="${!on}" onclick="x18Set(0)">${T('Off','ปิด')}</button></div><p class="st">${T('Fans may swear, mock, argue and criticise harshly, like on real social media. Only fan comments change: members, news and official announcements stay the same, and it has no effect on the game. Turn it off at any time to bring back the normal comments.','แฟนๆ จะใช้คำหยาบ ประชด เถียงกัน และวิจารณ์แรงเหมือนโซเชียลจริง เปลี่ยนเฉพาะคอมเมนต์ของแฟนๆ เท่านั้น คำพูดเมมเบอร์ ข่าว และประกาศทางการเหมือนเดิม และไม่มีผลกับการเล่น ปิดเมื่อไหร่คอมเมนต์ปกติก็กลับมาทันที')}</p></div>`,k='<div class="row"><span class="lbl">Card density';
  return h.includes(k)?h.replace(k,()=>x+k):h}}
+
+</script>
+<script>
+// =====================================================================================
+//  Repair of mixed-up costumes
+// -------------------------------------------------------------------------------------
+//  Until now a player on a slow connection could tap Continue before save-pack.js had arrived. The designs then stayed
+//  packed ({$d:n}), and the next save wrote a second pool behind the old one: n pointed into the wrong pool, and almost
+//  every costume became another one. The page now waits for all files (body.ldg). Here:
+//  · a save text with two pools is read with the right one (svParse);
+//  · a game that was already loaded and saved in the wrong state is compared once with such a text, if this browser still
+//    has one (last load backup, restore points). Its costumes are changed back only if they are clearly the mixed-up ones.
+// =====================================================================================
+const DPX_K='"_dp":[';
+const dpxTwo=raw=>typeof raw=='string'&&raw.indexOf(DPX_K)!=raw.lastIndexOf(DPX_K);
+// → {o: the save without pools, right: design of token n, wrong: design an ordinary read gave it}
+function dpxRead(raw){const i=raw.lastIndexOf(DPX_K);const o=JSON.parse(raw.slice(0,i).split(DPX_K).join('"_dpo":[')+raw.slice(i)),N=o._dp,O=(o._dpo||[]).map(v=>v&&v.$d!=null?N[v.$d]:v);delete o._dp;delete o._dpo;return{o,N,O}}
+const dpxTok=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.$d!=null&&Object.keys(v).length==1;
+function dpxWalk(root,is,fn){const st=[root];while(st.length){const o=st.pop();for(const k in o){const v=o[k];if(!v||typeof v!='object')continue;if(is(v))fn(o,k,v);else st.push(v)}}}
+{const f=svParse;svParse=function(raw){if(!dpxTwo(raw))return f.apply(this,arguments);try{const{o,N,O}=dpxRead(raw);dpxWalk(o,dpxTok,(p,k,v)=>{const d=v.$d<O.length?O[v.$d]:N[v.$d];if(d)p[k]=svClone(d)});return svValid(o)?svRepair(o):null}catch(e){console.error('save pools',e);return f.apply(this,arguments)}}}
+try{SO.raw=null;SO.val=null}catch(e){}
+// the last load backup is about to be replaced: keep the previous text for the check below
+const DPX={old:null,busy:0};
+{const f=svPut;let seen=0;svPut=function(k,v){if(k!='bak_load'||seen)return f.apply(this,arguments);seen=1;return svGet(k).then(r=>{if(dpxTwo(r))DPX.old=r}).then(()=>f(k,v))}}
+// how many places of game s show the wrong / the right design of this text; then the way back
+function dpxApply(s,raw){const{o,N,O}=dpxRead(raw),R=O.map(x=>JSON.stringify(x)),W=N.map(x=>JSON.stringify(x)),back=new Map();R.forEach((r,i)=>{if(W[i]!=null&&r!=W[i])back.set(W[i],O[i])});
+ let bad=0,ok=0;const st=[[o,s]];while(st.length){const[a,b]=st.pop();for(const k in a){const x=a[k],y=b[k];if(!x||!y||typeof x!='object'||typeof y!='object')continue;if(dpxTok(x)){const n=x.$d;if(n<O.length&&W[n]!=null&&R[n]!=W[n]){const j=JSON.stringify(y);if(j==W[n])bad++;else if(j==R[n])ok++}}else st.push([x,y])}}
+ if(bad<4||bad<ok*3)return 0;let n=0;dpxWalk(s,SVK_IS,(p,k,v)=>{const d=back.get(JSON.stringify(v));if(d){p[k]=svClone(d);n++}});return n}
+async function dpxRun(){const s=S;if(!s||s.dpok||DPX.busy)return;DPX.busy=1;let n=0;try{const T=[];if(DPX.old)T.push(()=>DPX.old);
+ const L=(await tmbIx()).filter(x=>x.g==s.tmid).sort((a,b)=>b.ts-a.ts);L.forEach(x=>T.push(async()=>{const v=TMB.mem.get(x.id)||await svGet('tmb:'+x.id);return v?await tmbUnzip(v):null}));
+ for(const t of T){let raw=null;try{raw=await t()}catch(e){}if(S!==s)return;if(dpxTwo(raw))try{n+=dpxApply(s,raw)}catch(e){console.error('costume repair',e)}await new Promise(r=>setTimeout(r,30))}
+ s.dpok=1;if(n){SVP.now=1;try{save()}finally{SVP.now=0}render();toast(UIP.lang=='th'?'กู้ชุดที่สลับกันกลับมาแล้ว':'Mixed-up costumes were restored.')}}catch(e){console.error('costume repair',e)}finally{DPX.busy=0}}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);if(S&&!S.dpok)setTimeout(dpxRun,900);return r}}
 
 </script>
 <script>

@@ -17,7 +17,7 @@ titleScreen=function(ok){ui._sec=null;const pg=ui.tpg||'menu';if(pg=='new'||pg==
  <div class="tlogo"><div class="tsub">IDOL AGENCY SIMULATION</div><h1 class="brand1">${GAME_T}</h1><div class="brand2">${GAME_S}</div><div class="tagl">${GAME_TAG}</div></div>
  <div class="tpanel tt2p">${rec}<button class="ttbtn cont" ${info?'':'disabled'} onclick="ttContinue()"><b>${TT_T('CONTINUE','เล่นต่อ')}</b><small>${info?`${esc(info.co)} · ${TT_T('Day','วันที่')} ${info.day+1}${info.date?' · '+esc(info.date):''} · ♥ ${info.fans.toLocaleString()}`:TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้')}</small></button>
  <button class="ttbtn ng" onclick="ttNew()"><b>${TT_T('NEW GAME','เริ่มเกมใหม่')}</b><small>${TT_T('Establish your own idol company','ก่อตั้งบริษัทไอดอลของคุณเอง')}</small></button></div><div class="tfoot">© ${GAME_T} · ${GAME_S}</div></div>${modal()}`};
-function ttContinue(){const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
+function ttContinue(){if(document.readyState=='loading')return;const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
 function ttNew(){ui.ng={pn:'',cn:'',gn:''};ui.ngErr=null;ui.tpg='new';render();try{window.scrollTo(0,0)}catch(e){}}
 function ttSet(k,v){ui.ng=ui.ng||{};ui.ng[k]=v;if(ui.ngErr)ui.ngErr=ui.ngErr.filter(x=>x!=k)}
 const TT_F=[['pn',['Producer Name','ชื่อโปรดิวเซอร์'],['You — the Producer who runs the company. Used in dialogue, documents and management screens.','ตัวคุณเอง โปรดิวเซอร์ผู้บริหารบริษัท ชื่อนี้จะปรากฏในบทสนทนา เอกสาร และหน้าการบริหาร'],['e.g. Aoi Takahashi','เช่น ทาคาฮาชิ อาโออิ']],

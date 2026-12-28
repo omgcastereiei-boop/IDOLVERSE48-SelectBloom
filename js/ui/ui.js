@@ -129,4 +129,5 @@ function render(){const a=$('#app');
  if(ui.t||!S){const ok=!!load();a.innerHTML=titleScreen(ok);document.body.dataset.view='title';return}
  if(typeof svAuto=="function")svAuto();else save();document.body.dataset.view=view;
  a.innerHTML=chrome(V[view]())+modal();rsCenter()}
-applyPrefs();render();setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},1800);
+applyPrefs();render();// a save opened before all files are loaded would be migrated by half of the game: the splash stays on top until then
+{const z=()=>{document.body.classList.remove('ldg');setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},900)};if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',z,{once:true});else z()}

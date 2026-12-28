@@ -805,7 +805,7 @@ Group & Team now has two separate features (`js/ui/org.js`, `js/ui/org2.js`):
 - No Fan Club, membership or subscription features.
 
 ## Music libraries, fan tastes & Song Preference (`js/ui/music-lib.js`, `js/ui/music2.js`)
-- **Libraries**: 133 Genres, 133 Concepts and 127 Lyrics themes, each with a family and a short description (`music-lib.js`; `music-lib2.js` adds 13 of each for theater-stage songs). They extend the existing `GENRES`, `CONCEPTS` and `LY_THEMES` tables, so every older song keeps its values. A song has one Genre, one Concept and one Lyrics theme. **Lyrics have no Mood**; the old `lyM` field is removed.
+- **Libraries**: 145 Genres, 149 Concepts and 142 Lyrics themes, each with a family and a short description (`music-lib.js`; `music-lib2.js` and `music-lib3.js` add those for theater-stage songs). They extend the existing `GENRES`, `CONCEPTS` and `LY_THEMES` tables, so every older song keeps its values. A song has one Genre, one Concept and one Lyrics theme. **Lyrics have no Mood**; the old `lyM` field is removed.
 - **Picker**: every Genre, Concept or Lyrics select opens a searchable library with family filters and a description under each option. The chosen option's description stays visible under the select. Theater song forms have the same three fields.
 - **Fan tastes**: each fan cohort stores a value per Genre, Concept and Lyrics family plus a few favourite options (`segment.mt`). New fans get their own profile. Tastes drift a little every month from the songs the group released or performed, the fan's engagement and her Kami Oshi. There is no market trend system.
 - **Song Preference** (0–100, separate from popularity and sales):
@@ -1745,3 +1745,4 @@ Management › Display, **off by default** (stored with the display options, not
 - Bloom Social never changes the group's total fans. Posts and lives collect points (`S.bsoc.gq`) that `bsGrow` applies every third day per member to fans the group already has: new supporters, Oshi, Kami Oshi and fan type steps. Monthly counts are in `S.bsoc.dv` and shown on the member's Support tab.
 - Senbatsu announcement: a member who comments right after her name only knows the names already called (`know` in `saCtx`); `saNoSpoil` covers announcements saved earlier.
 - Inactive members (`bsIdle` > 10 days without a post, live, video or voice message; not on leave): `bsFadeDay` may cost them followers, Oshi, Kami Oshi and fan type levels. The group's total stays the same.
+- Loading: the splash (`body.ldg`) covers the title until every script has loaded; a save must never be migrated by a half-loaded game. `save-dpfix.js` reads saves with two design pools correctly and repairs costumes that were mixed up by that bug.

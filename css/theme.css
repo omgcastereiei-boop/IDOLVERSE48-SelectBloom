@@ -150,8 +150,9 @@ main h3:not(.c h3):not(.mod h3){display:inline-flex;align-items:center;gap:6px;b
 .newg{text-align:left;width:100%}.newg summary{list-style:none;display:flex;gap:8px;align-items:baseline}.newg summary::-webkit-details-marker{display:none}
 .fl{display:block;color:var(--mut);font-size:13px;margin:6px 0}.fl input{width:100%;margin-top:2px}.fl input.bad{border-color:var(--err)}
 .tfoot{position:relative;z-index:3;color:#fff;font-size:11px;opacity:.8;text-shadow:0 1px 3px #0008}
-/* splash */
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,#fde3ec 45%,#e8dcf9);pointer-events:none;animation:spOut .6s ease 1s forwards}
+/* splash: covers the page until every game file has arrived (body.ldg) */
+body.ldg #splash{animation:none!important;pointer-events:auto}#splash .s3{font:600 14px 'M PLUS Rounded 1c',sans-serif;color:#8a78a8;margin-top:10px}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,#fde3ec 45%,#e8dcf9);pointer-events:none;animation:spOut .5s ease .3s forwards}
 #splash div{text-align:center}#splash .s1{font:400 40px 'Dela Gothic One',sans-serif;background:linear-gradient(90deg,#e57aa6,#9d86da,#6fb3e4);-webkit-background-clip:text;background-clip:text;color:transparent}#splash .s2{font:400 26px Pacifico,cursive;color:#e48bb0}
 #splash .fl{width:60px;height:60px;margin:0 auto 6px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes spOut{to{opacity:0;visibility:hidden}}
 /* ---------------- producer office ---------------- */
