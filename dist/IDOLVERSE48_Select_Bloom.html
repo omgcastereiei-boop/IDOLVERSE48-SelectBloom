@@ -9167,7 +9167,7 @@ function cpPlan(a,b){const E=elig(b),ok=new Set(E.map(m=>m.id)),ids=orderedIds(a
 function fitInto(b,sc,so){const f=b.fm;f.sl.forEach(x=>x.m=null);const ord=slotOrder(f),cs=ord.filter(k=>f.sl[k].c),os=ord.filter(k=>!f.sl[k].c),cc=sc.slice(0,cs.length),rest=[...sc.slice(cs.length),...so],place=rest.slice(0,os.length);cc.forEach((id,j)=>f.sl[cs[j]].m=id);place.forEach((id,j)=>f.sl[os[j]].m=id);fmSync(b);return{placed:cc.length+place.length,dropped:rest.length-place.length,emptyC:cs.length-cc.length}}
 function cpHtml(M){const b=S.songs[M.id],L=cpSrc(M.id),a=S.songs[M.sel];let pv='<p class="st">Choose a released song (or another song of this release) to preview its lineup.</p>';
  if(a){const pl=cpPlan(a,b),nb=maxSize(b);pv=`<h3>Preview: ${esc(a.title)}</h3>${Array.from({length:nRows(a.fm.sl)},(_,r)=>r).map(r=>{const c=a.fm.sl.filter(x=>x.r==r);return c.length?`<div class="row" style="justify-content:center;gap:3px">${c.map(x=>`<span style="text-align:center;font-size:8px">${x.m?ptc(get(x.m),30):'·'}${x.c?'<br>★':''}</span>`).join('')}</div>`:''}).join('')}<div class="st">${a.fm.size} members · ${a.fm.nc} center(s): ${(a.centers||[]).map(i=>get(i)?.name).join(', ')||'none'}. The source song is never modified.</div>${b.fm.sl.some(x=>x.m)?'<p class="st">This replaces the current lineup of the target song.</p>':''}
- ${pl.exact?'<button class="b p" onclick="cpApply(\'exact\')">Copy this lineup</button>':`<ul class="ms">${pl.is.map(x=>`<li style="color:var(--err)">✗ ${esc(x)}</li>`).join('')}</ul><p class="st">Choose how to resolve it:</p><button class="b p" onclick="cpApply('fit')">Fit into this song (${b.fm.size} members, ${b.fm.nc} center${b.fm.nc>1?'s':''})</button> ${a.fm.size!=b.fm.size&&a.fm.size<=nb&&a.fm.nc<=a.fm.size&&b.fm.nc<=a.fm.size?`<button class="b" onclick="cpApply('resize')">Resize this song to ${a.fm.size} members, then copy</button>`:''}`}`}
+ ${pl.exact?'<button class="b p" onclick="cpApply(\'exact\')">Copy this lineup</button>':`<ul class="ms">${pl.is.map(x=>`<li style="color:var(--err)">✗ ${esc(x)}</li>`).join('')}</ul><p class="st">Choose how to resolve it:</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="b p" onclick="cpApply('fit')">Fit into this song (${b.fm.size} members, ${b.fm.nc} center${b.fm.nc>1?'s':''})</button> ${a.fm.size!=b.fm.size&&a.fm.size<=nb&&a.fm.nc<=a.fm.size&&b.fm.nc<=a.fm.size?`<button class="b" onclick="cpApply('resize')">Resize this song to ${a.fm.size} members, then copy</button>`:''}</div>`}`}
  return`<h2 class="ht">Copy Existing Senbatsu → ${esc(b.title)}</h2><div style="max-height:30vh;overflow:auto">${L.map(o=>`<div class="ly ${o.id==M.sel?'on':''}" onclick="ui.mod.sel='${o.id}';render()"><span><b>${esc(o.title)}</b> <span class="st">${o.rel?'Released · '+esc(o.rel):'Not released'} · ${stype(o)} · ${esc(o.sname||'Senbatsu')}${o.tm?' · '+esc(tmName(o.tm)):''}</span></span><span class="st">${o.fm.size} members · ${nRows(o.fm.sl)} row(s) · ${o.fm.nc} center(s)</span></div>`).join('')||'<p class="st">No other song has a lineup yet.</p>'}</div>${pv}`}
 function cpApply(mode){const M=ui.mod,a=S.songs[M.sel],b=S.songs[M.id];if(!a||!b){toast('Choose a source song first.','err');return}if(lockedSong(b.id)){toast('Production is already confirmed.','err');return}const pl=cpPlan(a,b);let msg;
  if(mode=='exact'){if(!pl.exact){toast('This lineup does not fit as-is; choose Fit or Resize.','err');return}b.fm=JSON.parse(JSON.stringify(a.fm));fmSync(b,!fmCheck(b).length);msg=`Copied "${a.title}" lineup as an independent snapshot.`}
@@ -22128,7 +22128,8 @@ function cpPaint(from){const o=document.getElementById('cpov');if(!o||!CP)return
  const f=o.querySelector('.cphex');if(f&&from!='hex')f.value=CP.cur.toUpperCase();o.querySelectorAll('.cpsw').forEach(b=>b.classList.toggle('on',b.dataset.c==CP.cur))}
 function cpDrag(el,fn){const go=e=>{const r=el.getBoundingClientRect(),p=e.touches?e.touches[0]:e;fn(Math.max(0,Math.min(1,(p.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(p.clientY-r.top)/r.height)))};
  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}go(e);const mv=ev=>go(ev),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
-function cpApply(){if(!CP)return;cpEmit('input');cpEmit('change');cpRecent(CP.cur);cpClose()}
+// (not "cpApply": that is the lineup copy of game-systems.js)
+function cpUse(){if(!CP)return;cpEmit('input');cpEmit('change');cpRecent(CP.cur);cpClose()}
 function cpCancel(){if(!CP)return;if(CP.cur!=CP.old){CP.cur=CP.old;cpEmit('input');cpEmit('change')}cpClose()}
 function cpClose(){CP=null;const o=document.getElementById('cpov');if(o)o.remove()}
 function cpDraw(){let o=document.getElementById('cpov');if(o)o.remove();o=document.createElement('div');o.id='cpov';o.setAttribute('data-notr','');o.onclick=e=>{if(e.target===o)cpCancel()};document.body.appendChild(o);const th=CP_TH(),rec=cpRecent(),sw=c=>`<button class="cpsw" data-c="${c}" style="background:${c}" title="${c}" onclick="cpSet('${c}')"></button>`;
@@ -22137,7 +22138,7 @@ function cpDraw(){let o=document.getElementById('cpov');if(o)o.remove();o=docume
  <div class="row cprow"><span class="cpprev"><i class="cpold" style="background:${CP.old}" title="${th?'สีเดิม':'Before'}" onclick="cpSet('${CP.old}')"></i><i class="cpnew"></i></span><label class="cpcode"><small>${th?'โค้ดสี':'Colour code'}</small><input class="cphex" maxlength="7" spellcheck="false" autocomplete="off" value="${CP.cur.toUpperCase()}" oninput="if(cpHex(this.value))cpSet(this.value,'hex')" onchange="const h=cpHex(this.value);if(h)cpSet(h);else this.value=CP.cur.toUpperCase()"></label></div>
  <div class="cplab">${th?'จานสีของเกม':'Game palette'}</div><div class="cpgrid">${CP_PAL.map(sw).join('')}</div>
  ${rec.length?`<div class="cplab">${th?'ใช้ล่าสุด':'Recent'}</div><div class="cpgrid">${rec.map(sw).join('')}</div>`:''}
- <div class="row gcft"><button class="b s" onclick="cpCancel()">${th?'ยกเลิก':'Cancel'}</button><span style="flex:1"></span><button class="b p" onclick="cpApply()">${th?'ใช้สีนี้':'Apply'}</button></div></div>`;
+ <div class="row gcft"><button class="b s" onclick="cpCancel()">${th?'ยกเลิก':'Cancel'}</button><span style="flex:1"></span><button class="b p" onclick="cpUse()">${th?'ใช้สีนี้':'Apply'}</button></div></div>`;
  cpDrag(o.querySelector('.cpsq'),(x,y)=>{CP.s=x;CP.v=1-y;CP.cur=cpFromHsv(CP.h,CP.s,CP.v);cpPaint('sv');cpLive()});
  cpDrag(o.querySelector('.cphue'),x=>{CP.h=Math.min(359.9,x*360);CP.cur=cpFromHsv(CP.h,CP.s,CP.v);cpPaint('hue');cpLive()});cpPaint()}
 // replace the native fields (pages and pop-ups), whenever they appear
@@ -36248,7 +36249,7 @@ Object.assign(I18N_TH,{"Lai Kanok (Thai)":"ลายกนก (ไทย)",
 "A member":"เมมเบอร์คนหนึ่ง",
 "removed by the producer":"ถูกโปรดิวเซอร์ปลดออก",
 "A team's Captain and Vice-Captain must be different members.":"กัปตันและรองกัปตันของทีมต้องเป็นคนละคนกัน",
-"Choose how to resolve it:":"เลือกวิธีแก้ไข:",
+"Copy this lineup":"คัดลอกไลน์อัปนี้","Choose how to resolve it:":"เลือกวิธีแก้ไข:",
 "Random Senbatsu will replace every non-center member of this lineup. Centers you already chose are kept.":"สุ่มเซ็มบัตสึจะแทนที่เมมเบอร์ที่ไม่ใช่เซ็นเตอร์ทั้งหมดในไลน์อัปนี้ เซ็นเตอร์ที่เลือกไว้จะคงอยู่",
 "Debut your first group before starting a single (Groups › Debut group).":"เดบิวต์วงแรกก่อนเริ่มซิงเกิล (วง › เดบิวต์วง)",
 "Every Type needs at least the main song.":"ทุก Type ต้องมีอย่างน้อยเพลงหลัก",
@@ -38763,7 +38764,15 @@ I18N_TH_TPL.unshift(["Disband {0}? Its {1} member(s) become Regular Members of {
 ["Senbatsu · {0} members · rows {1} · Center: {2}","เซ็มบัตสึ · {0} คน · แถว {1} · เซ็นเตอร์: {2}"],
 ["Age {0} · next birthday in {1} days (turns {2})","อายุ {0} · อีก {1} วันถึงวันเกิด (จะอายุ {2})"],
 ["{0} supporters · Kami Oshi in this group {1}","ผู้สนับสนุน {0} คน · คามิโอชิในวงนี้ {1} คน"],
-["Fit into this song ({0} members, {1} center{2})","ปรับให้พอดีกับเพลงนี้ ({0} คน, เซ็นเตอร์ {1} คน{2})"],
+["Fit into this song ({0} members, {1} center)","ปรับให้พอดีกับเพลงนี้ ({0} คน, เซ็นเตอร์ {1} คน)"],
+["Fit into this song ({0} members, {1} centers)","ปรับให้พอดีกับเพลงนี้ ({0} คน, เซ็นเตอร์ {1} คน)"],
+["{0} did not fit and were left out","อีก {0} คนเกินจำนวนจึงไม่ได้ใส่"],
+["Preview: {0}","ตัวอย่าง: {0}"],
+["Resize this song to {0} members, then copy","ขยายหรือลดเพลงนี้เป็น {0} คน แล้วคัดลอก"],
+["The source has {0} center(s); this song uses {1}.","ไลน์อัปต้นทางมีเซ็นเตอร์ {0} คน แต่เพลงนี้ใช้ {1} คน"],
+["Copied {0} member(s) from \"{1}\" into this song's {2}-member formation.","คัดลอก {0} คนจาก \"{1}\" มาใส่ฟอร์เมชัน {2} คนของเพลงนี้แล้ว"],
+["Copied {0} member(s) from \"{1}\" into this song's {2}-member formation; {3} did not fit and were left out.","คัดลอก {0} คนจาก \"{1}\" มาใส่ฟอร์เมชัน {2} คนของเพลงนี้แล้ว อีก {3} คนเกินจำนวนจึงไม่ได้ใส่"],
+["Copied {0} member(s) from \"{1}\" into this song's {2}-member formation; {3} center position(s) left for you to choose.","คัดลอก {0} คนจาก \"{1}\" มาใส่ฟอร์เมชัน {2} คนของเพลงนี้แล้ว เหลือตำแหน่งเซ็นเตอร์ {3} ตำแหน่งให้เลือกเอง"],
 ["{0} is not part of this single's lineups.","{0} ไม่ได้อยู่ในไลน์อัปของซิงเกิลนี้"],
 ["Stamina {0} − {1} songs + {2} MC − {3} Hi-Touch → {4}","สตามินา {0} − {1} เพลง + {2} MC − {3} ไฮทัช → {4}"],
 ["{0} ({1}) noticed and helped share the load.","{0} ({1}) สังเกตเห็นและช่วยแบ่งเบาภาระ"],

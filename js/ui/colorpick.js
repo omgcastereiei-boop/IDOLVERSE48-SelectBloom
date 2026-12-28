@@ -24,7 +24,8 @@ function cpPaint(from){const o=document.getElementById('cpov');if(!o||!CP)return
  const f=o.querySelector('.cphex');if(f&&from!='hex')f.value=CP.cur.toUpperCase();o.querySelectorAll('.cpsw').forEach(b=>b.classList.toggle('on',b.dataset.c==CP.cur))}
 function cpDrag(el,fn){const go=e=>{const r=el.getBoundingClientRect(),p=e.touches?e.touches[0]:e;fn(Math.max(0,Math.min(1,(p.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(p.clientY-r.top)/r.height)))};
  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}go(e);const mv=ev=>go(ev),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
-function cpApply(){if(!CP)return;cpEmit('input');cpEmit('change');cpRecent(CP.cur);cpClose()}
+// (not "cpApply": that is the lineup copy of game-systems.js)
+function cpUse(){if(!CP)return;cpEmit('input');cpEmit('change');cpRecent(CP.cur);cpClose()}
 function cpCancel(){if(!CP)return;if(CP.cur!=CP.old){CP.cur=CP.old;cpEmit('input');cpEmit('change')}cpClose()}
 function cpClose(){CP=null;const o=document.getElementById('cpov');if(o)o.remove()}
 function cpDraw(){let o=document.getElementById('cpov');if(o)o.remove();o=document.createElement('div');o.id='cpov';o.setAttribute('data-notr','');o.onclick=e=>{if(e.target===o)cpCancel()};document.body.appendChild(o);const th=CP_TH(),rec=cpRecent(),sw=c=>`<button class="cpsw" data-c="${c}" style="background:${c}" title="${c}" onclick="cpSet('${c}')"></button>`;
@@ -33,7 +34,7 @@ function cpDraw(){let o=document.getElementById('cpov');if(o)o.remove();o=docume
  <div class="row cprow"><span class="cpprev"><i class="cpold" style="background:${CP.old}" title="${th?'สีเดิม':'Before'}" onclick="cpSet('${CP.old}')"></i><i class="cpnew"></i></span><label class="cpcode"><small>${th?'โค้ดสี':'Colour code'}</small><input class="cphex" maxlength="7" spellcheck="false" autocomplete="off" value="${CP.cur.toUpperCase()}" oninput="if(cpHex(this.value))cpSet(this.value,'hex')" onchange="const h=cpHex(this.value);if(h)cpSet(h);else this.value=CP.cur.toUpperCase()"></label></div>
  <div class="cplab">${th?'จานสีของเกม':'Game palette'}</div><div class="cpgrid">${CP_PAL.map(sw).join('')}</div>
  ${rec.length?`<div class="cplab">${th?'ใช้ล่าสุด':'Recent'}</div><div class="cpgrid">${rec.map(sw).join('')}</div>`:''}
- <div class="row gcft"><button class="b s" onclick="cpCancel()">${th?'ยกเลิก':'Cancel'}</button><span style="flex:1"></span><button class="b p" onclick="cpApply()">${th?'ใช้สีนี้':'Apply'}</button></div></div>`;
+ <div class="row gcft"><button class="b s" onclick="cpCancel()">${th?'ยกเลิก':'Cancel'}</button><span style="flex:1"></span><button class="b p" onclick="cpUse()">${th?'ใช้สีนี้':'Apply'}</button></div></div>`;
  cpDrag(o.querySelector('.cpsq'),(x,y)=>{CP.s=x;CP.v=1-y;CP.cur=cpFromHsv(CP.h,CP.s,CP.v);cpPaint('sv');cpLive()});
  cpDrag(o.querySelector('.cphue'),x=>{CP.h=Math.min(359.9,x*360);CP.cur=cpFromHsv(CP.h,CP.s,CP.v);cpPaint('hue');cpLive()});cpPaint()}
 // replace the native fields (pages and pop-ups), whenever they appear
