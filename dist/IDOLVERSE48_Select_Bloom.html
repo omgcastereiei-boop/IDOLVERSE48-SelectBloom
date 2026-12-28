@@ -2980,6 +2980,16 @@ body:has(.t-maf) #cmpop{display:none!important}
 .tgl button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid rgba(140,110,200,.22);background:rgba(255,255,255,.8);color:inherit;font:inherit;cursor:pointer;min-height:44px}
 .tgl button.on{border-color:var(--pk,#e25a93);box-shadow:0 0 0 2px rgba(226,90,147,.2)}.tgl button:focus-visible{outline:3px solid #8a6cf0;outline-offset:2px}
 .tgl b{display:block;overflow-wrap:anywhere}.tgl small{display:block;opacity:.8;margin-top:2px}
+/* Theater header (th-nav.js) */
+.thnv{margin:0 0 12px}.thnv~.thhero{display:none}
+.thnv-c{border-radius:20px;padding:14px;background:linear-gradient(130deg,#3a1f55,#6d2c66 70%,#94507c);color:#fff;box-shadow:0 8px 22px rgba(50,20,70,.28)}
+.thnv-h{display:flex;gap:10px;align-items:center}.thnv-n{flex:1;min-width:0}.thnv-n small{display:block;font-size:12px;color:#f3d7ff;overflow-wrap:anywhere}.thnv-n b{display:block;font-size:21px;line-height:1.3;color:#ffe8a3;overflow-wrap:anywhere}.thnv-h .b{flex:0 0 auto}
+.thnv-s{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:800;overflow-wrap:anywhere}.thnv-s small{font-weight:600;color:#f3d7ff}
+.thnv-x{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff8e8;color:#3d2a57;font-weight:700}.thnv-x span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.thnv-x i{display:block;font:800 11px Quicksand,'Kanit',sans-serif;color:#a8326e}.thnv-x.ok{background:rgba(255,255,255,.14);color:#fff}
+.thnv-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.thnv-l button{min-height:48px;padding:6px 6px;line-height:1.35;border-radius:14px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);font:inherit;font-weight:700;font-size:13px;cursor:pointer}.thnv-l i{font-style:normal;font-weight:800;font-size:11px;margin-left:6px;padding:1px 8px;border-radius:99px;background:#d6457f;color:#fff}.thnv-l i.z{background:#e8e2ee;color:#6b5b80}
+.thnw h3{margin:16px 0 2px}.thnw .st{margin:0 0 8px}.thnl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}.thnl.one{grid-template-columns:1fr}
+.thnr{position:relative;text-align:left;min-height:56px;padding:10px 14px 10px 20px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer}.thnr:before{content:'';position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--tc,#cdbdf5)}.thnr b,.thnr small{display:block;overflow-wrap:anywhere}.thnr small{color:var(--mut);margin-top:2px}.thnr .thno{margin-right:6px}.thnr.on{border-color:#d6457f;background:#fff4f9}.thnr>i{font-style:normal;font-weight:800;font-size:12px;color:#b8326c}.thnr.add{border-style:dashed}
+.thnv button:focus-visible,.thnr:focus-visible{outline:3px solid #8a6cf0;outline-offset:2px}
 
 </style>
 </head><body>
@@ -12334,7 +12344,7 @@ function thRmode(v){thOf(thCur()).rmode=v=='manual'?'manual':'auto';render()}
 
 // ---- presentation helpers -----------------------------------------------------------------------------------
 const thMini=(id,sz=30)=>{const m=ctMem(id);return m?`<span class="thmi" title="${esc(m.name)}">${ptc(m,sz)}</span>`:''};
-const thStBadge=s=>{if(s&&s.gst)return`<span class="tag g4tag">🎓 ${s.status=='gradone'?'Graduation Stage · performed':'Graduation Stage'}</span>`;const k=s.status=='active'?'act':s.status=='upcoming'?'up':s.status=='retired'?'ret':s.status=='archived'?'arc':'dr';const t={act:'ACTIVE',up:'UPCOMING',ret:'RETIRED',arc:'ARCHIVED',dr:'DRAFT'}[k];return`<span class="thsb ${k}">${t}</span>${s.reuse?'<span class="thsb reu">REUSED</span>':''}${s.adopted?'<span class="thsb ado">ADOPTED</span>':''}`};
+const thStBadge=s=>{if(s&&s.gst)return`<span class="tag g4tag">🎓 ${s.status=='gradone'?'Graduation Stage · performed':'Graduation Stage'}</span>`;const k=s.status=='active'?'act':s.status=='upcoming'?'up':s.status=='retired'?'ret':s.status=='archived'?'arc':'dr';const t={act:UIP.lang=='th'?'กำลังแสดง':'ACTIVE',up:'UPCOMING',ret:'RETIRED',arc:'ARCHIVED',dr:'DRAFT'}[k];return`<span class="thsb ${k}">${t}</span>${s.reuse?'<span class="thsb reu">REUSED</span>':''}${s.adopted?'<span class="thsb ado">ADOPTED</span>':''}`};
 function thArt(s,it,w){const F=s&&it?thForm(s,it):{o:[],rows:[]};const L=F.o.map(get).filter(Boolean);const p=it?thCzP(thStageCz(s)||it.cz):null,W=900,H=360;let fg='';const rows=[];{let a=0;F.rows.forEach(c=>{rows.push(L.slice(a,a+c));a+=c})}
  const RN=rows.length;rows.slice().reverse().forEach((row,ri)=>{const back=RN-1-ri,sc=1-back*.12,fw=Math.min(110,(W-60)/Math.max(1,row.length)/.86)*sc,y=95-back*38,ord=thArr(row);const x0=W/2-fw*.86*(ord.length-1)/2;
   ord.forEach((m,i)=>{const a=ap(m),c=back==0&&m.id==(row[0]&&row[0].id),ww=c?fw*1.12:fw;fg+=`<svg x="${(x0+fw*.86*i-ww/2).toFixed(1)}" y="${c?y-12:y}" width="${ww.toFixed(1)}" height="${(ww*2.5).toFixed(1)}" viewBox="10 -2 80 200">${fig(m,{pose:c?3:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(p?{cd:p}:{})})}</svg>`})});
@@ -54885,6 +54895,56 @@ function tgRoma(s){let t=String(s);const kata=x=>x.replace(/[\u30a1-\u30f6]/g,c=
  const V=[...'きらきら ふわふわ ドキドキ ぎゅっと ないしょ キラリ ひまわり はれ ワクワク そら せいしゅん なつ がっこう じてんしゃ あおい こい ひみつ やくそく てがみ すき なみだ さよなら きおく そつぎょう あめ ガンバレ ぜんりょく パワー ダッシュ ゆうき まよなか かげ つき まぼろし ネオン クール ひかり ヒーロー れいせい えいえん うんめい あらし ごうか しょうり ガール うた'.split(' ')].sort((a,b)=>b.length-a.length);
  t=t.replace(/ねぇ、/g,'Nee, ').replace(/・/g,' ');const hold=[];V.forEach(w=>{t=t.split(w).join('\u0001'+(hold.push(TG_KW2[w]||one(w))-1)+'\u0002')});t=t.replace(/してる/g,' Shiteru').replace(/の/g,' no ').replace(/と/g,' to ').replace(/[\u3040-\u30ff]+/g,m=>one(m));return t.replace(/\u0001(\d+)\u0002/g,(_,i)=>' '+hold[i]+' ').replace(/\s+/g,' ').trim()}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{const I=S&&S.ind;if(I&&I.R)Object.values(I.R).forEach(x=>{if(x&&(I.A[x.aid]||{}).cat!='player'&&TG_KANA.test(x.t))x.t=tgRoma(x.t)})}catch(e){console.error(e)}return r}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Theater pages: one clear header
+// -------------------------------------------------------------------------------------
+//  One card says whose theater is open, which Stage is running and what to do next. “Change theater” opens a
+//  list of every theater of the group (Teams, All-Team, Special Stages, Trainees) with its status. Stages waiting
+//  for their debut and Revival Stages open as lists; a new Special Stage starts with an explained choice of 3 kinds.
+//  Replaces the category buttons and the separate theater banner (display only; data and rules are unchanged).
+// =====================================================================================
+const TN_T=(en,th)=>typeof UIP!='undefined'&&UIP.lang=='th'?th:en,tnvTr=s=>typeof tr=='function'&&UIP.lang=='th'?tr(s):s;
+const TN_K={team:['Team Stage','ทีมสเตจ'],all:['All-Team Stage','ออลทีมสเตจ'],sp:['Special Stage','สเปเชียลสเตจ'],tr:['Trainee Stage','สเตจเด็กฝึก']},tnvK=k=>TN_T(...(TN_K[k]||TN_K.team));
+const tnvOpen=s=>s&&!s.gst&&!s.sp&&(s.status=='draft'||s.status=='upcoming');
+const tnvStages=()=>{const g=spxGid();return Object.values(thS().st).filter(s=>{const K=thK(s.k);return K&&K.gid==g&&!s.gst&&!spxHid(s.k)})};
+const tnvNo=s=>s.no?`<span class="thno sm">${ordN(s.no)}</span>`:'';
+// what the theater shows now, in one line
+function tnvNow(key){const T=thOf(key),p=thIsSx(key)?spxOf(key):null;if(p){const R=spxRemain(p);return[spxFmtN(p.fmt),spxStN(p),R.total!=null?`${R.done}/${R.total} ${TN_T('shows','รอบ')}`:''].filter(Boolean).join(' · ')}
+ const a=thStage(T.active),t=T.trans&&thStage(T.trans.stage);return a?`${a.no?TN_T(ordN(a.no)+' Stage','สเตจที่ '+a.no)+' · ':''}${a.name}`:t?TN_T(`“${t.name}” starts `,`“${t.name}” เริ่ม `)+jd(T.trans.dday):TN_T('No Stage running','ยังไม่มีสเตจที่กำลังแสดง')}
+// the next thing to do: {t: text, b: button, f: action, v: page the button leads to, ok: nothing to do}
+function tnvNext(key){const T=thOf(key),nx=thNext(key),set=(s,t)=>({t:TN_T(`Finish the Setlist of “${s.name}”: `,`จัดเซ็ตลิสต์ “${s.name}” ให้ครบ: `)+tnvTr(t),b:TN_T('Edit Setlist','แก้เซ็ตลิสต์'),f:`ui.ths='${s.id}';goView('thset')`,v:'thset'}),
+  when=n=>({t:TN_T('Next show: ','รอบถัดไป: ')+tnvTr(thSlotTxt(n)),ok:1});
+ if(thIsSx(key)){const p=spxOf(key),s=p&&spxStage(p);if(!p||!s)return null;if(p.status=='done')return{t:TN_T('This Special Stage has ended.','สเปเชียลสเตจนี้จบแล้ว'),ok:1};
+  if(p.status=='draft'){const e=thErr(s);return e.length?set(s,e[0]):{t:TN_T('The Setlist is complete. Activate it to book shows.','เซ็ตลิสต์ครบแล้ว เปิดใช้เพื่อเริ่มจองรอบ'),b:TN_T('Activate','เปิดใช้'),f:`spxActivate('${p.id}')`}}
+  return nx?when(nx):{t:TN_T('Book the first show: choose a date below.','เลือกวันแสดงด้านล่างเพื่อจองรอบ'),b:TN_T('Book a show','จองรอบ'),f:`goView('thov')`,v:'thov'}}
+ const a=thStage(T.active);if(T.trans){const s=thStage(T.trans.stage);return s?{t:TN_T(`“${s.name}” debuts on `,`“${s.name}” เปิดตัววันที่ `)+jd(T.trans.dday),ok:1}:null}
+ if(!a){const D=thStages(key).filter(s=>s.status=='draft'&&!s.gst),r=D.find(s=>!thErr(s).length)||D[0];if(!r)return{t:TN_T('Create a Stage for this theater first.','เริ่มจากสร้างสเตจของเธียเตอร์นี้'),b:TN_T('Create a Stage','สร้างสเตจ'),f:'thNewStage()'};
+  const e=thErr(r);return e.length?set(r,e[0]):{t:TN_T(`“${r.name}” is ready. Set its debut date.`,`“${r.name}” พร้อมแล้ว กำหนดวันเปิดตัวได้เลย`),b:TN_T('Set the debut','กำหนดวันเปิดตัว'),f:`thTransOpen('${r.id}')`,v:ui.thtr&&ui.thtr.stage==r.id?'thstage':''}}
+ return nx?when(nx):{t:TN_T('No show is booked yet.','ยังไม่มีรอบการแสดง'),b:TN_T('Set the schedule','จัดตาราง'),f:`goView('thsched')`,v:'thsched'}}
+let TN_BAR='';
+{const f=thBar;thBar=function(){try{ui.spxE=null;const key=thCur();if(!key)return f.apply(this,arguments);ui.spxE=null;ui.thCat=spxCatOf(key);const K=thK(key),T=thOf(key),L=tnvStages(),w=L.filter(tnvOpen).length,r=L.filter(s=>s.revOf).length,n=tnvNext(key),a=thStage(T.active),p=thIsSx(key)?spxOf(key):null;let lg='';try{const b=lgRef(K.gid!=null?K.gid:gsAg(),'ico');if(b)lg=lgBadge(lgComp(b),44,'')}catch(e){}
+  return TN_BAR=`<section class="thnv" data-notr><div class="thnv-c"><div class="thnv-h">${lg}<div class="thnv-n"><small>${esc(tnvK(K.kind))} · ${esc(T.name)}</small><b>${esc(p?p.name:K.label)}</b></div><button class="b s" onclick="tnvPick()" aria-label="${TN_T('Change theater','เปลี่ยนเธียเตอร์')}">${TN_T('Change','เปลี่ยน')} ▾</button></div>
+   <div class="thnv-s">${a&&!p?tnvNo(a):''}<span>${esc(a&&!p?a.name:tnvNow(key))}${a&&!p?` <small>${thAll(a).length} ${TN_T('songs','เพลง')}</small>`:''}</span></div>
+   ${n?`<div class="thnv-x ${n.ok?'ok':''}"><span>${n.ok?'':`<i>${TN_T('Next step','ขั้นต่อไป')}</i>`}${esc(n.t)}</span>${n.b&&n.v!=view?`<button class="b s p" onclick="${n.f}">${n.b}</button>`:''}</div>`:''}</div>
+   <div class="thnv-l"><button onclick="tnvList('wait')">${TN_T('Waiting','รอเปิดตัว')}<i class="${w?'':'z'}">${w}</i></button><button onclick="tnvList('rev')">${TN_T('Revival','รีไววัล')}<i class="${r?'':'z'}">${r}</i></button><button onclick="tnvSpNew()">＋ ${TN_T('Special','สเปเชียล')}</button></div></section>`}catch(e){console.error(e);return f.apply(this,arguments)}}}
+// the header always comes first; tools of a page follow it
+['thstage','thset'].forEach(v=>{const f=V[v];if(!f)return;V[v]=function(){TN_BAR='';const h=f.apply(this,arguments);if(!TN_BAR||!/^\s*<div class="row/.test(h))return h;const i=h.indexOf(TN_BAR);return i>0?TN_BAR+h.slice(0,i)+h.slice(i+TN_BAR.length):h}});
+{const f=V.thov;V.thov=function(){const h=f.apply(this,arguments),i=h.indexOf('<div class="thwg">');return i<0?h:h.slice(0,i)+`<p class="st" data-notr>${TN_T('A = matinee, E = evening. Purple: booked, green: performed.','A = รอบบ่าย · E = รอบเย็น · สีม่วง = จัดไว้แล้ว · สีเขียว = แสดงแล้ว')}</p>`+h.slice(i)}}
+// ---- windows ------------------------------------------------------------------------------------------------------------------
+const tnvWin=(t,h)=>{ui.mod={t:'html',h:`<div class="thnw" data-notr><h2 class="ht">${t}</h2>${h}</div>`};render()};
+function tnvGo(key){ui.mod=null;ui.thk=key;ui.ths=null;ui.thtr=null;ui.thCat=spxCatOf(key);goView(view=='thcz'?'thov':view)}
+function tnvPick(){const A=thKeys().filter(k=>!spxHid(k.key)),cur=thCur(),row=k=>`<button class="thnr ${k.key==cur?'on':''}" style="--tc:${k.color||'#cdbdf5'}" onclick="tnvGo('${k.key}')"><b>${esc(k.kind=='sp'?(spxOf(k.key)||{}).name:k.label)}</b><small>${esc(tnvNow(k.key))}</small>${k.key==cur?`<i>${TN_T('Open now','กำลังดูอยู่')}</i>`:''}</button>`,
+  sec=(k,d,x='')=>{const L=A.filter(z=>z.kind==k);return L.length||x?`<h3>${tnvK(k)}</h3><p class="st">${d}</p><div class="thnl">${L.map(row).join('')}${x}</div>`:''};
+ tnvWin(TN_T('Which theater?','ดูเธียเตอร์ไหน'),sec('team',TN_T('Regular Stage of one team','สเตจประจำของแต่ละทีม'))+sec('all',TN_T('Every team of the group performs together','ทุกทีมในวงขึ้นแสดงร่วมกัน'),A.some(z=>z.kind=='all')||!A.some(z=>z.kind=='team')?'':`<button class="thnr add" onclick="ui.mod=null;spxGaCreate()"><b>＋ ${TN_T('Open the All-Team theater','เปิดเธียเตอร์ออลทีม')}</b><small>${TN_T('Members stay in their own teams','เมมเบอร์ยังอยู่ทีมเดิม')}</small></button>`)
+  +sec('sp',TN_T('Mixed teams or a limited run','รวมหลายทีม หรือแสดงจำกัดรอบ'),`<button class="thnr add" onclick="tnvSpNew()"><b>＋ ${TN_T('Create a Special Stage','สร้างสเปเชียลสเตจ')}</b></button>`)+sec('tr',TN_T('Stage of the trainees','สเตจของเด็กฝึก')))}
+function tnvSpNew(){const L=[['comb','Combined Team','รวมทีม','Members of several teams form one special team and keep performing until you end it.','รวมเมมเบอร์หลายทีมเป็นทีมพิเศษ แสดงได้เรื่อย ๆ จนกว่าจะปิด'],['lim','Limited / One-Time','จำกัดรอบ / ครั้งเดียว','You set the number of shows or the period; it ends by itself.','กำหนดจำนวนรอบหรือช่วงเวลา ครบแล้วจบเอง'],['ann','Anniversary / Seasonal','ครบรอบ / เทศกาล','For a team or group anniversary, or a season such as Christmas.','สำหรับวันครบรอบทีมหรือวง หรือเทศกาล เช่น คริสต์มาส']];
+ tnvWin(TN_T('Which kind of Special Stage?','สเปเชียลสเตจแบบไหน'),`<div class="thnl one">${L.map(([k,a,b,c,d])=>`<button class="thnr" onclick="spxNewOpen('${k}')"><b>${TN_T(a,b)}</b><small>${TN_T(c,d)}</small></button>`).join('')}</div>`)}
+function tnvStage(sid){const s=thStage(sid);if(!s)return;ui.mod=null;ui.thk=s.k;ui.ths=sid;ui.thtr=null;ui.thCat=spxCatOf(s.k);goView(s.status=='draft'?'thset':'thstage')}
+function tnvList(c){const L=tnvStages().filter(c=='wait'?tnvOpen:s=>s.revOf),st=s=>{const T=thOf(s.k);if(s.status=='upcoming')return TN_T('Debuts ','เปิดตัว ')+(T.trans?jd(T.trans.dday):'');if(s.status=='draft'){const e=thErr(s);return e.length?TN_T('To finish: ','ยังต้องทำ: ')+tnvTr(e[0])+(e.length>1?` (+${e.length-1})`:''):TN_T('Ready: set the debut date','พร้อมแล้ว รอกำหนดวันเปิดตัว')}return s.status=='active'?TN_T('Running now','กำลังแสดง'):TN_T('Ended','จบแล้ว')};
+ tnvWin(c=='wait'?TN_T('Stages waiting to debut','สเตจรอเปิดตัว'):TN_T('Revival Stages','รีไววัลสเตจ'),`<p class="st">${c=='wait'?TN_T('Every Stage of this group that has not started yet. Tap one to continue.','สเตจทั้งหมดของวงนี้ที่ยังไม่เริ่มแสดง แตะเพื่อทำต่อ'):TN_T('A new production of an earlier Stage. To make one, open the Stages page of a theater.','การนำสเตจเก่ากลับมาทำใหม่ สร้างได้ที่หน้า “สเตจ” ของแต่ละเธียเตอร์')}</p><div class="thnl">${L.map(s=>`<button class="thnr" style="--tc:${(thK(s.k)||{}).color||'#cdbdf5'}" onclick="tnvStage('${s.id}')"><b>${tnvNo(s)}${esc(s.name)}</b><small>${esc(thLabel(s.k))}</small><small>${esc(st(s))}</small></button>`).join('')||`<p class="st">${c=='wait'?TN_T('Nothing is waiting.','ไม่มีสเตจที่รอเปิดตัว'):TN_T('No Revival Stage yet.','ยังไม่มีรีไววัลสเตจ')}</p>`}</div>`)}
 
 </script>
 <script>
