@@ -391,10 +391,11 @@ Open **General Election** in the menu.
 Saves with an election already in voting keep every vote. Their unused tokens get owners in proportion to the votes, and the old preliminary results stay as history. The archive also shows each member's ♥ supporters next to her votes.
 
 ## Theater construction & online concert tickets (`js/ui/th-build.js`, `js/art/bg-theater.js`, `js/ui/cc-online.js`)
-- **One group, one theater.** No group starts with a theater. Theater › Overview shows six designs with cost, building time and monthly upkeep (`TB_CFG`, easy to change). The cost is charged once (Finance category "Theater Construction", key `thbuild:<group>`), the design is permanent, and performances start when construction is finished (`g.thB`). Stages can be prepared earlier.
+- **One group, one theater.** A new game starts without a theater. Theater › Overview shows six designs with cost, building time and monthly upkeep (`TB_CFG`, easy to change). The cost is charged once (Finance category "Theater Construction", key `thbuild:<group>`) and performances start when construction is finished (`g.thB`). Stages can be prepared earlier.
 - **The design is used everywhere**: lobby, Setlist › Formation (members stand on the stage where they dance; tap two to swap), Dance Formation front view and performance pictures. Signs show the player's group name. `tbL` on a song chooses the stage lights.
 - **Upkeep** per group replaces the old flat theater lease.
-- **Old saves**: automatic theaters are removed (`S.thBv`). Stages, songs, costumes and history stay; future normal shows are cancelled; Birthday / Graduation / Honorary shows wait for the opening.
+- **New stage**: a finished theater can be rebuilt in another design (Theater › Overview or Group & Team › Choose a new stage) for the normal cost and time (`thbuild:<group>:<n>`). Normal shows until the opening are cancelled, Birthday / Graduation Stages move behind it, and shows can be planned for later days. A planned Stage change or final performance in that time has to be settled first.
+- **Old saves** (`S.thBv` 2): every group owns the Original AKB48 design at no cost and goes on performing. Saves already opened in the first version get it too; money paid there for the same design is returned.
 - **Online tickets**: `C.os={off,to,d,last}`. The status (Not on sale / Opens later / Open / Sold Out / Closed) is worked out from the data. The Sales tab can open or close the sale, set the closing date and the capacity of each ticket type. Sold numbers never fall or pass the capacity; revenue is booked at the performance.
 
 ## Theater (劇場公演)

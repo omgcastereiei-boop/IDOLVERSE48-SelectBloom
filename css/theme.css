@@ -2851,6 +2851,7 @@ body.nomo #saov .saconf,body.nomo #saov .saray{display:none}
 .tblt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}.tblt figure{margin:0}
 .tbform{margin:10px 0}.tbfs{border-radius:16px;overflow:hidden;background:#0a0810}.tbfs svg.tbart{border-radius:0}.tbm{cursor:pointer;outline:none}.tbm:focus-visible,.tbm:hover{filter:brightness(1.14)}
 .osp{display:grid;gap:10px}.osr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.osr>b{flex:1 1 130px}.osr input[type=number]{width:104px}.osr label{font-size:12.5px;display:flex;flex-direction:column}
-@media(max-width:760px){.tbok{bottom:calc(74px + env(safe-area-inset-bottom))}.tbok{padding:9px 12px;gap:6px 10px}.tbok>div small{display:none}.tbok .b{flex:1}}
+@media(max-width:760px){.tbok{bottom:calc(74px + env(safe-area-inset-bottom))}.tbok{padding:9px 12px;gap:6px 10px}.tbok>div small{display:none}.tbok .b{flex:1 1 40%}.tbok label{flex:1 1 100%}}
 
 .osp .osr{padding:10px 12px}
+.tbcard:disabled{cursor:default;opacity:.62}
