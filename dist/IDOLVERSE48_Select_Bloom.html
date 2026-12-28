@@ -55077,7 +55077,17 @@ function tluTidy(s,L){const c=L.cfg,ls=new Set(L.ids),I=tluItems(s),D=[];I.forEa
  if(c.center==null&&c.cmode=='setlist'){const m=thPool(s.k).filter(x=>ls.has(x.id)).sort((a,b)=>b.pop-a.pop||a.id-b.id)[0];if(m)c.center=m.id}}
 function tluSync(only){if(TLU_CUR||!S||!S.th||!S.th.st)return;Object.values(S.th.st).forEach(s=>{if(only&&s!==only||!thLus(s).length||s.status=='retired'||s.status=='archived')return;try{if(!thK(s.k))return;
   // the main set-up in use now, not an unsaved draft of the running Stage
-  const go=()=>thLus(s).forEach(L=>{if(!L.own||!L.cfg){delete L.own;L.cfg=tluDerive(s,L)}else tluTidy(s,L)});if(s.cfgEd&&thCfgDirty(s)){const b=tluKeep(s);thCfgApply(s,s.cfgEd.base);try{go()}finally{tluPutBack(s,b)}}else go()}catch(e){console.error('lineup',e)}})}
+  const go0=()=>thLus(s).forEach(L=>{if(!L.own||!L.cfg){delete L.own;L.cfg=tluDerive(s,L)}else tluTidy(s,L)});const go=()=>{go0();tluCzMap(s)};if(s.cfgEd&&thCfgDirty(s)){const b=tluKeep(s);thCfgApply(s,s.cfgEd.base);try{go()}finally{tluPutBack(s,b)}}else go()}catch(e){console.error('lineup',e)}})}
+
+// ---- costumes: every lineup wears the costumes of the main lineup ----------------------------------------------------------------------------
+// A member without a costume of her own in a song wears the one of the main-lineup member at the same position (looked up, not copied:
+// changing it changes every lineup). A costume saved for her is her own and is never replaced.
+const TLU_CZ=new WeakMap(); // item → {any: Map(member → main member), [lineup id]: Map}
+const tluOwn=(it,mid)=>{const z=it.cdz&&it.cdz.mem&&it.cdz.mem[mid];return!!(z&&z.ok&&z.own&&z.own.p)};
+function tluCzMap(s){const I=tluItems(s),base=new Set(thBase(s).map(m=>m.id)),src=I.map(it=>thForm(s,it).o.filter(id=>tluOwn(it,id))),R=I.map(()=>({any:new Map()}));
+ thLus(s).forEach(L=>thWithLu0(s,L,()=>I.forEach((it,i)=>{const A=src[i],M=R[i][L.id]=new Map();if(A.length)thForm(s,it).o.forEach((id,k)=>{const o=A[k%A.length];M.set(id,o);if(!base.has(id)&&!R[i].any.has(id))R[i].any.set(id,o)})})));I.forEach((it,i)=>TLU_CZ.set(it,R[i]))}
+const thWithLu0=(s,L,fn)=>{const p=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return tluWith(s,L,fn)}finally{SPX_LU=p}};
+{const f=thCzOf;thCzOf=function(it,mid){const p=f.apply(this,arguments);if(p||!it)return p;const R=TLU_CZ.get(it),M=R&&(TLU_CUR?R[TLU_CUR.L.id]:R.any),o=M&&M.get(+mid);return(o!=null&&f.call(this,it,o))||(TLU_CUR&&TLU_CUR.L?thCzAny(it):null)}}
 
 // ---- editing a lineup with the normal Units and Formation tabs ---------------------------------------------------------------------------
 const tluEdL=()=>{const c=ui&&ui.tlu;if(!c||!S||!S.th)return null;if(view=='thset'){if(!['mem','form','cz'].includes(ui.thst))return null}else if(view!='thcz')return null;const s=thStage(c.sid);if(!s)return null;
@@ -55086,11 +55096,16 @@ function tluIn(fn,edit){const E=TLU_CUR?null:tluEdL();if(!E)return fn();const{s,
  try{return fn()}finally{render=R;if(edit){L.cfg=tluTake(s);L.ids=(Array.isArray(s.lineup)?s.lineup:thPool(s.k).map(m=>m.id)).slice();if(JSON.stringify(L.cfg)!=j0)L.own=1}tluPutBack(s,b);TLU_CUR=null;if(edit){tluSync(s);if(ask)render()}}}
 ['thset','thcz'].forEach(v=>{const f=V[v];if(f)V[v]=function(){return tluIn(()=>f.apply(this,arguments))}});
 if(typeof thCzCtx=='function'){const f=thCzCtx;thCzCtx=function(){return tluIn(()=>f.apply(this,arguments))}}
+{const f=thCzLoad;thCzLoad=function(){return tluIn(()=>f.apply(this,arguments))}}
+// opening the dressing page looks up the song's performers once: those of the lineup being edited
+let TLU_OPEN=0;{const f=thMem;thMem=function(){if(!TLU_OPEN)return f.apply(this,arguments);TLU_OPEN=0;return tluIn(()=>f.apply(this,arguments))}}
+{const f=thCzOpen;thCzOpen=function(){TLU_OPEN=1;try{return f.apply(this,arguments)}finally{TLU_OPEN=0}}}
+{const f=V.thcz;V.thcz=function(){const h=f.apply(this,arguments);if(tluEdL())tluHook(h);return h}}
 {const f=thUnitRefresh;thUnitRefresh=function(){return tluIn(()=>f.apply(this,arguments))}}
 {const f=ask;ask=function(m,fn,...a){if(TLU_CUR&&typeof fn=='function'){const g=fn;fn=function(){return tluIn(()=>g.apply(this,arguments),1)}}return f.call(this,m,fn,...a)}}
 // every edit of the Units and Formation tabs goes to the lineup on screen: the functions their buttons use are found in the page itself
-const TLU_SKIP=/^(tlu|thTrans|thCz|thThumb|thOpen|thPics|thBar|thCur|thStage|thSched)|^(goView|render|ask|cfOk|toast|nav|day|esc|get|view)/,TLU_DONE=new Set();
-function tluHook(h){for(const m of String(h||'').matchAll(/\son[a-z]+="([^"]*)"/g))for(const n of m[1].matchAll(/(^|[^.\w$])((?:th|tb)[A-Z][A-Za-z0-9_]*)\(/g)){const k=n[2];if(TLU_DONE.has(k)||TLU_SKIP.test(k))continue;TLU_DONE.add(k);const f=window[k];if(typeof f!='function')continue;window[k]=function(){const a=arguments,t=this;return TLU_CUR?f.apply(t,a):tluIn(()=>{const r=f.apply(t,a);if(ui.mod&&ui.mod.t=='html')tluHook(ui.mod.h);return r},1)}}}
+const TLU_SKIP=/^(tlu|thTrans|thCz(Open|Back|Mem$|Load|Ctx|Of|Any)|thThumb|thOpen|thPics|thBar|thCur|thStage|thSched)|^(goView|render|ask|cfOk|toast|nav|day|esc|get|view)/,TLU_DONE=new Set();
+function tluHook(h){for(const m of String(h||'').matchAll(/\son[a-z]+="([^"]*)"/g))for(const n of m[1].matchAll(/(^|[^.\w$])((?:th|tb|tco|tcp|cs)[A-Z][A-Za-z0-9_]*)\(/g)){const k=n[2];if(TLU_DONE.has(k)||TLU_SKIP.test(k))continue;TLU_DONE.add(k);const f=window[k];if(typeof f!='function')continue;window[k]=function(){const a=arguments,t=this;return TLU_CUR?f.apply(t,a):tluIn(()=>{const r=f.apply(t,a);if(ui.mod&&ui.mod.t=='html')tluHook(ui.mod.h);return r},1)}}}
 const tluInfo=s=>{const L=tluAll(s);return id=>L.filter(l=>(l.L?l.L.ids:tluBaseIds(s)).includes(id))};
 // members of the main lineup, also while another one is on the Stage
 function tluBaseIds(s){if(TLU_CUR&&TLU_CUR.s===s)return TLU_CUR.main||[];return thBase(s).map(m=>m.id)}
@@ -55100,11 +55115,11 @@ function tluEdit(sid,id,tab){ui.thst=tab||'form';const s=thStage(sid);if(s){ui.t
 function tluReset(sid,id){const s=thStage(sid),L=s&&thLus(s).find(l=>l.id==id);if(!L)return;ask(TLU_T(`Copy Units, positions and Centers of “${tluMain(s)}” to “${L.name}” again? Its own changes are lost.`,`คัดลอกยูนิต ตำแหน่ง และเซ็นเตอร์จาก “${tluMain(s)}” มาที่ “${L.name}” ใหม่? การแก้ไขของไลน์อัปนี้จะหายไป`),()=>{delete L.own;delete L.cfg;tluSync(s);render()},TLU_T('Copy again','คัดลอกใหม่'))}
 function tluBar(s){const L=tluAll(s),tab=ui.thst||'songs';if(L.length<2||!['mem','form','cz'].includes(tab))return'';const c=ui.tlu&&ui.tlu.sid==s.id?ui.tlu.id:'',cur=L.find(l=>l.id==c)||L[0];
  return`<div class="c tlubar" data-notr><b>${TLU_T('Lineup being edited','กำลังแก้ไลน์อัป')}</b><div class="tlubs">${L.map(l=>`<button class="${l===cur?'on':''}" style="--lc:${l.c}" onclick="tluPick('${s.id}','${l.id}')">${tluDot(l)}<span>${esc(l.name)}</span></button>`).join('')}</div>
-  <p class="st">${cur.L?TLU_T(`Members, Units, positions and Centers here belong only to “${cur.name}”. Songs and costumes are shared.`,`เมมเบอร์ ยูนิต ตำแหน่ง และเซ็นเตอร์ในหน้านี้เป็นของ “${esc(cur.name)}” เท่านั้น ส่วนเพลงและชุดใช้ร่วมกันทุกไลน์อัป`):TLU_T('This is the main lineup. Choose another one to edit its own Units, positions and Centers.','นี่คือไลน์อัปหลัก แตะไลน์อัปอื่นเพื่อแก้ยูนิต ตำแหน่ง และเซ็นเตอร์ของไลน์อัปนั้น')}</p>${cur.L&&cur.L.own?`<button class="b s" onclick="tluReset('${s.id}','${cur.id}')">${TLU_T('Copy from the main lineup again','คัดลอกจากไลน์อัปหลักใหม่')}</button>`:''}</div>`}
+  <p class="st">${cur.L?TLU_T(`Members, Units, positions and Centers here belong only to “${cur.name}”. Songs are shared, and costumes follow the main lineup (each member's can be changed).`,`เมมเบอร์ ยูนิต ตำแหน่ง และเซ็นเตอร์ในหน้านี้เป็นของ “${esc(cur.name)}” เท่านั้น ส่วนเพลงใช้ร่วมกัน และชุดเหมือนไลน์อัปหลักอัตโนมัติ (แก้ชุดรายคนได้)`):TLU_T('This is the main lineup. Choose another one to edit its own Units, positions and Centers.','นี่คือไลน์อัปหลัก แตะไลน์อัปอื่นเพื่อแก้ยูนิต ตำแหน่ง และเซ็นเตอร์ของไลน์อัปนั้น')}</p>${cur.L&&cur.L.own?`<button class="b s" onclick="tluReset('${s.id}','${cur.id}')">${TLU_T('Copy from the main lineup again','คัดลอกจากไลน์อัปหลักใหม่')}</button>`:''}</div>`}
 {const f=V.thset;V.thset=function(){const E=tluEdL();let h=f.apply(this,arguments);try{const s=thEd();if(!s||!thLus(s).length)return h;
   const bar=tluBar(s);if(bar){const i=h.indexOf('<div class="c thed">'),j=i<0?-1:h.indexOf('</div></div>',h.indexOf('<div class="row thtabs">',i));h=j<0?h+bar:h.slice(0,j+12)+bar+h.slice(j+12)}
   if(ui.thst=='mem'||ui.thst=='form'||ui.thst=='cz'){const I=tluInfo(s),cur=E?E.L.id:'';h=h.replace(/(onclick="thLuTog\((\d+)\)"[\s\S]*?<b>[^<]*<\/b>)/g,(a,b,id)=>{const t=tluTags(I(+id),cur);return t?`${b}<span class="tluts" data-notr>${t}</span>`:a});
-   if(E){const d=document.createElement('template');d.innerHTML=h;d.content.querySelectorAll('.thcfg').forEach(e=>e.remove());const o=document.createElement('div');o.appendChild(d.content);h=o.innerHTML}if(ui.thst!='cz')tluHook(h)}}catch(e){console.error(e)}return h}}
+   if(E){const d=document.createElement('template');d.innerHTML=h;d.content.querySelectorAll('.thcfg').forEach(e=>e.remove());const o=document.createElement('div');o.appendChild(d.content);h=o.innerHTML}tluHook(h)}}catch(e){console.error(e)}return h}}
 
 // ---- the lineup card: name, members, buttons of every lineup -------------------------------------------------------------------------------
 function tluRen(sid,id,v){const s=thStage(sid);if(!s)return;v=String(v||'').replace(/[<>]/g,'').trim().slice(0,30);if(id){const L=thLus(s).find(l=>l.id==id);if(L&&v)L.name=v}else if(v)s.luMain=v;else delete s.luMain;if(v)toast(TLU_T(`Lineup name: ${v}`,`ตั้งชื่อไลน์อัป: ${v}`));render()}
