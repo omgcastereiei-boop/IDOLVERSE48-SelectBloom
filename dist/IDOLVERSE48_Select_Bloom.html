@@ -2990,6 +2990,8 @@ body:has(.t-maf) #cmpop{display:none!important}
 .thnw h3{margin:16px 0 2px}.thnw .st{margin:0 0 8px}.thnl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}.thnl.one{grid-template-columns:1fr}
 .thnr{position:relative;text-align:left;min-height:56px;padding:10px 14px 10px 20px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer}.thnr:before{content:'';position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--tc,#cdbdf5)}.thnr b,.thnr small{display:block;overflow-wrap:anywhere}.thnr small{color:var(--mut);margin-top:2px}.thnr .thno{margin-right:6px}.thnr.on{border-color:#d6457f;background:#fff4f9}.thnr>i{font-style:normal;font-weight:800;font-size:12px;color:#b8326c}.thnr.add{border-style:dashed}
 .thnv button:focus-visible,.thnr:focus-visible{outline:3px solid #8a6cf0;outline-offset:2px}
+/* keep the headgear (cz-headkeep.js) */
+.hkb{display:flex;gap:10px;align-items:center;min-height:44px;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink);cursor:pointer;text-align:left}.hkb:has(input:checked){border-color:#d6457f;background:#fff4f9}.hkb input{flex:0 0 auto;width:20px;height:20px;margin:0}.hkb b,.hkb small{display:block}.hkb small{color:var(--mut);line-height:1.35}
 
 </style>
 </head><body>
@@ -12819,7 +12821,7 @@ function thSetC2(mid){const s=thEd();if(!thGuardEdit(s))return;mid=mid?+mid:null
 const thZ=it=>{if(!it.cdz||typeof it.cdz!='object')it.cdz={mem:{}};if(!it.cdz.mem||typeof it.cdz.mem!='object')it.cdz.mem={};return it.cdz};
 function thCzOf(it,mid){const z=it&&it.cdz&&it.cdz.mem&&it.cdz.mem[mid];if(z&&z.ok&&z.own&&z.own.p)return z.own.p;return it&&it.cz?thCzP(it.cz):null}
 const thCzDone=(s,it)=>{let M=thMem(s,it);try{const o=thForm(s,it).o;M=M.slice().sort((a,b)=>{const i=o.indexOf(a),j=o.indexOf(b);return(i<0?999:i)-(j<0?999:j)})}catch(e){}return M.map(id=>[id,!!thCzOf(it,id)])};
-const thSetOwn=(it,mid,p)=>{const m=get(mid),o=S.songs[it.song];if(!m)return;thZ(it).mem[mid]={own:{name:`${o?o.title:'Song'} — ${m.name}`,p:czClone(p),updated:S.day},ok:true}};
+const thSetOwn=(it,mid,p)=>{const m=get(mid),o=S.songs[it.song];if(!m)return;if(HK_ALL)p=hkMix(p,thCzOf(it,mid));thZ(it).mem[mid]={own:{name:`${o?o.title:'Song'} — ${m.name}`,p:czClone(p),updated:S.day},ok:true}};
 const thCzAny=it=>{const z=it&&it.cdz&&it.cdz.mem;if(z)for(const k in z)if(z[k].ok&&z[k].own&&z[k].own.p)return z[k].own.p;return it&&it.cz?thCzP(it.cz):null};
 // the Stage costume can be the costumes of one song of the Stage ('thz:<item id>') or an older library design
 {const f=thStageCzList;thStageCzList=function(s){const L=f.apply(this,arguments);const P=thAll(s).filter(it=>it.cdz&&Object.values(it.cdz.mem||{}).some(z=>z.ok&&z.own&&z.own.p)).map(it=>({id:'thz:'+it.id,name:`${thLbl(s,it)} “${(S.songs[it.song]||{}).title||''}” costumes`,it}));return[...P,...L]}}
@@ -18650,7 +18652,7 @@ function plNoPop(){try{[['gs','k'],['ams','k'],['aa','attr'],['thaa','attr']].fo
 // ---- Costume Library picker: categories (group / team / single / theater), newest or oldest first, previews ----------------
 {const f=V.songcz;V.songcz=function(){return f.apply(this,arguments).replace(/<select onchange="if\(this\.value\)plCzLib\(this\.value\);this\.value=''"><option value="">Start from a library design…<\/option>[\s\S]*?<\/select>/,`<button class="b s" onclick="czPickOpen('pl')">📚 Library design…</button>`)}}
 // the library part, folded by song (js/ui/cz-songs.js)
-function csPickFold(m,list,c,tr){const I=new Set(list.map(e=>e.id));return csFold('pick',{keep:d=>I.has(d.id),wear:!!csTarget('pick'),cls:'czpick',card:(d,e,i,g)=>`<div class="czpki">${csImg(d.p,62,m)}<b>${esc(d.name)}</b><small>${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small><div class="row"><button class="b s p" onclick="czPickUse('lib','${d.id}',0)">${c.ctx=='th'?CS_T('This member','ให้คนนี้'):CS_T('Load into editor','ใช้ชุดนี้')}</button><button class="b s" onclick="czPickUse('lib','${d.id}',1)">${CS_T('All members','ให้ทุกคน')}</button></div></div>`})}
+function csPickFold(m,list,c,tr){const I=new Set(list.map(e=>e.id));return csFold('pick',{keep:d=>I.has(d.id),wear:!!csTarget('pick'),cls:'czpick',card:(d,e,i,g)=>`<div class="czpki">${csImg(hkP(d.p,ui.czE&&ui.czE.p),62,m)}<b>${esc(d.name)}</b><small>${g.kind=='own'||g.kind=='ug'?'':csCap(e)}</small><div class="row"><button class="b s p" onclick="czPickUse('lib','${d.id}',0)">${c.ctx=='th'?CS_T('This member','ให้คนนี้'):CS_T('Load into editor','ใช้ชุดนี้')}</button><button class="b s" onclick="czPickUse('lib','${d.id}',1)">${CS_T('All members','ให้ทุกคน')}</button></div></div>`})}
 function czPkSet(k,v){if(!ui.czpk)return;ui.czpk[k]=v;ui.mod.h=czPickHtml();render()}
 czPickHtml=function(){const c=ui.czpk;if(!c)return'';const X=c.ctx=='th'?thCzCtx():null,m=X?get(X.c.mid):get(ui.scz&&ui.scz.mid);if(!m)return'';const{L,T}=czPickList(),tr=X&&X.tr;
  c.ty=c.ty||'all';c.grp=c.grp??'all';c.team=c.team||'all';c.so=c.so||'new';
@@ -44639,7 +44641,7 @@ K2_LOOKS.forEach(([n,,cd])=>{CZ_PRESETS.push([n,cd]);CZ_PRESET_STYLE[CZ_PRESETS.
 const K2_GRP=[['photo','From photos','ชุดจากรูป',i=>i>=K2_PRE0],['idol','Idol & classic','ไอดอลและคลาสสิก',i=>i<K2_PRE0&&!/^(Thai|China|Japan|Practice|Graduation|Honorary|Summer) |^Dress/.test(CZ_PRESETS[i][0])],['trad','Thai · China · Japan','ไทย · จีน · ญี่ปุ่น',i=>/^(Thai|China|Japan) /.test(CZ_PRESETS[i][0])],['more','Practice · Summer · Graduation','ซ้อม · ซัมเมอร์ · จบการศึกษา',i=>i<K2_PRE0&&/^(Practice|Graduation|Honorary|Summer) |^Dress/.test(CZ_PRESETS[i][0])]];
 const k2T=(en,th)=>typeof UIP!='undefined'&&UIP.lang=='th'?th:en;
 czPsOpen=function(i,g){const sel=CZPS&&CZPS[i];if(!sel)return;const m=czPsMem();if(!m)return;const a=ap(m);g=g||ui.k2grp||'photo';ui.k2grp=g;const G=K2_GRP.find(x=>x[0]==g)||K2_GRP[0];
- ui.mod={t:'html',h:`<h2 class="ht">${k2T('Start from a preset','เริ่มจากชุดสำเร็จรูป')}</h2><p class="st">${k2T('Every piece stays editable after you pick a preset.','เลือกแล้วยังแก้ไขได้ทุกชิ้น')}</p><div class="row k2grp" data-notr>${K2_GRP.map(x=>`<button class="b s ${x[0]==g?'on p':''}" onclick="czPsOpen(${i},'${x[0]}')">${k2T(x[1],x[2])} (${CZ_PRESETS.filter((_,k)=>x[3](k)).length})</button>`).join('')}</div><div class="czps">${CZ_PRESETS.map(([n,cd],k)=>{if(!G[3](k))return'';let svg='';try{svg=`<svg viewBox="8 -14 84 210">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd})}</svg>`}catch(e){console.error(e)}const nm=k>=K2_PRE0?k2T(n,K2_LOOKS[k-K2_PRE0][1]):n;return`<button class="czpsi" onclick="czPsPick(${i},${k})">${svg}<b ${k>=K2_PRE0?'data-notr':''}>${esc(nm)}</b></button>`}).join('')}</div>`};render()};
+ ui.mod={t:'html',h:`<h2 class="ht">${k2T('Start from a preset','เริ่มจากชุดสำเร็จรูป')}</h2><p class="st">${k2T('Every piece stays editable after you pick a preset.','เลือกแล้วยังแก้ไขได้ทุกชิ้น')}</p><div class="row k2grp" data-notr>${K2_GRP.map(x=>`<button class="b s ${x[0]==g?'on p':''}" onclick="czPsOpen(${i},'${x[0]}')">${k2T(x[1],x[2])} (${CZ_PRESETS.filter((_,k)=>x[3](k)).length})</button>`).join('')}</div><div class="czps">${CZ_PRESETS.map(([n,cd],k)=>{if(!G[3](k))return'';let svg='';try{svg=`<svg viewBox="8 -14 84 210">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:hkP(cd,ui.czE&&ui.czE.p)})}</svg>`}catch(e){console.error(e)}const nm=k>=K2_PRE0?k2T(n,K2_LOOKS[k-K2_PRE0][1]):n;return`<button class="czpsi" onclick="czPsPick(${i},${k})">${svg}<b ${k>=K2_PRE0?'data-notr':''}>${esc(nm)}</b></button>`}).join('')}</div>`};render()};
 
 // ---- Thai names ----------------------------------------------------------------------------------------------------------------------------
 try{K2_LOOKS.forEach(([n,th])=>I18N_TH[n]=th);Object.assign(I18N_TH,{
@@ -46973,9 +46975,9 @@ const tcoSrcs=(s,it)=>thAll(s).filter(x=>x.id!=it.id&&thCzAny(x));
 const tcoTitle=(s,x)=>`${thLbl(s,x)} ${(S.songs[x.song]||{}).title||''}`.trim();
 const tcoOrder=(s,it)=>thCzDone(s,it).map(d=>d[0]);
 // what every member of `it` would wear
-function tcoPlan(s,it,src,off){const first=thCzAny(src);return first?tcoOrder(s,it).map(id=>({id,p:tcoStrip(thCzOf(src,id)||first,off),own:!!thCzOf(src,id)})):[]}
+function tcoPlan(s,it,src,off){const first=thCzAny(src);return first?tcoOrder(s,it).map(id=>({id,p:hkP(tcoStrip(thCzOf(src,id)||first,off),thCzOf(it,id)),own:!!thCzOf(src,id)})):[]}
 function tcoAll(s,src){const M=new Map(),seen=new Set(),add=p=>{if(!p)return;const h=csH(p);if(seen.has(h))return;seen.add(h);tcoPieces(p).forEach(x=>{const e=M.get(x.path);if(!e)M.set(x.path,{...x,names:[x.name]});else if(!e.names.includes(x.name))e.names.push(x.name)})};
- const L=thMem(s,src).map(id=>thCzOf(src,id)).filter(Boolean);(L.length?L:[thCzAny(src)]).forEach(add);return[...M.values()]}
+ const L=thMem(s,src).map(id=>thCzOf(src,id)).filter(Boolean);(L.length?L:[thCzAny(src)]).forEach(add);return[...M.values()].filter(x=>!hkOn()||!hkIs(x.path))}
 function tcoOpen(id){const s=thEd(),it=thItem(id);if(!s||!it||!thGuardEdit(s))return;const L=tcoSrcs(s,it);if(!thMem(s,it).length)return toast('This song has no performers yet.','err');
  if(!L.length)return toast(TCO_T('Dress another song of this Stage first.','ต้องแต่งชุดให้เพลงอื่นในสเตจนี้ก่อน'),'err');
  const go=()=>{const A=thAll(s),i=A.findIndex(x=>x.id==it.id),prev=A.slice(0,i).reverse().find(x=>thCzAny(x)),v=it.czv,src=(v&&L.find(x=>x.id==v.src))||prev||L[0];ui.tco={id,src:src.id,off:v&&v.src==src.id?v.off.slice():[]};ui.mod={t:'html',h:tcoHtml()};render()};
@@ -46983,23 +46985,23 @@ function tcoOpen(id){const s=thEd(),it=thItem(id);if(!s||!it||!thGuardEdit(s))re
 function tcoCtx(){const c=ui.tco,s=thEd();if(!c||!s)return null;const it=thItem(c.id),src=thAll(s).find(x=>x.id==c.src);return it&&src?{c,s,it,src}:null}
 const tcoFig=(m,p)=>{const a=ap(m);let g='';try{g=fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(p?{cd:p}:{})})}catch(e){console.error(e)}return`<svg class="ccdcf" viewBox="10 -4 80 204" width="64" height="150">${g}</svg>`};
 function tcoGrid(X){return tcoPlan(X.s,X.it,X.src,X.c.off).map((x,i)=>{const m=get(x.id);return m?`<div class="ccm3 ccdcm">${tcoFig(m,x.p)}<b>${esc(m.name)}</b><small>#${i+1}${x.own?'':' · '+TCO_T('not in that song: first costume','ไม่ได้อยู่ในเพลงนั้น ใช้ชุดแรก')}</small></div>`:''}).join('')}
-const tcoGoTxt=c=>c.off.length?TCO_T(`Save as this song's costume (${c.off.length} off)`,`บันทึกเป็นชุดของเพลงนี้ (ถอด ${c.off.length} ชิ้น)`):TCO_T('Choose a piece to take off','เลือกชิ้นที่จะถอดก่อน');
-function tcoHtml(){const X=tcoCtx();if(!X)return'';const{c,s,it,src}=X,P=tcoAll(s,src),B=new Map(),has=thCzDone(s,it).filter(d=>d[1]).length;c.off=c.off.filter(o=>P.some(x=>x.path==o));P.forEach(x=>{if(!B.has(x.cn))B.set(x.cn,[]);B.get(x.cn).push(x)});
- return`<h2 class="ht">${TCO_T('Costume like another song, some pieces off','ชุดเหมือนเพลงอื่น แต่ถอดบางชิ้น')}</h2><p class="st">${TCO_T(`For ${esc(tcoTitle(s,it))}. It is saved as this song's own costume: later changes to either song never affect the other.`,`สำหรับ ${esc(tcoTitle(s,it))} เกมบันทึกเป็นชุดของเพลงนี้แยกต่างหาก แก้ชุดเพลงไหนทีหลังก็ไม่กระทบอีกเพลง`)}${has?' '+TCO_T(`The ${has} costume(s) this song has now are replaced.`,`ชุดเดิมของเพลงนี้ ${has} คนจะถูกแทนที่`):''}</p>
+const tcoGoTxt=c=>c.off.length?TCO_T(`Save as this song's costume (${c.off.length} off)`,`บันทึกเป็นชุดของเพลงนี้ (ถอด ${c.off.length} ชิ้น)`):hkOn()?TCO_T("Save as this song's costume",'บันทึกเป็นชุดของเพลงนี้'):TCO_T('Choose a piece to take off','เลือกชิ้นที่จะถอดก่อน');
+function tcoHtml(){const X=tcoCtx();if(!X)return'';HK_RE=()=>{ui.mod.h=tcoHtml();render()};const{c,s,it,src}=X,P=tcoAll(s,src),B=new Map(),has=thCzDone(s,it).filter(d=>d[1]).length;c.off=c.off.filter(o=>P.some(x=>x.path==o));P.forEach(x=>{if(!B.has(x.cn))B.set(x.cn,[]);B.get(x.cn).push(x)});
+ return`<h2 class="ht">${TCO_T('Costume like another song, some pieces off','ชุดเหมือนเพลงอื่น แต่ถอดบางชิ้น')}</h2>${hkBox()}<p class="st">${TCO_T(`For ${esc(tcoTitle(s,it))}. It is saved as this song's own costume: later changes to either song never affect the other.`,`สำหรับ ${esc(tcoTitle(s,it))} เกมบันทึกเป็นชุดของเพลงนี้แยกต่างหาก แก้ชุดเพลงไหนทีหลังก็ไม่กระทบอีกเพลง`)}${has?' '+TCO_T(`The ${has} costume(s) this song has now are replaced.`,`ชุดเดิมของเพลงนี้ ${has} คนจะถูกแทนที่`):''}</p>
  <div class="row"><label class="st">${TCO_T('Same as','เหมือนเพลง')} <select onchange="tcoSrc(this.value)">${tcoSrcs(s,it).map(x=>`<option value="${x.id}" ${x.id==src.id?'selected':''}>${esc(tcoTitle(s,x))}</option>`).join('')}</select></label></div>
  <div class="tcop"><b>${TCO_T('Take off','ถอดออก')}</b>${[...B].map(([n,L])=>`<div class="row"><small class="st">${esc(n)}</small>${L.map(x=>`<button type="button" class="b s ${c.off.includes(x.path)?'p':''}" aria-pressed="${c.off.includes(x.path)}" onclick="tcoTog(this,'${x.path}')">${x.names.map(esc).join(' / ')}</button>`).join('')}</div>`).join('')||`<p class="st">${TCO_T('This costume only has main clothes; there is nothing to take off.','ชุดนี้มีแต่เสื้อผ้าหลัก ไม่มีชิ้นที่ถอดได้')}</p>`}</div>
- <div class="ccmg3 ccdcg" id="tcog">${tcoGrid(X)}</div><div class="row"><button class="b p" id="tcogo" ${c.off.length?'':'disabled'} onclick="tcoGo()">${tcoGoTxt(c)}</button><button class="b" onclick="ui.mod=null;ui.tco=null;render()">${TCO_T('Cancel','ยกเลิก')}</button></div>`}
+ <div class="ccmg3 ccdcg" id="tcog">${tcoGrid(X)}</div><div class="row"><button class="b p" id="tcogo" ${c.off.length||hkOn()?'':'disabled'} onclick="tcoGo()">${tcoGoTxt(c)}</button><button class="b" onclick="ui.mod=null;ui.tco=null;render()">${TCO_T('Cancel','ยกเลิก')}</button></div>`}
 function tcoSrc(id){if(!ui.tco)return;ui.tco.src=id;ui.tco.off=[];ui.mod.h=tcoHtml();render()}
 function tcoTog(b,path){const X=tcoCtx();if(!X)return;const o=X.c.off,i=o.indexOf(path);if(i>=0)o.splice(i,1);else o.push(path);b.classList.toggle('p',i<0);b.setAttribute('aria-pressed',i<0);ui.mod.h=tcoHtml();
- const g=document.getElementById('tcog'),go=document.getElementById('tcogo');if(!g||!go)return render();g.innerHTML=tcoGrid(X);go.disabled=!o.length;go.textContent=tcoGoTxt(X.c)}
-function tcoGo(){const X=tcoCtx();if(!X||!X.c.off.length||!thGuardEdit(X.s))return;const{c,s,it,src}=X,L=tcoPlan(s,it,src,c.off);if(!L.length)return;L.forEach(x=>thSetOwn(it,x.id,x.p));
- it.czv={src:src.id,off:c.off.slice(),h:[...new Set(L.map(x=>csH(thCzOf(it,x.id))))]};ui.mod=null;ui.tco=null;if(view=='thcz')thCzLoad();
- toast(TCO_T(`${thLbl(s,it)} has its own costume: ${thLbl(s,src)} with ${c.off.length} piece(s) off (${L.length} members).`,`บันทึกชุดของ ${thLbl(s,it)} แล้ว: เหมือน ${thLbl(s,src)} ถอดออก ${c.off.length} ชิ้น (${L.length} คน)`));render()}
+ const g=document.getElementById('tcog'),go=document.getElementById('tcogo');if(!g||!go)return render();g.innerHTML=tcoGrid(X);go.disabled=!o.length&&!hkOn();go.textContent=tcoGoTxt(X.c)}
+function tcoGo(){const X=tcoCtx();if(!X||!(X.c.off.length||hkOn())||!thGuardEdit(X.s))return;const{c,s,it,src}=X,L=tcoPlan(s,it,src,c.off);if(!L.length)return;L.forEach(x=>thSetOwn(it,x.id,x.p));
+ it.czv={src:src.id,off:c.off.slice(),...(hkOn()?{hk:1}:{}),h:[...new Set(L.map(x=>csH(thCzOf(it,x.id))))]};ui.mod=null;ui.tco=null;if(view=='thcz')thCzLoad();
+ toast(TCO_T(`${thLbl(s,it)} has its own costume: ${thLbl(s,src)} with ${c.off.length} piece(s) off (${L.length} members).`,`บันทึกชุดของ ${thLbl(s,it)} แล้ว: เหมือน ${thLbl(s,src)}${c.off.length?` ถอดออก ${c.off.length} ชิ้น`:''}${hkOn()?' ใช้เครื่องหัวเดิม':''} (${L.length} คน)`));render()}
 // "M01 without …" — shown while somebody still wears a costume made that way
 function tcoTag(s,it){const v=it.czv,src=v&&thAll(s).find(x=>x.id==v.src);if(!src||!thMem(s,it).some(id=>{const p=thCzOf(it,id);return p&&v.h.includes(csH(p))}))return'';
  const nm=v.off.map(o=>{const[k,t]=o.split('.'),C=CZ_CATS.find(x=>x.k==k);if(!C)return o;const n=t?(C.items.find(i=>i[0]==t)||[0,t])[1]:C.n;return TCO_T(n,typeof tr=='function'?tr(n):n)});
- return`<span class="tag">${TCO_T(`${thLbl(s,src)} without: `,`เหมือน ${thLbl(s,src)} ถอด: `)}${nm.map(esc).join(', ')}</span>`}
-const tcoBtn=id=>`<button class="b s" onclick="tcoOpen('${id}')">${TCO_T('Same as a song, take pieces off…','เหมือนเพลงอื่น แต่ถอดบางชิ้น…')}</button>`;
+ return`<span class="tag">${v.off.length?TCO_T(`${thLbl(s,src)} without: `,`เหมือน ${thLbl(s,src)} ถอด: `)+nm.map(esc).join(', '):TCO_T(`Same as ${thLbl(s,src)}`,`เหมือน ${thLbl(s,src)}`)}${v.hk?' · '+TCO_T('own headgear','เครื่องหัวเดิม'):''}</span>`}
+const tcoBtn=id=>`<button class="b s" onclick="tcoOpen('${id}')">${TCO_T('Same as a song: pieces off / own headgear…','เหมือนเพลงอื่น แต่ถอดบางชิ้น / ไม่เปลี่ยนเครื่องหัว…')}</button>`;
 {const f=thCzTab;thCzTab=function(s,tr0){let h=f.apply(this,arguments);try{if(s.status=='retired'||s.status=='archived')return h;thAll(s).forEach(it=>{if(!tcoSrcs(s,it).length||!thMem(s,it).length)return;h=h.replace(`<select onchange="if(this.value)thCzFromQ('${it.id}'`,m=>tcoBtn(it.id)+tcoTag(s,it)+m)})}catch(e){console.error(e)}return h}}
 {const f=V.thcz;V.thcz=function(){let h=f.apply(this,arguments);try{const X=thCzCtx();if(X&&h.includes('<select onchange="if(this.value)thCzFrom('))h=h.replace('<select onchange="if(this.value)thCzFrom(',m=>tcoBtn(X.it.id)+tcoTag(X.s,X.it)+m)}catch(e){console.error(e)}return h}}
 
@@ -54945,6 +54947,60 @@ function tnvSpNew(){const L=[['comb','Combined Team','รวมทีม','Membe
 function tnvStage(sid){const s=thStage(sid);if(!s)return;ui.mod=null;ui.thk=s.k;ui.ths=sid;ui.thtr=null;ui.thCat=spxCatOf(s.k);goView(s.status=='draft'?'thset':'thstage')}
 function tnvList(c){const L=tnvStages().filter(c=='wait'?tnvOpen:s=>s.revOf),st=s=>{const T=thOf(s.k);if(s.status=='upcoming')return TN_T('Debuts ','เปิดตัว ')+(T.trans?jd(T.trans.dday):'');if(s.status=='draft'){const e=thErr(s);return e.length?TN_T('To finish: ','ยังต้องทำ: ')+tnvTr(e[0])+(e.length>1?` (+${e.length-1})`:''):TN_T('Ready: set the debut date','พร้อมแล้ว รอกำหนดวันเปิดตัว')}return s.status=='active'?TN_T('Running now','กำลังแสดง'):TN_T('Ended','จบแล้ว')};
  tnvWin(c=='wait'?TN_T('Stages waiting to debut','สเตจรอเปิดตัว'):TN_T('Revival Stages','รีไววัลสเตจ'),`<p class="st">${c=='wait'?TN_T('Every Stage of this group that has not started yet. Tap one to continue.','สเตจทั้งหมดของวงนี้ที่ยังไม่เริ่มแสดง แตะเพื่อทำต่อ'):TN_T('A new production of an earlier Stage. To make one, open the Stages page of a theater.','การนำสเตจเก่ากลับมาทำใหม่ สร้างได้ที่หน้า “สเตจ” ของแต่ละเธียเตอร์')}</p><div class="thnl">${L.map(s=>`<button class="thnr" style="--tc:${(thK(s.k)||{}).color||'#cdbdf5'}" onclick="tnvStage('${s.id}')"><b>${tnvNo(s)}${esc(s.name)}</b><small>${esc(thLabel(s.k))}</small><small>${esc(st(s))}</small></button>`).join('')||`<p class="st">${c=='wait'?TN_T('Nothing is waiting.','ไม่มีสเตจที่รอเปิดตัว'):TN_T('No Revival Stage yet.','ยังไม่มีรีไววัลสเตจ')}</p>`}</div>`)}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — "Keep the headgear" when a member puts on a chosen costume
+// -------------------------------------------------------------------------------------
+//  With the box ticked (ui.hk, until the game is closed) every costume taken from a song, the library, a preset or
+//  another member changes the clothes only: hats, ribbons, crowns, clips and hair flowers stay the ones this member
+//  wears now, with their size, place and layer. Somebody without a costume yet gets the chosen costume as it is.
+//  The saved design, the preset and the other song are never changed: only the member's own copy is mixed.
+// =====================================================================================
+const HK_T=(en,th)=>typeof UIP!='undefined'&&UIP.lang=='th'?th:en,hkOn=()=>!!ui.hk;
+const hkSet=(()=>{let R=null;return()=>{if(!R){R={c:new Set(),p:new Set(['sbeach.hairscarf'])};CZT.filter(u=>u[2]=='head').forEach(u=>{u[3].forEach(k=>R.c.add(k));u[4].forEach(k=>R.p.add(k))});R.p.delete('stro.corsage')}return R}})();
+// pieces saved under an older category name count by the category they belong to now
+const hkIs=path=>{const H=hkSet(),[c0,k]=String(path).split('.'),D=c0!='a'&&k&&CZX[k],c=D&&D.cat||c0;return k!='corsage'&&(H.p.has(c+'.'+k)||H.c.has(c))};
+function hkPaths(p){const L=[];if(p&&typeof p=='object')Object.keys(p).forEach(c=>{if(c=='XL'||c=='LY'||!p[c]||typeof p[c]!='object'||'t'in p[c])return;Object.keys(p[c]).forEach(k=>{if(p[c][k]&&hkIs(c+'.'+k))L.push(c+'.'+k)})});return L}
+// clothes of `n` with the headgear of `o` (o empty: the whole costume n)
+function hkMix(n,o){if(!n||!o)return n&&czClone(n);const q=czClone(n),w=czClone(o),xl=P=>P&&hkIs(P.c+'.'+P.t),arr=x=>Array.isArray(x)?x:[];
+ hkPaths(q).forEach(x=>{const[c,k]=x.split('.');delete q[c][k]});hkPaths(w).forEach(x=>{const[c,k]=x.split('.');(q[c]=q[c]||{})[k]=w[c][k]});
+ const X=q.XL&&typeof q.XL=='object'?q.XL:{},Y=w.XL&&typeof w.XL=='object'?w.XL:{},gone=new Set(),nm={};Object.keys(X).forEach(k=>{if(xl(X[k])){delete X[k];gone.add('XL.'+k)}});
+ Object.keys(Y).forEach(k=>{if(!xl(Y[k]))return;let i=1;while(X['x'+i])i++;X['x'+i]=Y[k];nm['XL.'+k]='XL.x'+i});if(Object.keys(X).length)q.XL=X;else delete q.XL;
+ if(arr(q.LY).length||arr(w.LY).length){const a=arr(q.LY).filter(x=>x.startsWith('XL.')?!gone.has(x):!hkIs(x)),b=arr(w.LY).filter(x=>nm[x]||(!x.startsWith('XL.')&&hkIs(x))).map(x=>nm[x]||x);if(a.length||b.length)q.LY=[...a,...b];else delete q.LY}return q}
+const hkP=(n,o)=>hkOn()?hkMix(n,o):n;
+// ---- the box ---------------------------------------------------------------------------------------------------------------
+let HK_RE=null;
+const hkBox=()=>`<label class="hkb" data-notr><input type="checkbox" ${hkOn()?'checked':''} onchange="hkTog(this.checked)"><span><b>${HK_T('Keep the headgear','ไม่เปลี่ยนเครื่องหัว')}</b><small>${HK_T('Only the clothes change; each member keeps the headgear she wears now','เปลี่ยนเฉพาะชุด แต่ละคนใส่เครื่องหัวเดิมของตัวเอง')}</small></span></label>`;
+function hkTog(v){ui.hk=v?1:0;try{if(ui.mod&&ui.mod.t=='html'&&HK_RE&&/class="hkb"/.test(ui.mod.h||''))return HK_RE()}catch(e){console.error(e)}render()}
+const hkIn=h=>h&&h.includes('</h2>')?h.replace('</h2>','</h2>'+hkBox()):h;
+{const f=czPsOpen;czPsOpen=function(i,g){cz3Quiet(()=>f.apply(this,arguments));if(ui.mod&&/czPsPick\(/.test(ui.mod.h||'')){ui.mod.h=hkIn(ui.mod.h);HK_RE=()=>czPsOpen(i,g)}render()}}
+['czPickHtml','ccDrLibHtml','ccDzHtml','ccCzPickHtml','thCzCopyHtml','plCzCopyHtml'].forEach(n=>{const f=window[n];if(typeof f!='function')return;window[n]=function(){const h=f.apply(this,arguments);if(h)HK_RE=()=>{ui.mod.h=window[n]();render()};return hkIn(h)}});
+// next to the preset button of every costume editor (and above the songs of the Stage costume tab)
+{const f=render;render=function(){const r=f.apply(this,arguments);try{if(!document.querySelector('.hkb.pg')){const a=[...document.querySelectorAll('.czpsb,select[onchange*="pdcFrom("],select[onchange*="gczFrom("],select[onchange*="pczFrom("]')].find(x=>!x.closest('.mod'));if(a){const d=document.createElement('div');d.innerHTML=hkBox();const l=d.firstChild;l.classList.add('pg');a.after(l)}}}catch(e){}return r}}
+{const f=thCzTab;thCzTab=function(s){const h=f.apply(this,arguments);return h.includes('thCzFromQ(')?hkBox().replace('"hkb"','"hkb pg"')+h:h}}
+// ---- one member in the editor: the headgear on screen stays -------------------------------------------------------------------
+function hkEdit(fn){const E=ui.czE,o=E&&E.p?czClone(E.p):null,m0=ui.mod,r=cz3Quiet(fn);if(o&&ui.czE===E&&E.p&&csHr(E.p)!=csHr(o))E.p=hkMix(E.p,o);const M=ui.mod;if(M&&M!==m0&&M.t=='cf'&&M.fn){const g=M.fn;M.fn=()=>hkEdit(g)}render();return r}
+['czPsPick','plCzLib','ccDrLib','pdcFrom','gczFrom','pczFrom','thCzLib'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(a,b){if(!hkOn()||(n=='pdcFrom'&&a=='new')||(n=='pczFrom'&&a=='new')||(n=='thCzLib'&&b))return f.apply(this,arguments);return hkEdit(()=>f.apply(this,arguments))}});
+// ---- several members: each keeps her own ---------------------------------------------------------------------------------------
+let HK_ALL=0;
+// thSetOwn (theater2.js) reads HK_ALL
+function hkMany(fn){const m0=ui.mod,H=ui.scz&&view=='songcz'?plCzHost(ui.scz.song):null,Z=H&&H.o?czSongZ(H.o).mem:null,B={},E=ui.czE;if(Z)H.mem.forEach(m=>{const w=Z[m.id];const p=w&&w.own&&w.ok?w.own.p:czFor(H.o,m.id);if(p)B[m.id]=[p,czClone(p)]});
+ let r;HK_ALL++;try{r=cz3Quiet(fn)}finally{HK_ALL--}
+ if(Z){let n=0;for(const id in B){const w=Z[id];if(w&&w.own&&w.own.p&&w.own.p!==B[id][0]){w.own.p=hkMix(w.own.p,B[id][1]);n++}}if(n){if(!H.single)czSync(H.o);if(ui.czE!==E)plCzLoad();CS_SYT=0}}
+ const M=ui.mod;if(M&&M!==m0&&M.t=='cf'&&M.fn){const g=M.fn;M.fn=()=>hkMany(g)}render();return r}
+['thCzFrom','thCzFromQ','thCpGo','plCzCpGo'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){return hkOn()?hkMany(()=>f.apply(this,arguments)):f.apply(this,arguments)}});
+{const f=thCzLib;thCzLib=function(d,all){return hkOn()&&all?hkMany(()=>f.apply(this,arguments)):f.apply(this,arguments)}}
+{const f=czPickUse;czPickUse=function(k,id,all){if(!hkOn())return f.apply(this,arguments);const X=ui.czpk&&ui.czpk.ctx=='th'?thCzCtx():null;return(all||(X&&X.tr)?hkMany:hkEdit)(()=>f.apply(this,arguments))}}
+// "wear this song's costumes": seen in the preview, so it is mixed there
+const HK_CUR={song:(a,id)=>{const o=S.songs[a],w=((o.cdz||{}).mem||{})[id];return w&&w.own&&w.ok?w.own.p:czFor(o,id)},th:(a,id)=>{const X=thCzCtx();return X&&thCzOf(X.it,id)},cc:(a,id)=>{const C=ccCur(),r=C&&ccItem(C,a);return r&&ccCzFor(C,r.s,r.s.items.indexOf(r.it),id)}};let HK_TG=null;
+Object.keys(HK_CUR).forEach(k=>{const f=csTg[k];csTg[k]=function(a){const T=f.apply(this,arguments);if(T)HK_TG=id=>HK_CUR[k](a,id);return T}});
+{const f=csPlan;csPlan=function(){const L=f.apply(this,arguments);return hkOn()&&HK_TG?L.map(x=>({...x,p:hkMix(x.p,HK_TG(x.id))})):L}}
+{const f=csWear;csWear=function(sc,key,arg){const m0=ui.mod;cz3Quiet(()=>f.apply(this,arguments));if(ui.mod&&ui.mod!==m0&&/csWearGo\(/.test(ui.mod.h||'')){ui.mod.h=hkIn(ui.mod.h);HK_RE=()=>csWear(sc,key,arg)}render()}}
+// concerts
+{const f=ccCzMemSet;ccCzMemSet=function(i){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid);if(!hkOn()||!(i>=0)||!r)return f.apply(this,arguments);const o=ccCzFor(C,r.s,r.s.items.indexOf(r.it),P.mid),b=o&&czClone(o),e=(P.list||[])[i],mid=P.mid;const v=cz3Quiet(()=>f.apply(this,arguments)),z=r.it.cz;if(e&&!ui.mod&&z&&z.memP&&z.memP[mid]){z.memP[mid]=hkMix(e.p,b);if(view=='cccz')ccDrLoad()}render();return v}}
+{const f=ccDzPick;ccDzPick=function(did){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid),d=czD(did);if(!hkOn()||!r||!d)return f.apply(this,arguments);const p=CC_SETOK;CC_SETOK=1;try{if(!ccEdit(C))return;const X={C,s:r.s,it:r.it,idx:r.s.items.indexOf(r.it),M:ccPerf(r.it)},L=X.M.map(id=>[id,hkMix(d.p,ccCzFor(C,X.s,X.idx,id))]);if(!L.length)return f.apply(this,arguments);L.forEach(([id,q])=>ccDrSet(X,id,q))}finally{CC_SETOK=p}ui.mod=null;toast(HK_T(`“${d.name}” for every member, with their own headgear.`,`ทุกคนใส่ “${d.name}” โดยใช้เครื่องหัวเดิม`));render()}}
 
 </script>
 <script>
