@@ -61,7 +61,7 @@ function mcolSlFrom0(s){const un=[],uk=[],uix=it=>{const u=thPt(it)=='unit'?thUn
  const one=it=>{if(!it)return null;if(it.k=='ov')return{k:'ov',name:mcolTxt(it.name)||'Overture'};if(it.k=='mc')return{k:'mc',name:mcolTxt(it.name)||'MC',desc:mcolTxt(it.desc,120)};if(it.k!='song'||it.xs)return null;
   const o=S.songs[it.song];if(!o)return null;let cz=[];try{const M=thMem(s,it),ord=thForm(s,it,M).o;cz=ord.map(mid=>dix(thCzOf(it,mid))).filter(i=>i>=0);if(!cz.length){const p=thCzAny(it);if(p)cz=[dix(p)]}}catch(e){}
   return{k:'song',t:mcolTxt(o.title,100),g:mcolTxt(o.genre,30),c:mcolTxt(o.concept,30),l:mcolTxt(o.lyT,40),...(thPt(it)=='unit'?{u:uix(it)}:{}),cz}};
- return{id:mcolId(),name:mcolTxt(s.name)||'Stage',from:mcolTxt(`${mcolFrom()}${s.no?' · '+thLabel(s.k)+' '+ordN(s.no)+' Stage':''}`,80),at:Date.now(),items:(s.items||[]).map(one).filter(Boolean),enc:{on:!!(s.enc&&s.enc.on),items:((s.enc&&s.enc.items)||[]).map(one).filter(Boolean)},un,ds}}
+ return{id:mcolId(),name:mcolTxt(s.name,100)||'Stage',from:mcolTxt(`${mcolFrom()}${s.no?' · '+thLabel(s.k)+' '+ordN(s.no)+' Stage':''}`,80),at:Date.now(),items:(s.items||[]).map(one).filter(Boolean),enc:{on:!!(s.enc&&s.enc.on),items:((s.enc&&s.enc.items)||[]).map(one).filter(Boolean)},un,ds}}
 const mcolSlH=E=>mcolH({n:E.name,i:E.items,e:E.enc,d:E.ds,...(E.un&&E.un.length?{u:E.un}:{})});
 const mcolSlOld=E=>![...E.items,...E.enc.items].some(x=>x.k=='song'&&x.l); // saved before lyrics and Units were kept
 const mcolSlTs=E=>[...E.items,...E.enc.items].filter(x=>x.k=='song').map(x=>x.t).join('|');
@@ -74,7 +74,7 @@ function mcolSlSaveCur(){const s=thEd();if(!s)return toast(MYC_T('Open a Stage f
 function mcolSlUse(id){const E=MCOL.d&&MCOL.d.sl.find(x=>x.id==id);if(!E)return;const key=thCur();if(!key)return toast(MYC_T('Create a team or recruit Trainees first.','สร้างทีมหรือรับเทรนนีก่อน'),'err');
  if(typeof tapIsSp=='function'&&tapIsSp(key))return toast(MYC_T('Open a Team or Trainee theater first (Special Stages are set up from their own page).','เลือกโรงละครของทีมหรือเทรนนีก่อน (สเปเชียลสเตจตั้งค่าในหน้าของมันเอง)'),'err');
  const canNew=!thTr(key),H=thS(),sid='stg'+(++H.seq),P=thPool(key);
- const s=H.st[sid]={id:sid,k:key,tpl:sid,src:null,name:mcolTxt(E.name)||'Imported Stage',status:'draft',created:S.day,units:(E.un||[]).map(u=>({id:'u'+(++H.seq),name:u.n,desc:u.d||'',ids:[]})),uv:2,enc:{on:!!E.enc.on,items:[]},cmode:'setlist',center:(P.slice().sort((a,b)=>b.pop-a.pop)[0]||{}).id||null,fmode:'global',gform:{o:[],fr:0},items:[],no:null,imp:{from:E.from||'',day:S.day}};
+ const s=H.st[sid]={id:sid,k:key,tpl:sid,src:null,name:mcolTxt(E.name,100)||'Imported Stage',status:'draft',created:S.day,units:(E.un||[]).map(u=>({id:'u'+(++H.seq),name:u.n,desc:u.d||'',ids:[]})),uv:2,enc:{on:!!E.enc.on,items:[]},cmode:'setlist',center:(P.slice().sort((a,b)=>b.pop-a.pop)[0]||{}).id||null,fmode:'global',gform:{o:[],fr:0},items:[],no:null,imp:{from:E.from||'',day:S.day}};
  const all=Object.values(S.songs||{}),miss=[];let made=0,cnt=0;
  // the same song only when genre, concept and lyrics agree too; a different song with this title stays untouched
  let kept=0;const ly=x=>LY_THEMES.find(l=>mcolTxt(l,40)==x.l),G=x=>GENRES.find(g=>mcolTxt(g,30)==x.g),C=x=>CONCEPTS.find(c=>mcolTxt(c,30)==x.c);
@@ -118,7 +118,7 @@ function mcolCleanSl(x){if(!x||typeof x!='object')return null;const ds=(Array.is
  const un=(Array.isArray(x.un)?x.un:[]).slice(0,30).map((u,i)=>({n:mcolTxt(u&&u.n,30)||'Unit '+(i+1),d:mcolTxt(u&&u.d,120),c:Math.max(0,Math.min(64,(u&&u.c)|0))}));
  const it=L=>(Array.isArray(L)?L:[]).slice(0,60).map(i=>{if(!i)return null;if(i.k=='ov')return{k:'ov',name:mcolTxt(i.name)||'Overture'};if(i.k=='mc')return{k:'mc',name:mcolTxt(i.name)||'MC',desc:mcolTxt(i.desc,120)};
   if(i.k=='song'&&mcolTxt(i.t,100))return{k:'song',t:mcolTxt(i.t,100),g:mcolTxt(i.g,30),c:mcolTxt(i.c,30),l:mcolTxt(i.l,40),...(Number.isInteger(i.u)&&un[i.u]?{u:i.u}:{}),cz:(Array.isArray(i.cz)?i.cz:[]).slice(0,64).map(n=>n|0).filter(n=>n>=0&&n<ds.length)};return null}).filter(Boolean);
- const E={id:mcolId(),name:mcolTxt(x.name)||'Stage',from:mcolTxt(x.from,80),at:Date.now(),items:it(x.items),enc:{on:!!(x.enc&&x.enc.on),items:it(x.enc&&x.enc.items)},un,ds};return mcolSlN(E)?E:null}
+ const E={id:mcolId(),name:mcolTxt(x.name,100)||'Stage',from:mcolTxt(x.from,80),at:Date.now(),items:it(x.items),enc:{on:!!(x.enc&&x.enc.on),items:it(x.enc&&x.enc.items)},un,ds};return mcolSlN(E)?E:null}
 async function mcolImportText(txt){await mcolLoad();let d;try{d=await mcolDecode(txt)}catch(e){return toast(MYC_T('This is not an IDOLVERSE48 collection file or code.','ไม่ใช่ไฟล์หรือโค้ดคลังของ IDOLVERSE48'),'err')}
  if(!d||typeof d!='object'||!d.iv48col)return toast(MYC_T('This is not an IDOLVERSE48 collection file or code. (Game save files are loaded in Management › Save & Load.)','ไม่ใช่ไฟล์คลังของ IDOLVERSE48 (ไฟล์เซฟเกมให้โหลดที่ เมนูจัดการ › Save & Load)'),'err');
  let nc=0,ns=0,dup=0;(Array.isArray(d.cz)?d.cz:[]).slice(0,MCOL_MAX.cz).forEach(c=>{const z=mcolCleanCz(c);if(!z)return;const r=mcolCzAdd(z.name,z.p,z.style,MYC_T('Imported','นำเข้า'));if(r>0)nc++;else if(r==0)dup++});

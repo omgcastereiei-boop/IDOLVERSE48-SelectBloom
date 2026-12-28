@@ -44,6 +44,8 @@ function srCvRand(){const p=srGet(ui.rcp),fp=p&&rcS().fps[p.sid];if(!p||!fp)retu
 // ---- Theater DVD jacket (portrait, DVD size) ----------------------------------------------------------------------------------
 const RC_DW=540,RC_DH=766;
 function dvdCvDef(p,fp){const songs=(fp.items||[]).filter(z=>z.k=='song'&&(z.mem||[]).length);return Object.assign({song:songs[0]?songs[0].i:null,group:(grp(fp.gid)||{}).name||'',team:fp.team,stage:`${fp.stNo?ordN(fp.stNo)+' Stage ':''}“${fp.stName}”`,sub:`First Performance · ${jd(fp.day)}`,hue:rcHue(fp.sid),lay:0},p.dcv||{})}
+// Stage names can have 100 letters: long ones take two lines and smaller type
+function dvdStage(T,y,t){const fit=(n,mx)=>Math.max(10,Math.min(mx,Math.floor(900/n)));if(t.length<=34)return T(270,y,Math.min(t.length>26?26:32,fit(t.length,32)),800,t);let i=t.lastIndexOf(' ',Math.ceil(t.length/2)+4);if(i<t.length*.25)i=Math.ceil(t.length/2);const a=t.slice(0,i).trim(),b=t.slice(i).trim(),z=fit(Math.max(a.length,b.length),22);return T(270,y-12,z,800,a)+T(270,y+13,z,800,b)}
 function dvdCvSvg(p,fp){const c=dvdCvDef(p,fp),h=c.hue,z=(fp.items||[]).find(q=>q.k=='song'&&q.i==c.song)||(fp.items||[]).find(q=>q.k=='song'&&(q.mem||[]).length);
  let pic='';try{gsWith(fp.gid,()=>{pic=rcSongPic(fp,z)||''})}catch(e){}
  const top=c.lay==1?520:150,ph=360;pic=pic?pic.replace(/^<svg/,`<svg x="0" y="${c.lay==1?120:top}" width="${RC_DW}" height="${ph}" preserveAspectRatio="xMidYMid slice"`):'';
@@ -53,15 +55,15 @@ function dvdCvSvg(p,fp){const c=dvdCvDef(p,fp),h=c.hue,z=(fp.items||[]).find(q=>
  <rect width="${RC_DW}" height="${RC_DH}" fill="url(#dg)"/>${[...Array(7)].map((_,i)=>`<path d="M${40+i*76} 0L${10+i*76} ${RC_DH}H${70+i*76}Z" fill="#fff" opacity=".035"/>`).join('')}
  ${pic}<rect x="0" y="${c.lay==1?120:top}" width="${RC_DW}" height="${ph}" fill="none" stroke="url(#dl)" stroke-width="4"/>
  ${T(270,ty[0],34,800,c.group,'letter-spacing="2"')}${T(270,ty[1],20,700,c.team,'opacity=".9"')}
- ${T(270,ty[2],c.stage.length>26?26:32,800,c.stage)}${T(270,ty[3],17,600,c.sub,'opacity=".85"')}
+ ${dvdStage(T,ty[2],String(c.stage||''))}${T(270,ty[3],17,600,c.sub,'opacity=".85"')}
  <rect x="0" y="${RC_DH-92}" width="${RC_DW}" height="92" fill="#000" opacity=".35"/><circle cx="64" cy="${RC_DH-46}" r="30" fill="none" stroke="url(#dl)" stroke-width="6"/><circle cx="64" cy="${RC_DH-46}" r="8" fill="url(#dl)"/>
  ${T(290,RC_DH-52,24,800,'THEATER DVD','letter-spacing="6"')}${T(290,RC_DH-24,13,600,'Full first performance · IDOLVERSE48','opacity=".7"')}</svg>`}
 function rcDvdCover(p,fp,cls){return rcImg(`dvcv:${p.id}:${p.dcvv||0}`,rcInl(()=>dvdCvSvg(p,fp)),cls||'rcimg rcdvdimg')}
 function dvdCvSet(k,v){const p=dvdGet(ui.rcd),fp=p&&rcS().fps[p.sid];if(!p||!fp)return;const c=p.dcv=dvdCvDef(p,fp);if(k=='rand'){const L=(fp.items||[]).filter(z=>z.k=='song'&&(z.mem||[]).length);if(L.length)c.song=L[Math.floor(Math.random()*L.length)].i;c.hue=Math.floor(Math.random()*360);c.lay=Math.random()<.5?0:1}
- else if(k=='reset'){p.dcv=null}else if(k=='song'||k=='hue'||k=='lay')c[k]=+v;else c[k]=String(v||'').replace(/[<>]/g,'').slice(0,60);p.dcvv=(p.dcvv||0)+1;render()}
+ else if(k=='reset'){p.dcv=null}else if(k=='song'||k=='hue'||k=='lay')c[k]=+v;else c[k]=String(v||'').replace(/[<>]/g,'').slice(0,k=='stage'?120:60);p.dcvv=(p.dcvv||0)+1;render()}
 function dvdCvHtml(p,fp){const c=dvdCvDef(p,fp),songs=(fp.items||[]).filter(z=>z.k=='song'&&(z.mem||[]).length);
  return`<div class="c rcdvdc"><h3>📀 DVD cover</h3><div class="rcdvdw"><div class="rcdvdp">${rcInl(()=>dvdCvSvg(p,fp))}</div><div class="rcdvdf">
- <label class="st">Group <input value="${esc(c.group)}" maxlength="60" onchange="dvdCvSet('group',this.value)"></label><label class="st">Team <input value="${esc(c.team)}" maxlength="60" onchange="dvdCvSet('team',this.value)"></label><label class="st">Stage <input value="${esc(c.stage)}" maxlength="60" onchange="dvdCvSet('stage',this.value)"></label><label class="st">Subtitle <input value="${esc(c.sub)}" maxlength="60" onchange="dvdCvSet('sub',this.value)"></label>
+ <label class="st">Group <input value="${esc(c.group)}" maxlength="60" onchange="dvdCvSet('group',this.value)"></label><label class="st">Team <input value="${esc(c.team)}" maxlength="60" onchange="dvdCvSet('team',this.value)"></label><label class="st">Stage <input value="${esc(c.stage)}" maxlength="120" onchange="dvdCvSet('stage',this.value)"></label><label class="st">Subtitle <input value="${esc(c.sub)}" maxlength="60" onchange="dvdCvSet('sub',this.value)"></label>
  <label class="st">Stage photo <select onchange="dvdCvSet('song',this.value)">${songs.map(z=>`<option value="${z.i}" ${z.i==c.song?'selected':''}>${z.enc?'EN':'M'} · ${esc(z.title)}</option>`).join('')}</select></label><label class="st">Layout <select onchange="dvdCvSet('lay',this.value)"><option value="0" ${c.lay!=1?'selected':''}>Photo in the middle</option><option value="1" ${c.lay==1?'selected':''}>Photo on top</option></select></label><label class="st">Colour <input type="range" min="0" max="359" value="${c.hue}" onchange="dvdCvSet('hue',this.value)"></label>
  <div class="row"><button class="b s" onclick="dvdCvSet('rand')">🎲 Random</button><button class="b s" onclick="dvdCvSet('reset')">↺ Default</button></div><p class="st">The photo shows the first performance in its Stage costumes. Size: DVD case (portrait).</p></div></div></div>`}
 
