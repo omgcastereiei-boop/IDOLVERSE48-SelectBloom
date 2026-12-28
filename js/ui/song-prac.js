@@ -111,7 +111,7 @@ function spSeed(){const P=spS();if(P.seeded)return;P.seeded=1;try{thS().pf.slice
 {const f=trnRun;trnRun=function(s){SKH_SRC=s&&s.t=='group'?spT('Group practice','ซ้อมรวม'):spT('Self-practice','ซ้อมเอง');try{return f.apply(this,arguments)}finally{SKH_SRC=null;try{if(s&&s.k=='dance')(s.ids||[]).forEach(id=>spS().ld[id]=S.day)}catch(e){}}}}
 const SKH_WHY={theater:['Theater performance','การแสดงเธียเตอร์'],concert:['Concert','คอนเสิร์ต'],'mini concert':['Release mini concert','มินิคอนเสิร์ตวันวางแผง'],event:['External event','งานภายนอก'],handshake:['Handshake event','งานจับมือ'],roadshow:['Roadshow','โรดโชว์'],rehearsal:['Single rehearsal','ซ้อมซิงเกิล']};
 {const f=skWork;skWork=function(key,L,why){SKH_SRC=spT(...(SKH_WHY[why]||[why||'Work','งาน']));try{return f.apply(this,arguments)}finally{SKH_SRC=null;try{(L||[]).forEach(z=>{if(z&&z.da>0)spS().ld[z.id]=S.day})}catch(e){}}}}
-function spDecayDance(){const P=spS();(S.members||[]).forEach(m=>{if(!['active','trainee'].includes(m.status||'active')||!m.skl)return;if(P.ld[m.id]==null){P.ld[m.id]=S.day;return}const idle=S.day-P.ld[m.id];if(idle<=SPR.GRACE)return;
+function spDecayDance(){const P=spS();(S.members||[]).forEach(m=>{if(!['active','trainee','predebut'].includes(m.status||'active')||!m.skl)return;if(P.ld[m.id]==null){P.ld[m.id]=S.day;return}const idle=S.day-P.ld[m.id];if(idle<=SPR.GRACE)return;
  const v=m.skl.da||0;if(v<=60)return;const loss=Math.min(.8,.2+(idle-SPR.GRACE)*.002);m.skl.da=Math.max(60,v-loss);skhLog(m.id,'dance',-(v-m.skl.da),spT('Skill decay (no dance activity)','ทักษะลดลง (ไม่ได้เต้นนาน)'))})}
 
 // ---- Skill Development History (12 months) -------------------------------------------------------------------------------

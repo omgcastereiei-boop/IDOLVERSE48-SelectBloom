@@ -45,7 +45,7 @@ function rmOpts(kind,p){const cr=p.cr??.55,O={
  const L=O[kind]();if(p.shave)L.push(nzO('shave','Propose that {m} shave their head as an apology ({m} may refuse)','เสนอให้ {m} โกนหัวขอโทษ ({m} ปฏิเสธได้)',{e:-.2},.35,{g:-.004,e:-.5}));return L}
 // ---- the story breaks -------------------------------------------------------------------------------------------------------------------------
 function rmDur(d){d=Math.max(1,Math.round(d));const y=Math.floor(d/365),m=Math.floor(d%365/30);if(y)return{en:`${y} year${y>1?'s':''}${m?` and ${m} month${m>1?'s':''}`:''}`,th:`${y} ปี${m?` ${m} เดือน`:''}`};if(m)return{en:`${m} month${m>1?'s':''}`,th:`${m} เดือน`};return{en:`${d} day${d>1?'s':''}`,th:`${d} วัน`}}
-const rmPubOk=m=>!!m&&!rmIsX(m)&&relAct(m)&&m.status!='graduated'&&nzDeb(grp(gsGid(m)));
+const rmPubOk=m=>!!m&&m.status!='predebut'&&!rmIsX(m)&&relAct(m)&&m.status!='graduated'&&nzDeb(grp(gsGid(m)));
 function rmStory(p){const R=rmS(),C=p.k?R.p[p.k]:null;let A,B,L=[],kind=p.kind,tk=kind;
  if(kind=='false'){A=rmM(p.a);B=p.b!=null?rmM(p.b):null;if(!rmPubOk(A)||(p.b!=null&&!B))return null;tk='f_'+p.ft;kind='rumor';L=[{m:A,o:B,role:'love'}];if(B)L.push({m:B,o:A,role:'love'})}
  else{if(!C)return null;A=rmM(C.a);B=rmM(C.b);if(!A||!B)return null;if(kind=='cheat'){const X=rmM(p.by),V=rmM(p.vic),Q=rmM(p.third);if(!X||!V)return null;L=[{m:X,o:V,role:'cheat'},{m:V,o:X,role:'vic'}];if(Q)L.push({m:Q,o:X,role:'third'})}

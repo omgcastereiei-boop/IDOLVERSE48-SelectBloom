@@ -53,7 +53,7 @@ function orgErrs(D){const E=[],W=[],busy=new Set(orgS().plans.filter(p=>p.st=='c
 // ---- shared change form (both features) --------------------------------------------------------------------------------
 const ORG_ACT=[['promote','Promote to Full Member'],['demote',`Demote to ${'Trainee'}`],['team','Team transfer'],['group','Group transfer'],['kn','Concurrent Member'],['knend','End Concurrent Position'],['cap','Appoint Team Captain'],['vice','Appoint Vice-Captain'],['rmlead','Remove Captain / Vice-Captain']];
 function orgFormHtml(kind){const D=orgDr(kind),F=ui.orgf=ui.orgf||{kind},m=get(+F.mid),op=(L,v)=>L.map(([k,n])=>`<option value="${k}" ${String(k)==String(v)?'selected':''}>${esc(n)}</option>`).join('');
- const pool=S.members.filter(x=>x.status!='graduated'&&(kind!='sh'||gsGid(x)==D.gid)).sort((a,b)=>(gsGid(a)-gsGid(b))||a.name.localeCompare(b.name));
+ const pool=S.members.filter(x=>x.status!='graduated'&&x.status!='predebut'&&(kind!='sh'||gsGid(x)==D.gid)).sort((a,b)=>(gsGid(a)-gsGid(b))||a.name.localeCompare(b.name));
  const a=m?orgTo(D,m):null,acts=m?ORG_ACT.filter(([k])=>k=='promote'?!a.tid:k=='demote'||k=='team'||k=='kn'||k=='cap'||k=='vice'?!!a.tid:k=='knend'?!!a.kn:true):[];
  const g=m&&grp(a.gid),teams=g?g.teams:[],dg=grp(+F.gid),sis=S.groups.filter(x=>m&&x.id!=a.gid);
  let ex='';if(m&&(F.act=='promote'||F.act=='team'))ex=`<label>Team<select onchange="ui.orgf.tid=this.value;render()"><option value="">Choose…</option>${op(teams.filter(t=>t.id!=a.tid).map(t=>[t.id,t.name]),F.tid)}</select></label>`;

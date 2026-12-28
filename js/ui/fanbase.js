@@ -31,7 +31,7 @@ let FBW=null,FBORG=null,FBC={s:null,v:-1,val:null};
 // ---- helpers --------------------------------------------------------------------------
 const fbCl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),fbJ=(c,s)=>fbCl(c+(Math.random()*2-1)*s),fbJit=(a,b)=>a+Math.random()*(b-a);
 const fbRound=x=>{const f=Math.floor(x);return f+(Math.random()<x-f?1:0)};
-const fbActive=()=>(S&&S.members||[]).filter(m=>m.status!='graduated');
+const fbActive=()=>(S&&S.members||[]).filter(m=>m.status!='graduated'&&m.status!='predebut');
 const fbMon=()=>{const d=dt();return d.getFullYear()*12+d.getMonth()};
 const fbMonName=k=>new Date(Math.floor(k/12),k%12,1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
 const fbN=n=>Math.round(n||0).toLocaleString(),fbPct=x=>(x>=0?'+':'')+(Math.round(x*1000)/10)+'%',fbSg=n=>(n>0?'+':n<0?'−':'±')+Math.abs(Math.round(n)).toLocaleString();

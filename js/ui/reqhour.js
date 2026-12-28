@@ -106,9 +106,9 @@ function rhMeta(z){const ck=z.key+'|'+S.day;if(RH_META[ck])return RH_META[ck];if
  let ap;if(kind=='title')ap=1+.25*Math.log10(1+sales/10000)+(since<180?.18:0);else if(kind=='cpl'||kind=='alb')ap=.62+.12*Math.log10(1+sales/10000)+(since<180?.08:0);
  else{let pr=null;try{gsWith(z.gid,()=>{const s=T&&thStage(T.sid);pr=s&&s.prefs&&s.prefs[z.id]?s.prefs[z.id].s:null})}catch(e){}ap=(kind=='unit'?.5:.56)+Math.min(.4,(o.thPop||0)/40)+((pr??60)-60)/220}
  const tm=team&&g?(g.teams||[]).find(t=>t.id==team):null;
- const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&String(team).startsWith('n:')?String(team).slice(2):''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
+ const R={key:z.key,gid:z.gid,id:z.id,title:z.title,o,g,gname:g?g.name:'',kind,origin,team,teamName:tm?tm.name:(team&&String(team).startsWith('n:')?tmName(String(team).slice(2)):''),teamGone:!!(team&&g&&!(g.teams||[]).some(t=>t.id==team)),unit,mem,cen,born,since,sales,
   last:P.last,n:P.n,retired:T?T.retired:false,ap:Math.max(.25,ap),cats:z.cats,via:z.via};
- if(team&&!tm){try{gsWith(z.gid,()=>{const K=typeof thK=='function'&&T?thK((thStage(T.sid)||{}).k):null;R.teamName=K&&K.label?String(K.label).replace(/\s*\d+(st|nd|rd|th) Stage.*$/,''):''})}catch(e){}}
+ if(team&&!tm&&!String(team).startsWith('n:')){try{gsWith(z.gid,()=>{const K=typeof thK=='function'&&T?thK((thStage(T.sid)||{}).k):null;R.teamName=K&&K.label?String(K.label).replace(/\s*\d+(st|nd|rd|th) Stage.*$/,''):''})}catch(e){}}
  RH_META[ck]=R;return R}
 const RH_KIND={title:'Single (title track)',cpl:'Single (coupling)',alb:'Album track',th:'Theater Stage',unit:'Theater Unit'};
 const RH_KIND_TH={title:'ซิงเกิล (เพลงหลัก)',cpl:'ซิงเกิล (คัปปลิ้ง)',alb:'เพลงในอัลบั้ม',th:'เธียเตอร์สเตจ',unit:'ยูนิตเธียเตอร์'};

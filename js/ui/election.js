@@ -45,7 +45,7 @@ function geGrpDel(i){const e=geActive();if(!geEditable(e))return geLockMsg();if(
 function geGrpMv(i,d){const e=geActive();if(!geEditable(e))return geLockMsg();const j=i+d;if(j<0||j>=e.groups.length)return;[e.groups[i],e.groups[j]]=[e.groups[j],e.groups[i]];render()}
 function geTog(id){const e=geActive();if(!geEditable(e))return geLockMsg();const m=get(id);if(!m||m.status=='graduated')return toast('Graduated members cannot take part.','err');const i=e.parts.indexOf(id);if(i>=0)e.parts.splice(i,1);else e.parts.push(id);render()}
 function geAll(on){const e=geActive();if(!geEditable(e))return geLockMsg();const f=ui.gepf||'all';e.parts=on?[...new Set([...e.parts,...S.members.filter(m=>m.status!='graduated'&&geMatch(m,f)).map(m=>m.id)])]:e.parts.filter(id=>!geMatch(get(id)||{},f));render()}
-const geMatch=(m,f)=>f=='all'||(f=='act'?isAct(m)&&m.tid:f=='tr'?m.status=='trainee':m.group==+f);
+const geMatch=(m,f)=>m.status=='predebut'?false:f=='all'||(f=='act'?isAct(m)&&m.tid:f=='tr'?m.status=='trainee':m.group==+f);
 function geLink(){const e=geActive();if(!e||e.st!='setup')return toast('This election already has its single.','err');goView('music');const p=S.pj;if(!p||p.status!='draft')return toast('Finish the single currently in production first.','err');if(p.geNext)return toast('This single carries the previous election\'s locked lineups. Release it first.','err');p.ge=e.id;toast('This single is now the General Election Single. Produce it as usual; its CD sales become voting tokens.');render()}
 function geUnlink(){const p=S.pj;if(!p||p.status!='draft'||!p.ge)return;delete p.ge;toast('The single is no longer the General Election Single.');render()}
 const geSingleOf=e=>e&&e.rid?S.singles.find(x=>x.rid==e.rid):null;

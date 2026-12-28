@@ -2916,3 +2916,8 @@ body:has(.t-maf) #cmpop{display:none!important}
 .tludl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.tludl label{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}.tludl select{min-height:40px;max-width:60%;border:2px solid var(--lc)}
 .tlulg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px}.tlulg span{display:inline-flex;gap:6px;align-items:center}
 .tlush select{border:2px solid var(--lc);max-width:210px}.tlu1{border:1px solid var(--line)}.tlu1>b{display:block;font-size:18px}.tlu1 .row{margin-top:8px}
+
+/* generations: debut plan */
+.gdc h3{margin:0}.gdc .gdsec{border-top:1px dashed var(--lv2,#d9cdf0);margin-top:12px;padding-top:10px}.gdsec h4{margin:0 0 6px;font-size:15px}.gdf{display:block;margin:8px 0;font-size:14px}.gdf select,.gdf input{display:block;width:100%;max-width:460px;margin-top:4px;min-height:44px}.gdnow{font-size:16px}
+.gdfs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gdfs button,.gdfs span{background:none;border:0;padding:0;width:52px;text-align:center;font:inherit;color:inherit}.gdfs small{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gdart svg.thart{width:100%;height:auto;border-radius:12px;display:block}

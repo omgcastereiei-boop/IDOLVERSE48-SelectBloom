@@ -81,7 +81,7 @@ function trnBusy(m,day){try{if(typeof gsCommits=='function'&&gsCommits(m.id,day,
  try{const p=S.pj;if(p&&p.status=='producing'&&p.startDay!=null){const e=day-p.startDay-1;if(e>=7&&e<=13&&usedSongs(p).some(i=>(S.songs[i].slots||[]).includes(m.id)))return true}}catch(e){}
  try{if(typeof ccS=='function'&&ccS().list.some(C=>C.status=='live'&&(C.parts||[]).includes(m.id)&&C.pf.some(p=>ccPfDay(C,p)==day)))return true}catch(e){}
  return false}
-function trnCan(m,day){if(!S.members.includes(m)||!['active','trainee'].includes(m.status||'active'))return'';const w=typeof wlOf=='function'?wlOf(m):{};
+function trnCan(m,day){if(!S.members.includes(m)||!['active','trainee','predebut'].includes(m.status||'active'))return'';const w=typeof wlOf=='function'?wlOf(m):{};
  if(w.leave)return'leave';if(w.off==day)return'rest';if(trnBusy(m,day))return'busy';if((m.en|0)<18)return'tired';return'ok'}
 
 // ---- choosing what to practise ------------------------------------------------------------------------
@@ -92,7 +92,7 @@ function trnWant(m){const T=trnOf(m),P=TRN_P[m.pers]||TRN_P.Serious,v={};SK_KEYS
 // ---- one day of member-driven training -------------------------------------------------------------
 function trS(){if(!S.trn||typeof S.trn!='object')S.trn={day:-1,ss:[],done:{}};S.trn.ss=S.trn.ss||[];S.trn.done=S.trn.done||{};return S.trn}
 function trnDay(){const G=trS(),day=S.day;if(G.day===day)return;G.day=day;G.ss=[];
- const pool=S.members.filter(m=>['active','trainee'].includes(m.status||'active'));
+ const pool=S.members.filter(m=>['active','trainee','predebut'].includes(m.status||'active'));
  // motivation drift: back toward her own baseline; low Mental Health drags it down
  pool.forEach(m=>{const T=trnOf(m),w=typeof wlOf=='function'?wlOf(m):{mh:70};T.mot+=(trnBase(m)-T.mot)*.04;if((w.mh??70)<35)T.mot-=.6;const last=T.days.at(-1);if(last!=null&&day-last>21)T.mot-=.3;T.mot=Math.max(0,Math.min(100,T.mot));
   Object.keys(T.amb).forEach(k=>{T.amb[k]*=.985;if(T.amb[k]<.03)delete T.amb[k]})});
@@ -177,7 +177,7 @@ function skCandLine(m){return`${skNm('sing')} ${skV(m,'sing')} · ${skNm('dance'
 
 V.training=function(){const f=ui.trf=ui.trf||{grp:'all',st:'all',sk:'mot'};if(!S.members.length)return`<div class="c">${emptyBox('No idols yet. Recruit members through an audition first.')}<button class="b p" onclick="goSec('audition')">Go to Audition</button></div>`;
  const G=trS(),op=(a,v)=>a.map(([k,n])=>`<option value="${k}" ${String(k)==String(v)?'selected':''}>${n}</option>`).join('');
- const L=S.members.filter(m=>['active','trainee'].includes(m.status||'active')&&(f.grp=='all'||m.group==+f.grp)&&(f.st=='all'||(f.st=='act'?isAct(m):m.status=='trainee')));
+ const L=S.members.filter(m=>['active','trainee','predebut'].includes(m.status||'active')&&(f.grp=='all'||m.group==+f.grp)&&(f.st=='all'||(f.st=='act'?isAct(m):m.status=='trainee')));
  const key=f.sk;L.sort(ageS(key)||((a,b)=>key=='name'?a.name.localeCompare(b.name):key=='mot'?trnOf(b).mot-trnOf(a).mot:key=='en'?b.en-a.en:skV(b,key)-skV(a,key)));
  const why={leave:skT('On leave','ลาพัก'),rest:skT('Resting today','พักวันนี้'),busy:skT('Busy with work today','ติดงานวันนี้'),tired:skT('Too tired to practise','เหนื่อยเกินกว่าจะซ้อม')};
  const ss=(G.day==S.day?G.ss:[]).map(s=>{const M=s.ids.map(get).filter(Boolean);return`<div class="c trs ${s.t}"><div class="trsf">${M.map(m=>`<span onclick="${prof(m.id)}">${ptc(m,40)}</span>`).join('')}</div><div><b>${s.t=='group'?skT('Group practice','ซ้อมเป็นกลุ่ม'):skT('Self-practice','ซ้อมเดี่ยว')} · ${skNm(s.k)}</b><small>${M.map(m=>esc(m.name)).join(', ')} · ${s.h||1}${skT('h','ชม.')}</small></div></div>`}).join('');

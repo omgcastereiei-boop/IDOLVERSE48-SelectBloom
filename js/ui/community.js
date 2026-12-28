@@ -30,7 +30,7 @@ const CM_HA=['sakura','hoshi','mochi','yuki','kira','luna','momo','nana','mint',
 const CM_HB=['_chan','.fan','_lover','daisuki','_diary','_cam','_note','san','_x','_jp','_th','_love','box','_fc','_log','_days','_stage','_mix','_00','_tl'];
 const CM_ST=[['hype',.2],['soft',.17],['ana',.14],['salty',.1],['casual',.23],['vet',.16]];
 const cmW=L=>{const t=L.reduce((a,x)=>a+x[1],0);let r=Math.random()*t;for(const x of L){r-=x[1];if(r<=0)return x[0]}return L[L.length-1][0]};
-function cmGMembers(gid){return S.members.filter(m=>m.status!='graduated'&&gsGid(m)==gid)}
+function cmGMembers(gid){return S.members.filter(m=>m.status!='graduated'&&m.status!='predebut'&&gsGid(m)==gid)}
 function cmKami(){try{return typeof fdSup=='function'?fdSup():{}}catch(e){return{}}}
 function cmHandle(C,base){for(let t=0;t<40;t++){const h=(base||cmR(CM_HA))+(Math.random()<.6?cmR(CM_HB):'')+(Math.random()<.55?String(Math.floor(Math.random()*999)):'');if(!C.hs.includes(h)){C.hs.push(h);if(C.hs.length>4000)C.hs.shift();return h}}return'fan'+(++C.seq)}
 function cmNewAcc(C,gid,K){const M=cmGMembers(gid).filter(m=>m.status!='trainee'||Math.random()<.3),g=grp(gid);const st=cmW(CM_ST);let oshi=null,int;

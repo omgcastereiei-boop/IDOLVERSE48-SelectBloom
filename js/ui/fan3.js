@@ -26,7 +26,7 @@ const FD_TYPE={casual:'Casual',oshi:'Regular',dedicated:'Dedicated',hardcore:'Ha
 // purpose of each activity: share of its "new fans" signal that really becomes new fans; the rest strengthens existing fans
 const FD_PURP=[[/theat|stage|revival|dvd/i,.25,'retain'],[/concert|live|tour|arena|dome/i,.4,'loyal'],[/handshake|hi-?touch|meet/i,.2,'bond'],[/election|vote|ballot/i,.3,'engage'],[/roadshow|regional/i,.8,'reach'],[/mv|video|youtube/i,.9,'reach'],[/news|media|tv|award|festival|program|magazine/i,.7,'attention'],[/single|album|release|cd|chart|song/i,1,'discover']];
 const fdPurp=org=>{for(const p of FD_PURP)if(p[0].test(org||''))return p;return[null,.8,'other']};
-const fdAct=()=>(S&&S.members||[]).filter(m=>m.status!='graduated'),fdIds=()=>new Set(fdAct().map(m=>m.id));
+const fdAct=()=>(S&&S.members||[]).filter(m=>m.status!='graduated'&&m.status!='predebut'),fdIds=()=>new Set(fdAct().map(m=>m.id));
 // ---- Fan IDs ---------------------------------------------------------------------------------------------------------
 function fdSeq(n){const fb=S.fb;fb.fseq=fb.fseq|0;const a=fb.fseq+1;fb.fseq+=n;return[a,n]}
 function fdFrN(fr){return(fr||[]).reduce((a,r)=>a+r[1],0)}
@@ -66,7 +66,7 @@ function fdGroupFans(gid){let n=0;(S.fb&&S.fb.segs||[]).forEach(s=>{n+=fdSegGrou
 function fdSup(){const M={};fdAct().forEach(m=>M[m.id]={k:0,o:0,u:0,kd:0,od:0,ud:0});(S.fb&&S.fb.segs||[]).forEach(s=>{const d=s.ft=='dormant';if(M[s.k]){M[s.k].k+=s.n;if(d)M[s.k].kd+=s.n}for(const j in s.o)if(M[j]){M[j].o+=s.o[j];if(d)M[j].od+=s.o[j]}for(const j in s.u)if(M[j]){M[j].u+=s.u[j];if(d)M[j].ud+=s.u[j]}});
  Object.values(M).forEach(X=>{X.t=X.k+X.o+X.u;X.dorm=X.kd+X.od+X.ud;X.active=X.t-X.dorm});return M}
 // write the derived numbers back: S.fans, every member's supporters (m.fans) and her popularity
-function fdWrite(){const fb=S.fb;const M=fdSup();S.fans=fb.segs.reduce((a,s)=>a+s.n,0);fb.lastS=S.fans;fdAct().forEach(m=>{const X=M[m.id];if(!X)return;m.fans=X.t;fb.mf[m.id]=m.fans;try{m.pop=popOf(m)}catch(e){}});fb.ver++}
+function fdWrite(){const fb=S.fb;const M=fdSup();S.fans=fb.segs.reduce((a,s)=>a+s.n,0);fb.lastS=S.fans;fdAct().forEach(m=>{const X=M[m.id];if(!X)return;m.fans=X.t;fb.mf[m.id]=m.fans;try{m.pop=popOf(m)}catch(e){}});S.members.forEach(m=>{if(m.status=='predebut'&&m.fans){m.fans=0;delete fb.mf[m.id];m.pop=popOf(m)}});fb.ver++}
 // ---- growth: new fans (diminishing returns, purpose of the activity) ------------------------------------------------------------------
 function fdDim(F){return 1/Math.pow(1+Math.max(0,F)/150000,.6)}
 const _fdAcq=fbAcquire;

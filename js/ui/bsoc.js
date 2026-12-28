@@ -19,7 +19,7 @@ function bsS(){if(!S)return null;let B=S.bsoc;if(!B||typeof B!='object')B=S.bsoc
  ['r','p','lv','vd','vo','act','tl','st','fh','rev','buy','boost','open'].forEach(k=>{if(!B[k]||typeof B[k]!='object'||Array.isArray(B[k]))B[k]={}});['camp','thb','q'].forEach(k=>{if(!Array.isArray(B[k]))B[k]=[]});return B}
 const bsR=a=>a[Math.floor(Math.random()*a.length)],bsJ=(a,b)=>a+Math.random()*(b-a),bsP=x=>Math.random()<x;
 const bsMem=id=>(S.members||[]).find(m=>m.id==id)||(S.alumni||[]).find(m=>m.id==id)||null;
-const bsDeb=m=>{try{const g=grp(m.group);return!!g&&(typeof dbcDeb=='function'?dbcDeb(g):true)}catch(e){return false}};
+let bsDeb=m=>{try{const g=grp(m.group);return!!g&&(typeof dbcDeb=='function'?dbcDeb(g):true)}catch(e){return false}};
 const bsAct=()=>(S.members||[]).filter(m=>(m.status=='active'||m.status=='trainee'||m.status=='leave')&&bsDeb(m));
 const bsNick=m=>String(m.stage||m.name||'').split(/\s+/)[0];
 function bsSeed(m){let x=(m.id|0)*2654435761>>>0;return k=>{x=(x^(k*40503))*1103515245+12345>>>0;return x}}
