@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="4d3f657414">
+<meta name="art-v" content="73eda424db">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -43839,7 +43839,8 @@ function ztxLayout(X){if(X.lg)return lgClLay(X);const v=k=>ztxV(X,k),f=ztxFont(X
    else{const Rd=W/cv,ph=c0/Rd,sn=Math.sin(ph),cs=Math.cos(ph);g.p.forEach(P=>out.push(P.map(([a,c])=>{const u=a-g.w/2-sk*c,rr=Rd-(y0+c);return[sn*rr+u*cs,Rd-cs*rr+u*sn]})))}})})}
  let a=1e9,c=1e9,d=-1e9,e=-1e9;out.forEach(P=>P.forEach(([p,q])=>{if(p<a)a=p;if(p>d)d=p;if(q<c)c=q;if(q>e)e=q}));if(a>d){a=c=-.3;d=e=.3}const mx=(a+d)/2,my=(c+e)/2;
  L={p:out.map(P=>P.map(([p,q])=>[p-mx,q-my])),w:d-a,h:e-c,ready};if(ready){ZTX_L.set(key,L);if(ZTX_L.size>300)ZTX_L.delete(ZTX_L.keys().next().value)}return L}
-const ztxFit=X=>{let Z=ZTX_ZONES[X.z];const L=ztxLayout(X);if(Z[2]=='pants'&&ui.czE&&ui.czE.p&&/short/.test((ui.czE.p.bottom||{}).t||''))Z=[0,0,'pants','',13,2.4];const lim=Z[2]=='sleeve'||Z[2]=='pants'?6:Z[4]*.9;if(X.lg)return Math.max(.6,Math.round(Math.min(Z[4]*.86/L.w,X.z=='hem'?2.6:Z[2]=='sleeve'?4.6:Z[2]=='pants'?5:Z[4]>12?Z[4]*.62:Z[4]*.66)*100)/100);return Math.max(.6,Math.round(Math.min(Z[5],Z[4]/Math.max(.2,L.w),lim/Math.max(.2,L.h))*100)/100)};
+const ztxShort=B=>/short|^denimsh$|^ftpump$|^s6ph2ls$|^s6p(0[1-5]|1[1-5]|2[123])$/.test((B||{}).t||''); // trousers that end above the knee
+const ztxFit=X=>{let Z=ZTX_ZONES[X.z];const L=ztxLayout(X);if(Z[2]=='pants'&&ui.czE&&ui.czE.p&&ztxShort(ui.czE.p.bottom))Z=[0,0,'pants','',13,2.4];const lim=Z[2]=='sleeve'||Z[2]=='pants'?6:Z[4]*.9;if(X.lg)return Math.max(.6,Math.round(Math.min(Z[4]*.86/L.w,X.z=='hem'?2.6:Z[2]=='sleeve'?4.6:Z[2]=='pants'?5:Z[4]>12?Z[4]*.62:Z[4]*.66)*100)/100);return Math.max(.6,Math.round(Math.min(Z[5],Z[4]/Math.max(.2,L.w),lim/Math.max(.2,L.h))*100)/100)};
 
 // ---- one text on its printing area -----------------------------------------------------------------------------------
 let ZTX_REC=null;
@@ -43873,10 +43874,14 @@ const ztxList=(cd,gm)=>ztxArr(cd&&cd.TX).filter(X=>X&&!X.hid&&X.t&&ZTX_ZONES[X.z
   if(!ztxArr(cd.TX).length)return O;const w=SHR[0]-50;
   const fy=typeof czFy=='function'?czFy(cd.top||{}):46,hem=O.topHem||71,yc=(Math.max(47,fy)+hem)/2,area=(z,y)=>/l$/.test(z)&&z!='sll'?{x:50-w*.5,y,R:w*.9,k:0}:/r$/.test(z)&&z!='ofr'?{x:50+w*.5,y,R:w*.9,k:0}:{x:50,y,R:w+.8,k:.004};
   let L=ztxList(cd,'top');if(L.length&&O.top&&!(cd.top&&cd.top.t=='none'&&!cd.dr)){const skin=(O.top.match(/<path[^>]*\/>/g)||[]).filter(q=>q.includes(`fill="${sk[0]}"`)).join(''),lite=`<path d="M54 45H68V${hem}H54Z" fill="#2e2038" opacity=".06"/>`;
-   const r=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:X.z=='hem'?(hem>73?hem:68.6)-2.1:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')}
+   const r=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:X.z=='hem'?(hem>73?hem:68.6)-2.1:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tA',O.top,[16,34,68,70],lite);O.top=r.g+r.s+(r.s?skin:'')
+   // many designs draw their real cloth on a second sheet above the base top (O.mid): the text is printed on that sheet too, cut by its shape
+   if(O.mid){const q=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:X.z=='hem'?(hem>73?hem:68.6)-2.1:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tM',O.mid,[10,34,80,80]);O.mid=q.g+q.s}
+   // dresses whose skirt starts right under the chest cover the same place with the skirt
+   if(cd.dr&&!cd.dr.hid&&/^(empire|babydoll)$/.test(cd.dr.t)&&O.skirt){const q=ztxPrint(L,X=>area(X.z,X.z=='front'?yc:X.z=='hem'?(hem>73?hem:68.6)-2.1:Math.min(yc-1,Math.max(53.5,fy+3))),id+'tS',O.skirt,[4,44,92,136]);O.skirt=q.g+q.s}}
   L=ztxList(cd,'outer');if(L.length&&O.outer){const r=ztxPrint(L,X=>area(X.z=='ocl'?'l':X.z=='ocr'?'r':X.z,X.z=='ofr'?60:54),id+'tB',O.outer,[8,34,84,130]);O.outer=r.g+r.s}
   L=ztxList(cd,'skirt');const tr=O.pantsFn&&!O.hemY;if(L.length&&O.skirt&&!tr){const h=Math.max(80,O.skB&&O.skB.y>74?O.skB.y:O.hemY||90),y=71+(h-71)*.56,r=ztxPrint(L,()=>({x:50,y,R:11+(y-69)*.5,k:.006,b:[-40,-40,80,130]}),id+'tC',O.skirt,[4,64,92,136]);O.skirt=r.g+r.s}
-  L=ztxList(cd,'pants');if(L.length&&tr){const Lp=L,f0=O.pantsFn,sh=/short/.test((cd.bottom||{}).t||'');O.pantsFn=LJ=>{const g=f0(LJ);try{const r=ztxPrint(Lp,X=>{const J=LJ[X.z=='lgl'?0:1],S2=limbPts(J,legProf,32),t0=sh?.155:.27,q=S2.reduce((a,b)=>Math.abs(b.t-t0)<Math.abs(a.t-t0)?b:a),i=t0<.5?0:1,an=Math.atan2(J[i+1][1]-J[i][1],J[i+1][0]-J[i][0])-Math.PI/2;return{x:q.p[0],y:q.p[1],a:an,R:q.w/2+1,k:0,b:[-9,-40,18,110]}},id+'tD',g,[0,64,100,136]);return r.g+r.s}catch(e){console.error(e);return g}}}
+  L=ztxList(cd,'pants');if(L.length&&tr){const Lp=L,f0=O.pantsFn,sh=ztxShort(cd.bottom);O.pantsFn=LJ=>{const g=f0(LJ);try{const r=ztxPrint(Lp,X=>{const J=LJ[X.z=='lgl'?0:1],S2=limbPts(J,legProf,32),t0=sh?.155:.27,q=S2.reduce((a,b)=>Math.abs(b.t-t0)<Math.abs(a.t-t0)?b:a),i=t0<.5?0:1,an=Math.atan2(J[i+1][1]-J[i][1],J[i+1][0]-J[i][0])-Math.PI/2;return{x:q.p[0],y:q.p[1],a:an,R:q.w/2+1,k:0,b:[-9,-40,18,110]}},id+'tD',g,[0,64,100,136]);return r.g+r.s}catch(e){console.error(e);return g}}}
   L=ztxList(cd,'sleeve');if(L.length&&O.sleeve&&O.sleeve!='none')O.tx={L,id:id+'tE'}
  }catch(e){console.error(e)}return O}}
 // sleeves: the part of the arm drawing that a sleeve adds is the printing area
