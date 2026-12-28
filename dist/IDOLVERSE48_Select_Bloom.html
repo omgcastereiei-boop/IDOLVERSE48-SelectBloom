@@ -32332,7 +32332,7 @@ let NV_POPT=null;
 function nvCmPop(){try{const C=cmS();if(!C)return;if(C.pop==null)C.pop=C.rd!=null?C.rd:C.posts.reduce((a,p)=>Math.max(a,nvPn(p)),0);
  const N=C.posts.filter(p=>nvPn(p)>C.pop).sort((a,b)=>nvPn(b)-nvPn(a));C.pop=C.posts.reduce((a,p)=>Math.max(a,nvPn(p)),C.pop);if(!N.length||view=='community')return;
  const th=UIP.lang=='th',top=N.slice(0,2);let el=document.getElementById('cmpop');if(!el){el=document.createElement('div');el.id='cmpop';document.body.appendChild(el)}
- el.innerHTML=`<div class="cmpophd"><i>${ico('community')}</i><b>${NV_T(`${N.length} new post(s) in Community`,`มีโพสต์ใหม่ในคอมมูนิตี้ ${N.length} โพสต์`)}</b><button class="cmpopx" onclick="nvCmPopClose()" aria-label="close">×</button></div>${top.map(p=>`<div class="cmpopi" onclick="nvCmPopGo('${esc(String(p.id))}')"><b>@${esc(p.h)}</b><span>${esc(String(th?p.th:p.en).slice(0,110))}</span></div>`).join('')}<button class="b s p" onclick="nvCmPopGo()">${NV_T('Open Community','เปิดคอมมูนิตี้')}</button>`;
+ el.innerHTML=`<div class="cmpophd"><i>${ico('community')}</i><b>${NV_T(`${N.length} new post(s) in Community`,`มีโพสต์ใหม่ในคอมมูนิตี้ ${N.length} โพสต์`)}</b><button class="cmpopx" onclick="nvCmPopClose()" aria-label="close">×</button></div>${top.map(p=>typeof x18View=='function'?x18View(p):p).map(p=>`<div class="cmpopi" onclick="nvCmPopGo('${esc(String(p.id))}')"><b>@${esc(p.h)}</b><span>${esc(String(th?p.th:p.en).slice(0,110))}</span></div>`).join('')}<button class="b s p" onclick="nvCmPopGo()">${NV_T('Open Community','เปิดคอมมูนิตี้')}</button>`;
  el.classList.remove('off');void el.offsetWidth;el.classList.add('on');clearTimeout(NV_POPT);NV_POPT=setTimeout(nvCmPopClose,9000)}catch(e){console.error(e)}}
 function nvCmPopClose(){const el=document.getElementById('cmpop');if(el){el.classList.remove('on');el.classList.add('off')}clearTimeout(NV_POPT)}
 function nvCmPopGo(id){nvCmPopClose();view='community';render();try{window.scrollTo(0,0)}catch(e){}if(id)setTimeout(()=>{try{cmOpen(id)}catch(e){}},30)}
@@ -42642,7 +42642,7 @@ function bsComments(p,m,n=6){const h=[...String(p.id)].reduce((a,c)=>a*31+c.char
 // ---- cards -----------------------------------------------------------------------------------------------------------------------------
 function bsPostCard(p,full){const m=bsMem(p.m);if(!m)return'';const cat=BS_CAT[p.cat]||BS_CAT.daily,fol=bsFol(m);
  const imgs=p.img.length?`<div class="bsimgs n${p.img.length}">${p.img.map(([po,ex,v],i)=>`<div class="bsimg">${bsPic(m,{bg:p.cat,pose:po,ex,vb:['8 -2 84 100','14 -4 72 70','4 -4 92 150','10 0 80 90','16 -2 68 64','2 -4 96 120'][(v+i)%6]})}</div>`).join('')}</div>`:'';
- const cm=full?`<div class="bscm">${bsComments(p,m,10).map(c=>`<div class="bsc ${c.t=='neg'||c.t=='drama'?'hot':''}"><span class="bsch">@${esc(c.h)}</span><span>${esc(c.x)}</span><small>${bsI('like')}${c.lk}</small>${c.rep?`<div class="bsrep"><span class="bsch">@${esc(bsHandle(()=>c.lk*7+3,m))}</span><span>${esc(bsFill(BS_FAN.drama[c.lk%BS_FAN.drama.length],m))}</span></div>`:''}</div>`).join('')}<p class="st">${bsT(`Showing 10 of ${bsK(p.cm)} comments`,`แสดง 10 จาก ${bsK(p.cm)} ความคิดเห็น`)}</p></div>`:'';
+ const cm=full?`<div class="bscm">${bsComments(p,m,10).map(c=>`<div class="bsc ${c.t=='neg'||c.t=='drama'?'hot':''}"><span class="bsch">@${esc(c.h)}</span><span>${esc(c.x)}</span><small>${bsI('like')}${c.lk}</small>${c.rep?`<div class="bsrep"><span class="bsch">@${esc(bsHandle(()=>c.lk*7+3,m))}</span><span>${esc(c.rt||bsFill(BS_FAN.drama[c.lk%BS_FAN.drama.length],m))}</span></div>`:''}</div>`).join('')}<p class="st">${bsT(`Showing 10 of ${bsK(p.cm)} comments`,`แสดง 10 จาก ${bsK(p.cm)} ความคิดเห็น`)}</p></div>`:'';
  return`<article class="bspost ${p.tag||''}" ${full?'':`onclick="bsOpen('${p.id}')"`}><header>${bsAv(m,42)}<div class="bsph"><b onclick="event.stopPropagation();bsGo('profile',${m.id})">${esc(m.name)}</b><small>${bsDate(p.d,p.hr)} · <span class="bscat c-${p.cat}">${bsTn(cat)}</span></small></div>${p.tag=='viral'?`<span class="bsbadge v">${bsT('Trending','มาแรง')}</span>`:p.tag=='bad'?`<span class="bsbadge b">${bsT('Criticised','ถูกวิจารณ์')}</span>`:''}</header>
  <div class="bstx">${esc(p.tx).replace(/\n/g,'<br>')}</div>${imgs}<footer><span>${bsI('like')}${bsK(p.lk)}</span><span>${bsI('cmt')}${bsK(p.cm)}</span><span>${bsI('share')}${bsK(p.sh)}</span><span class="bseng">${bsT('Engagement','เอนเกจ')} ${fol?Math.min(999,((p.lk+p.cm)/fol*100)).toFixed(1):0}%</span></footer>${cm}</article>`}
 function bsLiveCard(l,big){const m=bsMem(l.m);if(!m)return'';const today=l.d==S.day,w=(l.with||[]).map(bsMem).filter(Boolean),g=Object.entries(l.gift||{});
@@ -42681,7 +42681,7 @@ function bsLives(){const L=bsAllLives(),today=L.filter(l=>l.d==S.day),T=BSU().lt
  return`${today.length?`<h3 class="bsh3">${bsT('On air today','ออนแอร์วันนี้')}</h3><div class="bslgrid">${today.map(l=>bsLiveCard(l,1)).join('')}</div>`:`<p class="bsempty">${bsT('Nobody is live right now.','ตอนนี้ยังไม่มีใครไลฟ์')}</p>`}
  <div class="bschips"><button class="${!T?'on':''}" onclick="ui.bs.lt=null;render()">${bsT('All','ทั้งหมด')}</button>${Object.entries(BS_LT).map(([k,v])=>`<button class="${T==k?'on':''}" onclick="ui.bs.lt='${k}';render()">${bsTn(v)}</button>`).join('')}</div><div class="bslgrid">${f.slice(0,24).map(l=>bsLiveCard(l)).join('')}</div>`}
 function bsLiveView(l){const m=bsMem(l.m);if(!m)return'';const h=[...l.id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,3),R=mulb(h),C=[...BS_LIVEC.any,...(BS_LIVEC[l.type=='after'?'theater':l.type=='bday'?'bday':l.topic]||[])];
- const one=Array.from({length:14},(_,i)=>{const gk=R()<.22?BS_GIFT[Math.floor(R()*Math.min(BS_GIFT.length,3+l.q*4))][0]:null;return`<div class="bslc"><b>${esc(bsHandle(()=>Math.floor(R()*1e9),m))}</b> ${gk?`${bsT('sent','ส่ง')} ${bsG(gk,16)}`:esc(bsFill(C[Math.floor(R()*C.length)],m))}</div>`}).join(''),lines=`<div class="bslroll">${one}${one}</div>`;
+ const one=Array.from({length:14},(_,i)=>{const gk=R()<.22?BS_GIFT[Math.floor(R()*Math.min(BS_GIFT.length,3+l.q*4))][0]:null;return`<div class="bslc"><b>${esc(bsHandle(()=>Math.floor(R()*1e9),m))}</b> ${gk?`${bsT('sent','ส่ง')} ${bsG(gk,16)}`:esc((q=>typeof x18Live=='function'&&x18Live(l,m,i)||q)(bsFill(C[Math.floor(R()*C.length)],m)))}</div>`}).join(''),lines=`<div class="bslroll">${one}${one}</div>`;
  const w=(l.with||[]).map(bsMem).filter(Boolean),g=Object.entries(l.gift||{});
  return`<div class="bslview"><button class="bsx" onclick="ui.bs.open=null;render()">${bsI('close')}</button><div class="bslstage">${bsPic(m,{bg:l.type=='after'?'theater':'live',pose:2,ex:3,vb:'4 -4 92 140'})}${w.map((x,i)=>`<div class="bslw w${i} big">${ptc(x,70)}</div>`).join('')}
  <div class="bsltop">${bsAv(m,36)}<div><b>${esc(m.name)}</b><small>${bsLiveName(l.type,UIP.lang=='th')} · ${bsTn(BS_TOPIC[l.topic]||BS_TOPIC.chat)}</small></div><span class="bslb ${l.d==S.day?'on':''}">${l.d==S.day?'LIVE':bsT('REPLAY','ย้อนหลัง')}</span></div><div class="bslchat">${lines}</div></div>
@@ -53614,6 +53614,541 @@ function mafHtml(x){const t=(MAF_L[x.l]||MAF_L[0])[2].replace(/\{n\}/g,x.n).repl
 function mafNext(){MAF_Q=MAF_Q.filter(q=>q.s===S);if(!MAF_Q.length||MAF_IN||ui.t||ui.mod||ui.modNext||typeof JMP!='undefined'&&JMP||typeof SAO!='undefined'&&SAO||document.body.classList.contains('gecer-on'))return false;ui.mod=MAF_Q.shift().m;return true}
 {const f=adv;adv=function(){MAF_IN++;let r;try{r=f.apply(this,arguments)}finally{MAF_IN--}try{if(typeof JMP!='undefined'&&JMP&&JMP.q){MAF_Q.forEach(q=>{if(q.s===S)JMP.mods.push({d:q.day,m:q.m})});MAF_Q=[]}else if(MAF_Q.length&&mafNext())render()}catch(e){console.error(e)}return r}}
 {const f=render;render=function(){try{if(MAF_Q.length&&S)mafNext()}catch(e){console.error(e)}return f.apply(this,arguments)}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — 18+ Fan Comment Mode: line library (see cm-adult.js)
+// -------------------------------------------------------------------------------------
+//  X18_L[key] = [[flags, Thai, English], …]. APPEND ONLY at the end of a list: saves keep the index of a line.
+//  flags: first character = strength 0 no swearing · 1 mild · 2 medium · 3 strong · 4 very aggressive, then
+//   a  attacks {m} personally or swears at {m}: only when {m} is 18 or older      b  the same for {m2}
+//   s  suggestive or romantic about {m}: only when {m} is 20 or older (never explicit)   t  the same for {o}
+//   q sarcastic · x anti · l solo fan · j jealous · d defender: written first by accounts with that personality
+//   O  the writer's Oshi is {m}       N  the writer's Oshi is NOT {m}
+//  {m} member · {m2} the other member · {o} the writer's own Oshi · {g} {g2} group · {t} single / project · {s} song ·
+//  {k} number of singles in a row · {h} the account answered. A line whose word is missing is not used.
+//  Lines about members under 18 have no a/s flag: they talk about the company, the lineup, the event or other fans.
+// =====================================================================================
+const X18_L={
+ // ---- not in the Senbatsu ----
+ out:[
+  ['2','ไม่มีชื่อ {m} ในเซ็ม {t} กูอ่านลิสต์ซ้ำสามรอบ นึกว่าตาฝาด โคตรน่าผิดหวัง','No {m} in the {t} senbatsu. Read the list three times hoping I was blind. So damn disappointing'],
+  ['3','ตัด {m} ออกแล้วเอาใครมาใส่ก็ไม่รู้ ค่ายแม่งดูผลงานกันบ้างมั้ยวะ','Dropped {m} for god knows who. Does this fucking company even look at the work people put in?'],
+  ['4O','กูเปย์ให้ {m} ทุกซิง ตื่นเช้าไปต่อแถวทุกงาน แล้วมึงตอบแทนด้วยการตัดชื่อออกเนี่ยนะ ไอ้ค่ายเหี้ย ใครนั่งเลือกเซ็มออกมาเจอกูหน่อยสัส','I bought every single for {m}, queued at dawn for every event, and this is what we get? Fuck this company, and fuck whoever sat there and signed off on this lineup'],
+  ['1','รอบนี้ไม่มี {m} แย่มากอะ เหตุผลก็ไม่บอกสักคำ','No {m} this time. Awful, and not one word about why'],
+  ['2q','อ๋อ {m} ไม่ติดเพราะ "ยังไม่ถึงเวลา" สินะ รอจนกูมีหลานก่อนมั้ย','Oh right, {m} just isn\'t "ready yet". Should I wait until I have grandkids?'],
+  ['3','{m} ทำทุกอย่างที่เขาสั่งแล้ว ยังไม่พออีกเหรอวะ จะเอาเหี้ยอะไรอีก','{m} did everything they asked. What the hell else do they want?'],
+  ['3O','ร้องไห้จนตาบวมแล้วต้องไปทำงานต่อ เพราะเซ็มเหี้ยๆ ลิสต์นี้ลิสต์เดียว','Cried my eyes out and still had to go to work, all because of this one shitty list'],
+  ['2','พลาดเซ็มมา {k} ซิงติดแล้ว ถ้าไม่คิดจะดันก็บอกแฟน {m} ตรงๆ ดิ อย่ามาให้ความหวัง ประสาทแดก','{k} singles in a row left out. If you never planned to push {m} just say it. Stop feeding us hope, it\'s driving me nuts'],
+  ['4','{k} ซิงแล้วนะโว้ย {k} ซิง! ไอ้พวกห้องประชุมแม่งตาบอดกันทั้งแผนกหรือไงวะ แฟน {m} ไม่ใช่ตู้เอทีเอ็มของพวกมึงนะเว้ย','{k} singles. {k}! Is that whole fucking meeting room blind? {m} fans are not your goddamn ATM'],
+  ['2ax','ก็สมควรมั้ยล่ะ {m} ไม่ติดแล้วจะโวยอะไรกันนักหนา ที่มันมีจำกัดโว้ย','Maybe that\'s just how it goes? Why is everyone screaming over {m}? There are limited spots, damn it'],
+  ['3ax','พูดกันตรงๆ ช่วงนี้ {m} แม่งเล่นเหมือนคนหมดไฟ จะเอาอะไรไปติดเซ็ม','Real talk, {m} has been performing like someone who already quit. Senbatsu with that? Come the fuck on'],
+  ['2O','ชอบ {m} ที่สุดก็จริง แต่ช่วงนี้ซ้อมไม่ถึงจริงๆ อะ กูโกรธค่ายครึ่งนึง โกรธความจริงอีกครึ่งนึง','{m} is my oshi and I\'ll say it anyway: it wasn\'t enough lately. Half mad at the company, half mad at reality'],
+  ['0','เห็นสเตจอัปเดตของ {m} หลังประกาศแล้วเจ็บ เจ้าตัวน่าจะเสียใจกว่าเราเยอะ เบาๆ กันหน่อยก็ดี','It hurts more for {m} than for any of us. Maybe tone it down a bit'],
+  ['3','ซิงนี้กูไม่ซื้อ บอกเลย ไม่มี {m} ก็ไม่มีตังกู ไปแดกยอดกับเด็กโปรดพวกมึงเถอะ','Not buying this one. No {m}, no money. Go feed on your favourites\' sales, assholes'],
+  ['1q','ขอบคุณค่ายที่ช่วยประหยัดเงินให้แฟน {m} อีกซิงนะคะ ซึ้งใจมาก','Thank you, dear company, for saving {m} fans money yet again. So touched'],
+  ['4','โคตรเหี้ยเลยว่ะรอบนี้ แฟน {m} ทำยอดแทบตาย งานจับมือก็ไม่เคยขาด สุดท้ายได้คำว่า "ครั้งหน้านะ" ไปแดก ครั้งหน้าพ่อง','This is so fucked. {m} fans bust our asses on sales, never miss an event, and get fed "maybe next time". Next time my ass'],
+ ],
+ // ---- the lineup itself is unfair ----
+ sen:[
+  ['2','เซ็ม {t} รอบนี้คือไร จับฉลากเหรอ ถามจริง','What is this {t} senbatsu? Did you draw straws? Serious question'],
+  ['3','เลือกเซ็มแบบนี้กูเอาชื่อใส่หมวกแล้วหยิบยังยุติธรรมกว่าเลยสัส','I could pull names out of a hat and it would be fairer than this shit'],
+  ['4','จะให้แฟนโหวต ให้แฟนซื้อ ให้แฟนต่อแถว แต่พอเลือกเซ็มแม่งไม่ฟังเหี้ยอะไรเลย แล้วจะถามความเห็นกูทำพระแสงอะไรวะ','You want us to vote, buy, queue, and then ignore every fucking word when you pick the senbatsu. So why the hell ask us at all?'],
+  ['1q','เกณฑ์การคัดเซ็มคืออะไรคะ อยากรู้เฉยๆ เผื่อมีจริง','What are the selection criteria? Just curious, in case they exist'],
+  ['2q','ยินดีด้วยกับสมาชิกประจำของ {t} ที่ใครๆ ก็เดาได้ตั้งแต่ปีที่แล้ว ตื่นเต้นจนหาวเลย','Congrats to the {t} regulars we all predicted a year ago. So thrilling I yawned'],
+  ['3','เด็กเส้นชัดๆ พวกมึงก็เห็น แค่ไม่มีใครกล้าพูดปะวะ','It\'s favouritism. You all fucking see it, you\'re just scared to say it'],
+  ['2d','เซ็มมันมีที่จำกัดปะวะ มึงใส่ทุกคนไม่ได้หรอก โตๆ กันแล้ว','There are only so many spots, damn it. You can\'t fit everyone. Grow up'],
+  ['3d','พวกมึงด่าเซ็มทุกซิงตั้งแต่กูเข้าด้อมมา พอผลออกมาดีก็หุบปากกันหมด แล้วก็กลับมาด่าใหม่','You bitch about the lineup every damn single, shut up when it does well, then start all over again'],
+  ['1','บางคนซ้อมแทบตายไม่ได้อะไร บางคนอยู่เฉยๆ ก็มีชื่อ ไม่ไหวอะ','Some work themselves to death for nothing, some just exist and get a spot. I can\'t'],
+  ['4l','ใส่ {o} เข้าไปอีกคนแม่งจะตายมั้ย กูเห็นลิสต์ {t} แล้วอยากปาโทรศัพท์ทิ้ง ไอ้คนเลือกแม่งไม่เคยดูเธียเตอร์ชัวร์ เหี้ยเอ๊ย','Would it fucking kill you to add {o}? I nearly threw my phone at that {t} list. Whoever picked it has clearly never seen a theater show in their life'],
+  ['2l','ไม่มี {o} = ไม่ใช่เซ็ม จบ ไม่ต้องมาเถียงกู','No {o}, not a senbatsu. Done. Don\'t bloody argue with me'],
+  ['0','ไลน์อัปมันก็โอเคนะ ที่ไม่โอเคคือไทม์ไลน์ตอนนี้ต่างหาก','The lineup is okay. It\'s this timeline that isn\'t'],
+  ['2','เปลี่ยนคนไปมาจนกูจำไม่ได้แล้วว่าวงนี้ใครเป็นตัวหลัก โคตรมั่ว','So many swaps I can\'t tell who leads {g} anymore. What a damn mess'],
+  ['3q','เลือกตั้งใช้เงินแฟน ส่วนเซ็มใช้อารมณ์ผู้ใหญ่ ระบบโคตรดี ปรบมือให้แม่งหน่อย','Elections run on fans\' money, senbatsu runs on some exec\'s mood. Brilliant fucking system, round of applause'],
+  ['3','จะดันใครก็ดันไป แต่อย่ามาพ่นว่า "ดูจากความพยายาม" ได้มั้ย กูจะอ้วก','Push whoever you want, just don\'t feed us that "based on effort" bullshit. Makes me want to puke'],
+ ],
+ // ---- the Center ----
+ cen:[
+  ['2','{m} เซ็นเตอร์อีกแล้ว โอเค รู้แล้วว่ารัก แต่วงมีคนอื่นมั้ยถามก่อน','{m} at center again. Yes, we get it, you love them. Are there other members in {g} or what?'],
+  ['3N','เซ็นเตอร์หน้าเดิมจนกูนึกว่าปกเก่า ค่ายแม่งขี้เกียจคิดชิบหาย','Same center so often I thought it was an old cover. This company is lazy as fuck'],
+  ['2q','ถ้าดวงอาทิตย์ไม่ขึ้นพรุ่งนี้ อย่างน้อยก็ยังมี {m} เป็นเซ็นเตอร์ อุ่นใจดี','The sun may not rise tomorrow, but at least {m} will still be center. Comforting'],
+  ['3aN','กูไม่ได้เกลียด {m} นะ แต่ยืนกลางแล้วแม่งไม่มีออร่าเหี้ยไรเลย ขอโทษที่พูดความจริง','I don\'t hate {m}, but there\'s zero fucking aura in that center spot. Sorry for being honest'],
+  ['3dO','ด่า {m} กันจังวะ พอเพลงออกมาก็เห็นฟังกันทุกคน ปากดีสัส','You all shit on {m} and then stream the song on repeat. Fucking hypocrites'],
+  ['4dO','เลิกเห่าใส่ {m} ได้แล้ว คนเลือกเซ็นเตอร์คือค่าย มึงแน่จริงไปด่าค่ายดิ ไอ้พวกเก่งแต่กับเด็กที่ตอบกลับไม่ได้ น่าสมเพชชิบหาย','Stop barking at {m}. The company picks the center, go yell at them. Bunch of cowards who only pick on someone who can\'t answer back. Fucking pathetic'],
+  ['4l','{o} แบกงานวงมาทั้งปีแล้วให้คนอื่นไปยืนกลาง {t} ค่ายเหี้ยไรวะเนี่ย กูไม่ได้หัวร้อนนะ กูแค่อยากเผาซีดีทิ้งทั้งลัง','{o} carried {g} all year and someone else gets the middle of {t}? What the fuck is this company? I\'m not mad, I just want to burn every CD I own'],
+  ['2l','ตำแหน่งนั้นต้องเป็น {o} เถียงมาก็บล็อก','That spot belongs to {o}. Argue and I\'ll damn well block you'],
+  ['1','เซ็นเตอร์ {k} ซิงติดคือเกินไปมาก คนอื่นหมดกำลังใจพอดี','{k} singles in a row at center is way too much. Everyone else will just give up'],
+  ['3','{k} ซิงติดแล้วโว้ย จะยืนจนรากงอกเลยมั้ย ให้คนอื่นเขาได้เกิดบ้างเถอะแม่ง','{k} in a row. Are they growing roots there? Let someone else have a fucking chance'],
+  ['2O','กูก็แฟน {m} นะ แต่บอกเลยรอบนี้ไม่อยากให้เป็นเซ็นเตอร์ เหนื่อยรับดราม่าแทน','I\'m a {m} fan and even I didn\'t want this center. Tired of eating all the damn drama'],
+  ['0','เซ็นเตอร์เป็นตำแหน่งที่โดนด่าทุกคนแหละ ใครยืนก็เหมือนกัน','Whoever stands in the middle gets dragged. It\'s been like that forever'],
+  ['3axN','เสียงก็งั้นๆ เต้นก็งั้นๆ แต่ได้ยืนกลาง {m} แม่งมีดีอะไรที่กูมองไม่เห็นวะ','Voice is meh, dancing is meh, still center. What the hell does {m} have that I\'m not seeing?'],
+  ['2','ให้ {m} เป็นเซ็นเตอร์น่ะได้ แต่เพลงต้องดีด้วยดิวะ ไม่ใช่โยนให้รับกรรมคนเดียว','{m} at center is fine, but give them a decent damn song. Don\'t throw one person to the wolves'],
+  ['3q','ค่าย: "เราให้โอกาสทุกคนเท่ากัน" / {m} เซ็นเตอร์รอบที่ {k} / ตลกสัส','Company: "everyone gets an equal chance" / {m}: center number {k} / funny as fuck'],
+ ],
+ // ---- wishes for a Center or a spot ----
+ want:[
+  ['2','ให้ {m} เป็นเซ็นเตอร์สักซิงแม่งจะล่มจมมั้ยวะ ลองดูก่อน','Would the damn building collapse if {m} got one center? Try it'],
+  ['3O','กูจะบ่นเรื่อง {m} จนกว่าค่ายจะรำคาญแล้วทำตาม สัสเอ๊ย','I will bitch about {m} until the company gives in just to shut me up'],
+  ['4O','รอเป็นปีๆ แล้วนะเว้ย {m} ต้องทำอีกกี่ร้อยสเตจถึงจะพอใจพวกมึง ไอ้พวกตาถั่ว กูแก่จนจะแกรดก่อนเมมแล้วเนี่ย เหี้ยเอ๊ย','Years of waiting. How many hundred stages does {m} have to do for you blind bastards? I\'ll graduate from life before they get a chance, fuck'],
+  ['1','เอาแท็กขึ้นเทรนด์กันทุกคน เงียบไปก็ไม่มีใครเห็นหรอก แย่มากที่ต้องมาขอกันแบบนี้','Get the tag trending. Awful that we have to beg like this'],
+  ['2q','ค่ายไม่เห็นแท็กนี้หรอก กำลังยุ่งกับการไม่เห็นแท็กอื่นอยู่','The company won\'t see this tag. They\'re busy not seeing the other damn ones'],
+ ],
+ // ---- defending the company or the choice ----
+ def:[
+  ['2d','บ่นกันประสาทแดก ฟังเพลงกันก่อนมั้ยค่อยด่า','You\'re all losing your damn minds. Listen to the song first, then complain'],
+  ['3d','พวกมึงเก่งกันขนาดนี้ไปเปิดค่ายเองเลยดิ กูจะรอดูวันเจ๊ง','If you\'re all so fucking smart, start your own agency. I\'ll bring popcorn for the bankruptcy'],
+  ['1d','ทีมงานเขาก็มีเหตุผลแหละ เลิกคิดแทนกันสักวันได้มั้ย','They have reasons. Can we stop playing manager for one day?'],
+  ['3d','ด่าค่ายทุกวันแต่ซีดีเต็มห้อง มึงนั่นแหละที่เลี้ยงมันไว้ อย่ามาทำเป็นหัวหมอ','You curse the company daily with a room full of CDs. You\'re the one feeding them, dumbass'],
+  ['2dq','ใช่ๆ ทุกคนในไทม์ไลน์นี้เป็นโปรดิวเซอร์กันหมดเลย เก่งจัง','Sure, sure, every damn person here is a producer. Impressive'],
+ ],
+ // ---- a lineup people like ----
+ senok:[
+  ['2','เออ รอบนี้เซ็มโคตรดีว่ะ ชมเป็นนะ ไม่ได้ด่าอย่างเดียว','Okay, this lineup is damn good. See? I can say nice things too'],
+  ['3','เหี้ย ไลน์อัป {t} อย่างโหด ใครเลือกวะ ขึ้นเงินเดือนให้มันเดี๋ยวนี้','Holy shit, this {t} lineup is insane. Whoever picked it, give them a raise right now'],
+  ['3','สัส กูเตรียมคำด่าไว้แล้วนะ แต่ออกมาดีจนต้องลบทิ้ง','Damn it, I had my insults ready and it\'s so fucking good I had to delete them'],
+  ['2q','ค่ายเลือกเซ็มถูกใจกู วันนี้หวยต้องออกแล้ว','The company picked a lineup I like. Buying a damn lottery ticket today'],
+  ['1','ไม่มีอะไรให้บ่นเลย แย่มาก ว่างเลยวันนี้','Nothing to complain about. Terrible, my whole day is free'],
+ ],
+ // ---- something good happened to {m} ----
+ joy:[
+  ['3','เหี้ยยย {m}!! กูกรี๊ดจนข้างห้องเคาะกำแพงแล้ว','Holy shit, {m}!! I screamed so loud the neighbours are banging on the wall'],
+  ['3','สัส ดีใจชิบหาย {m} สมควรได้มาตั้งนานแล้ว','Fuck yes, I\'m so damn happy. {m} deserved this ages ago'],
+  ['2O','ร้องไห้แบบโคตรน่าเกลียดกลางรถไฟเพราะ {m} ไม่แคร์ใครทั้งนั้น','Ugly crying on the train because of {m} and I don\'t give a damn'],
+  ['3dO','ไอ้พวกที่เคยบอกว่า {m} ไม่มีวันไปถึงไหน ออกมากราบขอโทษเรียงตัวเลย สัส','Everyone who said {m} would never make it, line up and apologise. Yes, all of you fuckers'],
+  ['4O','กูบอกแล้ว! กูบอกพวกมึงแล้ว! {m} แม่งของจริง! ใครเคยหัวเราะกูไว้ วันนี้กูจะกลับไปเมนต์ใต้โพสต์พวกมึงทีละอัน เหี้ยเอ๊ย โคตรสะใจ','I told you! I fucking told you! {m} is the real deal! Everyone who laughed at me, I\'m replying to your old posts one by one. God this feels good'],
+  ['2N','ไม่ใช่โอชิกูนะ แต่เรื่อง {m} นี่โคตรสมควรอะ ยอม','Not my oshi, but {m} damn well earned it. Respect'],
+  ['1x','ดีใจด้วยแหละ แต่เดี๋ยวก็มีคนอวยจนเลี่ยนอีก ไม่ไหว','Good for {m}, I guess. Now comes the over-hyping. Ugh'],
+  ['2xqN','ปรบมือให้ {m} ด้วยค่า อีกสองวันค่ายก็ลืม เชื่อกู','A round of applause for {m}. The company will forget in two damn days, trust me'],
+  ['3sO','{m} ดีใจแล้วยิ้มแบบนั้นคือไม่ไหว กูจะเอาอะไรไปต้านวะสัส แต่งงานกับกูที (ล้อเล่น) (ไม่ได้ล้อเล่น)','That smile {m} did when it was announced? I have no defence against that shit. Marry me (joking) (not joking)'],
+  ['2lN','โอเค ยินดีกับ {m} ด้วย แล้ว {o} ล่ะ? เมื่อไหร่จะถึงคิววะ','Okay, congrats {m}. And {o}? When the hell is it {o}\'s turn?'],
+ ],
+ // ---- General Election ----
+ gelose:[
+  ['3O','กูกดบัตรให้ {m} จนเงินเหลือติดบัญชีสองหลัก ยังร่วง เหี้ยเอ๊ย โคตรเจ็บ','I voted for {m} until my account had two digits left and the rank still dropped. Fuck, that hurts'],
+  ['4','คะแนนตกแล้วมาโทษเมม พวกมึงที่บอกรัก {m} ทุกวันน่ะซื้อกันกี่ใบวะ ห้ะ? ปากดีแต่กระเป๋าตังไม่เคยเปิด อย่ามาสะเออะร้องไห้','The rank dropped and you blame the member? All you daily "I love {m}" people, how many fucking CDs did you buy? Loud mouths, closed wallets. Don\'t you dare cry now'],
+  ['2','ผลออกมาแบบนี้คือประสาทแดก ปีหน้าเอาใหม่ {m} ไม่ได้แพ้ แฟนต่างหากที่แพ้','This result is driving me insane. {m} didn\'t lose. We damn well did'],
+  ['3ax','เลิกอวยได้แล้ว ตัวเลขมันฟ้อง ความนิยมจริงของ {m} มันก็แค่นี้แหละวะ','Stop hyping. Numbers don\'t lie, this is how fucking popular {m} really is'],
+  ['2q','แฟน {m} บอก "ปีนี้ท็อปแน่" มาสามปีติดแล้วนะ เอ็นดูความมั่นใจ','{m} fans have said "top this year" three damn years running. I admire the confidence'],
+  ['3','ค่ายไม่โปรโมต {m} ทั้งปีแล้วหวังให้แฟนแบกอันดับ ไอ้ห่า เอาเปรียบชิบหาย','Zero promotion for {m} all year and they expect the fans to carry the ranking. Exploitative as shit'],
+  ['0','อันดับไม่ได้บอกว่าใครพยายามแค่ไหน ขอบคุณ {m} ที่ยืนพูดบนเวทีได้ทั้งที่น้ำตาคลอ','A rank doesn\'t show the effort. Thank you, {m}, for standing up there and speaking'],
+ ],
+ gevote:[
+  ['2','เงินเดือนออกวันนี้ หมดวันนี้ ก็เลือกตั้งนี่หว่า โคตรบ้า','Got paid today, broke today. It\'s election season, damn it'],
+  ['3','ระบบเลือกตั้งคือใครรวยกว่าชนะ เลิกโลกสวยกันได้แล้วสัส','The election is about who has the richest fans. Stop with the fairy tales, for fuck\'s sake'],
+  ['4','ไอ้พวกที่บอกว่า "โหวตด้วยใจ" แม่งไม่เคยซื้อสักใบ แต่พอผลออกมาพิมพ์ด่ายาวสามหน้า มึงเอาใจไปแลกซีดีที่เคาน์เตอร์ดูดิ๊ เขาจะไล่มึงออกมามั้ย','You "I vote with my heart" people never buy a single fucking CD, then write three pages of rage when the results come out. Try paying with your heart at the counter, see if they throw you out'],
+  ['2l','กูทุ่มให้ {o} คนเดียว ใครจะว่าโง่ก็ช่างแม่ง','All in on {o}. Call me stupid, I don\'t give a damn'],
+  ['2q','สรุปเลือกตั้งปีนี้ คนชนะคือค่าย เหมือนทุกปี','This year\'s election winner: the company. Same as every damn year'],
+  ['3l','ถ้า {o} ไม่ติดท็อป กูจะลบแอป จะเผาแท่งไฟ จะ... เออ ปีหน้าก็กลับมาซื้ออีกอยู่ดีแม่ง','If {o} doesn\'t make the top I\'ll delete everything, burn my penlight and... who am I kidding, I\'ll be back buying next year, fuck'],
+  ['1','ต่างด้อมกันก็ลุ้นด้วยกันได้ปะ ทำไมต้องแขวะกันทุกปี ไม่ไหว','Different fandoms can enjoy this together. The yearly sniping is too much'],
+ ],
+ // ---- Special Single voting ----
+ ssv:[
+  ['2','โหวต {t} กันเหมือนชีวิตขึ้นอยู่กับมัน กูก็ด้วย ประสาทกันหมด','Voting on {t} like our lives depend on it. Me too. We\'re all bloody insane'],
+  ['3','ถ้าผล {t} ออกมาหน้าเดิมทั้งแผงอีก กูจะขำให้ฟันร่วง ค่ายจัดโหวตทำเหี้ยไรก่อน','If {t} ends up the same faces again I\'ll laugh my teeth out. Why the fuck hold a vote then?'],
+  ['2l','เทให้ {o} ใน {t} หมดหน้าตักแล้ว ใครไม่โหวตไม่ต้องมาคุยกับกู','Everything I have goes to {o} in {t}. If you didn\'t vote, don\'t damn well talk to me'],
+  ['3','ด้อมใหญ่กวาดหมดเหมือนเดิม พวกวงเล็กก็ได้แค่ยืนดู ระบบเหี้ยไรวะเนี่ย','Big fandoms sweep everything while the small groups watch. What kind of shitty system is this?'],
+  ['4','โหวตจนนิ้วล็อก สุดท้าย {t} มาบอกว่าคะแนนไม่พอ กูไม่เชื่อแม่งหรอก เอาตัวเลขมาวางให้ดูทั้งหมดดิ๊ ถ้าไม่มีอะไรปิดบังก็กางมาเลยสัส','Voted until my thumb locked, and {t} tells me it wasn\'t enough. I don\'t fucking believe it. Put every number on the table if there\'s nothing to hide'],
+  ['3','{m} ได้คะแนนขนาดนี้ใน {t} ไอ้พวกที่เคยดูถูกไปนั่งเงียบๆ มุมห้องเลยไป','{m} doing this well in {t}? Everyone who looked down on them can go sit in the fucking corner'],
+  ['1','คนโหวตเยอะ คนบ่นเยอะกว่า {t} นี่ดราม่ามาก','Lots of voters, even more complainers. {t} is awful for my nerves'],
+  ['2q','ผล {t} ยังไม่ออก แต่คำด่ากูร่างไว้แล้วสองเวอร์ชัน','{t} results aren\'t out but I already have two versions of my damn rant drafted'],
+ ],
+ // ---- graduation ----
+ grad:[
+  ['3O','ไม่ กูไม่รับรู้ {m} ยังไม่แกรด พวกมึงหลอกกู เหี้ยเอ๊ย','No. I refuse. {m} is not graduating. You\'re all fucking lying to me'],
+  ['3','{m} ให้วงนี้มาทั้งชีวิตวัยรุ่น แล้วค่ายทำอะไรให้บ้างวะ ถามจริงเถอะแม่ง','{m} gave {g} their whole youth. What the fuck did the company give back?'],
+  ['4O','กูโมโหตัวเองที่ไปงานจับมือไม่ครบ โมโหค่ายที่ไม่เคยดัน {m} โมโหไอ้พวกที่เพิ่งมารักตอนเขาจะไป แม่งไปอยู่ไหนกันมาวะ ตอนเขารอพวกมึงอยู่ทุกวันอะ','Mad at myself for every event I skipped, mad at the company for never pushing {m}, and mad at everyone who suddenly loves them now. Where the fuck were you when {m} was waiting for you every day?'],
+  ['2','พอประกาศแกรดค่อยได้โซโล่ ได้สปอตไลต์ โคตรจะตลกร้าย','Solo and spotlight only after the graduation announcement. That\'s some damn dark comedy'],
+  ['2q','เดี๋ยวก็มีซีดีรวมภาพแกรดของ {m} ขาย สามแบบสามปก ค่ายไม่เคยพลาดเรื่องนี้','Here come the {m} graduation photo sets, three types, three covers. The one damn thing the company never misses'],
+  ['1','ไม่อยากอ่านคอมเมนต์ใครตอนนี้ ใจแย่มาก ขอเงียบๆ กับรูปเก่าของ {m} สักคืน','Feeling awful. One quiet night with old photos of {m}, please'],
+  ['0','ด่ากันได้ทุกเรื่อง แต่เรื่อง {m} แกรดขอสักวันเถอะ ไม่ต้องทะเลาะกัน','We can fight about everything else. Not today, not over {m} leaving'],
+  ['3N','กูเคยบ่นเรื่อง {m} ไว้เยอะ แต่พอจะไปจริงๆ แม่งโหวงว่ะ อย่าบอกใครนะ','I talked a lot of shit about {m}. Now they\'re really leaving it feels empty as hell. Don\'t tell anyone'],
+ ],
+ // ---- stages and concerts ----
+ perf:[
+  ['3','โชว์วันนี้คือเหี้ยมาก ดีเหี้ยๆ เสียงกูไม่เหลือแล้ว','Tonight\'s show was fucking unreal. I have no voice left'],
+  ['3','{m} วันนี้เดือดสัส ใครบอกว่าเล่นไม่เต็ม ออกมาตบกับกู (ด้วยแท่งไฟ)','{m} went hard as fuck today. Anyone who says otherwise can fight me (with penlights)'],
+  ['2','คนข้างๆ กูยกมือถือถ่ายทั้งเพลง บังทั้งแถว มารยาทไปไหนหมดวะ','The guy next to me held up a phone the whole song and blocked the row. Where the hell are your manners?'],
+  ['4','ไอ้ห่าที่ตะโกนแทรกตอน MC น่ะ มึงคิดว่ามึงตลกเหรอ คนทั้งฮอลล์เขาจ่ายเงินมาฟังเมม ไม่ได้มาฟังเสียงควายๆ ของมึง รอบหน้านอนอยู่บ้านไปเลยไป','To the asshole shouting over the MC: you think you\'re funny? Everyone paid to hear the members, not your braying. Stay the fuck home next time'],
+  ['2q','บัตรแพง ที่นั่งหลังเสา เห็น {m} ครึ่งตัว คุ้มมาก ครึ่งนั้นสวยดี','Expensive ticket, seat behind a pillar, saw half of {m}. Worth it, that half was great, damn it'],
+  ['3sO','{m} วันนี้เซ็กซี่ชิบหาย กูลืมโบกแท่งไฟไปเลย ยืนอ้าปากค้างทั้งเพลง','{m} was so damn hot today I forgot to wave my penlight. Stood there with my mouth open the whole song'],
+  ['3s','ท่อนที่ {m} มองกล้องแล้วยิ้มมุมปากคือผิดกฎหมายมั้ยวะ กูใจสั่นจนต้องนั่ง','That smirk {m} gave the camera should be illegal. I had to fucking sit down'],
+  ['2tl','ทั้งโชว์กูดูคนเดียวคือ {o} คนอื่นยืนตรงไหนไม่รู้ จำไม่ได้ ไม่ได้มอง','Watched {o} the entire show. No damn clue where anyone else was standing'],
+  ['3','ปรบมือให้ทุกคนบนเวทีวันนี้ ส่วนระบบเสียงแม่งไปตายซะ','Applause for everyone on stage. The sound system can go to hell'],
+  ['1','ดีอะ แต่เซ็ตลิสต์เดิมมากกก เริ่มไม่ไหวแล้ว เปลี่ยนบ้าง','Good show, but that same old setlist is getting awful'],
+  ['2','{m} เต้นแบบไม่ห่วงสวยเลย กูยอมใจว่ะ โคตรทุ่ม','{m} danced without caring how it looked. Damn, that commitment'],
+  ['0','กลับบ้านมาแบบเงียบๆ เพราะยังไม่อยากให้วันนี้จบ','Went home quietly because I didn\'t want today to end'],
+ ],
+ // ---- a stage that did not go well (a real low score) ----
+ perfbad:[
+  ['3','สเตจวันนี้แม่งเละ บอกว่าดีคือโกหก แฟนจ่ายตังมานะเว้ย','That stage was a fucking mess. Saying it was good is lying. People paid for this'],
+  ['2','บล็อกกิ้งชนกันสองรอบ เข้าท่อนผิดอีก วันนี้ไม่ได้ซ้อมกันมาเหรอวะ','Bumped into each other twice, missed an entrance. Did nobody damn well rehearse?'],
+  ['3a','{m} เต้นหลุดท่อนฮุกชัดมาก แล้วยิ้มกลบ กูเห็นนะโว้ย','{m} blew the chorus and tried to smile through it. I fucking saw that'],
+  ['4','จะโทษเมมก็ไม่ถูก ตารางแม่งอัดจนไม่มีเวลาซ้อม แล้วส่งขึ้นเวทีไปให้คนด่า ไอ้ผู้จัดการตารางน่ะ มึงลองมาเต้นสามรอบต่อวันดูมั้ยสัส','Can\'t even blame the members. The schedule is packed until there\'s no time to rehearse, then they get sent out to be roasted. Whoever plans this shit should try three shows a day'],
+  ['2d','พลาดวันเดียวขุดกันยับ มึงทำงานไม่เคยพลาดเลยเนอะ คนเก่ง','One off day and you\'re digging graves. You never make a damn mistake at work, huh, genius?'],
+  ['3dO','{m} พลาดไปก้าวเดียว ที่เหลือแบกทั้งเวที ทำไมไม่พูดถึงวะ ไอ้พวกจ้องจับผิด','{m} missed one step and carried the rest of the show. Funny how you nitpicking bastards leave that part out'],
+  ['1q','โชว์มีความเป็นธรรมชาติมาก คือไม่เหมือนกันสักคน','Very natural show. As in, no two people doing the same move'],
+  ['1','วันนี้พลังไม่มีเลยอะ ดูเหนื่อยกันหมด แย่','No energy today, everyone looked exhausted. Bad'],
+ ],
+ // ---- handshake / 2-shot / festival events ----
+ hsgood:[
+  ['3O','ได้คุยกับ {m} แค่ไม่กี่วิ แต่กูจะเล่าให้ลูกหลานฟังยันตาย สัสเอ๊ย ดีมาก','A few seconds with {m} and I\'ll tell my grandkids about it until I die. Fuck, that was good'],
+  ['3s','{m} ตัวจริงโคตรสวย กูพูดไม่ออก ได้แต่ยืนอ้ำๆ อึ้งๆ แล้วหมดเวลา ไอ้ควายกูเอง','{m} is so fucking gorgeous in person I just stood there stammering until time was up. I\'m the idiot'],
+  ['2','ต่อแถวสามชั่วโมงเพื่อสิบวินาที คุ้มมั้ย คุ้มดิวะ','Three hours in line for ten seconds. Worth it? Damn right'],
+  ['2tj','โอชิกูยิ้มให้คนข้างหน้านานกว่ากูสองวิ กูนับอยู่ หึงว่ะ','{o} smiled at the person ahead of me two seconds longer. I counted. Damn right I\'m jealous'],
+  ['1','{m} จำชื่อเราได้ จบแล้วชีวิต แย่มาก เลิกไม่ได้แล้ว','{m} remembered my name. Terrible news, I can never leave now'],
+  ['2q','หมดตัวอย่างเป็นทางการ แต่ใจเต็ม ธนาคารไม่รับใจก็เท่านั้นเอง','Officially broke with a full heart. Too bad the damn bank doesn\'t take hearts'],
+ ],
+ hstired:[
+  ['3','คิวแม่งยาวเหี้ยๆ สตาฟฟ์ก็ไล่เหมือนต้อนวัว จัดงานเป็นมั้ยวะ','The line was fucking endless and staff herded us like cattle. Do you even know how to run an event?'],
+  ['4','จ่ายไปเท่าไหร่ไม่รู้ ได้ยืนหน้า {m} สามวิแล้วโดนผลักออก ไอ้สตาฟฟ์เสื้อดำ มึงผลักแรงกว่านี้กูล้มแล้วสัส งานหน้าจัดคนที่มีมารยาทมาหน่อยเถอะ','Paid god knows how much for three seconds with {m} before being shoved out. Hey, black-shirt staff, push any harder and I\'m on the floor. Hire someone with fucking manners next time'],
+  ['2','{m} ดูเหนื่อยมาก ใครจัดคิวให้เยอะขนาดนี้วะ คนนะไม่ใช่เครื่องจักร','{m} looked exhausted. Who the hell booked that many slots? They\'re people, not machines'],
+  ['3','ไอ้พวกมาพูดจาทุเรศใส่เมมตอนถึงคิว มึงไม่ใช่แฟน มึงคือภาระ ออกจากด้อมไปเลย','If you say creepy crap to members at the booth you\'re not a fan, you\'re a fucking burden. Get out of this fandom'],
+  ['2axN','{m} ทำหน้าเบื่อใส่แฟนชัดมาก กูต่อแถวมาเพื่อสิ่งนี้เหรอวะ','{m} looked bored as hell. That\'s what I queued for?'],
+  ['3dO','คนที่ว่า {m} ทำหน้าเหนื่อย มึงลองยิ้มวันละสามพันคนดูดิ๊ ปากหมา','To whoever says {m} looked tired: try smiling at three thousand people a day, asshole'],
+  ['1q','ประสบการณ์สุดพิเศษ: ยืนตากแดดดูหลังคนอื่นสามชั่วโมง','A premium experience: three hours in the sun staring at someone\'s back'],
+ ],
+ // ---- dating news and rumours ----
+ date:[
+  ['3','ข่าว {m} มีแฟน แล้วไงวะ เขาก็คน พวกมึงโกรธเหมือนโดนบอกเลิกเองอะ','{m} is dating. So fucking what? You\'re acting like you got dumped yourselves'],
+  ['4aO','กูซื้อเป็นร้อยแผ่น ลางานไปทุกอีเวนต์ แล้วมารู้ข่าวจากเว็บพาดหัวเหี้ยๆ เนี่ยนะ {m} มึงเห็นแฟนเป็นตัวอะไรวะ กูไม่ได้โกรธที่มีแฟน กูโกรธที่โดนหลอก','Hundreds of CDs, days off for every event, and I find out from some shitty headline? What are we to you, {m}? I\'m not mad about the dating. I\'m mad about being fucking lied to'],
+  ['3aj','หึงโว้ย ไม่ต้องมาสอนกู รู้หมดแหละว่าไม่ใช่เจ้าของ แต่แม่งเจ็บอะ {m}','Yes I\'m jealous, don\'t fucking lecture me. I know I don\'t own anyone. It still hurts like hell, {m}'],
+  ['3sj','ไอ้คนที่ได้จับมือ {m} นอกงานจับมือน่ะ มึงใช้บัตรกี่ใบวะ กูอยากรู้','Whoever gets to hold {m}\'s hand outside a handshake event: how many fucking tickets did that cost you?'],
+  ['2q','ใจเย็นนะทุกคน ยังไงพวกเราก็ไม่ได้อยู่ในลิสต์ตั้งแต่แรกแล้ว','Calm down, everyone. We were never on the damn list to begin with'],
+  ['2x','กฎก็มี สัญญาก็เซ็น พอทำผิดบอก "เป็นคนเหมือนกัน" ตลก','There are rules, there\'s a contract, and suddenly it\'s "they\'re only human". What a damn joke'],
+  ['4a','จะรักใครก็รักไป แต่อย่าให้แฟนต้องมารู้จากรูปแอบถ่ายตอนตีสอง {m} แม่งไม่ระวังตัวเหี้ยอะไรเลย เพื่อนในวงซวยกันทั้งวงเพราะเรื่องนี้ คิดบ้างดิวะ','Love who you want, but don\'t let us find out from blurry 2 a.m. photos. {m}, that was careless as fuck, and now the whole group pays for it. Think, for once'],
+  ['3d','พวกมึงไล่ให้คนอื่นแกรดเพราะเขามีความรัก แล้วตัวมึงเองมีใครรักยัง ไปหาก่อนไป','You want someone fired for being in love. Does anyone love you yet? Go sort that shit out first'],
+  ['1','ข่าวลือล้วนๆ รูปก็เบลอ แย่มากที่เชื่อกันไปแล้วครึ่งไทม์ไลน์','Pure rumour with a blurry photo and half the timeline already believes it. Awful'],
+  ['3O','กูยังอยู่กับ {m} นะ แต่ขอไปร้องไห้ก่อนสามวัน แม่งเอ๊ย','I\'m staying with {m}. I just need three days to cry first, goddammit'],
+  ['2lN','ของแบบนี้ {o} ไม่เคยมี กูเลือกคนถูกแล้ว (ปาดเหงื่อ)','{o} would never. I chose damn well (wipes sweat)'],
+ ],
+ // ---- scandals and bad news ----
+ scan:[
+  ['3a','{m} คิดก่อนทำบ้างก็ดีนะเว้ย เพื่อนทั้งวงต้องมารับเละเพราะมึงคนเดียว','Think before you act for once, {m}. The whole group is eating shit because of you'],
+  ['4a','กูแก้ตัวให้ {m} มากี่รอบแล้ววะ ทุกรอบบอกว่าจะปรับปรุงตัว แล้วก็มีเรื่องใหม่อีก กูเหนื่อยแล้วสัส รอบนี้ไม่มีใครช่วยแก้ให้แล้วนะ รับผิดชอบเองบ้างเหอะ','How many times have I defended {m}? Every time it\'s "I\'ll do better" and then new crap. I\'m fucking done. Nobody is covering for you this time, own it'],
+  ['2','เรื่อง {m} นี่ยังไม่รู้อะไรจริงเลย ตัดสินกันไปแล้ว ประสาทแดกทั้งไทม์ไลน์','Nobody knows what really happened with {m} and you\'ve all passed sentence. This timeline is damn insane'],
+  ['3','ค่ายเงียบทำเหี้ยไรวะ ปล่อยให้ {m} โดนรุมอยู่คนเดียว','Why the fuck is the company silent while {m} gets dogpiled alone?'],
+  ['2q','รอแถลงการณ์ "ขออภัยในความไม่สบายใจ" ฉบับที่ร้อย ก๊อปวางได้เลย','Waiting for "we apologise for any concern caused" number one hundred. Just damn well copy-paste it'],
+  ['3xaN','กูบอกตั้งนานแล้วว่า {m} แม่งเฟก ไม่มีใครฟังกูเลย เป็นไงล่ะ','I said ages ago that {m} is fake as shit. Nobody listened. Well?'],
+  ['4','ไอ้พวกที่แห่กันไปด่าในช่องส่วนตัวเมมน่ะ พวกมึงไม่ได้ผดุงความยุติธรรมเหี้ยอะไรหรอก มึงแค่อยากมีที่ระบาย น่าสมเพชสัสๆ','To the mob flooding a member\'s messages: you\'re not serving justice, you just want somewhere to dump your shit. Absolutely fucking pathetic'],
+  ['1','ผิดหวังแหละ แต่รอฟังเจ้าตัวก่อน ไม่ไหวกับคนที่รีบด่าเอายอด','Disappointed, yes. Still waiting to hear from {m}. Can\'t stand people farming likes off this'],
+  ['2aO','โอชิกูเองแหละ แต่เรื่องนี้ {m} ผิดจริง กูไม่แก้ตัวให้ โคตรเสียใจ','My own oshi and I\'ll say it: {m} was wrong. No excuses. Damn, it hurts'],
+ ],
+ ndef:[
+  ['3d','ใครแตะ {m} ผ่านกูไปก่อน ไอ้พวกหิวแสง','Come through me first if you want {m}, you attention-starved fucks'],
+  ['2d','อ่านแค่พาดหัวแล้วด่าเป็นหน้ากระดาษ การศึกษาช่วยอะไรพวกมึงไม่ได้เลยเหรอวะ','You read the headline and wrote a page of hate. Did school teach you nothing, damn it?'],
+  ['4d','พวกมึงนี่แม่งเหมือนแร้ง ได้กลิ่นดราม่าเป็นบินมา ตอน {m} ทำงานดีๆ ไม่เคยเห็นหัวสักตัว พอมีเรื่องมารุมทึ้ง ไสหัวไปเลยไป เหี้ยเอ๊ย','You\'re fucking vultures. Never around when {m} does good work, but one whiff of drama and here you all come. Piss off'],
+  ['1','ไม่ว่าเรื่องจะเป็นยังไง เราก็ยังอยู่ข้าง {m} นะ คนด่าแย่มาก','Whatever happens, still with {m}. The haters are awful'],
+  ['2q','นักสืบโซเชียลเต็มไปหมด คดีจริงไม่เห็นช่วยเขาจับบ้าง','So many internet detectives. Go solve a real damn case'],
+  ['3O','รัก {m} ตอนดังก็ง่ายดิวะ กูรักตอนคนเกลียดนี่แหละสัส','Loving {m} at the top is easy. I love them when everyone hates them, damn it, that\'s the fucking point'],
+ ],
+ stalk:[
+  ['3','ไอ้พวกตามเมมถึงบ้านแม่งไม่ใช่แฟน เป็นโรคจิต แจ้งความให้เข็ด','People who follow members home aren\'t fans, they\'re fucking creeps. Call the police'],
+  ['4','ค่ายมัวทำเหี้ยอะไรอยู่ เมมโดนตามขนาดนี้ยังให้กลับบ้านเอง จ้างคนดูแลเพิ่มเดี๋ยวนี้เลยสัส เงินขายซีดีไปไหนหมดวะ','What the fuck is the company doing? Members are being followed and still go home alone. Hire security now. Where does all the CD money go?'],
+  ['2','เส้นมันอยู่ตรงไหนรู้ๆ กันอยู่ คนที่ข้ามคือทุเรศ จบ','Everyone knows where the line is. Crossing it is damn disgusting. End of story'],
+ ],
+ // ---- management ----
+ mgmt:[
+  ['3','ค่ายนี้แม่งทำเป็นอยู่สองอย่าง ขึ้นราคากับเงียบ','This fucking company knows two things: raising prices and staying silent'],
+  ['4','แฟนเตือนแล้ว เตือนอีก เขียนเป็นหน้า แท็กขึ้นเทรนด์ แม่งก็ยังทำเหมือนเดิม พอยอดตกก็มาทำหน้างง ไอ้เหี้ย กูเตือนมึงมาทั้งปีแล้ว!','We warned you, wrote pages, got it trending, and nothing changed. Now sales drop and you look surprised? You dumb fucks, we told you all year!'],
+  ['2','ผู้บริหารเคยดูวงตัวเองบ้างมั้ยเนี่ย โคตรสงสัย','Has management ever watched their own group? I honestly damn well wonder'],
+  ['1q','"รับฟังทุกความเห็น" แปลว่า อ่านแล้วปิดแท็บ','"We value all feedback" means they read it and closed the tab'],
+  ['3','ดันก็ไม่สุด พักก็ไม่ให้พัก จะเอายังไงกับ {g} กันแน่วะแม่ง','No real push, no real rest. What the hell do you even want with {g}?'],
+  ['3q','แผนระยะยาวของค่าย: หนึ่ง ทำพลาด สอง เงียบ สาม ขายบ็อกซ์เซ็ต อัจฉริยะสัส','The company\'s long-term plan: 1. fuck up 2. silence 3. sell a box set. Genius'],
+  ['2d','ค่ายก็ห่วยแหละ แต่ยังไงกูก็รัก {g} อยู่ดี เบื่อตัวเอง','The company sucks, but I still love {g}. I\'m sick of my damn self'],
+  ['4l','{o} อยู่มากี่ปีแล้ว งานเดี่ยวสักงานยังไม่เคยได้ ถ้าไม่รู้จะใช้คนยังไงก็ลาออกไปขายข้าวแกงเถอะ ไอ้พวกบริหารเหี้ยๆ','Years, and {o} still hasn\'t had one solo job. If you don\'t know how to use talent, quit and go sell lunch boxes, you useless management fucks'],
+  ['2','{k} ซิงแล้วยังไม่เรียนรู้อะไรเลย เก่งมาก ในทางที่ผิด','{k} singles and still learned nothing. Impressive, in the worst damn way'],
+ ],
+ // ---- songs, MV, costumes ----
+ musup:[
+  ['3','เพลง {s} แม่งดีเหี้ยๆ กูวนมาสี่สิบรอบแล้ว ข้างบ้านร้องได้แล้วมั้ง','{s} is so fucking good. Forty plays in, the neighbours probably know it by heart'],
+  ['2','ท่อนฮุก {s} ติดหัวจนกูนอนไม่หลับ ประสาทแดก แต่ก็กดฟังอีก','The {s} hook won\'t let me sleep. It\'s driving me nuts. Playing it again, damn it'],
+  ['3','โคตรพ่อโคตรแม่เพลงอะ {s} ใครบอกวงนี้หมดมุกแล้วไปล้างหูมา','{s} is a motherfucker of a song. Whoever said {g} ran out of ideas, go wash your ears'],
+  ['2q','{s} ดีจนกูสงสัยว่าใครในค่ายเผลอทำงาน','{s} is so good I suspect someone at the company accidentally did their damn job'],
+  ['1x','{s} ก็ดีนะ แต่แฟนอวยเว่อร์ไปมาก ไม่ไหว','{s} is fine, but the hype is way over the top. Ugh'],
+  ['3l','{s} ดีสัส แต่ถ้า {o} ได้ไลน์มากกว่าสองวิจะดีกว่านี้','{s} is fucking great. Would be better if {o} got more than two seconds of lines'],
+ ],
+ musdown:[
+  ['3','แนวเดิม คอร์ดเดิม ท่าเดิม กูซื้อ {t} ไปทำเหี้ยไรวะเนี่ย','Same sound, same chords, same moves. Why the fuck did I buy {t}?'],
+  ['2','เพลงไม่ได้แย่ แต่ก็ไม่ได้ดีขนาดที่พวกมึงอวยกันอะ เลิกอวยได้แล้ว','It\'s not bad, it\'s just not as damn good as you all claim. Stop overselling it'],
+  ['4','ยอดตกแล้วไง ก็ทำเพลงมาแบบนี้อะ โปรโมตก็ไม่มี เอ็มวีก็เหมือนถ่ายวันเดียวจบ แล้วจะให้แฟนซื้อด้วยความสงสารเหรอวะ กูไม่ใช่มูลนิธิโว้ย','Sales dropped? No shit. Weak song, no promotion, an MV that looks shot in a day, and you want pity money? I\'m not a fucking charity'],
+  ['2q','งบชุดรอบนี้หมดไปกับอะไรนะ อ๋อ ไม่มีงบ','What did they spend the costume budget on? Oh, there was no damn budget'],
+  ['3','ชุดแบบนี้ใครอนุมัติวะ ใส่มาเหมือนผ้าม่านห้องประชุม สงสารเมมชิบหาย','Who the hell approved these outfits? They look like conference room curtains. Poor members'],
+  ['1','ไม่อินเลยรอบนี้ แย่อะ ขอไปฟังเพลงเก่าก่อนนะ','Didn\'t feel it at all. Going back to the old songs'],
+  ['2d','ไม่ชอบก็กดข้ามดิวะ เขาไม่ได้เอาปืนจ่อหัวให้มึงฟัง','Don\'t like it? Skip it, damn it. Nobody is forcing you to listen'],
+ ],
+ // ---- photos, posts, outfits ----
+ look:[
+  ['3s','{m} รูปล่าสุดคือสวยเหี้ยๆ กูซูมจนมือถือร้อน','{m}\'s latest photo is so fucking gorgeous my phone overheated from zooming'],
+  ['3s','ชุดนี้ของ {m} เล่นเอากูไปไม่เป็น ใครอนุญาตให้ฮอตขนาดนี้วะ','That outfit on {m} broke me. Who the hell allowed this level of hot?'],
+  ['2sO','ฝันว่าได้ไปเดตกับ {m} ตื่นมาเจอเพดานห้อง ชีวิตโคตรเศร้า','Dreamed I was on a date with {m}. Woke up to my damn ceiling'],
+  ['3sj','ยิ้มหวานแบบนั้นให้ใครวะ {m} กูรู้ว่าให้แฟนทุกคน แต่กูขอคิดว่าให้กูคนเดียวละกันสัส','Who was that smile for, {m}? I know, for everyone. I\'m pretending it was for me, dammit, let me have this shit'],
+  ['2sq','หมอบอกให้ลดของหวาน กูเลยต้องเลิกดูรูป {m}','Doctor told me to cut down on sweets, so there go the damn {m} photos'],
+  ['1','{m} อัปรูปทีไรงานการไม่ต้องทำ แย่มาก ดีมาก','Every time {m} posts, no work gets done. Terrible. Wonderful'],
+  ['2','แคปชันของ {m} แม่งตลก กูขำออกเสียงกลางห้องประชุม','{m}\'s caption made me laugh out loud in a damn meeting'],
+  ['2x','แค่อัปรูปเดียวแห่กันหวีดเหมือนโลกแตก เพลาๆ หน่อย','One photo and you\'re all screaming like the damn world is ending. Easy'],
+  ['3N','ไม่ได้ตามคนนี้นะ แต่โพสต์นี้ของ {m} แม่งดีว่ะ เผลอกดหัวใจไปแล้ว เหี้ยละ','I don\'t even follow {m}, but this post is good. Already hit like. Oh shit'],
+ ],
+ bsbad:[
+  ['2','โพสต์นี้ของ {m} คืออะไร ไม่มีใครตรวจก่อนลงเลยเหรอวะ','What is this post from {m}? Did nobody damn well check it first?'],
+  ['3a','คิดก่อนกดโพสต์แม่งยากตรงไหนวะ {m} ลบแล้วคนก็แคปไว้หมดแล้ว','How fucking hard is it to think before posting, {m}? Delete it all you want, everyone has screenshots'],
+  ['3d','แค่โพสต์เดียวมึงด่ากันเหมือนเขาไปฆ่าใครมา ว่างกันจังวะ','It\'s one post and you\'re acting like someone got murdered. Get a fucking life'],
+  ['2q','เดี๋ยวอีกสามวันก็ลืม แล้วก็ไปโกรธเรื่องใหม่กัน ตารางแน่นจัง','You\'ll forget in three days and rage about something else. Busy damn schedule'],
+  ['4','ค่ายไม่มีคนดูแลโซเชียลให้เมมเลยเหรอ ปล่อยให้ {m} โดนรุมด่าทั้งคืนแล้วเช้ามาค่อยลบ ทำงานกันแบบนี้เงินเดือนเท่าไหร่ กูสมัครแทนเลยสัส','Does nobody at the company handle social media? You let {m} get torn apart all night and delete it in the morning? What do they pay you? I\'ll take that fucking job'],
+  ['1','โพสต์นี้ไม่ไหวนะ แต่ก็อย่าไปลงที่เจ้าตัวแรงเลย','That post was not it, but go easy on {m}'],
+ ],
+ // ---- programmes (variety, music, radio) ----
+ tvgood:[
+  ['3','รายการตอนนี้กูขำจนเยี่ยวจะราด เมมแม่งบ้ากันหมด','I nearly pissed myself laughing at this episode. The members are all insane'],
+  ['2','ค่ายจ่ายค่าเขียนบทเท่าไหร่ อย่าตัดงบเชียวนะ โคตรฮา','Whatever they pay the writers, don\'t you damn well cut it. Hilarious'],
+  ['2q','รายการนี้ดีจนไม่น่าเชื่อว่าค่ายเดียวกับที่คัดเซ็ม','Hard to believe the people who pick the senbatsu also made something this damn good'],
+ ],
+ tvbad:[
+  ['2','ตัดต่อเหมือนเพิ่งหัดใช้โปรแกรม โคตรเสียของ','Edited like someone\'s first day with the software. What a damn waste'],
+  ['3','ให้เวลาเมมบางคนสิบนาที บางคนได้พูดคำว่า "ค่ะ" คำเดียว ยุติธรรมชิบหาย','Ten minutes for some, one single "yes" for others. Real fucking fair'],
+  ['1','ตอนนี้น่าเบื่ออะ ไม่ไหว ขอคนเขียนบทคนใหม่','Boring episode. New writers, please'],
+  ['3l','กูนั่งดูทั้งตอนเพื่อจะเห็น {o} สี่วิ สี่วิ! ไอ้คนตัดต่อออกมาคุยกันหน่อย','Watched the whole episode for four seconds of {o}. Four! Whoever edited this shit, we need to talk'],
+ ],
+ // ---- rival or sister groups ----
+ rival:[
+  ['3','เอา {g} ไปเทียบกับ {g2} อีกแล้ว วงใครวงมันได้มั้ยวะ รำคาญสัส','Comparing {g} with {g2} again. Can everyone stay in their own fucking lane?'],
+  ['3','แฟน {g2} มาแหกปากในบ้านคนอื่นทำเหี้ยไร กลับไปปั่นยอดวงตัวเองไป','Why the fuck are {g2} fans yelling in our house? Go pump your own numbers'],
+  ['2q','{g2} ดีกว่าทุกอย่างเลยค่า ยกเว้นเรื่องที่แฟนต้องมาบอกคนอื่นทุกวันนี่แหละ','{g2} is better at everything, except their damn fans have to tell us so every day'],
+  ['4','ด้อม {g2} แม่งปากดีเฉพาะตอนนำ พอตามหลังก็บอกว่า "ตัวเลขไม่สำคัญ" เมื่อวานมึงยังแคปตัวเลขมาแปะอยู่เลยสัส จะเอายังไงกันแน่วะ','{g2} fans only talk big when they\'re ahead. The moment they fall behind it\'s "numbers don\'t matter". You were posting screenshots of numbers yesterday, you clowns. Make up your fucking minds'],
+  ['1','ฟังได้ทั้ง {g} ทั้ง {g2} คนที่บังคับให้เลือกคือแย่มาก','I listen to both {g} and {g2}. People forcing you to choose are the worst'],
+  ['2','พูดแล้วโดนด่าแน่ แต่เรื่องวินัยเวที {g2} แม่งทำได้ดีกว่าเราช่วงนี้','I\'ll get roasted, but {g2} have damn well been tighter on stage than us lately'],
+ ],
+ // ---- fandom war: A side stands with {m}, B side stands with {m2} ----
+ warB:[
+  ['3','{m2} ทำงานหนักกว่าเห็นๆ แต่คนได้คือ {m} ถ้าไม่เรียกว่าเส้นจะให้กูเรียกว่าเหี้ยไร','{m2} clearly works harder and {m} gets it. If that isn\'t favouritism, what the fuck do I call it?'],
+  ['4a','แฟน {m} แม่งเก่งอยู่อย่างเดียวคืออวย เอา {m2} มายืนข้างกันสามนาทีก็รู้แล้วว่าใครของจริง พวกมึงกล้าดูมั้ยล่ะ หรือกลัวตาสว่างวะสัส','{m} fans are only good at hype. Put {m2} next to {m} for three minutes and you\'ll see who\'s real. Got the guts to watch, or scared you\'ll wake the fuck up?'],
+  ['2','ขอร้องล่ะ ดูแฟนแคม {m2} สักคลิปก่อนจะเถียง ประสาทจะกิน','Please, watch one {m2} fancam before arguing. You\'re killing my damn nerves'],
+  ['3a','{m} ดังเพราะค่ายดัน ไม่ได้ดังเพราะเก่ง อย่ามโนเยอะ','{m} is popular because of the push, not the skill. Stop fucking dreaming'],
+  ['2q','แฟน {m} มาแล้ว เตรียมอ่านเรียงความ "ก็เขาพยายามนะ" ได้เลย','Here come {m} fans with the "but they tried so hard" essay. Damn, right on time'],
+  ['1','ไม่ได้เกลียด {m} นะ แต่ {m2} ควรได้มากกว่านี้ มันแย่มาก','I don\'t hate {m}, but {m2} deserves more. This is awful'],
+ ],
+ warA:[
+  ['3','พวกมึงเอาชื่อ {m2} มาอ้างเพื่อด่า {m} เจ้าตัวเขารู้เรื่องด้วยมั้ยเหอะ ทุเรศสัส','You use {m2}\'s name just to shit on {m}. Does {m2} even know? Fucking disgusting'],
+  ['4b','{m2} ดีขนาดนั้นทำไมงานจับมือโล่งวะ อ้าว เงียบ พวกมึงนี่เก่งแต่ในคอมเมนต์ พอให้ควักตังหายหัวหมด ไปซัพให้ได้ครึ่งของแฟน {m} ก่อนค่อยมาเห่า','If {m2} is that good, why is the handshake lane empty? Oh, silence. You\'re all big mouths until it\'s time to pay. Do half of what {m} fans do before you bark, you fucks'],
+  ['2','{m} ไม่เคยไปว่าใครสักคำ มีแต่พวกมึงที่กัดไม่ปล่อย','{m} never said a word about anyone. You\'re the ones who won\'t damn well let go'],
+  ['3','อิจฉาก็บอกว่าอิจฉา อย่ามาแปลงร่างเป็นนักวิเคราะห์ ไอ้เวร','If you\'re jealous just say so. Don\'t dress it up as analysis, asshole'],
+  ['2q','{m} ได้อะไรก็ผิด หายใจก็ผิดมั้ยคะ เช็กก่อน','Everything {m} gets is wrong. Is breathing allowed? Just checking, damn'],
+  ['1','ยินดีกับคนอื่นบ้างก็ได้ ใจแย่กันจัง','You could be happy for someone once. So bitter'],
+ ],
+ warN:[
+  ['2','สองด้อมนี้อีกแล้วเหรอ กูเพิ่งกินข้าวเสร็จ','These two fandoms again? I just finished my damn dinner'],
+  ['3','ทะเลาะกันจนเมมไม่กล้าเปิดคอมเมนต์อ่านแล้วมั้ง ภูมิใจกันมากมั้ยสัส','The members are probably scared to open the comments by now. Proud of yourselves, dumbasses?'],
+  ['2q','นั่งกินป๊อปคอร์นอยู่ ใครชนะแท็กบอกด้วย','Got my popcorn. Tag me when someone wins this damn thing'],
+  ['3','ทั้ง {m} ทั้ง {m2} เขาก็กินข้าวด้วยกันอยู่หลังเวที มีแต่พวกมึงนี่แหละที่กัดกัน เหี้ยจริง','{m} and {m2} are probably eating together backstage while you maniacs tear each other apart. Un-fucking-believable'],
+  ['0','เถียงกันได้ แต่อย่าลากเจ้าตัวเข้ามาเลย','Argue all you like, just leave the members out of it'],
+ ],
+ // ---- replies between fans ({h} = who is answered) ----
+ rfight:[
+  ['3','@{h} มึงพิมพ์อะไรของมึงวะ อ่านก่อนกดส่งมั้ย','@{h} what the fuck did you just type? Read it before you hit send'],
+  ['4','@{h} โอ้โห มั่นใจขนาดนี้ไปออกรายการเลยมั้ย ความรู้เท่าหางอึ่งแต่พิมพ์เหมือนเป็นเจ้าของค่าย ไอ้ห่า เบาได้เบา','@{h} wow, so confident, go get your own TV show. You know jack shit and type like you own the company. Tone it the fuck down'],
+  ['2','@{h} อะไรของแกเนี่ย คนละเรื่องกันแล้ว โคตรมั่ว','@{h} what are you on about? That\'s a completely different damn thing'],
+  ['3','@{h} เออ มึงถูกคนเดียว ทั้งโลกผิดหมด พอใจยังสัส','@{h} yeah, you\'re right and the whole fucking world is wrong. Happy?'],
+  ['2q','@{h} ขอบคุณสำหรับความเห็นที่ไม่มีใครขอค่ะ','@{h} thank you for the damn opinion nobody asked for'],
+  ['3','@{h} แอคเพิ่งสมัครเมื่อวานปะ กลิ่นแอนตี้แรงมาก ไสหัวไป','@{h} made this account yesterday? I can smell the anti from here. Fuck off'],
+  ['1','@{h} แย่อะ ไม่เห็นด้วยเลยสักคำ','@{h} awful take. Disagree with every word'],
+  ['4','@{h} ก็เพราะมีคนแบบมึงเนี่ยแหละด้อมถึงเละ วันๆ ไม่ทำห่าอะไร นั่งหาเรื่องชาวบ้านเขา ไปนอนบ้างนะ หรือไม่ก็ไปทำงาน','@{h} people like you are why this fandom is a dumpster fire. All day doing fuck all but picking fights. Get some sleep. Or a job'],
+ ],
+ rback:[
+  ['3','@{h} กูไม่ได้ขอให้มึงเห็นด้วย กูแค่พูดความจริง เจ็บก็เรื่องของมึง','@{h} I didn\'t ask you to agree. I said the truth. If it hurts, that\'s your fucking problem'],
+  ['2','@{h} โอเค งั้นเอาข้อมูลมาเถียง ไม่ใช่เอาอารมณ์มาเถียง โว้ย','@{h} fine, then argue with facts, not feelings, damn it'],
+  ['3q','@{h} พิมพ์มาสามบรรทัดไม่มีสาระสักบรรทัด ทำได้ไงวะ สอนกูหน่อย','@{h} three lines and not one fucking point. How do you do it? Teach me'],
+  ['4','@{h} มึงจะตามกัดกูทุกโพสต์เลยใช่มั้ย ได้ กูว่าง วันนี้วันหยุดกู มาเลยไอ้สัส เอาให้จบกันตรงนี้','@{h} so you\'re going to follow me under every post? Fine, it\'s my day off. Come on then, asshole, let\'s finish it here'],
+  ['1','@{h} อ่านดีๆ ก่อนนะ เราไม่ได้พูดแบบนั้นเลย แย่จริง','@{h} read it again, that\'s not what I said. Ugh'],
+  ['2','@{h} เออ ก็ได้ ข้อนี้มึงพูดถูก แต่ที่เหลือกูยังยืนยันคำเดิม','@{h} fine, you\'re right about that one damn thing. I stand by the rest'],
+  ['2','@{h} เหนื่อยละ บล็อกนะ บาย','@{h} I\'m tired. Damn it, blocked. Bye'],
+ ],
+ ragree:[
+  ['3','พูดแทนใจกูทุกคำสัส แคปเก็บไว้เลย','You said every fucking word I was thinking. Screenshotted'],
+  ['2','เออ โคตรจริง ไม่มีใครกล้าพูดสักที','Damn right. About time someone said it'],
+  ['3','@{h} กดหัวใจให้ร้อยที ค่ายแม่งต้องมาอ่านอันนี้','@{h} I\'d like this a hundred times. The company needs to fucking read this'],
+  ['1','คิดเหมือนกันเลย แย่มากจริงๆ','Same here. Truly awful'],
+  ['2','เห็นด้วยนะ แต่มึงพูดแรงกว่าที่กูกล้าพูดเยอะ 555','Agreed, though you said it a lot damn harder than I\'d dare to lol'],
+ ],
+ rcalm:[
+  ['0','ใจเย็นกันก่อนนะ เชียร์วงเดียวกันอยู่นะพวกเรา','Everyone breathe. We cheer for the same group'],
+  ['2','ไปกินน้ำกันก่อนมั้ย หัวร้อนกันจนกูแสบตา','Go drink some water. This damn thread is burning my eyes'],
+  ['0','เอาเวลาทะเลาะไปดูสเตจกันดีกว่า','That energy would be better spent watching a stage'],
+  ['2q','กระทู้นี้ให้อะไรกับกูบ้าง ปวดหัว จบ','What did this thread give me? A damn headache. The end'],
+  ['1','ความเห็นต่างกันได้ แต่หยาบใส่กันขนาดนี้ไม่ไหวนะ','Different opinions are fine, but this is too much'],
+  ['3','พวกมึงหยุดสักวันได้มั้ยวะ กูแค่อยากเข้ามาดูรูปสวยๆ','Can you fuckers stop for one day? I just came for the nice photos'],
+ ],
+ rjoke:[
+  ['2','กูมาช้าไปมั้ย ใครด่าใครอยู่ สรุปให้หน่อย','Am I late? Who the hell is fighting whom? Summary please'],
+  ['2','อ่านคอมเมนต์มันกว่าดูรายการอีก 555','These comments are more damn entertaining than the show lol'],
+  ['3','ขำสัส คนบนสุดพิมพ์ผิดแล้วทุกคนเถียงกันต่อเหมือนไม่มีอะไร','Laughing my ass off, the top comment has a typo and everyone just kept fighting'],
+  ['1','แม่เรียกกินข้าวแล้ว พักรบก่อนนะทุกคน','Mum says dinner\'s ready. Ceasefire, everyone'],
+ ],
+ rturn:[
+  ['2a','เมื่อก่อนกูด่า {m} ไว้เยอะ วันนี้ขอถอนคำพูดหมดเลย โคตรผิดไปแล้ว','I used to talk so much crap about {m}. Taking it all back, I was damn wrong'],
+  ['3a','กลับไปอ่านโพสต์เก่าตัวเองที่ด่า {m} แล้วอยากตบปากตัวเอง เหี้ยเอ๊ย','Reread my old posts trashing {m} and wanted to slap myself. Fuck'],
+  ['2','ยอมรับก็ได้ว่ะ กูเคยมองข้าม {m} ไป ตอนนี้เริ่มเข้าใจแล้วว่าทำไมคนรัก','Fine, I admit I overlooked {m}. Now I get why the hell people love them'],
+ ],
+ rturn2:[
+  ['3a','เคยปกป้อง {m} จนตัวตาย มารอบนี้กูแก้ตัวให้ไม่ไหวแล้วจริงๆ เหนื่อยสัส','I used to defend {m} to the death. This time I just fucking can\'t. Exhausted'],
+  ['2a','ตอนแรกกูเชียร์ {m} สุดใจนะ แต่ช่วงนี้เริ่มถอยแล้วว่ะ เหนื่อยจะแก้ตัวแทน','I was all in on {m} at first. Lately I\'m backing off. Tired of making damn excuses'],
+  ['1','ขอพักจากด้อมนี้สักพัก ยังรัก {m} นะ แต่ใจแย่แล้ว','Taking a break from this fandom. Still love {m}, but this feels awful'],
+ ],
+ rdef:[
+  ['3d','@{h} เก่งจังเลยเนอะ ด่าคนที่ตอบโต้มึงไม่ได้ ภูมิใจมากมั้ยวะ','@{h} so brave, insulting someone who can\'t answer back. Proud of that, asshole?'],
+  ['2d','@{h} อย่างน้อย {m} ก็ทำงาน ไม่ได้นั่งพิมพ์ด่าคนทั้งวันแบบแก','@{h} at least {m} is out there working, not typing crap all damn day like you'],
+  ['4dO','@{h} มึงพูดถึง {m} แบบนี้อีกทีกูจะตามไปเถียงมึงทุกโพสต์ยันปีหน้า ลองดู กูมีเวลา มีเน็ต แล้วก็มีความแค้น ไอ้เหี้ย','@{h} talk about {m} like that again and I\'ll argue under every post you make until next year. Try me. I have time, wifi and a grudge, motherfucker'],
+  ['1d','@{h} พูดกับ {m} แบบนี้แย่มากนะ คนเหมือนกัน','@{h} that\'s an awful thing to say about {m}. They\'re human too'],
+ ],
+ // ---- under members' posts and lives on Bloom Social ----
+ bscrit:[
+  ['2','โพสต์น้อยจนกูนึกว่าลืมรหัสผ่าน','You post so rarely I thought you forgot your damn password'],
+  ['1','รูปนี้มืดไปมั้ย ไม่ไหวนะ เห็นแต่เงา','Too dark, can\'t work with this. I only see a shadow'],
+  ['3','ค่ายแม่งไม่ให้งาน {m} เลยใช่มั้ย ถึงมีเวลาลงรูปขนาดนี้','The company gives {m} no fucking work, right? That\'s why there\'s time for photos'],
+  ['2q','คนกดไลก์เยอะกว่าคนซื้อซีดีอีก ปวดใจแทน','More likes than CD buyers. That\'s damn painful'],
+  ['2l','ผ่านมาเฉยๆ ขอฝาก {o} ด้วยนะ คนนั้นสิของจริง','Just passing through. Go follow {o}, that\'s the real damn deal'],
+  ['3axN','โพสต์มาสิบรูป หน้าเดิมสิบรูป เบื่อสัส {m}','Ten photos, same face ten times. Boring as fuck, {m}'],
+ ],
+ bsfight:[
+  ['3','เมนต์บนแม่งใครวะ มาปากหมาในบ้านคนอื่น','Who the fuck is the comment above? Talking shit in someone else\'s house'],
+  ['2','แอนตี้มาไวกว่าแฟนอีก ว่างกันจัง','Antis got here before the fans. So much damn free time'],
+  ['3','ไม่ชอบ {m} แล้วกดเข้ามาทำเหี้ยไร อัลกอริทึมมันก็เดินดิวะ โง่','Why the fuck click if you don\'t like {m}? You\'re feeding the algorithm, genius'],
+  ['2q','ทะเลาะกันใต้โพสต์รูปข้าวกล่อง มนุษย์มาถึงจุดนี้แล้ว','A war under a photo of a lunch box. This is where humanity damn well ended up'],
+  ['1','ไปทะเลาะกันที่อื่นได้มั้ย เจ้าตัวเขาอ่านนะ แย่','Take it elsewhere, {m} reads these. Awful'],
+  ['3l','อย่าเอา {o} มาเกี่ยว ใครแท็กชื่อมาวะ กูบล็อกเรียงตัว','Keep {o} out of this. Who the hell tagged that name? Blocking all of you'],
+ ],
+ bslike:[
+  ['3a','เหี้ย น่ารักเกินไปแล้ว กูทำงานไม่ได้แล้ววันนี้','Holy shit, too cute. No work is getting done today'],
+  ['2','แคปชันบ้าอะไรเนี่ย โคตรตลก','What the hell is that caption? Hilarious'],
+  ['3s','{m} สวยชิบหาย กูขอไปตั้งสติก่อน','{m} is fucking stunning. I need a minute'],
+  ['3s','เห็นรูปนี้แล้วกูเลิกมองคนอื่นได้เลย ฮอตสัส','This photo and I\'m done looking at anyone else. Hot as hell'],
+  ['2sj','ใครเป็นคนถ่ายรูปนี้ให้ บอกมาเดี๋ยวนี้ หึงโว้ย','Who took this photo? Answer me. Yes, I\'m damn jealous'],
+  ['2','วันนี้งานหนักชิบ เจอโพสต์นี้แล้วค่อยยังชั่ว','Shitty day at work, and then this post. Better now'],
+  ['3','ใครว่า {m} เดี๋ยวกูไปลุยเอง สู้ๆ โว้ย','Anyone talks crap about {m}, I\'ll handle it. Keep fucking going!'],
+ ],
+ live:[
+  ['3','ไลฟ์กระตุกเหี้ยๆ เน็ตกูหรือเน็ตค่ายวะ','This stream lags like shit. My internet or theirs?'],
+  ['2','ใครสแปมสติกเกอร์วะ บังจอหมด','Who the hell is spamming stickers? I can\'t see anything'],
+  ['3','ขำสัส เล่าอีกๆ','Laughing my ass off, tell it again'],
+  ['2','อย่าถามเรื่องส่วนตัวดิวะ มารยาทหน่อย','Don\'t ask private stuff, have some damn manners'],
+  ['3','เชี่ย พูดชื่อกูแล้ว!!! อ้าว ชื่อซ้ำ','Oh shit, that was my name!!! Oh. Someone else\'s'],
+  ['2sj','อ่านเมนต์คนอื่นแล้วยิ้ม ทำไมไม่อ่านของกูบ้างวะ งอนละ','Smiled at someone else\'s comment. Read mine, damn it. I\'m sulking'],
+  ['3','กูต้องตื่นตีห้า แต่ก็ยังไม่ปิด ช่างแม่ง','I have to be up at five and I\'m not leaving. Fuck it'],
+  ['2q','แอนตี้ในไลฟ์มาตรงเวลากว่าแฟนอีก นับถือ','The antis are more damn punctual than the fans. Respect'],
+  ['3s','วันนี้ {m} ดูดีชิบหาย ทำอะไรมา','{m} looks so damn good tonight, what happened'],
+ ],
+};
+// a word before or after a line, by the strength of the account: [Thai, English]. APPEND ONLY.
+const X18_O={1:[['เอาจริงๆ ','Honestly, '],['ขอบ่นหน่อย ','Let me complain: '],['พูดตรงๆ นะ ','Straight up: ']],2:[['โอ๊ย ','Ugh. '],['เดี๋ยวนะ ','Wait. '],['อิหยังวะ ','What the hell. '],['ไม่ไหวแล้ว ','I can\'t anymore. ']],3:[['แม่งเอ๊ย ','Damn it. '],['เชี่ย ','Shit. '],['สัส ','Fuck. '],['โอ๊ยเหี้ย ','Oh, fuck. ']],p:[['กรี๊ด ','AAAH. '],['โอ๊ยยย ','Ohhh. '],['เชี่ยยย ','Holy shit. ']]};
+const X18_C={1:[[' เฮ้อ',' Sigh.'],[' ไม่ไหวจะเคลียร์',' I can\'t deal.'],[' แค่นี้แหละ',' That\'s all.']],2:[[' จบ',' The end.'],[' เหนื่อย',' I\'m tired.'],[' เพลียใจ',' So tired of this.'],[' ใครจะด่าก็ด่ามา',' Come at me.']],3:[[' โว้ย',' Argh!'],[' หัวร้อนชิบหาย',' I\'m fucking fuming.'],[' ด่ามาดิ กูรอ',' Come on, insult me, I\'m waiting.'],[' พอกันที',' I\'m done.']],p:[[' 555',' lol'],[' ฮือ',' *sobs*'],[' รักกก',' love it']]};
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — 18+ Fan Comment Mode (Management › Display, default OFF)
+// -------------------------------------------------------------------------------------
+//  An optional layer over the existing comments (Fan Community, news discussions, fandom drama, Special Single talk,
+//  Bloom Social comments and live chat). The normal post keeps its own text, likes and replies; the 18+ version is stored
+//  next to it (p.x, r.x, extra replies in p.xr) and only shown while UIP.fan18 is on, so switching off brings back the
+//  normal text at once. Math.random is never used and nothing here is read by popularity, trends, sales or the CEO system:
+//  the game plays exactly the same in both modes. Members, staff, news articles and official accounts are never touched.
+//  p.x = 0 (stays normal) or {k: list, i: line, o/c: opener / closer, v:{o,h,k,m2,g2}} · C.x18 = {s, u:{line: day}, op:{account: [m, ±1, day]}}
+//  Ages: lines that attack a member personally need 18+, romantic or suggestive lines need 20+ (unknown age = never).
+// =====================================================================================
+const x18On=()=>typeof UIP!='undefined'&&UIP.fan18==1;
+const X18_COOL=30,X18_GOOD=new Set(['joy','senok','perf','hsgood','musup','look','tvgood','bslike','live']),X18_WAR=new Set(['sen','cen','out','mgmt','warB','date','scan','rival','gelose','perfbad','bsbad','ndef','musdown','ssv']);
+// personalities: chance to write an 18+ line, lowest and highest strength, own kind of line
+const X18_P={clean:[.1,0,1,''],calm:[.4,0,1,''],blunt:[.78,1,3,''],sarc:[.8,1,3,'q'],hot:[.92,3,4,''],anti:[.9,2,4,'x'],solo:[.85,2,4,'l'],jeal:[.8,2,3,'j'],def:[.85,1,4,'d']};
+const X18_PW={hype:[['clean',.3],['def',.28],['blunt',.2],['solo',.1],['jeal',.12]],soft:[['clean',.62],['calm',.3],['jeal',.08]],ana:[['clean',.34],['blunt',.32],['sarc',.26],['calm',.08]],salty:[['anti',.32],['sarc',.24],['hot',.32],['solo',.12]],casual:[['clean',.28],['blunt',.28],['sarc',.14],['hot',.16],['jeal',.14]],vet:[['clean',.3],['blunt',.28],['hot',.22],['def',.12],['solo',.08]]};
+const x18H=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0},x18R=s=>{const r=mulb(x18H(s));r();return r};
+const x18W=(L,r)=>{let t=L.reduce((a,x)=>a+x[1],0);if(!(t>0))return null;t*=r();for(const x of L){t-=x[1];if(t<=0)return x[0]}return L[L.length-1][0]};
+const x18Pers=a=>{const p=x18W(X18_PW[a.st]||X18_PW.casual,x18R('p|'+a.id+'|'+a.h));return a.oshi==null&&(p=='solo'||p=='jeal')?'blunt':p};
+const x18M=id=>id==null?null:get(id)||(S.alumni||[]).find(x=>x.id==id)||null,x18Age=(id,n)=>{const m=x18M(id);return!!m&&(+m.age||0)>=n};
+const x18Rel=p=>p.rel&&p.rel.m!=null?p.rel.m:null;
+function x18S(){const C=cmS();if(!C.x18||typeof C.x18!='object')C.x18={s:-1,u:{},op:{}};return C.x18}
+// ---- which discussion is this? the real event behind a post decides the list --------------------------------------------------
+const X18_I={};[['out','excluded excludedStreak oshiCry'],['want','campSen campCenter campUnder thUnder'],['sen','senShock senBias comparePrev geSenFair geSenWallet'],['cen','repeatCenter centerGuess'],['def','defendMgmt'],['senok','lineupLike senHype senFormation allInPos allInFam allInGen2 geSenProud'],['joy','firstSen firstCenter returnee promote captain award soloDebut geWin geUp geSurprise jkQueen jkSenQueen'],['gelose','geDown geOut'],['gevote','geVote gePredict geHype geRival geSpeech'],['grad','gradSad gradMemory gradThanks gradStage'],['perf','ccGreat ccSong ccMember ccMC ccRequest thDebut thSub thUnit thPerf thVocal thDance thMC thShow bdStage rsMember rsLocal'],['hsgood','hsFun hsWarm hsNew twFun twWarm twNew'],['hstired','hsTired hsLine twTired twLine'],['musup','songHook couplingPref mvTake mvMile genreNew'],['musdown','genreSame costumeMeh salesDown'],['tvgood','gmdPraise gmdFunny gmdDiscover'],['tvbad','gmdCrit gmdDebate'],['rival','gmdRival'],['mgmt','overdue teamMove']].forEach(([k,s])=>s.split(' ').forEach(i=>X18_I[i]=k));
+const X18_DR={center:'warB',oshi:'warB',ge:'warB',sen:'warB',gen:'warB',mgmt:'mgmt',song:'musdown',team:'mgmt',sis:'rival'};
+function x18Key(p,a,r){if(p.a=='official'||p.ceo||p.i=='ssvn')return null;const t=String(p.tone||'u')[0];
+ if(p.cat=='drama'){const d=(cmS().dr||[]).find(x=>x.id==p.dr);return d?p.tone=='u'?'rjoke':X18_DR[d.cat]||null:null}
+ if(p.cat=='ssv')return'ssv';if(p.cat=='matsuri')return t=='n'?'hstired':t=='p'?'hsgood':null;
+ if(p.cat=='bsoc')return/bad/.test(p.ev||'')||t=='n'?'bsbad':/viral/.test(p.en)?'look':null;
+ if(p.cat=='news'){const Z=nzS(),n=Z&&(Z.h.find(x=>x.id==p.nz)||Z.q.find(x=>x.id==p.nz)),k=n?n.k:'';if(!k)return null;
+  if(k=='fan_stalker')return'stalk';if(k=='fan_war')return'warN';if(/^(fan_boycott|fan_petition|pop_rank|ind_snub)$/.test(k))return'mgmt';if(/^ind_(compare|copy)$/.test(k))return'rival';
+  if(/^(rm_|sc_date|sc_rumor|int_love)/.test(k)){if(!x18Age(p.rel&&p.rel.m,18))return null;return t=='p'?'ndef':'date'}
+  if(/^(sc_|int_slip)/.test(k))return t=='p'?'ndef':'scan';return t=='p'?'joy':t=='n'?'mgmt':null}
+ let k=X18_I[p.i]||null;const m=x18Rel(p);
+ if(p.i=='firstCenter'&&a&&a.oshi!=m&&r()<.4)k='cen';
+ if(k=='perf'&&p.cat=='th'&&S.th&&S.th.pf){const z=S.th.pf.find(x=>x.day==p.d&&(m==null||(x.mem||[]).includes(m))&&x.q!=null);if(z&&z.q<50&&r()<.5)k='perfbad'}
+ return k}
+// the words a line can use
+function x18Vars(p){const V={m:x18Rel(p),g:p.gid,t:null,s:null},L=p.rel||{};if(L.t)V.t=L.t;else if(p.cat=='ssv')V.t=L.s;if(L.s&&!['ssv','bsoc','matsuri'].includes(p.cat))V.s=L.s;
+ if(p.i=='excludedStreak'||p.i=='repeatCenter'){const x=String(p.en).split(V.t||'\u0000').join(' ').match(/\b(\d{1,2})\b/);if(x&&+x[1]>1)V.k=+x[1]}
+ if(p.cat=='drama'){const d=(cmS().dr||[]).find(x=>x.id==p.dr);if(d){V.m=d.a!=null?d.a:null;V.m2=d.b!=null?d.b:null;if(d.v&&d.v.k&&d.cat=='mgmt')V.k=d.v.k;if(d.v&&d.v.g2)V.g2=d.v.g2}}
+ return V}
+const X18_RV=['OMG4ki','WINÉR4','SUMÉR4'];
+// one line for one account; null = nothing fits, the normal comment stays
+function x18Pick(key,V,a,day,r,o){const L=X18_L[key];if(!L)return null;o=o||{};const X=o.used?{u:o.used}:x18S(),P=X18_P[o.pers||x18Pers(a)],own=V.m!=null&&a.oshi==V.m,ad=x18Age(V.m,18),W=[];
+ if(V.g2==null&&key=='rival'){const s=cmReal().filter(g=>g.id!=V.g).map(g=>g.name).concat(X18_RV);V.g2=s[Math.floor(r()*s.length)]}
+ L.forEach(([f,th,en],i)=>{const u=X.u[key+':'+i],lv=+f[0],F=c=>f.includes(c);if(u!=null&&(o.used||Math.abs(day-u)<X18_COOL))return;
+  if(F('a')&&!ad||F('b')&&!x18Age(V.m2,18)||F('s')&&!x18Age(V.m,20)||F('t')&&!x18Age(a.oshi,20))return;if(F('O')&&!own||F('N')&&own)return;
+  if((F('l')||F('t')||/\{o\}/.test(th+en))&&(a.oshi==null||own))return;
+  let miss=0;(th+en).replace(/\{(\w+)\}/g,(_,k)=>{if((k=='o'?a.oshi:V[k])==null)miss=1});if(miss)return;
+  if(lv>P[2]+(o.pers?1:0)||lv<P[1]-1)return;let w=lv>P[2]||lv<P[1]?.3:lv==4?1.8:1;const t=(f.match(/[qxljd]/)||[''])[0];if(t)w*=t==P[3]?5:.22;
+  if(own&&(F('x')||F('a')&&!F('O')&&!X18_GOOD.has(key)))w*=.05;W.push([i,w])});
+ const i=x18W(W,r);if(i==null)return null;X.u[key+':'+i]=day;const f=L[i][0],lv=+f[0],x={k:key,i},v={},s=L[i][1]+L[i][2];
+ if(lv&&!s.startsWith('@')&&L[i][1].length<95){const D=X18_GOOD.has(key)?(/[qxld]/.test(f)||!/s|O/.test(f)&&!['joy','look','bslike'].includes(key)?'':'p'):Math.min(3,lv),q=r();if(!D);else if(q<.2)x.o=D+':'+Math.floor(r()*X18_O[D].length);else if(q<.38)x.c=D+':'+Math.floor(r()*X18_C[D].length)}
+ ['k','h','g2'].forEach(k=>{if(s.includes('{'+k+'}'))v[k]=V[k]});if(s.includes('{m}')&&o.keepM)v.m=V.m;if(s.includes('{m2}'))v.m2=V.m2;if(s.includes('{o}')||/t/.test(f))v.o=a.oshi;if(Object.keys(v).length)x.v=v;return x}
+// text of a stored line (null = show the normal comment)
+function x18Text(x,p,h,lang){if(!x||!X18_L[x.k])return null;const L=X18_L[x.k][x.i];if(!L)return null;const f=L[0],V={...x18Vars(p),...(x.v||{})};
+ if(f.includes('a')&&!x18Age(V.m,18)||f.includes('s')&&!x18Age(V.m,20)||f.includes('b')&&!x18Age(V.m2,18)||f.includes('t')&&!x18Age(V.o,20))return null;
+ let bad=0,s=(lang=='th'?L[1]:L[2]).replace(/\{(\w+)\}/g,(_,k)=>{if(k=='m'||k=='m2'||k=='o'){const m=x18M(V[k]);if(!m)bad=1;return cmFirst(m)}if(k=='g')return(grp(V.g)||{}).name||'';if(V[k]==null)bad=1;return V[k]});if(bad)return null;
+ const D=(T,q)=>{if(!q)return'';const[a,b]=q.split(':'),z=(T[a]||[])[+b];return z?z[lang=='th'?0:1]:''};
+ // some accounts swear but keep a softer way of speaking
+ if(lang=='th'&&+f[0]<4&&x18H(h)%4==0)s=s.replace(/พวกมึง/g,'พวกแก').replace(/มึง/g,'แก').replace(/กู/g,'เรา');
+ const c=D(X18_C,x.c);return D(X18_O,x.o)+s+(c&&lang!='th'&&/[A-Z]/.test(c[1])&&/[^.!?)]$/.test(s)?'.':'')+c}
+// ---- write the 18+ version of new posts -------------------------------------------------------------------------------------------
+function x18Ago(X,a,m,d){const o=X.op[a.id+'|'+a.h];return o&&o[0]==m&&d-o[2]>=7?o[1]:0}
+function x18Post(p){const X=x18S(),r=x18R(p.id+'|'+p.a+'|'+p.d),a=cmAcc(p.a,p.ag);p.x=0;if(!a)return;const key=x18Key(p,a,r);if(!key)return;const V=x18Vars(p),P=X18_P[x18Pers(a)],own=V.m!=null&&a.oshi==V.m;
+ // opinions change: an account that attacked her earlier takes it back, one that always defended her has had enough
+ const was=V.m!=null?x18Ago(X,a,V.m,p.d):0,turn=was<0&&key=='joy'||was<0&&key=='perf'?'rturn':was>0&&(key=='scan'||key=='perfbad')?'rturn2':null;
+ if(r()<P[0]){let x=turn&&r()<.7?x18Pick(turn,V,a,p.d,r):null;if(!x)x=x18Pick(key,V,a,p.d,r);if(x){p.x=x;if(turn&&x.k==turn)delete X.op[a.id+'|'+a.h];else if(V.m!=null){const f=X18_L[x.k][x.i][0],sg=/[ax]/.test(f)&&!X18_GOOD.has(x.k)?-1:own&&/[dO]/.test(f)?1:0;if(sg)X.op[a.id+'|'+a.h]=[V.m,sg,p.d]}}}
+ x18Thread(p,a,key,V,r)}
+// fans answer each other: attack → defence → counter → someone tries to calm it down. Only some threads turn ugly.
+function x18Thread(p,a,key,V,r){const lv=p.x?+X18_L[p.x.k][p.x.i][0][0]:0,war=X18_WAR.has(key),hot=lv*.14+(war?.16:0)+(p.imp||1)*.05;if(r()>hot)return;
+ const A=(cmS().acc[p.gid]||[]).filter(z=>z.id!=a.id&&!p.rp.some(q=>q.a==z.id));if(!A.length)return;const xr=[],used=new Set(),sc=Math.max(3,p.lk*.12);
+ const who=(f)=>{const L=A.filter(z=>!used.has(z.id)&&X18_P[x18Pers(z)][2]>1).map(z=>[z,(z.act||.5)*(f?f(z):1)]);const z=x18W(L,r);if(z)used.add(z.id);return z};
+ const say=(z,k,to)=>{const v={...V,h:to};const x=x18Pick(k,v,z,p.d,r,{pers:k=='rcalm'||k=='rjoke'?'blunt':null});if(!x)return 0;xr.push({a:z.id,h:z.h,gid:z.gid,x,lk:Math.round(sc*(.2+r())),d:p.d,hr:Math.min(23,p.hr+1+Math.floor(xr.length/2))});return 1};
+ const f=p.x?X18_L[p.x.k][p.x.i][0]:'',atk=/[ax]/.test(f)&&V.m!=null;
+ if(war||lv>=3&&!X18_GOOD.has(key)){const b=who(z=>atk&&z.oshi==V.m?4:x18Pers(z)=='hot'||x18Pers(z)=='def'?2:1);if(!b)return;
+  if(!atk&&r()<.38){say(b,'ragree',p.h)}
+  else if(say(b,atk?'rdef':key=='warB'&&r()<.6?'warA':'rfight',p.h)&&r()<.35+(p.imp||1)*.14){say(a,'rback',b.h);if(r()<.45){const c=who();if(c)say(c,r()<.5?'rfight':'ragree',r()<.5?a.h:b.h)}if(r()<.3)say(b,'rback',a.h)}
+  if(r()<.55){const c=who(z=>z.oshi==V.m?.4:1);if(c)say(c,key=='warB'&&V.m!=null&&V.m2!=null?'warN':r()<.6?'rcalm':'rjoke',a.h)}}
+ else{const c=who();if(!c)return;const t=V.m!=null&&x18Ago(x18S(),c,V.m,p.d)<0&&X18_GOOD.has(key);say(c,t?'rturn':r()<.5?'rjoke':key=='joy'?'joy':'rjoke',p.h)}
+ if(xr.length)p.xr=xr}
+function x18Reply(p,q,j){q.x=0;if(q.ceo)return;const a=cmAcc(q.a,q.gid);if(!a)return;const r=x18R(p.id+'|r|'+q.a+'|'+j),P=X18_P[x18Pers(a)],V={...x18Vars(p),h:p.h};if(r()>P[0]*.6)return;let k=null;
+ if(p.cat=='drama'){const war=x18Key(p,a,r)=='warB';k=q.sd=='A'?(war?'warA':'def'):q.sd=='B'?(war?'warB':x18Key(p,a,r)):q.sd=='N'&&war?'warN':'rcalm'}
+ else if(p.cat!='news'&&String(p.tone)[0]=='n')k=r()<.6?'ragree':'rfight';if(!k)return;const x=x18Pick(k,V,a,q.d,r);if(x)q.x=x}
+function x18Sync(){if(!S||!x18On())return;const C=cmS(),X=x18S();if(X.s===C.seq&&X.d===S.day)return;X.s=C.seq;X.d=S.day;
+ C.posts.slice().sort((a,b)=>a.d-b.d).forEach(p=>{try{if(p.x===undefined)x18Post(p);p.rp.forEach((q,j)=>{if(q.x===undefined)x18Reply(p,q,j)})}catch(e){p.x=0;console.error('fan18',e)}});
+ for(const k in X.u)if(S.day-X.u[k]>60)delete X.u[k];for(const k in X.op)if(S.day-X.op[k][2]>240)delete X.op[k]}
+// the post as it is shown: a copy, the stored post never changes
+function x18View(p){if(!x18On()||!p||p.x18v)return p;x18Sync();const T=(x,h,q)=>{const en=x18Text(x,p,h,'en'),th=x18Text(x,p,h,'th');return en&&th?{...q,en,th}:null};
+ let o=p.x&&T(p.x,p.h,p)||{...p};o.x18v=1;const lv=p.x?+X18_L[p.x.k][p.x.i][0][0]:0,xr=(p.xr||[]).map(q=>T(q.x,q.h,q)).filter(Boolean),z=xr.length;o.rp=p.rp.map(q=>q.x&&T(q.x,q.h,q)||q).concat(xr);
+ o.lk=Math.round(p.lk*(1+Math.max(0,lv-1)*.22+z*.18));return o}
+{const f=cmPostHtml;cmPostHtml=function(p,full){let q=p;try{q=x18View(p)}catch(e){console.error('fan18',e)}return f.call(this,q,full)}}
+{const f=cmOpen;cmOpen=function(id){if(!x18On())return f.apply(this,arguments);const C=cmS(),i=C.posts.findIndex(x=>x.id==id),p=C.posts[i];if(!p)return f.apply(this,arguments);try{C.posts[i]=x18View(p)}catch(e){console.error('fan18',e)}try{return f.apply(this,arguments)}finally{const j=C.posts.findIndex(x=>x.id==id);if(j>=0)C.posts[j]=p}}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{x18Sync()}catch(e){console.error('fan18',e)}return r}}
+// ---- Bloom Social: comments under a member's post and the live chat --------------------------------------------------------------
+const x18Fan=(m,r)=>{const st=['hype','soft','ana','salty','casual','vet'][Math.floor(r()*6)],L=bsAct().filter(z=>z.id!=m.id),own=r()<.6;return{id:'b'+Math.floor(r()*1e6),h:'b'+Math.floor(r()*1e6),st,oshi:own||!L.length?m.id:L[Math.floor(r()*L.length)].id}};
+const x18Line=(key,m,r,used)=>{const a=x18Fan(m,r),x=x18Pick(key,{m:m.id,g:m.group},a,S.day,r,{used});return x?x18Text(x,{gid:m.group,rel:{m:m.id}},a.h,UIP.lang=='th'?'th':'en'):null};
+{const f=bsComments;bsComments=function(p,m){const L=f.apply(this,arguments);if(!x18On())return L;try{const r=x18R('bs|'+p.id),used={},K={neg:'bsbad',crit:'bscrit',compare:'bscrit',drama:'bsfight',praise:'bslike',joke:'bslike',perf:'bslike',support:'bslike'};
+ L.forEach(c=>{const k=K[c.t];if(k&&r()<({neg:.75,drama:.75,crit:.65,compare:.6,support:.2}[c.t]||.42)){const s=x18Line(k,m,r,used);if(s){c.x=s;c.lk=Math.round(c.lk*(k=='bslike'?1.1:1.6))}}if(c.rep&&r()<.7){const s=x18Line('bsfight',m,r,used);if(s)c.rt=s}})}catch(e){console.error('fan18',e)}return L}}
+let X18_LU={};function x18Live(l,m,i){if(!x18On())return null;try{if(!i)X18_LU={};const r=x18R('lv|'+l.id+'|'+i);return r()<.38?x18Line('live',m,r,X18_LU):null}catch(e){return null}}
+// ---- the switch ---------------------------------------------------------------------------------------------------------------------------
+function x18Set(v){UIP.fan18=v?1:0;try{localStorage.setItem('iv48ui',JSON.stringify(UIP))}catch(e){}try{x18Sync()}catch(e){console.error(e)}render()}
+{const f=V.manage;V.manage=function(){const h=f.apply(this,arguments),T=(en,th)=>UIP.lang=='th'?th:en,on=x18On();
+ const x=`<div data-notr class="x18set"><div class="row"><span class="lbl">${T('18+ Fan Comment Mode','โหมดคอมเมนต์แฟน 18+')}</span><button class="b s ${on?'on':''}" aria-pressed="${on}" onclick="x18Set(1)">${T('On','เปิด')}</button><button class="b s ${on?'':'on'}" aria-pressed="${!on}" onclick="x18Set(0)">${T('Off','ปิด')}</button></div><p class="st">${T('Fans may swear, mock, argue and criticise harshly, like on real social media. Only fan comments change: members, news and official announcements stay the same, and it has no effect on the game. Turn it off at any time to bring back the normal comments.','แฟนๆ จะใช้คำหยาบ ประชด เถียงกัน และวิจารณ์แรงเหมือนโซเชียลจริง เปลี่ยนเฉพาะคอมเมนต์ของแฟนๆ เท่านั้น คำพูดเมมเบอร์ ข่าว และประกาศทางการเหมือนเดิม และไม่มีผลกับการเล่น ปิดเมื่อไหร่คอมเมนต์ปกติก็กลับมาทันที')}</p></div>`,k='<div class="row"><span class="lbl">Card density';
+ return h.includes(k)?h.replace(k,()=>x+k):h}}
 
 </script>
 </body></html>

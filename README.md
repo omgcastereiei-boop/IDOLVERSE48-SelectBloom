@@ -1729,3 +1729,11 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - `saTick` follows the event: moved → new date, cancelled or a member drops out → a new booking is needed. "Next day" waits for today's announcement; when several days are played at once it is held as booked.
 - Emotions: `saEmoOf` (mood, situation, personality, expectations, friends and rivals) → 13 emotions; `saLine` picks a comment that fits the member's situation and never repeats one while another is left.
 - Old saves: a draft whose costumes, MV or cover had begun is treated as already announced.
+
+## 18+ Fan Comment Mode (cm-adult.js, cm-adult-lines.js)
+Management › Display, **off by default** (stored with the display options, not in the save).
+- An optional layer over the existing comments: Fan Community posts and replies, news discussions, fandom drama, Special Single talk, the "new posts" popup, Bloom Social comments and live chat. Members, news articles, staff, official and CEO posts are never changed.
+- Each account has a fixed personality (calm, blunt, sarcastic, hot-headed, anti, solo fan, jealous, defender); many keep writing normally. Lines have five strengths and are chosen by the real event behind the post. Controversial posts get arguments between fans and more likes; an account can change its opinion about a member.
+- Ages: personal attacks on a member need 18+, romantic or suggestive (never explicit) lines need 20+. Comments about younger members only criticise the company, the event, the lineup or other fans.
+- The normal text is kept, so switching off restores it at once. No `Math.random`, and nothing here feeds popularity, trends or sales: both modes play the same.
+- `X18_L` lines are stored by index: append only at the end of a list.
