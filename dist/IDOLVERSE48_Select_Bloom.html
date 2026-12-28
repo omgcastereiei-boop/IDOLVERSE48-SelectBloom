@@ -2992,6 +2992,20 @@ body:has(.t-maf) #cmpop{display:none!important}
 .thnv button:focus-visible,.thnr:focus-visible{outline:3px solid #8a6cf0;outline-offset:2px}
 /* keep the headgear (cz-headkeep.js) */
 .hkb{display:flex;gap:10px;align-items:center;min-height:44px;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink);cursor:pointer;text-align:left}.hkb:has(input:checked){border-color:#d6457f;background:#fff4f9}.hkb input{flex:0 0 auto;width:20px;height:20px;margin:0}.hkb b,.hkb small{display:block}.hkb small{color:var(--mut);line-height:1.35}
+/* lineups of a Stage (th-lineup.js) */
+.tlun{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:var(--lc);color:#fff;font:800 11px/1 Quicksand,sans-serif;font-style:normal;flex:none}
+.thsl2 .tlun{min-width:14px;height:14px;font-size:10px;margin-left:3px;border:1px solid #fff;padding:0 2px}
+.thsl2.on:has(.tlun),.thsl2.done:has(.tlun){display:inline-flex;align-items:center;justify-content:center;padding:0 2px}
+.tluc{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.tluh{display:flex;align-items:center;gap:8px}.tluh input{flex:1;min-width:0;min-height:40px;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fffdf8;color:var(--ink)}.tluh b{white-space:nowrap}
+.tluf{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px 4px;margin:10px 0}.tluf>span{display:flex;flex-direction:column;align-items:center;min-width:0}.tluf small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.tluf em{font-style:normal;font-size:11px;font-weight:700;color:var(--lc)}
+.tluts{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:3px}.tlut{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 7px;border-radius:9px;background:var(--lc);color:#fff;font-size:11px;font-weight:700}.tlut.no{background:none;color:var(--sub,#7d7191);font-weight:400;padding:1px 0;white-space:normal}
+.tlurot{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 2px;cursor:pointer}.tlurot input{width:20px;height:20px;flex:none}.tlurot small{display:block;overflow-wrap:anywhere}
+.tlunm{display:block;margin:6px 0 10px}.tlunm span{display:block;font-size:13px;margin-bottom:3px}.tlunm input{width:100%;min-height:44px;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-sizing:border-box}
+.tlubs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tlubs button{display:flex;align-items:center;gap:7px;min-height:44px;max-width:100%;padding:6px 14px 6px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer}.tlubs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlubs button.on{border-color:var(--lc);box-shadow:inset 0 0 0 1px var(--lc);font-weight:700}
+.tludl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}.tludl label{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}.tludl select{min-height:40px;max-width:60%;border:2px solid var(--lc)}
+.tlulg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px}.tlulg span{display:inline-flex;gap:6px;align-items:center}
+.tlush select{border:2px solid var(--lc);max-width:210px}.tlu1{border:1px solid var(--line)}.tlu1>b{display:block;font-size:18px}.tlu1 .row{margin-top:8px}
 
 </style>
 </head><body>
@@ -12169,7 +12183,7 @@ const thShowsOf=key=>thS().sh.filter(x=>x.k==key);
 function thSlotErr(key,d,sl,isNew){const K=thK(key),w=dowOf(d);if(!K)return'Unknown theater.';if(!thSlotOk(w,sl))return'Weekdays allow Evening performances only.';if(d<S.day)return'That date is in the past.';if(isNew&&d<S.day+TH_LEAD)return'Performances must be scheduled at least 2 weeks in advance.';
  const f=thForbid(d);if(f)return`${f} on this day.`;const same=thS().sh.find(x=>x.st!='cancel'&&x.day==d&&x.sl==sl&&thK(x.k)&&thK(x.k).gid==K.gid);if(same)return same.k==key?'Already scheduled.':`The theater is booked by ${thLabel(same.k)}.`;return''}
 function thAdd(key,d,sl,src){const e=thSlotErr(key,d,sl,true);if(e)return e;const x={id:thUid(),k:key,day:d,sl,st:'sched',src:src||'custom',made:S.day,rp:{}};thS().sh.push(x);return''}
-function thGen(key){const T=thOf(key),sc=T.sched,from=S.day+TH_LEAD,to=S.day+TH_HOR,W=[];if(sc.mode=='fixed'){for(let d=from;d<=to;d++){const w=dowOf(d);(sc.fixed||[]).forEach(k=>{if(+k[0]!=w)return;const sl=k[1];if(thShowsOf(key).some(x=>x.day==d&&x.sl==sl))return;const e=thAdd(key,d,sl,'fixed');if(e&&!/Already/.test(e)&&!(T.warn||[]).some(z=>z.d==d&&z.sl==sl))W.push({d,sl,e})})}}
+function thGen(key){const T=thOf(key),sc=T.sched,from=S.day+TH_LEAD,to=S.day+TH_HOR,W=[];if(sc.mode=='fixed'){for(let d=from;d<=to;d++){const w=dowOf(d);(sc.fixed||[]).forEach(k=>{if(+k[0]!=w)return;const sl=k[1];if(typeof tluBefore=='function'&&tluBefore(key,d))return;if(thShowsOf(key).some(x=>x.day==d&&x.sl==sl))return;const e=thAdd(key,d,sl,'fixed');if(e&&!/Already/.test(e)&&!(T.warn||[]).some(z=>z.d==d&&z.sl==sl))W.push({d,sl,e})})}}
  else if(sc.mode=='random'){for(let wk=thWeek(from)+(thWeek(from)<from?7:0);wk<=to;wk+=7){if(sc.rw[wk])continue;const C=[];for(let d=wk;d<wk+7;d++)['a','e'].forEach(sl=>{if(!thSlotErr(key,d,sl,true))C.push([d,sl])});for(let i=C.length-1;i>0;i--){const j=rnd(0,i);[C[i],C[j]]=[C[j],C[i]]}
   const n=Math.min(sc.n|0,C.length);C.slice(0,n).sort((a,b)=>a[0]-b[0]||(a[1]=='a'?-1:1)).forEach(([d,sl])=>thAdd(key,d,sl,'random'));sc.rw[wk]=1;if(n<(sc.n|0))W.push({d:wk,sl:'',e:`Only ${n} valid performance slot(s) in the week of ${jd(wk)} (wanted ${sc.n}).`})}}
  // every upcoming clash stays remembered until its day has passed (a capped list was forgotten and reported again on every redraw)
@@ -12352,7 +12366,7 @@ function thRmode(v){thOf(thCur()).rmode=v=='manual'?'manual':'auto';render()}
 
 // ---- presentation helpers -----------------------------------------------------------------------------------
 const thMini=(id,sz=30)=>{const m=ctMem(id);return m?`<span class="thmi" title="${esc(m.name)}">${ptc(m,sz)}</span>`:''};
-const thStBadge=s=>{if(s&&s.gst)return`<span class="tag g4tag">🎓 ${s.status=='gradone'?'Graduation Stage · performed':'Graduation Stage'}</span>`;const k=s.status=='active'?'act':s.status=='upcoming'?'up':s.status=='retired'?'ret':s.status=='archived'?'arc':'dr';const t={act:UIP.lang=='th'?'กำลังแสดง':'ACTIVE',up:'UPCOMING',ret:'RETIRED',arc:'ARCHIVED',dr:'DRAFT'}[k];return`<span class="thsb ${k}">${t}</span>${s.reuse?'<span class="thsb reu">REUSED</span>':''}${s.adopted?'<span class="thsb ado">ADOPTED</span>':''}`};
+let thStBadge=s=>{if(s&&s.gst)return`<span class="tag g4tag">🎓 ${s.status=='gradone'?'Graduation Stage · performed':'Graduation Stage'}</span>`;const k=s.status=='active'?'act':s.status=='upcoming'?'up':s.status=='retired'?'ret':s.status=='archived'?'arc':'dr';const t={act:UIP.lang=='th'?'กำลังแสดง':'ACTIVE',up:'UPCOMING',ret:'RETIRED',arc:'ARCHIVED',dr:'DRAFT'}[k];return`<span class="thsb ${k}">${t}</span>${s.reuse?'<span class="thsb reu">REUSED</span>':''}${s.adopted?'<span class="thsb ado">ADOPTED</span>':''}`};
 function thArt(s,it,w){const F=s&&it?thForm(s,it):{o:[],rows:[]};const L=F.o.map(get).filter(Boolean);const p=it?thCzP(thStageCz(s)||it.cz):null,W=900,H=360;let fg='';const rows=[];{let a=0;F.rows.forEach(c=>{rows.push(L.slice(a,a+c));a+=c})}
  const RN=rows.length;rows.slice().reverse().forEach((row,ri)=>{const back=RN-1-ri,sc=1-back*.12,fw=Math.min(110,(W-60)/Math.max(1,row.length)/.86)*sc,y=95-back*38,ord=thArr(row);const x0=W/2-fw*.86*(ord.length-1)/2;
   ord.forEach((m,i)=>{const a=ap(m),c=back==0&&m.id==(row[0]&&row[0].id),ww=c?fw*1.12:fw;fg+=`<svg x="${(x0+fw*.86*i-ww/2).toFixed(1)}" y="${c?y-12:y}" width="${ww.toFixed(1)}" height="${(ww*2.5).toFixed(1)}" viewBox="10 -2 80 200">${fig(m,{pose:c?3:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(p?{cd:p}:{})})}</svg>`})});
@@ -12367,7 +12381,7 @@ const thKpi=(a,b,c)=>`<div class="gek"><small>${a}</small><b>${b}</b>${c?`<span>
 // ---- views ---------------------------------------------------------------------------------------------------
 function thEmpty(){return`<div class="c">${emptyBox('Theaters belong to teams and Trainees. Create a group and a team (Groups & Teams), or recruit members through an audition first.','🎭')}</div>`}
 V.thov=function(){const key=thCur();if(!key)return thEmpty();thGen(key);const T=thOf(key),a=thStage(T.active),A=thAvgs(key),nx=thNext(key),wk=thWeek(S.day),week=thShowsOf(key).filter(x=>x.day>=wk&&x.day<wk+7&&x.st!='cancel'),subs=Object.values(T.subs).reduce((a,b)=>a+b,0),mrev=T.subH.length?T.subH.at(-1).rev:0,tr=T.trans,ts=tr&&thStage(tr.stage);
- const P=thS().pf.filter(p=>p.k==key).slice(-6).reverse(),SL=thStages(key).filter(s=>s.no).sort((x,y)=>x.no-y.no);
+ const P=thS().pf.filter(p=>p.k==key).slice(-6).reverse(),SL=thStages(key).filter(s=>s.no&&s.debut!=null).sort((x,y)=>x.no-y.no);
  return thBar()+thHead(key)+`<div class="g2"><div class="c thlobby">${a?thArt(a,thCoverIt(a)):thArt(null,null)}<div class="row"><label class="st">Theater name <input value="${esc(T.name)}" maxlength="40" onchange="thName(this.value)"></label></div></div>
  <div class="c"><h3>Current Setlist</h3>${a?thCurSl(a):`<p class="st">No active Stage.</p><button class="b p" onclick="thNewStage()">✦ Create a Stage</button>`}
  ${ts?`<div class="thtrb">🔁 ${ts.no?'Return':'Debut'} of “${esc(ts.name)}” on <b>${jd(tr.dday)}</b>${tr.fday!=null?` · current Stage ends ${jd(tr.fday)}`:''}</div>`:''}</div></div>
@@ -12378,7 +12392,7 @@ function thPfRow(p){return`<button class="thpf" onclick="thOpenPerf('${p.id}')">
 function thWeekGrid(key,from,weeks,ro){let h='<div class="thwg"><div></div>'+[1,2,3,4,5,6,0].map(d=>`<b>${TH_DOW[d]}</b>`).join('')+'</div>';const T=thOf(key),cu=T.sched.mode=='custom';
  for(let w=0;w<weeks;w++){const wk=from+w*7;h+=`<div class="thwg"><small>${jd(wk).replace(/, \d{4}/,'')}</small>`;for(let i=0;i<7;i++){const d=wk+i,dw=dowOf(d);h+=`<div class="thwd ${d==S.day?'today':''}">`+(dw==0||dw==6?['a','e']:['e']).map(sl=>{const x=thShowsOf(key).find(z=>z.day==d&&z.sl==sl&&z.st!='cancel'),cx=thShowsOf(key).find(z=>z.day==d&&z.sl==sl&&z.st=='cancel'),err=x?'':thSlotErr(key,d,sl,true);const cls=x?(x.st=='done'?'done':'on'):err?'no':'free',lbl=TH_SLOT[sl][0];
   const tip=x?`${TH_SLOT[sl]} · ${x.st=='done'?'performed':'scheduled'}${x.pin?' · Stage transition':''}`:cx?`${TH_SLOT[sl]} · cancelled: ${cx.why||''}`:err||`${TH_SLOT[sl]} · free`;const act=ro?'':x&&x.st=='sched'?(cu?`thCustomTog('${key}',${d},'${sl}')`:`thShowCancel('${x.id}')`):!x&&!err&&cu?`thCustomTog('${key}',${d},'${sl}')`:'';
-  return`<button class="thsl2 ${cls} ${x&&x.pin?'pin':''} ${cx&&!x?'cx':''}" title="${esc(tip)}" ${act?`onclick="${act}"`:'disabled'}>${lbl}</button>`}).join('')+'</div>'}h+='</div>'}return h}
+  return`<button class="thsl2 ${cls} ${x&&x.pin?'pin':''} ${cx&&!x?'cx':''}" title="${esc(tip)}" ${act?`onclick="${act}"`:'disabled'}>${lbl}${x&&typeof tluBadge=='function'?tluBadge(x):''}</button>`}).join('')+'</div>'}h+='</div>'}return h}
 V.thstage=function(){const key=thCur();if(!key)return thEmpty();const T=thOf(key),L=thStages(key),by=k=>L.filter(s=>s.status==k),a=thStage(T.active),tr=T.trans,P=ui.thtr;
  const card=s=>`<div class="c thsc ${s.status}"><div class="row"><span class="thno ${s.no?'':'nn'}">${s.no?ordN(s.no):'—'}<small>Stage</small></span><div style="flex:1;min-width:0"><b class="thsn">${esc(s.name)}</b> ${thStBadge(s)}<div class="st">${thAll(s).length} songs · ${s.items.filter(i=>i.k=='mc').length} MC · ${thUnits(s).length?thUnits(s).length+' Unit(s): '+thUnits(s).map(u=>esc(u.name)).join(', '):'Team songs only'}${s.adopted||s.revOf?` · Revival Stage of ${esc((typeof thLabelAny=='function'?thLabelAny:thLabel)(s.srcK))}${s.srcNo?' '+ordN(s.srcNo)+' Stage':''}${s.revOf&&s.revOf.name?' “'+esc(s.revOf.name)+'”':''}`:''}${s.debut!=null?' · debut '+jd(s.debut):''}</div>${s.status!='active'&&s.status!='retired'&&s.status!='archived'?(thErr(s).length?`<div class="st thwarn">⚠ ${thErr(s).length} item(s) to complete: ${esc(thErr(s)[0])}</div>`:'<div class="st thokc">✓ Complete — ready to schedule</div>'):''}</div></div>
   <div class="row">${s.status!='retired'&&s.status!='archived'?`<button class="b s" onclick="ui.ths='${s.id}';goView('thset')">Edit Setlist</button>`:''}${(s.status=='draft')&&!tr?`<button class="b s p" onclick="thTransOpen('${s.id}')">${T.active?'Schedule Stage transition':'Schedule debut'}</button>`:''}${(s.status=='retired'||s.status=='archived')&&!tr?`<button class="b s p" onclick="thReuse('${s.id}')">♻ Reuse existing Stage</button>`:''}<button class="b s" onclick="thOpenStage('${s.id}')">Details</button>${s.status=='retired'||s.status=='archived'||s.status=='draft'?`<button class="b s" onclick="thArchive('${s.id}')">${s.status=='retired'?'Archive':s.status=='archived'?'Unarchive':'Delete draft'}</button>`:''}</div></div>`;
@@ -27337,12 +27351,12 @@ const spSess=(p,a)=>p>=SPR.READY?0:Math.ceil(Math.log((100-SPR.READY)/Math.max(1
 // ---- what each member has to learn (Theater performances in the next 45 days) ------------------------------------------
 let SPN={k:null,v:null};
 let SPN_Q={g:-1,d:-1,n:-1}; // the key below is rebuilt at most once per day / screen update / change in the number of shows
-function spNeeds(){try{const g=typeof ADVL_GEN!='undefined'?ADVL_GEN:0,n=thS().sh.length;if(SPN.v&&SPN_Q.g===g&&SPN_Q.d===S.day&&SPN_Q.n===n&&g)return SPN.v;SPN_Q={g,d:S.day,n}}catch(e){}let key;try{key=S.day+'|'+thS().sh.length+'|'+thS().sh.filter(x=>x.st=='sched').map(x=>x.id+':'+JSON.stringify(x.rp||{})+JSON.stringify(x.sw||{})).join(',').length+'|'+(S.members||[]).length}catch(e){return{list:[],u:[]}}
+function spNeeds(){try{const g=typeof ADVL_GEN!='undefined'?ADVL_GEN:0,n=thS().sh.length;if(SPN.v&&SPN_Q.g===g&&SPN_Q.d===S.day&&SPN_Q.n===n&&g)return SPN.v;SPN_Q={g,d:S.day,n}}catch(e){}let key;try{key=S.day+'|'+thS().sh.length+'|'+thS().sh.filter(x=>x.st=='sched').map(x=>x.id+':'+JSON.stringify(x.rp||{})+JSON.stringify(x.sw||{})).join(',').length+'|'+thS().sh.reduce((a,x)=>{if(x.lu&&x.st=='sched')for(const c of x.id+x.lu)a=(a*31+c.charCodeAt(0))%1e9;return a},7)+'|'+'|'+(S.members||[]).length}catch(e){return{list:[],u:[]}}
  if(SPN.k==key)return SPN.v;const list=[],seen={},U=[],uSeen=new Set();
  try{const sh=thS().sh.filter(x=>x.st=='sched'&&x.day>S.day&&x.day<=S.day+SPR.HOR).sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1));const firstOf={};
-  const SC={};sh.forEach(x=>{const man=(x.rp&&Object.keys(x.rp).length)||(x.sw&&Object.keys(x.sw).length);let C;if(x.day<=S.day+7||man)C=thCheck(x);else{const T=thOf(x.k),s0=thStageFor(T,x);if(!s0)return;if(SC[x.k+'|'+s0.id])return;SC[x.k+'|'+s0.id]=1;C={s:s0,miss:[],rp:{}}}const s=C.s;if(!s)return;const out=new Set(C.miss.map(z=>z.id));if(!firstOf[x.k])firstOf[x.k]={x,s,C};
+  const SC={};sh.forEach(x=>thWithLu(x,()=>{const man=(x.rp&&Object.keys(x.rp).length)||(x.sw&&Object.keys(x.sw).length);let C;if(x.day<=S.day+7||man)C=thCheck(x);else{const T=thOf(x.k),s0=thStageFor(T,x);if(!s0)return;const sk=x.k+'|'+s0.id+'|'+(x.lu||'');if(SC[sk])return;SC[sk]=1;C={s:s0,miss:[],rp:{}}}const s=C.s;if(!s)return;const out=new Set(C.miss.map(z=>z.id));if(!firstOf[x.k])firstOf[x.k]={x,s,C};
    thAll(s).forEach(it=>{const L=thMem(s,it),n=L.length,c=thCen(s,it);L.forEach((id,i)=>{let mid=id,sub=0;if(out.has(id)){mid=C.rp[id];sub=1;if(!mid)return}const k=sprKey('th',i,n,c==id),kk=mid+'|'+it.song+'|'+k;
-    if(seen[kk]){if(x.day<seen[kk].dl)Object.assign(seen[kk],{dl:x.day,xid:x.id});return}const z={mid:+mid,song:it.song,key:k,dl:x.day,xid:x.id,tk:x.k,sub,stage:s.name};seen[kk]=z;list.push(z)})})});
+    if(seen[kk]){if(x.day<seen[kk].dl)Object.assign(seen[kk],{dl:x.day,xid:x.id});return}const z={mid:+mid,song:it.song,key:k,dl:x.day,xid:x.id,tk:x.k,sub,stage:s.name};seen[kk]=z;list.push(z)})})}));
   // understudies: Under members (team members outside the Stage lineup) first, then Trainees
   Object.values(firstOf).forEach(({x,s})=>{let C=[];try{C=thTrainees(x,s)}catch(e){}const bench=new Set(thBench(s).map(m=>m.id));C.forEach(m=>{thAll(s).forEach(it=>{const kk=m.id+'|'+it.song;if(uSeen.has(kk))return;uSeen.add(kk);U.push({mid:m.id,song:it.song,key:sprKey('th','u'),dl:null,tk:x.k,under:bench.has(m.id),stage:s.name})})})})}catch(e){console.error(e)}
  SPN={k:key,v:{list,u:U}};return SPN.v}
@@ -27509,7 +27523,7 @@ const spxLive=key=>thShowsOf(key).filter(x=>x.st!='cancel');
 function spxDurTxt(p){if(p.fmt=='comb')return SPX_T('Runs until you finish it','แสดงจนกว่าคุณจะปิด');if(p.fmt=='ann')return SPX_T('One performance','แสดงครั้งเดียว')+(p.date!=null?' · '+jd(p.date):'');const d=p.dur||{};
  return d.t=='count'?SPX_T(`${d.n} performances`,`${d.n} รอบ`):d.t=='day'?SPX_T('One day','วันเดียว')+' · '+jd(d.from):d.t=='period'?`${jd(d.from)} – ${jd(d.to)}`:SPX_T('One performance','แสดงครั้งเดียว')}
 function spxRemain(p){const key='sx'+p.id,done=Math.max(p.done|0,thShowsOf(key).filter(x=>x.st=='done').length),sch=thShowsOf(key).filter(x=>x.st=='sched').length;let total=null;if(p.fmt=='ann'||(p.fmt=='lim'&&(p.dur||{}).t=='one'))total=1;else if(p.fmt=='lim'&&p.dur.t=='count')total=p.dur.n;return{done,sch,total,left:total==null?null:Math.max(0,total-done)}}
-const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.status=='active'?SPX_T('Active','กำลังแสดง'):SPX_T('Preparing','กำลังเตรียม');
+const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.status=='active'?(spxRemain(p).done?SPX_T('Active','กำลังแสดง'):SPX_T('Waiting for the first show','รอแสดงรอบแรก')):SPX_T('Preparing','กำลังเตรียม');
 
 // ---- theater keys & performers ---------------------------------------------------------------------------------------------
 {const f=thKeys;thKeys=function(){const L=f.apply(this,arguments);try{if(!S||!S.th)return L;const H=spxS(),gids=[...new Set(L.map(k=>k.gid))],add=[];
@@ -27527,7 +27541,7 @@ function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=
 const thLus=s=>s&&Array.isArray(s.lus)?s.lus:[];
 // the lineup of the performance being checked / performed (by Stage id, so copies of the Stage object follow it too)
 let SPX_LU=null;
-function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return fn()}finally{SPX_LU=prev}}
+function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return typeof tluWith=='function'?tluWith(s,L,fn):fn()}finally{SPX_LU=prev}}
 {const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}
  const r=f.apply(this,arguments);return s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr?r.filter(m=>m.status!='trainee'):r}}
 // All-Team Stage: Trainees can be chosen like any member. A Stage without a chosen lineup keeps the team members only,
@@ -27538,7 +27552,7 @@ function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k)
 {const f=thPlanned;thPlanned=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thShowLuHtml;thShowLuHtml=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 if(typeof thMoveCheck=='function'){const f=thMoveCheck;thMoveCheck=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
-function spxLuName(s,x){if(!x||!x.lu)return thLus(s).length?SPX_T('Main lineup','ไลน์อัปหลัก'):'';const L=thLus(s).find(l=>l.id==x.lu);return L?L.name:SPX_T('Main lineup','ไลน์อัปหลัก')}
+function spxLuName(s,x){const M=(s&&s.luMain)||SPX_T('Main lineup','ไลน์อัปหลัก');if(!x||!x.lu)return thLus(s).length?M:'';const L=thLus(s).find(l=>l.id==x.lu);return L?L.name:M}
 function spxLuNew(sid){const s=thStage(sid);if(!s)return;s.lus=thLus(s);const base=thBase(s).map(m=>m.id);const id='lu'+(++thS().seq);s.lus.push({id,name:SPX_T(`Lineup ${s.lus.length+2}`,`ไลน์อัป ${s.lus.length+2}`),ids:base});ui.spxLu={sid,id};ui.mod={t:'html',h:spxLuHtml()};render()}
 function spxLuEdit(sid,id){ui.spxLu={sid,id};ui.mod={t:'html',h:spxLuHtml()};render()}
 function spxLuHtml(){const c=ui.spxLu,s=c&&thStage(c.sid),L=s&&thLus(s).find(l=>l.id==c.id);if(!L)return'';const P=thPool(s.k),on=new Set(L.ids);
@@ -27557,6 +27571,7 @@ function spxShowLu(sid,v){const x=thS().sh.find(z=>z.id==sid);if(!x||x.st!='sche
 const spxPart=p=>{const K=new Set(p.teams.map(t=>'t'+t));if(p.tr)K.add('tr'+p.gid);return K};
 {const f=thSlotErr;thSlotErr=function(key,d,sl,isNew){const p=spxOf(key);if(!p)return f.apply(this,arguments);
   if(isNew&&d<S.day+SPX_LEAD)return SPX_T(`Special Stage performances must be scheduled at least ${SPX_LEAD} days ahead.`,`ต้องจัดรอบสเปเชียลสเตจล่วงหน้าอย่างน้อย ${SPX_LEAD} วัน`);
+  if(isNew&&p.fmt=='comb'&&typeof tluFirstErr=='function'){const w=tluFirstErr(key,d);if(w)return w}
   return f.call(this,key,d,sl,false)}} // a Special Stage never takes a slot another Stage of the theater already has
 function spxLimitErr(p,key,d){const live=spxLive(key),D=p.dur||{};if(p.status=='done')return SPX_T('This Special Stage is completed.','สเปเชียลสเตจนี้จบแล้ว');
  if(p.fmt=='ann'||(p.fmt=='lim'&&D.t=='one'))return live.length>=1?SPX_T('This Special Stage has exactly one performance (already scheduled).','สเปเชียลสเตจนี้แสดงครั้งเดียว (จัดรอบแล้ว)'):'';
@@ -27564,7 +27579,7 @@ function spxLimitErr(p,key,d){const live=spxLive(key),D=p.dur||{};if(p.status=='
  if(p.fmt=='lim'&&D.t=='day'&&d!=D.from)return SPX_T(`This One-Day Special Stage performs only on ${jd(D.from)}.`,`สเปเชียลสเตจวันเดียวนี้แสดงเฉพาะ ${jd(D.from)}`);
  if(p.fmt=='lim'&&D.t=='period'&&(d<D.from||d>D.to))return SPX_T(`Outside the period ${jd(D.from)} – ${jd(D.to)}.`,`อยู่นอกช่วง ${jd(D.from)} – ${jd(D.to)}`);return''}
 {const f=thAdd;thAdd=function(key,d,sl,src){const p=spxOf(key);if(!p){const r=f.apply(this,arguments);if(!r&&src=='custom'){try{const x=thS().sh[thS().sh.length-1];if(x&&x.k==key)x.keep=1}catch(e){}}return r}
- if(p.status!='active'||!thOf(key).active)return SPX_T('Activate the Special Stage first (its Setlist must be complete).','เปิดใช้สเปเชียลสเตจก่อน (เซ็ตลิสต์ต้องครบ)');const e=spxLimitErr(p,key,d);if(e)return e;const r=f.apply(this,arguments);if(!r)spxSync();return r}}
+ if(p.fmt=='comb'?p.status=='done':p.status!='active'||!thOf(key).active)return SPX_T('Activate the Special Stage first (its Setlist must be complete).','เปิดใช้สเปเชียลสเตจก่อน (เซ็ตลิสต์ต้องครบ)');const e=spxLimitErr(p,key,d);if(e)return e;const r=f.apply(this,arguments);if(!r)spxSync();return r}}
 // regular performances of the participating teams on a Special Stage date are replaced (and come back when it is cancelled / moved)
 function spxSync(){if(!S||!S.th||!S.th.sp)return;const H=thS(),want=new Map();
  H.sh.forEach(x=>{if(!thIsSx(x.k)||x.st=='cancel')return;const p=spxOf(x.k);if(!p)return;const P=spxPart(p);H.sh.forEach(z=>{if(z===x||!P.has(z.k)||z.day!=x.day||z.keep)return;if(z.repl)want.set(z.id,x)})});
@@ -27573,10 +27588,12 @@ function spxSync(){if(!S||!S.th||!S.th.sp)return;const H=thS(),want=new Map();
 {const f=thPerform;thPerform=function(x){if(!x)return f.apply(this,arguments);const H=thS(),n0=H.pf.length;
  // a Special Stage performance is not cancelled because some members are unavailable: it goes on without them (listed in the result notes and warned about in advance)
  if(thIsSx(x.k)&&x.st=='sched')x.dayOk=x.day;
- const r=thWithLu(x,()=>f.apply(this,arguments));
+ // the debut of a Special Stage is its first performance, not the day it was opened
+ const s0=thIsSx(x.k)&&x.st=='sched'?thStage((thOf(x.k)||{}).active):null,fst=s0&&s0.debut==null&&s0.status=='active';if(fst)s0.debut=x.day;
+ const r=thWithLu(x,()=>f.apply(this,arguments));if(fst){if(x.st=='done')s0.runs=[{from:x.day}];else s0.debut=null}
  try{if(H.pf.length>n0){const rec=H.pf[H.pf.length-1];if(rec&&rec.show==x.id){const s=thStage(rec.st),nm=s?spxLuName(s,x):'';if(nm)rec.lu=nm;if(thIsGa(x.k))rec.ga=1;const p=spxOf(x.k);
    if(p){p.done=(p.done|0)+1;rec.spx={id:p.id,name:p.name,fmt:p.fmt,teams:spxTeamNames(p),tpl:p.tpl||null,theme:p.theme||'',n:p.done};spxDoneCheck(p)}}}}catch(e){console.error(e)}return r}}
-function spxComplete(p,why){if(!p||p.status=='done')return;const key='sx'+p.id,T=thOf(key),s=thStage(T.active)||spxStage(p);p.status='done';p.end=S.day;p.endWhy=why||'';if(s){s.status='retired';s.final=s.lastDay??S.day}T.active=null;
+function spxComplete(p,why){if(!p||p.status=='done')return;const key='sx'+p.id,T=thOf(key),s=thStage(T.active)||spxStage(p);p.status='done';p.end=S.day;p.endWhy=why||'';if(s){s.status='retired';s.final=s.lastDay??S.day}T.active=null;T.trans=null;
  thS().sh.forEach(x=>{if(x.k==key&&x.st=='sched'){x.st='cancel';x.why='Special Stage completed'}});spxSync();thN(`<li>🎭 <b>${esc(p.name)}</b> — ${SPX_T('Special Stage completed','สเปเชียลสเตจจบแล้ว')} (${spxRemain(p).done} ${SPX_T('performance(s)','รอบ')}). ${SPX_T('Its setlist, lineups, costumes and history are kept.','เซ็ตลิสต์ ไลน์อัป ชุด และประวัติยังเก็บไว้')}</li>`)}
 function spxDoneCheck(p){if(!p||p.status!='active')return;const D=p.dur||{},R=spxRemain(p);
  if(p.fmt=='ann'||(p.fmt=='lim'&&(D.t=='one'||D.t=='count'))){if(R.total!=null&&R.done>=R.total)spxComplete(p,'count')}
@@ -27626,10 +27643,10 @@ function spxCreate(){const N=ui.spxN;if(!N)return;const el=document.getElementBy
  const H=spxS(),id='sp'+(++H.seq),key='sx'+id;H.sp[id]={id,name,fmt,gid,teams:N.teams.slice(),tr:!!N.tr,dur,tpl:fmt=='ann'?N.tpl:null,team:fmt=='ann'&&N.tpl=='team'?N.team:null,mid:N.mid?+N.mid:null,theme:fmt=='ann'?String(N.theme||'').slice(0,60):'',date,status:'draft',created:S.day,done:0,color:['#ffb86b','#9fd3ff','#c9a6ff','#ff9ac8','#8fd9b6'][Object.keys(H.sp).length%5]};
  thOf(key);const P=spxPool(key),sid='stg'+(++H.seq);
  H.st[sid]={id:sid,k:key,tpl:sid,src:null,name:fmt=='comb'?`${name} 1st Stage`:name,status:'draft',created:S.day,units:[],uv:2,enc:{on:false,items:[]},cmode:'setlist',center:(P.slice().sort((a,b)=>b.pop-a.pop)[0]||{}).id||null,fmode:'global',gform:{o:[],fr:0},items:[{k:'ov',id:thUid(),name:'Overture'}],no:null,spx:id};
- ui.mod=null;ui.spxN=null;ui.thk=key;ui.ths=sid;ui.thCat='sp';ui.thv='set';ui.thst='songs';toast(SPX_T(`“${name}” created. Build its Setlist (up to 20 songs, Units, MC, Encore, costumes), then activate it on the Overview.`,`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ (สูงสุด 20 เพลง ยูนิต MC อังกอร์ ชุด) แล้วเปิดใช้ที่หน้า Overview`));goView('thset')}
+ ui.mod=null;ui.spxN=null;ui.thk=key;ui.ths=sid;ui.thCat='sp';ui.thv='set';ui.thst='songs';toast(SPX_T(`“${name}” created. Build its Setlist (up to 20 songs, Units, MC, Encore, costumes), then activate it on the Overview.`,fmt=='comb'?`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ให้ครบ แล้วเลือกวันแสดงรอบแรกที่หน้าภาพรวม`:`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ (สูงสุด 20 เพลง ยูนิต MC อังกอร์ ชุด) แล้วเปิดใช้ที่หน้า Overview`));goView('thset')}
 function spxActivate(id){const p=spxS().sp[id];if(!p||p.status!='draft')return;const key='sx'+id,T=thOf(key),s=spxStage(p);if(!s)return;const e=thErr(s);if(e.length)return toast(SPX_T('The Setlist is not complete: ','เซ็ตลิสต์ยังไม่ครบ: ')+e[0],'err');
  if(!thBase(s).length)return toast(SPX_T('Nobody is eligible to perform.','ไม่มีเมมเบอร์ที่มีสิทธิ์แสดง'),'err');
- if(!s.no){T.no=(T.no|0)+1;s.no=T.no;s.orig=thSnapItems(s);s.origUnits=JSON.parse(JSON.stringify(thUnits(s)))}s.status='active';s.debut=S.day;s.runs=[{from:S.day}];T.active=s.id;p.status='active';
+ if(!s.no){T.no=(T.no|0)+1;s.no=T.no;s.orig=thSnapItems(s);s.origUnits=JSON.parse(JSON.stringify(thUnits(s)))}s.status='active';s.debut=null;s.runs=[{from:S.day}];T.active=s.id;p.status='active';
  if(p.fmt=='ann'&&p.date!=null&&!thShowsOf(key).length){const e2=thAdd(key,p.date,dowOf(p.date)==0||dowOf(p.date)==6?'a':'e','custom');if(e2)toast(SPX_T('Activated. The planned date could not be booked: ','เปิดใช้แล้ว แต่จองวันที่ตั้งไว้ไม่ได้: ')+e2,'err');else toast(SPX_T(`“${p.name}” is ready and scheduled for ${jd(p.date)}.`,`“${p.name}” พร้อมแล้ว และจัดแสดงวันที่ ${jd(p.date)}`))}
  else toast(SPX_T(`“${p.name}” is ready. Schedule its performances below.`,`“${p.name}” พร้อมแล้ว จัดรอบการแสดงด้านล่าง`));render()}
 function spxFinish(id){const p=spxS().sp[id];if(!p||p.status!='active')return;ask(SPX_T(`Finish “${p.name}”? Remaining scheduled performances are cancelled; its history is kept.`,`ปิด “${p.name}”? รอบที่เหลือจะถูกยกเลิก ประวัติยังเก็บไว้`),()=>{spxComplete(p,'finished');render()},SPX_T('Finish','ปิดสเตจ'))}
@@ -27677,15 +27694,17 @@ function spxPanel(key){const K=thK(key);if(!K)return'';const T=thOf(key);
   return`<div class="c spxpan"><div class="row"><span class="tag tmain">${SPX_T('All-Team Stage','ออลทีมสเตจ')}</span><b>${esc(K.label)}</b><span class="st">${SPX_T('Every team of the group can perform; members stay in their own teams. Stages, Revival, schedule and history work like a Team theater.','ทุกทีมในวงขึ้นแสดงได้ เมมเบอร์ยังอยู่ทีมเดิม สเตจ รีไววัล ตารางและประวัติใช้เหมือนโรงละครทีม')}</span></div>
    ${s?spxLuCard(s,s.status!='retired'):`<p class="st">${SPX_T('Create the first Stage in Stages (new Stage or Revival Stage) and schedule its debut.','สร้างสเตจแรกที่หน้า Stages (สเตจใหม่หรือรีไววัล) แล้วกำหนดวันเปิดตัว')}</p>`}
    ${s&&up.length?`<h3>${SPX_T('Next performances','รอบถัดไป')}</h3>${up.map(x=>spxShowRow(x,thStageFor(T,x)||s,true)).join('')}`:''}</div>`}
- const p=spxOf(key);if(!p)return'';const s=spxStage(p),R=spxRemain(p),err=s?thErr(s):[],sh=thShowsOf(key).slice().sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1));
+ const p=spxOf(key);if(!p)return'';const cb=p.fmt=='comb',s=cb&&typeof tluStage=='function'?tluStage(key):spxStage(p),R=spxRemain(p),err=s?thErr(s):[],sh=thShowsOf(key).filter(x=>!cb||x.st=='sched').sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1)).slice(0,cb?8:999);
  return`<div class="c spxpan"><div class="row"><span class="tag tmain">${esc(spxFmtN(p.fmt))}</span>${p.tpl?`<span class="tag">${esc(spxTplN(p.tpl))}</span>`:''}<b class="spxnm">${esc(p.name)}</b><span class="tag ${p.status=='done'?'':'tcoup'}">${spxStN(p)}</span></div>
   <div class="fbkv">${[[SPX_T('Participating teams','ทีมที่ร่วมแสดง'),spxTeamNames(p).map(esc).join(', ')],[SPX_T('Eligible members','เมมเบอร์ที่มีสิทธิ์'),spxPool(key).length],[SPX_T('Duration','ระยะเวลา'),esc(spxDurTxt(p))],[SPX_T('Performances','รอบการแสดง'),`${R.done}${R.total!=null?' / '+R.total:''}${R.sch?` (+${R.sch} ${SPX_T('scheduled','จัดไว้')})`:''}`],...(R.left!=null?[[SPX_T('Remaining','คงเหลือ'),R.left]]:[]),...(p.theme?[[SPX_T('Theme','ธีม'),esc(p.theme)]]:[])].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   ${p.fmt=='comb'?`<div class="row"><label class="st">${SPX_T('Special team name','ชื่อทีมพิเศษ')} <input id="spxren" value="${esc(p.name)}" maxlength="40"></label><button class="b s" onclick="spxRen('${p.id}')">${SPX_T('Rename','เปลี่ยนชื่อ')}</button>${s?`<span class="st" data-notr>${SPX_T('Stage','สเตจ')}: ${esc(s.name)}</span>`:''}</div>`:''}
-  ${p.status=='draft'?`<div class="row"><button class="b" onclick="ui.ths='${s?s.id:''}';goView('thset')">${SPX_T('Edit Setlist','แก้เซ็ตลิสต์')}</button><button class="b" onclick="ui.ths='${s?s.id:''}';ui.thst='mem';goView('thset')">${SPX_T('Members','เมมเบอร์')}</button><button class="b p" ${err.length?'disabled':''} onclick="spxActivate('${p.id}')">${SPX_T('Activate','เปิดใช้')}</button><button class="b s" onclick="spxDel('${p.id}')">${SPX_T('Delete draft','ลบร่าง')}</button></div>${err.length?`<p class="thwarn st">${SPX_T('To activate','ก่อนเปิดใช้')}: ${esc(err[0])}${err.length>1?` (+${err.length-1})`:''}</p>`:`<p class="st">${SPX_T('The Setlist is complete.','เซ็ตลิสต์ครบแล้ว')}</p>`}`:''}
+  ${p.status=='draft'?`<div class="row"><button class="b" onclick="ui.ths='${s?s.id:''}';goView('thset')">${SPX_T('Edit Setlist','แก้เซ็ตลิสต์')}</button><button class="b" onclick="ui.ths='${s?s.id:''}';ui.thst='mem';goView('thset')">${SPX_T('Members','เมมเบอร์')}</button>${cb?'':`<button class="b p" ${err.length?'disabled':''} onclick="spxActivate('${p.id}')">${SPX_T('Activate','เปิดใช้')}</button>`}<button class="b s" onclick="spxDel('${p.id}')">${SPX_T('Delete draft','ลบร่าง')}</button></div>${err.length?`<p class="thwarn st">${cb?SPX_T('Before the first show','ก่อนกำหนดรอบแรก'):SPX_T('To activate','ก่อนเปิดใช้')}: ${esc(err[0])}${err.length>1?` (+${err.length-1})`:''}</p>`:`<p class="st">${SPX_T('The Setlist is complete.','เซ็ตลิสต์ครบแล้ว')}</p>`}`:''}
+  ${cb&&s?tluFirst(key,s):''}
   ${s?spxLuCard(s,p.status!='done'):''}
-  ${p.status=='active'?`<h3>${SPX_T('Schedule a performance','จัดรอบการแสดง')}</h3>${spxAddForm(key,s)}`:''}
-  ${sh.length?`<h3>${SPX_T('Performances','รอบการแสดง')}</h3>${sh.map(x=>spxShowRow(x,s,p.status=='active')).join('')}`:''}
-  ${p.status=='active'&&p.fmt=='comb'?`<div class="row"><button class="b" onclick="spxFinish('${p.id}')">${SPX_T('Finish this Special Stage','ปิดสเปเชียลสเตจนี้')}</button></div>`:p.status=='active'?`<div class="row"><button class="b s" onclick="spxFinish('${p.id}')">${SPX_T('Finish early','ปิดก่อนกำหนด')}</button></div>`:''}
+  ${cb&&p.status!='done'?tluSchedRow(key,s):''}
+  ${p.status=='active'&&!cb?`<h3>${SPX_T('Schedule a performance','จัดรอบการแสดง')}</h3>${spxAddForm(key,s)}`:''}
+  ${sh.length?`<h3>${cb?SPX_T('Next performances','รอบถัดไป'):SPX_T('Performances','รอบการแสดง')}</h3>${sh.map(x=>spxShowRow(x,s,p.status=='active')).join('')}`:''}
+  ${p.status=='active'&&cb&&R.done?`<div class="row"><button class="b" onclick="spxFinish('${p.id}')">${SPX_T('Finish this Special Stage','ปิดสเปเชียลสเตจนี้')}</button></div>`:p.status=='active'&&!cb?`<div class="row"><button class="b s" onclick="spxFinish('${p.id}')">${SPX_T('Finish early','ปิดก่อนกำหนด')}</button></div>`:''}
   ${p.status=='done'?`<p class="st">${SPX_T('Completed','จบแล้ว')} ${jd(p.end)}. ${SPX_T('Its Setlist, lineups, costumes and performance history are kept (History tab).','เซ็ตลิสต์ ไลน์อัป ชุด และประวัติการแสดงยังเก็บไว้ (แท็บ History)')}</p>`:''}</div>`}
 let SPX_OV=0;
 {const f=V.thov;V.thov=function(){SPX_OV=1;try{return f.apply(this,arguments)}finally{SPX_OV=0}}}
@@ -27696,7 +27715,7 @@ let SPX_OV=0;
 {const f=thPfRow;thPfRow=function(p){const h=f.apply(this,arguments);try{if(p&&(p.spx||p.lu))return h.replace('</button>',`<span class="tag">${esc(p.spx?SPX_T('Special','สเปเชียล')+(p.lu?' · '+p.lu:''):p.lu)}</span></button>`)}catch(e){}return h}}
 // regular schedules: show which performances a Special Stage replaces
 {const f=V.thsched;V.thsched=function(){let h=f.apply(this,arguments);try{const key=thCur(),R=thShowsOf(key).filter(z=>z.repl&&z.st=='cancel'&&z.day>=S.day);if(R.length)h=h.replace(/(<div class="c[^"]*">)/,`<div class="c spxrepl"><b>${SPX_T('Replaced by Special Stages','ถูกแทนด้วยสเปเชียลสเตจ')}</b>${R.map(z=>{const w=thS().sh.find(y=>y.id==z.repl),p=w&&spxOf(w.k);return`<div class="st">${thSlotTxt(z)} → ${esc(p?p.name:'')}${w?` (${TH_SLOT[w.sl]})`:''}</div>`}).join('')}</div>$1`)
-  if(thIsSx(key)){const p=spxOf(key);h=h.replace(/(<div class="c[^"]*">)/,`<div class="c"><p class="st">${SPX_T('Book this Special Stage’s performances on its Overview (date, time, lineup and availability check).','จองรอบของสเปเชียลสเตจนี้ที่หน้า Overview (วันที่ รอบ ไลน์อัป และตรวจความว่างของเมมเบอร์)')}</p><button class="b s p" onclick="goView('thov')">${SPX_T('Open Overview','เปิด Overview')}</button></div>$1`)}}catch(e){console.error(e)}return h}}
+  if(thIsSx(key)&&(spxOf(key)||{}).fmt!='comb'){h=h.replace(/(<div class="c[^"]*">)/,`<div class="c"><p class="st">${SPX_T('Book this Special Stage’s performances on its Overview (date, time, lineup and availability check).','จองรอบของสเปเชียลสเตจนี้ที่หน้า Overview (วันที่ รอบ ไลน์อัป และตรวจความว่างของเมมเบอร์)')}</p><button class="b s p" onclick="goView('thov')">${SPX_T('Open Overview','เปิด Overview')}</button></div>$1`)}}catch(e){console.error(e)}return h}}
 {const f=render;render=function(){try{if(S&&S.th&&S.th.sp&&/^th/.test(String(view)))spxSync()}catch(e){}return f.apply(this,arguments)}}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.th){if(S.th.sp&&typeof S.th.sp!='object')S.th.sp={};if(S.th.ga&&typeof S.th.ga!='object')S.th.ga={}}}catch(e){}return r}}
 
@@ -54926,6 +54945,9 @@ function tnvNow(key){const T=thOf(key),p=thIsSx(key)?spxOf(key):null;if(p){const
 function tnvNext(key){const T=thOf(key),nx=thNext(key),set=(s,t)=>({t:TN_T(`Finish the Setlist of “${s.name}”: `,`จัดเซ็ตลิสต์ “${s.name}” ให้ครบ: `)+tnvTr(t),b:TN_T('Edit Setlist','แก้เซ็ตลิสต์'),f:`ui.ths='${s.id}';goView('thset')`,v:'thset'}),
   when=n=>({t:TN_T('Next show: ','รอบถัดไป: ')+tnvTr(thSlotTxt(n)),ok:1});
  if(thIsSx(key)){const p=spxOf(key),s=p&&spxStage(p);if(!p||!s)return null;if(p.status=='done')return{t:TN_T('This Special Stage has ended.','สเปเชียลสเตจนี้จบแล้ว'),ok:1};
+  if(p.fmt=='comb'){const c=tluStage(key),e=c?thErr(c):[];if(T.trans){const d=T.trans.dday;return{t:TN_T('First show: ','รอบแสดงแรก: ')+tnvTr(jd(d)),ok:1}}
+   if(!T.active){if(!c)return{t:TN_T('Create a Stage for this team.','สร้างสเตจของทีมนี้'),b:TN_T('Create a Stage','สร้างสเตจ'),f:'thNewStage()'};return e.length?set(c,e[0]):{t:TN_T('The Setlist is complete. Choose the date of the first show.','เซ็ตลิสต์ครบแล้ว เลือกวันแสดงรอบแรกได้เลย'),b:TN_T('Choose the date','เลือกวันรอบแรก'),f:`tluGoFirst('${c.id}')`}}
+   return nx?when(nx):{t:TN_T('No show is booked yet.','ยังไม่มีรอบการแสดง'),b:TN_T('Set the schedule','จัดตาราง'),f:`goView('thsched')`,v:'thsched'}}
   if(p.status=='draft'){const e=thErr(s);return e.length?set(s,e[0]):{t:TN_T('The Setlist is complete. Activate it to book shows.','เซ็ตลิสต์ครบแล้ว เปิดใช้เพื่อเริ่มจองรอบ'),b:TN_T('Activate','เปิดใช้'),f:`spxActivate('${p.id}')`}}
   return nx?when(nx):{t:TN_T('Book the first show: choose a date below.','เลือกวันแสดงด้านล่างเพื่อจองรอบ'),b:TN_T('Book a show','จองรอบ'),f:`goView('thov')`,v:'thov'}}
  const a=thStage(T.active);if(T.trans){const s=thStage(T.trans.stage);return s?{t:TN_T(`“${s.name}” debuts on `,`“${s.name}” เปิดตัววันที่ `)+jd(T.trans.dday),ok:1}:null}
@@ -55007,6 +55029,177 @@ Object.keys(HK_CUR).forEach(k=>{const f=csTg[k];csTg[k]=function(a){const T=f.ap
 // concerts
 {const f=ccCzMemSet;ccCzMemSet=function(i){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid);if(!hkOn()||!(i>=0)||!r)return f.apply(this,arguments);const o=ccCzFor(C,r.s,r.s.items.indexOf(r.it),P.mid),b=o&&czClone(o),e=(P.list||[])[i],mid=P.mid;const v=cz3Quiet(()=>f.apply(this,arguments)),z=r.it.cz;if(e&&!ui.mod&&z&&z.memP&&z.memP[mid]){z.memP[mid]=hkMix(e.p,b);if(view=='cccz')ccDrLoad()}render();return v}}
 {const f=ccDzPick;ccDzPick=function(did){const C=ccCur(),P=ui.ccdz,r=C&&P&&ccItem(C,P.iid),d=czD(did);if(!hkOn()||!r||!d)return f.apply(this,arguments);const p=CC_SETOK;CC_SETOK=1;try{if(!ccEdit(C))return;const X={C,s:r.s,it:r.it,idx:r.s.items.indexOf(r.it),M:ccPerf(r.it)},L=X.M.map(id=>[id,hkMix(d.p,ccCzFor(C,X.s,X.idx,id))]);if(!L.length)return f.apply(this,arguments);L.forEach(([id,q])=>ccDrSet(X,id,q))}finally{CC_SETOK=p}ui.mod=null;toast(HK_T(`“${d.name}” for every member, with their own headgear.`,`ทุกคนใส่ “${d.name}” โดยใช้เครื่องหัวเดิม`));render()}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — lineups with their own Units, positions and Centers; Combined Teams work like a team
+// -------------------------------------------------------------------------------------
+//  · Every lineup of a Stage (s.lus[]) has its own set-up L.cfg = {units, center, center2, cmode, fmode, gform, it:{item: {pt, unit,
+//    form, fo, center, center2}}}. Until the player edits it (L.own) it follows the main lineup: absent members' places go to the
+//    members who are only in this lineup. Songs, order, MC and costumes are shared by every lineup.
+//  · The set-up is put on the Stage only while one of its shows is checked / performed (tluWith) or edited (tluIn), then taken off.
+//  · Weekday rules: s.luf = {'5e': lineup id, '1e': ''} — the lineup of every show on that weekday and time. A show whose lineup was
+//    chosen by hand (x.lum) keeps it. Lineup rotation (s.luRot) and weekday rules exclude each other.
+//  · A Combined Team starts like a normal team: the player chooses the date of the first show (T.trans); the Stage is "waiting" until
+//    then, debuts on that day, and its shows come from the Schedule page. Old saves: a Combined Team that was already "active"
+//    without any performance goes back to waiting, with its earliest booked show as the first one.
+// =====================================================================================
+const TLU_T=(en,th)=>typeof UIP!='undefined'&&UIP.lang=='th'?th:en;
+const TLU_COL=['#e0569b','#3f7fd6','#2f9e78','#c77a16','#8b5bd6','#c23b3b','#2391a8','#7a7f2a'];
+const tluMain=s=>(s&&s.luMain)||TLU_T('Main lineup','ไลน์อัปหลัก');
+// the lineups of a Stage, main first: [{id, name, n (number), c (colour), L}]
+const tluAll=s=>[{id:'',name:tluMain(s),n:1,c:TLU_COL[0],L:null},...thLus(s).map((L,i)=>({id:L.id,name:L.name,n:i+2,c:TLU_COL[(i+1)%TLU_COL.length],L}))];
+const tluItems=s=>[...s.items,...thEncO(s).items].filter(i=>i.k=='song');
+const TLU_K=['units','center','center2','cmode','fmode','gform'],TLU_IK=['pt','unit','form','fo','center','center2'];
+const tluKeep=s=>({k:TLU_K.map(k=>s[k]),lineup:s.lineup,ed:s.cfgEd,q:s.cfgQ,it:new Map(tluItems(s).map(i=>[i.id,TLU_IK.map(k=>i[k])]))});
+const tluSet=(o,k,v)=>{if(v===undefined)delete o[k];else o[k]=v};
+function tluPutBack(s,b){TLU_K.forEach((k,i)=>tluSet(s,k,b.k[i]));tluSet(s,'lineup',b.lineup);tluSet(s,'cfgEd',b.ed);tluSet(s,'cfgQ',b.q);tluItems(s).forEach(i=>{const v=b.it.get(i.id);if(v)TLU_IK.forEach((k,n)=>tluSet(i,k,v[n]))})}
+function tluPut(s,L){const c=L.cfg;s.lineup=L.ids;delete s.cfgEd;delete s.cfgQ;if(!c)return;TLU_K.forEach(k=>tluSet(s,k,c[k]));tluItems(s).forEach(i=>{const v=c.it[i.id];if(v)TLU_IK.forEach(k=>tluSet(i,k,v[k]))})}
+const tluTake=s=>({...Object.fromEntries(TLU_K.map(k=>[k,s[k]])),it:Object.fromEntries(tluItems(s).map(i=>[i.id,Object.fromEntries(TLU_IK.filter(k=>i[k]!==undefined).map(k=>[k,i[k]]))]))});
+let TLU_CUR=null; // the lineup that is on a Stage right now: {s, L}
+function tluWith(s,L,fn){if(TLU_CUR&&TLU_CUR.s===s&&TLU_CUR.L===L)return fn();const p=TLU_CUR,b=tluKeep(s);tluPut(s,L);TLU_CUR={s,L};try{return fn()}finally{tluPutBack(s,b);TLU_CUR=p}}
+
+// ---- a lineup without its own set-up: the main one, with the places of absent members given to the others ----------------------------
+function tluDerive(s,L){const P=thPool(s.k),in0=new Set(L.ids),B=thBase(s).map(m=>m.id),bs=new Set(B),pop=id=>(get(id)||{}).pop||0,lu=P.filter(m=>in0.has(m.id)).map(m=>m.id),ls=new Set(lu);
+ const fr=[...new Set([s.center,s.center2,...((s.gform&&s.gform.o)||[]),...B].filter(id=>id!=null&&bs.has(id)))],out=fr.filter(id=>!ls.has(id)),inn=lu.filter(id=>!bs.has(id)).sort((a,b)=>pop(b)-pop(a)||a-b),M=new Map();out.forEach((id,i)=>{if(inn[i]!=null)M.set(id,inn[i])});
+ const mp=id=>id==null?null:ls.has(id)?id:M.get(id)??null,list=o=>[...new Set((o||[]).map(mp).filter(x=>x!=null))],form=f=>f?{...f,o:list(f.o),...(f.rows?{rows:f.rows.slice()}:{})}:f;
+ const best=lu.slice().sort((a,b)=>pop(b)-pop(a)||a-b),use=new Map(lu.map(id=>[id,0])),units=thUnits(s).map(u=>{const ids=list(u.ids);ids.forEach(id=>use.set(id,(use.get(id)|0)+1));return{...u,ids}});
+ thUnits(s).forEach((u,i)=>{const n=Math.min(lu.length,u.ids.filter(id=>P.some(m=>m.id==id)).length),t=units[i].ids;while(t.length<n){const id=best.filter(x=>!t.includes(x)).sort((a,b)=>use.get(a)-use.get(b))[0];if(id==null)break;t.push(id);use.set(id,use.get(id)+1)}});
+ const c=mp(s.center)??best[0]??null,c2=mp(s.center2);
+ return{units,center:c,center2:c2!=null&&c2!=c?c2:null,cmode:s.cmode,fmode:s.fmode,gform:form(s.gform)||{o:[],fr:0},it:Object.fromEntries(tluItems(s).map(i=>{const v={};if(i.pt!==undefined)v.pt=i.pt;if(i.unit!==undefined)v.unit=i.unit;if(i.fo!==undefined)v.fo=i.fo;if(i.form!==undefined)v.form=form(i.form);
+  if(i.center!==undefined)v.center=mp(i.center);if(i.center2!==undefined)v.center2=mp(i.center2);return[i.id,v]}))}}
+// an edited set-up: songs added later follow the main lineup, members who left the lineup lose their Center
+function tluTidy(s,L){const c=L.cfg,ls=new Set(L.ids),I=tluItems(s),D=[];I.forEach(i=>{if(!c.it[i.id])D.push(i)});
+ if(D.length){const d=tluDerive(s,L);D.forEach(i=>{const v=c.it[i.id]=d.it[i.id];if(v.pt=='unit'&&v.unit&&!c.units.some(u=>u.id==v.unit)){const u=d.units.find(z=>z.id==v.unit);if(u)c.units.push(u)}})}
+ const ok=new Set(I.map(i=>i.id));Object.keys(c.it).forEach(k=>{if(!ok.has(k))delete c.it[k];else{const v=c.it[k];if(v.center!=null&&!ls.has(v.center))v.center=null;if(v.center2!=null&&!ls.has(v.center2))v.center2=null}});
+ if(c.center!=null&&!ls.has(c.center))c.center=null;if(c.center2!=null&&!ls.has(c.center2))c.center2=null;
+ if(c.center==null&&c.cmode=='setlist'){const m=thPool(s.k).filter(x=>ls.has(x.id)).sort((a,b)=>b.pop-a.pop||a.id-b.id)[0];if(m)c.center=m.id}}
+function tluSync(only){if(TLU_CUR||!S||!S.th||!S.th.st)return;Object.values(S.th.st).forEach(s=>{if(only&&s!==only||!thLus(s).length||s.status=='retired'||s.status=='archived')return;try{if(!thK(s.k))return;
+  // the main set-up in use now, not an unsaved draft of the running Stage
+  const go=()=>thLus(s).forEach(L=>{if(!L.own||!L.cfg){delete L.own;L.cfg=tluDerive(s,L)}else tluTidy(s,L)});if(s.cfgEd&&thCfgDirty(s)){const b=tluKeep(s);thCfgApply(s,s.cfgEd.base);try{go()}finally{tluPutBack(s,b)}}else go()}catch(e){console.error('lineup',e)}})}
+
+// ---- editing a lineup with the normal Units and Formation tabs ---------------------------------------------------------------------------
+const tluEdL=()=>{const c=ui&&ui.tlu;if(!c||!S||!S.th)return null;if(view=='thset'){if(!['mem','form','cz'].includes(ui.thst))return null}else if(view!='thcz')return null;const s=thStage(c.sid);if(!s)return null;
+ if(view=='thset'?ui.ths!=c.sid:!ui.thcz||ui.thcz.sid!=c.sid)return null;const L=thLus(s).find(l=>l.id==c.id);return L?{s,L}:null};
+function tluIn(fn,edit){const E=TLU_CUR?null:tluEdL();if(!E)return fn();const{s,L}=E;if(!L.cfg)L.cfg=tluDerive(s,L);E.main=thBase(s).map(m=>m.id);const b=tluKeep(s);tluPut(s,L);const j0=edit?JSON.stringify(tluTake(s)):'';TLU_CUR=E;const R=render;let ask=0;if(edit)render=function(){ask=1};
+ try{return fn()}finally{render=R;if(edit){L.cfg=tluTake(s);L.ids=(Array.isArray(s.lineup)?s.lineup:thPool(s.k).map(m=>m.id)).slice();if(JSON.stringify(L.cfg)!=j0)L.own=1}tluPutBack(s,b);TLU_CUR=null;if(edit){tluSync(s);if(ask)render()}}}
+['thset','thcz'].forEach(v=>{const f=V[v];if(f)V[v]=function(){return tluIn(()=>f.apply(this,arguments))}});
+if(typeof thCzCtx=='function'){const f=thCzCtx;thCzCtx=function(){return tluIn(()=>f.apply(this,arguments))}}
+{const f=thUnitRefresh;thUnitRefresh=function(){return tluIn(()=>f.apply(this,arguments))}}
+{const f=ask;ask=function(m,fn,...a){if(TLU_CUR&&typeof fn=='function'){const g=fn;fn=function(){return tluIn(()=>g.apply(this,arguments),1)}}return f.call(this,m,fn,...a)}}
+// every edit of the Units and Formation tabs goes to the lineup on screen: the functions their buttons use are found in the page itself
+const TLU_SKIP=/^(tlu|thTrans|thCz|thThumb|thOpen|thPics|thBar|thCur|thStage|thSched)|^(goView|render|ask|cfOk|toast|nav|day|esc|get|view)/,TLU_DONE=new Set();
+function tluHook(h){for(const m of String(h||'').matchAll(/\son[a-z]+="([^"]*)"/g))for(const n of m[1].matchAll(/(^|[^.\w$])((?:th|tb)[A-Z][A-Za-z0-9_]*)\(/g)){const k=n[2];if(TLU_DONE.has(k)||TLU_SKIP.test(k))continue;TLU_DONE.add(k);const f=window[k];if(typeof f!='function')continue;window[k]=function(){const a=arguments,t=this;return TLU_CUR?f.apply(t,a):tluIn(()=>{const r=f.apply(t,a);if(ui.mod&&ui.mod.t=='html')tluHook(ui.mod.h);return r},1)}}}
+const tluInfo=s=>{const L=tluAll(s);return id=>L.filter(l=>(l.L?l.L.ids:tluBaseIds(s)).includes(id))};
+// members of the main lineup, also while another one is on the Stage
+function tluBaseIds(s){if(TLU_CUR&&TLU_CUR.s===s)return TLU_CUR.main||[];return thBase(s).map(m=>m.id)}
+const tluDot=l=>`<i class="tlun" style="--lc:${l.c}">${l.n}</i>`,tluTags=(L,x)=>L.filter(l=>l.id!==x).map(l=>`<span class="tlut" style="--lc:${l.c}" title="${esc(l.name)}">${esc(l.name)}</span>`).join('');
+function tluPick(sid,id){const s=thStage(sid);if(!s)return;ui.tlu=id?{sid,id}:null;ui.ths=sid;ui.thsi=null;ui.thsw=null;ui.mod=null;if(!['mem','form'].includes(ui.thst)&&!(ui.thst=='cz'&&view=='thset'))ui.thst='mem';if(view=='thset')render();else goView('thset')}
+function tluEdit(sid,id,tab){ui.thst=tab||'form';const s=thStage(sid);if(s){ui.thk=s.k;ui.thCat=spxCatOf(s.k)}tluPick(sid,id)}
+function tluReset(sid,id){const s=thStage(sid),L=s&&thLus(s).find(l=>l.id==id);if(!L)return;ask(TLU_T(`Copy Units, positions and Centers of “${tluMain(s)}” to “${L.name}” again? Its own changes are lost.`,`คัดลอกยูนิต ตำแหน่ง และเซ็นเตอร์จาก “${tluMain(s)}” มาที่ “${L.name}” ใหม่? การแก้ไขของไลน์อัปนี้จะหายไป`),()=>{delete L.own;delete L.cfg;tluSync(s);render()},TLU_T('Copy again','คัดลอกใหม่'))}
+function tluBar(s){const L=tluAll(s),tab=ui.thst||'songs';if(L.length<2||!['mem','form','cz'].includes(tab))return'';const c=ui.tlu&&ui.tlu.sid==s.id?ui.tlu.id:'',cur=L.find(l=>l.id==c)||L[0];
+ return`<div class="c tlubar" data-notr><b>${TLU_T('Lineup being edited','กำลังแก้ไลน์อัป')}</b><div class="tlubs">${L.map(l=>`<button class="${l===cur?'on':''}" style="--lc:${l.c}" onclick="tluPick('${s.id}','${l.id}')">${tluDot(l)}<span>${esc(l.name)}</span></button>`).join('')}</div>
+  <p class="st">${cur.L?TLU_T(`Members, Units, positions and Centers here belong only to “${cur.name}”. Songs and costumes are shared.`,`เมมเบอร์ ยูนิต ตำแหน่ง และเซ็นเตอร์ในหน้านี้เป็นของ “${esc(cur.name)}” เท่านั้น ส่วนเพลงและชุดใช้ร่วมกันทุกไลน์อัป`):TLU_T('This is the main lineup. Choose another one to edit its own Units, positions and Centers.','นี่คือไลน์อัปหลัก แตะไลน์อัปอื่นเพื่อแก้ยูนิต ตำแหน่ง และเซ็นเตอร์ของไลน์อัปนั้น')}</p>${cur.L&&cur.L.own?`<button class="b s" onclick="tluReset('${s.id}','${cur.id}')">${TLU_T('Copy from the main lineup again','คัดลอกจากไลน์อัปหลักใหม่')}</button>`:''}</div>`}
+{const f=V.thset;V.thset=function(){const E=tluEdL();let h=f.apply(this,arguments);try{const s=thEd();if(!s||!thLus(s).length)return h;
+  const bar=tluBar(s);if(bar){const i=h.indexOf('<div class="c thed">'),j=i<0?-1:h.indexOf('</div></div>',h.indexOf('<div class="row thtabs">',i));h=j<0?h+bar:h.slice(0,j+12)+bar+h.slice(j+12)}
+  if(ui.thst=='mem'||ui.thst=='form'||ui.thst=='cz'){const I=tluInfo(s),cur=E?E.L.id:'';h=h.replace(/(onclick="thLuTog\((\d+)\)"[\s\S]*?<b>[^<]*<\/b>)/g,(a,b,id)=>{const t=tluTags(I(+id),cur);return t?`${b}<span class="tluts" data-notr>${t}</span>`:a});
+   if(E){const d=document.createElement('template');d.innerHTML=h;d.content.querySelectorAll('.thcfg').forEach(e=>e.remove());const o=document.createElement('div');o.appendChild(d.content);h=o.innerHTML}if(ui.thst!='cz')tluHook(h)}}catch(e){console.error(e)}return h}}
+
+// ---- the lineup card: name, members, buttons of every lineup -------------------------------------------------------------------------------
+function tluRen(sid,id,v){const s=thStage(sid);if(!s)return;v=String(v||'').replace(/[<>]/g,'').trim().slice(0,30);if(id){const L=thLus(s).find(l=>l.id==id);if(L&&v)L.name=v}else if(v)s.luMain=v;else delete s.luMain;if(v)toast(TLU_T(`Lineup name: ${v}`,`ตั้งชื่อไลน์อัป: ${v}`));render()}
+const tluDays=(s,id)=>Object.keys(s.luf||{}).filter(k=>s.luf[k]===id&&tluSlotOn(s,k)).sort((a,b)=>(+a[0]+6)%7-(+b[0]+6)%7).map(tluSlotN);
+function tluFaces(ids,c,U){return`<div class="tluf">${ids.map(get).filter(Boolean).map(m=>`<span class="${m.id===c?'cen':''}">${ptc(m,38)}<small>${esc(String(m.name).split(' ')[0])}</small>${m.id===c?`<em>${TLU_T('Center','เซ็นเตอร์')}</em>`:''}</span>`).join('')}</div>`}
+{spxLuCard=function(s,canEdit){tluSync(s);const A=tluAll(s),nx=l=>thShowsOf(s.k).filter(x=>x.st=='sched'&&(x.lu||'')==l.id&&(thStageFor(thOf(s.k),x)||{}).id==s.id).sort((a,b)=>spxShowKey(a)-spxShowKey(b)),dis=canEdit?'':'disabled';
+ const one=l=>{const ids=l.L?l.L.ids:thBase(s).map(m=>m.id),c=l.L?(l.L.cfg||{}).center:s.center,N=A.length>1?nx(l):[],D=s.luRot?[]:tluDays(s,l.id),un=l.L?(l.L.cfg||{}).units||[]:thUnits(s);
+  return`<section class="tluc" style="--lc:${l.c}"><div class="tluh">${tluDot(l)}<input value="${esc(l.name)}" maxlength="30" aria-label="${TLU_T('Lineup name','ชื่อไลน์อัป')}" ${dis} onchange="tluRen('${s.id}','${l.id}',this.value)"><b>${ids.length} ${TLU_T('member(s)','คน')}</b></div>
+   ${ids.length?tluFaces(ids,c):`<p class="thwarn st">${TLU_T('Nobody is in this lineup yet.','ยังไม่มีเมมเบอร์ในไลน์อัปนี้')}</p>`}
+   ${un.length?`<p class="st">${TLU_T('Units','ยูนิต')}: ${un.map(u=>`${esc(u.name)} (${u.ids.map(id=>esc(String((get(id)||{}).name||'').split(' ')[0])).filter(Boolean).join(', ')||'—'})`).join(' · ')}</p>`:''}
+   ${D.length||N.length?`<p class="st">${D.length?`${TLU_T('Every','แสดงทุก')} <b>${D.join(', ')}</b>`:''}${D.length&&N.length?' · ':''}${N.length?`${TLU_T('next show','รอบถัดไป')} <b>${esc(tnvTr(jd(N[0].day)))}</b> · ${N.length} ${TLU_T('booked','รอบที่จัดไว้')}`:''}</p>`:''}
+   ${canEdit?`<div class="row"><button class="b s" onclick="${l.L?`spxLuEdit('${s.id}','${l.id}')`:`tluEdit('${s.id}','','mem')`}">${TLU_T('Members','เลือกเมมเบอร์')}</button><button class="b s" onclick="tluEdit('${s.id}','${l.id}','mem')">${TLU_T('Units','ยูนิต')}</button><button class="b s" onclick="tluEdit('${s.id}','${l.id}','form')">${TLU_T('Positions & Centers','ตำแหน่งเต้นและเซ็นเตอร์')}</button></div>`:''}</section>`};
+ return`<div class="c spxlu" data-notr><div class="row"><h3>${TLU_T('Lineups','ไลน์อัป')}</h3><span style="flex:1"></span>${canEdit?`<button class="b s p" onclick="spxLuNew('${s.id}')">＋ ${TLU_T('New lineup','ไลน์อัปใหม่')}</button>`:''}</div>${canEdit?`<p class="st">${TLU_T('Tap a name to change it.','แตะที่ชื่อเพื่อตั้งชื่อเอง')}</p>`:''}${A.map(one).join('')}
+ ${A.length>1?`<label class="tlurot"><input type="checkbox" ${s.luRot?'checked':''} ${dis} onchange="spxLuRotTog('${s.id}',this.checked)"><span><b>${TLU_T('Take turns automatically','วนไลน์อัปอัตโนมัติ')}</b><small>${A.map(l=>esc(l.name)).join(' → ')} → … ${TLU_T('(instead of choosing a lineup for each weekday)','(แทนการกำหนดไลน์อัปตามวัน)')}</small></span></label>`:''}</div>`}}
+{const f=spxLuNew;spxLuNew=function(sid){const s=thStage(sid);if(!s)return;f.apply(this,arguments);tluSync(s);if(ui.mod)ui.mod.h=spxLuHtml();render()}}
+{const f=spxLuRotTog;spxLuRotTog=function(sid,on){const s=thStage(sid);const r=f.apply(this,arguments);if(s&&!s.luRot){thShowsOf(s.k).forEach(x=>{if(x.st=='sched')tluRule(x)});render()}return r}}
+
+// ---- choosing the members: the tapped card changes in place, the window stays where it is --------------------------------------------------
+spxLuHtml=function(){const[s,L]=spxLuCur();if(!L)return'';const A=tluAll(s),me=A.find(l=>l.id==L.id),P=thPool(s.k),on=new Set(L.ids),I=tluInfo(s),free=P.filter(m=>!I(m.id).length).length;
+ return`<div data-notr class="tluw"><h2 class="ht">${TLU_T('Members of the lineup','เลือกเมมเบอร์ในไลน์อัป')}</h2><label class="tlunm" style="--lc:${me.c}"><span>${TLU_T('Lineup name','ชื่อไลน์อัป')}</span><input value="${esc(L.name)}" maxlength="30" onchange="spxLuRen(this.value)"></label>
+ <div class="row"><b id="tlucnt">${L.ids.length} ${TLU_T('member(s)','คน')}</b><button class="b s" onclick="spxLuSet('all')">${TLU_T('Everyone','ทุกคน')}</button><button class="b s" onclick="spxLuSet('free')">${TLU_T('Only members in no other lineup','เฉพาะคนที่ยังไม่อยู่ไลน์อัปอื่น')}</button><button class="b s" onclick="spxLuSet('main')">${TLU_T('Same as the main lineup','เหมือนไลน์อัปหลัก')}</button><button class="b s" onclick="spxLuSet('none')">${TLU_T('Clear','ล้าง')}</button></div>
+ <p class="st">${TLU_T('The coloured labels show the lineups a member is already in.','ป้ายสีบอกว่าเมมเบอร์อยู่ในไลน์อัปไหนแล้ว')}${free?` ${TLU_T(`${free} member(s) are in no lineup.`,`ยังไม่อยู่ไลน์อัปไหน ${free} คน`)}`:''}</p>
+ <div class="g msel">${P.map(m=>`<button class="c m ${on.has(m.id)?'msel-on':''}" onclick="spxLuTog(${m.id})">${on.has(m.id)?'<i class="mselck">✔</i>':''}${ptc(m,44)}<div class="st"><b>${esc(m.name)}</b><br><small>${esc(m.status=='trainee'?TL():teamLbl(m))}</small><span class="tluts">${tluTags(I(m.id),L.id)||`<span class="tlut no">${TLU_T('no other lineup','ไม่อยู่ไลน์อัปอื่น')}</span>`}</span></div></button>`).join('')}</div>
+ <div class="row"><button class="b p" onclick="ui.mod=null;render()">${TLU_T('Done','เสร็จ')}</button><button class="b" onclick="ui.mod=null;tluEdit('${s.id}','${L.id}','form')">${TLU_T('Positions & Centers','ตำแหน่งเต้นและเซ็นเตอร์')}</button><button class="b" onclick="spxLuDel()">${TLU_T('Delete lineup','ลบไลน์อัป')}</button></div></div>`};
+spxLuTog=function(mid){const[s,L]=spxLuCur();if(!L)return;const i=L.ids.indexOf(mid);if(i>=0)L.ids.splice(i,1);else L.ids.push(mid);ui.mod.h=spxLuHtml();const on=i<0,b=document.querySelector(`.tluw .msel [onclick="spxLuTog(${mid})"]`),n=document.getElementById('tlucnt');if(!b||!n)return render();
+ b.classList.toggle('msel-on',on);const ck=b.querySelector('.mselck');if(on&&!ck)b.insertAdjacentHTML('afterbegin','<i class="mselck">✔</i>');if(!on&&ck)ck.remove();n.textContent=`${L.ids.length} ${TLU_T('member(s)','คน')}`};
+{const f=spxLuSet;spxLuSet=function(k){if(k!='free')return f.apply(this,arguments);const[s,L]=spxLuCur();if(!L)return;const I=tluInfo(s);L.ids=thPool(s.k).filter(m=>!I(m.id).some(l=>l.id!==L.id)).map(m=>m.id);ui.mod.h=spxLuHtml();render()}}
+
+// ---- which lineup performs on which weekday ------------------------------------------------------------------------------------------------
+const TLU_DN=[['Sunday','อาทิตย์'],['Monday','จันทร์'],['Tuesday','อังคาร'],['Wednesday','พุธ'],['Thursday','พฤหัสบดี'],['Friday','ศุกร์'],['Saturday','เสาร์']];
+const tluSlotN=k=>{const d=+k[0];return`${TLU_T(TLU_DN[d][0],'วัน'+TLU_DN[d][1])}${d==0||d==6?` (${k[1]=='a'?TLU_T('afternoon','บ่าย'):TLU_T('evening','เย็น')})`:''}`};
+const tluSlotOn=(s,k)=>{const sc=thOf(s.k).sched;return sc.mode!='fixed'||(sc.fixed||[]).includes(k)};
+// the Stage whose lineups the theater uses now: the running one, the one waiting for its first show, or the newest draft
+function tluStage(key){const T=thOf(key);return thStage(T.active)||(T.trans&&thStage(T.trans.stage))||thStages(key).filter(s=>s.status=='draft'&&!s.gst).sort((a,b)=>(a.created||0)-(b.created||0))[0]||(thIsSx(key)?spxStage(spxOf(key)):null)}
+function tluRule(x){if(!x||x.st!='sched'||x.lum)return;let s;try{s=thStageFor(thOf(x.k),x)||tluStage(x.k)}catch(e){}if(!s||s.luRot||!thLus(s).length||!s.luf)return;const v=s.luf[dowOf(x.day)+x.sl];if(v===undefined)return;if(v&&thLus(s).some(l=>l.id==v))x.lu=v;else delete x.lu}
+function tluDay(sid,k,v){const s=thStage(sid);if(!s)return;s.luf=s.luf||{};s.luf[k]=v;if(s.luRot){s.luRot=false;toast(TLU_T('Automatic turns are off: each weekday has its lineup now.','ปิดการวนอัตโนมัติแล้ว ใช้ไลน์อัปตามวันแทน'))}
+ thShowsOf(s.k).forEach(x=>{if(x.st=='sched'&&dowOf(x.day)+x.sl==k){delete x.lum;tluRule(x)}});render()}
+const tluSel=(s,v,on,lab)=>`<select aria-label="${lab||TLU_T('Lineup','ไลน์อัป')}" onchange="${on}">${tluAll(s).map(l=>`<option value="${l.id}" ${l.id==(v||'')?'selected':''}>${l.n}. ${esc(l.name)}</option>`).join('')}</select>`;
+const tluNo=(s,id)=>(tluAll(s).find(l=>l.id==(id||''))||tluAll(s)[0]);
+function tluDayCard(key){const s=tluStage(key);if(!s||!(thIsSx(key)||thIsGa(key)))return'';const A=tluAll(s);
+ if(A.length<2)return`<div class="c" data-notr><h3>${TLU_T('Lineup of each day','ไลน์อัปของแต่ละวัน')}</h3><p class="st">${TLU_T('This Stage has one lineup. Add another one to give each weekday its own lineup.','สเตจนี้มีไลน์อัปเดียว เพิ่มอีกไลน์อัปเพื่อกำหนดว่าแต่ละวันให้ไลน์อัปไหนแสดง')}</p><button class="b s p" onclick="goView('thov')">${TLU_T('Add a lineup','เพิ่มไลน์อัป')}</button></div>`;
+ const ord=thAllSlots.slice().sort((a,b)=>(+a[0]+6)%7-(+b[0]+6)%7||(a[1]=='a'?-1:1)),fx=thOf(key).sched.mode=='fixed',K=ord.filter(k=>tluSlotOn(s,k));
+ return`<div class="c tlud" data-notr><h3>${TLU_T('Lineup of each day','ไลน์อัปของแต่ละวัน')}</h3>${s.luRot?`<p class="st">${TLU_T('Lineups take turns automatically now. Choose a lineup below to use weekdays instead.','ตอนนี้วนไลน์อัปอัตโนมัติอยู่ เลือกไลน์อัปด้านล่างเพื่อเปลี่ยนเป็นกำหนดตามวัน')}</p>`:''}
+ ${K.length?`<div class="tludl">${K.map(k=>{const v=(s.luf||{})[k]||'';return`<label style="--lc:${tluNo(s,v).c}"><b>${tluSlotN(k)}</b>${tluSel(s,v,`tluDay('${s.id}','${k}',this.value)`,tluSlotN(k))}</label>`}).join('')}</div>`:`<p class="st">${fx?TLU_T('Choose the weekdays above first.','เลือกวันแสดงประจำด้านบนก่อน'):''}</p>`}
+ <p class="tlulg">${A.map(l=>`<span>${tluDot(l)} ${esc(l.name)}</span>`).join('')}</p><p class="st">${TLU_T('The numbers in the calendar are the lineups. One show can still use another lineup: change it in the list below.','ตัวเลขในตารางคือไลน์อัปที่แสดง ถ้าอยากเปลี่ยนเฉพาะรอบเดียว เปลี่ยนได้ในรายการรอบด้านล่าง')}</p></div>`}
+function tluBadge(x){try{if(x.st=='cancel'||!(thIsSx(x.k)||thIsGa(x.k)))return'';const s=x.st=='done'?thStage((thS().pf.find(p=>p.id==x.perf)||{}).st):thStageFor(thOf(x.k),x);if(!s||!thLus(s).length)return'';return tluDot(tluNo(s,x.lu))}catch(e){return''}}
+{const f=thAdd;thAdd=function(key,d,sl){const r=f.apply(this,arguments);if(!r&&(thIsSx(key)||thIsGa(key)))try{tluRule(thS().sh.find(x=>x.k==key&&x.day==d&&x.sl==sl&&x.st=='sched'))}catch(e){}return r}}
+if(typeof thMoveDo=='function'){const f=thMoveDo;thMoveDo=function(){const id=ui.thmv&&ui.thmv.sid,r=f.apply(this,arguments);try{const x=thS().sh.find(z=>z.id==id);if(x&&x.lum==null&&(thIsSx(x.k)||thIsGa(x.k))){const a=x.lu;tluRule(x);if(a!=x.lu)render()}}catch(e){}return r}}
+{const f=spxShowLu;spxShowLu=function(sid,v){const x=thS().sh.find(z=>z.id==sid);let s=null;try{s=x&&thStageFor(thOf(x.k),x)}catch(e){}if(x&&s&&!s.luRot)x.lum=1;return f.apply(this,arguments)}}
+{const f=V.thsched;V.thsched=function(){let h=f.apply(this,arguments);try{const key=thCur();if(!thIsSx(key)&&!thIsGa(key))return h;const p=spxOf(key);if(p&&p.fmt!='comb')return h;const s=tluStage(key),T=thOf(key),w=document.createElement('template');w.innerHTML=h;const c=w.content;
+  if(s&&thLus(s).length)c.querySelectorAll('.thchk').forEach(e=>{const b=e.querySelector('[onclick^="thShowCancel("]'),id=b&&(/'([^']+)'/.exec(b.getAttribute('onclick'))||[])[1],x=id&&thS().sh.find(z=>z.id==id),t=x&&thStageFor(T,x),h1=e.querySelector('b');if(!t||!thLus(t).length||!h1)return;const l=tluNo(t,x.lu);
+   h1.insertAdjacentHTML('afterend',` <span class="tlush" data-notr style="--lc:${l.c}">${t.luRot?`${tluDot(l)} ${esc(l.name)}`:tluSel(t,x.lu,`spxShowLu('${x.id}',this.value)`)}</span>`)});
+  const add=(p&&!T.active&&s?tluFirst(key,s):''),g=c.querySelector('.thwg'),card=g&&g.closest('.c');if(add)(c.querySelector('.thhero')||c.firstElementChild).insertAdjacentHTML('afterend',add);if(card)card.insertAdjacentHTML('afterend',tluDayCard(key));
+  if(p)c.querySelectorAll('p.st').forEach(e=>{if(/^Click a free slot/.test(e.textContent)){e.setAttribute('data-notr','');e.textContent=TLU_T(`Tap a free slot (${SPX_LEAD}+ days ahead) to add a show; tap a booked one to remove it. Each week can be different.`,`แตะช่องว่าง (ล่วงหน้าอย่างน้อย ${SPX_LEAD} วัน) เพื่อเพิ่มรอบ แตะรอบที่จัดไว้เพื่อเอาออก แต่ละสัปดาห์จัดไม่เหมือนกันได้`)}});
+  const o=document.createElement('div');o.appendChild(c);return o.innerHTML}catch(e){console.error(e);return h}}}
+function tluSchedRow(key,s){const T=thOf(key);if(!T.active&&!T.trans)return'';return`<div class="row"><button class="b p" onclick="goView('thsched')" data-notr>${TLU_T('Schedule · which lineup performs on which day','ตารางแสดง · กำหนดไลน์อัปตามวัน')}</button></div>`}
+
+// ---- Combined Team: the first show ----------------------------------------------------------------------------------------------------------
+const tluBefore=(key,d)=>{const T=thOf(key);return thIsSx(key)&&(spxOf(key)||{}).fmt=='comb'&&!T.active&&!(T.trans&&d>=T.trans.dday)};
+let TLU_FS=0;
+function tluFirstErr(key,d){if(TLU_FS||!tluBefore(key,d))return'';const T=thOf(key);return T.trans?TLU_T(`Before the first show (${jd(T.trans.dday)}).`,`ก่อนรอบแสดงแรก (${jd(T.trans.dday)})`):TLU_T('Choose the date of the first show first.','เลือกวันแสดงรอบแรกก่อน')}
+function tluGoFirst(sid){const s=thStage(sid);if(!s)return;ui.thk=s.k;ui.tluf={sid,open:1};goView('thov');setTimeout(()=>{const e=document.querySelector('.tlu1');if(e)e.scrollIntoView({block:'center'})},60)}
+function tluFv(k,v){ui.tluf=ui.tluf||{};ui.tluf[k]=v;render()}
+const tluFx=(key,d,sl)=>thShowsOf(key).find(x=>x.day==d&&x.sl==sl&&x.st=='sched');
+function tluFirst(key,s){const T=thOf(key);if(T.active||!s)return'';const F=ui.tluf&&ui.tluf.sid==s.id?ui.tluf:{},tr=T.trans,E=thErr(s),D=tr&&tfShow(tr.debut);
+ if(tr&&!F.open)return`<div class="c tlu1 on" data-notr><small>${TLU_T('First show','รอบแสดงแรก')}</small><b>${esc(tnvTr(D?thSlotTxt(D):jd(tr.dday)))}</b><p class="st">${TLU_T(`“${esc(s.name)}” debuts on this day. Until then it is waiting.`,`“${esc(s.name)}” จะเปิดตัวในวันนั้น ระหว่างนี้สถานะคือรอเปิดตัว`)}</p><div class="row"><button class="b s" onclick="ui.tluf={sid:'${s.id}',open:1};render()">${TLU_T('Change the date','เปลี่ยนวัน')}</button><button class="b s" onclick="thTransCancel()">${TLU_T('Cancel the date','ยกเลิกวันรอบแรก')}</button></div></div>`;
+ if(E.length)return`<div class="c tlu1" data-notr><b>${TLU_T('Date of the first show','วันแสดงรอบแรก')}</b><p class="st">${TLU_T('Finish the Setlist first, then choose the date here.','จัดเซ็ตลิสต์ให้ครบก่อน แล้วเลือกวันได้ที่นี่')}</p></div>`;
+ const d=spxStrDay(F.d),sl=F.sl||'e',min=S.day+SPX_LEAD;let chk='',ok=false;if(Number.isFinite(d)){const has=tluFx(key,d,sl);TLU_FS=1;const e=has?'':thSlotErr(key,d,sl,true);TLU_FS=0;if(e)chk=`<p class="thwarn st">${esc(tnvTr(e))}</p>`;else{const M=tluFmiss(s,has||{id:'_tmp',k:key,day:d,sl,st:'sched',rp:{}});ok=!M.length;
+   chk=M.length?`<p class="thwarn st">${TLU_T('Not free on this day','ไม่ว่างในวันนี้')}: ${M.map(z=>`<b>${esc(z.name)}</b> (${esc(tnvTr(z.why))})`).join(', ')}. ${TLU_T('The first show needs every member of the lineup.','รอบแรกต้องมาครบทุกคนในไลน์อัป เลือกวันอื่น')}</p>`:`<p class="st thokc">✓ ${TLU_T('Every member of the lineup is free.','เมมเบอร์ในไลน์อัปว่างครบทุกคน')}</p>`}}
+ return`<div class="c tlu1" data-notr><b>${TLU_T('Choose the date of the first show','เลือกวันแสดงรอบแรก')}</b><p class="st">${TLU_T('The Stage debuts on this day, like a normal team. Then set the weekly schedule.','สเตจจะเปิดตัวในวันนี้เหมือนทีมปกติ จากนั้นค่อยจัดตารางประจำสัปดาห์')}</p>
+ <div class="row"><label class="st">${TLU_T('Date','วันที่')} <input type="date" value="${F.d||''}" min="${spxDayStr(min)}" onchange="tluFv('sid','${s.id}');tluFv('d',this.value)"></label><label class="st">${TLU_T('Time','รอบ')} <select onchange="tluFv('sid','${s.id}');tluFv('sl',this.value)"><option value="e" ${sl=='e'?'selected':''}>${TLU_T('Evening','เย็น')}</option><option value="a" ${sl=='a'?'selected':''}>${TLU_T('Afternoon (weekends)','บ่าย (เสาร์-อาทิตย์)')}</option></select></label></div>${chk}
+ <div class="row"><button class="b p" ${ok?'':'disabled'} onclick="tluFirstGo('${s.id}')">${TLU_T('Confirm the first show','ยืนยันวันรอบแรก')}</button>${tr?`<button class="b" onclick="ui.tluf=null;render()">${TLU_T('Close','ปิด')}</button>`:''}</div></div>`}
+// who of the lineup of that show is not free
+function tluFmiss(s,x){const T=thOf(s.k),t=T.trans,L=thLus(s),v=s.luRot?'':((s.luf||{})[dowOf(x.day)+x.sl]||''),lu=x.lum||s.luRot?x.lu||'':v,l=L.find(z=>z.id==lu);const run=()=>tfMissing(s,x);T.trans={...(t||{}),stage:s.id,dday:x.day,debut:x.id};try{return l?thWithLu({...x,lu},run):run()}finally{T.trans=t}}
+function tluFirstGo(sid){const s=thStage(sid),F=ui.tluf||{};if(!s)return;const key=s.k,T=thOf(key),p=spxOf(key),d=spxStrDay(F.d),sl=F.sl||'e';if(!p||T.active)return;if(typeof tbGate=='function'){const g=tbGate();if(g!=null)return toast(tbWhy(g),'err')}
+ if(!Number.isFinite(d))return toast(TLU_T('Choose a date.','เลือกวันที่'),'err');const e0=thErr(s);if(e0.length)return toast(TLU_T('The Setlist is not complete: ','เซ็ตลิสต์ยังไม่ครบ: ')+tnvTr(e0[0]),'err');
+ let x=tluFx(key,d,sl),made=0;if(!x){TLU_FS=1;const e=thAdd(key,d,sl,'custom');TLU_FS=0;if(e)return toast(tnvTr(e),'err');x=tluFx(key,d,sl);made=1}const M=tluFmiss(s,x);
+ if(M.length){if(made){thS().sh=thS().sh.filter(z=>z!==x);spxSync()}return toast(TLU_T(`${M[0].name} is not free on this day. Choose another date.`,`${M[0].name} ไม่ว่างในวันนี้ เลือกวันอื่น`),'err')}
+ tluWait(key,s,x);tluRule(x);spxSync();ui.tluf=null;toast(TLU_T(`First show: ${jd(d)}. Now set the weekly schedule.`,`รอบแสดงแรก: ${tnvTr(jd(d))} จัดตารางประจำสัปดาห์ต่อได้เลย`));render()}
+// the Stage waits for show x; earlier shows of this team cannot take place
+function tluWait(key,s,x){const T=thOf(key),p=spxOf(key),o=T.trans;if(o){thShowsOf(key).forEach(z=>{if(z.id==o.debut&&z!==x)delete z.pin;if((o.cx||[]).includes(z.id)&&z.tc&&z.st=='cancel'&&z.day>x.day){z.st='sched';delete z.tc;delete z.why}});if(o.stage!=s.id){const q=thStage(o.stage);if(q)q.status=o.prev||'draft'}}
+ const cx=thShowsOf(key).filter(z=>z!==x&&(z.st=='sched'||z.tc)&&spxShowKey(z)<spxShowKey(x)&&z.day>=S.day);cx.forEach(z=>{z.st='cancel';z.why=TLU_T('Before the first show','ก่อนรอบแสดงแรก');z.tc=1});
+ x.pin=1;s.status='upcoming';T.trans={stage:s.id,final:null,fday:null,debut:x.id,dday:x.day,cx:cx.map(z=>z.id),prev:'draft',at:S.day,reuse:!!s.no};if(p)p.status='active'}
+{const f=thTransOpen;thTransOpen=function(sid){const s=thStage(sid),p=s&&spxOf(s.k);if(p&&p.fmt=='comb'&&!thOf(s.k).active)return tluGoFirst(sid);return f.apply(this,arguments)}}
+{const f=thTransConfirm;thTransConfirm=function(){const r=f.apply(this,arguments);try{const p=spxOf(thCur());if(p&&p.fmt=='comb'&&thOf('sx'+p.id).trans)p.status='active'}catch(e){}return r}}
+{const f=spxActivate;spxActivate=function(id){const p=spxS().sp[id];if(p&&p.fmt=='comb'){const s=tluStage('sx'+id);if(s)tluGoFirst(s.id);return}return f.apply(this,arguments)}}
+// states that belong together: a Combined Team without a running or waiting Stage and without shows is "preparing"; old saves are put right
+function tluFix(){const H=S&&S.th;if(!H||!H.sp||!H.st)return;Object.values(H.sp).forEach(p=>{const key='sx'+p.id,T=H.T&&H.T[key];if(!T||p.status!='active')return;const s=H.st[T.active],n=(p.done|0)||(H.pf||[]).some(r=>r.k==key);if(n)return;
+  if(p.fmt!='comb'){if(s&&s.status=='active'&&s.debut!=null&&!(s.perfs|0))s.debut=null;return}
+  if(s&&s.status=='active'){T.active=null;if(s.no){T.no=Math.max(0,(T.no|0)-1);s.no=null}delete s.debut;delete s.runs;delete s.orig;delete s.origUnits;delete s.cfgEd;s.status='draft';const x=(H.sh||[]).filter(z=>z.k==key&&z.st=='sched'&&z.day>S.day).sort((a,b)=>spxShowKey(a)-spxShowKey(b))[0];if(x)tluWait(key,s,x)}
+  if(!T.active&&!T.trans)p.status='draft'})}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);const go=()=>{try{tluFix();tluSync()}catch(e){console.error('lineups',e)}};try{if(S&&S.th){if((S.groups||[]).length)S.groups.forEach(g=>gsWith(g.id,go));else go()}}catch(e){console.error(e)}return r}}
+{const f=render;render=function(){try{if(S&&S.th&&!ui.t&&/^th/.test(String(view))&&!TLU_CUR){tluFix();tluSync()}}catch(e){console.error(e)}return f.apply(this,arguments)}}
+{const f=tick;tick=function(){try{tluSync()}catch(e){}const r=f.apply(this,arguments);try{tluFix()}catch(e){}return r}}
+{const f=thStBadge;thStBadge=function(s){try{if(s&&thIsSx(s.k)&&s.status=='upcoming')return`<span class="thsb up" data-notr>${TLU_T('WAITING · first show ','รอเปิดตัว · รอบแรก ')}${tnvTr(jd((thOf(s.k).trans||{}).dday??S.day))}</span>`;if(s&&thIsSx(s.k)&&s.status=='active'&&s.debut==null)return`<span class="thsb up" data-notr>${TLU_T('WAITING FOR THE FIRST SHOW','รอแสดงรอบแรก')}</span>`}catch(e){}return f.apply(this,arguments)}}
 
 </script>
 <script>

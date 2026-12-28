@@ -39,7 +39,7 @@ const spxLive=key=>thShowsOf(key).filter(x=>x.st!='cancel');
 function spxDurTxt(p){if(p.fmt=='comb')return SPX_T('Runs until you finish it','แสดงจนกว่าคุณจะปิด');if(p.fmt=='ann')return SPX_T('One performance','แสดงครั้งเดียว')+(p.date!=null?' · '+jd(p.date):'');const d=p.dur||{};
  return d.t=='count'?SPX_T(`${d.n} performances`,`${d.n} รอบ`):d.t=='day'?SPX_T('One day','วันเดียว')+' · '+jd(d.from):d.t=='period'?`${jd(d.from)} – ${jd(d.to)}`:SPX_T('One performance','แสดงครั้งเดียว')}
 function spxRemain(p){const key='sx'+p.id,done=Math.max(p.done|0,thShowsOf(key).filter(x=>x.st=='done').length),sch=thShowsOf(key).filter(x=>x.st=='sched').length;let total=null;if(p.fmt=='ann'||(p.fmt=='lim'&&(p.dur||{}).t=='one'))total=1;else if(p.fmt=='lim'&&p.dur.t=='count')total=p.dur.n;return{done,sch,total,left:total==null?null:Math.max(0,total-done)}}
-const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.status=='active'?SPX_T('Active','กำลังแสดง'):SPX_T('Preparing','กำลังเตรียม');
+const spxStN=p=>p.status=='done'?SPX_T('Completed','จบแล้ว'):p.status=='active'?(spxRemain(p).done?SPX_T('Active','กำลังแสดง'):SPX_T('Waiting for the first show','รอแสดงรอบแรก')):SPX_T('Preparing','กำลังเตรียม');
 
 // ---- theater keys & performers ---------------------------------------------------------------------------------------------
 {const f=thKeys;thKeys=function(){const L=f.apply(this,arguments);try{if(!S||!S.th)return L;const H=spxS(),gids=[...new Set(L.map(k=>k.gid))],add=[];
@@ -57,7 +57,7 @@ function spxPool(key){const K=thK(key);if(!K)return[];if(K.kind=='all'){const T=
 const thLus=s=>s&&Array.isArray(s.lus)?s.lus:[];
 // the lineup of the performance being checked / performed (by Stage id, so copies of the Stage object follow it too)
 let SPX_LU=null;
-function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return fn()}finally{SPX_LU=prev}}
+function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k),x);L=s&&thLus(s).find(l=>l.id==x.lu)}}catch(e){}if(!L)return fn();const prev=SPX_LU;SPX_LU={sid:s.id,ids:new Set(L.ids)};try{return typeof tluWith=='function'?tluWith(s,L,fn):fn()}finally{SPX_LU=prev}}
 {const f=thBase;thBase=function(s){if(SPX_LU&&s&&s.id==SPX_LU.sid){const I=SPX_LU.ids;return thPool(s.k).filter(m=>I.has(m.id))}
  const r=f.apply(this,arguments);return s&&thIsGa(s.k)&&!thLu(s)&&!s.luTr?r.filter(m=>m.status!='trainee'):r}}
 // All-Team Stage: Trainees can be chosen like any member. A Stage without a chosen lineup keeps the team members only,
@@ -68,7 +68,7 @@ function thWithLu(x,fn){let s=null,L=null;try{if(x&&x.lu){s=thStageFor(thOf(x.k)
 {const f=thPlanned;thPlanned=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 {const f=thShowLuHtml;thShowLuHtml=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
 if(typeof thMoveCheck=='function'){const f=thMoveCheck;thMoveCheck=function(x){return thWithLu(x,()=>f.apply(this,arguments))}}
-function spxLuName(s,x){if(!x||!x.lu)return thLus(s).length?SPX_T('Main lineup','ไลน์อัปหลัก'):'';const L=thLus(s).find(l=>l.id==x.lu);return L?L.name:SPX_T('Main lineup','ไลน์อัปหลัก')}
+function spxLuName(s,x){const M=(s&&s.luMain)||SPX_T('Main lineup','ไลน์อัปหลัก');if(!x||!x.lu)return thLus(s).length?M:'';const L=thLus(s).find(l=>l.id==x.lu);return L?L.name:M}
 function spxLuNew(sid){const s=thStage(sid);if(!s)return;s.lus=thLus(s);const base=thBase(s).map(m=>m.id);const id='lu'+(++thS().seq);s.lus.push({id,name:SPX_T(`Lineup ${s.lus.length+2}`,`ไลน์อัป ${s.lus.length+2}`),ids:base});ui.spxLu={sid,id};ui.mod={t:'html',h:spxLuHtml()};render()}
 function spxLuEdit(sid,id){ui.spxLu={sid,id};ui.mod={t:'html',h:spxLuHtml()};render()}
 function spxLuHtml(){const c=ui.spxLu,s=c&&thStage(c.sid),L=s&&thLus(s).find(l=>l.id==c.id);if(!L)return'';const P=thPool(s.k),on=new Set(L.ids);
@@ -87,6 +87,7 @@ function spxShowLu(sid,v){const x=thS().sh.find(z=>z.id==sid);if(!x||x.st!='sche
 const spxPart=p=>{const K=new Set(p.teams.map(t=>'t'+t));if(p.tr)K.add('tr'+p.gid);return K};
 {const f=thSlotErr;thSlotErr=function(key,d,sl,isNew){const p=spxOf(key);if(!p)return f.apply(this,arguments);
   if(isNew&&d<S.day+SPX_LEAD)return SPX_T(`Special Stage performances must be scheduled at least ${SPX_LEAD} days ahead.`,`ต้องจัดรอบสเปเชียลสเตจล่วงหน้าอย่างน้อย ${SPX_LEAD} วัน`);
+  if(isNew&&p.fmt=='comb'&&typeof tluFirstErr=='function'){const w=tluFirstErr(key,d);if(w)return w}
   return f.call(this,key,d,sl,false)}} // a Special Stage never takes a slot another Stage of the theater already has
 function spxLimitErr(p,key,d){const live=spxLive(key),D=p.dur||{};if(p.status=='done')return SPX_T('This Special Stage is completed.','สเปเชียลสเตจนี้จบแล้ว');
  if(p.fmt=='ann'||(p.fmt=='lim'&&D.t=='one'))return live.length>=1?SPX_T('This Special Stage has exactly one performance (already scheduled).','สเปเชียลสเตจนี้แสดงครั้งเดียว (จัดรอบแล้ว)'):'';
@@ -94,7 +95,7 @@ function spxLimitErr(p,key,d){const live=spxLive(key),D=p.dur||{};if(p.status=='
  if(p.fmt=='lim'&&D.t=='day'&&d!=D.from)return SPX_T(`This One-Day Special Stage performs only on ${jd(D.from)}.`,`สเปเชียลสเตจวันเดียวนี้แสดงเฉพาะ ${jd(D.from)}`);
  if(p.fmt=='lim'&&D.t=='period'&&(d<D.from||d>D.to))return SPX_T(`Outside the period ${jd(D.from)} – ${jd(D.to)}.`,`อยู่นอกช่วง ${jd(D.from)} – ${jd(D.to)}`);return''}
 {const f=thAdd;thAdd=function(key,d,sl,src){const p=spxOf(key);if(!p){const r=f.apply(this,arguments);if(!r&&src=='custom'){try{const x=thS().sh[thS().sh.length-1];if(x&&x.k==key)x.keep=1}catch(e){}}return r}
- if(p.status!='active'||!thOf(key).active)return SPX_T('Activate the Special Stage first (its Setlist must be complete).','เปิดใช้สเปเชียลสเตจก่อน (เซ็ตลิสต์ต้องครบ)');const e=spxLimitErr(p,key,d);if(e)return e;const r=f.apply(this,arguments);if(!r)spxSync();return r}}
+ if(p.fmt=='comb'?p.status=='done':p.status!='active'||!thOf(key).active)return SPX_T('Activate the Special Stage first (its Setlist must be complete).','เปิดใช้สเปเชียลสเตจก่อน (เซ็ตลิสต์ต้องครบ)');const e=spxLimitErr(p,key,d);if(e)return e;const r=f.apply(this,arguments);if(!r)spxSync();return r}}
 // regular performances of the participating teams on a Special Stage date are replaced (and come back when it is cancelled / moved)
 function spxSync(){if(!S||!S.th||!S.th.sp)return;const H=thS(),want=new Map();
  H.sh.forEach(x=>{if(!thIsSx(x.k)||x.st=='cancel')return;const p=spxOf(x.k);if(!p)return;const P=spxPart(p);H.sh.forEach(z=>{if(z===x||!P.has(z.k)||z.day!=x.day||z.keep)return;if(z.repl)want.set(z.id,x)})});
@@ -103,10 +104,12 @@ function spxSync(){if(!S||!S.th||!S.th.sp)return;const H=thS(),want=new Map();
 {const f=thPerform;thPerform=function(x){if(!x)return f.apply(this,arguments);const H=thS(),n0=H.pf.length;
  // a Special Stage performance is not cancelled because some members are unavailable: it goes on without them (listed in the result notes and warned about in advance)
  if(thIsSx(x.k)&&x.st=='sched')x.dayOk=x.day;
- const r=thWithLu(x,()=>f.apply(this,arguments));
+ // the debut of a Special Stage is its first performance, not the day it was opened
+ const s0=thIsSx(x.k)&&x.st=='sched'?thStage((thOf(x.k)||{}).active):null,fst=s0&&s0.debut==null&&s0.status=='active';if(fst)s0.debut=x.day;
+ const r=thWithLu(x,()=>f.apply(this,arguments));if(fst){if(x.st=='done')s0.runs=[{from:x.day}];else s0.debut=null}
  try{if(H.pf.length>n0){const rec=H.pf[H.pf.length-1];if(rec&&rec.show==x.id){const s=thStage(rec.st),nm=s?spxLuName(s,x):'';if(nm)rec.lu=nm;if(thIsGa(x.k))rec.ga=1;const p=spxOf(x.k);
    if(p){p.done=(p.done|0)+1;rec.spx={id:p.id,name:p.name,fmt:p.fmt,teams:spxTeamNames(p),tpl:p.tpl||null,theme:p.theme||'',n:p.done};spxDoneCheck(p)}}}}catch(e){console.error(e)}return r}}
-function spxComplete(p,why){if(!p||p.status=='done')return;const key='sx'+p.id,T=thOf(key),s=thStage(T.active)||spxStage(p);p.status='done';p.end=S.day;p.endWhy=why||'';if(s){s.status='retired';s.final=s.lastDay??S.day}T.active=null;
+function spxComplete(p,why){if(!p||p.status=='done')return;const key='sx'+p.id,T=thOf(key),s=thStage(T.active)||spxStage(p);p.status='done';p.end=S.day;p.endWhy=why||'';if(s){s.status='retired';s.final=s.lastDay??S.day}T.active=null;T.trans=null;
  thS().sh.forEach(x=>{if(x.k==key&&x.st=='sched'){x.st='cancel';x.why='Special Stage completed'}});spxSync();thN(`<li>🎭 <b>${esc(p.name)}</b> — ${SPX_T('Special Stage completed','สเปเชียลสเตจจบแล้ว')} (${spxRemain(p).done} ${SPX_T('performance(s)','รอบ')}). ${SPX_T('Its setlist, lineups, costumes and history are kept.','เซ็ตลิสต์ ไลน์อัป ชุด และประวัติยังเก็บไว้')}</li>`)}
 function spxDoneCheck(p){if(!p||p.status!='active')return;const D=p.dur||{},R=spxRemain(p);
  if(p.fmt=='ann'||(p.fmt=='lim'&&(D.t=='one'||D.t=='count'))){if(R.total!=null&&R.done>=R.total)spxComplete(p,'count')}
@@ -156,10 +159,10 @@ function spxCreate(){const N=ui.spxN;if(!N)return;const el=document.getElementBy
  const H=spxS(),id='sp'+(++H.seq),key='sx'+id;H.sp[id]={id,name,fmt,gid,teams:N.teams.slice(),tr:!!N.tr,dur,tpl:fmt=='ann'?N.tpl:null,team:fmt=='ann'&&N.tpl=='team'?N.team:null,mid:N.mid?+N.mid:null,theme:fmt=='ann'?String(N.theme||'').slice(0,60):'',date,status:'draft',created:S.day,done:0,color:['#ffb86b','#9fd3ff','#c9a6ff','#ff9ac8','#8fd9b6'][Object.keys(H.sp).length%5]};
  thOf(key);const P=spxPool(key),sid='stg'+(++H.seq);
  H.st[sid]={id:sid,k:key,tpl:sid,src:null,name:fmt=='comb'?`${name} 1st Stage`:name,status:'draft',created:S.day,units:[],uv:2,enc:{on:false,items:[]},cmode:'setlist',center:(P.slice().sort((a,b)=>b.pop-a.pop)[0]||{}).id||null,fmode:'global',gform:{o:[],fr:0},items:[{k:'ov',id:thUid(),name:'Overture'}],no:null,spx:id};
- ui.mod=null;ui.spxN=null;ui.thk=key;ui.ths=sid;ui.thCat='sp';ui.thv='set';ui.thst='songs';toast(SPX_T(`“${name}” created. Build its Setlist (up to 20 songs, Units, MC, Encore, costumes), then activate it on the Overview.`,`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ (สูงสุด 20 เพลง ยูนิต MC อังกอร์ ชุด) แล้วเปิดใช้ที่หน้า Overview`));goView('thset')}
+ ui.mod=null;ui.spxN=null;ui.thk=key;ui.ths=sid;ui.thCat='sp';ui.thv='set';ui.thst='songs';toast(SPX_T(`“${name}” created. Build its Setlist (up to 20 songs, Units, MC, Encore, costumes), then activate it on the Overview.`,fmt=='comb'?`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ให้ครบ แล้วเลือกวันแสดงรอบแรกที่หน้าภาพรวม`:`สร้าง “${name}” แล้ว จัดเซ็ตลิสต์ (สูงสุด 20 เพลง ยูนิต MC อังกอร์ ชุด) แล้วเปิดใช้ที่หน้า Overview`));goView('thset')}
 function spxActivate(id){const p=spxS().sp[id];if(!p||p.status!='draft')return;const key='sx'+id,T=thOf(key),s=spxStage(p);if(!s)return;const e=thErr(s);if(e.length)return toast(SPX_T('The Setlist is not complete: ','เซ็ตลิสต์ยังไม่ครบ: ')+e[0],'err');
  if(!thBase(s).length)return toast(SPX_T('Nobody is eligible to perform.','ไม่มีเมมเบอร์ที่มีสิทธิ์แสดง'),'err');
- if(!s.no){T.no=(T.no|0)+1;s.no=T.no;s.orig=thSnapItems(s);s.origUnits=JSON.parse(JSON.stringify(thUnits(s)))}s.status='active';s.debut=S.day;s.runs=[{from:S.day}];T.active=s.id;p.status='active';
+ if(!s.no){T.no=(T.no|0)+1;s.no=T.no;s.orig=thSnapItems(s);s.origUnits=JSON.parse(JSON.stringify(thUnits(s)))}s.status='active';s.debut=null;s.runs=[{from:S.day}];T.active=s.id;p.status='active';
  if(p.fmt=='ann'&&p.date!=null&&!thShowsOf(key).length){const e2=thAdd(key,p.date,dowOf(p.date)==0||dowOf(p.date)==6?'a':'e','custom');if(e2)toast(SPX_T('Activated. The planned date could not be booked: ','เปิดใช้แล้ว แต่จองวันที่ตั้งไว้ไม่ได้: ')+e2,'err');else toast(SPX_T(`“${p.name}” is ready and scheduled for ${jd(p.date)}.`,`“${p.name}” พร้อมแล้ว และจัดแสดงวันที่ ${jd(p.date)}`))}
  else toast(SPX_T(`“${p.name}” is ready. Schedule its performances below.`,`“${p.name}” พร้อมแล้ว จัดรอบการแสดงด้านล่าง`));render()}
 function spxFinish(id){const p=spxS().sp[id];if(!p||p.status!='active')return;ask(SPX_T(`Finish “${p.name}”? Remaining scheduled performances are cancelled; its history is kept.`,`ปิด “${p.name}”? รอบที่เหลือจะถูกยกเลิก ประวัติยังเก็บไว้`),()=>{spxComplete(p,'finished');render()},SPX_T('Finish','ปิดสเตจ'))}
@@ -207,15 +210,17 @@ function spxPanel(key){const K=thK(key);if(!K)return'';const T=thOf(key);
   return`<div class="c spxpan"><div class="row"><span class="tag tmain">${SPX_T('All-Team Stage','ออลทีมสเตจ')}</span><b>${esc(K.label)}</b><span class="st">${SPX_T('Every team of the group can perform; members stay in their own teams. Stages, Revival, schedule and history work like a Team theater.','ทุกทีมในวงขึ้นแสดงได้ เมมเบอร์ยังอยู่ทีมเดิม สเตจ รีไววัล ตารางและประวัติใช้เหมือนโรงละครทีม')}</span></div>
    ${s?spxLuCard(s,s.status!='retired'):`<p class="st">${SPX_T('Create the first Stage in Stages (new Stage or Revival Stage) and schedule its debut.','สร้างสเตจแรกที่หน้า Stages (สเตจใหม่หรือรีไววัล) แล้วกำหนดวันเปิดตัว')}</p>`}
    ${s&&up.length?`<h3>${SPX_T('Next performances','รอบถัดไป')}</h3>${up.map(x=>spxShowRow(x,thStageFor(T,x)||s,true)).join('')}`:''}</div>`}
- const p=spxOf(key);if(!p)return'';const s=spxStage(p),R=spxRemain(p),err=s?thErr(s):[],sh=thShowsOf(key).slice().sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1));
+ const p=spxOf(key);if(!p)return'';const cb=p.fmt=='comb',s=cb&&typeof tluStage=='function'?tluStage(key):spxStage(p),R=spxRemain(p),err=s?thErr(s):[],sh=thShowsOf(key).filter(x=>!cb||x.st=='sched').sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1)).slice(0,cb?8:999);
  return`<div class="c spxpan"><div class="row"><span class="tag tmain">${esc(spxFmtN(p.fmt))}</span>${p.tpl?`<span class="tag">${esc(spxTplN(p.tpl))}</span>`:''}<b class="spxnm">${esc(p.name)}</b><span class="tag ${p.status=='done'?'':'tcoup'}">${spxStN(p)}</span></div>
   <div class="fbkv">${[[SPX_T('Participating teams','ทีมที่ร่วมแสดง'),spxTeamNames(p).map(esc).join(', ')],[SPX_T('Eligible members','เมมเบอร์ที่มีสิทธิ์'),spxPool(key).length],[SPX_T('Duration','ระยะเวลา'),esc(spxDurTxt(p))],[SPX_T('Performances','รอบการแสดง'),`${R.done}${R.total!=null?' / '+R.total:''}${R.sch?` (+${R.sch} ${SPX_T('scheduled','จัดไว้')})`:''}`],...(R.left!=null?[[SPX_T('Remaining','คงเหลือ'),R.left]]:[]),...(p.theme?[[SPX_T('Theme','ธีม'),esc(p.theme)]]:[])].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   ${p.fmt=='comb'?`<div class="row"><label class="st">${SPX_T('Special team name','ชื่อทีมพิเศษ')} <input id="spxren" value="${esc(p.name)}" maxlength="40"></label><button class="b s" onclick="spxRen('${p.id}')">${SPX_T('Rename','เปลี่ยนชื่อ')}</button>${s?`<span class="st" data-notr>${SPX_T('Stage','สเตจ')}: ${esc(s.name)}</span>`:''}</div>`:''}
-  ${p.status=='draft'?`<div class="row"><button class="b" onclick="ui.ths='${s?s.id:''}';goView('thset')">${SPX_T('Edit Setlist','แก้เซ็ตลิสต์')}</button><button class="b" onclick="ui.ths='${s?s.id:''}';ui.thst='mem';goView('thset')">${SPX_T('Members','เมมเบอร์')}</button><button class="b p" ${err.length?'disabled':''} onclick="spxActivate('${p.id}')">${SPX_T('Activate','เปิดใช้')}</button><button class="b s" onclick="spxDel('${p.id}')">${SPX_T('Delete draft','ลบร่าง')}</button></div>${err.length?`<p class="thwarn st">${SPX_T('To activate','ก่อนเปิดใช้')}: ${esc(err[0])}${err.length>1?` (+${err.length-1})`:''}</p>`:`<p class="st">${SPX_T('The Setlist is complete.','เซ็ตลิสต์ครบแล้ว')}</p>`}`:''}
+  ${p.status=='draft'?`<div class="row"><button class="b" onclick="ui.ths='${s?s.id:''}';goView('thset')">${SPX_T('Edit Setlist','แก้เซ็ตลิสต์')}</button><button class="b" onclick="ui.ths='${s?s.id:''}';ui.thst='mem';goView('thset')">${SPX_T('Members','เมมเบอร์')}</button>${cb?'':`<button class="b p" ${err.length?'disabled':''} onclick="spxActivate('${p.id}')">${SPX_T('Activate','เปิดใช้')}</button>`}<button class="b s" onclick="spxDel('${p.id}')">${SPX_T('Delete draft','ลบร่าง')}</button></div>${err.length?`<p class="thwarn st">${cb?SPX_T('Before the first show','ก่อนกำหนดรอบแรก'):SPX_T('To activate','ก่อนเปิดใช้')}: ${esc(err[0])}${err.length>1?` (+${err.length-1})`:''}</p>`:`<p class="st">${SPX_T('The Setlist is complete.','เซ็ตลิสต์ครบแล้ว')}</p>`}`:''}
+  ${cb&&s?tluFirst(key,s):''}
   ${s?spxLuCard(s,p.status!='done'):''}
-  ${p.status=='active'?`<h3>${SPX_T('Schedule a performance','จัดรอบการแสดง')}</h3>${spxAddForm(key,s)}`:''}
-  ${sh.length?`<h3>${SPX_T('Performances','รอบการแสดง')}</h3>${sh.map(x=>spxShowRow(x,s,p.status=='active')).join('')}`:''}
-  ${p.status=='active'&&p.fmt=='comb'?`<div class="row"><button class="b" onclick="spxFinish('${p.id}')">${SPX_T('Finish this Special Stage','ปิดสเปเชียลสเตจนี้')}</button></div>`:p.status=='active'?`<div class="row"><button class="b s" onclick="spxFinish('${p.id}')">${SPX_T('Finish early','ปิดก่อนกำหนด')}</button></div>`:''}
+  ${cb&&p.status!='done'?tluSchedRow(key,s):''}
+  ${p.status=='active'&&!cb?`<h3>${SPX_T('Schedule a performance','จัดรอบการแสดง')}</h3>${spxAddForm(key,s)}`:''}
+  ${sh.length?`<h3>${cb?SPX_T('Next performances','รอบถัดไป'):SPX_T('Performances','รอบการแสดง')}</h3>${sh.map(x=>spxShowRow(x,s,p.status=='active')).join('')}`:''}
+  ${p.status=='active'&&cb&&R.done?`<div class="row"><button class="b" onclick="spxFinish('${p.id}')">${SPX_T('Finish this Special Stage','ปิดสเปเชียลสเตจนี้')}</button></div>`:p.status=='active'&&!cb?`<div class="row"><button class="b s" onclick="spxFinish('${p.id}')">${SPX_T('Finish early','ปิดก่อนกำหนด')}</button></div>`:''}
   ${p.status=='done'?`<p class="st">${SPX_T('Completed','จบแล้ว')} ${jd(p.end)}. ${SPX_T('Its Setlist, lineups, costumes and performance history are kept (History tab).','เซ็ตลิสต์ ไลน์อัป ชุด และประวัติการแสดงยังเก็บไว้ (แท็บ History)')}</p>`:''}</div>`}
 let SPX_OV=0;
 {const f=V.thov;V.thov=function(){SPX_OV=1;try{return f.apply(this,arguments)}finally{SPX_OV=0}}}
@@ -226,7 +231,7 @@ let SPX_OV=0;
 {const f=thPfRow;thPfRow=function(p){const h=f.apply(this,arguments);try{if(p&&(p.spx||p.lu))return h.replace('</button>',`<span class="tag">${esc(p.spx?SPX_T('Special','สเปเชียล')+(p.lu?' · '+p.lu:''):p.lu)}</span></button>`)}catch(e){}return h}}
 // regular schedules: show which performances a Special Stage replaces
 {const f=V.thsched;V.thsched=function(){let h=f.apply(this,arguments);try{const key=thCur(),R=thShowsOf(key).filter(z=>z.repl&&z.st=='cancel'&&z.day>=S.day);if(R.length)h=h.replace(/(<div class="c[^"]*">)/,`<div class="c spxrepl"><b>${SPX_T('Replaced by Special Stages','ถูกแทนด้วยสเปเชียลสเตจ')}</b>${R.map(z=>{const w=thS().sh.find(y=>y.id==z.repl),p=w&&spxOf(w.k);return`<div class="st">${thSlotTxt(z)} → ${esc(p?p.name:'')}${w?` (${TH_SLOT[w.sl]})`:''}</div>`}).join('')}</div>$1`)
-  if(thIsSx(key)){const p=spxOf(key);h=h.replace(/(<div class="c[^"]*">)/,`<div class="c"><p class="st">${SPX_T('Book this Special Stage’s performances on its Overview (date, time, lineup and availability check).','จองรอบของสเปเชียลสเตจนี้ที่หน้า Overview (วันที่ รอบ ไลน์อัป และตรวจความว่างของเมมเบอร์)')}</p><button class="b s p" onclick="goView('thov')">${SPX_T('Open Overview','เปิด Overview')}</button></div>$1`)}}catch(e){console.error(e)}return h}}
+  if(thIsSx(key)&&(spxOf(key)||{}).fmt!='comb'){h=h.replace(/(<div class="c[^"]*">)/,`<div class="c"><p class="st">${SPX_T('Book this Special Stage’s performances on its Overview (date, time, lineup and availability check).','จองรอบของสเปเชียลสเตจนี้ที่หน้า Overview (วันที่ รอบ ไลน์อัป และตรวจความว่างของเมมเบอร์)')}</p><button class="b s p" onclick="goView('thov')">${SPX_T('Open Overview','เปิด Overview')}</button></div>$1`)}}catch(e){console.error(e)}return h}}
 {const f=render;render=function(){try{if(S&&S.th&&S.th.sp&&/^th/.test(String(view)))spxSync()}catch(e){}return f.apply(this,arguments)}}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.th){if(S.th.sp&&typeof S.th.sp!='object')S.th.sp={};if(S.th.ga&&typeof S.th.ga!='object')S.th.ga={}}}catch(e){}return r}}
 

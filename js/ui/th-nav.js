@@ -18,6 +18,9 @@ function tnvNow(key){const T=thOf(key),p=thIsSx(key)?spxOf(key):null;if(p){const
 function tnvNext(key){const T=thOf(key),nx=thNext(key),set=(s,t)=>({t:TN_T(`Finish the Setlist of “${s.name}”: `,`จัดเซ็ตลิสต์ “${s.name}” ให้ครบ: `)+tnvTr(t),b:TN_T('Edit Setlist','แก้เซ็ตลิสต์'),f:`ui.ths='${s.id}';goView('thset')`,v:'thset'}),
   when=n=>({t:TN_T('Next show: ','รอบถัดไป: ')+tnvTr(thSlotTxt(n)),ok:1});
  if(thIsSx(key)){const p=spxOf(key),s=p&&spxStage(p);if(!p||!s)return null;if(p.status=='done')return{t:TN_T('This Special Stage has ended.','สเปเชียลสเตจนี้จบแล้ว'),ok:1};
+  if(p.fmt=='comb'){const c=tluStage(key),e=c?thErr(c):[];if(T.trans){const d=T.trans.dday;return{t:TN_T('First show: ','รอบแสดงแรก: ')+tnvTr(jd(d)),ok:1}}
+   if(!T.active){if(!c)return{t:TN_T('Create a Stage for this team.','สร้างสเตจของทีมนี้'),b:TN_T('Create a Stage','สร้างสเตจ'),f:'thNewStage()'};return e.length?set(c,e[0]):{t:TN_T('The Setlist is complete. Choose the date of the first show.','เซ็ตลิสต์ครบแล้ว เลือกวันแสดงรอบแรกได้เลย'),b:TN_T('Choose the date','เลือกวันรอบแรก'),f:`tluGoFirst('${c.id}')`}}
+   return nx?when(nx):{t:TN_T('No show is booked yet.','ยังไม่มีรอบการแสดง'),b:TN_T('Set the schedule','จัดตาราง'),f:`goView('thsched')`,v:'thsched'}}
   if(p.status=='draft'){const e=thErr(s);return e.length?set(s,e[0]):{t:TN_T('The Setlist is complete. Activate it to book shows.','เซ็ตลิสต์ครบแล้ว เปิดใช้เพื่อเริ่มจองรอบ'),b:TN_T('Activate','เปิดใช้'),f:`spxActivate('${p.id}')`}}
   return nx?when(nx):{t:TN_T('Book the first show: choose a date below.','เลือกวันแสดงด้านล่างเพื่อจองรอบ'),b:TN_T('Book a show','จองรอบ'),f:`goView('thov')`,v:'thov'}}
  const a=thStage(T.active);if(T.trans){const s=thStage(T.trans.stage);return s?{t:TN_T(`“${s.name}” debuts on `,`“${s.name}” เปิดตัววันที่ `)+jd(T.trans.dday),ok:1}:null}
