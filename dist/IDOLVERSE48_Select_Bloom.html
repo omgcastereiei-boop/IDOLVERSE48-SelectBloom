@@ -23996,11 +23996,11 @@ let FD_HC=null;
  const r=f.call(this,true);try{const n=fb.segs.length;if(n>FD_SEGCAP)fb.capEff=Math.round(n*1.2);else delete fb.capEff}catch(e){}return r}}
 // one fan sync: the cohorts that support each group are listed once (they do not change during the sync)
 let FD_IP=null;
-fdInterest=function(m,d,org){const fb=S.fb;if(!(d>0))return;const g=fdGrpOf(m.id),F=fb.segs.reduce((a,s)=>a+s.n,0);
- let P=FD_IP&&FD_IP[g];if(!P||P.a!==fb.segs||P.n!==fb.segs.length){P={a:fb.segs,n:fb.segs.length,L:fb.segs.filter(s=>fdSegHas(s,g))};if(FD_IP)FD_IP[g]=P}
- const pool=P.L.filter(s=>s.k!=m.id),free=s=>Math.max(0,s.n-(s.o[m.id]||0)-(s.u[m.id]||0));let FR=0;const fw=pool.map(s=>{const w=free(s)*(.3+s.eng/100);FR+=w;return w});
- const conv=Math.min(d*.35,FR*.04)*fdDim(F);let left=fbRound(conv);if(left>0&&FR>0)pool.forEach((s,i)=>{const c=Math.min(free(s),fbRound(conv*fw[i]/FR));if(c>0&&left>0){const cc=Math.min(c,left);s.u=s.u||{};s.u[m.id]=(s.u[m.id]||0)+cc;left-=cc}});
- const nw=fbRound(d*.012*fdDim(F));if(nw>0)fbAcquire(nw,{via:'member',mid:m.id,org:org||'Member buzz'})};
+fdInterest=function(m,d,org){const fb=S&&S.fb;if(!(d>0)||!fb)return;const id=m.id,g=fdGrpOf(id),G=fb.segs;let F=0;for(let i=0;i<G.length;i++)F+=G[i].n;
+ let P=FD_IP&&FD_IP[g];if(!P||P.a!==G||P.n!==G.length){P={a:G,n:G.length,L:G.filter(s=>fdSegHas(s,g))};if(FD_IP)FD_IP[g]=P}
+ const L=P.L,n=L.length,R=new Array(n),W=new Float64Array(n);let FR=0;for(let i=0;i<n;i++){const s=L[i];if(s.k==id)continue;const r=s.n-(s.o[id]||0)-(s.u[id]||0);if(r>0){R[i]=r;FR+=W[i]=r*(.3+s.eng/100)}}
+ const dim=fdDim(F),conv=Math.min(d*.35,FR*.04)*dim;let left=fbRound(conv);if(left>0&&FR>0){const q=conv/FR;for(let i=0;i<n&&left>0;i++){if(!(W[i]>0))continue;const c=Math.min(R[i],fbRound(q*W[i]),left);if(c>0){const s=L[i];s.u=s.u||{};s.u[id]=(s.u[id]||0)+c;left-=c}}}
+ const nw=fbRound(d*.012*dim);if(nw>0)fbAcquire(nw,{via:'member',mid:id,org:org||'Member buzz'})};
 // ---- caches kept for the whole day and dropped whenever the cohorts are rebuilt -------------------------------------------------
 //  (membership answers only change when cohorts are rebuilt / merged, Kami Oshi move, members change group, or a new day starts)
 let FD_GF=null,FX_OK=null;
@@ -31776,7 +31776,7 @@ function advUI(n){n=Math.max(1,n|0);if(ADVL_ON||!S)return;ADVL_ON=1;let el=docum
  el.innerHTML=`<div class="advlbox" role="status" aria-live="polite"><div class="advlspin"></div><b>${n>1?ADVL_T(`Playing the next ${n} days…`,`กำลังดำเนินเกม ${n} วันถัดไป…`):ADVL_T('Going to the next day…','กำลังไปวันถัดไป…')}</b><span>${from} → ${to}</span><div class="advlbar"><i></i></div><small>${ADVL_T('Theater shows, events, sales and fans are being calculated. Please wait.','กำลังคำนวณการแสดงเธียเตอร์ อีเวนต์ ยอดขาย และแฟนคลับ กรุณารอสักครู่')}</small></div>`;
  el.className='on';
  // let the browser paint the screen before the work starts
- requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{if(typeof tmbTake=='function')tmbTake(n>1?'n':'d');adv(n)}catch(e){console.error(e)}finally{ADVL_ON=0;el.className='';setTimeout(()=>{if(!ADVL_ON)el.innerHTML=''},250)}},16)))}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{const end=()=>{ADVL_ON=0;el.className='';setTimeout(()=>{if(!ADVL_ON)el.innerHTML=''},250)};let wk=0;try{if(typeof tmbTake=='function')tmbTake(n>1?'n':'d');if(n>1&&!ui.t&&!saDue().length){wk=1;advWeek(n,end)}else adv(n)}catch(e){console.error(e);ADW=null;wk=0}finally{if(!wk)end()}},16)))}
 // faster days: a group's fan count is counted once per day state (it loops over every fan cohort and is asked many times)
 let ADVL_FC=null;
 if(typeof fdGroupFans=='function'){const f=fdGroupFans;fdGroupFans=function(gid){if(typeof PD_IN=='undefined'||!PD_IN||!S||!S.fb||!S.fb.segs||arguments.length>1)return f.apply(this,arguments);const k=S.day+'|'+S.fb.segs.length+'|'+(S.fans|0)+'|'+(S.fb.ver|0);if(!ADVL_FC||ADVL_FC.k!==k)ADVL_FC={k,m:new Map()};if(!ADVL_FC.m.has(gid))ADVL_FC.m.set(gid,f.apply(this,arguments));return ADVL_FC.m.get(gid)}}
@@ -52984,7 +52984,7 @@ function saTick(){saEach((p,g)=>{const a=saSched(p);if(!a)return;if(!saNeed(p))r
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S)saTick()}catch(e){console.error(e)}return r}}
 const saDue=()=>{const L=[];if(S)saEach((p,g)=>{if(saReady(p))L.push(g.id)});return L};
 // the day is not closed before today's announcement was held
-{const f=adv;adv=function(){if(S&&!ui.t&&!(typeof JMP!='undefined'&&JMP)){const D=saDue();if(D.length){saOpen(D[0]);return}}return f.apply(this,arguments)}}
+{const f=adv;adv=function(){if(S&&!ui.t&&!(typeof JMP!='undefined'&&JMP)&&!(typeof ADW!='undefined'&&ADW)){const D=saDue();if(D.length){saOpen(D[0]);return}}return f.apply(this,arguments)}}
 {const f=dcnList;dcnList=function(){const L=f.apply(this,arguments);try{if(S)saEach((p,g)=>{const a=saSched(p);if(!a||a.day!=S.day)return;const ok=saReady(p),hm=saHostMiss(p);L.unshift({k:'show',key:`sa:${g.id}:${a.day}:${ok?1:0}`,t:ok?SA_T(`Today: Senbatsu announcement of “${p.title}” (${g.name})`,`วันนี้: ประกาศเซ็มบัตสึ “${p.title}” (${g.name})`):SA_T(`Today's announcement of “${p.title}” cannot be held: complete the lineup`,`วันนี้ประกาศ “${p.title}” ไม่ได้ ${hm.length?saHostMsg(hm):'ต้องจัดรายชื่อให้ครบก่อน'}`),go:()=>{ui.mod=null;ui.modNext=null;if(ok)saOpen(g.id);else{gsSelect(g.id);goView('music')}}})})}catch(e){console.error(e)}return L}}
 // ---- the announcement itself (once per single) --------------------------------------------------------------------------------
 function saCommit(p,day){const a=saSched(p);if(!a||!saNeed(p)||saErrs(p).length||saHostMiss(p).length)return null;const g=grp(gsAg());a.pid=a.pid||'P'+(++S.sid);a.day=day??S.day;a.t=String(p.title||(S.songs[p.mainId]||{}).title||'').trim();a.no=p.num;a.gid=g?g.id:null;a.gn=g?g.name:'';a.prd=S.producer||'';
@@ -55703,6 +55703,61 @@ function sfxNow(gid,rid){gsWith(gid,()=>{const x=(S.singles||[]).find(z=>z.rid==
 function sfxPlan(){const p=S.pj;if(!p||p.status=='released'||!p.sale)return;p.sale.eds.forEach(e=>{if(e.m=='pre')e.od=0});render()}
 {const f=seCardHtml;seCardHtml=function(p){const h=f.apply(this,arguments);try{const L=p&&p.sale&&p.status!='released'?p.sale.eds.filter(e=>e.m=='pre'&&e.od>0):[];if(!h||!L.length)return h;const R=seRel(p);
  return h.replace(/<div class="setype">/,`<div class="c geerr" data-notr><b>${SFX_T('Pre-orders open after Release Day','พรีออเดอร์เปิดหลังวันวางขาย')}</b><p class="st">${L.map(e=>`${esc(p.types[e.ti].name)}: ${mvpJd(R+e.od)}`).join(' · ')}<br>${SFX_T(`Release Day is ${mvpJd(R)}. These editions sell 0 CDs until they open.`,`วันวางขายคือ ${mvpJd(R)} ก่อนถึงวันเปิดจะขายได้ 0 แผ่น`)}</p><button class="b p" onclick="sfxPlan()">${SFX_T('Open on Release Day','เปิดขายตั้งแต่วันวางขาย')}</button></div>$&`)}catch(e){return h}}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — faster days in long games with many members and fans
+// -------------------------------------------------------------------------------------
+//  A day-by-day test (90 members, 18 months) showed "Next day" becoming three times slower while nothing else grew:
+//   · Bloom Social booked every gift and campaign payment on its own, and each one went through every fan cohort several
+//     times. The payments of one day are now collected and shared out in one pass (same weights, budgets and records).
+//   · Above 900 cohorts, every fan change of Bloom Social merged the whole fanbase again, although a merge cannot go below
+//     members × fan types. The next merge now waits until the number of cohorts has really grown.
+// =====================================================================================
+let FPQ=null; // while Bloom Social plays its day: {cap:{group:money the fans still have}, L:[[kind,yen,units,member,group]]}
+{const f=fxPayNow;fxPayNow=function(kind,yen,units,ctx){const Q=FPQ;if(!Q||!ctx||!ctx.mids||ctx.mids.length!=1||ctx.gid==null)return f.apply(this,arguments);yen=Math.round(yen);if(!(yen>0)||!S.fb)return 0;
+ const g=ctx.gid;if(Q.cap[g]==null){let c=0;S.fb.segs.forEach(s=>{fxSeg(s);if(s.n>0&&s.bl>0&&fxGrpOk(s,g))c+=s.n*s.bl});Q.cap[g]=c}
+ const paid=Math.min(yen,Math.floor(Q.cap[g]));if(!(paid>0))return 0;Q.cap[g]-=paid;Q.L.push([kind,paid,units||0,+ctx.mids[0],g,yen]);return paid}}
+function fpqShare(kind,gid,P){// P: Map member → {y,u}
+ const PR=FX_PREF[kind]||FX_PREF.other,T=fxTx(),A=[],W=new Map();let W0=0,Y=0,U=0,Y0=0;P.forEach((p,m)=>{W.set(m,0);Y+=p.y;U+=p.u;Y0+=p.y0});
+ S.fb.segs.forEach(s=>{fxSeg(s);const g=fxGrpOk(s,gid);if(!g||s.n<=0||!(s.bl>0))return;const w=s.n*Math.max(20,s.bl)*PR[s.ft]*(s.pa==kind?1.6:1)*g*(.5+(s.pq??50)/100);if(!(w>0))return;W0+=w;let X=null;
+  if(s.k!=null&&P.has(+s.k))(X=X||[]).push([+s.k,w*2.5*fxAf(s,s.k,1)/60,1]);for(const j in s.o)if(s.o[j]>0&&P.has(+j))(X=X||[]).push([+j,w*1.2*Math.min(1,s.o[j]/s.n),0]);if(X)for(const x of X)W.set(x[0],W.get(x[0])+x[1]);A.push([s,w,X])});
+ let left=Y,rate=0;if(W0>0){P.forEach((p,m)=>{p.r=p.y/(W0+W.get(m));rate+=p.r});const M={};
+  for(const[s,w,X]of A){let want=w*rate;if(X)for(const x of X)want+=x[1]*P.get(x[0]).r;const pay=Math.min(s.n*s.bl,want);if(!(pay>0))continue;const q=pay/want;s.bl-=pay/s.n;left-=pay;T.cat[s.ft]=(T.cat[s.ft]||0)+pay;
+   const buyers=Math.min(s.n,Math.max(1,U*pay/Math.max(1,Y)/(1+(s.pq||50)/60)));s.bx=s.bx||{};s.bx[kind]=Math.min(s.n,(s.bx[kind]||0)+buyers*(1-(s.bx[kind]||0)/s.n));
+   const y=Math.round(pay);if(y>0){s.h=s.h||{};s.h[kind]=(s.h[kind]||0)+y;s.h.yen=(s.h.yen||0)+y;s.last=S.day}
+   if(X){const D=new Map();for(const x of X)D.set(x[0],(D.get(x[0])||w)+x[1]);D.forEach((ww,m)=>{M[m]=(M[m]||0)+ww*P.get(m).r*q})}}
+  for(const m in M){const Z=T.mem[m]=T.mem[m]||{};Z[kind]=(Z[kind]||0)+M[m]}}
+ const K=T.k[kind]=T.k[kind]||{y:0,u:0,t:0,b:0};K.y+=Y0;K.u+=U;K.t+=Math.max(1,Math.round(U/1.3));T.tot+=Y0;T.grp[gid]=(T.grp[gid]||0)+Y0;T.pub+=Y0-Y+Math.max(0,left);const F=fxS();F.tv=(F.tv||0)+1}
+function fpqFlush(Q){const G=new Map();Q.L.forEach(([k,y,u,m,g,y0])=>{const key=k+'|'+g;let z=G.get(key);if(!z)G.set(key,z={k,g,P:new Map()});let p=z.P.get(m);if(!p)z.P.set(m,p={y:0,u:0,y0:0});p.y+=y;p.u+=u;p.y0+=y0});G.forEach(z=>fpqShare(z.k,z.g,z.P))}
+{const f=bsDaily;bsDaily=function(){if(FPQ)return f.apply(this,arguments);const Q=FPQ={cap:{},L:[]};try{return f.apply(this,arguments)}finally{FPQ=null;try{if(Q.L.length)fpqFlush(Q)}catch(e){console.error('fan payments',e)}}}}
+// ---- merging: only when there is something to merge ----------------------------------------------------------------------
+let FPM={s:null,n:0};
+bsFanDone=function(){const fb=S.fb;fb.ver=(fb.ver||0)+1;if(FPM.s!==S)FPM={s:S,n:0};if(fb.segs.length>Math.max(900,FPM.n)){fbMerge();FPM.n=Math.round(fb.segs.length*1.15)}if(FD_DEFER)FD_DIRTY=1;else{fdFixAll();fdWrite()}};
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — "+7" no longer freezes the page
+// -------------------------------------------------------------------------------------
+//  The seven days were calculated in one go: on a phone with a long game the page stood still for many seconds and Android
+//  offered to close it ("Page isn't responding"). The days are now calculated one by one with a pause between them, so the
+//  browser stays alive and the player sees the day count. Then adv() runs as always: its loop takes the days that are
+//  already played instead of playing them again, so every result window, stop rule and autosave works as before.
+// =====================================================================================
+let ADW=null; // {run:1 while days are played, left: days adv() still has to take over, k: what the days collected, D: stop-rule state}
+const ADW_K={get:()=>({r:ui.newRes,h:ui.hsDone,s:ui.rsDone,p:ui.plRel,z:ui.nzNew,g:GMD_Q}),set:k=>{ui.newRes=k.r;ui.hsDone=k.h;ui.rsDone=k.s;ui.plRel=k.p;ui.nzNew=k.z;GMD_Q=k.g}};
+{const f=render;render=function(){if(ADW&&ADW.run)return;return f.apply(this,arguments)}}
+{const f=tick;tick=function(){const A=ADW;if(!A||A.run)return f.apply(this,arguments);if(A.left>0){if(A.k){ADW_K.set(A.k);A.k=null}A.left--;return}return f.apply(this,arguments)}}
+{const f=dcnBegin;dcnBegin=function(n){if(ADW&&!ADW.run){DCN=ADW.D;return}return f.apply(this,arguments)}}
+{const f=dcnStop;dcnStop=function(){if(ADW&&!ADW.run)return ADW.left<=0;return f.apply(this,arguments)}}
+function advWeek(n,done){const s=S,el=document.getElementById('jmpnow7')||document.querySelector('#advload .advlbox span'),t0=el?el.textContent:'';let i=0;
+ ui.newRes=[];ui.hsDone=null;ui.rsDone=[];ui.plRel=null;ui.nzNew=[];GMD_Q=[];dcnBegin(n);const A=ADW={run:1,left:0,k:null,D:DCN};
+ const step=()=>{let stop=0;MAF_IN++;SV_ADV++;ui.advBusy=1;try{tick();i++;if(i<n)stop=dcnStop()}catch(e){console.error('week',e);stop=1}finally{MAF_IN--;SV_ADV--;ui.advBusy=0}
+  if(S===s&&i<n&&!stop){if(el)el.textContent=JMP_T(`Day ${i} of ${n}`,`วันที่ ${i} จาก ${n}`);return setTimeout(step,16)}
+  try{if(S===s){A.k=ADW_K.get();A.left=i;A.run=0;adv(n)}}catch(e){console.error(e)}finally{ADW=null;done()}}; // the restore point was just written: let the page breathe before the first day
+ setTimeout(step,30)}
 
 </script>
 <script>

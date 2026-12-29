@@ -16,11 +16,11 @@ let FD_HC=null;
  const r=f.call(this,true);try{const n=fb.segs.length;if(n>FD_SEGCAP)fb.capEff=Math.round(n*1.2);else delete fb.capEff}catch(e){}return r}}
 // one fan sync: the cohorts that support each group are listed once (they do not change during the sync)
 let FD_IP=null;
-fdInterest=function(m,d,org){const fb=S.fb;if(!(d>0))return;const g=fdGrpOf(m.id),F=fb.segs.reduce((a,s)=>a+s.n,0);
- let P=FD_IP&&FD_IP[g];if(!P||P.a!==fb.segs||P.n!==fb.segs.length){P={a:fb.segs,n:fb.segs.length,L:fb.segs.filter(s=>fdSegHas(s,g))};if(FD_IP)FD_IP[g]=P}
- const pool=P.L.filter(s=>s.k!=m.id),free=s=>Math.max(0,s.n-(s.o[m.id]||0)-(s.u[m.id]||0));let FR=0;const fw=pool.map(s=>{const w=free(s)*(.3+s.eng/100);FR+=w;return w});
- const conv=Math.min(d*.35,FR*.04)*fdDim(F);let left=fbRound(conv);if(left>0&&FR>0)pool.forEach((s,i)=>{const c=Math.min(free(s),fbRound(conv*fw[i]/FR));if(c>0&&left>0){const cc=Math.min(c,left);s.u=s.u||{};s.u[m.id]=(s.u[m.id]||0)+cc;left-=cc}});
- const nw=fbRound(d*.012*fdDim(F));if(nw>0)fbAcquire(nw,{via:'member',mid:m.id,org:org||'Member buzz'})};
+fdInterest=function(m,d,org){const fb=S&&S.fb;if(!(d>0)||!fb)return;const id=m.id,g=fdGrpOf(id),G=fb.segs;let F=0;for(let i=0;i<G.length;i++)F+=G[i].n;
+ let P=FD_IP&&FD_IP[g];if(!P||P.a!==G||P.n!==G.length){P={a:G,n:G.length,L:G.filter(s=>fdSegHas(s,g))};if(FD_IP)FD_IP[g]=P}
+ const L=P.L,n=L.length,R=new Array(n),W=new Float64Array(n);let FR=0;for(let i=0;i<n;i++){const s=L[i];if(s.k==id)continue;const r=s.n-(s.o[id]||0)-(s.u[id]||0);if(r>0){R[i]=r;FR+=W[i]=r*(.3+s.eng/100)}}
+ const dim=fdDim(F),conv=Math.min(d*.35,FR*.04)*dim;let left=fbRound(conv);if(left>0&&FR>0){const q=conv/FR;for(let i=0;i<n&&left>0;i++){if(!(W[i]>0))continue;const c=Math.min(R[i],fbRound(q*W[i]),left);if(c>0){const s=L[i];s.u=s.u||{};s.u[id]=(s.u[id]||0)+c;left-=c}}}
+ const nw=fbRound(d*.012*dim);if(nw>0)fbAcquire(nw,{via:'member',mid:id,org:org||'Member buzz'})};
 // ---- caches kept for the whole day and dropped whenever the cohorts are rebuilt -------------------------------------------------
 //  (membership answers only change when cohorts are rebuilt / merged, Kami Oshi move, members change group, or a new day starts)
 let FD_GF=null,FX_OK=null;
