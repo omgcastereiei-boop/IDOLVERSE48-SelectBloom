@@ -52639,8 +52639,8 @@ function spxRen(id){const p=spxS().sp[id],v=String((document.getElementById('spx
 // =====================================================================================
 //  IDOLVERSE48: Select Bloom! — edit a member's profile (current and former members)
 //  · One form for everything the profile holds: names, birthday and age, nationality, heritage, gender, generation,
-//    personality and specialty. Nothing changes until "Save".
-//  · Join date, rarity, skill values, concept affinity and condition come from play and cannot be edited.
+//    and personality. Nothing changes until "Save".
+//  · Join date, rarity, specialty, skill values, concept affinity and condition come from play and cannot be edited.
 //  · Birthday, age and year of birth always agree. An age-based contract follows the new birthday.
 //  · Age limits of other systems stay valid: a member with a private-life record or an 18+ role cannot be made younger than 18.
 //  · Fans are real people in the fan database (S.fb.segs) and team / status have their own actions, so they are not typed here.
@@ -52651,7 +52651,7 @@ const peMem=id=>(S.members||[]).find(m=>m.id==id)||(S.alumni||[]).find(m=>m.id==
 const peDays=mo=>[31,29,31,30,31,30,31,31,30,31,30,31][mo-1];
 function peAgeOf(y,mo,d){const Y=ctY(S.day),past=dateDay(new Date(Y,mo-1,Math.min(d,mo==2?28:31)))<=S.day;return Y-y-(past?0:1)}
 function peYearOf(age,mo,d){const Y=ctY(S.day),past=dateDay(new Date(Y,mo-1,Math.min(d,mo==2?28:31)))<=S.day;return Y-age-(past?0:1)}
-function peInit(m){ctBdEnsure(m);skDef(m);const y=m.bd.y||peYearOf(m.age,m.bd.mo,m.bd.d),v={stage:m.stage||m.name,real:m.real||m.name,mo:m.bd.mo,d:m.bd.d,y,age:peAct(m)?m.age:peAgeOf(y,m.bd.mo,m.bd.d),nat:NAT[m.nat]?m.nat:'JP',nat2:m.nat2||'',natO:m.natOther||'',her:m.heritage||'',gender:mGd(m),gen:m.gen||1,t1:(m.traits||[])[0]||'Cute',t2:(m.traits||[])[1]||'',spec:m.spec||''};return v}
+function peInit(m){ctBdEnsure(m);skDef(m);const y=m.bd.y||peYearOf(m.age,m.bd.mo,m.bd.d),v={stage:m.stage||m.name,real:m.real||m.name,mo:m.bd.mo,d:m.bd.d,y,age:peAct(m)?m.age:peAgeOf(y,m.bd.mo,m.bd.d),nat:NAT[m.nat]?m.nat:'JP',nat2:m.nat2||'',natO:m.natOther||'',her:m.heritage||'',gender:mGd(m),gen:m.gen||1,t1:(m.traits||[])[0]||'Cute',t2:(m.traits||[])[1]||''};return v}
 function peOpen(id){const m=peMem(id);if(!m)return;ui.pe={id,v:peInit(m),back:ui.mod};ui.mod={t:'html',h:peHtml(),pe:1};render();const e=document.querySelector('.mod .modal,.mod');if(e)e.scrollTop=0}
 function peBack(){const b=ui.pe&&ui.pe.back,id=ui.pe&&ui.pe.id;ui.pe=null;if(b&&b.hef==id&&!peAct(peMem(id)||{}))return ctFormerOpen(id);ui.mod=b||null;render()}
 // typing keeps the form as it is; the birthday, year and age fields follow each other
@@ -52669,8 +52669,8 @@ function peHtml(){const E=ui.pe,m=E&&peMem(E.id);if(!m)return'';const v=E.v,ev=k
   +f('Birth day','วันเกิด',sel('d',Array.from({length:31},(_,i)=>[i+1,i+1])))+f('Birth month','เดือนเกิด',sel('mo',Array.from({length:12},(_,i)=>[i+1,PE_T(CT_MON[i],new Date(2000,i,1).toLocaleDateString('th-TH',{month:'long'}))])))+f('Birth year','ปีเกิด',`<input type="number" inputmode="numeric" value="${v.y}" ${ev('y')}>`))}
  ${sec('Nationality','สัญชาติ',f('Nationality','สัญชาติ',sel('nat',[...C,['OT',PE_T('Other…','อื่น ๆ (พิมพ์เอง)')]]))+`<label id="pe_natOw" ${v.nat=='OT'?'':'hidden'}><small>${PE_T('Other nationality','สัญชาติอื่น')}</small>${txt('natO',30)}</label>`+f('Second nationality','สัญชาติที่สอง',sel('nat2',[['',PE_T('None','ไม่มี')],...C]))+f('Heritage','เชื้อสาย',sel('her',[['',PE_T('None','ไม่มี')],...her])))}
  ${sec('In the group','ข้อมูลในวง',f('Generation','รุ่น',num('gen',1,99)))}
- ${sec('Personality & specialty','นิสัยและความถนัด',f('Main trait','นิสัยหลัก',sel('t1',TRAITS.map(t=>[t,tr1(t)])))+f('Second trait','นิสัยรอง',sel('t2',[['',PE_T('None','ไม่มี')],...TRAITS.map(t=>[t,tr1(t)])]))+f('Specialty','ความถนัด',sel('spec',[['',PE_T('None','ไม่มี')],...SK_KEYS.map(k=>[k,skNm(k)])])))}
- <p class="st">${PE_T('Team, status and contract are changed with their own buttons in the profile. Join date, rarity, skills, concept affinity, condition and fans come from play and cannot be edited.','ทีม สถานะ และสัญญา เปลี่ยนได้จากปุ่มในหน้าโปรไฟล์ ส่วนวันที่เข้าวง ระดับ ค่าทักษะ ความเข้ากับคอนเซปต์ สภาพและความรู้สึก และจำนวนแฟน มาจากการเล่นจริง จึงแก้ไขไม่ได้')}</p>
+ ${sec('Personality','นิสัย',f('Main trait','นิสัยหลัก',sel('t1',TRAITS.map(t=>[t,tr1(t)])))+f('Second trait','นิสัยรอง',sel('t2',[['',PE_T('None','ไม่มี')],...TRAITS.map(t=>[t,tr1(t)])])))}
+ <p class="st">${PE_T('Team, status and contract are changed with their own buttons in the profile. Join date, rarity, specialty, skills, concept affinity, condition and fans come from play and cannot be edited.','ทีม สถานะ และสัญญา เปลี่ยนได้จากปุ่มในหน้าโปรไฟล์ ส่วนวันที่เข้าวง ระดับ ความถนัด ค่าทักษะ ความเข้ากับคอนเซปต์ สภาพและความรู้สึก และจำนวนแฟน มาจากการเล่นจริง จึงแก้ไขไม่ได้')}</p>
  <div class="row pebar"><button class="b p" onclick="peSave()">${PE_T('Save','บันทึก')}</button><button class="b" onclick="peBack()">${PE_T('Cancel','ยกเลิก')}</button></div></div>`}
 function peR18(id){try{if(drS().list.some(p=>p.r18&&(p.cast||[]).some(c=>c.mid==id)))return true}catch(e){}try{if(JSON.stringify((peMem(id).act||{}).works||[]).includes('"r18":1'))return true}catch(e){}try{if(acbS().list.some(b=>b.r18&&(b.cast||[]).some(c=>c.mid==id)))return true}catch(e){}return false}
 function peErr(m,v){const age=+v.age,y=+v.y,I=Number.isInteger;if(!String(v.stage).trim())return PE_T('Enter a stage name.','ใส่ชื่อในวงการ');if(!String(v.real).trim())return PE_T('Enter a real name.','ใส่ชื่อจริง');
@@ -52686,7 +52686,7 @@ function peSave(ok){const E=ui.pe,m=E&&peMem(E.id);if(!m)return;const v=E.v,e=pe
  if(ch('mo')||ch('d')||ch('y')||ch('age')){const d=+v.mo==2&&+v.d==29?28:+v.d,mo=+v.mo,Y=ctY(S.day),past=dateDay(new Date(Y,mo-1,d))<=S.day;m.bd={mo,d,y:peYearOf(+v.age,mo,d)};if(peAct(m)||ch('y')||ch('age'))m.age=+v.age;m.bdY=past?Y:Y-1;m.bdN=null;if(m.ct&&m.ct.type=='age'&&peAct(m))m.ct.end=ctAgeEnd(m,m.ct.age)}
  if(['nat','nat2','natO','her'].some(ch)){m.nat=NAT[v.nat]?v.nat:'JP';m.natOther=m.nat=='OT'?nm(v.natO,30):null;m.nat2=v.nat2&&v.nat2!=m.nat&&NAT[v.nat2]?v.nat2:null;m.heritage=v.her?nm(v.her,30):null;delete m.herc;m.bg=m.nat=='JP'&&!m.nat2&&!m.heritage?'jp':m.nat=='JP'||m.nat2=='JP'||m.heritage=='Japanese'?'half':'foreign'}
  if(ch('gen'))m.gen=+v.gen;
- if(ch('t1')||ch('t2')){m.traits=v.t2?[v.t1,v.t2]:[v.t1];m.pers=T2P[v.t1]||m.pers}if(ch('spec'))m.spec=v.spec||null;
+ if(ch('t1')||ch('t2')){m.traits=v.t2?[v.t1,v.t2]:[v.t1];m.pers=T2P[v.t1]||m.pers}
  const r0=render;render=()=>{};try{if(ch('gender')){if(peAct(m))gdrSetM(m.id,v.gender);else m.gender=v.gender}}finally{render=r0}
  toast(PE_T('Profile saved.','บันทึกโปรไฟล์แล้ว'));const b=E.back;ui.mod=b;if(b&&b.t=='html'&&b.hef==m.id){ui.pe=null;return ctFormerOpen(m.id)}peBack()}
 // ---- the button, under the name in the profile and in Former Members ---------------------------------------------------------------------
