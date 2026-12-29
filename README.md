@@ -1708,6 +1708,11 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - `thRecRef(rec)` decides what a performance counts for: an early Graduation Stage counts as the team's own Stage (also added once to that Stage's totals, `gst.cnt`); a Graduation Stage with its own Setlist and one-performance Special Stages share one "Special Stage" row. Profile units skip early Graduation Stages the same way.
 - Combined Team (`fmt: 'comb'`): the name is the special team's name (renamed on its Overview), its Stages are numbered and it can create original songs, released with their first performance.
 
+## Glasses (`js/art/glasses.js`, `js/ui/glasses-ui.js`)
+
+- Appearance → Glasses: 17 frames, frame and lens colour (white = clear, dark = sunglasses), size, width, position, over / under the fringe. Stored in the appearance (`gl`, `glc`, `glt`, `glS`, `glW`, `glX`, `glY`, `glF`).
+- Costume Studio: the same frames as costume pieces (category `gls`, one pair at a time) and, for a member who has glasses, a button that takes them off or puts them on for that costume (`glx` in the design = ids of members who take theirs off). Glasses of a costume replace the member's own.
+
 ## Edit profile (`js/ui/prof-edit.js`)
 
 - "Edit profile" in a member's profile and in Former Members: names, gender, birthday / year / age (kept in agreement), nationality, second nationality, heritage, generation, traits. Join date, rarity, specialty, skill values, concept affinity and condition (Stamina, Loyalty, Passion, Morale, Buzz) are read-only: they come from play.
