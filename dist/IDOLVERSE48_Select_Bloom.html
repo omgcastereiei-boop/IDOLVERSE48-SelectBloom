@@ -31253,16 +31253,18 @@ function rhfRemake(eid){const E=rhGet(eid);if(!E||!rhfCcGone(E))return;const old
 const CP_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 // ---- scheduled songs (public: production started, release day fixed) ------------------------------------------------------
 let CP_PC={k:null,M:new Map()};
-function cpPend(){const k=S.day+'|'+S.sid+'|'+(S.groups||[]).map(g=>{const p=gsCtx(g.id,'pj');return p?p.status+(p.releaseDay??'')+(p.ccPrem?p.ccPrem.c+p.ccPrem.p:'')+(p.types||[]).map(t=>(t.songs||[]).join('.')).join('/'):''}).join(',');if(CP_PC.k===k)return CP_PC.M;const M=new Map();
- (S.groups||[]).forEach(g=>{try{const p=gsCtx(g.id,'pj');if(!p)return;let R=null;if(p.status=='producing'&&p.releaseDay!=null)R=p.releaseDay;else if(p.status=='draft'&&p.ccPrem){const P=cpPremOf(p);if(P&&!P.bad)R=P.day}if(R==null)return;gsWith(g.id,()=>usedSongs(p).forEach(id=>{const o=S.songs[id];if(o&&!o.rel&&o.relDay==null)M.set(g.id+':'+id,{R,t:p.title||'',gid:g.id})}))}catch(e){}});
+function cpPend(){const k=S.day+'|'+S.sid+'|'+(S.groups||[]).map(g=>{const p=gsCtx(g.id,'pj');return p?p.status+(p.releaseDay??'')+(p.ccPrem?p.ccPrem.c+p.ccPrem.p:'')+(p.ccShow?'s'+p.ccShow.c+p.ccShow.p:'')+(p.types||[]).map(t=>(t.songs||[]).join('.')).join('/'):''}).join(',');if(CP_PC.k===k)return CP_PC.M;const M=new Map();
+ (S.groups||[]).forEach(g=>{try{const p=gsCtx(g.id,'pj');if(!p)return;let R=null;if(p.status=='producing'&&p.releaseDay!=null)R=p.releaseDay;else if(p.status=='draft'&&(p.ccPrem||p.ccShow)){const P=p.ccPrem?cpPremOf(p):cpShowOf(p);if(P&&!P.bad)R=P.day}if(R==null)return;gsWith(g.id,()=>usedSongs(p).forEach(id=>{const o=S.songs[id];if(o&&!o.rel&&o.relDay==null)M.set(g.id+':'+id,{R,t:p.title||'',gid:g.id,show:p.ccShow?p.ccShow.c:null})}))}catch(e){}});
  CP_PC={k,M};return M}
 const cpRelOf=(gid,id)=>{const z=cpPend().get(gid+':'+id);return z?z.R:null};
+// the same for a song of concert C: null when it was chosen to be sung there before its release (ccShow)
+const cpRelIn=(C,gid,id)=>{const z=cpPend().get(gid+':'+id);return z&&!(z.show!=null&&z.show==C.id)?z.R:null};
 // ---- concerts ---------------------------------------------------------------------------------------------------------------
 {const f=ccSongsAll;ccSongsAll=function(){const L=f.apply(this,arguments);try{const have=new Set(L.map(x=>x.gid+':'+x.o.id));cpPend().forEach((z,k)=>{if(have.has(k))return;const[g,id]=k.split(':');const o=(gsCtx(+g,'songs')||{})[id];if(o)L.push({gid:+g,o,pre:z.R})})}catch(e){console.error(e)}return L}}
-function cpCcIssues(C){const out=[];try{C.pf.forEach(p=>{const set=ccSetOf(C,p);if(!set)return;const day=C.start+p.d;set.items.forEach(it=>{if(it.k!='song')return;const R=cpRelOf(it.gid,it.song);if(R!=null&&day<R)out.push({p,it,R,day})})})}catch(e){}return out}
+function cpCcIssues(C){const out=[];try{C.pf.forEach(p=>{const set=ccSetOf(C,p);if(!set)return;const day=C.start+p.d;set.items.forEach(it=>{if(it.k!='song')return;const R=cpRelIn(C,it.gid,it.song);if(R!=null&&day<R)out.push({p,it,R,day})})})}catch(e){}return out}
 {const f=ccErrs;ccErrs=function(C){const E=f.apply(this,arguments);try{cpCcIssues(C).forEach(z=>E.push(CP_T(`Performance ${z.p.no} (${jd(z.day)}) sings “${z.it.title}”, which is released on ${jd(z.R)}: move the performance to that day or later.`,`รอบที่ ${z.p.no} (${jd(z.day)}) มีเพลง “${z.it.title}” ที่จะปล่อยวันที่ ${jd(z.R)} ต้องเลื่อนรอบไปวันนั้นหรือหลังจากนั้น`)))}catch(e){}return E}}
 // a confirmed concert must not sing an unreleased song: that song waits (shown as a note) if its release moved later
-{const f=ccPerform;ccPerform=function(C,p){const set=C&&p&&ccSetOf(C,p),hid=[];try{if(set){const day=C.start+p.d;set.items.forEach(it=>{if(it.k=='song'&&!it.na){const R=cpRelOf(it.gid,it.song);if(R!=null&&day<R){it.na=1;hid.push(it)}}})}}catch(e){}
+{const f=ccPerform;ccPerform=function(C,p){const set=C&&p&&ccSetOf(C,p),hid=[];try{if(set){const day=C.start+p.d;set.items.forEach(it=>{if(it.k=='song'&&!it.na){const R=cpRelIn(C,it.gid,it.song);if(R!=null&&day<R){it.na=1;hid.push(it)}}})}}catch(e){}
  try{return f.apply(this,arguments)}finally{hid.forEach(it=>{delete it.na})}}}
 // the song picker shows the release day of a scheduled song
 {const f=typeof ccPickHtml=='function'?ccPickHtml:null;if(f)ccPickHtml=function(){let h=f.apply(this,arguments);try{cpPend().forEach((z,k)=>{const[g,id]=k.split(':');const o=(gsCtx(+g,'songs')||{})[id];if(!o||!o.title)return;const t=esc(o.title);h=h.split(`>${t}<`).join(`>${t} <small class="cpre">${CP_T('release','ปล่อย')} ${jd(z.R)}</small><`)})}catch(e){}return h}}
@@ -31279,20 +31281,29 @@ function cpPremOpts(){const p=S.pj,gid=gsAg(),min=typeof seRelMin=='function'?se
  ccS().list.forEach(C=>{if(!['plan','conf','sales'].includes(C.status))return;const mine=C.host==gid||(C.parts||[]).some(id=>{const m=get(id);return m&&gsGid(m)==gid});if(!mine)return;
   ccPfOrder(C).forEach(pf=>{const day=C.start+pf.d;if(day<min&&!(p.status=='producing'&&day==p.releaseDay))return;L.push({C,pf,day})})});return L.sort((a,b)=>a.day-b.day)}
 function cpPremOf(p){if(!p||!p.ccPrem)return null;const C=ccGet(p.ccPrem.c),pf=C&&C.pf.find(z=>z.id==p.ccPrem.p);if(!C||!pf||['cancel','cancelled'].includes(C.status))return{bad:1};return{C,pf,day:C.start+pf.d}}
+// A release that has not started production cannot premiere at a performance fewer days away than production takes: the
+// premiere ends, the release day is free again, and the songs may still be sung at that concert before their release.
+const cpShowOf=p=>p&&p.ccShow?cpPremOf({ccPrem:p.ccShow}):null;
+function cpExpire(p){if(!p)return null;if(p.ccShow){const Z=cpShowOf(p);if(!Z||Z.bad||Z.day<S.day)delete p.ccShow}
+ if(p.status!='draft'||!p.ccPrem)return null;const P=cpPremOf(p),mn=seRelMin();if(!P||P.bad||P.day>=mn)return null;
+ if(P.day>=S.day)p.ccShow=p.ccPrem;delete p.ccPrem;if(p.relPick!=null&&p.relPick<mn)delete p.relPick;
+ return P.day<S.day?CP_T(`The premiere day of “${p.title}” at “${P.C.name}” (${jd(P.day)}) has passed and production had not started. It is a normal release now: any release day from ${jd(mn)} can be chosen.`,`วันเปิดตัว “${p.title}” ใน “${P.C.name}” (${jd(P.day)}) ผ่านไปแล้วโดยยังไม่ได้เริ่มผลิต จึงเปลี่ยนเป็นวางขายปกติ เลือกวันวางขายได้ตั้งแต่ ${jd(mn)}`):CP_T(`Production takes ${CFG.prodDays||28} days, so “${p.title}” cannot be on sale at “${P.C.name}” (${jd(P.day)}). Its songs can still be performed there; the release is a normal one from ${jd(mn)}.`,`การผลิตใช้เวลา ${CFG.prodDays||28} วัน “${p.title}” จึงวางขายไม่ทันวันคอน “${P.C.name}” (${jd(P.day)}) ยังแสดงเพลงในคอนนั้นได้ และวางขายตามปกติได้ตั้งแต่ ${jd(mn)}`)}
+function cpExpNow(p){try{const t=cpExpire(p);if(t)setTimeout(()=>toast(t),0)}catch(e){console.error(e)}}
 function cpPremSet(v){const p=S.pj;if(!p)return;if(p.status!='draft')return toast(CP_T('The premiere is fixed once production has started.','เริ่มผลิตแล้ว เปลี่ยนงานเปิดตัวไม่ได้'),'err');if(!v){delete p.ccPrem;render();return}
- const[c,pid]=String(v).split('|'),C=ccGet(c),pf=C&&C.pf.find(z=>z.id==pid);if(!pf)return;p.ccPrem={c,p:pid};p.relPick=C.start+pf.d;toast(CP_T(`Premiere at “${C.name}” (${jd(p.relPick)}): the release day is that day.`,`เปิดตัวที่ “${C.name}” (${jd(p.relPick)}) วันวางขายคือวันนั้น`));render()}
+ const[c,pid]=String(v).split('|'),C=ccGet(c),pf=C&&C.pf.find(z=>z.id==pid);if(!pf)return;delete p.ccShow;p.ccPrem={c,p:pid};p.relPick=C.start+pf.d;toast(CP_T(`Premiere at “${C.name}” (${jd(p.relPick)}): the release day is that day.`,`เปิดตัวที่ “${C.name}” (${jd(p.relPick)}) วันวางขายคือวันนั้น`));render()}
 function cpMissing(p,P){const set=ccSetOf(P.C,P.pf),gid=gsAg(),have=new Set((set?set.items:[]).filter(it=>it.k=='song'&&it.gid==gid).map(it=>it.song));return usedSongs(p).filter(id=>!have.has(id)&&!(S.songs[id]&&S.songs[id].rel)).map(id=>(S.songs[id]||{}).title||id)}
-{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&p.ccPrem){const P=cpPremOf(p);if((!P||P.bad)&&p.status=='draft'){delete p.ccPrem;if(p.relPick!=null&&p.relPick<S.day)delete p.relPick;return r}if(!P||P.bad)r.push(CP_T('The premiere concert no longer exists: choose another one or remove the premiere.','คอนเสิร์ตเปิดตัวไม่มีแล้ว เลือกคอนอื่นหรือยกเลิกการเปิดตัว'));
+{const f=reqs;reqs=function(p){cpExpNow(p);const r=f.apply(this,arguments);try{if(p&&p.ccPrem){const P=cpPremOf(p);if((!P||P.bad)&&p.status=='draft'){delete p.ccPrem;if(p.relPick!=null&&p.relPick<S.day)delete p.relPick;return r}if(!P||P.bad)r.push(CP_T('The premiere concert no longer exists: choose another one or remove the premiere.','คอนเสิร์ตเปิดตัวไม่มีแล้ว เลือกคอนอื่นหรือยกเลิกการเปิดตัว'));
   else{if(p.status=='draft'&&seRel(p)!=P.day)p.relPick=P.day;/* songs may be added to the setlist later: if they are still missing when the premiere day comes, the premiere moves to the next performance (cpAutoMove) */}}}catch(e){console.error(e)}return r}}
 function cpPremHtml(){const p=S.pj;if(!p||(p.status!='draft'&&!p.ccPrem))return'';const O=cpPremOpts(),P=cpPremOf(p),cur=p.ccPrem?p.ccPrem.c+'|'+p.ccPrem.p:'',dis=p.status!='draft'?'disabled':'';
  const miss=P&&!P.bad?cpMissing(p,P):[];
  return`<div class="c cpprem"><h3>${CP_T('Premiere at a concert','เปิดตัวในคอนเสิร์ต')}</h3><p class="st">${CP_T('Premiere this release at a concert you are preparing: the release day becomes that performance day and the release picture is the concert at its venue. Production can start right away; put every song in that performance\'s setlist before the day — otherwise the premiere moves automatically to the next performance.','เปิดตัวผลงานนี้ในคอนเสิร์ตที่กำลังเตรียม วันวางขายจะเป็นวันของรอบนั้น และภาพเปิดตัวจะเป็นภาพคอนเสิร์ตที่สถานที่นั้น เริ่มผลิตได้เลย แล้วค่อยใส่ทุกเพลงในเซ็ตลิสต์ของรอบนั้นก่อนถึงวัน ถ้าถึงวันแล้วยังใส่ไม่ครบ จะเลื่อนการเปิดตัวไปรอบถัดไปอัตโนมัติ')}</p>
  <select ${dis} onchange="cpPremSet(this.value)"><option value="">${CP_T('No premiere (normal release)','ไม่เปิดตัวในคอน (วางขายปกติ)')}</option>${O.map(z=>`<option value="${z.C.id}|${z.pf.id}" ${cur==z.C.id+'|'+z.pf.id?'selected':''}>${esc(z.C.name)} · ${CP_T('performance','รอบ')} ${z.pf.no} · ${jd(z.day)} ${typeof CC_SL!='undefined'?esc(CC_SL[z.pf.sl]||''):''}</option>`).join('')}</select>
  ${P&&!P.bad?`<p class="st">${CP_T('Release day','วันวางขาย')}: <b>${jd(P.day)}</b> · ${miss.length?`<span class="thwarn">${CP_T('Missing in the setlist','ยังไม่อยู่ในเซ็ตลิสต์')}: ${esc(miss.join(', '))}</span> <button class="b s" onclick="ui.cc='${P.C.id}';goView('concert')">${CP_T('Open the concert','เปิดคอนเสิร์ต')}</button>`:CP_T('All songs are in the setlist.','ทุกเพลงอยู่ในเซ็ตลิสต์แล้ว')}</p>`:''}
+ ${p.ccShow&&!p.ccPrem&&cpShowOf(p)&&!cpShowOf(p).bad?`<p class="st">${CP_T('Performed before the release at','แสดงก่อนวางขายในคอน')}: <b>${esc(cpShowOf(p).C.name)}</b> · ${jd(cpShowOf(p).day)}</p>`:''}
  ${!O.length&&p.status=='draft'?`<p class="st">${CP_T('No concert performance on or after the earliest release day. Plan a concert first.','ยังไม่มีรอบคอนเสิร์ตตั้งแต่วันวางขายที่เร็วที่สุด วางแผนคอนเสิร์ตก่อน')}</p>`:''}</div>`}
-{const f=V.music;V.music=function(){let h=f.apply(this,arguments);try{const c=cpPremHtml();if(c){const i=h.indexOf('<div data-step="2"');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){console.error(e)}return h}}
+{const f=V.music;V.music=function(){cpExpNow(S.pj);let h=f.apply(this,arguments);try{const c=cpPremHtml();if(c){const i=h.indexOf('<div data-step="2"');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){console.error(e)}return h}}
 // the release keeps following the concert: a moved concert moves the release; a cancelled one ends the premiere
-{const f=tick;tick=function(){const r=f.apply(this,arguments);try{(S.groups||[]).forEach(g=>gsWith(g.id,()=>{const p=S.pj;if(p&&p.ccPrem&&p.status=='draft'){const P0=cpPremOf(p);if(!P0||P0.bad){delete p.ccPrem;if(p.relPick!=null&&p.relPick<S.day)delete p.relPick}return}if(!p||!p.ccPrem||p.status!='producing')return;const P=cpPremOf(p);
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{(S.groups||[]).forEach(g=>gsWith(g.id,()=>{const p=S.pj,xp=cpExpire(p);if(xp)CTQ.push(`<div class="ctbd">${esc(xp)}</div>`);if(p&&p.ccPrem&&p.status=='draft'){const P0=cpPremOf(p);if(!P0||P0.bad){delete p.ccPrem;if(p.relPick!=null&&p.relPick<S.day)delete p.relPick}return}if(!p||!p.ccPrem||p.status!='producing')return;const P=cpPremOf(p);
   if(!P||P.bad||P.day<S.day){delete p.ccPrem;CTQ.push(`<div class="ctbd">${esc(CP_T(`The premiere concert of “${p.title}” is no longer available; it will be released normally on ${jd(p.releaseDay)}.`,`คอนเสิร์ตเปิดตัว “${p.title}” ไม่มีแล้ว จะวางขายตามปกติวันที่ ${jd(p.releaseDay)}`))}</div>`);return}
   if(P.day!=p.releaseDay){const old=p.releaseDay,dd=P.day-old;p.releaseDay=P.day;(S.cal||[]).forEach(e=>{if(e.pid==p.id&&!e.done&&(e.type=='release'||e.type=='concert')){e.day=P.day;if(e.day2!=null)e.day2+=dd}});if(S.prod)S.prod.left=Math.max(0,P.day-S.day)}}))}catch(e){console.error(e)}return r}}
 // the release picture: the concert performance at its venue
@@ -55630,6 +55641,35 @@ async function dpxPick(id){const s=S;if(DPX.busy)return;DPX.busy=1;const mine=()
 async function dpxUse(){const s=S,P=DPX.plan;if(!P||DPX.busy)return;DPX.busy=1;try{const k=await tmbTake('fwd');if(!k||S!==s)return toast(dpxT('Today could not be kept, so nothing was changed.','เก็บข้อมูลก่อนแก้ไว้ไม่ได้ จึงยังไม่ได้เปลี่ยน'),'err');const n=dpxDo(s,P);DPX.plan=null;s.dpok=2;ui.mod=null;dpxDone(n?dpxT('Costumes restored.','กู้ชุดเรียบร้อยแล้ว'):dpxT('The costumes are already the same.','ชุดเหมือนเดิมอยู่แล้ว'))}finally{DPX.busy=0}}
 {const f=tmbHtml;tmbHtml=function(){return f.apply(this,arguments).replace('</h2>',`</h2><button class="b s p" onclick="dpxOpen()">${dpxT('Wrong costumes? Restore costumes only','ชุดผิดเพลง? กู้เฉพาะชุด ไม่ย้อนวัน')}</button>`)}}
 {const f=V.manage;V.manage=function(){return f.apply(this,arguments).replace(/(<button class="b" data-notr onclick="tmbOpen\(\)">)/,`<button class="b" data-notr onclick="dpxOpen()">${dpxT('Restore costumes only','กู้เฉพาะชุด')}</button>$1`)}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Ways out of a schedule conflict when a single / album starts production
+// -------------------------------------------------------------------------------------
+//  The conflict window of “Start production” offers what can solve it:
+//   · move the MV filming of the other group to its nearest free days (the release day, or premiere concert, is kept)
+//   · use the nearest release day on which every member is free (a concert premiere becomes a normal release)
+// =====================================================================================
+const CFH_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const cfhClash=p=>gsProdPlan(p).flatMap(a=>gsConf(a.ids,a.day,a.s,a.e,gsAg()));
+// nearest release day without any clash
+function cfhDay(p){if(!p||p.status!='draft')return null;const old=p.relPick,mn=seRelMin();try{for(let d=mn;d<mn+90;d++){p.relPick=d;if(!seRelConf(p,d).length&&!cfhClash(p).length)return d}}catch(e){console.error(e)}finally{if(old==null)delete p.relPick;else p.relPick=old}return null}
+// the other group's filming: where it could go. taken = days this release needs, per member
+function cfhMvPlan(p){const C=cfhClash(p);if(!C.length||C.some(c=>c.src!='res'||c.type!='mv'))return null;const own=gsProdPlan(p),out=[],R=gsSched().res;
+ for(const act of new Set(C.map(c=>c.id))){const rows=R.filter(r=>r.act==act&&r.st=='ok');if(!rows.length)return null;const gid=rows[0].gid,song=String(act).slice(String(act).indexOf(':')+1),q=gsCtx(gid,'pj'),o=(gsCtx(gid,'songs')||{})[song],v=o&&o.mv;
+  if(!v||!q||q.status!='producing'||(v.st&&!['plan','confirmed'].includes(v.st)))return null;const ds=rows.map(r=>r.day),a=Math.min(...ds);if(a<=S.day)return null;const lag=v.tl?Math.max(v.tl.end,v.tl.ready)-v.tl.film:Math.max(...ds)-a,last=Math.max(q.releaseDay-lag-1,v.tl&&v.tl.ready>=q.releaseDay?a:0);
+  const free=dd=>rows.every(r=>{const d=r.day+dd;if(own.some(w=>w.day==d&&w.ids.includes(r.mid)&&w.s<r.e&&r.s<w.e))return false;return!gsCommits(r.mid,d,d).some(c=>c.id!=act&&c.s<r.e&&r.s<c.e)});
+  let to=null;for(let k=1;k<60&&to==null;k++)for(const dd of[k,-k]){const d=a+dd;if(d<=S.day||d>last)continue;if(free(dd)){to=dd;break}}if(to==null)return null;out.push({act,gid,v,rows,dd:to,t:o.title,from:a})}
+ return out}
+function cfhMv(){const p=S.pj,L=p&&p.status=='draft'?cfhMvPlan(p):null;if(!L||!L.length)return toast(CFH_T('The filming cannot be moved.','ย้ายวันถ่าย MV ไม่ได้'),'err');
+ L.forEach(z=>{z.rows.forEach(r=>{r.day+=z.dd});if(z.v.fd!=null)z.v.fd+=z.dd;if(z.v.tl){['film','end','ready'].forEach(k=>{z.v.tl[k]+=z.dd})}});ui.mod=null;
+ toast(CFH_T(`MV filming moved: ${L.map(z=>`“${z.t}” → ${jd(z.from+z.dd)}`).join(', ')}. Press Start production again.`,`ย้ายวันถ่าย MV แล้ว: ${L.map(z=>`“${z.t}” → ${jd(z.from+z.dd)}`).join(', ')} กดเริ่มผลิตอีกครั้งได้เลย`));render()}
+function cfhRel(d){const p=S.pj;if(!p||p.status!='draft'||!(d>=seRelMin()))return;if(p.ccPrem){const P=cpPremOf(p);if(P&&!P.bad)p.ccShow=p.ccPrem;delete p.ccPrem}p.relPick=d;ui.mod=null;toast(CFH_T(`Release day: ${jd(d)}. Press Start production again.`,`วันวางขาย: ${jd(d)} กดเริ่มผลิตอีกครั้งได้เลย`));render()}
+{const f=startSingle;startSingle=function(){const p=S.pj,r=f.apply(this,arguments);try{if(p&&p.status=='draft'&&ui.mod&&ui.mod.t=='html'&&/class="gscfl"/.test(ui.mod.h)&&!/class="c cfh"/.test(ui.mod.h)){const L=cfhMvPlan(p),d=cfhDay(p);let h='';
+  if(L&&L.length)h+=`<button class="b p" onclick="cfhMv()">${CFH_T('Move the MV filming','ย้ายวันถ่าย MV')}</button><p class="st">${L.map(z=>`${esc((grp(z.gid)||{}).name||'')} · “${esc(z.t)}”: ${mvpJd(z.from)} → <b>${mvpJd(z.from+z.dd)}</b>`).join('<br>')}<br>${CFH_T('The release day stays','วันวางขายคงเดิม')} (${mvpJd(seRel(p))})</p>`;
+  if(d!=null)h+=`<button class="b ${h?'':'p'}" onclick="cfhRel(${d})">${CFH_T('Release on','วางขายวันที่')} ${mvpJd(d)}</button><p class="st">${CFH_T('The nearest day on which every member is free.','วันใกล้ที่สุดที่ทุกคนว่าง')}${p.ccPrem&&d>seRel(p)?' '+CFH_T('The songs can still be performed at the concert before the release.','ยังแสดงเพลงในคอนก่อนวางขายได้'):''}</p>`;
+  if(h){ui.mod.h+=`<div class="c cfh" data-notr><h3>${CFH_T('Solve it','วิธีแก้')}</h3>${h}</div>`;render()}}}catch(e){console.error('conflict help',e)}return r}}
 
 </script>
 <script>

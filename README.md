@@ -1708,6 +1708,11 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - `thRecRef(rec)` decides what a performance counts for: an early Graduation Stage counts as the team's own Stage (also added once to that Stage's totals, `gst.cnt`); a Graduation Stage with its own Setlist and one-performance Special Stages share one "Special Stage" row. Profile units skip early Graduation Stages the same way.
 - Combined Team (`fmt: 'comb'`): the name is the special team's name (renamed on its Overview), its Stages are numbered and it can create original songs, released with their first performance.
 
+## Release conflicts (`js/ui/conf-help.js`, `js/ui/cc-premiere.js`)
+
+- When “Start production” meets a schedule conflict, the window offers to move the other group's MV filming to free days, or to use the nearest release day on which everyone is free.
+- A concert premiere of a release that is still a draft ends by itself when the performance is nearer than the production time (or has passed): the release day is free again. The songs may still be sung at that concert before the release (`pj.ccShow`).
+
 ## Glasses (`js/art/glasses.js`, `js/ui/glasses-ui.js`)
 
 - Appearance → Glasses: 17 frames, frame and lens colour (white = clear, dark = sunglasses), size, width, position, over / under the fringe. Stored in the appearance (`gl`, `glc`, `glt`, `glS`, `glW`, `glX`, `glY`, `glF`).
