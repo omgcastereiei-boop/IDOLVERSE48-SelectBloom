@@ -45,7 +45,7 @@ function cpPremOf(p){if(!p||!p.ccPrem)return null;const C=ccGet(p.ccPrem.c),pf=C
 const cpShowOf=p=>p&&p.ccShow?cpPremOf({ccPrem:p.ccShow}):null;
 function cpExpire(p){if(!p)return null;if(p.ccShow){const Z=cpShowOf(p);if(!Z||Z.bad||Z.day<S.day)delete p.ccShow}
  if(p.status!='draft'||!p.ccPrem)return null;const P=cpPremOf(p),mn=seRelMin();if(!P||P.bad||P.day>=mn)return null;
- if(P.day>=S.day)p.ccShow=p.ccPrem;delete p.ccPrem;if(p.relPick!=null&&p.relPick<mn)delete p.relPick;
+ if(P.day>=S.day)p.ccShow=p.ccPrem;delete p.ccPrem;if(p.relPick!=null&&p.relPick<mn)delete p.relPick;if(p.sale&&p.sale.eds)p.sale.eds.forEach(e=>{if(e.od)e.od=0});
  return P.day<S.day?CP_T(`The premiere day of “${p.title}” at “${P.C.name}” (${jd(P.day)}) has passed and production had not started. It is a normal release now: any release day from ${jd(mn)} can be chosen.`,`วันเปิดตัว “${p.title}” ใน “${P.C.name}” (${jd(P.day)}) ผ่านไปแล้วโดยยังไม่ได้เริ่มผลิต จึงเปลี่ยนเป็นวางขายปกติ เลือกวันวางขายได้ตั้งแต่ ${jd(mn)}`):CP_T(`Production takes ${CFG.prodDays||28} days, so “${p.title}” cannot be on sale at “${P.C.name}” (${jd(P.day)}). Its songs can still be performed there; the release is a normal one from ${jd(mn)}.`,`การผลิตใช้เวลา ${CFG.prodDays||28} วัน “${p.title}” จึงวางขายไม่ทันวันคอน “${P.C.name}” (${jd(P.day)}) ยังแสดงเพลงในคอนนั้นได้ และวางขายตามปกติได้ตั้งแต่ ${jd(mn)}`)}
 function cpExpNow(p){try{const t=cpExpire(p);if(t)setTimeout(()=>toast(t),0)}catch(e){console.error(e)}}
 function cpPremSet(v){const p=S.pj;if(!p)return;if(p.status!='draft')return toast(CP_T('The premiere is fixed once production has started.','เริ่มผลิตแล้ว เปลี่ยนงานเปิดตัวไม่ได้'),'err');if(!v){delete p.ccPrem;render();return}

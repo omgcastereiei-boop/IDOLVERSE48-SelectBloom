@@ -1713,6 +1713,10 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - When “Start production” meets a schedule conflict, the window offers to move the other group's MV filming to free days, or to use the nearest release day on which everyone is free.
 - A concert premiere of a release that is still a draft ends by itself when the performance is nearer than the production time (or has passed): the release day is free again. The songs may still be sung at that concert before the release (`pj.ccShow`).
 
+## Singles with 0 sales (`js/ui/sale-fix.js`)
+
+- Pre-orders that open after Release Day sell nothing until then: the Sales card warns and can open them on Release Day; a released single has “Open the sale now”. Once per save, a released single with 0 sales starts selling; missing sales data is rebuilt.
+
 ## Glasses (`js/art/glasses.js`, `js/ui/glasses-ui.js`)
 
 - Appearance → Glasses: 17 frames, frame and lens colour (white = clear, dark = sunglasses), size, width, position, over / under the fringe. Stored in the appearance (`gl`, `glc`, `glt`, `glS`, `glW`, `glX`, `glY`, `glF`).
