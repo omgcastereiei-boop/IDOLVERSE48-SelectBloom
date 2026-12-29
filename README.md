@@ -1710,7 +1710,7 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 
 ## Edit profile (`js/ui/prof-edit.js`)
 
-- "Edit profile" in a member's profile and in Former Members: names, gender, birthday / year / age (kept in agreement), nationality, second nationality, heritage, generation, join date, rarity, traits, specialty, skills, concept affinity, condition, Buzz.
+- "Edit profile" in a member's profile and in Former Members: names, gender, birthday / year / age (kept in agreement), nationality, second nationality, heritage, generation, traits, specialty. Join date, rarity, skill values, concept affinity and condition (Stamina, Loyalty, Passion, Morale, Buzz) are read-only: they come from play.
 - Age limits of other systems hold (`peErr`): not under 18 with a private-life record or an 18+ role. Fans, team, status and contract keep their own systems.
 
 ## H2 outfits, part 2 (`js/art/cz-h2c.js`, `js/ui/cz-h2c-ui.js`)
