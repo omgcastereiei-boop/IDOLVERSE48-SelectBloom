@@ -1776,3 +1776,7 @@ Management › Display, **off by default** (stored with the display options, not
 ## Long games stay responsive (`js/ui/adv-week.js`, `js/ui/perf-pay.js`)
 - "+7" plays the days one by one with a pause between them and shows "Day n of 7", so a phone no longer reports "Page isn't responding". `adv()` then takes over the played days, so result windows, the stop rule and autosave are the same as before.
 - Bloom Social payments of one day are shared out over the fan cohorts in one pass, and the fanbase is merged again only when it has really grown.
+
+## Rename a song after the announcement (`js/ui/song-rename.js`)
+- "Rename song" is shown for announced songs in Single Production and on the announcement page, and for every song in the Song Library (released ones too).
+- All copies of the name change together (single, tracklists, covers, histories, calendar, finance projects, charts, posts). If another song or artist has the same name, only records that belong to this song are changed. Earlier names are kept on the song.

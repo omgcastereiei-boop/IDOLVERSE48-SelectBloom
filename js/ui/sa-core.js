@@ -106,7 +106,7 @@ saGate(['openCov','plCoverRand'],()=>!ui.cvCtx&&saLocked(S.pj)?saMsg():'');
 saGate(['trVid','trCos','trFin'],id=>saInPj(id)?saMsg():'');
 // what was announced stays: members, Center, positions, songs and titles. A lineup that lost a member can be completed again.
 const saFixed=id=>{const p=S&&S.pj,o=id&&S.songs[id];return !!(p&&p.status=='draft'&&saDone(p)&&!p.sa.old&&o&&(id==p.mainId||(p.coup||[]).includes(id))&&!plReused(p,o)&&!fmCheck(o).length)};
-const saFixMsg=()=>SA_T('Already announced: members, Center, songs and titles can no longer be changed.','ประกาศไปแล้ว เปลี่ยนสมาชิก เซ็นเตอร์ เพลง และชื่อเพลงไม่ได้');
+const saFixMsg=()=>SA_T('Already announced: members, Center and songs can no longer be changed. To change a title, press Rename song.','ประกาศไปแล้ว เปลี่ยนสมาชิก เซ็นเตอร์ และเพลงไม่ได้ ส่วนชื่อเพลงกดปุ่ม “แก้ชื่อเพลง” ได้');
 saGate(['fmAssign','fmRemove','fmAuto','fmClear','fmSwap','fmDrop','fmRandom','autoAdv','setNc','setSize','setFmt','addRow','rmRow','rowAdj'],()=>saFixed(ui.es)?saFixMsg():'');
 saGate(['cpApply'],()=>ui.mod&&saFixed(ui.mod.id)?saFixMsg():'');
 saGate(['plCenter','plAuto','plMakeTitle','plTitle','openTt','rmCoup','setTeam'],id=>saFixed(id)?saFixMsg():'');
