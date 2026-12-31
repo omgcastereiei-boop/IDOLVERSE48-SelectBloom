@@ -3011,3 +3011,9 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 /* save recovery / other saves shown: her name plate makes room so that her face stays visible */
 @media(max-aspect-ratio:1/1){.tt3:has(.svrec) .ttplate,.tt3:has(.oclbx) .ttplate{display:none}}
 .tt3 .oclbx .b{display:flex;align-items:center;justify-content:center}
+/* add from the Song Library: teams, shortcuts; the bar at the bottom covers the list completely */
+.plpts{position:sticky;top:-19px;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:16px 0 8px;margin:0;background:#fffaf4;scrollbar-width:none}.plpts::-webkit-scrollbar{display:none}.plpts .b{flex:none}
+.plpt{scroll-margin-top:58px}.plpt h3{margin:14px 0 4px}.plpi input{width:22px;height:22px}.plptw{white-space:normal;text-align:left}
+.plpbar{background:#fffaf4;z-index:4;bottom:-19px;padding:8px 0 18px;margin-bottom:-18px}.plpw+.row{display:none}
+.sfi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line,#eadff2);border-radius:14px;background:#fff;padding:10px 12px;margin:8px 0}.sfi small{display:block}.sfi>div:first-child{flex:1 1 190px;min-width:0}.sfo summary{cursor:pointer;padding:8px 0;font-weight:700}
+.ttfind{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;text-shadow:inherit}

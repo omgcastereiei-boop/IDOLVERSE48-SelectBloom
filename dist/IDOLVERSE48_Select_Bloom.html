@@ -3101,6 +3101,12 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 /* save recovery / other saves shown: her name plate makes room so that her face stays visible */
 @media(max-aspect-ratio:1/1){.tt3:has(.svrec) .ttplate,.tt3:has(.oclbx) .ttplate{display:none}}
 .tt3 .oclbx .b{display:flex;align-items:center;justify-content:center}
+/* add from the Song Library: teams, shortcuts; the bar at the bottom covers the list completely */
+.plpts{position:sticky;top:-19px;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:16px 0 8px;margin:0;background:#fffaf4;scrollbar-width:none}.plpts::-webkit-scrollbar{display:none}.plpts .b{flex:none}
+.plpt{scroll-margin-top:58px}.plpt h3{margin:14px 0 4px}.plpi input{width:22px;height:22px}.plptw{white-space:normal;text-align:left}
+.plpbar{background:#fffaf4;z-index:4;bottom:-19px;padding:8px 0 18px;margin-bottom:-18px}.plpw+.row{display:none}
+.sfi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line,#eadff2);border-radius:14px;background:#fff;padding:10px 12px;margin:8px 0}.sfi small{display:block}.sfi>div:first-child{flex:1 1 190px;min-width:0}.sfo summary{cursor:pointer;padding:8px 0;font-weight:700}
+.ttfind{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;text-shadow:inherit}
 
 </style>
 </head><body>
@@ -32076,27 +32082,56 @@ try{Object.assign(I18N_TH,{'Special Releases':'งานพิเศษ','Record
 //  Uses the same list (plLibChoices) and the same add function (plAddLib) as before.
 // =====================================================================================
 const PLP_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const plpOrig=s=>!!(s&&s.no&&s.status!='draft'&&!s.gst&&!s.sp&&!s.revOf&&!s.adopted&&/^t/.test(String(s.k)));
+const plpGenre=o=>[o.genre,o.concept,o.lyT].filter(Boolean).map(x=>esc(typeof tr=='function'&&UIP.lang=='th'?tr(x):x)).join(' · ');
 function plpData(){const p=S.pj;if(!p)return{single:[],stage:[],new:[]};const L=plLibChoices(p),idx=new Map(L.map(o=>[o.id,o])),by={single:[],stage:[],new:[]};
  const R={};L.filter(o=>o.rel).forEach(o=>{(R[o.rel]=R[o.rel]||{d:o.relDay??1e9,L:[]}).L.push(o)});
  Object.entries(R).sort((a,b)=>a[1].d-b[1].d).forEach(([t,r])=>by.single.push({h:t,sub:r.d<1e9?jd(r.d):'',L:r.L.sort((a,b)=>(a.role=='Main'?0:1)-(b.role=='Main'?0:1))}));
- try{Object.values((S.th&&S.th.st)||{}).filter(s=>s.status!='draft'||thAll(s).length).sort((a,b)=>(a.no||99)-(b.no||99)).forEach(s=>{const SL=thAll(s).map(it=>idx.get(it.song)).filter(Boolean);if(SL.length)by.stage.push({h:`${s.no?ordN(s.no)+' Stage · ':''}${s.name}`,sub:thLabel(s.k),L:SL})})}catch(e){}
+ // Stages: only Original Stages that have a number (no drafts, Revival, Graduation, All-Team or Special Stages), team by team
+ try{const ko=new Map((S.groups||[]).flatMap(g=>g.teams||[]).map((t,i)=>['t'+t.id,i])),nk=k=>ko.has(k)?ko.get(k):900;
+  Object.values((S.th&&S.th.st)||{}).filter(plpOrig).sort((a,b)=>nk(a.k)-nk(b.k)||String(a.k).localeCompare(String(b.k))||a.no-b.no).forEach(s=>{const SL=thAll(s).filter(it=>it.k=='song').map(it=>idx.get(it.song)).filter(Boolean);if(SL.length)by.stage.push({id:s.id,tk:s.k,team:thLabel(s.k),h:PLP_T(`${ordN(s.no)} Stage`,`สเตจที่ ${s.no}`)+' · '+s.name,sub:'',L:SL})})}catch(e){console.error(e)}
  const N=L.filter(o=>!o.rel);if(N.length)by.new.push({h:PLP_T('Unreleased songs','เพลงที่ยังไม่วางขาย'),sub:'',L:N});return by}
 function plpOpen(){ui.plp=ui.plp||{tab:'single',q:'',sel:[]};ui.plp.sel=[];{const D=plpData();if(!(D[ui.plp.tab]||[]).length)ui.plp.tab=['single','stage','new'].find(k=>D[k].length)||'single'}ui.mod={t:'html',plp:1,h:plpHtml()};render()}
 function plpRe(){if(ui.mod&&ui.mod.plp){ui.mod.h=plpHtml();render()}}
-function plpTog(id){const P=ui.plp;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else P.sel.push(id);plpRe()}
-function plpAll(ids,on){const P=ui.plp;ids.forEach(id=>{const i=P.sel.indexOf(id);if(on&&i<0)P.sel.push(id);if(!on&&i>=0)P.sel.splice(i,1)});plpRe()}
+// ticking a song changes only that row and the counter: the list does not jump and closed boxes stay closed
+function plpSync(){const P=ui.plp,sel=new Set(P.sel);document.querySelectorAll('.plpi').forEach(e=>{const on=sel.has(e.dataset.s);e.classList.toggle('on',on);const i=e.querySelector('input');if(i)i.checked=on});
+ document.querySelectorAll('.plpall').forEach(b=>{const all=b.dataset.ids.split(',').every(i=>sel.has(i));b.dataset.on=all?1:0;b.textContent=all?PLP_T('Unselect all','ยกเลิกทั้งหมด'):PLP_T('Select all','เลือกทั้งหมด')});
+ const g=document.getElementById('plpgo');if(g){g.disabled=!P.sel.length;g.textContent=plpGo()}if(ui.mod&&ui.mod.plp)ui.mod.h=plpHtml()}
+const plpGo=()=>`＋ ${PLP_T('Add selected','เพิ่มที่เลือก')} (${ui.plp.sel.length})`;
+function plpTog(id){const P=ui.plp;const i=P.sel.indexOf(id);if(i>=0)P.sel.splice(i,1);else P.sel.push(id);plpSync()}
+function plpAll(ids,on){const P=ui.plp;ids.forEach(id=>{const i=P.sel.indexOf(id);if(on&&i<0)P.sel.push(id);if(!on&&i>=0)P.sel.splice(i,1)});plpSync()}
+function plpFold(k,o){const P=ui.plp;P.open=P.open||{};if(!!P.open[k]==!!o)return;P.open[k]=o?1:0;if(ui.mod&&ui.mod.plp)ui.mod.h=plpHtml()}
+function plpTeam(k){const e=document.getElementById('plpt-'+k);if(!e)return;document.querySelectorAll('.plpts button').forEach(b=>b.classList.toggle('p',b.dataset.k==k));e.scrollIntoView({block:'start',behavior:UIP.motion=='off'?'auto':'smooth'})}
 function plpAdd(){const P=ui.plp,ids=P.sel.slice();if(!ids.length)return;const t0=toast,msg=[];let n=0;toast=function(m,k){if(k=='err')msg.push(String(m))};
  try{ids.forEach(id=>{const before=plIn(id);plAddLib(id);if(!before&&plIn(id))n++})}finally{toast=t0}
  ui.mod=null;P.sel=[];toast(PLP_T(`${n} song(s) added.`,`เพิ่มแล้ว ${n} เพลง`)+(msg.length?' · '+msg[0]:''),msg.length&&!n?'err':undefined);render()}
 function plpHtml(){const P=ui.plp||{tab:'single',q:'',sel:[]},D=plpData(),q=(P.q||'').toLowerCase(),sel=new Set(P.sel);
  const T=[['single',PLP_T('Singles','ซิงเกิล')],['stage',PLP_T('Stages','สเตจ')],['new',PLP_T('Unreleased','ยังไม่วางขาย')]];
  const blocks=(D[P.tab]||[]).map(b=>({...b,L:b.L.filter(o=>!q||o.title.toLowerCase().includes(q))})).filter(b=>b.L.length);
- return`<h2 class="ht">${PLP_T('Add from the Song Library','เพิ่มจากคลังเพลง')}</h2><div class="row cctabs">${T.map(([k,n])=>`<button class="b s ${P.tab==k?'p':''}" onclick="ui.plp.tab='${k}';plpRe()">${n}</button>`).join('')}</div>
+ const O=P.open||{},rel=o=>o.rel?esc(o.role=='Main'?PLP_T('Title Track','เพลงหลัก'):PLP_T('Coupling','เพลงรอง')):'',where=P.tab=='new'?plpWhere():null;
+ const box=(b,i)=>{const ids=b.L.map(o=>o.id),all=ids.every(i=>sel.has(i)),k=P.tab+':'+(b.id||b.h);return`<details ${O[k]||q||P.tab=='new'?'open':''} ontoggle="plpFold(this.dataset.k,this.open)" data-k="${esc(k)}" class="ccpkb"><summary><b>${esc(b.h)}</b> <small class="st">${esc(b.sub||'')} ${PLP_T(b.L.length+' songs',b.L.length+' เพลง')}</small></summary>
+  <div class="row"><button class="b s plpall" data-ids="${ids.join(',')}" data-on="${all?1:0}" onclick="plpAll(this.dataset.ids.split(','),this.dataset.on!='1')">${all?PLP_T('Unselect all','ยกเลิกทั้งหมด'):PLP_T('Select all','เลือกทั้งหมด')}</button></div>
+  ${b.L.map(o=>`<label class="row ccpki plpi ${sel.has(o.id)?'on':''}" data-s="${o.id}"><input type="checkbox" ${sel.has(o.id)?'checked':''} onchange="plpTog('${o.id}')"><div style="flex:1;min-width:0"><b>${esc(o.title)}</b><small class="st">${[rel(o),where&&where.get(o.id)?esc(where.get(o.id)):'',plpGenre(o)].filter(Boolean).join(' · ')}</small></div></label>`).join('')}</details>`};
+ let list='';const T2=[];if(P.tab=='stage')blocks.forEach(b=>{let t=T2.find(x=>x.k==b.tk);if(!t)T2.push(t={k:b.tk,n:b.team,B:[]});t.B.push(b)});
+ list=P.tab=='stage'?T2.map(t=>`<section class="plpt" id="plpt-${esc(t.k)}"><h3>${esc(t.n)} <small class="st">${PLP_T(t.B.length+' stages',t.B.length+' สเตจ')}</small></h3>${t.B.map(box).join('')}</section>`).join(''):blocks.map(box).join('');
+ return`<div class="plpw" data-notr><h2 class="ht">${PLP_T('Add from the Song Library','เพิ่มจากคลังเพลง')}</h2><div class="row cctabs">${T.map(([k,n])=>`<button class="b s ${P.tab==k?'p':''}" onclick="ui.plp.tab='${k}';plpRe()">${n}</button>`).join('')}</div>
  <input class="ccpkq" placeholder="${PLP_T('Search songs','ค้นหาเพลง')}" value="${esc(P.q||'')}" onchange="ui.plp.q=this.value;plpRe()">
- <div class="ccpk">${blocks.map(b=>{const ids=b.L.map(o=>o.id),all=ids.every(i=>sel.has(i));return`<details open class="ccpkb"><summary><b>${esc(b.h)}</b> <small class="st">${esc(b.sub||'')}</small></summary>
-  <div class="row"><button class="b s" onclick='plpAll(${JSON.stringify(ids)},${all?0:1})'>${all?PLP_T('Unselect all','ยกเลิกทั้งหมด'):PLP_T('Select all','เลือกทั้งหมด')}</button></div>
-  ${b.L.map(o=>`<label class="row ccpki plpi ${sel.has(o.id)?'on':''}"><input type="checkbox" ${sel.has(o.id)?'checked':''} onchange="plpTog('${o.id}')"><div style="flex:1;min-width:0"><b>${esc(o.title)}</b><small class="st">${o.rel?esc(o.role=='Main'?PLP_T('Title Track','เพลงหลัก'):PLP_T('Coupling','เพลงรอง')):PLP_T('Unreleased','ยังไม่วางขาย')}${o.genre?' · '+esc(o.genre):''}${o.concept?' · '+esc(o.concept):''}</small></div></label>`).join('')}</details>`}).join('')||`<p class="st">${P.tab=='stage'?PLP_T('No Stage songs to add.','ไม่มีเพลงสเตจให้เพิ่ม'):PLP_T('No songs match.','ไม่มีเพลงที่ตรง')}</p>`}</div>
- <div class="row plpbar"><button class="b p" ${P.sel.length?'':'disabled'} onclick="plpAdd()">＋ ${PLP_T('Add selected','เพิ่มที่เลือก')} (${P.sel.length})</button><button class="b" onclick="ui.mod=null;render()">${PLP_T('Close','ปิด')}</button></div>`}
+ ${T2.length>1?`<div class="plpts" role="navigation" aria-label="${PLP_T('Go to a team','ไปยังทีม')}">${T2.map(t=>`<button class="b s" data-k="${esc(t.k)}" onclick="plpTeam(this.dataset.k)">${esc(t.n)}</button>`).join('')}</div>`:''}
+ <div class="ccpk">${list||`<p class="st">${P.tab=='stage'?PLP_T('No songs from Original Stages to add.','ไม่มีเพลงจาก Original Stage ให้เพิ่ม'):PLP_T('No songs match.','ไม่มีเพลงที่ตรง')}</p>`}</div>
+ <div class="row plpbar"><button class="b p" id="plpgo" ${P.sel.length?'':'disabled'} onclick="plpAdd()">${plpGo()}</button><button class="b" onclick="ui.mod=null;render()">${PLP_T('Close','ปิด')}</button></div></div>`}
+// songs with the same name exist more than once (a Stage can have its own version): say where each one is used
+function plpWhere(){const M=new Map();try{Object.values((S.th&&S.th.st)||{}).sort((a,b)=>(plpOrig(b)?1:0)-(plpOrig(a)?1:0)).forEach(s=>thAll(s).forEach(it=>{if(it.song&&!M.has(it.song))M.set(it.song,`${thLabel(s.k)}${s.no?' '+PLP_T(ordN(s.no)+' Stage','สเตจที่ '+s.no):' · '+s.name}`)}))}catch(e){}return M}
+// ---- a planned song with the name of a song that already exists: bring its genre, concept and lyrics back ---------------------
+const plpKey=t=>String(t||'').normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');
+function plpTwin(o){const k=plpKey(o&&o.title);if(!k||k=='new song'||k=='new title song')return null;const st=new Set();try{Object.values((S.th&&S.th.st)||{}).filter(plpOrig).forEach(s=>thAll(s).forEach(i=>i.song&&st.add(i.song)))}catch(e){}
+ return Object.values(S.songs||{}).filter(x=>x.id!=o.id&&!plIn(x.id)&&plpKey(x.title)==k).sort((a,b)=>(st.has(b.id)?1:0)-(st.has(a.id)?1:0)||(b.rel?1:0)-(a.rel?1:0)||(+String(b.id).replace(/\D/g,'')||0)-(+String(a.id).replace(/\D/g,'')||0))[0]||null}
+const plpSame=(a,b)=>a.genre==b.genre&&a.concept==b.concept&&(!b.lyT||a.lyT==b.lyT);
+function plpCopy(id,quiet){const o=S.songs[id],t=o&&!plReused(S.pj,o)&&plpTwin(o);if(!t||lockedSong(id)||plpSame(o,t))return false;o.genre=t.genre;o.concept=t.concept;if(t.lyT)o.lyT=t.lyT;delete o.ev;toast(PLP_T(`Genre, concept and lyrics of the existing “${t.title}” are used.`,`ใช้แนวเพลง คอนเซ็ปต์ และเนื้อเพลงเดิมของ “${t.title}” แล้ว`));if(!quiet)render();return true}
+// typing the name of an existing song fills them in, unless the player already chose them for this song
+const PLP_SET=new Set();{const f=plSet;plSet=function(id){PLP_SET.add(id);return f.apply(this,arguments)}}
+document.addEventListener('change',e=>{const i=e.target;if(!i||i.tagName!='INPUT')return;const m=/plTitle\('([^']+)'/.exec(i.getAttribute('oninput')||'');if(m&&S&&S.pj&&!PLP_SET.has(m[1]))try{plpCopy(m[1],1)}catch(x){console.error(x)}},true);
+{const f=V.music;V.music=function(){let h=f.apply(this,arguments);try{if(S.pj&&S.pj.status=='draft')plTracks(S.pj).forEach(id=>{const o=S.songs[id];if(!o||plReused(S.pj,o)||lockedSong(id)||!h.includes(`openTt('${id}')`))return;const t=plpTwin(o);if(!t||plpSame(o,t))return;
+  const i=h.indexOf('</button>',h.indexOf(`openTt('${id}')`))+9;h=h.slice(0,i)+`<button class="b s plptw" data-notr onclick="plpCopy('${id}')">↺ ${PLP_T('Use the original:','ใช้ข้อมูลเดิม:')} ${plpGenre(t)}</button>`+h.slice(i)})}catch(e){console.error(e)}return h}}
 {const f=V.music;V.music=function(){let h=f.apply(this,arguments);try{h=h.replace(/<select onchange="if\(this\.value\)plAddLib\(this\.value\)"[^>]*>[\s\S]*?<\/select>/,`<button class="b" onclick="plpOpen()">＋ ${PLP_T('Add from the Song Library','เพิ่มจากคลังเพลง')}</button>`)}catch(e){}return h}}
 
 </script>
@@ -56070,7 +56105,7 @@ function oclPaint(){document.querySelectorAll('.oclst').forEach(e=>{e.textConten
 function oclAsk(w){const m=OCL.me&&OCL.me[w];if(!m)return;ask(OCL_T(`Load “${m.meta.co}” (day ${(m.meta.day|0)+1}), saved ${oclWhen(m.at)}? The current game is kept as a backup in this browser.`,`โหลด “${m.meta.co}” (วันที่ ${(m.meta.day|0)+1}) ที่เซฟเมื่อ ${oclWhen(m.at)}? เกมปัจจุบันจะเก็บเป็นแบ็กอัปในเครื่องนี้`),()=>oclGet(w),OCL_T('Load','โหลด'))}
 // ---- title screen -----------------------------------------------------------------------------------------------------------------
 // other copies of the game in this browser, for when the main save is missing
-async function oclFind(){if(OCL.bk)return;OCL.bk=[];const L=[];for(const k of ['bak_load','bak_newgame']){const s=svParse(await svGet(k));if(s)L.push({k,co:s.co,day:s.day,ts:s._ts||0})}for(let n=1;n<=FB_SLOTS;n++){const m=SV_SLOTM[n];if(m)L.push({k:'slot'+n,co:m.co,day:m.day,ts:0,n})}OCL.bk=L.sort((a,b)=>b.ts-a.ts);if(L.length&&ui.t)render()}
+async function oclFind(){if(OCL.bk)return;OCL.bk=[];const L=[];for(const k of ['bak_main','bak_load','bak_newgame']){const s=svParse(await svGet(k));if(s)L.push({k,co:s.co,day:s.day,ts:s._ts||0})}for(let n=1;n<=FB_SLOTS;n++){const m=SV_SLOTM[n];if(m)L.push({k:'slot'+n,co:m.co,day:m.day,ts:0,n})}OCL.bk=L.sort((a,b)=>b.ts-a.ts);if(L.length&&ui.t)render()}
 async function oclRestore(k){const s=svParse(await svGet(k));if(!s)return toast(OCL_T('That save could not be read.','อ่านเซฟนั้นไม่ได้'),'err');ui.tpg=null;ui.recov=null;await svImportNow(s)}
 {const f=titleScreen;titleScreen=function(){let h=f.apply(this,arguments);try{if((ui.tpg||'menu')!='menu')return h;const info=ttSaveInfo(),bt=(a,t,s,c)=>`<button class="ttbtn ${c||'ng'} oclt" onclick="${a}"><b>${t}</b><small>${s}</small></button>`;let x='';
  if(!info){if(!SV.ready)h=h.replace(TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้'),OCL_T('Reading your save…','กำลังอ่านเซฟ…'));
@@ -56084,6 +56119,59 @@ async function oclRestore(k){const s=svParse(await svGet(k));if(!s)return toast(
 // ---- start ------------------------------------------------------------------------------------------------------------------------
 async function oclBoot(){try{const r=await oclCall('GET','ping',null,{ms:15000});OCL.on=r.db?1:0}catch(e){OCL.on=e&&e.err=='net'?null:0}if(OCL.on&&OCL.acc)await oclRefresh();if(ui.t&&!ui.mod)render();return OCL.on}
 oclBoot();
+
+</script>
+<script>
+// =====================================================================================
+//  Saves that went missing: never overwrite an unread save, and find every copy that is still in this browser
+// -------------------------------------------------------------------------------------
+//  · "main" is only ever replaced by a real save text. (A save that failed to be written on a phone short of memory could
+//    end in an empty text being stored over the good one.)
+//  · When the storage could not be read at the start, the game showed "no save"; importing a file or starting a new game
+//    then replaced the unread save. It is now read again first and kept as "bak_main".
+//  · Restore points of a timeline that was left (an older file was imported) are kept apart as another game. They were
+//    hidden from "Go back in time" because their day lies after today.
+//  · "Find old saves" lists every copy: autosave, backups, slots, eras, restore points. Opening one keeps the current game.
+// =====================================================================================
+const SF_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const SF={L:null,busy:0,host:''};
+{const f=svPut;svPut=function(k,v){if(k=='main'&&!(typeof v=='string'&&v.length>200)){console.warn('empty autosave refused');return Promise.resolve(false)}return f.apply(this,arguments)}}
+// the autosave as it is on the disk now; null when there is none
+async function sfDisk(){if(!SV.db)await svOpen();let a=null,b=null;try{a=localStorage.getItem(KEY)}catch(e){}b=await svGet('main');return soTs(b)>=soTs(a)?b||a:a||b}
+async function sfKeep(){const raw=await sfDisk();if(raw&&raw.length>200)return svPut('bak_main',raw);return true}
+{const f=svImportNow;svImportNow=async function(s){if(!S)try{await sfKeep()}catch(e){console.error(e)}return f.apply(this,arguments)}}
+{const f=ttStart;ttStart=async function(){try{if(!S&&!load())await sfKeep()}catch(e){console.error(e)}return f.apply(this,arguments)}}
+function sfBranch(){if(!S||!S.tmid||!TMB.ix)return 0;let n=0;TMB.ix.forEach(x=>{if(x.g==S.tmid&&x.why!='fwd'&&x.day>S.day){x.g=S.tmid+'~'+(S._ts||0).toString(36);n++}});return n}
+{const f=tmbTake;tmbTake=function(){try{sfBranch()}catch(e){console.error(e)}return f.apply(this,arguments)}}
+const sfKeys=()=>new Promise(r=>{try{const q=SV.db.transaction('kv','readonly').objectStore('kv').getAllKeys();q.onsuccess=()=>r(q.result.map(String));q.onerror=()=>r([])}catch(e){r([])}});
+const sfNap=()=>new Promise(r=>setTimeout(r,20));
+async function sfRaw(x){let v=x.ls?localStorage.getItem(x.k):TMB.mem.get(x.k.slice(4))||await svGet(x.k);return v==null?null:tmbUnzip(v)}
+async function sfScan(){const out=[];if(!SV.db)await svOpen();await tmbIx();await TMB.q;const cur=S||load(),K=SV.db?await sfKeys():[],ix=new Map(TMB.ix.map(x=>['tmb:'+x.id,x]));
+ const add=async(k,ls)=>{const m=ix.get(k);if(m){out.push({k,t:'tmb',g:m.g,co:m.co,day:m.day,ts:m.ts,fans:m.fans,mem:m.mem,fwd:m.why=='fwd'});return}
+  let s=null;try{s=svParse(await sfRaw({k,ls}))}catch(e){}if(!s)return;out.push({k,ls,t:k.startsWith('tmb:')?'tmb':k.startsWith('slot')||ls&&k!=KEY?'slot':k.startsWith('era_')?'era':k=='main'||k==KEY?'main':'bak',co:s.co||'',day:s.day,ts:+s._ts||0,fans:Math.round(+s.fans||0),mem:s.members.length,g:s.tmid});s=null;await sfNap()};
+ for(const k of K)if(/^(main$|bak_|slot\d|era_|tmb:)/.test(k))await add(k,0);
+ let N=[];try{N=Object.keys(localStorage)}catch(e){}for(const k of N){let v='';try{v=localStorage.getItem(k)||''}catch(e){}if(v.length>2000&&v.includes('"members"'))await add(k,1)}
+ // the same moment stored twice is shown once; the game that is open now, and its ordinary restore points, are not "lost"
+ const seen=new Set();SF.cur=cur?{co:cur.co,day:cur.day,g:cur.tmid,ts:+cur._ts||0}:null;
+ SF.L=out.sort((a,b)=>b.ts-a.ts).filter(x=>{const id=[x.co,x.day,x.fans,x.mem].join('|');if(seen.has(id))return false;seen.add(id);return true});
+ SF.per=null;try{SF.per=await navigator.storage.persisted()}catch(e){}return SF.L}
+const sfName=x=>x.t=='tmb'?(x.fwd?SF_T('Before going back in time','ก่อนย้อนเวลา'):SF_T('Restore point','จุดย้อนเวลา')):x.t=='slot'?SF_T('Save slot','ช่องเซฟ')+' '+(x.k.match(/\d+$/)||[''])[0]:x.t=='era'?SF_T('Before an era change','ก่อนเปลี่ยนยุค'):x.t=='main'?SF_T('Autosave','เซฟอัตโนมัติ'):SF_T('Backup','แบ็กอัป');
+const sfWhen=t=>t?new Date(t).toLocaleString(UIP.lang=='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):SF_T('time unknown','ไม่ทราบเวลา');
+function sfHtml(){const L=SF.L,c=SF.cur;const far=L&&L.filter(x=>!c||x.co!=c.co||x.day>c.day),old=L&&L.filter(x=>!far.includes(x));
+ const row=x=>`<div class="sfi"><div><b>${esc(x.co||'—')} · ${SF_T('Day','วันที่')} ${(x.day|0)+1}</b><small>${jmpFmt(x.day)} · ${SF_T('Members','เมมเบอร์')} ${x.mem} · ♥ ${x.fans.toLocaleString()}</small><small>${sfName(x)} · ${SF_T('stored','เก็บเมื่อ')} ${sfWhen(x.ts)}</small></div><div class="row"><button class="b s p" onclick="sfAsk('${esc(x.k)}')">${SF_T('Open','เปิดเซฟนี้')}</button><button class="b s" onclick="sfDl('${esc(x.k)}')">${SF_T('Download','ดาวน์โหลด')}</button></div></div>`;
+ return`<div data-notr><h2 class="ht">${SF_T('Find old saves','ค้นหาเซฟเก่าในเครื่องนี้')}</h2>${!L?`<p class="st">${SF_T('Searching everything stored in this browser…','กำลังค้นทุกอย่างที่เก็บไว้ในเบราว์เซอร์นี้…')}</p>`:
+ `${c?`<p class="st">${SF_T('Now','ตอนนี้')}: <b>${esc(c.co||'')}</b> · ${SF_T('Day','วันที่')} ${(c.day|0)+1}</p>`:''}<h3>${SF_T('Further along than now, or another game','ไปไกลกว่าตอนนี้ หรือเป็นเกมอื่น')} (${far.length})</h3>${far.map(row).join('')||`<p class="st">${SF_T('None found.','ไม่พบ')}</p>`}${old.length?`<details class="sfo"><summary>${SF_T('Same game, up to today','เกมเดียวกัน ถึงวันปัจจุบัน')} (${old.length})</summary>${old.map(row).join('')}</details>`:''}`}
+ <p class="st">${SF_T('Opening a save keeps the current game as a backup in this list.','เปิดเซฟไหน เกมปัจจุบันจะถูกเก็บเป็นแบ็กอัปในรายการนี้ให้ก่อน')}<br>${SF_T('Saves belong to one browser and one address','เซฟแยกตามเบราว์เซอร์และที่อยู่เว็บ')}: ${esc(location.host||'file')}${L&&SF.per!=null?`<br>${SF.per?SF_T('This browser has promised to keep the game data.','เบราว์เซอร์รับปากว่าจะไม่ลบข้อมูลเกมเอง'):SF_T('This browser may delete the game data by itself when the phone runs low on space. Save online to be safe.','เบราว์เซอร์นี้อาจลบข้อมูลเกมเองเมื่อเครื่องพื้นที่เหลือน้อย ควรเซฟออนไลน์ไว้ด้วย')}`:''}</p></div>`}
+async function sfOpen(){if(SF.busy)return;SF.busy=1;SF.L=null;const M=ui.mod={t:'html',sf:1,h:sfHtml()};render();try{await sfScan()}catch(e){console.error('find saves',e);SF.L=SF.L||[]}finally{SF.busy=0}if(ui.mod&&ui.mod.sf){ui.mod.h=sfHtml();render()}}
+const sfGet=k=>(SF.L||[]).find(x=>x.k==k);
+function sfAsk(k){const x=sfGet(k);if(!x)return;ask(SF_T(`Open “${x.co}” day ${(x.day|0)+1}? The current game is kept as a backup.`,`เปิด “${x.co}” วันที่ ${(x.day|0)+1}? เกมปัจจุบันจะเก็บเป็นแบ็กอัปไว้`),()=>sfUse(k),SF_T('Open','เปิดเซฟนี้'))}
+async function sfUse(k){const x=sfGet(k);if(!x)return;let s=null;try{s=svParse(await sfRaw(x))}catch(e){console.error(e)}if(!s)return toast(SF_T('That save could not be read.','อ่านเซฟนั้นไม่ได้'),'err');
+ // keep the game that is open (or the autosave) before anything changes
+ try{const ok=S?await svPut('bak_newgame',svPack(S)):await sfKeep();if(!ok)return toast(SF_T('The current game could not be kept, so nothing was changed.','เก็บเกมปัจจุบันไว้ไม่ได้ จึงยังไม่ได้เปลี่ยนอะไร'),'err')}catch(e){console.error(e);return toast(SF_T('Nothing was changed.','ยังไม่ได้เปลี่ยนอะไร'),'err')}
+ if(x.t=='tmb'&&x.g)s.tmid=x.g;ui.tpg=null;ui.recov=null;await svImportNow(s)}
+async function sfDl(k){const x=sfGet(k);if(!x)return;try{const raw=await sfRaw(x);if(!raw)throw 0;svDl(raw,`IDOLVERSE48_${(x.co||'save').replace(/[^\w-]+/g,'_')}_day${x.day}.json`)}catch(e){toast(SF_T('That save could not be read.','อ่านเซฟนั้นไม่ได้'),'err')}}
+{const f=V.manage;V.manage=function(){return f.apply(this,arguments).replace('<button class="b" onclick="uiLoad()">',`<button class="b" data-notr onclick="sfOpen()">⌕ ${SF_T('Find old saves','ค้นหาเซฟเก่า')}</button><button class="b" onclick="uiLoad()">`)}}
+{const f=titleScreen;titleScreen=function(){const h=f.apply(this,arguments);if((ui.tpg||'menu')!='menu'||!SV.ready)return h;return h.replace('<div class="tfoot">',`<div class="tfoot"><button class="ttfind" data-notr onclick="sfOpen()">${SF_T('Save missing? Find old saves','เซฟหาย? ค้นหาเซฟเก่าในเครื่องนี้')}</button><br>`)}}
 
 </script>
 <script>
