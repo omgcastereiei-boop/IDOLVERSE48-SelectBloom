@@ -71,7 +71,7 @@ expressions, poses and costumes) and `tools/scene-preview.html` (all environment
 | `js/ui/body-pick.js` | Body type pictures (full figure + muscle close-up) in the Character Creator, member profile and producer; "Take the shirt off / Put the shirt back on" in Costume Studio › Tops (men 18+) |
 | `js/i18n/` | Language layer (English / ภาษาไทย): `i18n.js` translates the rendered screen; `th.js` … `th-ct.js` hold the Thai text and sentence templates, `th-ui3.js` (costumes, concepts, genres, lyrics, bookings, Theater, toasts) and `th-voice.js` (everything members say) are loaded last |
 | `css/base.css` | Original structural CSS, verbatim |
-| `css/theme.css` | New visual identity (pastel pink · lavender · sky blue · champagne · ivory · warm beige) |
+| `css/theme.css` | New visual identity (royal purple · lavender · pastel pink · champagne gold · ivory): shared cards, buttons, tables, tags |
 | `original/` | Untouched backup of the original single‑file game |
 | `tools/` | Dev server, single‑file build, art & scene previews |
 
@@ -1789,3 +1789,5 @@ Management › Display, **off by default** (stored with the display options, not
 - `js/ui/cloud-save.js`: the player side (title screen, Management › Agency & Save). The save goes online about every 3 minutes at most after an autosave; a save from another device is never overwritten without asking.
 - `js/ui/save-find.js` — keeps the autosave from being replaced by an empty text, keeps an unread autosave as a backup, and lists every save copy still in this browser (Find old saves)
 - `js/ui/stability.js`: opening the browser storage is retried, and the title screen says so when it cannot be read instead of "no saved game".
+
+**In-game look (visual only)** — `js/scenes/bloom-env.js` (30 drawn places, wide + tall, one per category/sub-category; `BENV.key(view,scene)` picks the place, `setScene` shows it and sets `--env` for the page banner), `css/bloom-ui.css` (background, top bar, navigation, banner, titles, pop-ups, motion), `js/ui/bloom-skin.js` (icon family in `ICO`, game logo in the bars). No game rules, buttons or saved data are changed.
