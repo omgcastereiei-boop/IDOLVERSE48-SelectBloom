@@ -1352,6 +1352,8 @@ Music Production › **Special Releases** (`js/ui/special-rel.js`):
 - Results after broadcast: viewers, engagement, quality, Oshi (fan3 cohorts), slow Kami Oshi moves (accumulated interest), interest, a few new fans, popularity, song popularity, pairings; production cost once (finOut), YouTube views / TV ads revenue (earn); fan posts through the existing Fan Community generator (new intents in CM_I).
 
 ## Title screen, New Game, Tutorial & Guide (title2.js, tutorial.js, guide.js, guide-data.js)
+
+**Main menu look** — `js/art/game-logo.js` (vector logo, `gameLogo()`; standalone copy `icons/logo.svg`), `js/ui/title-art.js` (theatre stage for wide/tall screens, Naevis cut into picture layers that CSS animates), layout in `css/theme.css` (`.tt3`). Visual only: buttons call the same functions as before.
 - **Title**: two primary buttons — CONTINUE (latest save; disabled when none; shows company, day, date, fans) and NEW GAME. The game always opens on the title screen.
 - **New Game**: registration screen (Producer, Company, First Group) with validation → confirmation → the company starts with ¥50,000,000 and no idols. An existing save is moved into the first free save slot (or the New-Game backup when every slot is used) — never overwritten.
 - **Tutorial**: intro (Start / Skip) then 9 short chapters that highlight the real buttons; tap steps wait for the player, nothing is bought for them. Skip any time; replay chapters from the Guide (S.tut.done).

@@ -9,14 +9,15 @@
 const TT_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 function ttSaveInfo(){try{const s=load();if(!s)return null;let date='';try{date=dayDate(s.day).toLocaleDateString(UIP.lang=='th'?'th-TH-u-ca-gregory':'en-US',{day:'numeric',month:'short',year:'numeric'})}catch(e){}return{co:s.co||'Agency',day:s.day|0,fans:+s.fans||0,pr:s.producer||'',date}}catch(e){return null}}
 function ttCast(){return[[330,3,7,2,5,1],[260,4,2,1,2,3],[200,0,3,0,1,5],[30,8,12,3,6,6],[150,12,5,5,4,2]].map(([h,k,i,pz,of,ex])=>{const m={id:i,hue:h,hair:k,pers:['Genki','Cool','Elegant','Shy','Airhead'][i%5],name:'Idol'};m.ap=newAp(m,0,{bk:[8,2,5,12,3][i%5],ft:[7,1,4,5,2][i%5],hc:[6,15,3,1,14][i%5],of,ac:[2,5,3,1,0][i%5]});return chFull(m,pz,ex)}).join('')}
-let TT_CAST=null;
+let TT_CAST=null,TT_SEEN=0;const TT_VER='2.0.0';
 titleScreen=function(ok){ui._sec=null;const pg=ui.tpg||'menu';if(pg=='new'||pg=='confirm'){setScene('office');return ttNewHtml(pg)+modal()}
- setScene('title');if(!TT_CAST)TT_CAST=ttCast();const info=ttSaveInfo(),lang=typeof langSwitch=='function'?langSwitch():'';
+ setScene('title');const info=ttSaveInfo(),lang=typeof langSwitch=='function'?langSwitch():'',first=!TT_SEEN&&document.readyState!='loading';if(first)TT_SEEN=1;
  const rec=ui.recov&&SV.bad?`<div class="c svrec"><h3>${TT_T('Your save could not be read','อ่านเซฟไม่ได้')}</h3><p class="st">${TT_T('The saved data in this browser is damaged or incomplete. Nothing was deleted.','ข้อมูลเซฟในเบราว์เซอร์นี้เสียหายหรือไม่ครบ ไม่มีอะไรถูกลบ')}</p><div class="row"><button class="b p" onclick="svTryBackup()">${TT_T('Restore backup','กู้คืนแบ็กอัป')}</button><button class="b" onclick="svDownloadRaw(SV.bad,'IDOLVERSE48_raw_save.json')">${TT_T('Download raw save data','ดาวน์โหลดข้อมูลเซฟ')}</button></div></div>`:'';
- return`<div class="title tt2">${lang}${S?`<button class="ttx" onclick="ui.t=false;ui.tpg=null;render()" aria-label="${TT_T('Back to game','กลับเข้าเกม')}">×</button>`:''}<div class="tcast">${TT_CAST}</div>
- <div class="tlogo"><div class="tsub">IDOL AGENCY SIMULATION</div><h1 class="brand1">${GAME_T}</h1><div class="brand2">${GAME_S}</div><div class="tagl">${GAME_TAG}</div></div>
+ return`<div class="title tt2 tt3${first?' ttin':''}">${taBg()}${taRays()}<div class="ttfx" aria-hidden="true">${taFx()}</div>${lang}${S?`<button class="ttx" onclick="ui.t=false;ui.tpg=null;render()" aria-label="${TT_T('Back to game','กลับเข้าเกม')}">×</button>`:''}
+ <h1 class="tlogo">${gameLogo()}</h1><div class="tcast">${taNaevis()}</div>
+ <div class="ttplate" data-notr><span class="ttpn">Naevis</span><b>THE IDOL QUEEN</b><p>${TT_T('Welcome, Producer. The stage is waiting for you.','ยินดีต้อนรับ โปรดิวเซอร์ เวทีรอคุณอยู่')}</p></div>
  <div class="tpanel tt2p">${rec}<button class="ttbtn cont" ${info?'':'disabled'} onclick="ttContinue()"><b>${TT_T('CONTINUE','เล่นต่อ')}</b><small>${info?`${esc(info.co)} · ${TT_T('Day','วันที่')} ${info.day+1}${info.date?' · '+esc(info.date):''} · ♥ ${info.fans.toLocaleString()}`:TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้')}</small></button>
- <button class="ttbtn ng" onclick="ttNew()"><b>${TT_T('NEW GAME','เริ่มเกมใหม่')}</b><small>${TT_T('Establish your own idol company','ก่อตั้งบริษัทไอดอลของคุณเอง')}</small></button></div><div class="tfoot">© ${GAME_T} · ${GAME_S}</div></div>${modal()}`};
+ <button class="ttbtn ng" onclick="ttNew()"><b>${TT_T('NEW GAME','เริ่มเกมใหม่')}</b><small>${TT_T('Establish your own idol company','ก่อตั้งบริษัทไอดอลของคุณเอง')}</small></button></div><div class="tfoot">© ${GAME_T} · ${GAME_S} · Ver. ${TT_VER}</div></div>${modal()}`};
 function ttContinue(){if(document.readyState=='loading')return;const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
 function ttNew(){ui.ng={pn:'',cn:'',gn:''};ui.ngErr=null;ui.tpg='new';render();try{window.scrollTo(0,0)}catch(e){}}
 function ttSet(k,v){ui.ng=ui.ng||{};ui.ng[k]=v;if(ui.ngErr)ui.ngErr=ui.ngErr.filter(x=>x!=k)}
