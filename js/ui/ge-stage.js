@@ -188,7 +188,7 @@ function gxLines(e,St,i,s){const th=gxTh(),L=[],say=(h,en,tt,V)=>L.push({h,t:gxF
  return L}
 // ---- the result graphic ----------------------------------------------------------------------------------------------------
 // change mark: up / down / same / NEW / Comeback (drawn with CSS, no emoji)
-function gxMark(from,to,o){o=o||{};if(to==null)return'';if(from==null)return o.isNew?`<span class="gxa new">NEW</span>`:o.cb?`<span class="gxa cb">${gpT('Comeback','คัมแบ็ก')}</span>`:'';const d=from-to;
+function gxMark(from,to,o){o=o||{};if(to==null)return'';if(from==null)return o.isNew?`<span class="gxa new">NEW</span>`:o.cb?`<span class="gxa cb">${gpT('Comeback','กลับมา')}</span>`:'';const d=from-to;
  return d>0?`<span class="gxa up"><i></i>${d}</span>`:d<0?`<span class="gxa dn"><i></i>${-d}</span>`:`<span class="gxa eq">＝</span>`}
 function gxAff(r){const m=get(r.id)||(S.alumni||[]).find(a=>a.id==r.id);if(!m)return{aff:[esc(r.team||'')],gen:''};const g=grp(m.group),t=teamOf(m),tn=t&&isAct(m)?t.name:TLm(m),L=[`${esc(g?g.name:'')} ${esc(tn||'')}`.trim()];
  if(m.kn){const kg=grp(m.kn.gid),kt=kg&&(kg.teams||[]).find(x=>x.id==m.kn.tid);if(kg)L.push(`${esc(kg.name)} ${esc(kt?kt.name:'')}`.trim())}

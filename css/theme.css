@@ -964,7 +964,7 @@ select:not([multiple]):not([size]){cursor:pointer}
 .gedc-rib{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);z-index:7;font:900 10.5px/1 Quicksand,sans-serif;letter-spacing:.06em;color:#fff;padding:3px 9px 3px;border-radius:999px;background:linear-gradient(135deg,var(--g2),var(--g3));box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55);white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .gedc-1 .gedc-rib{color:#3a2600;text-shadow:none;background:linear-gradient(135deg,#fff2b0,#e9b949)}.gedc-2 .gedc-rib{color:#2a3038;text-shadow:none;background:linear-gradient(135deg,#fff,#b9c3cd)}
 .gedc-rk .gedc-rib{background:rgba(70,50,110,.82);font-size:9.5px}
-.mc .mart.gedc{border-radius:14px 14px 0 0}.pfart.gedc{border-radius:18px}.pfart.gedc .gedc-c{width:30px;height:30px}.pfart.gedc .gedc-ic{width:48px;height:30px;top:-6px}.pfart.gedc .gedc-rib{font-size:13px;bottom:10px}
+.mc .mart.gedc{border-radius:14px 14px 0 0}.pfart.gedc{border-radius:18px}.pfart.gedc .gedc-c{width:30px;height:30px}.pfart.gedc .gedc-ic{width:48px;height:30px;top:-6px}.mart.gedc .gedc-rib,.mtart.gedc .gedc-rib{bottom:3px;font-size:9.5px;padding:2px 8px}.pfart.gedc .gedc-rib{font-size:13px;bottom:8px}.pfart.gedc svg.chf{height:312px;margin-bottom:32px}
 /* election archive rows / sister rankings */
 .gearch .gear .geprk{min-width:64px;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-weight:800;white-space:nowrap}
 .gearch .gear .gearc{font-style:normal;font-size:10.5px}.gearch .gear .gearc .getag{font-size:9.5px;padding:0 5px}

@@ -24,6 +24,8 @@ function saErrs(p){const r=[];if(!p)return r;if(!String(p.title||(S.songs[p.main
 // ---- who has to be there ------------------------------------------------------------------------------------------------
 function saActive(gid,day){day=day??S.day;const ok=m=>{if(wlAway(m)||(m.grad&&m.grad.target!=null&&m.grad.target<day))return false;try{const W=blBusyWin(m.id);if(W&&day>=W[0]&&day<=W[1])return false}catch(e){}return true};
  const A=gsMem(gid),L=A.filter(m=>isAct(m)&&ok(m));return L.length?L:A.filter(m=>isPlay(m)&&ok(m))}
+const saThEnv=(K,x)=>{const e={t:'th',g:K.gid};try{const s=thStageFor(thOf(K.key),x),i=s&&(s.items||[]).find(z=>z.k=='song'&&S.songs[z.song]);if(s)e.st=s.name;if(i)e.sg=i.song}catch(z){}return e};
+const saThNm=(K,x)=>{let s=null;try{s=thStageFor(thOf(K.key),x)}catch(e){}return`${SA_T('Theater','เธียเตอร์')} ${K.label}${s&&s.name?` “${s.name}”`:''}${x.sl!=null&&TH_SLOT[x.sl]?` (${tnvTr(TH_SLOT[x.sl])})`:''}`};
 // events of the group. back: also events of today and before (to look up a booked one again)
 function saEvents(gid,back){const L=[],D0=back?S.day-3:S.day+1,add=(k,id,n,day,ven,ids,ty,env)=>{if(day>=D0)L.push({k,id,n,day,ven:ven||'',ids:(ids||[]).map(Number),ty,env})},go=fn=>{try{fn()}catch(e){console.error('announcement events',e)}};
  go(()=>(gsCtx(gid,'cal')||[]).forEach(e=>{if(e.type=='handshake')evDays(e).forEach(d=>{if(d!=null)add('cal',e.id,e.title,d,e.venue||(e.fmt=='two'?SA_T('2-Shot event hall','ฮอลล์งาน 2-Shot'):SA_T('Handshake event hall','ฮอลล์งานจับมือ')),e.members,e.fmt=='two'?'two':'hs',{t:'hs',two:e.fmt=='two'?1:0})});
@@ -31,11 +33,15 @@ function saEvents(gid,back){const L=[],D0=back?S.day-3:S.day+1,add=(k,id,n,day,v
  go(()=>ccS().list.forEach(C=>{if(C.host!=gid||!['conf','sales','live','done'].includes(C.status))return;const V=ccV(C.vid)||{};ccSched(C).perfDays.forEach(d=>add('cc',C.id,C.name,d,V.n,C.parts,'cc',{t:'cc',vid:C.vid}))}));
  go(()=>((S.mat&&S.mat.list)||[]).forEach(T=>{if(T.gid!=gid||!(matLive(T)||T.st=='done'))return;const v=matV(T.vid)||{},h=matHall(T);for(let i=0;i<T.days;i++)add('mat',T.id,T.name,T.start+i,T.vn||[v.n||v.en||'',h&&(h.n||h.en)].filter(Boolean).join(' '),T.parts,'mat',{t:'mat',id:T.id})}));
  go(()=>((S.xe&&S.xe.list)||[]).forEach(r=>{if(r.status!='accepted'&&r.status!='done')return;add('xe',r.id,r.name,r.day,r.venue||r.loc,r.sel,'xe',{t:'xs',k:r.art&&r.art.scene,c:r.art&&r.art.ch})}));
- go(()=>thKeysAll().filter(K=>K.gid==gid).forEach(K=>thShowsOf(K.key).forEach(x=>{if((x.st!='sched'&&!back)||x.st=='cancel'||x.day<D0||x.day>S.day+70)return;add('th',x.id,`${K.label} ${SA_T('Theater performance','รอบแสดงเธียเตอร์')}`,x.day,`${(grp(gid)||{}).name||''} ${SA_T('Theater','เธียเตอร์')}`,x.st=='sched'?thPlanned(x):(x.used||[]),'th',{t:'th'})})));
+ go(()=>thKeysAll().filter(K=>K.gid==gid).forEach(K=>thShowsOf(K.key).forEach(x=>{if((x.st!='sched'&&!back)||x.st=='cancel'||x.day<D0||x.day>S.day+70)return;add('th',x.id,saThNm(K,x),x.day,`${(grp(gid)||{}).name||''} ${SA_T('Theater','เธียเตอร์')}`,x.st=='sched'?thPlanned(x):(x.used||[]),'th',saThEnv(K,x))})));
  return L.sort((a,b)=>a.day-b.day)}
-function saAttend(e,gid){const A=saActive(gid,e.day),s=new Set(e.ids);return{all:A.length,miss:A.filter(m=>!s.has(m.id))}}
-// events to choose from: everybody attends first; Theater shows with missing members are only counted
-function saChoices(gid){const L=saEvents(gid).map(e=>({...e,at:saAttend(e,gid)}));return L.filter(e=>!e.at.miss.length||e.k!='th')}
+// Members outside the event's line-up come along for the announcement. Only somebody with other work at that very time stays
+// away (off): she hears it afterwards. miss: members of the single who are away, which is the only thing that blocks an event.
+function saAttend(e,gid,p){const A=saActive(gid,e.day),s=new Set(e.ids),I=new Set(saInSingle(p||gsCtx(gid,'pj'))),C=i=>{const M=SA_CM||new Map(),k=i+'|'+e.day;let L=M.get(k);if(!L)M.set(k,L=gsCommits(i,e.day,e.day).filter(c=>c.src!='sa'));return L};
+ let w=null;for(const i of e.ids){w=C(i).find(c=>String(c.id)==String(e.id));if(w)break}const a=w?w.s:600,b=w?w.e:1260,off=A.filter(m=>!s.has(m.id)&&C(m.id).some(c=>String(c.id)!=String(e.id)&&c.s<b&&a<c.e));
+ return{all:A.length,off,come:A.filter(m=>!s.has(m.id)).length-off.length,miss:off.filter(m=>I.has(m.id))}}
+let SA_CM=null;
+function saChoices(gid){SA_CM=new Map();try{const p=gsCtx(gid,'pj');return saEvents(gid).map(e=>({...e,at:saAttend(e,gid,p)}))}finally{SA_CM=null}}
 // ---- a sister group at an event of the Main Group ---------------------------------------------------------------------------
 //  Allowed when every member of the single (title track and coupling songs) takes part in that event; the other members of the
 //  sister group need not be there. The booking keeps the host (ev.hg) and who takes part in the event (hid).
@@ -60,7 +66,7 @@ function saBook(k,id,day,fmt){const p=S.pj,gid=gsAg();if(!saNeed(p))return toast
  if(k=='pr')ev=saRoomEv(gid);else if(k=='sp'){const B=saBusyWho(gid,day);if(B.length)return toast(SA_T(`${B[0].name} has another activity at that time${B.length>1?` (+${B.length-1})`:''}.`,`${B[0].name} ติดงานอื่นในเวลานั้น${B.length>1?` (และอีก ${B.length-1} คน)`:''}`),'err');ev=saOwnEv(gid)}
  else{const F=z=>z.k==k&&String(z.id)==String(id)&&z.day==day,e=saEvents(gid).find(F),hx=!e||saAttend(e,gid).miss.length?saHostChoices(gid,p).find(F):null;
   if(hx){if(hx.at.miss.length||!hx.at.all)return toast(SA_T(`Every member of the single must take part: ${hx.at.miss.length} cannot.`,`สมาชิกในซิงเกิลต้องอยู่ครบทุกคน แต่มี ${hx.at.miss.length} คนที่ไม่ได้ไปงานนี้`),'err');ev={k:hx.k,id:hx.id,n:hx.n,ven:hx.ven,env:hx.env,hg:saHostOf(gid).id};hid=hx.ids.slice()}
-  else{if(!e)return toast(SA_T('That event is no longer available.','งานนี้เลือกไม่ได้แล้ว'),'err');const a=saAttend(e,gid);if(a.miss.length)return toast(SA_T(`Every active member must attend: ${a.miss.length} cannot.`,`ต้องมาครบทุกคน แต่มี ${a.miss.length} คนที่ไม่ได้ไปงานนี้`),'err');ev={k:e.k,id:e.id,n:e.n,ven:e.ven,env:e.env}}}
+  else{if(!e)return toast(SA_T('That event is no longer available.','งานนี้เลือกไม่ได้แล้ว'),'err');const a=saAttend(e,gid);if(a.miss.length)return toast(SA_T(`${a.miss[0].name} of this single has other work at that time${a.miss.length>1?` (+${a.miss.length-1})`:''}.`,`${a.miss[0].name} ในซิงเกิลนี้ติดงานอื่นในเวลานั้น${a.miss.length>1?` (และอีก ${a.miss.length-1} คน)`:''}`),'err');ev={k:e.k,id:e.id,n:e.n,ven:e.ven,env:e.env};if(a.off.length){const o=new Set(a.off.map(m=>m.id));hid=saActive(gid,day).map(m=>m.id).filter(i=>!o.has(i))}}}
  const old=saSched(p),fee=ev.k=='sp'?SA_COST:0,was=old&&old.fee||0;if(fee>was){if(!spend(fee-was,'Senbatsu announcement event'))return}else if(was>fee)earn(was-fee,'Senbatsu announcement event cancelled');
  p.sa={v:1,st:'sched',day,fmt,ev,fee,mem:saActive(gid,day).map(m=>m.id).filter(i=>!hid||hid.includes(i)),made:S.day};if(hid)p.sa.hid=hid;ui.saE=null;if(day==S.day)ui.saSeen=null;toast(SA_T(`Announcement booked for ${saDate(day)}.`,`จองวันประกาศแล้ว ${saDate(day)}`));render()}
 function saDrop(p,why){const a=saSched(p);if(!a)return;if(a.fee)earn(a.fee,'Senbatsu announcement event cancelled');p.sa=why?{st:'none',miss:{day:a.day,why}}:null;if(!p.sa)delete p.sa}
@@ -77,8 +83,8 @@ function saTick(){saEach((p,g)=>{const a=saSched(p);if(!a)return;if(!saNeed(p))r
  let e=E.find(z=>z.day==a.day);if(!e){e=E.find(z=>z.day>=S.day);if(!e){saDrop(p,'gone');return say(`“${a.ev.n}” is over: choose a new announcement date.`,`งาน “${a.ev.n}” จบไปแล้ว ต้องเลือกวันประกาศใหม่`)}a.day=e.day;say(`The event moved: the announcement is now on ${saDate(e.day)}.`,`งานเลื่อนวัน วันประกาศเปลี่ยนเป็น ${saDate(e.day)}`)}
  if(a.day==S.day&&a.ev.k=='th')return;
  if(a.ev.hg){const was=new Set(a.hid||[]),now=new Set(e.ids),o=saInSingle(p).filter(i=>was.has(i)&&!now.has(i));a.hid=e.ids.slice();a.mem=saActive(g.id,a.day).map(m=>m.id).filter(i=>now.has(i));if(o.length){const m=get(o[0]);saDrop(p,'miss');say(`${m.name} no longer takes part in “${a.ev.n}”: choose another announcement date.`,`${m.name} ไม่ได้ร่วมงาน “${a.ev.n}” แล้ว ต้องเลือกวันประกาศใหม่`)}return}
- const act=new Set(saActive(g.id,a.day).map(m=>m.id)),out=a.mem.filter(id=>act.has(id)&&!e.ids.includes(id));
- if(out.length){const m=get(out[0]);saDrop(p,'miss');say(`${m?m.name:''} no longer takes part in “${a.ev.n}”: choose another announcement date.`,`${m?m.name:''} ไม่ได้ร่วมงาน “${a.ev.n}” แล้ว ต้องเลือกวันประกาศใหม่`)}})}
+ const at=saAttend(e,g.id,p),o=new Set(at.off.map(m=>m.id));a.mem=saActive(g.id,a.day).map(m=>m.id).filter(i=>!o.has(i));if(o.size)a.hid=a.mem.slice();else delete a.hid;
+ if(at.miss.length){const m=at.miss[0];saDrop(p,'miss');say(`${m.name} now has other work during “${a.ev.n}”: choose another announcement date.`,`${m.name} ติดงานอื่นช่วงงาน “${a.ev.n}” ต้องเลือกวันประกาศใหม่`)}})}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{if(S)saTick()}catch(e){console.error(e)}return r}}
 const saDue=()=>{const L=[];if(S)saEach((p,g)=>{if(saReady(p))L.push(g.id)});return L};
 // the day is not closed before today's announcement was held
@@ -90,7 +96,7 @@ function saCommit(p,day){const a=saSched(p);if(!a||!saNeed(p)||saErrs(p).length|
  const id0=p.id,an0=p.ann;p.id=a.pid;p.ann={day:a.day,title:a.t,tracks:p.types.map(t=>({type:t.name,songs:t.songs.map(id=>({id,title:S.songs[id].title,role:id==p.mainId?'main':'bside'}))}))};let R=[];
  const t0=toast;toast=function(m){if(typeof m=='string'&&m.startsWith('Senbatsu reactions — '))return;return t0.apply(this,arguments)};
  try{R=wlReact(p)||[];try{fbOnAnnounce(p)}catch(e){console.error(e)}}finally{toast=t0;if(id0===undefined)delete p.id;else p.id=id0;if(an0===undefined)delete p.ann;else p.ann=an0}
- a.re=saReact(p,a,R);if(a.ev.hg){const s=new Set(a.hid||[]);for(const i in a.re)if(!s.has(+i))a.re[i].nt=1;delete a.hid}a.st='done';delete a.miss;return a}
+ a.re=saReact(p,a,R);if(a.ev.hg||a.hid){const s=new Set(a.hid||[]);for(const i in a.re)if(!s.has(+i))a.re[i].nt=1;delete a.hid}a.st='done';delete a.miss;return a}
 // production starts with the same id, so nothing that happened at the announcement is counted again
 {const f=startSingle;startSingle=function(){const p=S.pj,was=p&&p.status;if(saLocked(p))return toast(SA_T('Announce the Senbatsu first: production starts after the announcement.','ต้องประกาศเซ็มบัตสึก่อน ถึงจะเริ่มผลิตได้'),'err');const r=f.apply(this,arguments);
  try{if(p&&was=='draft'&&p.status=='producing'&&p.sa&&p.sa.pid){if(p.ann)p.ann.day=p.sa.day;if(ui.mod&&ui.mod.t=='html'&&typeof ui.mod.h=='string'&&ui.mod.h.includes('New single announced')){ui.mod.h=ui.mod.h.replace('✦ New single announced ✦',`<span data-notr>${SA_T('Production started','เริ่มการผลิตแล้ว')}</span>`);render()}}}catch(e){console.error(e)}return r}}

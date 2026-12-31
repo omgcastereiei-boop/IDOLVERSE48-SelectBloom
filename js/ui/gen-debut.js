@@ -63,7 +63,10 @@ function gndClear(k){const R=(S.gens||{})[k];if(R)R.deb=null;render()}
 function gndCzNow(k){const R=(S.gens||{})[k],c=R&&gndCz(R.gid);if(!c)return toast(GND_T('No costume is set on the Audition page.','หน้าออดิชันยังไม่ได้เลือกชุดไว้'),'err');R.cz=c;render()}
 function gndThd(gid,n,v){const R=gndRec(gid,n,1),lo=Math.max(S.day,R.deb&&gndNew(gid,n).length?R.deb.day:0);if(v=='any')R.thd=null;else if(v=='no')R.thd='no';else if(v=='date')R.thd=lo+(R.deb?0:1);else{const d=spxStrDay(v);if(!Number.isFinite(d)||d<lo)return toast(GND_T(`Choose ${gndD(lo)} or later.`,`เลือกได้ตั้งแต่ ${gndD(lo)} เป็นต้นไป`),'err'),render();R.thd=d}if(typeof thPcReset=='function')thPcReset();render()}
 const gndCdOf=(R,id)=>{const m=get(id),p=R.cz&&m&&(R.cz[pdcSex(m)]);if(!p)return null;try{return typeof mrTag=='function'?mrTag(m,ap(m),p):p}catch(e){return p}};
-const gndArt=(R,ids)=>{const L=ids.filter(i=>get(i)),rows=[];for(let i=L.length;i>0;i-=10)rows.push(Math.min(10,i));return thStageSvg(++PTC[0],L,rows,0,id=>gndCdOf(R,id),()=>null,0,null,null)};
+// the stage of the picture: the group's own theater, in the look of the Stage (its first song) of the chosen performance
+function gndTh(R){const e=R.deb&&R.deb.src;if(!e||e.k!='th')return null;try{const x=thShowsOf(e.p).find(z=>String(z.id)==String(e.id)),s=x&&thStageFor(thOf(e.p),x);if(!s)return{p:e.p};const it=(s.items||[]).find(i=>i.k=='song'&&S.songs[i.song]);return{p:e.p,st:s.name,sg:it?it.song:null}}catch(x){return{p:e.p}}}
+function gndCx(R){try{const T=R.done?R.done.th:gndTh(R);if(!T){const B=tbB(R.gid);return B?{g:R.gid,l:B.lay}:null}if(R.done&&T.l&&TB_LAY[T.l])return{g:R.gid,l:T.l,song:T.sg,t:T.st};const c=tbCxOf(T.p,T.sg);return c&&{...c,t:T.st}}catch(e){return null}}
+const gndArt=(R,ids)=>{const L=ids.filter(i=>get(i)),rows=[];for(let i=L.length;i>0;i-=10)rows.push(Math.min(10,i));const go=()=>thStageSvg(++PTC[0],L,rows,0,id=>gndCdOf(R,id),()=>null,0,null,null),cx=gndCx(R);return cx?tbIn(cx,go):go()};
 // released Generation Songs, oldest first: the first is the debut song
 function gndSongs(gid,n){return Object.values(gsCtx(gid,'songs')||{}).filter(o=>o&&o.tm=='@gen:'+n&&o.rel).sort((a,b)=>(a.relDay??1e9)-(b.relDay??1e9)||String(a.id).localeCompare(String(b.id),'en',{numeric:true}))}
 const gndRM=id=>get(id)||(S.alumni||[]).find(a=>a.id==id);
@@ -96,7 +99,7 @@ Object.assign(I18N_TH,{Generations:'รุ่น','Generation Song':'เพล�
 
 // ---- the debut -----------------------------------------------------------------------------------------------------------------------------
 function gndReveal(R,day,src){const L=gndNew(R.gid,R.n);if(!L.length){R.deb=null;return}
- const D=R.deb||{},k=(src||D.src||{}).k,name=src?src.name:D.name||'',w=k&&GND_K[k]?GND_K[k][2]:4;R.done={day,name,k:k||null,ids:L.map(m=>m.id)};R.deb=null;
+ const TH0=src?null:gndTh(R),D=R.deb||{},k=(src||D.src||{}).k,name=src?src.name:D.name||'',w=k&&GND_K[k]?GND_K[k][2]:4;R.done={day,name,k:k||null,ids:L.map(m=>m.id)};if(TH0&&R.done.k=='th'){const B=tbB(R.gid);R.done.th={...TH0,...(B?{l:B.lay}:{})}}R.deb=null;
  L.forEach(m=>{m.status='trainee';m.stSince=day;m.fans=0;if(S.fb)S.fb.mf[m.id]=0;hev(m,{t:'gdebut',gid:R.gid,n:R.n,name,day})});R.fresh=w;return L}
 function gndAfter(R){const w=R.fresh;delete R.fresh;if(!w)return;const L=R.done.ids.map(get).filter(Boolean),o=FBORG;FBORG='Member debut';try{L.forEach(m=>gainPop(m,w*(.7+Math.random()*.6)));fbSync()}finally{FBORG=o}
  L.forEach(m=>{try{if(!bsDeb(m))return;const p=bsPost(m,{cat:'ann',act:GND_T('Debut','เปิดตัว')});if(p)p.tx=GND_T(`Nice to meet you! I'm ${m.stage||m.name}, ${gndNm(R.n)}. Please support us!`,`สวัสดี${mGd(m)=='m'?'ครับ':'ค่ะ'} ${m.stage||m.name} ${gndNm(R.n)} ฝากตัวด้วยนะ${mGd(m)=='m'?'ครับ':'คะ'}`)}catch(e){console.error('gen post',e)}});

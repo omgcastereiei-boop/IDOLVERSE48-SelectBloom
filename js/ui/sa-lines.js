@@ -105,7 +105,7 @@ const SA_CP=[[2,'“{q}” is a different side of me. Please find it.','“{q}�
 const SA_PN={center:['Center','เซ็นเตอร์'],front:['front row','แถวหน้า'],mid:['middle row','แถวกลาง'],back:['back row','แถวหลัง'],none:['seats','ที่นั่ง']};
 // who matters to this member: closest friend, strongest rival (existing relationship system)
 function saBonds(m){let f=null,fv=54,r=null,rv=0;try{relOf(m.id).forEach(P=>{const i=relDir(P,m.id),o=P.a==m.id?P.b:P.a;if(!get(o))return;const v=(P.x||[])[i]||0,h=relFv(P,i,'rsn')+relFv(P,i,'jea')+(P.d.some(l=>/Rival/.test(l))?55:0);if(v>fv){fv=v;f=o}if(h>rv&&h>=45){rv=h;r=o}})}catch(e){}return{f,r}}
-function saCtx(m,x,a,St){const r=srOf(m),mn=a.songs[0],c={pos:x.pos,s:x.sit,was0:x.was,cp:(x.cp&&x.cp.cps)||[],t:mn.t,ev:a.ev.hg&&a.hid&&!a.hid.includes(m.id)?'':a.ev.k=='cal'?(a.ev.env||{}).t:a.ev.k,ven:a.ev.ven};c.sel=x.pos!='none'||c.cp.length>0;c.last=mn.seq[mn.seq.length-1]==m.id;
+function saCtx(m,x,a,St){const r=srOf(m),mn=a.songs[0],c={pos:x.pos,s:x.sit,was0:x.was,cp:(x.cp&&x.cp.cps)||[],t:mn.t,ev:a.hid&&!a.hid.includes(m.id)?'':a.ev.k=='cal'?(a.ev.env||{}).t:a.ev.k,ven:a.ev.ven};c.sel=x.pos!='none'||c.cp.length>0;c.last=mn.seq[mn.seq.length-1]==m.id;
  // a chosen member speaks right after her own name: she only knows the names called so far (never the Center, a friend, a rival or a
  // coupling song that comes later). Members without a place in the title track speak after everything was announced.
  const at=mn.seq.indexOf(m.id),know=i=>at<0||(mn.seq.includes(i)&&mn.seq.indexOf(i)<=at),all=at<0||c.last;

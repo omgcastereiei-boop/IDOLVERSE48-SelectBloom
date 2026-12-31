@@ -31,7 +31,7 @@ cm3Add('excluded',["{m} not in {t}... I literally refreshed the page three times
 cm3Add('excludedStreak',["{k} lineups in a row without {m}. I'm out of patience and out of tissues","At this point leaving {m} out feels personal","{k} singles. {k}. And {m} still isn't in. Explain"],
  ["{k} ซิงติดแล้วที่ไม่มี {m} ทั้งความอดทนทั้งทิชชู่หมดแล้ว","ไม่ใส่ {m} ติดกันขนาดนี้ เริ่มรู้สึกว่าค่ายตั้งใจละนะ","{k} ซิงเลยนะ {k} ซิง! {m} ยังไม่ได้ติดอีก อธิบายมาค่ะ","ซื้อแผ่นทุกซิง จับมือทุกรอบ แต่ {m} ก็ยังหลุดซ้ำๆ เหนื่อยใจ","จะทวงที่ให้ {m} จนกว่าค่ายจะได้ยิน #ให้{m}ติดเซ็ม"]);
 cm3Add('returnee',["{m} BACK IN SENBATSU. The comeback arc is real","Welcome home {m}. The title track missed you"],
- ["{m} กลับมาติดเซ็มแล้วว ซีซั่นคัมแบ็กมาจริง","ยินดีต้อนรับกลับบ้านนะ {m} เพลงหลักคิดถึงเธอ","หายไปนานแต่กลับมาแล้ว {m} คราวนี้อย่าหลุดอีกนะ"]);
+ ["{m} กลับมาติดเซ็มแล้วว ซีซั่นนี้กลับมาจริง","ยินดีต้อนรับกลับบ้านนะ {m} เพลงหลักคิดถึงเธอ","หายไปนานแต่กลับมาแล้ว {m} คราวนี้อย่าหลุดอีกนะ"]);
 cm3Add('lineupLike',["Okay this lineup is actually elite. Whoever picked it, raise","No notes on this senbatsu. Everyone looks like they belong","This lineup has main character energy, I'm excited"],
  ["ไลน์อัปนี้คือดีมาก ใครจัด ขอขึ้นเงินเดือนให้เลย","เซ็มรอบนี้ไม่มีอะไรต้องติ ทุกคนดูเหมาะกับเพลงหมด","ลิสต์นี้คือดีย์ รอดูหน้าปกกับ MV แล้ว","ชอบทุกคนในลิสต์ ซิงนี้ต้องปังแน่นอน","บาลานซ์รุ่นพี่รุ่นน้องดี ดูออกเลยว่าคิดมาแล้ว"]);
 cm3Add('centerGuess',["Calling it now: {m} centers the next single. Screenshot this","My bet for the next center is {m} and I'll die on this hill"],

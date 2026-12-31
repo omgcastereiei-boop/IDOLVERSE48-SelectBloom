@@ -40,7 +40,7 @@ function geSvgDeco(m,svg,s){if(GEDX_OFF||!svg||(s&&s<30))return svg;const P=geRa
    [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([a,b,sx,sy])=>{o+=`<g transform="translate(${a.toFixed(2)} ${b.toFixed(2)}) scale(${(sx*k).toFixed(3)} ${(sy*k).toFixed(3)})">${cp}</g>`})}
   if(!small){const iw=u*(P.k=='k7'?.2:.3),ix=x+w/2-iw/2,iy=y+u*.005,ic=P.k=='k7'?'star':P.k=='sen'?'bow':'crown',vbw=ic=='crown'?40:ic=='bow'?32:24,sc=iw/vbw;
    const body=GEDX_TOP_RAW[ic].replace('currentColor',C[1]).split('currentColor').join(C[1]);o+=`<g transform="translate(${ix.toFixed(2)} ${iy.toFixed(2)}) scale(${sc.toFixed(3)})">${body}</g>`}}
- const rw=u*(small?.78:.6),rh=u*(small?.22:.16),rx0=x+w/2-rw/2,ry0=y+h-rh-u*.04,bg=C?C[1]:'#4a3474',fg=C?C[3]:'#fff';
+ const rw=u*(small?.78:.52),rh=u*(small?.22:.135),rx0=x+w/2-rw/2,ry0=y+h-rh-u*(small?.04:.02),bg=C?C[1]:'#4a3474',fg=C?C[3]:'#fff';
  o+=`<rect x="${rx0.toFixed(2)}" y="${ry0.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="${(rh/2).toFixed(2)}" fill="${bg}" stroke="${C?C[2]:'#fff'}" stroke-width="${(u*.008).toFixed(2)}" opacity=".96"/><text x="${(x+w/2).toFixed(2)}" y="${(ry0+rh*.72).toFixed(2)}" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="900" font-size="${(rh*.66).toFixed(2)}" fill="${fg}">TOP ${P.row.rank}</text>`;
  const i=svg.lastIndexOf('</svg>');return i<0?svg:svg.slice(0,i)+o+svg.slice(i)}
 const GEDX_TOP_RAW={crown:'<path d="M3 22L6 7L14 15L20 2L26 15L34 7L37 22Z" fill="currentColor" stroke="rgba(0,0,0,.3)" stroke-width="1"/><rect x="3" y="21" width="34" height="4" rx="1.5" fill="currentColor" stroke="rgba(0,0,0,.3)" stroke-width="1"/><circle cx="20" cy="3" r="2.3" fill="#fff"/><circle cx="20" cy="18" r="2" fill="#e8213b"/>',

@@ -4,7 +4,7 @@
 //  saEnv(ev, W, H) → {svg, feet, back}: the real venue of the event, filling a W × H stage picture.
 //   concerts        ccStageSvg of the booked venue (concert-art.js)
 //   rehearsal room  SCN('rehearsal'), without an audience
-//   Theater / own   the group's Theater stage (SCN('stage'))
+//   Theater / own   the group's own theater as it was built, in the look of the Stage of that performance (bg-theater.js)
 //   road show       evRoadSvg of the booked place (event-visuals.js)
 //   MATSURI         mzDraw of that festival's hall (mz-scenes.js)
 //   external events xsSvg of the booking's scene (xe-scenes.js)
@@ -48,6 +48,7 @@ function saHsHall(W,H,u,P,names,two,gn){const r=mulb(names.length*31+7),hz=H*.52
 function saEnv(a,W,H){const e=(a.ev&&a.ev.env)||{t:'sp'},u='sa'+(++PTC[0]),mn=(a.songs&&a.songs[0])||{},P=saPal(mn),seed=Math.floor(thSeed(a.ev.n+'|'+a.day)()*1e6);let s='',deck=1,light=0,feet=.86,back=.72;
  const full=x=>saIn(x,0,0,W,H);
  try{if(e.t=='cc'){const cp=ccPal;ccPal=()=>P;try{s=full(ccStageSvg({vid:e.vid,id:'sa'},{id:'sa',res:{}},{items:[{k:'song',gid:a.gid,song:mn.id,id:'sa',title:mn.t||a.t||'',pos:[]}]},0).replace(/<text[^>]*>No performer<\/text>/,''))}finally{ccPal=cp}s+=`<ellipse cx="${W/2}" cy="${H*.885}" rx="${W*.44}" ry="${H*.05}" fill="${P.c}" opacity=".2"/>`;deck=0;feet=.925;back=.8}
+  else if((e.t=='th'||e.t=='sp')&&tbB(e.g??a.gid)){const g=e.g??a.gid,l=tbB(g).lay,D=TB_LAY[l],k=Math.max(W/TB_W,H/TB_H),Y=y=>(H/2+(y-TB_H/2)*k)/H;s=full(tbStage({g,l,song:e.sg,t:e.st||mn.t||a.t||''},[],[],0,()=>null,()=>null,0,null,null).replace(/<text[^>]*>[^<]*<\/text>(?=<\/svg>$)/,''));deck=0;feet=Math.min(.95,Y(D.yf-8));back=Math.min(feet-.08,Y(D.yb+12))}
   else if(e.t=='th'||e.t=='sp'){s=full(String(SCN('stage')).replace(/<text[^>]*>[^<]*BLOOM[^<]*<\/text>/g,''));deck=0;feet=.755;back=.64}
   else if(e.t=='pr'){s=full(SCN('rehearsal'))+`<ellipse cx="${W/2}" cy="${H*.86}" rx="${W*.44}" ry="${H*.07}" fill="#fff" opacity=".28"/>`;deck=0;feet=.92;back=.7}
   else if(e.t=='road'){const id=typeof evRoadSvg=='function';if(id){s=full(`<svg viewBox="0 0 800 450">${evRoadSvg({k:'road',m:[],t:a.ev.n,loc:e.loc,vt:e.vt||'Outdoor Event Stage',day:a.day,cd:[]})}</svg>`);light=1}}
