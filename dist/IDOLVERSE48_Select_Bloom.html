@@ -3038,8 +3038,9 @@ body:has(.t-maf) #cmpop{display:none!important}
  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;justify-items:center;align-items:end;
  padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .tt3 .ttbg,.tt3 .ttfx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}.tt3 .ttbg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-.tt3 .ttfx{z-index:3}.tt3 .ttfx.ttrays{z-index:1}.title.tt3>.tlogo,.title.tt3>.tcast,.title.tt3>.ttplate,.title.tt3>.tpanel,.title.tt3>.tfoot{grid-column:1}.tt3 .ttfx i{position:absolute;display:block}
-.tt3 .ttray{top:-12%;left:50%;width:26vmax;height:125%;margin-left:-13vmax;background:linear-gradient(180deg,rgba(255,240,214,.42),rgba(255,205,232,.12) 62%,transparent 92%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:.6;animation:ttRay 11s ease-in-out infinite alternate}
+.tt3 .ttfx{z-index:3}.tt3 .ttfx.ttrays{z-index:1}.title.tt3>.tlogo,.title.tt3>.tcast,.title.tt3>.ttplate,.title.tt3>.tpanel,.title.tt3>.tfoot{grid-column:1}.tt3 .ttfx i,.tt3 .ttfx img{position:absolute;display:block}.tt3 .nw{white-space:nowrap}
+body.ttmenu{min-height:0;background:#2a1156}body.ttmenu #scene{display:none}html:has(body.ttmenu){background:#2a1156}
+.tt3 .ttray{top:-12%;left:50%;width:26vmax;height:125%;margin-left:-13vmax;transform-origin:50% 0;opacity:.6;animation:ttRay 11s ease-in-out infinite alternate}
 .tt3 .ttray.r2{--a:-24deg;margin-left:-32vmax;animation-delay:-4s}.tt3 .ttray.r3{--a:24deg;margin-left:6vmax;animation-delay:-7s}
 .tt3 .ttpt{top:-5%;width:var(--s);height:calc(var(--s)*1.25);border-radius:80% 10% 80% 20%;background:linear-gradient(140deg,#fff,#ffb3d6 60%,#e87fb6);opacity:0;animation:ttFall 16s linear infinite}
 .tt3 .ttsp{width:var(--s);height:var(--s);background:#fff6d8;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:ttTw 4s ease-in-out infinite}
@@ -33205,7 +33206,11 @@ function taNaevis(){let L;try{if(document.readyState=='loading')return'<div clas
  const i=(k,c='')=>`<img class="nq-${k} ${c}" src="${L[k]}" alt="" draggable="false" decoding="async">`;return`<div class="nvq" role="img" aria-label="Naevis, the Idol Queen"><div class="nq">${i('cape')}${i('hair')}${i('body')}${i('skirt')}<div class="nqh">${i('h0')}${i('h1')}${i('h2')}${i('h3')}</div>${i('al')}${i('ar')}${i('aw')}</div></div>`}
 function taBg(){const c=TART.c;if(!c.bl){c.bl=taUrl(taStage(0));c.bp=taUrl(taStage(1))}return`<picture class="ttbg"><source media="(max-aspect-ratio:1/1)" srcset="${c.bp}"><img src="${c.bl}" alt="" draggable="false"></picture>`}
 function taFx(){if(TART.c.fx)return TART.c.fx;const r=taRnd(11);let s='';for(let i=0;i<14;i++)s+=`<i class="ttpt" style="left:${taR(r()*100)}%;--s:${taR(9+r()*10)}px;--x:${taR(-60+r()*160)}px;animation-duration:${taR(13+r()*10)}s;animation-delay:-${taR(r()*20)}s"></i>`;for(let i=0;i<16;i++)s+=`<i class="ttsp" style="left:${taR(4+r()*92)}%;top:${taR(8+r()*70)}%;--s:${taR(8+r()*14)}px;animation-duration:${taR(3+r()*4)}s;animation-delay:-${taR(r()*6)}s"></i>`;return TART.c.fx=s}
-const taRays=()=>'<div class="ttfx ttrays" aria-hidden="true"><i class="ttray r1"></i><i class="ttray r2"></i><i class="ttray r3"></i></div>';
+// spotlights: one soft-edged picture, so that phones only have to move it
+function taRays(){const c=TART.c;if(!c.ray)c.ray=taUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 800" width="200" height="800" preserveAspectRatio="none"><defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d6" stop-opacity=".5"/><stop offset=".6" stop-color="#ffcde8" stop-opacity=".16"/><stop offset=".95" stop-color="#ffcde8" stop-opacity="0"/></linearGradient><filter id="b" x="-30%" width="160%"><feGaussianBlur stdDeviation="12 0"/></filter></defs><path d="M88 0H112L165 800H35Z" fill="url(#r)" filter="url(#b)"/></svg>');return'<div class="ttfx ttrays" aria-hidden="true">'+[1,2,3].map(i=>`<img class="ttray r${i}" src="${c.ray}" alt="">`).join('')+'</div>'}
+// While the menu is shown the page is exactly as high as the menu and the old scenery behind it is off. (On phones the page
+// used to be as high as the screen without the browser bars: it could be scrolled and the old scenery showed below the menu.)
+{const f=render;render=function(){const r=f.apply(this,arguments);try{const on=!!document.querySelector('.title.tt3'),c=document.body.classList;if(on&&!c.contains('ttmenu'))window.scrollTo(0,0);c.toggle('ttmenu',on)}catch(e){}return r}}
 
 </script>
 <script>
@@ -33227,7 +33232,7 @@ titleScreen=function(ok){ui._sec=null;const pg=ui.tpg||'menu';if(pg=='new'||pg==
  return`<div class="title tt2 tt3${first?' ttin':''}">${taBg()}${taRays()}<div class="ttfx" aria-hidden="true">${taFx()}</div>${lang}${S?`<button class="ttx" onclick="ui.t=false;ui.tpg=null;render()" aria-label="${TT_T('Back to game','กลับเข้าเกม')}">×</button>`:''}
  <h1 class="tlogo">${gameLogo()}</h1><div class="tcast">${taNaevis()}</div>
  <div class="ttplate" data-notr><span class="ttpn">Naevis</span><b>THE IDOL QUEEN</b><p>${TT_T('Welcome, Producer. The stage is waiting for you.','ยินดีต้อนรับ โปรดิวเซอร์ เวทีรอคุณอยู่')}</p></div>
- <div class="tpanel tt2p">${rec}<button class="ttbtn cont" ${info?'':'disabled'} onclick="ttContinue()"><b>${TT_T('CONTINUE','เล่นต่อ')}</b><small>${info?`${esc(info.co)} · ${TT_T('Day','วันที่')} ${info.day+1}${info.date?' · '+esc(info.date):''} · ♥ ${info.fans.toLocaleString()}`:TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้')}</small></button>
+ <div class="tpanel tt2p">${rec}<button class="ttbtn cont" ${info?'':'disabled'} onclick="ttContinue()"><b>${TT_T('CONTINUE','เล่นต่อ')}</b><small>${info?`${esc(info.co)} · ${TT_T('Day','วันที่')} ${info.day+1}${info.date?' · '+esc(info.date):''} · <span class="nw">♥ ${info.fans.toLocaleString()}</span>`:TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้')}</small></button>
  <button class="ttbtn ng" onclick="ttNew()"><b>${TT_T('NEW GAME','เริ่มเกมใหม่')}</b><small>${TT_T('Establish your own idol company','ก่อตั้งบริษัทไอดอลของคุณเอง')}</small></button></div><div class="tfoot">© ${GAME_T} · ${GAME_S} · Ver. ${TT_VER}</div></div>${modal()}`};
 function ttContinue(){if(document.readyState=='loading')return;const info=ttSaveInfo();if(!info)return;if(S&&ui.t){ui.t=false;ui.tpg=null;return render()}ui.tpg=null;cont()}
 function ttNew(){ui.ng={pn:'',cn:'',gn:''};ui.ngErr=null;ui.tpg='new';render();try{window.scrollTo(0,0)}catch(e){}}
