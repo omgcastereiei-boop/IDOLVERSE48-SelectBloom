@@ -3019,3 +3019,12 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 .plpbar{background:#fffaf4;z-index:4;bottom:-19px;padding:8px 0 18px;margin-bottom:-18px}.plpw+.row{display:none}
 .sfi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line,#eadff2);border-radius:14px;background:#fff;padding:10px 12px;margin:8px 0}.sfi small{display:block}.sfi>div:first-child{flex:1 1 190px;min-width:0}.sfo summary{cursor:pointer;padding:8px 0;font-weight:700}
 .ttfind{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;text-shadow:inherit}
+/* costumes of a single: same as another song, Under Girls (js/ui/single-wear.js) */
+.swg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;max-height:300px;overflow:auto}
+.swg button{display:flex;flex-direction:column;align-items:center;width:58px;padding:2px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#fdf3f8,#eef4fd);font:inherit;color:inherit;cursor:pointer}
+.swg button.own{border-color:#e0569b;box-shadow:0 0 0 1px #e0569b inset}
+.swg small{font-size:10px;white-space:nowrap;overflow:hidden;max-width:52px}
+.swl{display:grid;gap:6px;margin:8px 0}
+.swl button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.swl button span{display:flex;flex-direction:column}.swl small{opacity:.75}
+body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[onclick^="czPickOpen"],[onclick^="plCzCopy"],select[onchange*="CZ_PRESETS"],select[onchange*="plCzLib"],.czpsb,.hkb,.czzx[data-t="text"],.czzx[data-t="logo"],.sw0){display:none!important}

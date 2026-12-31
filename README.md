@@ -1734,6 +1734,13 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Eight more looks in the preset group "H2" (35 in all): navy uniform with pink piping, bell leg covers and a heart bag (beret / bow clips); four different ivory lace dresses; fur jacket, crop top and layered denim mini (black / red).
 - Every part is a normal costume piece (recolourable, usable alone). New headpieces are on the page "H2 headpieces".
 
+## Costumes of a single: same as another song, coupling songs, Under Girls (`js/ui/single-wear.js`, `js/ui/scz-one.js`)
+
+- "Same costumes as a song" (`song.cdz.same`): every member who was in that song wears her own costume again, no production cost (`swCostN`). Only headgear can be changed and pieces taken off (`swOnly`); a song of the same release is followed when its costumes change.
+- Coupling songs need no costumes. Until one has its own, `czFor` answers with what the member wears in that release (Title Track or Under Girls costume); at release this is written into the song (`mem[id].fb`).
+- Under Girls wear the Senbatsu's Title Track costumes by default (random, never a Center's); a design per member or one for everybody is possible.
+- `csPlan`: "wear this set" gives members of that song their own costume back before anything is dealt out by position.
+
 ## Costume pack "Pinstripe Academy" and song costumes (`js/art/cz-pinac.js`)
 
 Pack supplied by the producer: 115 presets in the groups Idol Styles Costume (42), B3 (61) and K5 (12), with all their separate, recolourable pieces (prefixes `pa cs gb rb sn sm tn pj js tm jd ys bs bc pr sa gk er wn`). Loaded after every other costume script; presets are appended, so older preset numbers stay the same.

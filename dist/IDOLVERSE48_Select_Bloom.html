@@ -3109,6 +3109,15 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 .plpbar{background:#fffaf4;z-index:4;bottom:-19px;padding:8px 0 18px;margin-bottom:-18px}.plpw+.row{display:none}
 .sfi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line,#eadff2);border-radius:14px;background:#fff;padding:10px 12px;margin:8px 0}.sfi small{display:block}.sfi>div:first-child{flex:1 1 190px;min-width:0}.sfo summary{cursor:pointer;padding:8px 0;font-weight:700}
 .ttfind{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;text-shadow:inherit}
+/* costumes of a single: same as another song, Under Girls (js/ui/single-wear.js) */
+.swg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;max-height:300px;overflow:auto}
+.swg button{display:flex;flex-direction:column;align-items:center;width:58px;padding:2px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#fdf3f8,#eef4fd);font:inherit;color:inherit;cursor:pointer}
+.swg button.own{border-color:#e0569b;box-shadow:0 0 0 1px #e0569b inset}
+.swg small{font-size:10px;white-space:nowrap;overflow:hidden;max-width:52px}
+.swl{display:grid;gap:6px;margin:8px 0}
+.swl button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.swl button span{display:flex;flex-direction:column}.swl small{opacity:.75}
+body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[onclick^="czPickOpen"],[onclick^="plCzCopy"],select[onchange*="CZ_PRESETS"],select[onchange*="plCzLib"],.czpsb,.hkb,.czzx[data-t="text"],.czzx[data-t="logo"],.sw0){display:none!important}
 
 </style>
 <style>
@@ -11375,7 +11384,7 @@ function plCzDone(o,mem){const M=(o.cdz||{}).mem||{};return(mem||czMembers(o)).m
 const _rpReqs=reqs;reqs=function(p){if(!p)return _rpReqs.apply(this,arguments);plSyncPlan(p);const reused=new Set(plTracks(p).filter(i=>plReused(p,S.songs[i])).map(i=>`"${S.songs[i].title}" (coupling song)`));
  let r=_rpReqs.apply(this,arguments).filter(x=>!/choose a video option|assign a costume design in Costume Designer|confirm the costume design/.test(x)&&![...reused].some(t=>x.startsWith(t)));
  if(plAlb(p)){r=r.map(x=>x=='Enter a single title.'?'Enter an album title.':x);if(S.songs[p.mainId]?.rel)r.push('The Album Main Song must be a new song.')}
- plNewSongs(p).forEach(i=>{const o=S.songs[i],D=plCzDone(o),miss=D.filter(x=>!x[1]).length;if(D.length&&miss)r.push(`"${o.title}" (${i==p.mainId?'main song':'coupling song'}): design costumes for ${miss} member(s).`)});return r};
+ /* coupling songs may stay without costumes (js/ui/single-wear.js) */[p.mainId].forEach(i=>{const o=S.songs[i];if(!o||!plNewSongs(p).includes(i))return;const D=plCzDone(o),miss=D.filter(x=>!x[1]).length;if(D.length&&miss)r.push(`"${o.title}" (${i==p.mainId?'main song':'coupling song'}): design costumes for ${miss} member(s).`)});return r};
 const _rpReady=readiness;readiness=function(p){const reused=plTracks(p).filter(i=>plReused(p,S.songs[i])).map(i=>S.songs[i].title);return _rpReady.apply(this,arguments).filter(x=>!reused.some(t=>x.includes(`"${t}"`)))};
 const _rpStart=startSingle;startSingle=function(){const p=S.pj;if(p&&p.status=='draft')plTracks(p).forEach(i=>{const o=S.songs[i];if(o&&o.cid==null)o.cid=CZ_COS;if(o&&!o.video)o.video='none'});return _rpStart.apply(this,arguments)};
 const _rpSched=scheduleSingle;scheduleSingle=function(p){const r=_rpSched.apply(this,arguments);if(plAlb(p)){S.cal=(S.cal||[]).filter(e=>!(e.pid==p.id&&e.type=='concert'&&!e.done));(S.cal||[]).forEach(e=>{if(e.pid==p.id&&e.type=='release')e.title='Album Release Day — '+String(p.title||'').trim()})}return r};
@@ -11492,7 +11501,7 @@ V.music=function(){if(ui.cvCtx){ui.cvCtx=null;ui.cd=null}if(!S.pj)newPj();plMigr
  const lk=p.status!='draft',dis=lk?'disabled':'',C=cost(p),rq=lk?[]:reqs(p),alb=plAlb(p),st=ui.mstep==null?1:ui.mstep,all=[p.mainId,...p.coup].filter(id=>S.songs[id]),tr=plTracks(p),posOf=id=>tr.indexOf(id)+1,newS=all.filter(i=>!plReused(p,S.songs[i]));
  const opt=(a,v)=>a.map(x=>`<option value="${esc(x)}" ${x==v?'selected':''}>${esc(x)}</option>`).join(''),tag=(id)=>`<span class="tag ${id==p.mainId?'tmain':'tcoup'}">${PL_ROLE(p,id)}</span>`;
  const sum=o=>{const L=o.slots.filter(x=>x).map(get).filter(Boolean);return`<div class="row lnp">${L.map(m=>`<span class="lpi">${ptc(m,34)}${(o.centers||[]).includes(m.id)?'<b class="ctrs">★</b>':''}</span>`).join('')||'<span class="st">No members yet</span>'}</div><div class="st"><b>${esc(o.sname||'Senbatsu')}</b> · ${L.length}/${o.fm.size} members · rows ${rowsOf(o.fm.sl).join('-')} (front first) · Center: ${(o.centers||[]).map(i=>get(i)?.name).filter(Boolean).map(esc).join(', ')||'none'} · ${o.fm.saved&&!fmCheck(o).length?'✔ saved':'⚠ not saved'}</div>`};
- const okSen=o=>plReused(p,o)||(o.fm.saved&&!fmCheck(o).length),okCz=o=>plReused(p,o)||(()=>{const D=plCzDone(o);return D.length>0&&D.every(x=>x[1])})();
+ const okSen=o=>plReused(p,o)||(o.fm.saved&&!fmCheck(o).length),okCz=o=>plReused(p,o)||(()=>{const D=plCzDone(o);return D.length>0&&(o.id!=p.mainId||D.every(x=>x[1]))})();
  const done=[!!String(p.title||'').trim(),all.every(i=>String(S.songs[i].title||"").trim()&&GENRES.includes(S.songs[i].genre)&&CONCEPTS.includes(S.songs[i].concept)&&okSen(S.songs[i])),all.every(i=>okCz(S.songs[i])),plMvDone(p,all),plSaleDone(p),p.types.every(t=>S.cov[t.name]&&S.cov[t.name].status=='confirmed')&&plLimCovDone(p),lk];
  const bar=`<div class="msteps" role="tablist">${MSTEPS2.map(([n,j],i)=>`<button role="tab" aria-selected="${st==i+1}" class="${st==i+1?'on':''} ${done[i]?'dn':''}" onclick="mStep(${i+1})"><b>${done[i]?'✔':i+1}</b><span>${n}<small>${j}</small></span></button>`).join('')}<button class="all ${st==0?'on':''}" onclick="mStep(0)"><b>☰</b><span>All steps<small>一覧</small></span></button></div>`;
  const navb=st?`<div class="mnav">${st>1?`<button class="b" onclick="mStep(${st-1})">◀ ${MSTEPS2[st-2][0]}</button>`:'<span></span>'}${st<MSTEPS2.length?`<button class="b p" onclick="mStep(${st+1})">${MSTEPS2[st][0]} ▶</button>`:''}</div>`:'';
@@ -11510,7 +11519,7 @@ V.music=function(){if(ui.cvCtx){ui.cvCtx=null;ui.cd=null}if(!S.pj)newPj();plMigr
  <h3 class="sth">Tracklist &amp; ${alb?`track types (up to ${CFG.maxTypes}, ${CFG.maxPerType} songs each)`:`editions (up to ${CFG.maxTypes}, ${CFG.maxPerType} tracks each)`}</h3><div class="g2">${typT}</div><button class="b" ${dis} onclick="addType()">+ Add ${alb?'track type':'edition'}</button></div>`;
  // 3 · senbatsu
  // 3 · costumes
- const S4=`<div data-step="3"><h3 class="sth">3 · Costume design</h3><p class="st">Every song has its own costumes, designed member by member. Costumes are creative only: they do not change sales or stats. Manufacturing takes ${CFG.costumeDays} days after production starts.</p><div class="g2">${all.map(id=>{const o=S.songs[id];if(plReused(p,o))return`<div class="c songc"><div class="sh2">${tag(id)}<b>${esc(o.title)}</b></div><p class="st">Released song: it keeps its original costumes.</p></div>`;const D=plCzDone(o),dn=D.filter(x=>x[1]).length;return`<div class="c songc ${id==p.mainId?'main':''}"><div class="sh2">${tag(id)}<b>${esc(o.title)}</b><span class="st">${dn}/${D.length} designed</span></div><div class="plczmini">${D.map(([m,ok])=>{const cd=czFor(o,m.id),a=ap(m);return`<button class="plczt ${ok?'ok':''}" onclick="plCzOpen('${id}',${m.id})" title="${esc(m.name)}"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(cd&&ok?{cd}:{})})}</svg><small>${ok?'✔':'✗'} ${esc(m.name.split(' ')[0])}</small></button>`}).join('')||'<span class="st">Select the Senbatsu first.</span>'}</div><div class="row"><button class="b s p" ${D.length?'':'disabled'} onclick="plCzOpen('${id}')">👗 ${lk?'View costumes':'Design costumes'}</button><span class="st">${o.cosProd?(o.cosProd.done?'✔ Manufactured':`Manufacturing: ready ${jd(o.cosProd.ready)}`):''}</span></div></div>`}).join('')}</div>${plSczCard(p,lk)}</div>`;
+ const S4=`<div data-step="3"><h3 class="sth">3 · Costume design</h3><p class="st">Design the Title Track costumes member by member. Coupling songs do not need their own. Costumes are creative only: they do not change sales or stats. Manufacturing takes ${CFG.costumeDays} days after production starts.</p><div class="g2">${all.map(id=>{const o=S.songs[id];if(plReused(p,o))return`<div class="c songc"><div class="sh2">${tag(id)}<b>${esc(o.title)}</b></div><p class="st">Released song: it keeps its original costumes.</p></div>`;const D=plCzDone(o),dn=D.filter(x=>x[1]).length;return`<div class="c songc ${id==p.mainId?'main':''}"><div class="sh2">${tag(id)}<b>${esc(o.title)}</b>${swTag(p,o,D,dn)}</div><div class="plczmini">${D.map(([m,ok])=>{const cd=czFor(o,m.id),a=ap(m);return`<button class="plczt ${ok?'ok':''}" onclick="plCzOpen('${id}',${m.id})" title="${esc(m.name)}"><svg viewBox="10 -2 80 200">${fig(m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(cd?{cd}:{})})}</svg><small>${ok?'✔ ':id==p.mainId?'✗ ':''}${esc(m.name.split(' ')[0])}</small></button>`}).join('')||'<span class="st">Select the Senbatsu first.</span>'}</div><div class="row"><button class="b s p" ${D.length?'':'disabled'} onclick="plCzOpen('${id}')">👗 ${lk?'View costumes':swSame(o)?swT('Headgear / take pieces off','แก้เครื่องหัว / ถอดชิ้น'):'Design costumes'}</button>${lk?'':swBtns(p,o,D,dn)}<span class="st">${o.cosProd?(o.cosProd.done?'✔ Manufactured':`Manufacturing: ready ${jd(o.cosProd.ready)}`):''}</span></div></div>`}).join('')}</div>${plSczCard(p,lk)}</div>`;
  // 4 · CD covers (available from the start)
  const S5=`<div data-step="6"><h3 class="sth">6 · CD cover design</h3><p class="st">Each ${alb?'track type':'edition'} has its own cover. Design it any time before Release Day; confirmed covers can be edited again later. Members on the cover wear their Title Track costumes.</p><div class="covg">${p.types.map(t=>{const cc=S.cov[t.name];return`<div class="c covc"><b>${esc(t.name)}</b><div class="covw">${cc?coverSvg(cc,{size:170}):'<div class="cover empty-cover">No cover yet</div>'}</div><div class="st">${cc?(cc.status=='confirmed'?'✔ Cover confirmed':'✎ Draft — confirm it in the studio'):'Not designed yet'}</div><div class="row" style="justify-content:center"><button class="b s p" onclick="openCov('${esc(t.name)}')">🎨 Design cover</button></div></div>`}).join('')}${plLimCovHtml(p)}</div></div>`;
  // 5 · budget & start
@@ -25369,41 +25378,47 @@ function geCerLaterHtml(e){if(!geCerEditable(e)||e.st=='setup')return'';const vE
 </script>
 <script>
 // =====================================================================================
-//  IDOLVERSE48: Select Bloom! — Under Girls costume: one design per release, required
+//  IDOLVERSE48: Select Bloom! — Under Girls costumes
 // -------------------------------------------------------------------------------------
-//  · Every single / album has ONE Under Girls costume (the Single Costume). It is designed once and every
-//    member outside the Title Track Senbatsu wears it: it is copied to each of them (p.scz.cdz.mem), so the
-//    profile outfit at release, promotion events, the election "latest costume" and the concert
-//    "Single costumes" option keep working unchanged.
-//  · It is required: a release whose Title Track does not include every eligible member cannot start
-//    production until the Under Girls costume is saved.
-//  · Just before release the copy is refreshed for every member outside the Title Track, so at release they
-//    all get it as their profile outfit automatically.
+//  · Members outside the Title Track Senbatsu wear, by default, the costumes of the Title Track: a random one of
+//    the costumes designed for the Senbatsu (never a Center's), used in turn when there are more members than
+//    costumes. The draw is stable (p.scz.cdz.seed) and follows later changes of the Title Track costumes.
+//  · Every member can also have her own design, or one design can be saved for all of them (cdz.one).
+//  · mem[id].au = hash of the costume the game gave her; when her costume differs from it, she was dressed by the
+//    player and is left alone. Older drafts with one design for everybody keep it.
+//  · The result is copied to each member (p.scz.cdz.mem) and refreshed just before release, so the profile outfit,
+//    promotion events, the election "latest costume" and the concert "Single costumes" option work unchanged.
 // =====================================================================================
 const sczT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const sczOne=p=>(p&&p.scz&&p.scz.cdz&&p.scz.cdz.one)||null;
-function sczFill(p){const one=sczOne(p);if(!one)return 0;const z=plSczHost(p).cdz;z.mode='one';z.mem=z.mem||{};let n=0;
- plSczMembers(p).forEach(m=>{z.mem[m.id]={own:{name:`${ugN()} — ${m.name}`,p:czClone(one.p),updated:one.updated},ok:true};n++});return n}
-// required before production starts
-{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&p.status=='draft'&&plSczMembers(p).length&&!sczOne(p))r.push(sczT(`Design the ${ugN()} costume (one costume for every member outside the Title Track Senbatsu).`,`ออกแบบชุด ${ugN()} (ชุดเดียวสำหรับเมมทุกคนที่ไม่ติดเซ็มบัตสึเพลงหลัก)`))}catch(e){console.error(e)}return r}}
-// the designer: one design, saved for everyone
-{const f=plCzLoad;plCzLoad=function(){f.apply(this,arguments);try{const s=ui.scz;if(s&&s.song=='__single'){const one=sczOne(S.pj);if(one){ui.czE.p=czClone(one.p);ui.czE.did='mz~__single~one'}else ui.czE.did=null}}catch(e){console.error(e)}}}
-{const f=plCzSave;plCzSave=function(){const s=ui.scz;if(!s||s.song!='__single'||!S.pj)return f.apply(this,arguments);const p=S.pj,H=plSczHost(p);
- H.cdz.one={p:czClone(ui.czE.p),updated:S.day,name:`${ugN()} — ${p.title||''}`};const n=sczFill(p);ui.czE.dirty=0;ui.czE.did='mz~__single~one';
- toast(sczT(`${ugN()} costume saved — ${n} member(s) outside the Title Track wear it.`,`บันทึกชุด ${ugN()} แล้ว — เมม ${n} คนที่ไม่ติดเซ็มเพลงหลักจะใส่ชุดนี้`));render()}}
-{const f=plCzMem;if(typeof f=='function')plCzMem=function(mid){if(ui.scz&&ui.scz.song=='__single'){ui.scz.mid=mid;if(ui.czE)ui.czE.mid=mid;render();return}return f.apply(this,arguments)}}
+const sczAuto=(z,v)=>!(v&&v.own&&v.own.p&&v.ok)||(v.au?v.au==csH(v.own.p):!!(z.one&&csH(v.own.p)==csH(z.one.p)));
+// costumes of the Title Track Senbatsu that are not a Center's, in position order
+function sczSrc(p){const o=p&&S.songs[p.mainId];if(!o)return[];const ids=plCzDone(o).filter(d=>d[1]).map(d=>d[0].id),cen=csCen(o),C=ids.filter(id=>cen.has(id)).map(id=>csP(o,id)).filter(Boolean),H=new Set(C.map(csH)),
+ N=ids.filter(id=>!cen.has(id)).map(id=>csP(o,id)).filter(Boolean),O=N.filter(q=>!H.has(csH(q)));return O.length?O:N.length?N:C}
+function sczFill(p){if(!p||p.srx)return 0;const M=plSczMembers(p);if(!M.length)return 0;const z=plSczHost(p).cdz,one=sczOne(p),L=one?[one.p]:sczSrc(p);if(!L.length)return 0;z.mode='individual';z.mem=z.mem||{};if(z.seed==null)z.seed=Math.random().toString(36).slice(2,8);let n=0;
+ M.map(m=>[String(thHash(z.seed+'.'+m.id)),m]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1].id-b[1].id).forEach(([,m],i)=>{const v=z.mem[m.id];if(!sczAuto(z,v))return;const q=L[i%L.length],h=csH(q);n++;if(v&&v.own&&v.ok&&v.own.p&&csH(v.own.p)==h){v.au=h;return}
+  z.mem[m.id]={own:{name:`${ugN()} — ${m.name}`,p:czClone(q),updated:S.day},ok:true,au:h}});return n}
+const sczNo=()=>{const p=S.pj;if(!p)return true;if(p.status!='draft'){toast(sczT('The release is in production: costumes are locked.','เริ่มผลิตแล้ว แก้ชุดไม่ได้'),'err');return true}return false};
+// everybody back to the Title Track costumes (again = a new draw)
+function sczMain(again){if(sczNo())return;const p=S.pj,z=plSczHost(p).cdz,own=Object.values(z.mem||{}).some(v=>v&&!sczAuto(z,v)),go=()=>{delete z.one;z.mem={};z.main=null;z.seed=Math.random().toString(36).slice(2,8);const n=sczFill(p);CS_SYT=0;
+  toast(n?sczT(`${n} member(s) wear the Title Track costumes (no Center costume).`,`เมม ${n} คนใส่ชุดเดียวกับเพลงหลักแล้ว (ไม่มีใครใส่ชุดเซ็นเตอร์)`):sczT('Design the Title Track costumes first.','ออกแบบชุดเพลงหลักก่อน'),n?'ok':'err');render()};
+ own&&!again?ask(sczT('Replace the costumes designed for these members with the Title Track costumes?','ชุดที่ออกแบบแยกไว้จะถูกแทนที่ด้วยชุดเพลงหลัก ตกลงไหม?'),go,sczT('Replace','แทนที่')):go()}
+// a new draw for the members who wear a Title Track costume; own designs stay
+function sczDraw(){if(sczNo())return;const z=plSczHost(S.pj).cdz;z.seed=Math.random().toString(36).slice(2,8);sczFill(S.pj);CS_SYT=0;render()}
+// the design on screen for all of them
+function sczAll(){if(sczNo()||!ui.czE)return;const p=S.pj,z=plSczHost(p).cdz;z.one={p:czClone(ui.czE.p),updated:S.day,name:`${ugN()} — ${p.title||''}`};z.mem={};const n=sczFill(p);ui.czE.dirty=0;ui.czE.did=`mz~__single~${ui.scz&&ui.scz.mid}`;CS_SYT=0;
+ toast(sczT(`Saved: ${n} member(s) wear this costume.`,`บันทึกแล้ว เมมทั้ง ${n} คนใส่ชุดนี้`));render()}
+// only a release whose Title Track costumes are not known yet (election single) still needs a design here
+{const f=reqs;reqs=function(p){const r=f.apply(this,arguments);try{if(p&&p.status=='draft'&&!p.srx){const M=plSczMembers(p);if(M.length){sczFill(p);const z=plSczHost(p).cdz;if(M.some(m=>{const v=(z.mem||{})[m.id];return!(v&&v.own&&v.ok)})&&!czMembers(S.songs[p.mainId]).length)r.push(sczT(`Design the ${ugN()} costume (one costume can be saved for everyone).`,`ออกแบบชุด ${ugN()} (บันทึกชุดเดียวให้ทุกคนได้)`))}}}catch(e){console.error(e)}return r}}
 // the planning card
-plSczCard=function(p,lk){const H=plCzHost('__single');if(!H)return'';const M=H.mem,one=sczOne(p),m0=M[0];
- const pic=m0?(()=>{const a=ap(m0);return`<svg viewBox="10 -2 80 200" class="sczpic">${fig(m0,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,...(one?{cd:one.p}:{})})}</svg>`})():'';
- return`<div class="c songc plscz"><div class="sh2"><span class="tag plsct">${plAlb(p)?'ALBUM COSTUME':'SINGLE COSTUME'}</span><b data-notr>${esc(ugN())}</b><span class="tag ${one?'':'warn'}">${one?sczT('✔ Designed','✔ ออกแบบแล้ว'):sczT('Required','จำเป็นต้องทำ')}</span></div>
- <div class="row">${ugIn(null)}</div><p class="st">${sczT(`One costume for the ${M.length} member(s) outside the Title Track Senbatsu. They all wear it in their profile from release day and at events promoting this ${plAlb(p)?'album':'single'}. It never replaces a song's costume.`,`ชุดเดียวสำหรับเมม ${M.length} คนที่ไม่ติดเซ็มบัตสึเพลงหลัก ทุกคนจะใส่ชุดนี้ในโปรไฟล์ตั้งแต่วันวางขาย และใส่ในงานโปรโมต${plAlb(p)?'อัลบั้ม':'ซิงเกิ้ล'}นี้ ไม่แทนที่ชุดของเพลงใด ๆ`)}</p>
- ${M.length?`<div class="row sczrow">${pic}<div><div class="plczmini">${M.slice(0,12).map(x=>`<span title="${esc(x.name)}">${ptc(x,26)}</span>`).join('')}${M.length>12?`<span class="st">+${M.length-12}</span>`:''}</div>
- <div class="row"><button class="b s p" onclick="plCzOpen('__single')">👗 ${one?esc(sczT(`Edit the ${ugN()} costume`,`แก้ไขชุด ${ugN()}`)):esc(sczT(`Design the ${ugN()} costume`,`ออกแบบชุด ${ugN()}`))}</button></div></div></div>`:`<span class="st">${sczT('Everyone eligible is in the Title Track Senbatsu.','เมมทุกคนติดเซ็มเพลงหลักแล้ว')}</span>`}</div>`};
-// designer page header for the Under Girls costume
-{const f=V.songcz;V.songcz=function(){let h=f.apply(this,arguments);try{const s=ui.scz;if(s&&s.song=='__single'&&S.pj){const H=plCzHost('__single'),n=H.mem.length,one=sczOne(S.pj);
-  h=h.replace(/<b>\d+ \/ \d+ members designed<\/b>/,`<b>${sczT(`One costume · ${n} member(s)`,`ชุดเดียว · เมม ${n} คน`)}</b>`).replace(/<small>(✔ Done|✗ To design)<\/small>/g,`<small>${one?'✔':'—'}</small>`)
-   .replace('💾 Save Single Costume',`💾 ${sczT('Save for all '+n+' members','บันทึกให้เมมทั้ง '+n+' คน')}`).replace(/<button class="b s"[^>]*onclick="plCzCopyAll\(\)"[^>]*>[\s\S]*?<\/button>/,'');
-  h=h.replace('<div class="c plczh">',`<div class="c gebanner"><span class="st">${sczT('Tap a member in the strip to preview the costume on her. The design is the same for everyone.','แตะเมมด้านบนเพื่อดูชุดบนตัวเธอ ทุกคนใส่ชุดเดียวกัน')}</span></div><div class="c plczh">`)}}catch(e){console.error(e)}return h}}
+plSczCard=function(p,lk){if(!lk)try{sczFill(p)}catch(e){console.error(e)}const H=plCzHost('__single');if(!H)return'';const M=H.mem,z=H.o.cdz,mem=z.mem||{},one=sczOne(p),D=M.filter(m=>mem[m.id]&&mem[m.id].own&&mem[m.id].ok),own=D.filter(m=>!sczAuto(z,mem[m.id])).length,au=D.length-own,has=sczSrc(p).length;
+ return`<div class="c songc plscz" data-notr><div class="sh2"><span class="tag plsct">${plAlb(p)?sczT('ALBUM COSTUME','ชุดอัลบั้ม'):sczT('SINGLE COSTUME','ชุดซิงเกิล')}</span><b>${esc(ugN())}</b><span class="tag">${!D.length?sczT('No costume yet','ยังไม่มีชุด'):[au?(one?sczT(`One costume: ${au}`,`ชุดเดียวกัน ${au} คน`):sczT(`Title Track costumes: ${au}`,`ชุดเพลงหลัก ${au} คน`)):'',own?sczT(`Own costume: ${own}`,`ชุดแยก ${own} คน`):''].filter(Boolean).join(' · ')}</span></div>
+ <div class="row">${ugIn(null)}</div><p class="st">${sczT(`${M.length} member(s) outside the Title Track Senbatsu. They wear these costumes in their profile from release day and at events promoting this release. By default the game deals out the Senbatsu's costumes at random, never the Center's. Tap a member to give her another one.`,`เมม ${M.length} คนที่ไม่ติดเซ็มเพลงหลัก ใส่ชุดนี้ในโปรไฟล์ตั้งแต่วันวางขายและในงานโปรโมต เกมสุ่มจากชุดของเซ็มเพลงหลักให้อัตโนมัติ (ไม่มีใครใส่ชุดเซ็นเตอร์) แตะเมมเพื่อออกแบบแยกเป็นรายคนได้`)}</p>
+ ${M.length?`${!has&&!one&&D.length<M.length?`<p class="st"><b>${sczT('Design the Title Track costumes first; these members are dressed by themselves.','ออกแบบชุดเพลงหลักก่อน แล้วเกมจะแต่งตัวให้กลุ่มนี้เอง')}</b></p>`:''}<div class="swg">${M.map(m=>{const v=mem[m.id],q=v&&v.ok&&v.own&&v.own.p;return`<button class="${q&&!sczAuto(z,v)?'own':''}" onclick="plCzOpen('__single',${m.id})">${q?csImg(q,44,m):ptc(m,44)}<small>${esc(m.name.split(' ')[0])}</small></button>`}).join('')}</div>
+ ${lk?'':`<div class="row"><button class="b s p" ${has?'':'disabled'} onclick="sczMain()">${sczT('Same costumes as the Title Track','ชุดเดียวกับเพลงหลัก')}</button>${!one&&au>1&&has?`<button class="b s" onclick="sczDraw()">🎲 ${sczT('Draw again','สุ่มใหม่')}</button>`:''}<button class="b s" onclick="plCzOpen('__single')">👗 ${sczT('Design one by one','ออกแบบแยกแต่ละคน')}</button></div>`}`:`<span class="st">${sczT('Everyone eligible is in the Title Track Senbatsu.','เมมทุกคนติดเซ็มเพลงหลักแล้ว')}</span>`}</div>`};
+// designer page
+{const f=V.songcz;V.songcz=function(){let h=f.apply(this,arguments);try{const s=ui.scz;if(s&&s.song=='__single'&&S.pj&&S.pj.status=='draft'){const H=plCzHost('__single'),n=H.mem.length;
+  h=h.replace('💾 Save Single Costume',`💾 ${sczT('Save for this member','บันทึกให้คนนี้')}`).replace('<div class="c plczh">',`<div class="c gebanner" data-notr><span class="st">${sczT('Saving changes only the member on screen. ','กดบันทึกจะเปลี่ยนเฉพาะเมมที่เปิดอยู่ ')}</span><button class="b s p" onclick="sczAll()">${sczT(`Save this costume for all ${n}`,`ให้ทั้ง ${n} คนใส่ชุดนี้`)}</button></div><div class="c plczh">`)}}catch(e){console.error(e)}return h}}
 // release: refresh the copy for everyone outside the Title Track (the profile outfit is set at release)
 {const f=doRelease;doRelease=function(){try{const p=S.pj;if(p&&p.status=='producing')sczFill(p)}catch(e){console.error(e)}return f.apply(this,arguments)}}
 
@@ -32041,7 +32056,7 @@ try{Object.assign(CFG.aud.street,{base:300000,per:3000});Object.assign(CFG.aud.c
 try{EV.handshake.cost=600000;EV.concert.cost=1500000;EV.election.cost=1500000;EV.anniv.cost=2500000;EV.janken.cost=600000}catch(e){}
 try{CFG.rs.venue={1:400000,2:800000,3:1500000}}catch(e){}
 const FIN_COSTUME=45000; // one stage outfit (design, fabric, sewing, fittings)
-{const f=cost;cost=function(p){const r=f.apply(this,arguments);try{let n=0;if(p&&p.status!='draft'&&p._fcn!=null)n=p._fcn;else{[...new Set([p.mainId,...(r&&r.u?[...r.u]:(p.types||[]).flatMap(t=>t.songs))])].forEach(i=>{const o=S.songs[i];if(o&&!plReused(p,o))n+=(o.slots||[]).filter(x=>x!=null).length});if(p&&p.status!='draft')p._fcn=n}if(n){const a=n*FIN_COSTUME;r.L.push([`Costume production ×${n} outfits`,a]);r.t+=a}}catch(e){}return r}}
+{const f=cost;cost=function(p){const r=f.apply(this,arguments);try{let n=0;if(p&&p.status!='draft'&&p._fcn!=null)n=p._fcn;else{[...new Set([p.mainId,...(r&&r.u?[...r.u]:(p.types||[]).flatMap(t=>t.songs))])].forEach(i=>{const o=S.songs[i];if(o&&!plReused(p,o))n+=swCostN(p,o)});if(p&&p.status!='draft')p._fcn=n}if(n){const a=n*FIN_COSTUME;r.L.push([`Costume production ×${n} outfits`,a]);r.t+=a}}catch(e){}return r}}
 // external work: fees at market level (the old formula paid 4–5× the going rate)
 {const f=xePay;xePay=function(r){return Math.max(30000,Math.round(f.apply(this,arguments)*.2/10000)*10000)}}
 // roadshows: a release event venue holds only so many people per day
@@ -38884,7 +38899,7 @@ I18N_TH_TPL.unshift(["Disband {0}? Its {1} member(s) become Regular Members of {
 ["to give each member of a song her own costume{0}. Songs can share costumes: use “Same costumes as…” (e.g. M01–M03 in one costume). Every performance records the exact costume each member wore.","เพื่อให้เมมเบอร์แต่ละคนในเพลงมีชุดของตัวเอง{0} เพลงใช้ชุดร่วมกันได้: ใช้ “ชุดเหมือนกับ…” (เช่น M01–M03 ชุดเดียวกัน) ทุกการแสดงบันทึกชุดที่เมมเบอร์แต่ละคนใส่จริง"],
 ["{0} cannot be confirmed: a member taking part is already committed to another group's activity at the same time. Nothing was changed. Change the date/time or the members, then try again.","ยืนยัน {0} ไม่ได้: มีเมมเบอร์ที่เข้าร่วมติดกิจกรรมของวงอื่นในเวลาเดียวกัน ไม่มีการเปลี่ยนแปลง เปลี่ยนวัน/เวลาหรือเมมเบอร์แล้วลองใหม่"],
 ["An unjustified dismissal: the agency pays compensation ({0} remaining month(s), pay and popularity) from Company Money, and fans criticise the decision — some boycott upcoming singles.","การไล่ออกโดยไม่มีเหตุผลอันควร: ต้นสังกัดจ่ายค่าชดเชย ({0} เดือนที่เหลือ ค่าตัวและความนิยม) จากเงินบริษัท และแฟนวิจารณ์การตัดสินใจ — บางส่วนบอยคอตซิงเกิลถัดไป"],
-["Every song has its own costumes, designed member by member. Costumes are creative only: they do not change sales or stats. Manufacturing takes {0} days after production starts.","แต่ละเพลงมีชุดของตัวเอง ออกแบบทีละคน ชุดเป็นงานสร้างสรรค์เท่านั้น: ไม่เปลี่ยนยอดขายหรือค่าสถานะ การผลิตแผ่นใช้เวลา {0} วันหลังเริ่มผลิต"],
+["Design the Title Track costumes member by member. Coupling songs do not need their own. Costumes are creative only: they do not change sales or stats. Manufacturing takes {0} days after production starts.","ออกแบบชุดเพลงหลักทีละคน ส่วนเพลงรองจะทำชุดหรือไม่ก็ได้ ชุดเป็นงานสร้างสรรค์เท่านั้น: ไม่เปลี่ยนยอดขายหรือค่าสถานะ การผลิตชุดใช้เวลา {0} วันหลังเริ่มผลิต"],
 ["A Revival Stage is a new production of an existing Stage (of this team or another team) for {0}: same Setlist order, Units, Encore and costumes by default, all still editable.","สเตจรีไววัลคือการนำสเตจที่มีอยู่แล้ว (ของทีมนี้หรือทีมอื่น) มาทำโปรดักชันใหม่ให้ {0}: ใช้ลำดับเซ็ตลิสต์ ยูนิต อังกอร์ และชุดเดิมเป็นค่าเริ่มต้น และยังแก้ไขได้ทั้งหมด"],
 ["Hold the final performance of “{0}” on {1} ({2})? {3}After it, {4} has no Stage and the theater pauses: no performances, and online memberships decline every month until a Stage returns.","จัดการแสดงรอบสุดท้ายของ “{0}” วันที่ {1} ({2})? {3}หลังจากนั้น {4} จะไม่มีสเตจและเธียเตอร์หยุดพัก: ไม่มีการแสดง และสมาชิกออนไลน์ลดลงทุกเดือนจนกว่าจะมีสเตจ"],
 ["The only official chart: physical CD sales of singles in a calendar month (Top 20), all editions of a single combined. YouTube views are not included. {0} is published on {1}.","ชาร์ตทางการเพียงหนึ่งเดียว: ยอดขายซีดีซิงเกิลในแต่ละเดือนปฏิทิน (20 อันดับ) รวมทุกเวอร์ชันของซิงเกิลเดียวกัน ไม่นับยอดวิว YouTube {0} จะประกาศผลในวันที่ {1}"],
@@ -44323,8 +44338,8 @@ const fhFold=(a,fix)=>{if(a){if(fhOf(a.bk)>=0&&!(fix&&fix.bk!=null))a.bk=a.bk%ML
 //     until a song is opened.
 //  2. The library is grouped by song: the costumes really worn in each song (Title Track, coupling, Under Girls,
 //     Theater songs, saved sets), Center first, then the others by position.
-//  3. "Wear this song's costumes": the Center wears the Center costume, everybody else the other costumes in
-//     position order, repeating.
+//  3. "Wear this song's costumes": members of that song wear their own costume again; of the others, the Center wears
+//     the Center costume and everybody else the remaining costumes in position order, repeating.
 //  4. csSync: every costume really worn is in the library (also when it was only copied); automatically saved
 //     designs that no song wears any more leave it (the last ones can be brought back from "Not used").
 //     Designs made by the player in the Costume Studio are never removed.
@@ -44372,11 +44387,11 @@ const csIds=o=>{const L=((o.fm&&o.fm.sl)||[]).filter(x=>x&&x.m).slice().sort((a,
 const csCen=o=>{const s=new Set((o.centers||[]).filter(x=>x!=null));if(!s.size)((o.fm&&o.fm.sl)||[]).forEach(x=>{if(x&&x.c&&x.m)s.add(x.m)});if(!s.size&&o.center!=null)s.add(o.center);return s};
 function csP(o,id){const mm=((o.cdz||{}).mem||{})[id];if(mm&&mm.own&&mm.own.p)return mm.own.p;const p=czFor(o,id);if(p&&p.hair&&typeof hzOf=='function'&&hzOf(o,id)){const q={...p};delete q.hair;return q}return p}
 // [{h,p,c: worn by a Center,o: worn by someone else,n: members}] — Center costumes first, then position order
-function csSetOf(ids,cen,pf){const M=new Map();ids.forEach(id=>{const p=pf(id);if(!p||typeof p!='object')return;const h=csH(p),e=M.get(h)||{h,p,c:0,o:0,n:0};if(cen.has(id))e.c++;else e.o++;e.n++;M.set(h,e)});const L=[...M.values()];return[...L.filter(e=>e.c),...L.filter(e=>!e.c)]}
+function csSetOf(ids,cen,pf){const M=new Map();ids.forEach((id,ix)=>{const p=pf(id,ix);if(!p||typeof p!='object')return;const h=csH(p),e=M.get(h)||{h,p,c:0,o:0,n:0,m:[]};e.m.push(id);if(cen.has(id))e.c++;else e.o++;e.n++;M.set(h,e)});const L=[...M.values()];return[...L.filter(e=>e.c),...L.filter(e=>!e.c)]}
 function csSongs(){const G=[],GL=(S.groups&&S.groups.length)?S.groups:[{id:null,name:''}],multi=GL.length>1;
  const pjs=()=>{const L=[S.pj];try{const X=S.srx;if(X){if(X.stash&&X.stash.pj)L.push(X.stash.pj);(X.list||[]).forEach(z=>L.push(z.pj))}}catch(e){}return L.filter(Boolean)};
  const add=(g,o,rank,sub,kind)=>{if(!o||!o.cdz)return;const L=csSetOf(csIds(o),csCen(o),id=>csP(o,id));if(L.length)G.push({key:'s'+(g.id??'')+'_'+o.id,kind:kind||'song',gid:g.id,t:o.title||'Untitled',sub:[sub,multi?g.name:''].filter(Boolean).join(' · '),rank,L})};
- const ug=(g,x,rank,t)=>{const z=x&&x.scz&&x.scz.cdz;if(!z)return;const M=z.one&&z.one.p?[z.one.p]:Object.values(z.mem||{}).filter(v=>v&&v.ok&&v.own&&v.own.p).map(v=>v.own.p);if(!M.length&&z.main){const d=czD(z.main);if(d&&d.p)M.push(d.p)}const L=csSetOf(M.map((p,i)=>i),new Set(),i=>M[i]);if(L.length)G.push({key:'u'+(g.id??'')+'_'+(x.rid||x.id||rank),kind:'ug',gid:g.id,t:t||ugN(g),sub:[ugN(g),multi?g.name:''].filter(Boolean).join(' · '),rank,L})};
+ const ug=(g,x,rank,t)=>{const z=x&&x.scz&&x.scz.cdz;if(!z)return;/* costumes dealt out from the Title Track are listed with the Title Track */const M=[];if(z.one&&z.one.p)M.push([null,z.one.p]);Object.entries(z.mem||{}).forEach(([i,v])=>{if(v&&v.ok&&v.own&&v.own.p&&!(v.au&&v.au==csH(v.own.p)))M.push([+i,v.own.p])});if(!M.length&&z.main){const d=czD(z.main);if(d&&d.p)M.push([null,d.p])}const L=csSetOf(M.map(x=>x[0]),new Set(),(i,k)=>M[k][1]);if(L.length)G.push({key:'u'+(g.id??'')+'_'+(x.rid||x.id||rank),kind:'ug',gid:g.id,t:t||ugN(g),sub:[ugN(g),multi?g.name:''].filter(Boolean).join(' · '),rank,L})};
  GL.forEach((g,gi)=>{const run=()=>{const seen=new Set();pjs().forEach((p,pi)=>{[p.mainId,...(p.coup||[])].forEach((id,i)=>{const o=S.songs[id];if(!o||seen.has(id))return;seen.add(id);add(g,o,gi*1e6+pi*100+i,`${CS_T('In planning','กำลังทำ')}${i?'':' · '+CS_T('Title Track','เพลงหลัก')}`)});ug(g,p,gi*1e6+pi*100+90,(S.songs[p.mainId]||{}).title||p.title)});
    const R=[...(S.singles||[]),...(S.albums||[])].map((x,i)=>({x,d:x.relDay??x.day??0,i})).sort((a,b)=>b.d-a.d||b.i-a.i);
    R.forEach(({x},k)=>{const ids=[x.mainId,...(x.coup||[]),...((x.types||[]).flatMap(t=>t.songs||[])),...((x.trk||[]).map(t=>t&&t.id)),...(x.tracks||[])];let j=0;ids.forEach(id=>{const o=S.songs[id];if(!o||seen.has(id))return;seen.add(id);add(g,o,gi*1e6+1e4+k*100+Math.min(j++,89),`${x.title||''}${id==x.mainId?' · '+CS_T('Title Track','เพลงหลัก'):''}`)});ug(g,x,gi*1e6+1e4+k*100+90,x.title)});
@@ -44402,8 +44417,10 @@ function csGroups(){const Gs=csSync()||csSongs(),B=new Map();czLib().ds.forEach(
  M.forEach(g=>{g.it.sort((a,b)=>a.k-b.k);G.push(g)});const own=czLib().ds.filter(d=>d&&d.p&&!used.has(d.id));if(own.length)G.push({key:'own',kind:'own',gid:null,t:CS_T('My designs','ชุดที่ออกแบบเอง'),sub:CS_T('Not worn in a song','ยังไม่ได้ใช้ในเพลงไหน'),rank:9e8,it:own.slice().reverse().map(d=>({d,p:d.p,h:csH(d.p),c:0,o:0,n:0}))});return G}
 
 // ---- 3. "wear this song's costumes" -----------------------------------------------------------------------------------
-// who gets what: Center → Center costume(s); others → the other costumes in position order, repeating
-function csPlan(it,ids,cen){const C=it.filter(e=>e.c),O=it.filter(e=>e.o||!e.c),c=C.length?C:it.slice(0,1),o=O.length?O:c;let i=0,j=0;return ids.map(id=>cen.has(id)?{id,c:1,p:c[i++%c.length].p}:{id,c:0,p:o[j++%o.length].p})}
+// who gets what: a member of that song wears her own costume again. The others: Center → Center costume(s); everybody
+// else → first the costumes whose wearer is not here, then all of them in position order, repeating
+function csPlan(it,ids,cen){const own=new Map(),here=new Set(ids);it.forEach(e=>(e.m||[]).forEach(id=>{if(id&&!own.has(id))own.set(id,e)}));const gone=e=>e.m&&e.m.some(id=>!here.has(id)),C=it.filter(e=>e.c),O=it.filter(e=>e.o||!e.c),c=C.length?C:it.slice(0,1),o=O.length?O:c,o1=o.filter(gone),o2=[...o1,...o.filter(e=>!o1.includes(e))];let i=0,j=0;
+ return ids.map(id=>{const w=own.get(id),k=cen.has(id)?1:0;return w?{id,c:k,p:w.p,own:1}:k?{id,c:1,p:c[i++%c.length].p}:{id,c:0,p:o2[j++%o2.length].p}})}
 const csTg={
  song(id){const o=S.songs[id];if(!o||lockedSong(id)||(S.pj&&plReused(S.pj,o)))return null;const ids=czMembers(o).map(m=>m.id);if(!ids.length)return null;return{t:o.title||'Untitled',ids,cen:csCen(o),has:i=>{const v=((o.cdz||{}).mem||{})[i];return!!(v&&v.own&&v.ok)},put(i,p){const z=czSongZ(o),mm=z.mem[i]=z.mem[i]||{};mm.own={name:`${o.title} — ${get(i).name}`,p:czClone(p),updated:S.day};mm.ok=true},end(){o.czOk=false;czSync(o);if(view=='songcz'&&ui.scz)plCzLoad()}}},
  th(){const X=thCzCtx();if(!X)return null;const ids=thForm(X.s,X.it,X.M).o.slice();return{t:(S.songs[X.it.song]||{}).title||'Song',ids,cen:new Set([thCen(X.s,X.it),thCen2(X.s,X.it)].filter(x=>x!=null)),has:i=>!!thCzOf(X.it,i),ok:()=>thCzG(X),put:(i,p)=>thSetOwn(X.it,i,p),end:thCzLoad}},
@@ -44414,7 +44431,7 @@ function csWear(sc,key,arg){const g=csGroups().find(x=>x.key==key);if(!g)return;
  if(sc=='lib'&&arg==null){const L=csTargets();if(!L.length)return toast(CS_T('No song is being prepared (or its Senbatsu is not chosen yet). Stage and concert songs: open their dressing page and use “Costume Library”.','ยังไม่มีเพลงที่กำลังทำอยู่ หรือยังไม่ได้เลือกเซ็ม (ถ้าจะใส่ให้เพลงสเตจ/คอนเสิร์ต ให้เปิดหน้าแต่งตัวของเพลงนั้นแล้วกดคลังชุด)'),'err');
   if(L.length>1){ui.mod={t:'html',h:`<h2 class="ht">${CS_T('Which song wears it?','ให้เพลงไหนใส่?')}</h2><div class="cspk">${L.map(o=>`<button class="b" onclick="csWear('lib','${key}',${esc(JSON.stringify(o.id))})">${esc(o.title||'Untitled')}</button>`).join('')}</div>`};return render()}arg=L[0].id}
  const T=csTarget(sc,arg);if(!T||!T.ids.length)return toast(CS_T('This song cannot be dressed now.','เพลงนี้ใส่ชุดตอนนี้ไม่ได้'),'err');const P=csPlan(g.it,T.ids,T.cen),n=P.filter(x=>T.has(x.id)).length;ui.csw={sc,arg,T,P,g};
- ui.mod={t:'html',h:`<h2 class="ht">${CS_T('Wear the costumes of','สวมชุดจากเพลง')} “${esc(g.t)}”</h2><p class="st">${CS_T(`Song: “${esc(T.t)}”. The Center wears the Center costume; the others wear the remaining costumes in position order.`,`ใส่ให้เพลง “${esc(T.t)}” เซ็นเตอร์ใส่ชุดเซ็นเตอร์ คนอื่นเรียงชุดที่เหลือตามตำแหน่งวนไป`)}${n?` <b>${CS_T(`${n} costume(s) already chosen will be replaced.`,`ชุดที่ตั้งไว้แล้ว ${n} คนจะถูกแทนที่`)}</b>`:''}</p>
+ ui.mod={t:'html',h:`<h2 class="ht">${CS_T('Wear the costumes of','สวมชุดจากเพลง')} “${esc(g.t)}”</h2><p class="st">${CS_T(`Song: “${esc(T.t)}”. Members who were in that song wear the same costume again. The others wear the remaining costumes in position order (a new Center: the Center costume).`,`ใส่ให้เพลง “${esc(T.t)}” คนที่เคยอยู่ในเพลงนั้นใส่ชุดเดิมของตัวเอง คนอื่นใส่ชุดที่เหลือเรียงตามตำแหน่ง (เซ็นเตอร์คนใหม่ใส่ชุดเซ็นเตอร์)`)}${n?` <b>${CS_T(`${n} costume(s) already chosen will be replaced.`,`ชุดที่ตั้งไว้แล้ว ${n} คนจะถูกแทนที่`)}</b>`:''}</p>
  <div class="cswg">${P.map((x,i)=>{const m=get(x.id);return m?`<div class="${x.c?'cen':''}">${csImg(x.p,54,m)}<b>${esc(m.name.split(' ')[0])}</b><small>${x.c?CS_T('Center','เซ็นเตอร์'):'#'+(i+1)}</small></div>`:''}).join('')}</div>
  <div class="row csfoot"><button class="b p" onclick="csWearGo()">${CS_T('Wear','สวมชุด')}</button><button class="b" onclick="ui.mod=null;render()">${CS_T('Cancel','ยกเลิก')}</button></div>`};render()}
 function csWearGo(){const W=ui.csw;if(!W)return;if(W.T.ok&&!W.T.ok())return;W.P.forEach(x=>{if(get(x.id))W.T.put(x.id,x.p)});W.T.end();ui.csw=null;ui.mod=null;ui.czpk=null;CS_SYT=0;toast(CS_T(`${W.P.length} member(s) of “${W.T.t}” wear the costumes of “${W.g.t}”.`,`เมม ${W.P.length} คนในเพลง “${W.T.t}” ใส่ชุดจาก “${W.g.t}” แล้ว`));render()}
@@ -56575,6 +56592,81 @@ function advWeek(n,done){const s=S,el=document.getElementById('jmpnow7')||docume
   if(S===s&&i<n&&!stop){if(el)el.textContent=JMP_T(`Day ${i} of ${n}`,`วันที่ ${i} จาก ${n}`);return setTimeout(step,16)}
   try{if(S===s){A.k=ADW_K.get();A.left=i;A.run=0;adv(n)}}catch(e){console.error(e)}finally{ADW=null;done()}}; // the restore point was just written: let the page breathe before the first day
  setTimeout(step,30)}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — costumes of a single: same as another song, coupling songs without costumes
+// -------------------------------------------------------------------------------------
+//  1. "Same costumes as a song" (o.cdz.same = {key, sid, t}): each member who was in that song wears her own costume
+//     again, the others get the remaining ones (csPlan). Nothing is produced, so it costs nothing. In the studio only
+//     the headgear can be changed and pieces taken off; every other change is put back (swOnly).
+//     mem[id].au = hash of the costume dealt out: such members follow a source song of the same release.
+//  2. A coupling song needs no costumes. While it has none, czFor answers with what the member wears in this release
+//     (Title Track costume, or her Under Girls costume). At release this is written into the song (mem[id].fb), so
+//     concerts, MVs and history keep working when later releases change what she wears.
+//  3. swCostN: outfits that are really produced for a song.
+// =====================================================================================
+const swT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const swSame=o=>(o&&o.cdz&&o.cdz.same)||null;
+const swOwn=(o,id)=>{const v=((o.cdz||{}).mem||{})[id];return v&&v.ok&&v.own&&v.own.p?v:null};
+// ---- 2. what a member wears in a coupling song without costumes ---------------------------------------------------------
+let SW_ST=0; // > 0: only the song's own costumes count
+const swStrict=fn=>{SW_ST++;try{return fn()}finally{SW_ST--}};
+['plCzDone','csP','plCzMigrate','csSongs'].forEach(n=>{const f={plCzDone,csP,plCzMigrate,csSongs}[n],g=function(){return swStrict(()=>f.apply(this,arguments))};if(n=='plCzDone')plCzDone=g;else if(n=='csP')csP=g;else if(n=='plCzMigrate')plCzMigrate=g;else csSongs=g});
+const swPj=o=>[S.pj,S.srx&&S.srx.stash&&S.srx.stash.pj].find(p=>p&&p.mainId!=o.id&&(p.coup||[]).includes(o.id)&&!plReused(p,o))||null;
+function swFall(o,mid){const p=swPj(o);if(!p)return null;const mn=S.songs[p.mainId];if(!mn)return null;let q=null;
+ if((mn.slots||[]).includes(mid))q=csP(mn,mid);if(!q){const v=((((p.scz||{}).cdz||{}).mem)||{})[mid];if(v&&v.ok&&v.own&&v.own.p)q=v.own.p}if(!q){const L=sczSrc(p);if(L.length)q=L[(+mid||0)%L.length]}
+ if(!q)return null;q=hzStrip(q);const H=hzOf(o,mid);return H?{...q,hair:H}:q}
+{const f=czFor;czFor=function(o,mid){const p=f.apply(this,arguments);if(p||SW_ST||!o||o.rel||!o.id||o.id=='__single'||!S)return p;try{return swFall(o,mid)}catch(e){console.error(e);return p}}}
+function swKeep(p){if(!p||p.status!='producing')return;[...new Set(p.coup||[])].forEach(i=>{const o=S.songs[i];if(!o||plReused(p,o))return;czMembers(o).forEach(m=>{if(swStrict(()=>czFor(o,m.id)))return;const q=hzStrip(czFor(o,m.id));if(!q)return;const z=czSongZ(o);z.mem[m.id]={...(z.mem[m.id]||{}),own:{name:`${o.title} — ${m.name}`,p:czClone(q),updated:S.day},ok:true,fb:1}})})}
+{const f=doRelease;doRelease=function(){try{const p=S.pj;if(p&&p.status=='producing'){swSync(p);sczFill(p);swKeep(p)}}catch(e){console.error(e)}return f.apply(this,arguments)}}
+// ---- 3. cost ------------------------------------------------------------------------------------------------------------
+function swCostN(p,o){const n=(o.slots||[]).filter(x=>x!=null).length;if(swSame(o))return 0;if(o.id==p.mainId)return n;try{return Math.min(n,plCzDone(o).filter(d=>d[1]&&!((swOwn(o,d[0].id)||{}).fb)).length)}catch(e){return n}}
+// ---- 1. same costumes as a song -------------------------------------------------------------------------------------------
+const swLive=(p,s)=>s&&s.sid!=null&&plTracks(p).includes(s.sid)&&S.songs[s.sid]||null;
+const swIt=o=>csSetOf(csIds(o),csCen(o),id=>csP(o,id));
+const swPlan=(it,o)=>{const k=ui.hk;ui.hk=0;try{return csPlan(it,czMembers(o).map(m=>m.id),csCen(o))}finally{ui.hk=k}};
+function swPut(o,id,q){const m=get(id),z=czSongZ(o);if(!m)return;const h=csH(q);z.mem[id]={own:{name:`${o.title} — ${m.name}`,p:czClone(q),updated:S.day},ok:true,au:h}}
+// members of a song that follows another one: new members are dressed, costumes nobody changed follow a song of this release
+function swSync(p){if(!p)return;plNewSongs(p).forEach(i=>{const o=S.songs[i],s=swSame(o);if(!s)return;const L=swLive(p,s),M=czMembers(o),miss=M.some(m=>!swOwn(o,m.id));let it=null;if(L)it=swIt(L);else if(miss)it=(csSongs().find(g=>g.key==s.key)||{}).L;if(!it||!it.length)return;
+  swPlan(it,o).forEach(x=>{const v=swOwn(o,x.id);if(!v||(L&&v.au&&v.au==csH(v.own.p)&&v.au!=csH(x.p)))swPut(o,x.id,x.p)});czSync(o)})}
+{const f=reqs;reqs=function(p){try{if(p&&p.status=='draft')swSync(p)}catch(e){console.error(e)}return f.apply(this,arguments)}}
+// the design on screen, limited to what is allowed: headgear, and pieces taken off or hidden
+function swOnly(b,p){if(!b||!p)return p;const has=(c,k)=>{const v=p[c];if(!v||typeof v!='object')return null;const P=k?v[k]:v;return tcoOn(P)?P:null},off=[],hid=[];
+ tcoPieces(b).forEach(x=>{if(hkIs(x.path))return;const[c,k]=x.path.split('.'),P=has(c,k);if(!P)off.push(x.path);else{const B=k?b[c][k]:b[c];if(!!P.hid!=!!B.hid)hid.push([c,k,P.hid])}});
+ const q=tcoStrip(b,off);hid.forEach(([c,k,v])=>{const P=k?q[c]&&q[c][k]:q[c];if(P){if(v)P.hid=v;else delete P.hid}});
+ if(q.XL){Object.keys(q.XL).forEach(k=>{const P=q.XL[k];if(P&&!hkIs(P.c+'.'+P.t)&&!(p.XL&&p.XL[k])){delete q.XL[k];if(Array.isArray(q.LY))q.LY=q.LY.filter(x=>x!='XL.'+k)}});if(!Object.keys(q.XL).length)delete q.XL}return hkMix(q,p)}
+const swCur=()=>{const s=ui.scz,o=s&&s.song!='__single'&&S.songs[s.song];return o&&swSame(o)&&!lockedSong(o.id)?o:null};
+function swHold(){const o=swCur(),E=ui.czE;if(!o||!E||!E.p||E.mid!=ui.scz.mid)return 0;const v=swOwn(o,E.mid);if(!v)return 0;const q=swOnly(v.own.p,E.p);if(csHr(q)==csHr(E.p))return 0;E.p=q;return 1}
+const swSay=()=>toast(swT('These costumes are the same as another song: only headgear can be changed and pieces taken off.','ชุดนี้เป็นชุดเดียวกับเพลงอื่น เปลี่ยนได้แค่เครื่องหัวกับถอดชิ้นส่วนออก'),'err');
+{const f=plCzSave;plCzSave=function(){if(swCur()&&swHold())swSay();return f.apply(this,arguments)}}
+// actions that would bring in other clothes for several members
+['plCzCopyAll','plCzCpGo','czPickUse'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){if(view=='songcz'&&swCur())return swSay();return f.apply(this,arguments)}});
+const swHead=new Set(CZT.filter(u=>u[2]=='head').map(u=>u[0]));
+{const f=V.songcz;V.songcz=function(){const o=swCur();let h='';try{if(o&&ui.czE&&ui.czE.scz&&ui.czE.mid==ui.scz.mid){if(swHold())setTimeout(swSay,0);const E=ui.czE,L=cztList(),u=L.find(x=>x.k==cztCur(E,L));if(!u||!swHead.has(u.k)){const w=L.find(x=>swHead.has(x.k));if(w){const[c,k]=w.items.find(([c,k])=>cztOn(E,c,k))||w.items[0],C=cztCat(c);ui.czUC=w.k;E.cat=c;E.sel=C&&C.multi?c+'.'+k:c}}}}catch(e){console.error(e)}
+ h=f.apply(this,arguments);return o?h.replace('<div class="c plczh">',`<div class="c gebanner" data-notr><span class="st">${swT(`Same costumes as “${esc(swSame(o).t)}”: change headgear, or take pieces off under “Equipped”.`,`ชุดเดียวกับเพลง “${esc(swSame(o).t)}” เปลี่ยนเครื่องหัวได้ และถอดชิ้นส่วนได้ที่แท็บ “ที่สวมอยู่”`)}</span></div><div class="c plczh">`):h}}
+// only the headgear categories stay in the studio
+{const f=render;render=function(){const r=f.apply(this,arguments);try{const on=view=='songcz'&&!!swCur();document.body.classList.toggle('swsm',on);if(on){const ok=b=>{const m=/cztOpen\('(\w+)'\)/.exec(b.getAttribute('onclick')||'');return m&&swHead.has(m[1])},R=[...document.querySelectorAll('.czsr')].filter(x=>x.querySelector('[onclick^="cztOpen"]')),H=R.map(x=>[...x.querySelectorAll('button')].some(ok));
+   const G=[...document.querySelectorAll('.czzg')],T=[...document.querySelectorAll('.czcats > .czsh')];R.forEach((x,i)=>{x.classList.toggle('sw0',!H[i]);if(G[i])G[i].classList.toggle('sw0',!H[i]);if(T[i])T[i].classList.toggle('sw0',!H[i])})}}catch(e){console.error(e)}return r}}
+// ---- the planning card --------------------------------------------------------------------------------------------------------
+function swTag(p,o,D,dn){const s=swSame(o);if(!D.length)return'';if(s)return`<span class="tag" data-notr>${swT(`Same as “${esc(s.t)}” · no production cost`,`ชุดเดียวกับ “${esc(s.t)}” · ไม่เสียค่าผลิต`)}</span>`;
+ if(o.id!=p.mainId&&!dn)return`<span class="tag" data-notr>${swT('No own costumes: everyone wears her costume of this release','ไม่ทำชุด: ทุกคนใส่ชุดของตัวเองในซิงเกิลนี้')}</span>`;return`<span class="st">${dn}/${D.length} designed</span>`}
+function swBtns(p,o,D,dn){if(!D.length)return'';const s=swSame(o);return`<span data-notr class="row"><button class="b s" onclick="swOpen('${o.id}')">${s?swT('Another song…','เปลี่ยนเพลง…'):swT('Same costumes as a song (free)','ชุดเดียวกับเพลงที่เลือก (ฟรี)')}</button>${s?`<button class="b s" onclick="swFree('${o.id}')">${swT('Design them (production cost)','แก้ได้อิสระ (มีค่าผลิต)')}</button>`:''}${o.id!=p.mainId&&dn?`<button class="b s" onclick="swNone('${o.id}')">${swT('No own costumes','ไม่ทำชุดเพลงนี้')}</button>`:''}</span>`}
+const swSong=id=>{const o=S.songs[id];if(!o||!S.pj||S.pj.status!='draft'||lockedSong(o.id)||!plNewSongs(S.pj).includes(o.id)){toast(swT('The costumes of this song can no longer be changed.','เพลงนี้แก้ชุดไม่ได้แล้ว'),'err');return null}return o};
+function swSrcs(o){const p=S.pj,T=plTracks(p),rk=g=>g.sid0==p.mainId?0:T.includes(g.sid0)?1:2;return csSongs().filter(g=>g.key!='own').map(g=>{const t=g.kind=='song'?T.find(i=>g.key=='s'+(S.ag??'')+'_'+i):null;return{...g,sid0:t??null}}).filter(g=>!(g.sid0!=null&&(g.sid0==o.id||(swSame(S.songs[g.sid0])||{}).sid==o.id))).sort((a,b)=>rk(a)-rk(b)||a.rank-b.rank)}
+function swOpen(id){const o=swSong(id);if(!o)return;const L=swSrcs(o);if(!L.length)return toast(swT('No song has costumes yet.','ยังไม่มีเพลงไหนที่มีชุด'),'err');ui.sw={id:o.id,L};
+ ui.mod={t:'html',h:`<div data-notr><h2 class="ht">${swT('Same costumes as which song?','ใช้ชุดเดียวกับเพลงไหน?')}</h2><p class="st">${swT(`For “${esc(o.title)}”. No production cost. Afterwards only headgear can be changed and pieces taken off.`,`สำหรับเพลง “${esc(o.title)}” ไม่เสียค่าผลิต หลังจากนั้นแก้ได้แค่เครื่องหัวกับถอดชิ้นส่วนออก`)}</p><div class="swl">${L.map((g,i)=>`<button onclick="swSee(${i})">${csImg(g.L[0].p,26)}<span><b>${esc(g.t)}</b><small>${esc(g.sub)} · ${g.L.length} ${swT('design(s)','แบบ')}</small></span></button>`).join('')}</div></div>`};render()}
+function swSee(i){const W=ui.sw,o=W&&swSong(W.id),g=W&&W.L[i];if(!o||!g)return;W.g=g;W.P=swPlan(g.L,o);const had=W.P.filter(x=>swOwn(o,x.id)).length;
+ ui.mod={t:'html',h:`<div data-notr><h2 class="ht">${swT('Same costumes as','ชุดเดียวกับเพลง')} “${esc(g.t)}”</h2><p class="st">${swT('Members who were in that song wear the same costume again; the others get the remaining ones.','คนที่อยู่ในเพลงนั้นใส่ชุดเดิมของตัวเอง คนอื่นได้ชุดที่เหลือ')}${had?` <b>${swT(`${had} costume(s) of this song will be replaced.`,`ชุดเดิมของเพลงนี้ ${had} คนจะถูกแทนที่`)}</b>`:''}</p>
+ <div class="cswg">${W.P.map((x,k)=>{const m=get(x.id);return m?`<div class="${x.c?'cen':''}">${csImg(x.p,54,m)}<b>${esc(m.name.split(' ')[0])}</b><small>${x.c?swT('Center','เซ็นเตอร์'):'#'+(k+1)}</small></div>`:''}).join('')}</div>
+ <div class="row csfoot"><button class="b p" onclick="swGo()">${swT('Use these costumes (free)','ใช้ชุดนี้ (ฟรี)')}</button><button class="b" onclick="swOpen('${o.id}')">${swT('Back','ย้อนกลับ')}</button></div></div>`};render()}
+function swGo(){const W=ui.sw,o=W&&swSong(W.id);if(!o||!W.P)return;const z=czSongZ(o),n=W.P.length;z.mem={};z.main=null;z.mode='individual';W.P.forEach(x=>swPut(o,x.id,x.p));z.same={key:W.g.key,sid:W.g.sid0,t:W.g.t};o.czOk=false;czSync(o);CS_SYT=0;ui.sw=null;ui.mod=null;
+ toast(swT(`${n} member(s) wear the costumes of “${z.same.t}” in “${o.title}”. No production cost.`,`เมม ${n} คนในเพลง “${o.title}” ใส่ชุดเดียวกับ “${z.same.t}” ไม่เสียค่าผลิต`));render()}
+function swFree(id){const o=swSong(id);if(!o||!swSame(o))return;const n=czMembers(o).length;ask(swT(`Make new costumes for “${o.title}”? They start as they are now, every piece can be changed, and producing ${n} outfits costs ${yen(n*FIN_COSTUME)}.`,`ทำชุดใหม่ให้เพลง “${o.title}” ไหม? เริ่มจากชุดตอนนี้ แก้ได้ทุกชิ้น และมีค่าผลิต ${n} ชุด ${yen(n*FIN_COSTUME)}`),()=>{delete o.cdz.same;Object.values(o.cdz.mem||{}).forEach(v=>{if(v)delete v.au});render()},swT('Make new costumes','ทำชุดใหม่'))}
+function swNone(id){const o=swSong(id);if(!o||o.id==S.pj.mainId)return;ask(swT(`Remove the costumes of “${o.title}”? Everyone then wears her costume of this release.`,`เอาชุดของเพลง “${o.title}” ออกไหม? ทุกคนจะใส่ชุดของตัวเองในซิงเกิลนี้แทน`),()=>{o.cdz={mode:'individual',main:null,mem:{}};czSync(o);CS_SYT=0;render()},swT('Remove','เอาออก'))}
+// "wear this set" on such a song is a new costume again
+{const f=csWearGo;csWearGo=function(){const W=ui.csw,o=W&&((W.sc=='pick'&&ui.scz&&S.songs[ui.scz.song])||(W.sc=='lib'&&S.songs[W.arg]));const r=f.apply(this,arguments);if(o&&swSame(o)&&!ui.csw){delete o.cdz.same;render()}return r}}
 
 </script>
 <script>
