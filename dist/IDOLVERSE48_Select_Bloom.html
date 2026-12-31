@@ -3022,6 +3022,17 @@ body:has(.t-maf) #cmpop{display:none!important}
 /* rename a song: button and the locked name field (song-rename.js) */
 .srnb{min-height:40px;border-color:#f07bb0!important;color:#b0175c;touch-action:manipulation}input.srnf{cursor:pointer}
 
+/* accounts + online save (cloud-save.js) */
+.ocl{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:left}.ocl p{margin:0}
+.oclf{display:flex;flex-direction:column;gap:4px}.oclf input{font-size:16px;width:100%;min-height:44px;box-sizing:border-box}.oclf small{opacity:.75}
+.oclerr{color:#b3123f;font-weight:700}.oclcode{font:700 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-align:center;padding:14px 8px;border:2px dashed #d58bb4;border-radius:14px;background:#fff8fc;color:#43254f;user-select:all;overflow-wrap:anywhere}
+.oclck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.oclck input{width:22px;height:22px}
+.ocll{border:0;background:none;font:inherit;font-weight:700;color:#8a3fa0;text-decoration:underline;min-height:44px;cursor:pointer}
+.oclsv{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #ead3e4;border-radius:14px;background:#fffafd}.oclsv b{font-size:18px;overflow-wrap:anywhere}
+.oclttl{display:flex;flex-direction:column;gap:10px;margin-top:10px;width:100%}.oclacc{display:flex;gap:10px}.oclacc .b{flex:1;min-height:46px}
+.oclbx{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:12px;border-radius:16px;background:rgba(255,251,245,.96);color:#4c2a5c;text-align:center}.oclbx p{margin:0}.oclbx .b{min-height:42px;justify-content:center;text-align:center}
+.oclwho{margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,251,245,.94);color:#4c2a5c;text-align:center;font-size:14px}
+
 </style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div><div class="s3">กำลังโหลดเกม… · Loading…</div></div></div><script>document.body.classList.add("ldg")</script><div id="app"></div><div id="toast"></div>
@@ -14030,9 +14041,17 @@ function rtpEdHtml(){const E=ui.rtpEd,P=ui.rtp,x=rtpX(),A=ui.rsp,L=E.L;if(!P||!x
 // =====================================================================================
 const SAVE_V=2;
 const SV={db:null,ready:false,idbMain:null,warn:null,lastErr:null,t:null,bad:null};
-function svOpen(){return new Promise(res=>{try{const r=indexedDB.open('idolverse48',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(e){}};r.onsuccess=()=>{SV.db=r.result;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})}
-function svGet(k){return new Promise(res=>{if(!SV.db)return res(null);try{const q=SV.db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})}
-function svPut(k,v){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)}catch(e){res(false)}})}
+// opening the storage can fail or hang for a moment (phones, after an update of the browser): try again instead of showing "no save"
+function svOpen1(ms){return new Promise(res=>{let late=0;const t=setTimeout(()=>{late=1;res(false)},ms),end=v=>{clearTimeout(t);res(v)};try{const r=indexedDB.open('idolverse48',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(e){}};
+ r.onsuccess=()=>{const db=r.result;if(SV.db&&late){db.close();return}SV.db=db;db.onclose=()=>{if(SV.db===db)SV.db=null};db.onversionchange=()=>{try{db.close()}catch(e){}if(SV.db===db)SV.db=null};if(late)svLate();else end(true)};r.onerror=()=>end(false);r.onblocked=()=>{}}catch(e){end(false)}})}
+async function svOpen(){for(let k=0;k<4;k++){if(SV.db||await svOpen1(3500))return true;await new Promise(r=>setTimeout(r,300*(k+1)))}return!!SV.db}
+// the storage opened after we had given up: read the save now
+async function svLate(){try{if(!SV.idbMain)SV.idbMain=await svGet('main');await svSlotsLoad();SV.fail=0;SV.ready=true;if(ui.t)render()}catch(e){console.error(e)}}
+async function svRetry(){SV.ready=false;SV.fail=0;render();await svOpen();SV.rdErr=0;SV.fail=SV.db?0:1;if(SV.db)await svLate();SV.ready=true;render()}
+function svGet(k){return new Promise(res=>{if(!SV.db)return res(null);try{const q=SV.db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>{SV.rdErr=1;res(null)}}catch(e){SV.rdErr=1;res(null)}})}
+function svPut1(k,v){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)}catch(e){res(false)}})}
+// the connection can be lost while the page sleeps in the background: open it again and store once more
+async function svPut(k,v){if(await svPut1(k,v))return true;if(!SV.ready)return false;const old=SV.db;SV.db=null;try{old&&old.close()}catch(e){}if(!await svOpen1(3500)){return false}return svPut1(k,v)}
 function svDel(k){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}
 const svValid=s=>!!(s&&typeof s=='object'&&Array.isArray(s.members)&&Array.isArray(s.groups)&&typeof s.money=='number'&&isFinite(s.money));
 // fill in missing structural fields instead of rejecting a save
@@ -14086,7 +14105,7 @@ slotDel=function(n){if(!slotInfo(n))return;ask(`Delete save slot ${n}?`,()=>{svD
 const _svChrome=chrome;chrome=function(h){const w=SV.warn||SV.lastErr;return _svChrome.call(this,(w?`<div class="svwarn" role="alert">⚠ ${esc(w)} <button class="b s" onclick="uiExport()">Export save</button><button class="b s" onclick="SV.warn=null;SV.lastErr=null;render()">Dismiss</button></div>`:'')+h)};
 
 // ---- startup: read IndexedDB, then resume the existing save ------------------------------------------
-(async function svBoot(){await svOpen();SV.idbMain=await svGet('main');await svSlotsLoad();SV.ready=true;
+(async function svBoot(){await svOpen();SV.idbMain=await svGet('main');if(SV.rdErr){SV.rdErr=0;try{SV.db&&SV.db.close()}catch(e){}SV.db=null;await svOpen();SV.idbMain=await svGet('main')}SV.fail=!SV.db||SV.rdErr?1:0;await svSlotsLoad();SV.ready=true;
  const s=load(); // the title screen (Continue / New Game) is always shown first; nothing is loaded automatically
 if(!s&&SV.bad&&!S){svRecover();return}if(ui.t)render()})();
 
@@ -55772,6 +55791,129 @@ const srnField=(t,id,gid)=>t.replace(/ disabled(="[^"]*")?/,'').replace(/ on(inp
 {const f=slSong;slSong=function(it){const h=f.apply(this,arguments);try{return h.replace('<div class="slrel">',()=>`<div class="slrel">${srnBtn(it.o.id,it.gid)}`)}catch(e){return h}}}
 {const f=slSingle;slSingle=function(it){const h=f.apply(this,arguments);try{return h.replace('<h3 class="slh3">',t=>`<div class="slrel">${srnBtn(it.x.mainId,it.gid)}</div>`+t)}catch(e){return h}}}
 {const f=slAlbum;slAlbum=function(it){const h=f.apply(this,arguments);try{return h.replace('<h3 class="slh3">',t=>`<div class="slrel">${srnBtn('@al:'+(it.a.id??it.a.rid),it.gid,SRN_T('Rename album','แก้ชื่ออัลบั้ม'))}</div>`+t)}catch(e){return h}}}
+
+</script>
+<script>
+// =====================================================================================
+//  Accounts + online save, and a title screen that never hides a save that still exists
+// -------------------------------------------------------------------------------------
+//  · Register / log in with a name and a password (no e-mail). A recovery code replaces a forgotten password.
+//  · While logged in the save (and My Collection) is sent online after it was stored in the browser: about every
+//    3 minutes at most, and when the page is hidden. A phone that lost its save gets it back after logging in.
+//  · Two devices: a save made elsewhere is never overwritten silently, the player chooses which one to keep.
+//  · Server: functions/api/[[path]].js. When it is not switched on, nothing of this is shown to players.
+// =====================================================================================
+const OCL_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const OCL={api:location.protocol=='file:'?'https://idolverse48-selectbloom.pages.dev/api/':'/api/',on:null,acc:null,me:null,st:'',busy:0,dirty:0,last:0,tm:null,every:180000,bk:null};
+try{OCL.acc=JSON.parse(localStorage.getItem('iv48acc')||'null')}catch(e){}
+function oclKeep(){try{OCL.acc?localStorage.setItem('iv48acc',JSON.stringify(OCL.acc)):localStorage.removeItem('iv48acc')}catch(e){}}
+const OCL_E={name:['The login name needs 3–20 letters a–z, numbers or _.','ชื่อผู้ใช้ต้องเป็น a–z ตัวเลข หรือ _ ยาว 3–20 ตัว'],taken:['This login name is already used.','ชื่อผู้ใช้นี้มีคนใช้แล้ว'],login:['Wrong login name or password.','ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'],code:['Wrong login name or recovery code.','ชื่อผู้ใช้หรือรหัสกู้คืนไม่ถูกต้อง'],slow:['Too many attempts. Try again later.','ลองหลายครั้งเกินไป รอสักพักแล้วลองใหม่'],auth:['Please log in again.','กรุณาเข้าสู่ระบบอีกครั้ง'],net:['No connection to the server. Check your internet and try again.','ต่อเซิร์ฟเวอร์ไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่'],off:['Online saves are not switched on yet.','ระบบเซฟออนไลน์ยังไม่เปิดใช้งาน'],full:['The online storage is full. Your save is still in this browser.','พื้นที่ออนไลน์เต็ม เซฟยังอยู่ในเครื่องนี้'],big:['This save is too large for the online storage. Export it to a file.','เซฟนี้ใหญ่เกินที่เก็บออนไลน์ กรุณาส่งออกเป็นไฟล์'],old:['This browser is too old for online saves. Please update it.','เบราว์เซอร์นี้เก่าเกินไปสำหรับเซฟออนไลน์ กรุณาอัปเดต'],gone:['That online save no longer exists. Try again.','ไม่พบเซฟออนไลน์นั้นแล้ว ลองใหม่อีกครั้ง'],read:['The online save could not be read. Nothing in this browser was changed.','อ่านเซฟออนไลน์ไม่ได้ เซฟในเครื่องไม่ถูกแตะต้อง']};
+const oclErr=e=>{const k=e&&e.err||'server';return OCL_E[k]?OCL_T(...OCL_E[k]):OCL_T('The server had a problem. Try again later.','เซิร์ฟเวอร์มีปัญหา ลองใหม่ภายหลัง')};
+async function oclCall(m,p,b,o={}){let r;const c=typeof AbortController=='function'?new AbortController():null,t=c&&setTimeout(()=>c.abort(),o.ms||60000);
+ try{const h={};if(OCL.acc&&OCL.acc.tok)h.authorization='Bearer '+OCL.acc.tok;if(b!=null)h['content-type']=o.text?'text/plain':'application/json';
+  try{r=await fetch(OCL.api+p,{method:m,headers:h,body:b==null?undefined:o.text?b:JSON.stringify(b),cache:'no-store',signal:c?c.signal:undefined})}catch(e){throw{err:'net'}}
+  const ty=r.headers.get('content-type')||'';if(ty.includes('text/plain')&&r.ok)return await r.text();if(!ty.includes('json'))throw{err:r.status>=500?'server':'off'};let j;try{j=await r.json()}catch(e){throw{err:'net'}}
+  if(!r.ok){if(j.err=='auth'&&OCL.acc){OCL.acc=null;OCL.me=null;oclKeep()}throw j}return j}finally{clearTimeout(t)}}
+// ---- password handling: the password itself never leaves the browser ---------------------------------------------------------------
+const oclHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),oclEnc=t=>new TextEncoder().encode(t);
+const oclName=s=>String(s||'').trim().toLowerCase();
+async function oclKey(name,pw){if(!(window.crypto&&crypto.subtle))throw{err:'old'};const k=await crypto.subtle.importKey('raw',oclEnc(String(pw).normalize('NFKC')),'PBKDF2',false,['deriveBits']);return oclHex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:oclEnc('iv48|'+oclName(name)),iterations:600000},k,256))}
+const oclRKey=async(name,code)=>oclHex(await crypto.subtle.digest('SHA-256',oclEnc('iv48rec|'+oclName(name)+'|'+String(code).toUpperCase().replace(/[^A-Z0-9]/g,''))));
+function oclCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',o=[];while(o.length<20){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<248)o.push(A[x%31])}return o.join('').replace(/(.{5})(?=.)/g,'$1-')}
+// ---- packing ----------------------------------------------------------------------------------------------------------------------
+const OCL_SEP='\n\u0001COL\n',OCL_PART=900000;
+const oclPipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function oclPack(t){let u=oclEnc(t),f=0;if(typeof CompressionStream=='function'){u=await oclPipe(u,new CompressionStream('gzip'));f=1}const a=[];for(let i=0;i<u.length;i+=24573)a.push(btoa(String.fromCharCode.apply(null,u.subarray(i,i+24573))));return(f?'g':'r')+'AAA'+a.join('')}
+async function oclUnpack(s){const b=atob(s.slice(4)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);if(s[0]=='r')return new TextDecoder().decode(u);if(typeof DecompressionStream!='function')throw{err:'old'};return new TextDecoder().decode(await oclPipe(u,new DecompressionStream('gzip')))}
+// the newest save stored in this browser, as text
+async function oclLocal(){let a=null,b=null;try{a=localStorage.getItem(KEY)}catch(e){}try{b=await svGet('main')}catch(e){}b=b||SV.idbMain;return soTs(b)>=soTs(a)?b||a:a||b}
+function oclMeta(s,raw){let date='';try{date=dayDate(s.day).toISOString().slice(0,10)}catch(e){}const ua=navigator.userAgent||'';return{co:s.co||'',day:s.day|0,fans:Math.round(+s.fans||0),date,ts:soTs(raw)||Date.now(),dev:/iPhone|iPod/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':'PC'}}
+// ---- upload -----------------------------------------------------------------------------------------------------------------------
+async function oclUp(o={}){if(!OCL.acc||OCL.busy)return false;OCL.busy=1;OCL.st='up';oclPaint();const who=OCL.acc.name;let ok=false;
+ try{const raw=await oclLocal(),s=S&&S.co!=null&&!ui.t?S:raw?svParse(raw):null;if(!raw||!s)throw{err:'none'};OCL.dirty=0;
+  let col=null;try{col=await svGet('col')||localStorage.getItem('iv48col')}catch(e){}
+  let p=await oclPack(raw+(col?OCL_SEP+col:''));if(p.length>OCL_PART*12&&col)p=await oclPack(raw);if(p.length>OCL_PART*12)throw{err:'big'};
+  const up=Date.now().toString(36)+oclHex(crypto.getRandomValues(new Uint8Array(6))),n=Math.ceil(p.length/OCL_PART);
+  for(let i=0;i<n;i++)await oclCall('PUT',`part?up=${up}&i=${i}`,p.slice(i*OCL_PART,(i+1)*OCL_PART),{text:1,ms:120000});
+  const meta=oclMeta(s,raw),r=await oclCall('POST','commit',{up,n,meta,base:OCL.acc.base||null,force:o.force?1:0});
+  if(!OCL.acc||OCL.acc.name!=who)return false;OCL.acc.base=r.cur;OCL.acc.at=r.at;oclKeep();OCL.me={...(OCL.me||{}),name:who,cur:{id:r.cur,n,meta,at:r.at}};OCL.st='ok';ok=true}
+ catch(e){if(e&&e.err=='none')OCL.st='';else{OCL.dirty=1;if(e&&e.err=='conflict'){OCL.st='conflict';if(e.cur)OCL.me={name:who,cur:e.cur,prev:e.prev};if(!OCL.told){OCL.told=1;toast(OCL_T('Another device saved online. Choose which save to keep in Management › Agency & Save.','มีเซฟออนไลน์จากเครื่องอื่น เลือกเซฟที่จะใช้ได้ที่ บริหารและตั้งค่า › ค่ายและการเซฟ'),'err')}}else{if(!(e&&e.err))console.error(e);if(e&&e.err=='auth')toast(OCL_T('You were logged out, so the game is no longer saved online. Please log in again.','บัญชีหลุดจากระบบ เกมจึงไม่ได้เซฟออนไลน์ กรุณาเข้าสู่ระบบอีกครั้ง'),'err');OCL.st='err';OCL.why=oclErr(e)}}}
+ finally{OCL.busy=0;OCL.last=Date.now();oclPaint()}
+ if(OCL.dirty&&OCL.st!='conflict')oclSoon();return ok}
+function oclSoon(){if(!OCL.acc||OCL.tm||OCL.st=='conflict')return;OCL.tm=setTimeout(()=>{OCL.tm=null;if(OCL.dirty)oclUp()},Math.max(6000,OCL.last+OCL.every-Date.now()))}
+{const f=save;save=function(){const r=f.apply(this,arguments);if(OCL.acc&&S&&!OCL.mute){OCL.dirty=1;oclSoon()}return r}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&OCL.acc&&OCL.dirty&&OCL.st!='conflict'&&Date.now()-OCL.last>20000)oclUp()});
+window.addEventListener('online',()=>{if(OCL.on==null||OCL.on===false)oclBoot();else if(OCL.dirty)oclSoon()});
+async function oclNow(){if(OCL.busy)return toast(OCL_T('Already saving online…','กำลังเซฟออนไลน์อยู่…'));if(S&&!ui.t){OCL.mute=1;try{SVP.now=1;save()}finally{SVP.now=0;OCL.mute=0}await new Promise(r=>setTimeout(r,500))}
+ const ok=await oclUp();if(ok)toast(OCL_T('Saved online.','เซฟออนไลน์แล้ว'));else if(OCL.st=='conflict')oclOpen('pick');else if(OCL.st=='err')toast(OCL.why,'err')}
+// ---- download ---------------------------------------------------------------------------------------------------------------------
+async function oclMerge(col){try{const n=mcolFix(JSON.parse(col)),D=await mcolLoad();let c=0;['cz','sl','st'].forEach(k=>{const have=new Set(D[k].map(x=>x.id));n[k].forEach(x=>{if(x&&!have.has(x.id)&&D[k].length<MCOL_MAX[k]){D[k].push(x);c++}})});if(c)await mcolStore()}catch(e){console.error(e)}}
+async function oclGet(w){const m=OCL.me&&OCL.me[w||'cur'];if(!m||OCL.busy)return;OCL.busy=1;OCL.st='down';ui.mod={t:'html',h:`<div data-notr><h2 class="ht">${OCL_T('Loading the online save…','กำลังโหลดเซฟออนไลน์…')}</h2><p class="st">${OCL_T('Please keep this page open.','กรุณาเปิดหน้านี้ค้างไว้')}</p></div>`};render();
+ try{let p='';for(let i=0;i<m.n;i++)p+=await oclCall('GET',`part?up=${m.id}&i=${i}`,null,{ms:120000});let t;try{t=await oclUnpack(p)}catch(e){throw e&&e.err?e:{err:'read'}}
+  const k=t.lastIndexOf(OCL_SEP),col=k>=0?t.slice(k+OCL_SEP.length):null,s=svParse(k>=0?t.slice(0,k):t);if(!s)throw{err:'read'};
+  const old=await oclLocal();if(old&&!S)await svPut('bak_newgame',old); // the save of this browser stays restorable
+  clearTimeout(OCL.tm);OCL.tm=null;OCL.mute=1;try{ui.tpg=null;ui.recov=null;await svImportNow(s)}finally{OCL.mute=0}if(col)await oclMerge(col);
+  if(w=='prev'){OCL.dirty=1;OCL.acc.base=OCL.me.cur&&OCL.me.cur.id}else{OCL.dirty=0;OCL.acc.base=m.id;OCL.acc.at=m.at}OCL.told=0;OCL.st='ok';oclKeep()}
+ catch(e){if(!(e&&e.err))console.error(e);OCL.st='';ui.mod=null;toast(oclErr(e),'err');render()}finally{OCL.busy=0;if(OCL.dirty)oclSoon();oclPaint()}}
+async function oclUse(w){if(w=='local'){OCL.st='';ui.mod=null;render();if(await oclUp({force:1})){OCL.told=0;toast(OCL_T('This device’s save is now the online save. The other one is kept as the online backup.','ใช้เซฟเครื่องนี้เป็นเซฟออนไลน์แล้ว อีกเซฟเก็บไว้เป็นเซฟสำรองออนไลน์'))}else if(OCL.st=='err')toast(OCL.why,'err');return}return oclGet(w)}
+// ---- account actions --------------------------------------------------------------------------------------------------------------
+async function oclRefresh(){if(!OCL.acc)return;try{OCL.me=await oclCall('GET','me')}catch(e){if(e&&e.err=='auth')toast(oclErr(e),'err')}}
+const oclMine=()=>!!(OCL.acc&&OCL.me&&(!OCL.me.cur||OCL.me.cur.id==OCL.acc.base));
+async function oclIn(r,name){OCL.acc={name:r.name||name,tok:r.tok,base:null};OCL.me={name:OCL.acc.name,cur:r.cur||null,prev:r.prev||null};OCL.st='';OCL.told=0;OCL.dirty=0;oclKeep();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}
+async function oclAfter(){const loc=await oclLocal();ui.mod=null;if(!OCL.me.cur){render();if(loc&&await oclUp())toast(OCL_T('Your save is now online.','เซฟของคุณขึ้นออนไลน์แล้ว'));return}
+ if(!loc)return oclGet('cur');return oclOpen('pick')}
+async function oclSubmit(ev){if(ev&&ev.preventDefault)ev.preventDefault();const f=ui.ocl;if(!f||f.busy)return false;const q=n=>{const e=document.getElementById('ocl_'+n);return e?e.value:''},pg=f.pg,name=pg=='pw'||pg=='del'?OCL.acc.name:oclName(q('n')),pw=q('p'),p2=q('p2');f.n=name;f.err='';const bad=t=>{f.err=t;f.busy=0;oclShow();return false};
+ if(!/^[a-z0-9_]{3,20}$/.test(name))return bad(OCL_T(...OCL_E.name));if(pg!='in'&&pg!='del'){const nw=pg=='pw'?q('np'):pw;if(nw.length<8)return bad(OCL_T('The password needs at least 8 characters.','รหัสผ่านต้องยาวอย่างน้อย 8 ตัว'));if(nw!=p2)return bad(OCL_T('The two passwords are not the same.','รหัสผ่านสองช่องไม่ตรงกัน'));if(nw.toLowerCase()==name)return bad(OCL_T('The password must differ from the login name.','รหัสผ่านต้องไม่เหมือนชื่อผู้ใช้'))}
+ const code=q('c'),np=q('np');f.busy=1;oclShow();
+ try{if(pg=='in'){await oclIn(await oclCall('POST','login',{name,key:await oclKey(name,pw)}),name);ui.ocl=null;await oclAfter();return false}
+  if(pg=='del'){await oclCall('POST','delete',{key:await oclKey(name,pw)});OCL.acc=OCL.me=null;OCL.st='';OCL.dirty=0;oclKeep();ui.ocl=null;ui.mod=null;toast(OCL_T('The account and its online saves were deleted. The save in this browser stays.','ลบบัญชีและเซฟออนไลน์แล้ว เซฟในเครื่องยังอยู่'));render();return false}
+  const nc=oclCode(),nr=await oclRKey(name,nc);
+  if(pg=='new')await oclIn(await oclCall('POST','register',{name,key:await oclKey(name,pw),rkey:nr}),name);
+  if(pg=='rec')await oclIn(await oclCall('POST','recover',{name,rkey:await oclRKey(name,code),key:await oclKey(name,pw),nrkey:nr}),name);
+  if(pg=='pw'){const r=await oclCall('POST','password',{key:await oclKey(name,pw),nkey:await oclKey(name,np),nrkey:nr});OCL.acc.tok=r.tok;oclKeep()}
+  ui.ocl={pg:'code',code:nc,from:pg,busy:0};oclShow()}catch(e){if(!(e&&e.err))console.error(e);if(ui.ocl!==f)return false;return bad(oclErr(e))}return false}
+function oclCodeOk(){const f=ui.ocl;if(!f)return;const c=document.getElementById('ocl_ok');if(c&&!c.checked){f.err=OCL_T('Please keep the code first, then tick the box.','เก็บรหัสก่อน แล้วติ๊กช่องยืนยัน');return oclShow()}ui.ocl=null;if(f.from=='pw'){ui.mod=null;return render()}oclAfter()}
+function oclCopy(t){const ok=()=>toast(OCL_T('Copied.','คัดลอกแล้ว'));try{navigator.clipboard.writeText(t).then(ok,()=>{})}catch(e){}}
+function oclOut(){ask(OCL_T('Log out? The save in this browser stays, but it is no longer saved online.','ออกจากระบบ? เซฟในเครื่องยังอยู่ แต่จะไม่เซฟออนไลน์อีก'),async()=>{try{await oclCall('POST','logout',{})}catch(e){}OCL.acc=OCL.me=null;OCL.st='';OCL.dirty=0;clearTimeout(OCL.tm);OCL.tm=null;oclKeep();render()},OCL_T('Log out','ออกจากระบบ'))}
+// ---- window -----------------------------------------------------------------------------------------------------------------------
+function oclOpen(pg){ui.ocl={pg,n:'',err:'',busy:0};oclShow();if(pg!='pick')setTimeout(()=>{const e=document.getElementById(pg=='pw'||pg=='del'?'ocl_p':'ocl_n');try{e&&e.focus()}catch(x){}},60)}
+function oclShow(){const k={};['n','p','p2','np','c'].forEach(i=>{const e=document.getElementById('ocl_'+i);if(e)k[i]=e.value});ui.mod={t:'html',ocl:1,h:oclHtml()};render();for(const i in k){const e=document.getElementById('ocl_'+i);if(e)e.value=k[i]}}
+const oclWhen=t=>{try{return new Date(t).toLocaleString(UIP.lang=='th'?'th-TH-u-ca-gregory':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+const oclCard=(t,m,at)=>`<div class="oclsv"><small>${t}</small><b>${esc(m.co||'—')}</b><span>${OCL_T('Day','วันที่')} ${(m.day|0)+1} · ♥ ${(+m.fans||0).toLocaleString()}</span><span class="st">${OCL_T('Saved','เซฟเมื่อ')} ${esc(oclWhen(at))}${m.dev?' · '+esc(m.dev):''}</span></div>`;
+function oclHtml(){const f=ui.ocl,x=(n,l,t,a,h)=>`<label class="oclf"><b>${l}</b><input id="ocl_${n}" type="${t}" autocomplete="${a}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="${n=='n'?20:100}" ${f.busy?'readonly':''}>${h?`<small>${h}</small>`:''}</label>`,go=l=>`${f.err?`<p class="oclerr" role="alert">${esc(f.err)}</p>`:''}<div class="row"><button type="submit" class="b p" ${f.busy?'disabled':''}>${f.busy?OCL_T('Please wait…','รอสักครู่…'):l}</button><button type="button" class="b" onclick="ui.ocl=null;ui.mod=null;render()">${OCL_T('Close','ปิด')}</button></div>`;
+ const wrap=(h,b)=>`<div class="ocl" data-notr><h2 class="ht">${h}</h2>${b}</div>`,form=b=>`<form onsubmit="return oclSubmit(event)" style="display:contents">${b}</form>`,N=OCL_T('Login name','ชื่อผู้ใช้'),P=OCL_T('Password','รหัสผ่าน'),NP=OCL_T('New password','รหัสผ่านใหม่'),P2=OCL_T('Password again','รหัสผ่านอีกครั้ง'),h8=OCL_T('At least 8 characters. Do not reuse the password of another site.','อย่างน้อย 8 ตัว อย่าใช้ซ้ำกับเว็บอื่น');
+ if(f.pg=='code')return wrap(OCL_T('Keep your recovery code','เก็บรหัสกู้คืนไว้ให้ดี'),`<p>${OCL_T('If you forget your password, this code is the only way back into your account. It is shown only once. Take a screenshot or write it down.','ถ้าลืมรหัสผ่าน รหัสนี้เป็นทางเดียวที่จะเข้าบัญชีได้ และแสดงแค่ครั้งนี้ครั้งเดียว แคปหน้าจอหรือจดเก็บไว้')}</p><div class="oclcode">${esc(f.code)}</div><button class="b s" onclick="oclCopy('${f.code}')">${OCL_T('Copy','คัดลอก')}</button><label class="oclck"><input type="checkbox" id="ocl_ok"> ${OCL_T('I have kept the code','ฉันเก็บรหัสแล้ว')}</label>${f.err?`<p class="oclerr" role="alert">${esc(f.err)}</p>`:''}<div class="row"><button class="b p" onclick="oclCodeOk()">${OCL_T('Continue','ไปต่อ')}</button></div>`);
+ if(f.pg=='pick'){const m=OCL.me||{},l=OCL.lm;if(!l&&!f.rd){f.rd=1;oclLocal().then(r=>{const s=r&&svParse(r);OCL.lm=s?oclMeta(s,r):null;if(ui.ocl===f)oclShow();OCL.lm=null})}const loc=OCL.lm||f.lm;if(OCL.lm)f.lm=OCL.lm;
+  return wrap(OCL_T('Which save do you want to use?','ใช้เซฟไหนดี?'),`<p class="st">${OCL_T('The one you do not choose is kept as a backup.','เซฟที่ไม่ได้เลือกจะเก็บไว้เป็นเซฟสำรอง')}</p>${m.cur?oclCard(OCL_T('Online','ออนไลน์'),m.cur.meta,m.cur.meta.ts||m.cur.at)+`<button class="b p" onclick="oclUse('cur')">${OCL_T('Use the online save','ใช้เซฟออนไลน์')}</button>`:''}${loc?oclCard(OCL_T('This device','เครื่องนี้'),loc,loc.ts)+`<button class="b" onclick="oclUse('local')">${OCL_T('Use this device’s save','ใช้เซฟเครื่องนี้')}</button>`:''}<button class="b s" onclick="ui.ocl=null;ui.mod=null;render()">${OCL_T('Decide later','ไว้ทีหลัง')}</button>`)}
+ if(f.pg=='new')return wrap(OCL_T('Create an account','สมัครสมาชิก'),form(x('n',N,'text','username',OCL_T('a–z, numbers and _, 3–20 characters. Not your real name.','a–z ตัวเลข และ _ ยาว 3–20 ตัว ไม่ต้องใช้ชื่อจริง'))+x('p',P,'password','new-password',h8)+x('p2',P2,'password','new-password')+`<p class="st">${OCL_T('No e-mail needed. Only your login name and your game save are stored online. You can delete the account any time.','ไม่ต้องใช้อีเมล เก็บออนไลน์แค่ชื่อผู้ใช้กับเซฟเกม และลบบัญชีได้ทุกเมื่อ')}</p>`+go(OCL_T('Create account','สมัคร')))+`<button class="ocll" onclick="oclOpen('in')">${OCL_T('I already have an account','มีบัญชีแล้ว เข้าสู่ระบบ')}</button>`);
+ if(f.pg=='rec')return wrap(OCL_T('Forgot password','ลืมรหัสผ่าน'),form(x('n',N,'text','username')+x('c',OCL_T('Recovery code','รหัสกู้คืน'),'text','off',OCL_T('You received it when you created the account.','รหัสที่ได้ตอนสมัคร'))+x('p',NP,'password','new-password',h8)+x('p2',P2,'password','new-password')+go(OCL_T('Set new password','ตั้งรหัสผ่านใหม่'))));
+ if(f.pg=='pw')return wrap(OCL_T('Change password','เปลี่ยนรหัสผ่าน'),form(x('p',OCL_T('Current password','รหัสผ่านปัจจุบัน'),'password','current-password')+x('np',NP,'password','new-password',h8)+x('p2',P2,'password','new-password')+`<p class="st">${OCL_T('Other devices are logged out and you get a new recovery code.','เครื่องอื่นจะถูกออกจากระบบ และจะได้รหัสกู้คืนใหม่')}</p>`+go(OCL_T('Change','เปลี่ยน'))));
+ if(f.pg=='del')return wrap(OCL_T('Delete account','ลบบัญชี'),form(`<p>${OCL_T('Your account and all its online saves are deleted for good. The save in this browser stays.','บัญชีและเซฟออนไลน์ทั้งหมดจะถูกลบถาวร เซฟในเครื่องนี้ยังอยู่')}</p>`+x('p',P,'password','current-password')+go(OCL_T('Delete for good','ลบถาวร'))));
+ return wrap(OCL_T('Log in','เข้าสู่ระบบ'),form(x('n',N,'text','username')+x('p',P,'password','current-password')+go(OCL_T('Log in','เข้าสู่ระบบ')))+`<div class="row"><button class="ocll" onclick="oclOpen('new')">${OCL_T('Create an account','สมัครสมาชิก')}</button><button class="ocll" onclick="oclOpen('rec')">${OCL_T('Forgot password','ลืมรหัสผ่าน')}</button></div>`)}
+// ---- status -----------------------------------------------------------------------------------------------------------------------
+function oclStat(){const a=OCL.acc;if(!a)return'';if(OCL.st=='up')return OCL_T('Saving online…','กำลังเซฟออนไลน์…');if(OCL.st=='conflict'||(OCL.me&&!oclMine()))return OCL_T('The online save is from another device. Choose which one to use.','เซฟออนไลน์มาจากเครื่องอื่น เลือกว่าจะใช้เซฟไหน');if(OCL.st=='err')return OCL_T('Not saved online: ','ยังไม่ได้เซฟออนไลน์: ')+OCL.why;return a.at?OCL_T('Last saved online: ','เซฟออนไลน์ล่าสุด: ')+oclWhen(a.at):OCL_T('Nothing saved online yet.','ยังไม่มีเซฟออนไลน์')}
+function oclPaint(){document.querySelectorAll('.oclst').forEach(e=>{e.textContent=oclStat()})}
+{const f=V.manage;V.manage=function(){const h=f.apply(this,arguments);try{let c;if(!OCL.on&&!OCL.acc)c=OCL.on===0?`<p class="st">${OCL_T(...OCL_E.off)}</p>`:`<p class="st">${OCL_T(...OCL_E.net)}</p><button class="b s" onclick="oclBoot().then(render)">${OCL_T('Try again','ลองใหม่')}</button>`;
+ else if(!OCL.acc)c=`<p class="st">${OCL_T('Create an account and your game is also saved online. If this browser loses its data, or you change phone, log in and play on.','สมัครแล้วเกมจะเซฟออนไลน์ให้ด้วย ถ้าเบราว์เซอร์ลบข้อมูลหรือเปลี่ยนเครื่อง แค่เข้าสู่ระบบก็เล่นต่อได้')}</p><div class="row"><button class="b p" onclick="oclOpen('new')">${OCL_T('Create an account','สมัครสมาชิก')}</button><button class="b" onclick="oclOpen('in')">${OCL_T('Log in','เข้าสู่ระบบ')}</button></div>`;
+ else{const m=OCL.me||{},pk=m.cur&&!oclMine();c=`<p><b>${esc(OCL.acc.name)}</b></p><p class="st oclst">${esc(oclStat())}</p><div class="row">${pk?`<button class="b p" onclick="oclOpen('pick')">${OCL_T('Choose a save','เลือกเซฟ')}</button>`:`<button class="b p" onclick="oclNow()">${OCL_T('Save online now','เซฟออนไลน์ตอนนี้')}</button>${m.cur?`<button class="b" onclick="oclAsk('cur')">${OCL_T('Load online save','โหลดเซฟออนไลน์')}</button>`:''}`}${m.prev?`<button class="b s" onclick="oclAsk('prev')">${OCL_T('Load online backup','โหลดเซฟสำรองออนไลน์')}</button>`:''}</div><div class="row"><button class="b s" onclick="oclOut()">${OCL_T('Log out','ออกจากระบบ')}</button><button class="b s" onclick="oclOpen('pw')">${OCL_T('Change password','เปลี่ยนรหัสผ่าน')}</button><button class="b s" onclick="oclOpen('del')">${OCL_T('Delete account','ลบบัญชี')}</button></div>`}
+ const card=`<div class="c oclc" data-notr><h3>${OCL_T('Account & online save','บัญชีและเซฟออนไลน์')}</h3>${c}</div>`,i=h.indexOf('<div class="c"><h3>Save & Load</h3>');return i>=0?h.slice(0,i)+card+h.slice(i):h+card}catch(e){console.error(e);return h}}}
+function oclAsk(w){const m=OCL.me&&OCL.me[w];if(!m)return;ask(OCL_T(`Load “${m.meta.co}” (day ${(m.meta.day|0)+1}), saved ${oclWhen(m.at)}? The current game is kept as a backup in this browser.`,`โหลด “${m.meta.co}” (วันที่ ${(m.meta.day|0)+1}) ที่เซฟเมื่อ ${oclWhen(m.at)}? เกมปัจจุบันจะเก็บเป็นแบ็กอัปในเครื่องนี้`),()=>oclGet(w),OCL_T('Load','โหลด'))}
+// ---- title screen -----------------------------------------------------------------------------------------------------------------
+// other copies of the game in this browser, for when the main save is missing
+async function oclFind(){if(OCL.bk)return;OCL.bk=[];const L=[];for(const k of ['bak_load','bak_newgame']){const s=svParse(await svGet(k));if(s)L.push({k,co:s.co,day:s.day,ts:s._ts||0})}for(let n=1;n<=FB_SLOTS;n++){const m=SV_SLOTM[n];if(m)L.push({k:'slot'+n,co:m.co,day:m.day,ts:0,n})}OCL.bk=L.sort((a,b)=>b.ts-a.ts);if(L.length&&ui.t)render()}
+async function oclRestore(k){const s=svParse(await svGet(k));if(!s)return toast(OCL_T('That save could not be read.','อ่านเซฟนั้นไม่ได้'),'err');ui.tpg=null;ui.recov=null;await svImportNow(s)}
+{const f=titleScreen;titleScreen=function(){let h=f.apply(this,arguments);try{if((ui.tpg||'menu')!='menu')return h;const info=ttSaveInfo(),bt=(a,t,s,c)=>`<button class="ttbtn ${c||'ng'} oclt" onclick="${a}"><b>${t}</b><small>${s}</small></button>`;let x='';
+ if(!info){if(!SV.ready)h=h.replace(TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้'),OCL_T('Reading your save…','กำลังอ่านเซฟ…'));
+  else if(SV.fail){h=h.replace(TT_T('No saved game yet','ยังไม่มีเกมที่บันทึกไว้'),OCL_T('The save storage could not be opened','เปิดที่เก็บเซฟของเครื่องนี้ไม่ได้'));x+=`<div class="oclbx"><p>${OCL_T('Your save may still be there. Try again, or close this tab and open the game again. Do not start a new game yet.','เซฟอาจยังอยู่ ลองอ่านใหม่ หรือปิดแท็บแล้วเปิดเกมอีกครั้ง อย่าเพิ่งเริ่มเกมใหม่')}</p><button class="b p" onclick="svRetry()">${OCL_T('Read the save again','อ่านเซฟอีกครั้ง')}</button></div>`}
+  else{oclFind();const m=OCL.acc&&OCL.me&&OCL.me.cur;if(m)x+=bt("oclGet('cur')",OCL_T('PLAY ONLINE SAVE','เล่นต่อจากออนไลน์'),`${esc(m.meta.co)} · ${OCL_T('Day','วันที่')} ${(m.meta.day|0)+1}`,'cont');
+   x+=`<div class="oclbx">${(OCL.bk||[]).length?`<b>${OCL_T('Other saves found in this browser','เจอเซฟอื่นในเครื่องนี้')}</b>${OCL.bk.map(b=>`<button class="b s" onclick="oclRestore('${b.k}')">${b.n?OCL_T('Slot ','ช่อง ')+b.n:OCL_T('Backup','แบ็กอัป')} · ${esc(b.co||'')} · ${OCL_T('Day','วันที่')} ${(b.day|0)+1}</button>`).join('')}`:''}<label class="b s" style="cursor:pointer">${OCL_T('Import a save file','นำเข้าไฟล์เซฟ')}<input type="file" accept="application/json,.json,text/plain,.txt" style="display:none" onchange="uiImport(this)"></label></div>`}}
+ else if(OCL.acc&&OCL.me&&OCL.me.cur&&!oclMine())x+=bt("oclOpen('pick')",OCL_T('ONLINE SAVE FOUND','มีเซฟออนไลน์'),OCL_T('From another device. Choose which one to use','จากเครื่องอื่น เลือกว่าจะใช้เซฟไหน'));
+ if(OCL.acc)x+=`<p class="oclwho"><b>${esc(OCL.acc.name)}</b> · <span class="oclst">${esc(oclStat())}</span></p>`;else if(OCL.on)x+=`<div class="oclacc"><button class="b" onclick="oclOpen('in')">${OCL_T('Log in','เข้าสู่ระบบ')}</button><button class="b p" onclick="oclOpen('new')">${OCL_T('Create an account','สมัครสมาชิก')}</button></div>`;
+ const i=h.indexOf('</div><div class="tfoot">');if(x&&i>=0)h=h.slice(0,i)+`<div class="oclttl" data-notr>${x}</div>`+h.slice(i)}catch(e){console.error(e)}return h}}
+{const f=ttNew;ttNew=function(){if(!SV.ready)return toast(OCL_T('Your save is still being read. One moment…','กำลังอ่านเซฟอยู่ รอสักครู่'),'err');return f.apply(this,arguments)}}
+// ---- start ------------------------------------------------------------------------------------------------------------------------
+async function oclBoot(){try{const r=await oclCall('GET','ping',null,{ms:15000});OCL.on=r.db?1:0}catch(e){OCL.on=e&&e.err=='net'?null:0}if(OCL.on&&OCL.acc)await oclRefresh();if(ui.t&&!ui.mod)render();return OCL.on}
+oclBoot();
 
 </script>
 <script>

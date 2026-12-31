@@ -19,9 +19,17 @@
 // =====================================================================================
 const SAVE_V=2;
 const SV={db:null,ready:false,idbMain:null,warn:null,lastErr:null,t:null,bad:null};
-function svOpen(){return new Promise(res=>{try{const r=indexedDB.open('idolverse48',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(e){}};r.onsuccess=()=>{SV.db=r.result;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})}
-function svGet(k){return new Promise(res=>{if(!SV.db)return res(null);try{const q=SV.db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})}
-function svPut(k,v){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)}catch(e){res(false)}})}
+// opening the storage can fail or hang for a moment (phones, after an update of the browser): try again instead of showing "no save"
+function svOpen1(ms){return new Promise(res=>{let late=0;const t=setTimeout(()=>{late=1;res(false)},ms),end=v=>{clearTimeout(t);res(v)};try{const r=indexedDB.open('idolverse48',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(e){}};
+ r.onsuccess=()=>{const db=r.result;if(SV.db&&late){db.close();return}SV.db=db;db.onclose=()=>{if(SV.db===db)SV.db=null};db.onversionchange=()=>{try{db.close()}catch(e){}if(SV.db===db)SV.db=null};if(late)svLate();else end(true)};r.onerror=()=>end(false);r.onblocked=()=>{}}catch(e){end(false)}})}
+async function svOpen(){for(let k=0;k<4;k++){if(SV.db||await svOpen1(3500))return true;await new Promise(r=>setTimeout(r,300*(k+1)))}return!!SV.db}
+// the storage opened after we had given up: read the save now
+async function svLate(){try{if(!SV.idbMain)SV.idbMain=await svGet('main');await svSlotsLoad();SV.fail=0;SV.ready=true;if(ui.t)render()}catch(e){console.error(e)}}
+async function svRetry(){SV.ready=false;SV.fail=0;render();await svOpen();SV.rdErr=0;SV.fail=SV.db?0:1;if(SV.db)await svLate();SV.ready=true;render()}
+function svGet(k){return new Promise(res=>{if(!SV.db)return res(null);try{const q=SV.db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>{SV.rdErr=1;res(null)}}catch(e){SV.rdErr=1;res(null)}})}
+function svPut1(k,v){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)}catch(e){res(false)}})}
+// the connection can be lost while the page sleeps in the background: open it again and store once more
+async function svPut(k,v){if(await svPut1(k,v))return true;if(!SV.ready)return false;const old=SV.db;SV.db=null;try{old&&old.close()}catch(e){}if(!await svOpen1(3500)){return false}return svPut1(k,v)}
 function svDel(k){return new Promise(res=>{if(!SV.db)return res(false);try{const tx=SV.db.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}
 const svValid=s=>!!(s&&typeof s=='object'&&Array.isArray(s.members)&&Array.isArray(s.groups)&&typeof s.money=='number'&&isFinite(s.money));
 // fill in missing structural fields instead of rejecting a save
@@ -75,6 +83,6 @@ slotDel=function(n){if(!slotInfo(n))return;ask(`Delete save slot ${n}?`,()=>{svD
 const _svChrome=chrome;chrome=function(h){const w=SV.warn||SV.lastErr;return _svChrome.call(this,(w?`<div class="svwarn" role="alert">⚠ ${esc(w)} <button class="b s" onclick="uiExport()">Export save</button><button class="b s" onclick="SV.warn=null;SV.lastErr=null;render()">Dismiss</button></div>`:'')+h)};
 
 // ---- startup: read IndexedDB, then resume the existing save ------------------------------------------
-(async function svBoot(){await svOpen();SV.idbMain=await svGet('main');await svSlotsLoad();SV.ready=true;
+(async function svBoot(){await svOpen();SV.idbMain=await svGet('main');if(SV.rdErr){SV.rdErr=0;try{SV.db&&SV.db.close()}catch(e){}SV.db=null;await svOpen();SV.idbMain=await svGet('main')}SV.fail=!SV.db||SV.rdErr?1:0;await svSlotsLoad();SV.ready=true;
  const s=load(); // the title screen (Continue / New Game) is always shown first; nothing is loaded automatically
 if(!s&&SV.bad&&!S){svRecover();return}if(ui.t)render()})();

@@ -2931,3 +2931,14 @@ body:has(.t-maf) #cmpop{display:none!important}
 
 /* rename a song: button and the locked name field (song-rename.js) */
 .srnb{min-height:40px;border-color:#f07bb0!important;color:#b0175c;touch-action:manipulation}input.srnf{cursor:pointer}
+
+/* accounts + online save (cloud-save.js) */
+.ocl{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:left}.ocl p{margin:0}
+.oclf{display:flex;flex-direction:column;gap:4px}.oclf input{font-size:16px;width:100%;min-height:44px;box-sizing:border-box}.oclf small{opacity:.75}
+.oclerr{color:#b3123f;font-weight:700}.oclcode{font:700 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-align:center;padding:14px 8px;border:2px dashed #d58bb4;border-radius:14px;background:#fff8fc;color:#43254f;user-select:all;overflow-wrap:anywhere}
+.oclck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.oclck input{width:22px;height:22px}
+.ocll{border:0;background:none;font:inherit;font-weight:700;color:#8a3fa0;text-decoration:underline;min-height:44px;cursor:pointer}
+.oclsv{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #ead3e4;border-radius:14px;background:#fffafd}.oclsv b{font-size:18px;overflow-wrap:anywhere}
+.oclttl{display:flex;flex-direction:column;gap:10px;margin-top:10px;width:100%}.oclacc{display:flex;gap:10px}.oclacc .b{flex:1;min-height:46px}
+.oclbx{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:12px;border-radius:16px;background:rgba(255,251,245,.96);color:#4c2a5c;text-align:center}.oclbx p{margin:0}.oclbx .b{min-height:42px;justify-content:center;text-align:center}
+.oclwho{margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,251,245,.94);color:#4c2a5c;text-align:center;font-size:14px}

@@ -1780,3 +1780,9 @@ Management › Display, **off by default** (stored with the display options, not
 ## Rename a song after the announcement (`js/ui/song-rename.js`)
 - "Rename song" is shown for announced songs in Single Production and on the announcement page, and for every song, single and album in the Song Library. A locked name field opens the same window when it is tapped.
 - All copies of the name change together (single, tracklists, covers, histories, calendar, finance projects, charts, posts). If another song or artist has the same name, only records that belong to this song are changed. Earlier names are kept on the song.
+
+## Accounts and online save
+
+- `functions/api/[[path]].js` (Cloudflare Pages Function, only for `/api/*`, see `_routes.json`): register, log in, recovery code, change password, delete account, upload and download of a save in parts. Needs a D1 database bound to the Pages project with the variable name `DB`; tables create themselves. `/api/ping` answers `{"ok":1,"db":true}` when it works; until then the game hides the feature.
+- `js/ui/cloud-save.js`: the player side (title screen, Management › Agency & Save). The save goes online about every 3 minutes at most after an autosave; a save from another device is never overwritten without asking.
+- `js/ui/stability.js`: opening the browser storage is retried, and the title screen says so when it cannot be read instead of "no saved game".
