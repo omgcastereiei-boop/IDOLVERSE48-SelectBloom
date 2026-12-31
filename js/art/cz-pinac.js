@@ -321,7 +321,7 @@ const addSong=(L)=>{const a0=CZ_PRESETS.length;if(!SONG_I.size){K2_GRP.forEach(g
 // =====================================================================================
 //  "Shonichi": dark wine-brown pinstripe jackets with red cord edges (keys sn…)
 // =====================================================================================
-const SN='#25212c',SS='#d6bda6',SR='#cf2f3d',SL='#edeff7',SD='#a01f2d',SNB='#2b2523';
+const SN='#23264a',SS='#bcc0de',SR='#a82a58',SL='#eceefa',SD='#6b2044',SNB='#191822';
 const twin=(d,s,w=.42)=>k2S(d,s,w); // main stripe
 const cord=(d,c,w=.62)=>k2S(d,k2D(c,.45),w+.3)+k2S(d,c,w)+k2S(d,k2W(c,.4),w*.4,'stroke-dasharray=".5 .7"');
 const slim=y=>1.4+(y>64?(y-64)*.24:0),snH=y=>k2Hw(y)+slim(y);
@@ -361,18 +361,18 @@ k2Bot('snWrap','Pinstripe wrap skirt, side pleats & red line',SN,SS,SR,{},(B,f)=
 czxAdd('bod','snCor','High waist, horizontal stripes',{z:'mid',zs:['mid'],ax:50,ay:66,mv:4,sc:[.9,1.15],rot:0,tags:['Bodice','School'],col:[SN,SS,'#a79c9a'],draw:E=>{const c=E.c1,s=E.c2,l=line(c),L=[];for(let i=0;i<=14;i++)L.push(60.5+i*1.05);const P=k=>L.map(y=>[50-k*(k2Hw(y)+.9),y]),d=o4Pd([...P(1),...P(-1).reverse()])+`Q50 59 ${Q(50-k2Hw(60.5)-.9)} 60.500Z`;
  return k2P(d,E.f,l,.36)+[62.2,63.8,65.4,67,68.6,70.2,71.8,73.4].map((y,i)=>k2S(o4Pd(o4Arc(y,.8,.7)),i%2?mixc(c,s,.55):s,i%2?.32:.48)).join('')}});
 // ---- ties, chains, hair ------------------------------------------------------------------------------------------------------------
-k2A('nck','snTie','Red necktie',{ay:58,vars:['Long, loosened','Short, tucked in']},[SR,'#8f1626',SR],E=>{const c=E.c1,l=k2D(c,.42),v=E.v|0,b=v?`M48.900 50.600L47.900 56.500L50 59.800L52 56.500L51.200 50.600Z`:`M48.900 50.800Q48.600 60 46.400 70.500L48.700 74.500L51.800 71.300Q52.300 60 51.300 50.800Z`;
+k2A('nck','snTie','Red necktie',{ay:58,vars:['Long, loosened','Short, tucked in']},[SR,'#741a3e',SR],E=>{const c=E.c1,l=k2D(c,.42),v=E.v|0,b=v?`M48.900 50.600L47.900 56.500L50 59.800L52 56.500L51.200 50.600Z`:`M48.900 50.800Q48.600 60 46.400 70.500L48.700 74.500L51.800 71.300Q52.300 60 51.300 50.800Z`;
  return k2Both(k=>k2P(`M${X(k,.6)} 47.600L${X(k,3.8)} 46.200L${X(k,3.4)} 48.200L${X(k,.6)} 50Z`,E.c2,l,.24))+k2P(b,E.f,l,.36)+k2S(v?'M49.200 52Q49 55 50 58':'M49.700 53Q49.700 61 48 70',E.c2,.5,'opacity=".6"')+k2S(v?'M50.700 52.500L51 56':'M50.700 53Q51.200 61 50.600 68',k2W(c,.4),.45,'opacity=".6"')+k2P('M48 47.600H52L51.300 51.300Q50 51.900 48.800 51.300Z',E.f,l,.34)});
-k2A('nck','snRib','Red ribbon tie, long ends',{ay:52,vars:['Long ends','Wide scarf knot']},[SR,'#8f1626',SR],E=>{const c=E.c1,l=k2D(c,.42),v=E.v|0,w=v?1.5:1;return k2Both(k=>k2P(`M${X(k,.4)} 47.200L${X(k,4.200)} 45.400L${X(k,4)} 46.900L${X(k,.4)} 48.800Z`,E.c2,l,.22))
+k2A('nck','snRib','Red ribbon tie, long ends',{ay:52,vars:['Long ends','Wide scarf knot']},[SR,'#741a3e',SR],E=>{const c=E.c1,l=k2D(c,.42),v=E.v|0,w=v?1.5:1;return k2Both(k=>k2P(`M${X(k,.4)} 47.200L${X(k,4.200)} 45.400L${X(k,4)} 46.900L${X(k,.4)} 48.800Z`,E.c2,l,.22))
  +k2P(`M49.600 48.400L${47.700-w*.5} ${v?56:60}L${48.200} ${v?55.200:59.300}L${48.900+w*.3} ${v?56.600:60.600}L50.400 48.600Z`,E.f,l,.28)+k2P(`M50 48.400L${51.400-w*.2} ${v?58:63.500}L${52.200} ${v?57:62.500}L${53+w*.4} ${v?58:63.500}L51.200 48.200Z`,E.f,l,.28)
  +k2G(50.100,48.200,.62*w+.3,`<path d="M0 0C-1.500 -2 -4.200 -2.300 -4.700 -1.100C-4.600 .8 -2.200 1.500 0 0ZM0 0C1.500 -2 4.200 -2.300 4.700 -1.100C4.600 .8 2.200 1.500 0 0Z" fill="${c}" stroke="${l}" stroke-width=".36"/><path d="M-3.600 -.8Q-2 -.9 -.8 -.1M3.600 -.8Q2 -.9 .8 -.1" stroke="${E.c2}" stroke-width=".4" fill="none"/><rect x="-.9" y="-1" width="1.800" height="2" rx=".5" fill="${c}" stroke="${l}" stroke-width=".32"/>`)});
 k2A('belt','snChain','Skirt chains, three strands',{ay:78,vars:['On the right','On the left']},['#b9b2b4','#8d8588','#d8d2d4'],E=>{const g=[[53,73.4,63,75.4,5.5],[53.4,74.2,63.8,78,7.4],[54,75.2,64.4,81,8.6]].map(([a,b,x,y,s],i)=>czxChain(czxCurve(a,b,x,y,s,16),k2D(E.c1,.4),1.15).replace(/stroke-width="\.26"/g,'stroke-width=".55"')+czxChain(czxCurve(a,b,x,y,s,16),i==1?E.c3:E.c1,1.15)).join('')+k2Btn(53.3,74,.6,E.c1);return(E.v|0)?czxMir(g):g});
 try{const SNL=(B,id)=>{const c=o4H(B.c1,SN);return o4LapP(id,4,8,`<rect width="4" height="8" fill="${c}"/><path d="M1 0V8" stroke="${o4H(B.c2,SS)}" stroke-width=".42"/><path d="M1.700 0V8" stroke="${mixc(c,o4H(B.c2,SS),.5)}" stroke-width=".2"/>`)};Object.assign(CZX_LAP,{snYoke:SNL,snWrap:SNL})}catch(e){}
 s6A('snBt','Dark laced combat boots','บูทคอมแบทสีเข้มผูกเชือก',K=>s6Boot(K,14.500,{B:8.100,w:2.700,p:1.100})+s6Heel(K,8.300,K.a)
- +K.p('M-1.300 -14.200Q0 -13.500 1.300 -14.200L1.700 1.700Q.300 2.700 -1.300 1.700Z',s6D(K.c,.3),s6L(K.c),.24)+s6Lace(K,-13,1.500,1.050,1.400,9,'#5f5650','#8f857c')
- +K.s('M-2.700 -13.300Q0 -12.200 2.700 -13.300',k2W(K.c,.28),.34)+K.s('M-1.900 3.700Q.6 2.500 3.300 3.900',k2W(K.c,.34),.28,'stroke-dasharray=".5 .4"')+K.gl('M-1.900 -10V-3',.9,.35),SNB,'#171314','#8d8078');
+ +K.p('M-1.300 -14.200Q0 -13.500 1.300 -14.200L1.700 1.700Q.300 2.700 -1.300 1.700Z',s6D(K.c,.3),s6L(K.c),.24)+s6Lace(K,-13,1.500,1.050,1.400,9,'#4d4c5c','#84849a')
+ +K.s('M-2.700 -13.300Q0 -12.200 2.700 -13.300',k2W(K.c,.28),.34)+K.s('M-1.900 3.700Q.6 2.500 3.300 3.900',k2W(K.c,.34),.28,'stroke-dasharray=".5 .4"')+K.gl('M-1.900 -10V-3',.9,.35),SNB,'#0f0e15','#84849a');
 // ---- presets -------------------------------------------------------------------------------------------------------------------------
-const sn=(v,o)=>set({top:P('paShirt',SL,WH,'#ffffff'),collar:P('paCollar',SL,'#b7aed0','#ffffff'),outer:P('snJkt',SN,SS,SR,{v}),bottom:P('snYoke',SN,SS,SR,{v:1}),shoes:P('s6snBt',SNB,'#171314'),legs:P('knee',SD,'#ffffff'),...o});
+const sn=(v,o)=>set({top:P('paShirt',SL,WH,'#ffffff'),collar:P('paCollar',SL,'#b7aed0','#ffffff'),outer:P('snJkt',SN,SS,SR,{v}),bottom:P('snYoke',SN,SS,SR,{v:1}),shoes:P('s6snBt',SNB,'#0f0e15'),legs:P('knee',SD,'#ffffff'),...o});
 addSong([
  ['Shonichi 1','Shonichi 1',sn(0,{bottom:P('snWrap',SN,SS,SR),nck:it('snTie',{v:1}),belt:it('snChain')})],
  ['Shonichi 2','Shonichi 2',sn(1,{nck:it('snTie')})],
