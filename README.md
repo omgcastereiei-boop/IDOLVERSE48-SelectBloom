@@ -1778,5 +1778,5 @@ Management › Display, **off by default** (stored with the display options, not
 - Bloom Social payments of one day are shared out over the fan cohorts in one pass, and the fanbase is merged again only when it has really grown.
 
 ## Rename a song after the announcement (`js/ui/song-rename.js`)
-- "Rename song" is shown for announced songs in Single Production and on the announcement page, and for every song in the Song Library (released ones too).
+- "Rename song" is shown for announced songs in Single Production and on the announcement page, and for every song, single and album in the Song Library. A locked name field opens the same window when it is tapped.
 - All copies of the name change together (single, tracklists, covers, histories, calendar, finance projects, charts, posts). If another song or artist has the same name, only records that belong to this song are changed. Earlier names are kept on the song.

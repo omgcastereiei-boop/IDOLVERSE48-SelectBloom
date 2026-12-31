@@ -2928,3 +2928,6 @@ body:has(.t-maf) #cmpop{display:none!important}
 .gdart svg.thart{width:100%;height:auto;border-radius:12px;display:block}
 .hslv{display:block;width:100%;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
 .mlbar select{padding-right:34px}
+
+/* rename a song: button and the locked name field (song-rename.js) */
+.srnb{min-height:40px;border-color:#f07bb0!important;color:#b0175c;touch-action:manipulation}input.srnf{cursor:pointer}
