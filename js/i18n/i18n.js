@@ -27,6 +27,8 @@ function i18nSent(k){if(k.length<12||!/[.!?…][”"]?\s+\S/.test(k))return null
  const out=[];let hit=0;for(let i=0;i<P.length;){let done=0;for(let j=P.length;j>i;j--){const seg=P.slice(i,j).join(' '),q=seg.match(/^([“"]?)([\s\S]*?)([”"]?)$/),r=i18nExact(seg)??(q[1]||q[3]?i18nExact(q[2]):null);if(r!=null){out.push(I18N_TH[seg]!=null||!(q[1]||q[3])||i18nExact(seg)!=null?r:q[1]+r+q[3]);hit++;i=j;done=1;break}}if(!done){out.push(P[i]);i++}}
  if(!hit)return null;return out.map(x=>/[A-Za-z]{2}/.test(x)&&!/[\u0E00-\u0E7F]/.test(x)?trCore(x):x).join(' ')}
 function trCore(k){const D=I18N_TH;if(D[k]!=null)return D[k];i18nBuild();
+ // a “·” inside a quoted name does not separate two texts
+ {const z=k.replace(/^(["“])([^"”]* · [^"”]*)(?=["”] )/,m=>m.split(' · ').join(' \uE002 '));if(z!==k){const r=i18nExact(z);if(r!=null)return r.split('\uE002').join('·')}}
  {const q=k.match(/^([“"])([^“”"]+)([”"])$/);if(q){const r=i18nExact(q[2])??i18nSent(q[2]);if(r!=null)return q[1]+r+q[3]}}
  {const r=i18nSent(k);if(r!=null)return r}
  const T=dotOnly=>{for(const[re,t,dot,raw]of i18nCand(k)){if(dotOnly&&!dot)continue;const m=k.match(re);if(m&&!m.slice(1).some(g=>g&&/[.!?][”"]?\s+[A-Z“"]/.test(g)))return t.replace(/\{(\d)\}/g,(_,i)=>raw&&raw.has(+i)?m[+i+1]:i18nCap(m[+i+1]))}return null};

@@ -44,7 +44,7 @@ function cztItem(cat,key){const E=ui.czE;if(!E)return;E.cat=cat;czItem(cat,key)}
 function cztNavHtml(E){const L=cztList(),cur=cztCur(E,L);return CZT_SEC.map(([sk,sn])=>{const U=L.filter(u=>u.sec==sk);if(!U.length)return'';const cnt=u=>u.items.filter(([c,k])=>cztOn(E,c,k)).length,tot=U.reduce((a,u)=>a+cnt(u),0);
   return`<div class="czsh">${sn}${tot?` <i>${tot}</i>`:''}</div><div class="czsr">${U.map(u=>{const n=cnt(u);return`<button role="tab" class="${u.k==cur?'on':''}" onclick="cztOpen('${u.k}')"><b>${u.n}</b>${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>`}).join('')}
 function cztItemsHtml(E){const L=cztList(),cur=cztCur(E,L),u=L.find(x=>x.k==cur);if(!u)return'';const F=ui.czxF=ui.czxF||{q:''},q=(F.q||'').toLowerCase(),I=u.items.filter(([c,k,n])=>!q||n.toLowerCase().includes(q));
- const srch=u.items.length>14?`<div class="czxfil"><input placeholder="Search ${esc(u.n.toLowerCase())}" value="${esc(F.q||'')}" onchange="ui.czxF.q=this.value;render()"></div>`:'';
+ const srch=u.items.length>14?`<div class="czxfil"><input placeholder="${i18nLang()=='th'?'ค้นหา'+esc(tr(u.n)):'Search '+esc(u.n.toLowerCase())}" value="${esc(F.q||'')}" onchange="ui.czxF.q=this.value;render()"></div>`:'';
  return srch+`<div class="czitems">${I.map(([c,k,n])=>{const C=cztCat(c),on=cztOn(E,c,k),sel=cztSel(E,c,k)&&(on||!C.multi);return`<button class="czitem ${on?'on':''} ${sel?'sel':''}" onclick="cztItem('${c}','${k}')" title="${C.multi?(on?'Click to edit':'Click to add'):esc(n)}">${czThumb(c,k)}<small>${esc(n)}${C.multi&&on?' ✓':''}</small></button>`}).join('')||'<p class="st">No piece matches.</p>'}</div>`}
 {const f=czGridHtml;czGridHtml=function(E){let h=f.apply(this,arguments);try{
   // navigation

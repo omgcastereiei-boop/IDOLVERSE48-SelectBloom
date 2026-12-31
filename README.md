@@ -1734,6 +1734,10 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Eight more looks in the preset group "H2" (35 in all): navy uniform with pink piping, bell leg covers and a heart bag (beret / bow clips); four different ivory lace dresses; fur jacket, crop top and layered denim mini (black / red).
 - Every part is a normal costume piece (recolourable, usable alone). New headpieces are on the page "H2 headpieces".
 
+## Costume pack "Pinstripe Academy" and song costumes (`js/art/cz-pinac.js`)
+
+Pack supplied by the producer: 115 presets in the groups Idol Styles Costume (42), B3 (61) and K5 (12), with all their separate, recolourable pieces (prefixes `pa cs gb rb sn sm tn pj js tm jd ys bs bc pr sa gk er wn`). Loaded after every other costume script; presets are appended, so older preset numbers stay the same.
+
 ## H2 outfits, part 3 (`js/art/cz-h2d.js`, `js/ui/cz-h2d-ui.js`)
 
 - 22 more looks in the preset group "H2" (57 in all): dark blazer with gold and red piping (buttoned / open); four wedding dresses with flowers in the hair, long gloves and a bow behind; four fringed western designs, each in yellow, orange, red and blue.
