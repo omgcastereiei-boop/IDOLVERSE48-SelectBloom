@@ -321,7 +321,7 @@ const addSong=(L)=>{const a0=CZ_PRESETS.length;if(!SONG_I.size){K2_GRP.forEach(g
 // =====================================================================================
 //  "Shonichi": dark wine-brown pinstripe jackets with red cord edges (keys sn…)
 // =====================================================================================
-const SN='#3f2830',SS='#dcc3b8',SR='#d02a3a',SL='#e4dff2',SD='#7d1b33';
+const SN='#25212c',SS='#d6bda6',SR='#cf2f3d',SL='#edeff7',SD='#a01f2d',SNB='#2b2523';
 const twin=(d,s,w=.42)=>k2S(d,s,w); // main stripe
 const cord=(d,c,w=.62)=>k2S(d,k2D(c,.45),w+.3)+k2S(d,c,w)+k2S(d,k2W(c,.4),w*.4,'stroke-dasharray=".5 .7"');
 const slim=y=>1.4+(y>64?(y-64)*.24:0),snH=y=>k2Hw(y)+slim(y);
@@ -353,7 +353,7 @@ k2Bot('snYoke','Pinstripe pleated skirt, striped yoke',SN,SS,SR,{},(B,f)=>{const
  for(let i=1;i<n;i++){const t=i/n;g+=k2P(`M${K.P(t,sy).map(Q).join(' ')}L${K.P(t-.012,1).map(Q).join(' ')}L${K.P(t+.022,.985).map(Q).join(' ')}Z`,k2D(c,.55),null)}
  for(let i=0;i<n;i++){const t=(i+.62)/n;g+=k2S(K.ln(t,sy,t,.99),s,.42)+k2S(K.ln(t+.02,sy,t+.02,.99),fine,.2)}
  const y=K.q(0,1,0,sy);g+=k2P(y,f,l,.34)+[.2,.245,.29,.335,.375].map((z,i)=>k2S(K.hz(z),i%2?fine:s,i%2?.3:.5)).join('')+k2S(K.hz(sy),k2D(c,.5),.4)+k2Btn(...K.P(.24,.31),.6,'#a79c9a')+k2Btn(...K.P(.76,.31),.6,'#a79c9a');
- return{svg:g+(v?cord(K.hz(.93),o4H(B.c3,SR),.3):''),hem:94}},['Plain hem','Red line at the hem']);
+ return{svg:g+(v?cord(K.hz(.985),o4H(B.c3,SR),.36):''),hem:94}},['Plain hem','Red line at the hem']);
 k2Bot('snWrap','Pinstripe wrap skirt, side pleats & red line',SN,SS,SR,{},(B,f)=>{const c=o4H(B.c1,SN),s=o4H(B.c2,SS),r=o4H(B.c3,SR),l=line(c),fine=mixc(c,s,.5),K=o4Fan(k2Hw(69)+.9,18.6,91.5,{p:.72,sg:1.8}),z=.6;let g=k2P(K.q(0,1),f,l,.42);
  [.66,.73,.8,.87,.94].forEach(t=>{g+=k2P(`M${K.P(t,.05).map(Q).join(' ')}L${K.P(t-.02,1).map(Q).join(' ')}L${K.P(t+.022,.99).map(Q).join(' ')}Z`,k2D(c,.55),null)+k2S(K.ln(t+.03,.04,t+.034,.99),s,.36)});
  const fr=K.q(0,z,0,1,0,z+.04);g+=k2P(fr,f,l,.4)+[.05,.13,.21,.29,.37,.45,.53].map(t=>k2S(K.ln(t,.02,t*1.05,.99),s,.42)+k2S(K.ln(t+.02,.02,t*1.05+.02,.99),fine,.2)).join('')+cord(K.hz(.9,0,z+.036),r,.36)+cord(K.hz(.9,z+.05,1),r,.3)+k2S(K.ln(z,.02,z+.04,1),k2W(c,.2),.3);
@@ -368,8 +368,11 @@ k2A('nck','snRib','Red ribbon tie, long ends',{ay:52,vars:['Long ends','Wide sca
  +k2G(50.100,48.200,.62*w+.3,`<path d="M0 0C-1.500 -2 -4.200 -2.300 -4.700 -1.100C-4.600 .8 -2.200 1.500 0 0ZM0 0C1.500 -2 4.200 -2.300 4.700 -1.100C4.600 .8 2.200 1.500 0 0Z" fill="${c}" stroke="${l}" stroke-width=".36"/><path d="M-3.600 -.8Q-2 -.9 -.8 -.1M3.600 -.8Q2 -.9 .8 -.1" stroke="${E.c2}" stroke-width=".4" fill="none"/><rect x="-.9" y="-1" width="1.800" height="2" rx=".5" fill="${c}" stroke="${l}" stroke-width=".32"/>`)});
 k2A('belt','snChain','Skirt chains, three strands',{ay:78,vars:['On the right','On the left']},['#b9b2b4','#8d8588','#d8d2d4'],E=>{const g=[[53,73.4,63,75.4,5.5],[53.4,74.2,63.8,78,7.4],[54,75.2,64.4,81,8.6]].map(([a,b,x,y,s],i)=>czxChain(czxCurve(a,b,x,y,s,16),k2D(E.c1,.4),1.15).replace(/stroke-width="\.26"/g,'stroke-width=".55"')+czxChain(czxCurve(a,b,x,y,s,16),i==1?E.c3:E.c1,1.15)).join('')+k2Btn(53.3,74,.6,E.c1);return(E.v|0)?czxMir(g):g});
 try{const SNL=(B,id)=>{const c=o4H(B.c1,SN);return o4LapP(id,4,8,`<rect width="4" height="8" fill="${c}"/><path d="M1 0V8" stroke="${o4H(B.c2,SS)}" stroke-width=".42"/><path d="M1.700 0V8" stroke="${mixc(c,o4H(B.c2,SS),.5)}" stroke-width=".2"/>`)};Object.assign(CZX_LAP,{snYoke:SNL,snWrap:SNL})}catch(e){}
+s6A('snBt','Dark laced combat boots','บูทคอมแบทสีเข้มผูกเชือก',K=>s6Boot(K,14.500,{B:8.100,w:2.700,p:1.100})+s6Heel(K,8.300,K.a)
+ +K.p('M-1.300 -14.200Q0 -13.500 1.300 -14.200L1.700 1.700Q.300 2.700 -1.300 1.700Z',s6D(K.c,.3),s6L(K.c),.24)+s6Lace(K,-13,1.500,1.050,1.400,9,'#5f5650','#8f857c')
+ +K.s('M-2.700 -13.300Q0 -12.200 2.700 -13.300',k2W(K.c,.28),.34)+K.s('M-1.900 3.700Q.6 2.500 3.300 3.900',k2W(K.c,.34),.28,'stroke-dasharray=".5 .4"')+K.gl('M-1.900 -10V-3',.9,.35),SNB,'#171314','#8d8078');
 // ---- presets -------------------------------------------------------------------------------------------------------------------------
-const sn=(v,o)=>set({top:P('paShirt',SL,WH,'#ffffff'),collar:P('paCollar',SL,'#b7aed0','#ffffff'),outer:P('snJkt',SN,SS,SR,{v}),bottom:P('snYoke',SN,SS,SR),shoes:P('loafers','#24202a','#3a3440'),legs:P('knee',SD,'#ffffff'),...o});
+const sn=(v,o)=>set({top:P('paShirt',SL,WH,'#ffffff'),collar:P('paCollar',SL,'#b7aed0','#ffffff'),outer:P('snJkt',SN,SS,SR,{v}),bottom:P('snYoke',SN,SS,SR,{v:1}),shoes:P('s6snBt',SNB,'#171314'),legs:P('knee',SD,'#ffffff'),...o});
 addSong([
  ['Shonichi 1','Shonichi 1',sn(0,{bottom:P('snWrap',SN,SS,SR),nck:it('snTie',{v:1}),belt:it('snChain')})],
  ['Shonichi 2','Shonichi 2',sn(1,{nck:it('snTie')})],
