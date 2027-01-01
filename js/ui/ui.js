@@ -18,7 +18,7 @@ const SECS=[
  {k:'charts',n:'Charts & Sales',sh:'Charts',jp:'チャート',loc:'Broadcast Studio',sc:'charts',v:[['charts','Charts & Sales']]},
  {k:'audition',n:'Audition & Recruitment',sh:'Audition',jp:'オーディション',loc:'Audition Room',sc:'audition',v:[['audition','Auditions'],['audset','Probability Settings']]},
  {k:'manage',n:'Management & Settings',sh:'Manage',jp:'マネジメント',loc:'Management Office',sc:'manage',v:[['manage','Agency & Save'],['finances','Finances & Ledger']]}];
-const SC_VIEW={creator:'dressing',cover:'photo',roadshow:'tour',promo:'backstage',senbatsu:'rehearsal'},SUBLOC={creator:'Dressing Room',cover:'Photography Studio · CD Cover Studio',senbatsu:'Rehearsal Room · Senbatsu Formation',roadshow:'On Tour · Roadshow Map',albums:'Recording Studio · Album Production',groups:'Members’ Lounge · Team Board',audset:'Audition Room · Selection Committee',finances:'Management Office · Accounting',promo:'Backstage · Schedule Board'};
+const SC_VIEW={creator:'dressing',cover:'photo',roadshow:'tour',promo:'backstage',senbatsu:'rehearsal'},SUBLOC={creator:'Idol Design Atelier',cover:'Photography Studio · CD Cover Studio',senbatsu:'Rehearsal Room · Senbatsu Formation',roadshow:'On Tour · Roadshow Map',albums:'Recording Studio · Album Production',groups:'Members’ Lounge · Team Board',audset:'Audition Room · Selection Committee',finances:'Management Office · Accounting',promo:'Backstage · Schedule Board'};
 const secOf=v=>SECS.find(s=>s.v.some(x=>x[0]==v)||(s.hid||[]).includes(v))||SECS[0];
 function goSec(k){const s=SECS.find(x=>x.k==k)||SECS[0];view=s.v[0][0];render();try{window.scrollTo(0,0)}catch(e){}}
 function goView(v){view=v;render();try{window.scrollTo(0,0)}catch(e){}}

@@ -376,7 +376,7 @@ function fig(m,l){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{
 
 // ---- portrait (bust): same head + same costume, magnified ------------------------------
 // PT_HALF: member pictures show the member from the head to the waist, so an election rank at the bottom does not hide the costume.
-// Faces smaller than 50 px and pictures without a background keep the close crop.
+// Every size uses it, so a member looks the same on every page; only pictures without a background (covers) keep the close crop.
 const PT_CLOSE='0 0 100 120',PT_HALF='-16.5 -5 133 159.6';
 function ptBuild(m,s,nb,vb,ex,id){const hf=vb==PT_HALF;const H=headParts(m,ex,id),a=H.a,h=m.hue|0,D=H.D,sk=H.sk,B=bodyParts(m,a,0,id+'b',D,sk),inv=1/HK;
  const c1=m.bgc?tint(m.bgc,.25):hslx(h,80,95),c2=m.bgc?tint(m.bgc,.55):hslx(h+50,70,88);
@@ -384,7 +384,7 @@ function ptBuild(m,s,nb,vb,ex,id){const hf=vb==PT_HALF;const H=headParts(m,ex,id
  const bg=nb?'':`${hf?'<g transform="translate(-16.5 -5) scale(1.33)">':''}<rect width="100" height="120" fill="url(#${id}bg)"/><circle cx="78" cy="26" r="30" fill="url(#${id}bk)" opacity=".6"/><circle cx="14" cy="98" r="20" fill="url(#${id}bk)" opacity=".45"/><g fill="#fff" opacity=".85"><path d="M12 16l1.5 3.7 3.7 1.5-3.7 1.5-1.5 3.7-1.5-3.7-3.7-1.5 3.7-1.5z"/><path d="M90 78l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/><circle cx="86" cy="12" r="1.2"/><circle cx="20" cy="40" r=".9"/></g>${hf?'</g>':''}`;
  const T=`<g transform="scale(${N2(inv)}) translate(${N2(-HTX)} ${-HTY})">`;
  return`<svg viewBox="${vb||'0 0 100 120'}" ${s?`width="${s}"`:''} overflow="hidden" xmlns="http://www.w3.org/2000/svg"><defs>${H.defs}${bgd}<clipPath id="${id}fr">${hf?'<rect x="-16.5" y="-30" width="133" height="184.6"/>':'<rect y="-30" width="100" height="150"/>'}</clipPath></defs><g clip-path="url(#${id}fr)">${bg}${H.back}${T}${B.back}${B.neck}${B.torso}${B.collar}${B.arms}</g>${H.face}${H.feat}${H.brow}${H.bangs}${H.acc}${H.ties}${H.sl}${H.over}${H.top||''}</g></svg>`}
-function pt(m,s,nb,vb,ex){if(!vb&&!nb&&(!s||s>=50))vb=PT_HALF;const a=apEff(m);if(PT_LAZY&&!PT_INLINE&&!PT_RAW){const t=PT_LAZY(m,a,nb,vb,ex);/* same size as on a computer: without it a picture fills whatever space it finds */return s?t.replace('<svg',`<svg width="${s}"`):t}const k=JSON.stringify(['p4',m.id|0,m.hue|0,a,m.bgc||0,s||0,nb?1:0,vb||0,ex==null?'':ex]);let t=ART.cache.get(k);if(!t){t=ptBuild(m,s,nb,vb,ex,'§');if(ART.cache.size>ART_MAX)ART.cache.clear();ART.cache.set(k,t)}
+function pt(m,s,nb,vb,ex){if(!vb&&!nb)vb=PT_HALF;const a=apEff(m);if(PT_LAZY&&!PT_INLINE&&!PT_RAW){const t=PT_LAZY(m,a,nb,vb,ex);/* same size as on a computer: without it a picture fills whatever space it finds */return s?t.replace('<svg',`<svg width="${s}"`):t}const k=JSON.stringify(['p4',m.id|0,m.hue|0,a,m.bgc||0,s||0,nb?1:0,vb||0,ex==null?'':ex]);let t=ART.cache.get(k);if(!t){t=ptBuild(m,s,nb,vb,ex,'§');if(ART.cache.size>ART_MAX)ART.cache.clear();ART.cache.set(k,t)}
  if(PT_INLINE||typeof document=='undefined'||!document.body)return t.split('§').join('p'+(++PTC[0]));return ptUse(k,t)}
 // portraits are drawn ONCE into a hidden sprite (<symbol>) and every copy on screen is a tiny <use> reference:
 // a page with hundreds of faces stays small, so screens render and update much faster.

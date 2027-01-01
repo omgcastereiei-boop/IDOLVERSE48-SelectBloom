@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="0065bd075e">
+<meta name="art-v" content="6e74e5d509">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -3226,6 +3226,54 @@ main table th:has(+td),.mod table th:has(+td){background:#f0e6fb!important;color
 .mod>div>.c:first-child,.mod>div>div:first-child>.c:first-child{margin-top:32px}
 .gskpi>div,.stat4>div,.gscards>div{border:1.5px solid #dfbf7c}
 @media(min-width:701px) and (max-width:999px){.hd{flex-wrap:wrap}.hd .logo{order:1;flex:1}.hdb{order:2}.hud{order:3;flex:1 0 100%;justify-content:flex-start}}
+/* ---------------- idol design atelier: the Character Creator (js/ui/atelier-ui.js) ---------------- */
+.atl{--ath:98px;--atc:52px;--atp:212px}.atl svg.atic{width:20px;height:20px;flex:none}
+.atl .apcr{display:grid;grid-template-columns:clamp(340px,36vw,500px) minmax(0,1fr);gap:18px;align-items:start}
+/* the styling mirror */
+.atl .apside{position:sticky;top:calc(var(--ath) + 10px);z-index:6;padding:14px;text-align:center;border:2px solid #dcae52;border-radius:24px;background:linear-gradient(180deg,#fffdf8,#f7ecf8);box-shadow:0 0 0 5px rgba(255,250,240,.5),0 16px 36px rgba(48,16,88,.3)}
+.atl .atsel{margin-bottom:10px}.atl .atsel select{width:100%;margin:0;min-height:44px;padding:8px 40px 8px 16px;border:1.5px solid #dcae52;border-radius:14px;background-color:#fffefb;color:#43265f;font:800 15px Quicksand,sans-serif;box-shadow:inset 0 0 0 3px #fdf3e0}
+.atl .atst{position:relative;overflow:hidden;border-radius:18px;border:1.5px solid #e3c17a;padding:16px 10px 14px;background:radial-gradient(70% 46% at 50% 0,rgba(255,250,226,.95),transparent 72%),linear-gradient(90deg,rgba(150,104,196,.34),transparent 20% 80%,rgba(150,104,196,.34)),repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 10px,rgba(160,116,204,.13) 10px 22px,rgba(255,255,255,0) 22px 30px),linear-gradient(180deg,#efdff6,#dcc3ec 76%,#f3dccb 76.300%,#d9b6c9)}
+.atl .approw{position:relative;display:flex;gap:12px;align-items:flex-end;justify-content:center;height:auto}
+.atl .approw>svg{box-sizing:border-box;width:58%;height:auto;max-width:none;padding:15px;border-radius:26px 26px 18px 18px;border:2px solid #cf9f45;background:radial-gradient(circle,#fffef2 0 2.700px,#ffdf9a 3.500px,rgba(255,214,130,0) 6px) 0 0/17px 17px round,linear-gradient(160deg,#fff7e6,#f2d9a2 55%,#fbeccb);box-shadow:0 0 22px rgba(255,232,170,.85),0 10px 22px rgba(70,24,100,.28)}
+.atl .apfull{position:relative;width:33%;flex:none}.atl .apfull svg{position:relative;z-index:1;width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(58,22,100,.26))}
+.atl .apfull::before{content:"";position:absolute;inset:-16px -18% 2%;background:linear-gradient(180deg,rgba(255,252,232,.9),rgba(255,246,220,.1));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.atl .apfull::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-7px;height:20px;border-radius:50%;background:radial-gradient(ellipse,#fffdf6 40%,#f4dfb4 62%,#cf9f45 68%,#a9752a 72%,transparent 73%)}
+.atl .atinfo{margin:10px 0 0;color:#6a5185;font-size:12.5px}.atl .atinfo b{color:#b8317c}
+/* three actions, three weights */
+.atl .atact{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.atl .atact .b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0;border-radius:15px;padding:8px 10px}
+.atl .atrnd{background:linear-gradient(180deg,#f4eaff,#dfcbf6);border:1.5px solid #a77bd6;color:#54287f}.atl .atrst{background:#fffefb;border:1.5px dashed #c79a4a;color:#7c5a22;box-shadow:none}
+.atl .atsav{grid-column:1/-1;font-size:15px;min-height:52px!important;border:2px solid #ffe0a0;box-shadow:0 6px 18px rgba(176,50,150,.42),inset 0 1px 0 rgba(255,255,255,.6)}.atl .atsav.dirty .atic{animation:atBeat 1.4s ease-in-out infinite}
+@keyframes atBeat{0%,60%,100%{transform:none}30%{transform:scale(1.22)}}body.nomo .atl *,body.lite .atl *{animation:none!important;transition:none!important}
+/* categories */
+.atl .atmain{min-width:0}.atl .apnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px;border:1.5px solid #dcae52;border-radius:20px;background:rgba(255,252,247,.94);box-shadow:0 8px 22px rgba(58,22,100,.2)}
+.atl .apnav .b{display:inline-flex;align-items:center;gap:7px;min-height:42px;margin:0;padding:6px 14px 6px 10px;border-radius:13px;background:#fffefb;border:1.5px solid #e2cdea;color:#5b3a7c;box-shadow:none;font-size:13px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.atl .apnav .atic{color:#b0569f;transition:color .2s}.atl .apnav .b:focus-visible,.atl .tb:focus-visible,.atl .atact .b:focus-visible{outline:3px solid #7a3fd0;outline-offset:2px}
+.atl .apnav .on{background:linear-gradient(115deg,#ec62a3,#b24fbd 52%,#7a3fd0);border-color:#f6d68c;color:#fff;box-shadow:0 0 0 2px #fff6df,0 5px 14px rgba(150,50,160,.45)}.atl .apnav .on .atic{color:#fff2c9}
+@media(hover:hover){.atl .apnav .b:not(.on):hover{border-color:#dcae52;background:#fff6fb;transform:translateY(-1px)}.atl .tb:hover{transform:translateY(-3px);border-color:#dcae52}}
+/* option panels and cards */
+.atl .atbody>.c,.atl .atbody .fgp>.c{border:1.5px solid #dfbf7c;border-radius:20px;padding:16px;background:linear-gradient(180deg,#fffefa,#fcf5fb)}.atl .atbody>.c>b:first-child,.atl .atbody .fgp>.c>b:first-child{display:block;font-size:16px;color:#4b2470;padding-bottom:7px;margin-bottom:6px;background:linear-gradient(90deg,#dcae52,rgba(220,174,82,0) 80%) 0 100%/100% 1.5px no-repeat}
+.atl .apth{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:10px}
+.atl .apth .tb{position:relative;width:auto;min-width:0;padding:6px 6px 4px;gap:4px;border:1.5px solid #e6d3ec;border-radius:16px;background:linear-gradient(180deg,#fffefb,#f8eef9);box-shadow:0 3px 9px rgba(58,22,100,.12);color:#4f3270;transition:transform .16s,border-color .16s,box-shadow .16s}
+.atl .apth .tb svg{width:100%;max-width:none;height:auto;border-radius:11px;box-shadow:0 0 0 1px #ecd9ad}.atl .apth .tb small{font-size:11.5px;line-height:1.3;padding:2px 1px 3px;overflow-wrap:anywhere}
+.atl .apth .tb.on{border-color:#d6489a;background:linear-gradient(180deg,#fff3fa,#f3e3fb);box-shadow:0 0 0 2.5px #e874b4,0 0 0 4.5px #ffeec4,0 7px 16px rgba(160,50,150,.3);color:#8f2370;animation:atPick .28s cubic-bezier(.2,1.5,.4,1)}@keyframes atPick{from{transform:scale(.93)}}
+.atl .apth .tb.on::after{content:"";position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid #ffe9b0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-8.500' fill='none' stroke='%23fff' stroke-width='3.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/18px no-repeat,linear-gradient(135deg,#ec62a3,#7a3fd0);box-shadow:0 2px 6px rgba(80,20,100,.4)}
+.atl .fabar{padding:8px 10px;margin:0 0 12px;border:1.5px solid #dfbf7c;border-radius:14px;background:rgba(255,252,247,.94)}.atl .atbody input[type=range]:not(.aphue){accent-color:#c04aa4}.atl .atbody input[type=checkbox]{accent-color:#b24fbd}
+.atl .sw{width:34px;height:34px;border-radius:11px;border:2px solid #fff;box-shadow:0 0 0 1.5px #dfc68f,0 2px 5px rgba(58,22,100,.2)}.atl .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4.5px #d6489a}
+@media(min-width:1000px){.atl .approw>svg{width:60%}}
+@media(min-width:701px) and (max-width:1099px){.atl .apcr{grid-template-columns:minmax(290px,38%) minmax(0,1fr);gap:12px}.atl .apth{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}}
+/* phones: the mirror and the category row stay under the top bar, the options scroll */
+@media(max-width:700px){
+ .atl .apcr{display:block}.atl .apside{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:0 8px;top:calc(var(--ath) - var(--atc));padding:8px;border-radius:20px;box-shadow:0 0 0 3px rgba(255,250,240,.5),0 8px 18px rgba(48,16,88,.26)}
+ .atl .atsel{grid-column:1/-1;margin-bottom:8px}.atl .atst{padding:8px 6px;min-width:0}
+ .atl .approw{height:180px;gap:6px;align-items:center}.atl .approw>svg{box-sizing:border-box;height:178px;width:auto;padding:10px;border-radius:20px 20px 14px 14px;background-size:12px 12px,auto}.atl .apfull{width:auto;height:176px}.atl .apfull svg{height:176px;width:auto}
+ .atl .apside>.atinfo{display:none}.atl .apside .atact{display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:7px;margin:0}.atl .apside .atact .b{flex:1;flex-direction:column;gap:2px;min-height:44px!important;padding:4px;font-size:12px;line-height:1.2;white-space:normal}.atl .apside .atsav{flex:1.5!important}
+ .atl .atmain{margin-top:10px!important}.atl .apnav{position:sticky;top:calc(var(--ath) + var(--atp));z-index:5;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 12px;padding:7px 8px;border-radius:16px;scrollbar-width:none;overscroll-behavior-x:contain}.atl .apnav::-webkit-scrollbar{display:none}
+ .atl .apnav .b{flex:none;flex-direction:column;gap:2px;min-width:62px;min-height:50px;padding:5px 9px 4px;font-size:11.5px;line-height:1.25;justify-content:center}.atl .apnav .atg{margin-left:9px;position:relative}.atl .apnav .atg::before{content:"";position:absolute;left:-10px;top:9px;bottom:9px;width:1.5px;background:#dcae52;opacity:.75}
+ .atl .atbody>.c,.atl .atbody .fgp>.c{padding:12px}.atl .apth{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.atl .apth .tb{padding:4px 4px 2px;border-radius:14px}.atl .apth .tb small{font-size:10.5px}
+}
+@media(max-width:350px){.atl .apth{grid-template-columns:repeat(3,minmax(0,1fr))}.atl .apside{grid-template-columns:minmax(0,1fr) 78px}}
+@media(max-width:700px) and (max-height:740px){.atl .approw{height:140px}.atl .approw>svg{height:138px}.atl .apfull,.atl .apfull svg{height:136px}}
+@media(max-height:520px){.atl .apside,.atl .apnav{position:static!important}}
 
 </style>
 </head><body>
@@ -3985,7 +4033,7 @@ function fig(m,l){const a={...ap(m),of:l.of,oh:l.oh,ac:l.ac,...(l.cd?{cd:l.cd}:{
 
 // ---- portrait (bust): same head + same costume, magnified ------------------------------
 // PT_HALF: member pictures show the member from the head to the waist, so an election rank at the bottom does not hide the costume.
-// Faces smaller than 50 px and pictures without a background keep the close crop.
+// Every size uses it, so a member looks the same on every page; only pictures without a background (covers) keep the close crop.
 const PT_CLOSE='0 0 100 120',PT_HALF='-16.5 -5 133 159.6';
 function ptBuild(m,s,nb,vb,ex,id){const hf=vb==PT_HALF;const H=headParts(m,ex,id),a=H.a,h=m.hue|0,D=H.D,sk=H.sk,B=bodyParts(m,a,0,id+'b',D,sk),inv=1/HK;
  const c1=m.bgc?tint(m.bgc,.25):hslx(h,80,95),c2=m.bgc?tint(m.bgc,.55):hslx(h+50,70,88);
@@ -3993,7 +4041,7 @@ function ptBuild(m,s,nb,vb,ex,id){const hf=vb==PT_HALF;const H=headParts(m,ex,id
  const bg=nb?'':`${hf?'<g transform="translate(-16.5 -5) scale(1.33)">':''}<rect width="100" height="120" fill="url(#${id}bg)"/><circle cx="78" cy="26" r="30" fill="url(#${id}bk)" opacity=".6"/><circle cx="14" cy="98" r="20" fill="url(#${id}bk)" opacity=".45"/><g fill="#fff" opacity=".85"><path d="M12 16l1.5 3.7 3.7 1.5-3.7 1.5-1.5 3.7-1.5-3.7-3.7-1.5 3.7-1.5z"/><path d="M90 78l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/><circle cx="86" cy="12" r="1.2"/><circle cx="20" cy="40" r=".9"/></g>${hf?'</g>':''}`;
  const T=`<g transform="scale(${N2(inv)}) translate(${N2(-HTX)} ${-HTY})">`;
  return`<svg viewBox="${vb||'0 0 100 120'}" ${s?`width="${s}"`:''} overflow="hidden" xmlns="http://www.w3.org/2000/svg"><defs>${H.defs}${bgd}<clipPath id="${id}fr">${hf?'<rect x="-16.5" y="-30" width="133" height="184.6"/>':'<rect y="-30" width="100" height="150"/>'}</clipPath></defs><g clip-path="url(#${id}fr)">${bg}${H.back}${T}${B.back}${B.neck}${B.torso}${B.collar}${B.arms}</g>${H.face}${H.feat}${H.brow}${H.bangs}${H.acc}${H.ties}${H.sl}${H.over}${H.top||''}</g></svg>`}
-function pt(m,s,nb,vb,ex){if(!vb&&!nb&&(!s||s>=50))vb=PT_HALF;const a=apEff(m);if(PT_LAZY&&!PT_INLINE&&!PT_RAW){const t=PT_LAZY(m,a,nb,vb,ex);/* same size as on a computer: without it a picture fills whatever space it finds */return s?t.replace('<svg',`<svg width="${s}"`):t}const k=JSON.stringify(['p4',m.id|0,m.hue|0,a,m.bgc||0,s||0,nb?1:0,vb||0,ex==null?'':ex]);let t=ART.cache.get(k);if(!t){t=ptBuild(m,s,nb,vb,ex,'§');if(ART.cache.size>ART_MAX)ART.cache.clear();ART.cache.set(k,t)}
+function pt(m,s,nb,vb,ex){if(!vb&&!nb)vb=PT_HALF;const a=apEff(m);if(PT_LAZY&&!PT_INLINE&&!PT_RAW){const t=PT_LAZY(m,a,nb,vb,ex);/* same size as on a computer: without it a picture fills whatever space it finds */return s?t.replace('<svg',`<svg width="${s}"`):t}const k=JSON.stringify(['p4',m.id|0,m.hue|0,a,m.bgc||0,s||0,nb?1:0,vb||0,ex==null?'':ex]);let t=ART.cache.get(k);if(!t){t=ptBuild(m,s,nb,vb,ex,'§');if(ART.cache.size>ART_MAX)ART.cache.clear();ART.cache.set(k,t)}
  if(PT_INLINE||typeof document=='undefined'||!document.body)return t.split('§').join('p'+(++PTC[0]));return ptUse(k,t)}
 // portraits are drawn ONCE into a hidden sprite (<symbol>) and every copy on screen is a tiny <use> reference:
 // a page with hundreds of faces stays small, so screens render and update much faster.
@@ -9404,7 +9452,7 @@ function clearOv(gid,tid){const L=S.members.filter(m=>m.tid==tid&&m.cosOv!=null)
 function setMemCos(mid,v){get(mid).cosOv=v=='team'?null:v=='own'?-1:+v;render()}
 function mcard(m){const r=rar(m),rl=roles(m);return`<div class="mc r${r}" onclick="ui.ptab='stats';ui.mod={t:'prof',id:${m.id}};render()">${ptc(m)}<i class="rb">${r}</i><span class="mcpop" title="Popularity">♥ ${m.pop}</span><div class="np"><b>${esc(m.name)}</b><span>${ord(m.gen||1)} Gen · ${esc(teamLbl(m))}</span>${rl.length?`<span class="mcrole">★ ${esc(rl[0])}</span>`:''}<span style="font-size:10px;opacity:.9">Vo ${skV(m,'sing')} · Da ${skV(m,'dance')} · Pf ${skV(m,'cha')}</span><div class="mini">${SK.map(k=>`<u style="--v:${m[k]}%"></u>`).join('')}</div></div></div>`}
 function profHtml(m,cand){const r=rar(m),g=grp(m.group),t=teamOf(m),tab=cand?'stats':(ui.ptab||'stats'),bd=(x,c)=>`<span class="tag" style="background:${c||'var(--lv2)'};${c?'color:#fff;text-shadow:0 1px 1px #0005':''}">${x}</span>`;
- const head=`<div class="pf"><div class="pfart" style="--pa:${t&&isAct(m)?tint(t.color,.7):'#fde3ec'}">${chFull(m)}<div class="pfp">${pt(cand?m:{...m,bgc:bgOf(m)},0,0,PT_CLOSE)}</div></div><div style="flex:1 1 220px"><h2 class="ht">${esc(m.name)}</h2><div class="st">Real name: ${esc(m.real||m.name)}</div><div><span class="tag rr${r}">${r} · ${RN2[r]}</span>${bd(esc(g?g.name:'No group'),g&&g.color)}${bd(cand?'Candidate':ord(m.gen||1)+' Generation')}${t&&isAct(m)?bd(esc(t.name),t.color):''}${cand?'':isAct(m)&&t?bd('Active Member'):`<span class="tag" style="background:#ece8f3;color:#5d5170;border:1px solid #cfc8dc">${esc(TL())}</span>`}</div><div class="st">${m.age}y · ${natLabel(m)}</div>${cand?'':roleLine(m)}</div></div>`;
+ const head=`<div class="pf"><div class="pfart" style="--pa:${t&&isAct(m)?tint(t.color,.7):'#fde3ec'}">${chFull(m)}<div class="pfp">${pt(cand?m:{...m,bgc:bgOf(m)})}</div></div><div style="flex:1 1 220px"><h2 class="ht">${esc(m.name)}</h2><div class="st">Real name: ${esc(m.real||m.name)}</div><div><span class="tag rr${r}">${r} · ${RN2[r]}</span>${bd(esc(g?g.name:'No group'),g&&g.color)}${bd(cand?'Candidate':ord(m.gen||1)+' Generation')}${t&&isAct(m)?bd(esc(t.name),t.color):''}${cand?'':isAct(m)&&t?bd('Active Member'):`<span class="tag" style="background:#ece8f3;color:#5d5170;border:1px solid #cfc8dc">${esc(TL())}</span>`}</div><div class="st">${m.age}y · ${natLabel(m)}</div>${cand?'':roleLine(m)}</div></div>`;
  const tabs=cand?'':`<div class="row"><button class="b s ${tab=='stats'?'on':''}" onclick="ui.ptab='stats';render()">Member Stats</button><button class="b s ${tab=='disc'?'on':''}" onclick="ui.ptab='disc';render()">Discography &amp; Achievements</button><button class="b s ${tab=='gal'?'on':''}" onclick="ui.ptab='gal';render()">Gallery</button></div>`;
  if(tab=='disc')return head+tabs+histHtml(m)+tlHtml(m);
  if(tab=='gal')return head+tabs+galHtml(m);
@@ -10264,6 +10312,30 @@ const BENV=(()=>{
   const man=(c,c2)=>shade(40)+P('M0 -60V-10M-30 0L0 -20L30 0','none',St(G,7,'stroke-linecap="round"'))+P('M-22 -190C-34 -168 -26 -140 -18 -128L-64 -46Q0 -26 64 -46L18 -128C26 -140 34 -168 22 -190Q0 -178 -22 -190Z',c,St('#6b2f8c',2))+R(-19,-134,38,10,G)+P('M-52 -66Q0 -44 52 -66','none',St(c2,8))+C(0,-206,11,'#f3dcc8')+C(0,-160,7,c2);
   at(man('#ff8fc0','#fff'),[230,130,1.250],[60,310,1.350]);at(man('#8f63cf','#ffe08a'),[390,160,1.300],[230,360,1.400]);at(man('#fffaf2','#ff9fca'),[90,170,1.250],[-120,370,1.350]);at(R(-80,-330,160,330,G,'rx="78"')+R(-68,-318,136,306,'#ece8fd','rx="66"')+P('M-46 -60L20 -310h30L-10 -60Z','#fff','opacity=".6"')+E(0,0,96,14,G),[610,90,1.150],[330,60,1.150]);
   at(desk(330,'url(#iv)',{n:3})+`<g transform="translate(0 -110)">${rep(6,i=>R(-140+i*30,-34,24,34,['#ff9fca','#ffe08a','#8fc4f0','#b495e8','#fff','#e06aa6'][i],'rx="5"'))}${R(60,-44,74,34,'#4b2470',St(G,3,'rx="8"'))}${R(118,-62,14,34,'#4b2470')}${P('M126 -28v26','none',St('#d9d2ea',4))}</g>`,[-470,190,1.100],[-230,560,1.150]);at(chand(),[-60,-400,.85],[0,-690,1]);at(poster(110,150,'#fff0d8','#e08fc0',1),[250,-240,1],[70,-420,1.200]);at(poster(110,150,'#d9e6ff','#8f63cf',2),[400,-240,1],[-150,-420,1.200]);at(flowers(),[-600,70,1],[-370,440,1])},
+ // idol design atelier (character creator): three lit vanity mirrors in an arched alcove, hair tools, accessory wall, magazines, clothing rack
+ atelier(){room({wall:['#fff6ea','#eddcf2'],side:'#dcc4ea',floor:['#f6e6dc','#c5a5cf'],ceil:['#fffdf8','#ecdcee'],fl:'wood',line:'#8a5a8c',lo:.14,pan:1,trim:'#e9c98a',coff:1,skirt:'#fffaf2',cur:['#b48fd8','#e6c8ee','#c4a2e2','#f0d8f2','#b48fd8']});
+  const arch=(w,h,f,o='')=>P(`M${-w/2} 0V${-h+w/2}A${w/2} ${w/2} 0 0 1 ${w/2} ${-h+w/2}V0Z`,f,o),bulb=(x,y,r=7)=>C(x,y,r*3.4,'url(#gl)','opacity=".85"')+C(x,y,r,'#fffbe6',St('#f0cf8a',1.500)),
+   mirror=(w,h)=>{const r=w/2,n=7;return arch(w+44,h+26,G)+arch(w+30,h+17,'#fffaf2')+arch(w,h,'#e9e2f8',St(G,4))+arch(w-26,h-20,'url(#gls)')+P(`M${-w*.34} -20L${w*.06} ${-h+34}h${w*.13}L${-w*.14} -20Z`,'#fff','opacity=".6"')+P(`M${w*.1} -20L${w*.34} ${-h*.62}h${w*.05}L${w*.2} -20Z`,'#fff','opacity=".4"')+rep(n,i=>{const a=Math.PI*(1-i/(n-1));return bulb(Math.cos(a)*(r+11),-h+r-Math.sin(a)*(r+9))})+rep(3,i=>bulb(-r-11,-h+r+(h-r)*(i+.8)/3.300)+bulb(r+11,-h+r+(h-r)*(i+.8)/3.300))},
+   jar=(x,c,h=30,w=18)=>R(x,-h,w,h,c,'rx="5"')+R(x+2,-h-8,w-4,9,G,'rx="2"'),brushes=(x)=>P(`M${x-17} -34H${x+17}L${x+13} 0H${x-13}Z`,'url(#iv)',St(G,2))+rep(5,i=>`<g transform="translate(${x-10+i*5} -32) rotate(${-16+i*8})">${R(-1.500,-34,3,36,['#c98f5a','#7a4bb8'][i%2])}${E(0,-40,5.500,10,['#ffb6d5','#4b2470','#f7cfe3'][i%3])}</g>`),
+   dryer=()=>`<g transform="rotate(-14)">${R(-8,-10,18,54,'#8f63cf',St(G,2,'rx="8"'))}${P('M-34 -42H28Q52 -40 52 -18Q52 2 28 4H-34Z','#b495e8',St('#6a45a0',2))}${R(-52,-38,20,38,'#4b2470','rx="4"')}${C(26,-19,13,'#f3e6ff',St(G,2))}</g>`,iron=()=>`<g transform="rotate(70)">${R(-5,-70,10,62,'#ffd9e8',St('#c86aa6',1.500,'rx="5"'))}${R(-8,-8,16,54,'#4b2470','rx="8"')}${C(0,4,3,'#ffe08a')}</g>`,
+   bow=(c,k=1)=>`<g transform="scale(${k})">${P('M0 0C-14 -20 -36 -20 -34 0C-36 20 -14 20 0 0C14 20 36 20 34 0C36 -20 14 -20 0 0Z',c,St('#8a4b8c',1.200,'stroke-opacity=".5"'))}${P('M-4 4L-16 34L-6 30L0 8L6 30L16 34L4 4Z',c)}${E(0,0,7,8,'#fff3da',St(G,1.500))}</g>`,tiara=()=>P('M-36 8Q0 -6 36 8L30 -16L18 -4L0 -30L-18 -4L-30 -16Z',G,St('#b07c2c',1))+C(0,-10,4,'#ff8fc0')+C(-20,-2,2.500,'#fff')+C(20,-2,2.500,'#fff'),bloom=c=>rep(5,i=>C(Math.cos(i*1.257)*9,Math.sin(i*1.257)*9,9,c))+C(0,0,6,'#ffe08a'),
+   wig=(c,k)=>P('M-5 0H5V-26H-5Z',G)+E(0,0,26,6,G)+P('M-15 -28Q0 -20 15 -28L11 -46H-11Z','#fbe6da')+E(0,-62,21,25,'#fbe6da')+P(k?'M-24 -58C-28 -98 28 -98 24 -58C30 -34 30 -18 22 -8C18 -22 20 -44 14 -66Q0 -76 -14 -66C-20 -44 -18 -22 -22 -8C-30 -18 -30 -34 -24 -58Z':'M-24 -50C-32 -100 32 -100 24 -50C22 -40 18 -36 14 -36C18 -50 16 -60 12 -68Q0 -60 -14 -68C-16 -58 -18 -48 -14 -36C-18 -36 -22 -40 -24 -50Z',c,St('#4b2470',1,'stroke-opacity=".4"')),
+   mags=(n,t='')=>rep(n,i=>`<g transform="translate(${(i%2)*5} ${-i*9}) skewX(-14)">${R(-44,-9,88,9,['#ff9fca','#fffaf2','#b495e8','#ffe0a8','#8fc4f0'][i%5],St('#8a6aa8',1))}</g>`)+(t?`<g transform="translate(6 ${-n*9}) skewX(-20)">${R(-40,-34,80,34,'url(#scr)',St('#fff',3))}${Tx(0,-12,15,t)}</g>`:'');
+  // alcove behind the mirrors
+  at(arch(880,470,'#f6e6f6',St(G,7))+arch(846,452,'#f9eef8')+E(0,-210,400,230,'url(#gl)','opacity=".75"'),[0,-30,1],[0,-20,.86]);
+  at(mirror(196,338),[0,-96,1],[0,-120,1.180]);[-1,1].forEach(k=>at(mirror(150,262),[k*238,-96,1],[k*215,-120,.98]));
+  // accessory wall and shelf on both sides
+  at(frame(250,250,R(-125,-250,250,250,'#f3e2f4')+rep(3,r=>P(`M-112 ${-196+r*76}H112`,'none',St(G,4)))+[[-74,-206,0],[0,-196,1],[76,-206,2],[-74,-124,3],[2,-122,4],[76,-126,5],[-72,-48,6],[4,-48,7],[76,-46,8]].map(([x,y,i])=>`<g transform="translate(${x} ${y}) scale(.9)">${i%3==1?tiara():i%3==2?bloom(['#ff9fca','#b495e8','#fff'][(i/3)|0]):bow(['#ff8fc0','#8f63cf','#ffd27a'][(i/3)|0],.95)}</g>`).join('')),[-545,-160,1],[-210,-500,.9]);
+  at(frame(210,250,R(-105,-250,210,250,'#e9dcf4')+rep(3,r=>R(-105,-12-r*80,210,7,G))+[['#6e4630',1],['#f6a9c6',0],['#cdb9f0',1]].map(([c,k],i)=>`<g transform="translate(${-66+i*66} -172) scale(.62)">${wig(c,k)}</g>`).join('')+rep(6,i=>`<g transform="translate(0 -92)">${jar(-90+i*31,['#ff9fca','#fffaf2','#b495e8','#ffe08a','#8fc4f0','#e06aa6'][i],[34,44,30,40,48,34][i],20)}</g>`)+`<g transform="translate(-50 -12) scale(.9)">${mags(4)}</g><g transform="translate(52 -12)">${bow('#ff8fc0',.9)}</g>`),[545,-160,1],[215,-500,.94]);
+  shafts(cx-640,120,3,.5);
+  // dressing table with the tools
+  at(desk(900,'url(#iv)',{n:6,top:'#fff8ee'}),[0,70,1],[0,140,.86]);at(brushes(-190)+jar(-150,'#ff9fca')+jar(-126,'#b495e8',42)+jar(-102,'#ffe08a',24)+brushes(190)+jar(140,'#fffaf2',38)+jar(116,'#e06aa6',26)+`<g transform="translate(-10 -2)">${P('M-40 0H40L34 -22H-34Z','#7a4bb8',St(G,3))}${rep(3,i=>R(-28+i*20,-36,12,16,['#e06aa6','#ff9fca','#c43a78'][i],'rx="3"'))}</g>`,[0,-40,1.100],[0,45,1]);
+  at(dryer(),[-370,-66,1.050],[-300,20,1]);at(iron(),[350,-62,1],[280,30,1]);at(flowers(),[405,-40,.9],[345,46,.85]);
+  [-1,1].forEach((k,i)=>at(chair(i?'#b495e8':'#f0a3c8'),[k*210,170,1.200],i?[190,330,1.350]:[-190,330,1.350]));
+  // the floor: rug, rack, magazine table, ring light
+  at(E(0,0,420,66,'#f4dcee')+E(0,0,394,57,'none',St(G,4,'stroke-dasharray="14 10"')),[0,250,1],[0,500,.94]);at(rack(8,280),[-600,170,1.250],[-340,560,1.100]);
+  at(table(200)+`<g transform="translate(-16 -62)">${mags(5,'BLOOM')}</g><g transform="translate(66 -58) scale(.6)">${flowers()}</g>`,[300,300,1.100],[150,560,1.250]);at(shade(40)+P('M0 -210V0M-34 0L0 -40L34 0','none',St('#8a7fa6',6))+C(0,-262,62,'url(#gl)')+C(0,-262,50,'none',St('#fffbe6',13))+C(0,-262,58,'none',St(G,3))+R(-9,-280,18,34,'#4b2470','rx="4"'),[650,190,1.200],[345,420,1.200]);at(plant(),[520,130,1.050],[400,160,1.050]);
+  at(chand(),[0,-440,.72],[0,-760,.9]);if(!T)curtain(150);spark(16,ct+30,hz,'#fffdf0');bokeh(14,['#fff','#ffe9b0','#f5c6e4'],ct,H*.85,9)},
  // photo studio: colour paper backdrop, umbrellas and softboxes
  photo(){room({wall:['#f5eefb','#dccff0'],side:'#c9b6e6',floor:['#efe6f5','#b3a0d0'],ceil:['#4b2f78','#8a6ab8'],dark:1});at(P('M-300 -420H300V-40Q320 90 420 150H-420Q-320 90 -300 -40Z','#ffb9d6')+P('M-300 -420H300V-380H-300Z','#ff9fca')+R(-330,-440,660,24,G,'rx="12"')+E(0,70,300,40,'#fff','opacity=".5"')+E(0,-150,290,240,'url(#gl)'),[0,20,1],[0,-20,.92]);at(`${rep(5,i=>`<path d="M0 0C-40 -30 -34 -86 0 -78C34 -86 40 -30 0 0Z" transform="translate(0 -210) rotate(${i*72})" fill="#fff" opacity=".7"/>`)}`,[0,0,1.250],[0,-120,1.150]);
   at(R(-60,-70,120,70,'#fffaf2',St(G,4,'rx="8"'))+R(-60,-82,120,16,'#c9b3ea','rx="8"'),[0,90,1.100],[0,90,1.100]);at(soft(),[-430,140,1.350],[-310,180,1.300]);at(soft(),[430,140,1.350,1],[310,180,1.300,1]);at(shade(34)+P('M0 -240V0M-28 0L0 -36L28 0','none',St('#4b4168',6))+P('M-96 -230Q-70 -326 20 -330Q110 -320 120 -236Q10 -276 -96 -230Z','#fffdf8',St(G,3))+C(10,-250,100,'url(#gl)','opacity=".6"'),[590,60,1.100],null);add(`<g transform="translate(${cx} ${ct*.55})">${truss(W*.8)}</g>`,...[-.3,-.1,.1,.3].map(k=>`<g transform="translate(${cx+W*k} ${ct*.62})">${spot(k*-40,'#fff3f8',T?760:560,.16)}</g>`));at(cam(),[-150,290,1.350],[40,470,1.500]);at(desk(230,'url(#dk)',{n:2})+`<g transform="translate(0 -110)">${mon(120,74)}</g>`,[-620,190,1.050],[-300,520,1]);at(rack(5,170),[660,140,1.100],[370,460,1])},
@@ -10344,7 +10416,7 @@ const BENV=(()=>{
   ['✊','✌','✋'].forEach((t,i)=>0);[-1,1].forEach(k=>at(R(-100,-250,200,250,k<0?'#d6457f':'#4f6fd0',St(G,6,'rx="14"'))+Tx(0,-150,54,k<0?'RED':'BLUE')+`<g transform="translate(0 -14) scale(1.100)">${idol('#fff',k<0?1:2)}</g>`,[k*640,60,1],[k*320,-140,.9]));add(`<g transform="translate(${cx} ${H-(T?210:90)})">${crowd(T?3:2,T?16:30,'#120838')}</g>`);spark(34,30,hz);bokeh(30,['#8fd0ff','#ffd86b','#ff9fca'],40,H*.7)}
  };
  // which place belongs to which page; anything else follows its section
- const VIEW={gsfin:'finance',finances:'finance',gscompany:'exec',gsreport:'exec',gscal:'exec',gsroster:'exec',gskn:'exec',gstransfer:'exec',creator:'dressing',ctc:'exec',music:'release',srx:'release',senbatsu:'release',senann:'theater',songlib:'studio',songlib0:'studio',dform:'training',mvdept:'mvset',mvplan:'mvset',mvlib:'mvset',cover:'photo',albums:'release',
+ const VIEW={gsfin:'finance',finances:'finance',gscompany:'exec',gsreport:'exec',gscal:'exec',gsroster:'exec',gskn:'exec',gstransfer:'exec',creator:'atelier',ctc:'exec',music:'release',srx:'release',senbatsu:'release',senann:'theater',songlib:'studio',songlib0:'studio',dform:'training',mvdept:'mvset',mvplan:'mvset',mvlib:'mvset',cover:'photo',albums:'release',
   units:'meeting',soloart:'meeting',unit:'meeting',logo:'dressing',recsr:'studio',recdvd:'mvset',reclib:'studio',rechist:'studio',tharch:'gallery',thhist:'gallery',evhub:'concert',roadshow:'tour',concert:'concert',matsuri:'matsuri',rh:'concert',ge:'election',gearch:'election',ssv:'election',janken:'arena',promo:'backstage',twoshot:'handshake',
   care:'lounge',rom:'lounge',former:'gallery',bsoc:'social',community:'social',awards:'awards',rwfest:'awards',hof:'gallery',gmedia:'tv',doc:'tv',drama:'drama',drmy:'drama',drrel:'drama',drfin:'finance',drnew:'drama',drdet:'drama',drep:'drama',drms:'drama',bloom:'bloom',blapply:'bloom',blep:'bloom',blcon:'bloom',blpg:'bloom',hgst:'theater',spst:'theater',xemp:'tv'};
  const SEC={office:'office',company:'exec',members:'lounge',groups:'meeting',training:'training',music:'studio',theater:'theater',events:'concert',xevents:'booking',fans:'merch',community:'social',charts:'charts',audition:'audition',media:'tv',manage:'manage'};
@@ -10392,7 +10464,7 @@ const SECS=[
  {k:'charts',n:'Charts & Sales',sh:'Charts',jp:'チャート',loc:'Broadcast Studio',sc:'charts',v:[['charts','Charts & Sales']]},
  {k:'audition',n:'Audition & Recruitment',sh:'Audition',jp:'オーディション',loc:'Audition Room',sc:'audition',v:[['audition','Auditions'],['audset','Probability Settings']]},
  {k:'manage',n:'Management & Settings',sh:'Manage',jp:'マネジメント',loc:'Management Office',sc:'manage',v:[['manage','Agency & Save'],['finances','Finances & Ledger']]}];
-const SC_VIEW={creator:'dressing',cover:'photo',roadshow:'tour',promo:'backstage',senbatsu:'rehearsal'},SUBLOC={creator:'Dressing Room',cover:'Photography Studio · CD Cover Studio',senbatsu:'Rehearsal Room · Senbatsu Formation',roadshow:'On Tour · Roadshow Map',albums:'Recording Studio · Album Production',groups:'Members’ Lounge · Team Board',audset:'Audition Room · Selection Committee',finances:'Management Office · Accounting',promo:'Backstage · Schedule Board'};
+const SC_VIEW={creator:'dressing',cover:'photo',roadshow:'tour',promo:'backstage',senbatsu:'rehearsal'},SUBLOC={creator:'Idol Design Atelier',cover:'Photography Studio · CD Cover Studio',senbatsu:'Rehearsal Room · Senbatsu Formation',roadshow:'On Tour · Roadshow Map',albums:'Recording Studio · Album Production',groups:'Members’ Lounge · Team Board',audset:'Audition Room · Selection Committee',finances:'Management Office · Accounting',promo:'Backstage · Schedule Board'};
 const secOf=v=>SECS.find(s=>s.v.some(x=>x[0]==v)||(s.hid||[]).includes(v))||SECS[0];
 function goSec(k){const s=SECS.find(x=>x.k==k)||SECS[0];view=s.v[0][0];render();try{window.scrollTo(0,0)}catch(e){}}
 function goView(v){view=v;render();try{window.scrollTo(0,0)}catch(e){}}
@@ -16174,7 +16246,7 @@ function ctFormerHtml(m){const D=m.dep||{},c=m.ct||{},k=ctStatus(m),cv=m.career&
  <div class="st">Career: <b>${cv?esc(CT_CAR[cv])+(a?' · '+esc(a.name):''):m.career?`announced around ${jd(m.career.due)}`:'—'}</b>${(D.songs||[]).length?` · Graduation Song(s): ${D.songs.map(s=>'“'+esc(s.title)+'”').join(', ')}`:''}${(D.singles||[]).length?` · Graduation Single: ${D.singles.map(s=>'“'+esc(s.title)+'”').join(', ')}`:''}</div>
  <div class="row"><button class="b s" onclick="ctFormerOpen(${m.id})">Profile</button>${!['solo','grp','ag'].includes(cv)&&!(D.ret&&S.day<c.end)?`<button class="b s" onclick="ctSoloSign(${m.id})">Invite: Solo Idol</button><label class="st"><input type="checkbox" ${sel?'checked':''} onchange="ctSelTog(${m.id})"> New group</label>`:''}</div></div></div>`}
 function ctSelTog(id){ui.ctSel=ui.ctSel||[];ui.ctSel=ui.ctSel.includes(id)?ui.ctSel.filter(i=>i!=id):[...ui.ctSel,id];render()}
-function ctFormerOpen(id){const m=ctMem(id);if(!m)return;const D=m.dep||{},E=(m.mh||[]).slice().reverse().slice(0,40);ui.mod={t:'html',h:`<div class="pf"><div class="pfart">${chFull(m)}<div class="pfp">${pt(m,0,0,PT_CLOSE)}</div></div><div style="flex:1 1 220px"><h2 class="ht">${esc(m.name)} <span class="tag ctst ctst-${ctStatus(m)}">${CT_ST[ctStatus(m)]}</span></h2><div class="st">Stage name: ${esc(m.stage||m.name)} · ${esc(gn(m.group))} · ${ord(m.gen||1)} Generation</div><div class="st">Age ${m.age} · born ${ctBdTxt(m)} · joined ${jd(m.joined)} · left ${jd(D.day??m.gradDay)}</div></div></div>
+function ctFormerOpen(id){const m=ctMem(id);if(!m)return;const D=m.dep||{},E=(m.mh||[]).slice().reverse().slice(0,40);ui.mod={t:'html',h:`<div class="pf"><div class="pfart">${chFull(m)}<div class="pfp">${pt(m)}</div></div><div style="flex:1 1 220px"><h2 class="ht">${esc(m.name)} <span class="tag ctst ctst-${ctStatus(m)}">${CT_ST[ctStatus(m)]}</span></h2><div class="st">Stage name: ${esc(m.stage||m.name)} · ${esc(gn(m.group))} · ${ord(m.gen||1)} Generation</div><div class="st">Age ${m.age} · born ${ctBdTxt(m)} · joined ${jd(m.joined)} · left ${jd(D.day??m.gradDay)}</div></div></div>
  <div class="c"><h3>Contract</h3><ul class="ms">${((m.ct||{}).hist||[]).map(h=>`<li>${jd(h.day)} · ${h.kind}${h.end!=null?' · until '+jd(h.end):''}${h.fee?' · '+yen(h.fee):''}</li>`).join('')}</ul>${m.gradCz?`<p class="st">Graduation costume: ${esc(m.gradCz.name)} (final profile image)</p>`:''}${D.stage?`<p class="st">Graduation Stage: ${jd(D.stage.day)} · “${esc(D.stage.stage)}”${(D.stage.songs||[]).length?' + '+D.stage.songs.map(s=>'“'+esc(s.title)+'”').join(', '):''}</p>`:''}</div>
  ${(m.bdh||[]).length?`<div class="c"><h3>Birthday Stage history</h3><ul class="ms">${m.bdh.map(b=>`<li>${jd(b.day)} · age ${b.age} · ${esc(b.team)} · “${esc(b.stage)}”</li>`).join('')}</ul></div>`:''}<div class="c"><h3>History</h3><ul class="ms">${E.map(e=>`<li>${jd(e.day)} · ${evText(e)}</li>`).join('')}</ul></div>`};render()}
 V.former=function(){const L=(S.alumni||[]).slice().sort((a,b)=>((b.dep||{}).day??b.gradDay??0)-((a.dep||{}).day??a.gradDay??0)),f=ui.ctff||'all',F=L.filter(m=>f=='all'||ctStatus(m)==f),n=(ui.ctSel||[]).length;
@@ -20954,8 +21026,9 @@ function apBody(cat){const d=ui.draft,m=get(ui.cm),D=dz(m);
 V.creator=function(){if(!S.members.length)return`<h2 class="ht">Character Creator</h2><div class="c"><p class="st">No idols yet. Recruit members through an audition first.</p><button class="b p" onclick="view='audition';render()">Go to Audition</button></div>`;
  if(!get(ui.cm)||!ui.draft){ui.cm=get(ui.cm)?ui.cm:S.members[0].id;ui.draft={...ap(get(ui.cm))}}
  const m=get(ui.cm),cat=AP_CATS.some(c=>c[0]==ui.apCat)?ui.apCat:'face',dirty=JSON.stringify(ui.draft)!=JSON.stringify(ap(m));
- return`<h2 class="ht">Character Creator</h2><div class="cr apcr"><div class="c cprev stage apside"><select onchange="cmSel(this.value)">${S.members.map(x=>`<option value="${x.id}" ${x.id==m.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><div id="apprev">${apPrevHtml()}</div><div class="st">${(m.traits||[]).join(' / ')} · ${m.age}y ${dirty?'· <b>unsaved changes</b>':''}</div><div class="row" style="justify-content:center"><button class="b" onclick="rndAp()">Randomize</button><button class="b" onclick="resetAp()">Reset</button><button class="b p" onclick="saveAp()">Confirm &amp; Save</button></div></div>
- <div><div class="apnav" role="tablist">${AP_CATS.map(([k,n])=>`<button class="b s ${k==cat?'on p':''}" role="tab" onclick="ui.apCat='${k}';render()">${n}</button>`).join('')}</div>${apBody(cat)}</div></div>`};
+ // the look of this page (Idol Design Atelier): atelier-ui.js for icons and fitting, css/bloom-ui.css for the style
+ return`<div class="atl"><h2 class="ht">Character Creator</h2><div class="cr apcr"><div class="c cprev stage apside"><div class="atsel"><select aria-label="Member" onchange="cmSel(this.value)">${S.members.map(x=>`<option value="${x.id}" ${x.id==m.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="atst"><div id="apprev">${apPrevHtml()}</div></div><div class="st atinfo">${(m.traits||[]).join(' / ')} · ${m.age}y ${dirty?'· <b>unsaved changes</b>':''}</div><div class="row atact"><button class="b atrnd" onclick="rndAp()">${atIc('rnd')}<span>Randomize</span></button><button class="b atrst" onclick="resetAp()">${atIc('rst')}<span>Reset</span></button><button class="b p atsav ${dirty?'dirty':''}" onclick="saveAp()">${atIc('sav')}<span>Confirm &amp; Save</span></button></div></div>
+ <div class="atmain"><div class="apnav" role="tablist">${AP_CATS.map(([k,n])=>`<button class="b s ${k==cat?'on p':''} ${AT_GRP.has(k)?'atg':''}" role="tab" aria-selected="${k==cat}" onclick="ui.apCat='${k}';render()">${atIc(k)}<span>${n}</span></button>`).join('')}</div><div class="atbody" data-cat="${cat}">${apBody(cat)}</div></div></div></div>`};
 // random appearance uses the whole new range (Randomize button only)
 {const f=rapp;rapp=function(){const a=f.apply(this,arguments);a.ft=rnd(0,FTN.length-1);a.bk=rnd(0,BKN.length-1);a.ey=rnd(0,EYN.length-1);a.br=rnd(0,BRN.length-1);delete a.fs;a.fc=rnd(0,AP_FCN.length-1);a.sx=rnd(0,SXN.length-1);a.ah=rnd(0,AP_AHN.length-1);a.mt=rnd(0,APMT.length-1);return a}}
 // a pointer released outside the colour square still ends the drag
@@ -56879,6 +56952,52 @@ function tpPanel(d){const T=lgT,o=tpOpt(),D=CGB.by.clearsea,M=tpMem(d),sk=(M.fin
 {const f=cv3Tools;cv3Tools=function(){const h=f.apply(this,arguments),b=`<button class="cvchip tpgo" data-notr onclick="ui.cvTab='tp';ui.cvDrawer=1;ui.sel='bg';ui.cvMulti=null;render()">${lgT('Cover template','เทมเพลตปก')}</button>`;return h?h.replace('<div class="cv3tools">',()=>'<div class="cv3tools">'+b):`<div class="cv3tools">${b}</div>`}}
 // a new smart cover starts from the release costumes again; the colours by row belong to the template
 {const f=cgMake;cgMake=function(d,ed,parts){if(d&&d.tp&&parts=='all'){d=JSON.parse(JSON.stringify(d));if(d.tp.cz!='own'){d.tp.cz='own';tpDress(d,[])}delete d.tp;const a=[...arguments];a[0]=d;return f.apply(this,a)}return f.apply(this,arguments)}}
+
+</script>
+<script>
+// =====================================================================================
+//  Idol Design Atelier: the look of the Character Creator (pictures and fitting only)
+// -------------------------------------------------------------------------------------
+//  · AT_IC / atIc(k)  line icons of the category tabs and the three action buttons
+//  · atFit()          after each render: keeps the preview and the category row under the top bar on phones, and the
+//                     category row where the player left it
+//  Options, colours, randomize, reset and save are untouched: appearance-ui.js and its extensions. Picture of the place:
+//  BENV atelier() in js/scenes/bloom-env.js. Style: css/bloom-ui.css, section "idol design atelier" (everything under .atl).
+// =====================================================================================
+const AT_GRP=new Set(['face','bangs','skin','body','brows','lens','mouth','outfit']);
+const AT_IC={
+ gen:'<path d="M4 20L14.500 9.500M12.500 7.500l4 4"/><path d="M18 2.500v4M16 4.500h4M8 3.500v3M6.500 5h3M20 13v3M18.500 14.500h3"/>',
+ face:'<path d="M5.500 9.500C5.500 5 8.500 3 12 3s6.500 2 6.500 6.500c0 5.500-3.500 11.500-6.500 11.500S5.500 15 5.500 9.500z"/><path d="M9 11v.6M15 11v.6M10.200 16q1.800 1.300 3.600 0"/>',
+ bangs:'<path d="M4 15C3 7 7 3.500 12 3.500S21 7 20 15"/><path d="M5 12q3-1 4-5 .5 3.500 3 5 2.500-1.500 3-5 1 4 4 5"/>',
+ side:'<path d="M7 4C4 8 4 14 6.500 20M10 4.500C7.500 9 7.800 14 9 18M17 4c3 4 3 10 .5 16M14 4.500c2.500 4.500 2.200 9.500 1 13.500"/>',
+ back:'<path d="M12 3C7 3 5 6.500 5 11c0 4-1 7-2 9.500h18c-1-2.500-2-5.500-2-9.500 0-4.500-2-8-7-8z"/><path d="M9 9c0 5-.5 8-1.500 11.500M15 9c0 5 .5 8 1.500 11.500M12 8v12.500"/>',
+ ahoge:'<path d="M4 20c0-5 3.500-8 8-8s8 3 8 8"/><path d="M12 12C10 8 11.500 4 16.500 3.500c2 2.500-.5 4.500-2 3"/>',
+ hair:'<path d="M12 3c3.500 4.500 6 7.300 6 11a6 6 0 0 1-12 0c0-3.700 2.500-6.500 6-11z"/><path d="M9 14.500a3 3 0 0 0 2.500 2.800"/>',
+ skin:'<path d="M4 17.500C7 21 17 21 20 17.500M7 4.500h10v5.500a5 5 0 0 1-10 0z"/><path d="M10 7.500h4M12 15v4"/>',
+ body:'<circle cx="12" cy="5" r="2.500"/><path d="M6 21l1.500-7L5 10.500 9 9h6l4 1.500-2.500 3.500L18 21M9.500 13.500h5"/>',
+ brows:'<path d="M2.500 10.500Q6 6.500 10.500 9M13.500 9Q18 6.500 21.500 10.500"/><path d="M5 15q2.300-2 4.600 0M14.400 15q2.300-2 4.600 0"/>',
+ eyes:'<path d="M2.500 12.500C6 7 18 7 21.500 12.500 18 18 6 18 2.500 12.500z"/><circle cx="12" cy="12.500" r="2.800"/><path d="M4 8.500L2.500 6.500M8 6.500l-.7-2M16 6.500l.7-2M20 8.500l1.500-2"/>',
+ eyeadj:'<path d="M5.500 12C8 8.500 16 8.500 18.500 12 16 15.500 8 15.500 5.500 12z"/><circle cx="12" cy="12" r="1.600"/><path d="M12 2.500v3M10.500 4L12 2.500 13.500 4M12 21.500v-3M10.500 20l1.500 1.500 1.500-1.500M1.500 12h1.500M21 12h1.500"/>',
+ eyecol:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v4M12 16.500v4M3.500 12h4M16.500 12h4M6 6l2.800 2.800M15.200 15.200L18 18M18 6l-2.800 2.800M8.800 15.200L6 18"/>',
+ lens:'<path d="M3 9c0 7 4 11 9 11s9-4 9-11"/><ellipse cx="12" cy="9" rx="9" ry="3.500"/><path d="M17.500 2.500v3M16 4h3"/>',
+ glasses:'<circle cx="6.800" cy="14" r="4"/><circle cx="17.200" cy="14" r="4"/><path d="M10.800 13.500q1.200-1 2.400 0M2.800 13L5 7M21.200 13L19 7"/>',
+ mouth:'<path d="M2.500 12C6 9 9 7 12 9c3-2 6 0 9.500 3-3.500 5-6.500 6-9.500 6s-6-1-9.500-6z"/><path d="M2.500 12q9.500 2.500 19 0"/>',
+ browadj:'<path d="M3 14Q7 9 11.500 12.500M12.500 12.500Q17 9 21 14"/><path d="M12 2.500v4M10.500 4L12 2.500 13.500 4M12 21.500v-4M10.500 20l1.500 1.500 1.500-1.500"/>',
+ mouthadj:'<path d="M5 12q7 5.500 14 0"/><path d="M12 2.500v4M10.500 4L12 2.500 13.500 4M12 21.500v-3M10.500 20l1.500 1.500 1.500-1.500M3 9l-1.500 1.500L3 12M21 9l1.500 1.500L21 12"/>',
+ outfit:'<path d="M8.500 3l1 4.500L7 11l-3 9.500h16L17 11l-2.500-3.500 1-4.500M9.500 3.500Q12 7 14.500 3.500M7 11h10"/>',
+ rnd:'<rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><path d="M8.300 8.300v.01M15.700 8.300v.01M12 12v.01M8.300 15.700v.01M15.700 15.700v.01" stroke-width="2.800"/>',
+ rst:'<path d="M4.500 12a7.500 7.500 0 1 0 2.600-5.700L4.500 8.500"/><path d="M4.500 4v4.500H9"/>',
+ sav:'<path d="M12 20.500C5 15.500 3 12 3 8.700 3 5.800 5 4 7.400 4c2 0 3.600 1 4.600 3 1-2 2.600-3 4.600-3C19 4 21 5.800 21 8.700c0 3.300-2 6.800-9 11.800z"/><path d="M8.300 11.300l2.700 2.700 4.700-4.700"/>'};
+const atIc=k=>AT_IC[k]?`<svg class="atic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AT_IC[k]}</svg>`:'';
+let AT_X=0,AT_CAT=null;
+function atFit(){const a=document.querySelector('.atl');if(!a){AT_X=0;AT_CAT=null;return}
+ const hd=document.querySelector('header.hd,.hd'),sd=a.querySelector('.apside'),sel=a.querySelector('.atsel'),nv=a.querySelector('.apnav');if(!sd||!nv)return;
+ const h=hd?Math.round(hd.getBoundingClientRect().height)+3:60,c=sel?Math.round(sel.getBoundingClientRect().height)+10:0;a.style.setProperty('--ath',h+'px');a.style.setProperty('--atc',c+'px');a.style.setProperty('--atp',Math.round(sd.getBoundingClientRect().height)-c+'px');
+ // the category row stays where it was; a category chosen from elsewhere is brought into view
+ if(nv.scrollWidth>nv.clientWidth+4){nv.scrollLeft=AT_X;const on=nv.querySelector('.on');if(on){const l=on.offsetLeft-nv.offsetLeft,r=l+on.offsetWidth;if(AT_CAT!==ui.apCat||l<nv.scrollLeft||r>nv.scrollLeft+nv.clientWidth){const x=Math.max(0,l-(nv.clientWidth-on.offsetWidth)/2);try{nv.scrollTo({left:x,behavior:AT_CAT==null?'auto':'smooth'})}catch(e){nv.scrollLeft=x}AT_X=x}}AT_CAT=ui.apCat;nv.onscroll=()=>{AT_X=nv.scrollLeft}}}
+{const f=render;render=function(){const r=f.apply(this,arguments);try{if(typeof view!='undefined'&&view=='creator')atFit();else AT_CAT=null}catch(e){console.error(e)}return r}}
+if(typeof window!='undefined')window.addEventListener('resize',()=>{try{if(view=='creator')atFit()}catch(e){}});
+I18N_TH['Idol Design Atelier']='ห้องออกแบบไอดอล';
 
 </script>
 <script>

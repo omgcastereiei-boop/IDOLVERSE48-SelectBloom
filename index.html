@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="0065bd075e">
+<meta name="art-v" content="6e74e5d509">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -16,7 +16,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <!-- styles: original structural CSS, then the new visual identity -->
 <link rel="stylesheet" href="css/base.css?v=73418ab0">
 <link rel="stylesheet" href="css/theme.css?v=65045285">
-<link rel="stylesheet" href="css/bloom-ui.css?v=3cfeb19d">
+<link rel="stylesheet" href="css/bloom-ui.css?v=33e6f554">
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div><div class="s3">กำลังโหลดเกม… · Loading…</div></div></div><script>document.body.classList.add("ldg")</script><div id="app"></div><div id="toast"></div>
 <!-- load order mirrors the original single-file script: base → art → systems → scenes → UI -->
@@ -25,7 +25,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/i18n/th.js?v=2fca5ab9"></script>
 <script src="js/core/game-base.js?v=ddaaa867"></script>
 <script src="js/core/finance.js?v=61f356a1"></script>
-<script src="js/art/characters.js?v=189e4745"></script>
+<script src="js/art/characters.js?v=33ded422"></script>
 <script src="js/art/appearance.js?v=ac46274a"></script>
 <script src="js/art/bangs2.js?v=bb4b6782"></script>
 <script src="js/art/backhair2.js?v=93108d4f"></script>
@@ -67,11 +67,11 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/art/male.js?v=c6c96d38"></script>
 <script src="js/art/doc-bg.js?v=27fc0249"></script>
 <script src="js/art/gm-art.js?v=1cf87796"></script>
-<script src="js/core/game-systems.js?v=27134b70"></script>
+<script src="js/core/game-systems.js?v=d4c1d5d7"></script>
 <script src="js/ui/cd-demand.js?v=ea028429"></script>
 <script src="js/scenes/environments.js?v=8e7b400e"></script>
-<script src="js/scenes/bloom-env.js?v=dd07c82f"></script>
-<script src="js/ui/ui.js?v=49a38259"></script>
+<script src="js/scenes/bloom-env.js?v=9cd8f74d"></script>
+<script src="js/ui/ui.js?v=f0ffe3d7"></script>
 <script src="js/ui/costume-designer.js?v=d9639317"></script>
 <script src="js/ui/costume-designer2.js?v=d1842d4d"></script>
 <script src="js/ui/event-visuals.js?v=35871f3d"></script>
@@ -118,7 +118,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/org3.js?v=a0b8276a"></script>
 <script src="js/ui/sales.js?v=9269a039"></script>
 <script src="js/ui/sales2.js?v=da87b0b9"></script>
-<script src="js/ui/contract.js?v=f0e7d093"></script>
+<script src="js/ui/contract.js?v=54f80c72"></script>
 <script src="js/ui/spstage.js?v=dfe59b22"></script>
 <script src="js/ui/grad2.js?v=1d497287"></script>
 <script src="js/ui/fixes3.js?v=85a53810"></script>
@@ -160,7 +160,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/ev-songs.js?v=c9d52fea"></script>
 <script src="js/ui/cz-taxo.js?v=0b10b68a"></script>
 <script src="js/ui/cz-taxo2.js?v=5fb8c213"></script>
-<script src="js/ui/appearance-ui.js?v=7dfd064a"></script>
+<script src="js/ui/appearance-ui.js?v=67b6c0ce"></script>
 <script src="js/ui/ap-colors.js?v=59d97501"></script>
 <script src="js/ui/backhair-ui.js?v=0c352ca6"></script>
 <script src="js/ui/song-hair.js?v=6af32dda"></script>
@@ -473,6 +473,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/sa-edit.js?v=b6c13205"></script>
 <script src="js/art/poses-jacket.js?v=49c950c5"></script>
 <script src="js/ui/cover-cutout.js?v=1331cafc"></script>
+<script src="js/ui/atelier-ui.js?v=0d1f4c00"></script>
 <script src="js/ui/face-gen.js?v=20cde049"></script>
 <script src="js/art/cz-pinac.js?v=9479d142"></script>
 <script src="js/ui/bloom-skin.js?v=c4511818"></script>
