@@ -5,7 +5,7 @@
 //  · The name is copied into many places when a single is made (single, tracklists, covers, histories, calendar, finance
 //    projects, charts, posts …) and some systems find each other by that name, so all copies change together (srnApply).
 //  · When another song, release or artist has the same name, only records that belong to this song are changed (srnClash).
-//  · Members, Center, songs and results stay locked. Earlier names are kept on the song (o.names).
+//  · Songs and results stay locked; lineups are edited in sa-edit.js. Earlier names are kept on the song (o.names).
 // =====================================================================================
 const SRN_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 // id: a song id · '@pj' the album being made · '@al:<id>' a released album

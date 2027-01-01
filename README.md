@@ -1734,6 +1734,10 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Eight more looks in the preset group "H2" (35 in all): navy uniform with pink piping, bell leg covers and a heart bag (beret / bow clips); four different ivory lace dresses; fur jacket, crop top and layered denim mini (black / red).
 - Every part is a normal costume piece (recolourable, usable alone). New headpieces are on the page "H2 headpieces".
 
+## Edit a lineup after the announcement (`js/ui/sa-edit.js`)
+
+"Edit lineup" (announcement page, Single Production) opens the Senbatsu editor of an announced single until release, also during production. Nothing changes until Save; leaving asks. Saving updates Senbatsu records, the release plan, calendar and MV bookings, gives new members the costume of the position they take over, and adds an entry to `sa.ed`. Not for lineups decided by an election, Janken or a unit.
+
 ## Costumes of a single: same as another song, coupling songs, Under Girls (`js/ui/single-wear.js`, `js/ui/scz-one.js`)
 
 - "Same costumes as a song" (`song.cdz.same`): every member who was in that song wears her own costume again, no production cost (`swCostN`). Only headgear can be changed and pieces taken off (`swOnly`); a song of the same release is followed when its costumes change.

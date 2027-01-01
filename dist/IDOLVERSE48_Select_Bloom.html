@@ -9194,7 +9194,7 @@ function albPrev(){const a=S.al;ui.mod={t:'html',h:`<h2 class="ht">${esc(a.title
 function showEds(i){const s=S.singles[i];ui.mod={t:'html',h:`<h2 class="ht">${s.title}</h2><div class="g">${Object.keys(s.covers||{}).map(e=>`<div class="c m">${coverSvg(s.covers[e],{size:150})}<div class="st">${e}</div></div>`).join('')||'<p class="st">No cover artwork.</p>'}</div>`};render()}
 const CFG={maxLineup:16,maxTypes:4,maxPerType:3,maxAlbum:10,base:150000,main:100000,song:40000,type:50000,cover:10000,albBase:100000,albNew:60000,albReuse:5000,albCover:15000};
 const COS=[['Sailor Theme',1,220,'Sailor'],['Gothic Theme',6,265,'Gothic'],['Kimono Theme',2,340,'Kimono'],['Ballgown Theme',5,300,'Ballgown'],['Sporty Theme',4,185,'Sporty'],['Cherry Blossom Stage Outfit',3,340],['Debut White Ruffle',2,45,null,0],['Summer Festival Outfit',4,15],['Cool Midnight Jacket',6,265,null,0],['Casual Day-off Hoodie',0,140]];
-const fc=o=>o&&o.covers?Object.values(o.covers)[0]:null,locked=()=>S.pj&&S.pj.status!='draft',lockedSong=id=>locked()&&(id==S.pj.mainId||S.pj.coup.includes(id)),CT=()=>ui.cvCtx=='album'?(S.al?.title||'Untitled'):(S.pj?.title||'Untitled');
+const fc=o=>o&&o.covers?Object.values(o.covers)[0]:null,locked=()=>S.pj&&S.pj.status!='draft',lockedSong=id=>locked()&&!(typeof sedOn=='function'&&sedOn(id))&&(id==S.pj.mainId||S.pj.coup.includes(id)),CT=()=>ui.cvCtx=='album'?(S.al?.title||'Untitled'):(S.pj?.title||'Untitled');
 function mkSong(role,x={}){const id='s'+(++S.sid),o={id,title:role=='Main'?'New Title Song':'New Song',genre:'Pop',concept:'Cute',costume:'Sailor',role,slots:[],centers:[],center:null,fm:{size:8,nc:1,sl:genForm(8,1),saved:false,v:2},sname:'Senbatsu',rep:{},tm:null,cid:null,coh:null,cosFinal:false,video:null,cosProd:null,...x};S.songs[id]=o;return o}
 const syncSaved=()=>{const m=S.songs[S.pj?.mainId];if(m)S.saved={slots:[...m.slots],center:m.center}};
 function syncEds(){EDS.length=0;if(ui.cvCtx=='album')EDS.push('Album Cover');else if(S.pj)S.pj.types.forEach(t=>EDS.push(t.name));if(ui.cd&&!EDS.includes(ui.ed))ui.cd=null}
@@ -53595,9 +53595,10 @@ const saGate=(names,hit)=>names.forEach(n=>{let f;try{f=eval(n)}catch(e){return}
 saGate(['plCzOpen','plCzSave','plCzCopyAll'],function(id){const s=typeof id=='string'?id:(ui.scz||{}).song;return saInPj(s)||(s=='__single'&&saLocked(S.pj))?saMsg():''});
 saGate(['openCov','plCoverRand'],()=>!ui.cvCtx&&saLocked(S.pj)?saMsg():'');
 saGate(['trVid','trCos','trFin'],id=>saInPj(id)?saMsg():'');
-// what was announced stays: members, Center, positions, songs and titles. A lineup that lost a member can be completed again.
-const saFixed=id=>{const p=S&&S.pj,o=id&&S.songs[id];return !!(p&&p.status=='draft'&&saDone(p)&&!p.sa.old&&o&&(id==p.mainId||(p.coup||[]).includes(id))&&!plReused(p,o)&&!fmCheck(o).length)};
-const saFixMsg=()=>SA_T('Already announced: members, Center and songs can no longer be changed. To change a title, press Rename song.','ประกาศไปแล้ว เปลี่ยนสมาชิก เซ็นเตอร์ และเพลงไม่ได้ ส่วนชื่อเพลงกดปุ่ม “แก้ชื่อเพลง” ได้');
+// what was announced stays: songs, and the lineups unless they are opened with "Edit lineup" (sa-edit.js). A lineup that lost a
+// member can be completed again.
+const saFixed=id=>{if(typeof sedOn=='function'&&sedOn(id))return false;const p=S&&S.pj,o=id&&S.songs[id];return !!(p&&p.status=='draft'&&saDone(p)&&!p.sa.old&&o&&(id==p.mainId||(p.coup||[]).includes(id))&&!plReused(p,o)&&!fmCheck(o).length)};
+const saFixMsg=()=>SA_T('Already announced. Press “Edit lineup” to change members, Center and positions, or “Rename song” for the title. Songs can no longer be added or removed.','ประกาศไปแล้ว ถ้าจะเปลี่ยนคน เซ็นเตอร์ หรือตำแหน่ง กด “แก้เซ็ม” ส่วนชื่อเพลงกด “แก้ชื่อเพลง” เพิ่มหรือลบเพลงไม่ได้แล้ว');
 saGate(['fmAssign','fmRemove','fmAuto','fmClear','fmSwap','fmDrop','fmRandom','autoAdv','setNc','setSize','setFmt','addRow','rmRow','rowAdj'],()=>saFixed(ui.es)?saFixMsg():'');
 saGate(['cpApply'],()=>ui.mod&&saFixed(ui.mod.id)?saFixMsg():'');
 saGate(['plCenter','plAuto','plMakeTitle','plTitle','openTt','rmCoup','setTeam'],id=>saFixed(id)?saFixMsg():'');
@@ -56305,7 +56306,7 @@ function sfxPlan(){const p=S.pj;if(!p||p.status=='released'||!p.sale)return;p.sa
 //  · The name is copied into many places when a single is made (single, tracklists, covers, histories, calendar, finance
 //    projects, charts, posts …) and some systems find each other by that name, so all copies change together (srnApply).
 //  · When another song, release or artist has the same name, only records that belong to this song are changed (srnClash).
-//  · Members, Center, songs and results stay locked. Earlier names are kept on the song (o.names).
+//  · Songs and results stay locked; lineups are edited in sa-edit.js. Earlier names are kept on the song (o.names).
 // =====================================================================================
 const SRN_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 // id: a song id · '@pj' the album being made · '@al:<id>' a released album
@@ -56667,6 +56668,80 @@ function swFree(id){const o=swSong(id);if(!o||!swSame(o))return;const n=czMember
 function swNone(id){const o=swSong(id);if(!o||o.id==S.pj.mainId)return;ask(swT(`Remove the costumes of “${o.title}”? Everyone then wears her costume of this release.`,`เอาชุดของเพลง “${o.title}” ออกไหม? ทุกคนจะใส่ชุดของตัวเองในซิงเกิลนี้แทน`),()=>{o.cdz={mode:'individual',main:null,mem:{}};czSync(o);CS_SYT=0;render()},swT('Remove','เอาออก'))}
 // "wear this set" on such a song is a new costume again
 {const f=csWearGo;csWearGo=function(){const W=ui.csw,o=W&&((W.sc=='pick'&&ui.scz&&S.songs[ui.scz.song])||(W.sc=='lib'&&S.songs[W.arg]));const r=f.apply(this,arguments);if(o&&swSame(o)&&!ui.csw){delete o.cdz.same;render()}return r}}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — edit members, Center and positions after the Senbatsu announcement
+// -------------------------------------------------------------------------------------
+//  · Open from the announcement page or Single Production until the single is released, also during production.
+//  · The normal Senbatsu editor is used on the song itself; the lineup before the edit is kept in o.sedB and comes back
+//    when the edit is cancelled, a day passes, the group changes or the game is reloaded before Save.
+//  · sedSave(): Senbatsu record of every member (no second mood / fan effect), release plan (p.ann), calendar, MV filming
+//    bookings, costumes of new members, Under Girls. The announcement itself stays as it was held; changes are listed in sa.ed.
+//  · Lineups decided by a General Election, Janken or a unit are not edited here.
+// =====================================================================================
+const SED_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+const sedOn=id=>!!(ui.sed&&ui.sed.S===S&&ui.sed.id==id&&view=='senbatsu');
+function sedCan(o){const p=S&&S.pj;return !!(p&&o&&o.fm&&!p.geNext&&!p.jk&&!o.ge&&!o.jk&&!(typeof uCur=='function'&&uCur())&&(id=>id==p.mainId||(p.coup||[]).includes(id))(o.id)&&!plReused(p,o)&&(p.status=='producing'||(p.status=='draft'&&saDone(p)&&!p.sa.old)))}
+const SED_K=['fm','slots','centers','center','tm','sname'],sedSig=o=>JSON.stringify([o.fm.sl.map(x=>[x.m,x.n,x.r,x.c?1:0,x.i]),o.fm.nc,o.tm||null]);
+const sedPut=o=>{const b=o&&o.sedB;if(!b)return;SED_K.forEach(k=>{if(k in b)o[k]=b[k];else delete o[k]});delete o.sedB};
+const sedSong=()=>{const E=ui.sed;if(!E||E.S!==S)return null;return(gsCtx(E.gid,'songs')||{})[E.id]||null};
+// back to the lineup before the edit
+function sedBack(){const E=ui.sed,o=sedSong();ui.sed=null;if(!o)return;const go=()=>{sedPut(o);if(S.pj&&S.pj.mainId==o.id)syncSaved()};E.gid!=null&&E.gid!=gsAg()?gsWith(E.gid,go):go()}
+function sedOpen(id,back){const o=S.songs[id];if(!sedCan(o))return toast(SED_T('This lineup can no longer be changed.','เพลงนี้แก้เซ็มไม่ได้แล้ว'),'err');if(ui.sed)sedBack();const b={};SED_K.forEach(k=>{if(o[k]!==undefined)b[k]=JSON.parse(JSON.stringify(o[k]))});o.sedB=b;
+ ui.sed={S,id,gid:gsAg(),sig:sedSig(o)};ui.mod=null;ui.sw=null;ui.es=id;ui.fslot=slotOrder(o.fm)[0];ui.back=back||(view=='senann'?'senann':'music');view='senbatsu';render();try{window.scrollTo(0,0)}catch(e){}}
+function sedDrop(){const to=ui.sedTo||ui.back||'music';sedBack();ui.sedTo=null;ui.mod=null;toast(SED_T('The lineup was not changed.','ไม่ได้เปลี่ยนเซ็ม'));goView(to)}
+const sedStay=()=>{ui.sedTo=null;ui.mod=null;render()};
+function sedAsk(to){ui.sedTo=to||null;ui.mod={t:'html',h:`<div data-notr><h2 class="ht">${SED_T('Save the new lineup?','บันทึกเซ็มที่แก้ไหม?')}</h2><p>${SED_T('The changes are not saved yet.','ยังไม่ได้บันทึกที่แก้ไว้')}</p><div class="row"><button class="b p" onclick="sedSave()">${SED_T('Save','บันทึก')}</button><button class="b" onclick="sedDrop()">${SED_T('Do not save','ไม่บันทึก')}</button><button class="b" onclick="sedStay()">${SED_T('Keep editing','แก้ต่อ')}</button></div></div>`}}
+// ---- Senbatsu record of a member: the entry of this single is replaced ---------------------------------------------------------
+function sedRec(r,key,pos,put){const L=r&&Array.isArray(r.log)?r.log:null,i=L?L.findIndex(e=>e.key==key):-1;if(i<0)return 0;const e=L[i];if(e.pos==pos)return 0;const last=i==L.length-1,full=L.length<30,dec=k=>r[k]=Math.max(0,(+r[k]||0)-1);if(e.pos=='none')dec('none');else{dec('sel');dec(e.pos=='center'?'cen':e.pos)}
+ const same=z=>z&&z.day==e.day&&z.title==e.title;L.splice(i,1);r.keys=(r.keys||[]).filter(k=>k!=key);if(same(r.firstSen))r.firstSen=null;if(same(r.firstCen))r.firstCen=null;if(same(r.lastCen)){const c=L.slice().reverse().find(z=>z.pos=='center');r.lastCen=c?{day:c.day,title:c.title}:null}
+ const tail=s=>{let n=0;for(let k=L.length-1;k>=0&&(L[k].pos!='none')==s;k--)n++;return n};if(last){const sel=e.pos!='none',k=sel?'cons':'consNone',was=+r[k]||0;if(sel&&full&&was==r.bestCons){let b=0,n=0;L.forEach(z=>{n=z.pos=='none'?0:n+1;b=Math.max(b,n)});r.bestCons=b}r[k]=Math.max(0,was-1);if(!r[k]){r.cons=tail(true);r.consNone=tail(false)}r.prev=L.length?L[L.length-1].pos:null}
+ if(pos){if(last)put(pos,e);else{r.keys.push(key);if(pos=='none')r.none=(+r.none||0)+1;else{r.sel=(+r.sel||0)+1;const k=pos=='center'?'cen':pos;r[k]=(+r[k]||0)+1}L.splice(i,0,{...e,pos})}}return 1}
+function sedRecords(p,key){const M=wlPositions(p);if(!key||!M)return;const gid=gsAg();S.members.forEach(m=>{const one=()=>{const pos=M.get(m.id)||'none',R=m.senRec,G=m.senRecG&&m.senRecG[gid],e0=((R&&R.log)||[]).find(e=>e.key==key)||((G&&G.log)||[]).find(e=>e.key==key);
+ if(!e0){if(pos!='none'){const t=String(p.title||'').trim(),d=(p.sa&&p.sa.day)??S.day;wlRecord(m,pos,key,t,d);if(G){const keep=m.senRec;m.senRec=G;try{wlRecord(m,pos,key,t,d)}finally{m.senRec=keep}}}return}
+ [R,G].forEach(r=>{if(!r)return;const keep=m.senRec;sedRec(r,key,pos,(q,e)=>{m.senRec=r;try{wlRecord(m,q,key,e.title,e.day)}finally{m.senRec=keep}})})};
+ one();
+ // "first Senbatsu" / "first Center" in her history
+ const R=m.senRec,e=R&&(R.log||[]).find(z=>z.key==key),t=String(p.title||'').trim(),d=e?e.day:(p.sa&&p.sa.day)??S.day;if(R)[['first_sen','firstSen'],['first_center','firstCen']].forEach(([k,f])=>{const on=R[f]&&R[f].title==t&&R[f].day==d,H=Array.isArray(m.mh)?m.mh:[],x=H.findIndex(z=>z.t==k&&z.title==t);if(x>=0&&!on&&!R[f])H.splice(x,1);else if(x<0&&on&&!H.some(z=>z.t==k)&&(k=='first_center'||!R.firstCen||R.firstCen.title!=t)){hev(m,{t:k,title:t});m.mh[m.mh.length-1].day=d}})})}
+// ---- costumes: a new member takes over the costume of the position (or of somebody who left) --------------------------------------
+function sedCz(p,o,b,add,out){if(!add.length)return;const P=new Map(b.fm.sl.filter(x=>x.m).map(x=>[x.m,x.n])),has=id=>{const v=((o.cdz||{}).mem||{})[id];return v&&v.ok&&v.own&&v.own.p?v:null},free=out.filter(has).sort((x,y)=>P.get(x)-P.get(y)),N=new Map(o.fm.sl.map(x=>[x.m,x.n])),give=(id,q)=>{const z=czSongZ(o),m=get(id);z.mem[id]={own:{name:`${o.title} — ${m.name}`,p:czClone(q.own.p),updated:S.day},ok:true,...(q.au?{au:q.au}:{})}},rest=[];
+ add.filter(id=>!has(id)).forEach(id=>{const i=free.findIndex(x=>P.get(x)==N.get(id));if(i>=0)give(id,has(free.splice(i,1)[0]));else rest.push(id)});
+ const cen=new Set(b.centers||[]),all=(b.slots||[]).filter(has),pool=all.filter(id=>!cen.has(id)),L=pool.length?pool:all;let k=0;rest.forEach(id=>{if(free.length)give(id,has(free.shift()));else if(p.status=='producing'&&L.length)give(id,has(L[k++%L.length]))});czSync(o)}
+// ---- save -------------------------------------------------------------------------------------------------------------------------
+function sedSave(){const E=ui.sed,o=sedSong(),p=S.pj;if(!o||!p||E.gid!=gsAg())return;if(view!='senbatsu')view='senbatsu';const er=fmCheck(o);if(er.length){ui.mod=null;toast(er[0],'err');return render()}
+ const b=o.sedB;if(!b||sedSig(o)==E.sig){const to=ui.sedTo||ui.back||'music';if(b&&o.sname!==b.sname){fmSync(o,1);delete o.sedB}sedBack();ui.sedTo=null;ui.mod=null;return goView(to)}
+ const main=o.id==p.mainId,was=(b.slots||[]).filter(Boolean),now=o.fm.sl.filter(x=>x.m).map(x=>x.m),add=now.filter(i=>!was.includes(i)),out=was.filter(i=>!now.includes(i)),c0=(b.centers||[]).slice(),c1=o.fm.sl.filter(x=>x.c&&x.m).map(x=>x.m),prod=p.status=='producing';
+ fmSync(o,1);const film=o.mv&&o.mv.film&&!o.retro;
+ // production runs already: new members must be free on the days of this song
+ if(prod&&add.length&&typeof gsProdPlan=='function')try{const C=[];gsProdPlan(p).filter(a=>a.song?a.song==o.id&&!film:main).forEach(a=>C.push(...gsConf(add.filter(i=>a.ids.includes(i)),a.day,a.s,a.e,gsAg())));if(C.length)return gsConfShow(C,`“${o.title}” (${gsName()})`)}catch(e){console.error(e)}
+ const old0=new Set(was),sameSet=L=>Array.isArray(L)&&L.length==old0.size&&L.every(i=>old0.has(i)),lab=i=>{const m=get(i);return m?m.name:'?'};
+ delete o.sedB;ui.sed=null;if(main)syncSaved();const go=(n,f)=>{try{f()}catch(e){console.error('lineup edit',n,e)}};
+ go('costumes',()=>{sedCz(p,o,b,add,out);if(!prod)swSync(p);if(main)sczFill(p)});
+ go('rating',()=>{if(typeof seEval=='function')o.ev=seEval(o)});
+ if(main)go('records',()=>sedRecords(p,p.id||(p.sa&&p.sa.pid)));
+ if(p.ann&&p.ann.tracks)go('plan',()=>p.ann.tracks.forEach(t=>t.songs.forEach(s=>{if(s.id!=o.id)return;if('members'in s)s.members=o.slots.slice();if('center'in s)s.center=(o.centers||[]).slice();if('rows'in s)s.rows=rowsOf(o.fm.sl);if('sname'in s)s.sname=o.sname||'Senbatsu'})));
+ if(prod)go('calendar',()=>{if(main)(S.cal||[]).forEach(e=>{if(e.pid==p.id&&!e.done&&e.day>=S.day&&sameSet(e.members))e.members=o.slots.slice()});const R=gsSched(),act=p.id+':'+o.id;if(!film){R.res=R.res.filter(x=>!(x.act==act&&x.day>=S.day&&out.includes(x.mid)));gsProdPlan(p).filter(a=>a.song==o.id).forEach(a=>add.forEach(mid=>{if(!a.ids.includes(mid)||R.res.some(x=>x.act==act&&x.mid==mid&&x.day==a.day))return;R.res.push({id:'R'+(++R.seq),mid,gid:gsAg(),act,type:'mv',label:a.label,day:a.day,s:a.s,e:a.e,st:'ok',pid:p.id})}))}});
+ if(p.sa){const L=p.sa.ed=p.sa.ed||[];L.push({d:S.day,id:o.id,t:o.title,add:add.slice(),out:out.slice(),c0:c0.slice(),c1:c1.slice()});if(L.length>20)L.shift()}
+ const cs=c0.length!=c1.length||c0.some(i=>!c1.includes(i)),all=new Set(usedSongs(p).flatMap(i=>(S.songs[i].slots||[]).filter(Boolean))),cov=(p.types||[]).filter(t=>{const c=S.cov&&S.cov[t.name];return c&&(c.layers||[]).some(l=>l.t=='m'&&l.mid!=null&&!all.has(+l.mid))}).map(t=>t.name),cz=main&&!prod?plCzDone(o).filter(x=>!x[1]).length:0,to=ui.sedTo||ui.back||'music',
+ nt=[film&&(add.length||out.length)?SED_T('The MV is already filmed: it keeps the earlier lineup.','MV ถ่ายไปแล้ว ในคลิปยังเป็นรายชื่อเดิม'):'',cov.length?SED_T(`Cover ${cov.join(', ')} still shows a member who is no longer in this single. Edit the cover if you want to change it.`,`ปก ${cov.join(', ')} ยังมีรูปคนที่ออกจากซิงเกิลแล้ว ถ้าอยากเปลี่ยนให้แก้ที่หน้าปก`):'',cz?SED_T(`${cz} member(s) still need a costume.`,`ยังขาดชุดอีก ${cz} คน`):''].filter(Boolean);
+ ui.sedTo=null;ui.mod={t:'html',h:`<div data-notr><h2 class="ht">${SED_T('New lineup saved','บันทึกเซ็มใหม่แล้ว')}</h2><p><b>${esc(o.title)}</b></p>${add.length?`<p>${SED_T('Joined','เพิ่ม')}: ${add.map(i=>esc(lab(i))).join(', ')}</p>`:''}${out.length?`<p>${SED_T('Left','ออก')}: ${out.map(i=>esc(lab(i))).join(', ')}</p>`:''}${cs?`<p>${SED_T('Center','เซ็นเตอร์')}: ${c0.map(i=>esc(lab(i))).join(', ')||'—'} → <b>${c1.map(i=>esc(lab(i))).join(', ')||'—'}</b></p>`:''}${!add.length&&!out.length&&!cs?`<p>${SED_T('Positions changed.','เปลี่ยนตำแหน่งแล้ว')}</p>`:''}${nt.map(x=>`<p class="st">${esc(x)}</p>`).join('')}<div class="row"><button class="b p" onclick="ui.mod=null;render()">OK</button></div></div>`};
+ goView(to);try{svAct()}catch(e){}}
+// ---- the editor: save / cancel instead of the normal buttons; leaving asks ------------------------------------------------------------
+{const f=fmSave;fmSave=function(){return sedOn(ui.es)?sedSave():f.apply(this,arguments)}}
+{const f=V.senbatsu;V.senbatsu=function(){const o=S.songs[ui.es],h=f.apply(this,arguments);if(!o)return h;if(!sedOn(o.id))return sedCan(o)?h.replace(/^(<h2[\s\S]*?<\/h2>)/,(t,a)=>a+`<div class="c gebanner" data-notr><span class="st">${SED_T('Already announced.','ประกาศไปแล้ว')}</span>${sedBtn(o)}</div>`):h;
+ return h.replace(/<button class="b p" onclick="if\(fmCheck\([\s\S]*?<\/button>/,'').replace(/^(<h2[\s\S]*?<\/h2>)/,(t,a)=>a+`<div class="c gebanner sedb" data-notr><span class="st">${SED_T('Editing after the announcement. Nothing changes until you save.','กำลังแก้หลังประกาศ ยังไม่เปลี่ยนจนกว่าจะกดบันทึก')}</span><button class="b p" onclick="sedSave()">${SED_T('Save lineup','บันทึกเซ็ม')}</button><button class="b" onclick="sedDrop()">${SED_T('Cancel','ยกเลิก')}</button></div>`)}}
+{const f=render;render=function(){const E=ui.sed;if(E)try{const o=sedSong();if(!S||E.S!==S||!o||E.gid!=gsAg())sedBack();else if(view!='senbatsu'||ui.es!=E.id){if(sedSig(o)==E.sig)sedBack();else{const to=view;view='senbatsu';ui.es=E.id;ui.modNext=null;sedAsk(to)}}}catch(e){console.error(e);ui.sed=null}return f.apply(this,arguments)}}
+{const f=adv;adv=function(){if(ui.sed&&ui.sed.S===S){const o=sedSong();if(o&&sedSig(o)!=ui.sed.sig){sedAsk();return render()}sedBack();if(view=='senbatsu')view='music'}return f.apply(this,arguments)}}
+{const f=tick;tick=function(){if(ui.sed)sedBack();return f.apply(this,arguments)}}
+{const f=migrate;migrate=function(){try{ui.sed=null;(S.groups&&S.groups.length?S.groups.map(g=>gsCtx(g.id,'songs')):[S.songs]).forEach(L=>Object.values(L||{}).forEach(o=>{if(o&&o.sedB)sedPut(o)}))}catch(e){console.error(e)}return f.apply(this,arguments)}}
+// ---- where it is opened -------------------------------------------------------------------------------------------------------------
+const sedBtn=(o,c)=>`<button type="button" class="b s p" data-notr onclick="sedOpen('${o.id}')">${SED_T('Edit lineup','แก้เซ็ม / เซ็นเตอร์ / ตำแหน่ง')}</button>`;
+{const f=editLine;editLine=function(id,back){return sedCan(S.songs[id])&&!fmCheck(S.songs[id]).length?sedOpen(id,back):f.apply(this,arguments)}}
+{const f=plSenBox;plSenBox=function(p,o){const h=f.apply(this,arguments);try{if(p===S.pj&&sedCan(o))return h.replace(/<button class="b s p"[^>]*onclick="editLine\([^>]*>[^<]*<\/button>/,sedBtn(o)).replace(/<button class="b s"[^>]*onclick="openCp\([^>]*>[^<]*<\/button>/g,'')}catch(e){console.error(e)}return h}}
+const sedLog=p=>{const L=(p.sa&&p.sa.ed)||[];if(!L.length)return'';const N=a=>a.map(i=>{const m=get(i);return m?esc(m.name):''}).filter(Boolean).join(', ');return`<div class="c" data-notr><h3>${SED_T('Changed after the announcement','แก้หลังประกาศ')}</h3>${L.slice().reverse().map(e=>`<p><b>${esc((S.songs[e.id]||{}).title||e.t)}</b> <span class="st">${esc(saDate(e.d))}</span><br><small>${[e.add.length?`${SED_T('Joined','เพิ่ม')}: ${N(e.add)}`:'',e.out.length?`${SED_T('Left','ออก')}: ${N(e.out)}`:'',e.c0.join()!=e.c1.join()?`${SED_T('Center','เซ็นเตอร์')}: ${N(e.c0)} → ${N(e.c1)}`:''].filter(Boolean).join(' · ')||SED_T('Positions','ตำแหน่ง')}</small></p>`).join('')}</div>`};
+{const f=V.senann;V.senann=function(){let h=f.apply(this,arguments);try{const p=S.pj;if(!p)return h;const L=[p.mainId,...(p.coup||[])].map(i=>S.songs[i]).filter(sedCan),i=h.lastIndexOf('<div class="mnav"');if(i>=0&&L.length)h=h.slice(0,i)+`<div class="c" data-notr><h3>${SED_T('Members, Center and positions','เซ็ม เซ็นเตอร์ ตำแหน่ง')}</h3><p class="st">${SED_T('Can be changed until the release.','แก้ได้จนถึงวันวางขาย')}</p>${L.map(o=>`<div class="row"><b style="flex:1 1 140px;min-width:0;overflow-wrap:anywhere">${esc(o.title)}</b>${sedBtn(o)}</div>`).join('')}</div>${sedLog(p)}`+h.slice(i)}catch(e){console.error(e)}return h}}
 
 </script>
 <script>

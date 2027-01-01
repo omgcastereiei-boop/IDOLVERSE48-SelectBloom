@@ -110,9 +110,10 @@ const saGate=(names,hit)=>names.forEach(n=>{let f;try{f=eval(n)}catch(e){return}
 saGate(['plCzOpen','plCzSave','plCzCopyAll'],function(id){const s=typeof id=='string'?id:(ui.scz||{}).song;return saInPj(s)||(s=='__single'&&saLocked(S.pj))?saMsg():''});
 saGate(['openCov','plCoverRand'],()=>!ui.cvCtx&&saLocked(S.pj)?saMsg():'');
 saGate(['trVid','trCos','trFin'],id=>saInPj(id)?saMsg():'');
-// what was announced stays: members, Center, positions, songs and titles. A lineup that lost a member can be completed again.
-const saFixed=id=>{const p=S&&S.pj,o=id&&S.songs[id];return !!(p&&p.status=='draft'&&saDone(p)&&!p.sa.old&&o&&(id==p.mainId||(p.coup||[]).includes(id))&&!plReused(p,o)&&!fmCheck(o).length)};
-const saFixMsg=()=>SA_T('Already announced: members, Center and songs can no longer be changed. To change a title, press Rename song.','ประกาศไปแล้ว เปลี่ยนสมาชิก เซ็นเตอร์ และเพลงไม่ได้ ส่วนชื่อเพลงกดปุ่ม “แก้ชื่อเพลง” ได้');
+// what was announced stays: songs, and the lineups unless they are opened with "Edit lineup" (sa-edit.js). A lineup that lost a
+// member can be completed again.
+const saFixed=id=>{if(typeof sedOn=='function'&&sedOn(id))return false;const p=S&&S.pj,o=id&&S.songs[id];return !!(p&&p.status=='draft'&&saDone(p)&&!p.sa.old&&o&&(id==p.mainId||(p.coup||[]).includes(id))&&!plReused(p,o)&&!fmCheck(o).length)};
+const saFixMsg=()=>SA_T('Already announced. Press “Edit lineup” to change members, Center and positions, or “Rename song” for the title. Songs can no longer be added or removed.','ประกาศไปแล้ว ถ้าจะเปลี่ยนคน เซ็นเตอร์ หรือตำแหน่ง กด “แก้เซ็ม” ส่วนชื่อเพลงกด “แก้ชื่อเพลง” เพิ่มหรือลบเพลงไม่ได้แล้ว');
 saGate(['fmAssign','fmRemove','fmAuto','fmClear','fmSwap','fmDrop','fmRandom','autoAdv','setNc','setSize','setFmt','addRow','rmRow','rowAdj'],()=>saFixed(ui.es)?saFixMsg():'');
 saGate(['cpApply'],()=>ui.mod&&saFixed(ui.mod.id)?saFixMsg():'');
 saGate(['plCenter','plAuto','plMakeTitle','plTitle','openTt','rmCoup','setTeam'],id=>saFixed(id)?saFixMsg():'');
