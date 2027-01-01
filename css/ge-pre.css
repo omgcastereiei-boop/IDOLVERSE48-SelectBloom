@@ -1,0 +1,15 @@
+/* General Election: reactions after a Preliminary Result (js/ui/ge-pre.js) */
+.gqr{color:#33262d;padding:18px clamp(12px,3vw,26px) 22px}.gqr :is(p,ul,li,blockquote,h4):not(#_){all:unset;display:block;box-sizing:border-box}
+.gqr h3:not(#_){margin:0 0 10px;font-size:20px;font-weight:800}
+.gqt{display:flex;gap:2px;border-bottom:1px solid #e7dfe0;overflow-x:auto;margin-bottom:6px}.gqt button{all:unset;cursor:pointer;flex:1 0 auto;text-align:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:600;color:#75626b;border-bottom:3px solid transparent;box-sizing:border-box}
+.gqt button[aria-pressed=true]{color:#a32a5b;border-color:#d6457f}.gqt button:focus-visible{outline:3px solid #2a63c7;outline-offset:-3px}
+.gqr section[hidden]{display:none}.gqr .gqm:not(#_){display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #f0e8ea}.gqr .gqm:not(#_):first-child{border:0}
+.gqf{line-height:0}.gqr .gqh:not(#_){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:16px}.gqh span{font-size:14px;color:#75626b;font-variant-numeric:tabular-nums}
+.gqr i{font-style:normal;font-weight:700;color:#75626b}.gqr i.up{color:#23724d}.gqr i.dn{color:#b1402b}
+.gqr .gqe:not(#_){font-size:14px;font-weight:700;margin:1px 0 4px;color:#6a5560}.gqr .gqe.g:not(#_){color:#a32a5b}.gqr .gqe.b:not(#_){color:#4a5a94}.gqe small{font-size:13px;font-weight:400;color:#75626b;margin-left:8px}
+.gqr blockquote:not(#_){font-size:16px;line-height:1.65;max-width:62ch}.gqr blockquote::before{content:'“'}.gqr blockquote::after{content:'”'}.gqr .gqp:not(#_){font-size:15px;line-height:1.6;color:#6a5560;max-width:62ch}
+.gqr .gqn:not(#_){font-size:14px;line-height:1.6;color:#6a5560;margin:10px 0;max-width:68ch}.gqr h4:not(#_){font-size:16px;font-weight:700;margin:20px 0 4px}
+.gqr .gql li:not(#_){display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #f0e8ea;font-size:15px}.gql li>span:last-child{text-align:right;font-size:14px;color:#6a5560}.gql b{overflow-wrap:anywhere}
+.gqr .gqc li:not(#_){padding:12px 0;border-bottom:1px solid #f0e8ea;font-size:15px;line-height:1.6}.gqc b{font-size:13px;color:#75626b}.gqr .gqc .rp:not(#_){margin:6px 0 0 18px;font-size:14px;color:#6a5560}
+.gqa{margin-top:10px;min-height:44px}.gqj{min-height:44px;margin-bottom:8px}.gqr{scroll-margin-top:70px}
+@media (max-width:520px){.gqr .gql li:not(#_){grid-template-columns:34px minmax(0,1fr)}.gql li>span:last-child{grid-column:2;text-align:left;margin-top:-6px}.gqt button{padding:0 8px;font-size:14px}}
