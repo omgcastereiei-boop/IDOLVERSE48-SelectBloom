@@ -3030,3 +3030,8 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[onclick^="czPickOpen"],[onclick^="plCzCopy"],select[onchange*="CZ_PRESETS"],select[onchange*="plCzLib"],.czpsb,.hkb,.czzx[data-t="text"],.czzx[data-t="logo"],.sw0){display:none!important}
 
 .tpc{display:flex;gap:10px;align-items:flex-start}.tpc>.cvpic{flex:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0003}.tpc>div{min-width:0}.tpc .b{margin-top:4px}.tpsw i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}.cvchip.tpgo{background:linear-gradient(135deg,#ffe0ee,#ece4ff);color:#b0407a;font-weight:800}.tpp .cvrow2{flex-wrap:wrap}
+
+/* Character Creator: Smart Generator (js/ui/face-gen.js) */
+.fgp .fgb,.fgcs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fgc{display:inline-flex;align-items:center;gap:6px;min-height:36px}.fgc i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0003}
+.fglks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;margin:8px 0}.fglk{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}.fglk input{width:18px;height:18px;flex:none;margin:0}
+.fgh{margin-top:8px}.fgnum{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.fgnear{display:flex;gap:10px;margin:6px 0}.fgnear svg,.fgnear img{width:84px;height:auto;border-radius:10px}
