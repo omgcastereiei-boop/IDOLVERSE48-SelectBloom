@@ -6,9 +6,11 @@
 //  · A save is sent in parts and becomes the current one only at "commit", so an interrupted upload never damages
 //    the save that is already online. One older save per account is kept as a backup.
 //  · Paths that start with g/ belong to SELECT BLOOM! GALLERY (../_gallery.js): same accounts, same database.
+//  · play and stats count the players (../_stats.js).
 //  · The tables create themselves. Without the binding /api/ping answers db:false and the game hides the feature.
 // =====================================================================================
 import{gallery,gwipe}from'../_gallery.js';
+import{stats,swipe}from'../_stats.js';
 const PART=950000,PARTS=12,DAY=864e5,SESS=400*DAY;
 const H={'content-type':'application/json; charset=utf-8','cache-control':'no-store','access-control-allow-origin':'*','x-content-type-options':'nosniff'};
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:H}),bad=(e,s=400)=>J({err:e},s);
@@ -42,6 +44,7 @@ async function route(at,req,url,db,env){const now=Date.now();
  let ip=req.headers.get('cf-connecting-ip')||'-';if(ip.includes(':'))ip=ip.split(':').slice(0,4).join(':');ip=(await sha('ip|'+ip)).slice(0,16);
  const body=async()=>{if(+(req.headers.get('content-length')||0)>4000)return{};try{const t=await req.text();return t.length>4000?{}:JSON.parse(t)||{}}catch(e){return{}}};
  if(/ g\//.test(at))return gallery(at,req,url,db,{J,bad,over,rnd,user,ip,env,H});
+ if(at=='POST play'||at=='GET stats')return stats(at,req,db,{J,bad,over,user,ip,env,body});
  if(at=='POST register'){const b=await body(),name=nm(b.name);if(!name)return bad('name');if(!isHex(b.key)||!isHex(b.rkey))return bad('data');
   if(await over(db,'reg|'+ip,15,36e5))return bad('slow',429);
   await db.batch([db.prepare('DELETE FROM tries WHERE til<?').bind(now),db.prepare('DELETE FROM sess WHERE exp<?').bind(now)]);
@@ -58,7 +61,7 @@ async function route(at,req,url,db,env){const now=Date.now();
  if(at=='GET me')return J({ok:1,...pub(u)});
  if(at=='POST logout'){await db.prepare('DELETE FROM sess WHERE tok=?').bind(await sha(req.headers.get('authorization').slice(7))).run();return J({ok:1})}
  if(at=='POST password'||at=='POST delete'){const b=await body();if(await over(db,'pw|'+u.id,10,9e5))return bad('slow',429);if(!isHex(b.key)||!same(await sha(u.salt+b.key),u.hash))return bad('login',403);
-  if(at=='POST delete'){await gwipe(db,u.id);await db.batch([['parts','uid'],['sess','uid'],['users','id']].map(([t,c])=>db.prepare(`DELETE FROM ${t} WHERE ${c}=?`).bind(u.id)));return J({ok:1})}
+  if(at=='POST delete'){await gwipe(db,u.id);await swipe(db,u.id);await db.batch([['parts','uid'],['sess','uid'],['users','id']].map(([t,c])=>db.prepare(`DELETE FROM ${t} WHERE ${c}=?`).bind(u.id)));return J({ok:1})}
   if(!isHex(b.nkey)||!isHex(b.nrkey))return bad('data');const salt=rnd(16);
   await db.batch([db.prepare('UPDATE users SET salt=?,hash=?,rhash=? WHERE id=?').bind(salt,await sha(salt+b.nkey),await sha(salt+b.nrkey),u.id),db.prepare('DELETE FROM sess WHERE uid=?').bind(u.id)]);return J({ok:1,tok:await session(db,u.id)})}
  const up=url.searchParams.get('up'),i=+url.searchParams.get('i');
