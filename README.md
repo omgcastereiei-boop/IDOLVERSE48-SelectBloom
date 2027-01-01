@@ -1822,6 +1822,8 @@ Management › Display, **off by default** (stored with the display options, not
 **Updates & contact** — `js/ui/updates.js`: announcement shown once per entry on the title screen (`UPD_NEWS`), and Management & Settings › Updates with the Facebook link and the update list (`UPD_LOG`).
 
 ## General Election phase 1: announcement & applications (`js/ui/ge-apply.js`, `js/ui/ge-apply-ui.js`, `css/ge-apply.css`)
+`js/ui/ge-camp.js`, `ge-camp-lines.js`, `ge-camp-ui.js`, `js/art/ge-poster-art.js`, `ge-video-art.js`, `css/ge-camp.css` — General Election phase 2: one unique poster and one appeal video per candidate (same outfit), made when applications close, saved in `e.cm`, view only
+`js/ui/ge-camp-fx.js` — General Election phase 3: reception of posters/videos, attention, fan growth, voting motivation through `geProf` (loaded before `ge-vote4.js`), fan posts, campaign response page; saved in `e.cf`
 - The plan (`e.ap`) names a Voting Ticket Single (the single with `p.ge`); the Election Single is always the next number (the single with `p.geNext`) and stays reserved until the results.
 - `saCommit()` opens the applications; `saSteps()` gets the election scenes after the last Senbatsu position (official VTR with 3 templates, or the Producer).
 - Candidates: automatic (first three elections of a member), voluntary (`geaWill()`), mandatory (designated). No withdrawal. `e.parts` always follows `e.ap.c`.

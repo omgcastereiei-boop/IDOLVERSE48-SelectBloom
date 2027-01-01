@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="43ab1b27af">
+<meta name="art-v" content="ac365e116c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -3634,6 +3634,71 @@ body.nomo .gea *,body.nomo .gev *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.gea *,.gev *{animation:none!important;transition:none!important}}
 /* tapping a face here chooses the member or opens her profile (own handler) */
 .geapk svg,.geapt>svg{pointer-events:none}
+
+</style>
+<style>
+/* General Election, phase 2: poster gallery, poster view, campaign videos (js/ui/ge-camp-ui.js) */
+.gk{--tx:#33262d;--mu:#75626b;--ln:#e7dfe0;margin:-6px -12px 0;min-height:70vh;color:var(--tx);background:#fbf9f8;padding-bottom:40px}
+.gk :is(h2,p):not(#_){all:unset;display:block}.gk button{font-family:inherit;cursor:pointer}
+.gkh{position:relative;background:linear-gradient(115deg,var(--gc),var(--gd));color:var(--gi);padding:14px clamp(14px,4vw,44px) 26px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+.gkh>div{flex:1 1 320px;min-width:0}.gkh small{font:700 14px 'M PLUS Rounded 1c','Noto Sans Thai Looped',sans-serif}
+.gk .gkh h2:not(#_):not(#_){font:400 clamp(25px,5.4vw,56px)/1.05 'Dela Gothic One','Mitr',sans-serif;color:inherit;margin:4px 0 6px;overflow-wrap:break-word}.gk .gkh p:not(#_):not(#_){font-size:15px}
+.gkbk{flex:1 0 100%;display:flex;align-items:center;gap:4px;min-height:44px;background:none;border:0;color:inherit;font-size:14px;font-weight:600;padding:0}
+.gks{min-height:44px;max-width:100%;border-radius:4px;border:1px solid var(--gi);background:#fff;color:var(--tx);padding:0 10px;font-size:14px}
+.gkt{display:flex;border-bottom:1px solid var(--ln);background:#fff;padding:0 clamp(6px,4vw,44px)}
+.gkt button{flex:0 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border:0;background:none;color:var(--mu);border-bottom:4px solid transparent;font-size:15px}.gkt b{font-weight:700}
+.gkt .on{color:var(--tx);border-color:var(--gc)}
+.gkf{display:flex;gap:12px;align-items:flex-end;padding:16px clamp(14px,4vw,44px)}
+.gkf label{display:grid;gap:4px;font-size:13px;color:var(--mu);flex:0 1 220px;min-width:0}
+.gkf :is(select,input):not(#_){min-height:44px;width:100%;border:1px solid #cdbfc4;border-radius:4px;background:#fff;color:var(--tx);font-size:16px;padding:0 10px;margin:0;box-sizing:border-box}
+.gkct{margin-left:auto;font:400 26px 'Dela Gothic One',sans-serif;color:var(--gd);line-height:44px}
+.gkgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px;padding:4px clamp(14px,4vw,44px)}
+.gk :is(.gkp,.gkvd)[hidden]{display:none}
+.gkp,.gkvd{all:unset;box-sizing:border-box;display:block;cursor:pointer;min-width:0}
+.gkim{position:relative;display:block;aspect-ratio:600/848;background:var(--b);overflow:hidden;box-shadow:0 2px 4px rgba(50,30,40,.14),0 14px 26px -18px rgba(50,30,40,.6);transition:transform .25s}
+.gkp:hover .gkim{transform:translateY(-4px)}:is(.gkp,.gkvd,.gkgt button,.gkt button):focus-visible{outline:3px solid #2a63c7;outline-offset:3px}
+.gkim img,.gkth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.gkim img.in,.gkth img.in{opacity:1}
+.gkim>span,.gptx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gkvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px 20px;padding:4px clamp(14px,4vw,44px)}
+.gkth{position:relative;display:block;aspect-ratio:16/9;background:var(--b);overflow:hidden}.gkth>i{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:#fff;color:#33262d;display:grid;place-items:center;transition:transform .2s}.gkvd:hover .gkth>i{transform:scale(1.12)}.gkth .geai{width:22px;height:22px;fill:currentColor}
+.gkth em{position:absolute;right:8px;bottom:8px;background:rgba(25,18,24,.82);color:#fff;font-style:normal;font-size:13px;font-weight:600;padding:1px 7px;border-radius:3px}
+.gkvn{display:block;padding:9px 2px 0}.gkvn b{display:block;font-size:16px;font-weight:700;overflow-wrap:anywhere}.gkvn small{font-size:13px;color:var(--mu)}
+.gkno{display:grid;justify-items:center;gap:14px;text-align:center;padding:70px 20px;color:var(--mu)}.gkno .geai{width:40px;height:40px}.gk .gknr:not(#_):not([hidden]){text-align:center;padding:40px 16px;color:var(--mu)}.gk .gknr[hidden]:not(#_){display:none}
+/* gate on the election page */
+.gkgt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.gkgt button{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;min-height:84px;padding:12px 18px;border:0;border-radius:4px;background:linear-gradient(115deg,var(--gc),var(--gd));color:var(--gi);cursor:pointer;font-family:inherit}.gkgt .geai{grid-row:1/3;width:32px;height:32px}.gkgt b{font-size:17px;align-self:end}.gkgt small:not(#_){color:inherit;font-size:13px;align-self:start}.gkgt button:hover{filter:brightness(1.06)}
+.gkwt:not(#_){display:flex;gap:8px;align-items:center;font-size:14px;color:#876068;margin:0 0 14px}
+/* full poster */
+.gkl,.gkv{position:fixed;inset:0;z-index:9700;background:#17121a;color:#fff;font-family:'Noto Sans Thai Looped','M PLUS Rounded 1c',sans-serif;animation:gkIn .22s}
+@keyframes gkIn{from{opacity:0}}
+.gklb{position:absolute;inset:0 0 76px;display:grid;place-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 8px}.gkim.big{width:min(100%,calc((100dvh - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*.7075));box-shadow:none}
+.gkx,.gka,.gkvk button{border:0;background:rgba(255,255,255,.14);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}:is(.gkx,.gka,.gkvk button):hover{background:rgba(255,255,255,.28)}:is(.gkx,.gka,.gkgo,.gkvk button):focus-visible{outline:3px solid #9ec5ff;outline-offset:2px}
+.gkx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;background:rgba(23,18,26,.72)}.gka{position:absolute;top:45%;background:rgba(23,18,26,.72)}.gka.l{left:12px}.gka.r{right:12px}
+.gklf{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:76px;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 16px}.gklf p,.gkvk p{margin:0;min-width:0;color:#fff}.gklf b,.gkvk b{display:block;font-size:17px}.gklf small,.gkvk small{color:#cfc3cc;font-size:13px}
+.gkgo{display:flex;align-items:center;gap:8px;min-height:46px;border:0;border-radius:4px;background:#fff;color:#2b2029;font:700 15px inherit;font-family:inherit;padding:0 18px;cursor:pointer}
+/* player */
+.gkvb{--w:min(100vw,calc((100dvh - 196px)*16/9));position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.gkvs{position:relative;width:var(--w);aspect-ratio:16/9;overflow:hidden;background:#efe9ea;flex:none;contain:strict}
+.gkvc{position:absolute;will-change:transform}.gkvc>*{position:absolute}.gkvg,.gkvi{inset:0;width:100%;height:100%}.gkvg:not([src]){visibility:hidden}
+.gkvf{transform-origin:50% 68%;will-change:transform}.gkvf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 40%}.gkvf svg:is([data-l=back],[data-l=face],[data-l=top]){will-change:transform}
+.gkvm{left:57%;top:34%;color:#fff;-webkit-text-stroke:1px #c0577f;font-size:clamp(20px,4vw,48px);font-weight:800}.gkvm i{position:absolute;font-style:normal;animation:gkNt 2.1s linear infinite}.gkvm i:nth-child(2){animation-delay:.7s;left:1.2em}.gkvm i:nth-child(3){animation-delay:1.4s;left:-.5em}@keyframes gkNt{from{transform:translateY(0);opacity:0}25%{opacity:1}to{transform:translate(1em,-3em) rotate(18deg);opacity:0}}
+.gkvq{margin:0;width:min(100%,900px);box-sizing:border-box;min-height:92px;display:grid;place-items:center;text-align:center;text-wrap:balance;padding:10px 18px;font-size:clamp(17px,2.1vw,23px);line-height:1.5;font-weight:600;color:#fff}.gkvq.sing{color:#ffc9dc}
+.gkvp{display:flex;gap:3px;width:min(100%,900px);padding:0 14px;box-sizing:border-box}.gkvp i{height:4px;background:rgba(255,255,255,.24);overflow:hidden}.gkvp b{display:block;height:100%;width:0;background:#fff}
+.gkvk{display:flex;align-items:center;gap:10px;width:min(100%,900px);padding:14px;box-sizing:border-box}.gkvk p{flex:1}.gkvk p b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkvk .pl{width:54px;height:54px;background:#fff;color:#2b2029}.gkvk .pl:hover{background:#eee}
+@media (max-width:640px){.gkgr{grid-template-columns:1fr 1fr;gap:14px 12px}.gkvl{grid-template-columns:1fr}.gkt button{flex:1;padding:0 6px;font-size:14px}.gkgt{grid-template-columns:1fr}.gkf label{flex:1}.gkct{display:none}.gkvk{flex-wrap:wrap;justify-content:center}.gkvk p{flex:1 0 100%;text-align:center}.gkvb{--w:100vw}}
+@media (max-height:480px) and (orientation:landscape){.gkvb{--w:min(100vw,calc(100dvh*16/9))}.gkvq{position:absolute;bottom:62px;min-height:0;width:auto;max-width:86%;background:rgba(23,18,26,.78);padding:5px 14px;font-size:15px}.gkvp{position:absolute;bottom:56px}.gkvk{position:absolute;bottom:0;padding:4px 12px;background:rgba(23,18,26,.6);width:100%}}
+@media (prefers-reduced-motion:reduce){.gkl,.gkv,.gkvm i{animation:none}.gkim,.gkp:hover .gkim{transition:none;transform:none}}
+/* campaign response */
+.gkrb{padding:0 clamp(14px,4vw,44px)}.gk .gkrn:not(#_):not(#_){font-size:14px;line-height:1.6;color:var(--mu);max-width:68ch;margin:0 0 14px}.gk>.gkrn:not(#_):not(#_){padding:20px clamp(14px,4vw,44px)}
+.gkrs{display:grid;gap:4px;font-size:13px;color:var(--mu);width:min(100%,220px);margin-bottom:10px}.gkrs select:not(#_){min-height:44px;border:1px solid #cdbfc4;border-radius:4px;background:#fff;color:var(--tx);font-size:16px;padding:0 10px}
+.gkr{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:56px minmax(120px,1fr) minmax(140px,1.2fr) auto;gap:16px;align-items:center;padding:12px 4px;border-top:1px solid var(--ln)}.gkr[hidden]{display:none}.gkr:hover{background:#fff}.gkr:focus-visible{outline:3px solid #2a63c7;outline-offset:-2px}
+.gkrh{width:56px;height:72px;overflow:hidden;background:#e9e0e3;display:block}.gkrh img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.gkrm b{display:block;font-size:16px;overflow-wrap:anywhere}.gkrm small,.gkrq small,.gkn small{font-size:13px;color:var(--mu);display:block}
+.gkm{display:block;height:6px;background:#e9e1e4;margin:3px 0 7px;overflow:hidden}.gkm i{display:block;height:100%;background:var(--gd)}
+.gkrx{display:flex;gap:20px;text-align:right}.gkn{min-width:74px}.gkn b{font-size:17px;font-variant-numeric:tabular-nums}
+.gkrd{overflow:auto;background:rgba(30,20,28,.72);display:grid;place-items:center;padding:12px}.gkrp{position:relative;background:#fff;color:#33262d;width:min(100%,600px);padding:22px clamp(16px,4vw,30px) 30px;box-sizing:border-box;border-radius:4px}.gkrp .gkx{position:absolute;top:10px;color:#fff}
+.gkrp header{padding-right:56px}.gkrp header b{display:block;font-size:23px}.gkrp header small{font-size:14px;color:#75626b}.gkrp dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:18px 0}.gkrp dt{font-size:13px;color:#75626b}.gkrp dd{margin:0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.gkrp h3:not(#_){all:unset;display:block;font-size:16px;font-weight:700;margin:20px 0 8px}.gkrp p:not(#_){margin:8px 0;font-size:15px;color:#33262d}.gkrp ul{list-style:none;margin:0;padding:0}.gkrp li{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 30px;gap:12px;align-items:center;font-size:14px;padding:3px 0}.gkrp li .gkm{margin:0}.gkrp li b{text-align:right;font-variant-numeric:tabular-nums}.gkrc{width:100%;height:70px;display:block}
+@media (max-width:760px){.gkr{grid-template-columns:56px 1fr;gap:8px 14px}.gkrq,.gkrx{grid-column:1/-1}.gkrx{justify-content:space-between;text-align:left;gap:8px}.gkt button{flex-direction:column;gap:2px;font-size:13px;min-height:64px}}
 
 </style>
 </head><body>
@@ -27819,6 +27884,141 @@ function rhuLaunch(){const R=rhS(),act=R.list.filter(e=>e.status!='done').length
 
 // the Request Hour pages belong to Events & Concerts (header, background and menu)
 try{const sec=SECS.find(s=>s.k=='events');if(sec){sec.hid=sec.hid||[];if(!sec.hid.includes('rh'))sec.hid.push('rh')}if(typeof SC_VIEW!='undefined')SC_VIEW.rh='stage';if(typeof SUBLOC!='undefined')SUBLOC.rh='Concert Hall · Request Hour'}catch(e){console.error(e)}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 3 — what posters and campaign videos do to the fans, and through them to the votes
+// -------------------------------------------------------------------------------------
+//  No votes are ever added. Everything goes through what already exists:
+//   1. Reception: each poster (8 criteria) and video (10) is judged once from what it really shows, how well that suits
+//      the member, and the taste of the public (gkrPoster / gkrVideo). Styles speak to different fans (GKR_AFF).
+//   2. Every day until the vote closes (gkrDay): attention rises, spikes and fades, and is shared between all candidates.
+//      Attention turns fans of the group into supporters with bsGrow (Bloom Social), a viral hit can bring new casual
+//      fans with fbAcquire, a video changes loyalty / engagement of her Kami Oshi cohorts and wakes up some dormant ones.
+//   3. Voting: geProf (the buying profile of a fan cohort) changes its chance to take part, the CDs per voter of Dedicated
+//      and Hardcore fans, and how fans of several Oshi divide the same budget. Each cohort reacts in its own way: many do
+//      not react at all. This file is loaded BEFORE ge-vote4.js, so its limits (take part ≤ 95 %, CDs ≤ what the
+//      fan can pay, Casual fans buy none) still close every purchase. CDs → codes → votes stays the only way to a vote.
+//  Saved in e.cf: {v, d: first day, l: last day done, c:{[id]:{p,P,v,V,st,q,ht,aw,…}}}; a summary goes to m.geRec[].cf.
+// =====================================================================================
+const gkrC=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),gkrH=(...a)=>mulb(gv3H(a.join('|'))),gkrSk=v=>Math.min(1,(+v||0)/((+v||0)>100?1000:100));
+const GKR_P=[['Visual appeal','ความสวยงามของภาพ'],['Originality','ความแปลกใหม่'],['Outfit','ชุดและสไตลิ่ง'],['Concept suits the member','คอนเซ็ปต์เหมาะกับตัว'],['Composition','การจัดภาพ'],['Colours','สีและฉากหลัง'],['Personality','สื่อบุคลิก'],['Finish','ความเป็นมืออาชีพ']];
+const GKR_V=[['Sincerity','ความจริงใจ'],['Personality','ความเป็นตัวเอง'],['Speaking','การพูดสื่อสาร'],['Emotion','พลังทางอารมณ์'],['Creativity','ความคิดสร้างสรรค์'],['Entertainment','ความสนุก'],['Ambition','ความมั่นใจและเป้าหมาย'],['Personal history','เชื่อมกับเรื่องของตัวเอง'],['Bond with fans','สายใยกับแฟน'],['Public reception','กระแสตอบรับ']];
+const GKR_ST={sincere:['Sincere','จริงใจ'],funny:['Entertaining','สนุกเฮฮา'],ambition:['Ambitious','ประกาศเป้าหมาย'],comeback:['Comeback story','ขอแก้มือ'],creative:['Creative','แปลกใหม่'],calm:['Straightforward','เรียบง่ายตรงไปตรงมา']};
+// how much more / less likely each fan type is to be moved by a style
+const GKR_AFF={sincere:{oshi:.05,dedicated:.14,hardcore:.05},funny:{oshi:.16,dedicated:0,hardcore:-.08},ambition:{oshi:-.05,dedicated:.06,hardcore:.2},comeback:{oshi:0,dedicated:.16,hardcore:.18},creative:{oshi:.14,dedicated:.03,hardcore:0},calm:{oshi:0,dedicated:.03,hardcore:0}};
+const GKR_MOOD={Genki:['vivid','pastel','duo'],Cool:['dark','grey','jewel','duo'],Shy:['pastel','cream','dusk'],Elegant:['jewel','cream','dusk','dark'],Airhead:['pastel','vivid','duo'],Serious:['grey','cream','dark','jewel']},GKR_OFF={Genki:['dark','grey'],Cool:['pastel'],Shy:['vivid','dark'],Elegant:['vivid'],Airhead:['dark','jewel'],Serious:['duo','vivid']};
+const GKR_AP={letter:'sincere',thanks:'sincere',honest:'sincere',story:'sincere',show:'sincere',plain:'calm',hobby:'calm',vow:'ambition',news:'funny',hide:'funny',quiz:'funny',tongue:'funny',drink:'funny',plush:'funny',luck:'creative',draw:'creative',song:'creative',move:'creative',stare:'creative',whisper:'creative',train:'ambition'};
+// ---- 1. reception ---------------------------------------------------------------------------------------------------------------------------
+function gkrPoster(e,id,m,z){const r=gkrH(e.id,'po',id),N=s=>gv3N(r)*s,c=z.p,ps=m.pers,o=Object.entries(e.cm.c);let mx=0;o.forEach(([j,y])=>{if(j!=id){const s=gkcSimP(c.k,y.p.k);if(s>mx)mx=s}});let ct=.3;try{ct=Math.abs(czoLum(gkcMain(gkcOpen(z.o))||'#fff')-czoLum(c.P.a))}catch(x){}
+ const s=[44+gkrSk(m.cha)*24+N(9),96-mx*135+N(6),52+((GKC_TASTE[ps]||[]).includes(c.k[8])?13:0)+N(11),52+((GKR_MOOD[ps]||[]).includes(c.md)?13:(GKR_OFF[ps]||[]).includes(c.md)?-15:0)+N(8),57-(c.fr=='full'&&c.cp!='solo'?7:0)+N(11),46+ct*32+N(9),51+((GKC_EXP[ps]||[]).includes(EXS_GRP[c.ex])?11:-3)+N(8)];s.push((s[2]+s[4]+s[5])/3+N(6));
+ const W=[.18,.15,.12,.18,.11,.09,.11,.06],a=s.reduce((t,x,i)=>t+x*W[i],0);return{p:s.map(x=>Math.round(gkrC(x,4,99))),P:Math.round(gkrC(50+(a-56)*2.300+N(8),6,97))}}
+function gkrVideo(e,id,m,z,hi){const r=gkrH(e.id,'vi',id),N=s=>gv3N(r)*s,v=z.v,pi=['Genki','Cool','Shy','Elegant','Airhead','Serious'].indexOf(m.pers),w=((GKCA[v.ap]||{}).w||[])[Math.max(0,pi)]??2,pool=v.bt.map(b=>b[0].split('.')[0]),has=(...k)=>pool.some(x=>k.includes(x)),sk=m.skl||{},mh=(m.wel&&m.wel.mh)??70,loy=m.loy??50,pop=m.pop||0;
+ let st=GKR_AP[v.ap]||'calm';if(st!='funny'&&has('fell','unrank'))st='comeback';else if(st=='calm'&&has('hi1'))st='ambition';
+ const own=pool.filter(k=>['first','unrank','fell','rose','one','top','forced','lowpop','bigpop','anx','vet','newb','center','nosen','sen','friend','dream','loyal'].includes(k)).length,S_=st=='sincere'||st=='comeback',F_=st=='funny',C_=st=='creative';
+ // a claim far above her standing, or a joke that misses: some take it badly
+ const q=(has('hi1')&&pop<hi&&!(v.f.b&&v.f.b<=16)?r()<.34:F_&&w<2?r()<.2:r()<.03)?1:0;
+ const s=[46+w*4+(S_?10:0)+(loy-50)*.15-q*16+N(8),40+w*8+N(8),36+gkrSk(sk.va)*40+(mh-60)*.15+N(8),42+(S_?15:F_?-4:0)+(has('fell','unrank','anx','forced')?6:0)+N(11),46+(C_?15:F_?6:0)+(v.en.k=='l'?3:0)+N(10),40+(F_?17:C_?9:0)+gkrSk(sk.va)*16+N(10),40+(has('hi1')?20:has('mid')?7:0)+(mh-60)*.2+N(8),34+own*9+N(7),42+(has('fans','team')?11:0)+(has('ask')?5:0)+(loy-50)*.12+N(8)];
+ if(v.ap=='song')s[5]+=(gkrSk(sk.vo)-.45)*30;if(v.ap=='move')s[5]+=(gkrSk(sk.da)-.45)*30;
+ // a style is judged for what it tries to be
+ const WT={sincere:[3,2,1,3,1,0,1,2,2],funny:[1,2,2,0,2,4,1,0,1],ambition:[2,1,2,1,1,1,4,2,1],comeback:[3,1,1,3,0,0,2,4,2],creative:[1,2,1,1,4,3,1,0,1],calm:[3,3,2,1,1,1,1,2,2]}[st],a=WT.reduce((t,x,i)=>t+x*s[i],0)/WT.reduce((t,x)=>t+x,0);
+ const V=gkrC(50+(a-54)*2+N(9)-q*13,5,98);s.push(V+N(3));return{v:s.map(x=>Math.round(gkrC(x,3,99))),V:Math.round(V),st,q}}
+// ---- 2. the days after the release --------------------------------------------------------------------------------------------------------------
+const gkrOn=e=>!!(e&&e.cm&&e.cm.c&&(e.ap?e.ap.st=='closed':1)&&(e.st=='voting'||e.vStart==null||S.day<=e.vEnd)&&!e.final&&e.st!='done'&&e.st!='closed'&&e.st!='scheduled'&&e.st!='ceremony');
+function gkrStart(e){const ids=Object.keys(e.cm.c),P=ids.map(i=>(get(+i)||{}).pop||0).sort((a,b)=>b-a),hi=P[Math.floor(P.length*.2)]||60,C={};
+ ids.forEach(id=>{const m=get(+id);if(!m)return;try{const z=e.cm.c[id];C[id]={...gkrPoster(e,id,m,z),...gkrVideo(e,id,m,z,hi),ht:0,aw:0,en:0,pos:0,neg:0,nu:0,nf:0,mo:0,pa:0,f0:m.fans||0,h:[]}}catch(x){console.error('reception',id,x)}});
+ // unusual videos that become a talking point far outside her own fans: few, and not always the best ones
+ const r=gkrH(e.id,'viral'),n=Math.max(1,Math.round(ids.length*.04));Object.keys(C).map(id=>{const c=C[id];return[id,(c.v[4]+c.v[5]+c.v[3])/3*.7+c.V*.3+(c.st=='creative'||c.st=='funny'?8:0)+r()*40]}).sort((a,b)=>b[1]-a[1]).slice(0,n).forEach(x=>{if(C[x[0]].V>=48&&r()<.8)C[x[0]].vi=1});
+ const gap=e.vStart!=null?e.vStart-S.day:9;return e.cf={v:1,d:S.day,vd:S.day+(gap>=2?2:1),l:S.day-1,c:C,ut:{}}}
+const gkrSegs=id=>(S.fb&&S.fb.segs||[]).filter(s=>s.k==id&&s.n>0);
+// one cohort's answer to her campaign: 1 moved, -1 put off, 0 no reaction (the same all through the election)
+const GKR_RE=new Map();
+function gkrRe(e,s,id,c){const k=e.id+'|'+s.id+'|'+id+'|'+s.ft;let z=GKR_RE.get(k);if(z!=null)return z;const r=gkrH('gkr',k),x=r(),loy=(s.loy??40)/100,ft=s.ft=='collector'?'hardcore':s.ft,aff=(GKR_AFF[c.st]||{})[ft]||0,Q=c.V*.75+c.P*.25;
+ const up=gkrC(.2+(Q-50)/85+aff+(loy-.5)*.15-c.q*.1,.02,.72),dn=gkrC((46-Q)/110+c.q*.16-loy*.16,0,.3);z=x<up?1:x<up+dn?-1:0;if(GKR_RE.size>60000)GKR_RE.clear();GKR_RE.set(k,z);return z}
+function gkrDay(e){if(!gkrOn(e))return;const F=e.cf&&e.cf.c?e.cf:gkrStart(e);if(F.l>=S.day)return;F.l=S.day;const d=S.day-F.d,vid=S.day==F.vd||S.day>F.vd&&!F.vr,C=F.c,ids=Object.keys(C).filter(id=>{const m=get(+id);return m&&m.status!='graduated'&&(e.parts||[]).includes(+id)});if(!ids.length)return;
+ const avF=Math.max(60,ids.reduce((a,id)=>a+(get(+id).fans||0),0)/ids.length),day=[];let touched=0;
+ if(!F.pr){F.pr=1;ids.forEach(id=>{const c=C[id];c.ht=gkrC(14+(c.P-42)*.55);gkrSegs(+id).forEach(s=>{s.eng=fbCl((s.eng??50)+gkrC((c.P-46)*.05,-.5,2.2))});c.en+=gkrC((c.P-46)*.05,-.5,2.2)})}
+ if(vid){F.vr=1;ids.forEach(id=>{const c=C[id],m=get(+id);c.ht=gkrC(c.ht+6+(c.V-42)*.7+(c.vi?36:0)+c.q*12);let n=0,t=0;gkrSegs(+id).forEach(s=>{const z=gkrRe(e,s,+id,c),b=z>0?[1+c.V/50,2+c.V/24]:z<0?[-1.2,-2]:[0,.4];s.loy=fbCl((s.loy??50)+b[0]);s.eng=fbCl((s.eng??50)+b[1]);n+=s.n;t+=s.n*b[1];
+    // inactive supporters come back
+    if(s.ft=='dormant'&&c.V>58){const k=Math.min(s.n,fbRound(s.n*(c.V-55)/45*.07));if(k>0){const u=k>=s.n?s:fbSplit(s,k);u.ft='oshi';u.eng=fbCl(Math.max(u.eng||0,48));c.bk=(c.bk||0)+k}}});
+   c.en+=n?t/n:0;if(c.q)try{bsLeave(m,.02,.01,.002,'x')}catch(x){}try{pdyHeat(+id,c.vi?gkcJ(7,13):c.q?-gkcJ(1,3):gkrC((c.V-50)*.08,-1.5,3.5))}catch(x){}
+   if(c.vi)try{const k=Math.round(Math.min((S.fans||0)*.004,120+avF*.5)*gkcJ(.6,1.1));if(k>0){fbAcquire(k,{mid:+id,org:'Election campaign video'});c.cas=(c.cas||0)+k}}catch(x){console.error(x)}});touched=1}
+ // attention: fades, is renewed by talk, and everybody fights for the same public
+ const top=ids.map(id=>C[id].ht).sort((a,b)=>b-a).slice(0,12).reduce((a,b)=>a+b,0)/12,cr=gkrC(1.25-top/130,.55,1.1),pre=(e.prelim||[]).some(p=>p.day==S.day-1);
+ ids.forEach(id=>{const c=C[id],m=get(+id),Q=F.vr?c.V*.7+c.P*.3:c.P;if(d>0){c.ht*=vid?1:c.ht>45?.9:.945;const t=.035+Math.max(0,Q-45)/900+(pre?.1:0);if(Math.random()<t){const k=gkcJ(5,15)*(.5+Q/100);c.ht=gkrC(c.ht+k);if(k>11)day.push(['talk',id])}}
+  const x=c.ht*cr;c.aw=gkrC(c.aw+x*.045*(1-c.aw/100)*(1.25-.5*gkrC((m.fans||0)/avF/3,0,1)));
+  const A=(avF*.05+(m.fans||0)*.05)*x/45*gkcJ(.7,1.3),pn=gkrC(.1+(50-Q)/170+c.q*.2,.03,.6),pp=gkrC(.3+Q/210-c.q*.1,.15,.8);c.neg+=Math.round(A*pn);c.pos+=Math.round(A*pp);c.nu+=Math.round(A*Math.max(0,1-pn-pp));
+  // attention makes supporters: every third day, like Bloom Social
+  if((S.day+(+id))%3==0&&Q>44&&x>4&&S.fb&&Array.isArray(S.fb.segs)){const g=Math.sqrt(avF*Math.max(30,m.fans||0))*.02*(x/50)*(Q-40)/25;const b=(m.fans||0);if(g>=.3)try{const u0=bsDev(+id).c.u||0;bsGrow(m,g);c.nf+=Math.max(0,(bsDev(+id).c.u||0)-u0);touched=1}catch(z){console.error(z)}}
+  if(d%3==0){c.h.push(Math.round(c.ht));if(c.h.length>24)c.h=c.h.filter((_,i)=>i%2==0)}c.pk=Math.max(c.pk||0,Math.round(c.ht))});
+ if(touched)try{bsFanDone()}catch(x){console.error(x)}
+ if(e.st=='voting'&&(!F.pd||S.day-F.pd>=5||S.day==e.vEnd-1))gkrPart(e);
+ try{gkrTalk(e,F,ids,d,vid,day)}catch(x){console.error('campaign talk',x)}}
+// how motivation and real participation of her fans compare with the same fans without any campaign (never any votes)
+let GKR_OFFSW=0;
+function gkrPart(e){const F=e.cf,sum=()=>{const M={};geProfs(e).forEach(P=>{const w=P.n*P.p*P.q;for(const j in P.sh)if(j!='_f')M[j]=(M[j]||0)+w*P.sh[j]});return M};F.pd=S.day;const a=sum();let b;GKR_OFFSW=1;try{b=sum()}finally{GKR_OFFSW=0}
+ const live=new Map();for(const id in F.c)if(b[id]>0)F.c[id].pa=Math.round(((a[id]||0)/b[id]-1)*100);geSegs().forEach(s=>{const c=s.k!=null&&F.c[s.k];if(!c||!(s.n>0)||s.ft=='casual'||s.ft=='dormant')return;const z=live.get(s.k)||[0,0];z[0]+=s.n;z[1]+=s.n*gkrRe(e,s,s.k,c);live.set(s.k,z)});live.forEach((z,id)=>F.c[id].mo=Math.round(z[1]/z[0]*100))}
+// ---- 3. the buying decision of a cohort -------------------------------------------------------------------------------------------------------------
+{const f=geProf;geProf=function(e,s,PS){const P=f.apply(this,arguments);if(GKR_OFFSW||!P||!e||!e.cf||!e.cf.c||!e.cf.pr||s.id=='g0')return P;try{const C=e.cf.c,ft=s.ft=='collector'?'hardcore':s.ft,fr=c=>gkrC(.5+c.ht/90,.5,1.1);
+  if(P.kc!=null&&C[P.kc]){const c=C[P.kc],k=fr(c),Q=c.V*.75+c.P*.25;if(e.cf.vr){const z=gkrRe(e,s,P.kc,c);if(z>0){const u=gkrC((Q-35)/60,.15,1);P.p=Math.min(.97,P.p*(1+(.08+.24*u)*k));if(ft=='dedicated'||ft=='hardcore')P.q=1+(P.q-1)*(1+(.05+(ft=='hardcore'?.24:.15)*u)*k)}else if(z<0)P.p*=1-.1*k}
+   else P.p*=1+gkrC((c.P-50)/100,-.3,.4)*.08*k}
+  // the same budget, divided differently: another Oshi whose campaign reached her
+  if(P.sh&&P.kc!=null){const own=C[P.kc]?C[P.kc].V*.7+C[P.kc].P*.3:50;let b=null,bs=12;for(const j in P.sh){if(j=='_f'||+j===P.kc||!C[j])continue;const u=C[j].V*.7+C[j].P*.3+C[j].ht*.12-own;if(u>bs&&gkrH('gks',e.id,s.id,j)()<.3){bs=u;b=j}}
+   if(b&&P.sh[P.kc]>0){const g=Math.min(.1,bs*.0022)*P.sh[P.kc];P.sh={...P.sh};P.sh[P.kc]-=g;P.sh[b]+=g}}
+ }catch(x){console.error(x)}return P}}
+// fans of the group without an Oshi notice whoever is talked about
+{const f=geFloatW;geFloatW=function(e){const W=f.apply(this,arguments);if(!GKR_OFFSW&&e&&e.cf&&e.cf.c)for(const id in W){const c=e.cf.c[id];if(c)W[id]*=1+c.ht*.003+c.aw*.0015}return W}}
+// ---- 4. history ------------------------------------------------------------------------------------------------------------------------------------------
+function gkrArch(e){const F=e.cf;if(!F||!F.c||F.ar||e.st!='done')return;const all=id=>get(+id)||(S.alumni||[]).find(x=>x.id==id);for(const id in F.c){const m=all(id),c=F.c[id],r=m&&(m.geRec||[]).find(h=>h.eid==e.id);if(r)r.cf=[c.P,c.V,c.st,c.pk||0,c.mo,c.pa]}F.ar=1;delete F.ut;const L=geS().list.filter(z=>z.cf&&z.cf.c&&z.cf.ar);L.slice(0,-GKC_KEEP).forEach(z=>delete z.cf.c)}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{(S.groups||[]).forEach(g=>{if(!g||g.dis)return;const G=gsCtx(g.id,'ge'),L=G&&G.list;if(L&&L.some(e=>gkrOn(e)||e.cf&&e.cf.c&&!e.cf.ar&&e.st=='done'))gsWith(g.id,()=>geS().list.forEach(e=>{try{gkrOn(e)?gkrDay(e):gkrArch(e)}catch(x){console.error('campaign effect',x)}}))})}catch(x){console.error(x)}return r}}
+// ---- 5. what fans say -----------------------------------------------------------------------------------------------------------------------------------------
+// {n} her, {o} another candidate, {ap} idea of the video, {m} mood of the poster, {l} a line from her own video, {t} team, {r} last rank
+const GKR_MD={pastel:['soft pastel','พาสเทลหวาน ๆ'],vivid:['loud, bright','สีจัดจ้าน'],dark:['dark','โทนมืด'],cream:['cream and quiet','โทนครีมนิ่ง ๆ'],grey:['almost colourless','โทนเทาเรียบ'],duo:['two-colour','สองสีตัดกัน'],dusk:['twilight','โทนพลบค่ำ'],jewel:['deep jewel','โทนอัญมณีเข้ม']};
+const GKR_TX={
+ pP0:[['{n}\'s election poster is unreal. I have been staring at it for ten minutes.','โปสเตอร์เลือกตั้งของ {n} สวยเกินจริงมาก นั่งจ้องมาสิบนาทีแล้ว'],['Saved {n}\'s poster as my lock screen before I even finished reading the list.','ยังอ่านรายชื่อไม่จบเลย แต่ตั้งโปสเตอร์ {n} เป็นหน้าจอไปแล้ว']],
+ pP1:[['Nobody else has a poster like {n}\'s this year.','ปีนี้ไม่มีใครมีโปสเตอร์แบบ {n} เลยสักคน'],['I scrolled past forty posters and stopped at {n}\'s. That says enough.','เลื่อนดูโปสเตอร์มาหลายสิบใบ มาหยุดที่ {n} ใบเดียว จบนะ']],
+ pP2:[['Who dressed {n} for the poster? Give that person a raise.','ใครเลือกชุดในโปสเตอร์ให้ {n} ขึ้นเงินเดือนให้คนนั้นเลย'],['Did not expect that outfit on {n} at all, and now I cannot imagine anything else.','ไม่คิดเลยว่า {n} จะมาในชุดนี้ แต่พอเห็นแล้วนึกชุดอื่นไม่ออกเลย']],
+ pP3:[['The {m} poster is exactly who {n} is.','โปสเตอร์{m}ใบนี้คือ {n} ชัด ๆ เลย'],['They finally understood {n}. This concept is perfect.','ในที่สุดก็มีคนเข้าใจ {n} สักที คอนเซ็ปต์นี้ใช่มาก']],
+ pP4:[['The layout of {n}\'s poster! The photographer knew what they were doing.','การจัดภาพโปสเตอร์ของ {n} ดีมาก ช่างภาพรู้งานสุด ๆ']],
+ pP5:[['The colours on {n}\'s poster are so good together.','สีในโปสเตอร์ของ {n} เข้ากันดีมาก']],
+ pP6:[['You can tell what {n} is like from the poster alone.','ดูแค่โปสเตอร์ก็รู้เลยว่า {n} เป็นคนยังไง']],
+ pP7:[['{n}\'s poster could hang in a station tomorrow. So well made.','โปสเตอร์ของ {n} เอาไปติดสถานีรถไฟพรุ่งนี้ยังได้ งานเนี้ยบมาก']],
+ nP0:[['{n} looks better than this in every selfie. What happened with the poster?','เซลฟี่ของ {n} ยังสวยกว่านี้ทุกใบเลย โปสเตอร์เป็นอะไรไป']],
+ nP1:[['{n}\'s poster is fine, but I feel like I have seen it before.','โปสเตอร์ของ {n} ก็โอเคนะ แต่รู้สึกเหมือนเคยเห็นมาแล้ว']],
+ nP2:[['Not sure about that outfit on {n}.','ชุดในโปสเตอร์ของ {n} ยังไม่ค่อยโดนอะ']],
+ nP3:[['The {m} concept does not suit {n}, sorry.','ขอโทษนะ แต่คอนเซ็ปต์{m}ไม่เข้ากับ {n} เลย'],['That is not {n}. Whoever picked this concept never watched a show.','นี่ไม่ใช่ {n} อะ คนเลือกคอนเซ็ปต์ไม่เคยดูโชว์แน่เลย']],
+ nP4:[['So much going on in {n}\'s poster that I lost {n}.','โปสเตอร์ของ {n} ของเยอะจนหา {n} ไม่เจอ']],
+ nP5:[['The outfit and the background are fighting on {n}\'s poster.','ชุดกับฉากหลังในโปสเตอร์ของ {n} ตีกันมาก']],
+ nP6:[['{n} looks like a different person on the poster, and not in a good way.','ในโปสเตอร์ {n} ดูเป็นคนละคนเลย แบบที่ไม่ค่อยดีด้วย']],
+ nP7:[['{n}\'s poster looks rushed.','โปสเตอร์ของ {n} ดูรีบทำไปหน่อย']],
+ uP:[['{n} with a {m} poster and {o} with a completely different mood. Which one would you hang up?','{n} มาโปสเตอร์{m} ส่วน {o} มาคนละอารมณ์เลย ใครจะเอาใบไหนไปแปะห้อง'],['Spent the evening comparing posters. {n}\'s has more small details than you notice at first.','นั่งเทียบโปสเตอร์ทั้งคืน ของ {n} มีรายละเอียดซ่อนเยอะกว่าที่เห็นตอนแรก'],['Did anyone expect a {m} poster from {n}?','มีใครคิดไหมว่า {n} จะมาโปสเตอร์{m}']],
+ newP:[['Who is {n}? The poster made me look up the whole profile.','{n} คือใครอะ เห็นโปสเตอร์แล้วไปนั่งอ่านโปรไฟล์ยาวเลย'],['I never really noticed {n} before this poster. My loss.','ก่อนหน้าโปสเตอร์ใบนี้ไม่เคยสังเกต {n} เลย พลาดเอง']],
+ sincere:[['“{l}” I was not ready for {n} to say that.','“{l}” ไม่ได้เตรียมใจมาฟัง {n} พูดแบบนี้เลย'],['Watched {n}\'s video on the train and had to look out of the window.','ดูคลิปหาเสียงของ {n} บนรถไฟ ต้องหันไปมองนอกหน้าต่างแทน'],['{n} did not ask for pity, just said it straight. That is why I vote.','{n} ไม่ได้ขอความสงสาร แค่พูดตรง ๆ นี่แหละเหตุผลที่โหวตให้']],
+ funny:[['I came for an election speech and {n} gave me “{ap}”. I am crying.','ตั้งใจมาฟังหาเสียง {n} ให้ “{ap}” มาแทน ขำจนน้ำตาไหล'],['Showed {n}\'s video to my sister who does not follow idols. She asked for the next one.','เปิดคลิป {n} ให้พี่สาวที่ไม่ตามไอดอลดู ถามหาคลิปต่อไปเลย'],['“{l}” — {n}, in an official election video.','“{l}” พูดโดย {n} ในคลิปหาเสียงทางการนะทุกคน']],
+ ambition:[['“{l}” {n} said it out loud. Now it is our job.','“{l}” {n} พูดออกมาแล้ว ที่เหลือหน้าที่พวกเรา'],['{n} looked straight into the camera and named the goal. Hardcore fans, we have work to do.','{n} มองกล้องแล้วบอกเป้าหมายตรง ๆ สายเปย์เตรียมตัว งานเข้าแล้ว']],
+ comeback:[['{n} talked about the last result without hiding anything. We are fixing that this year.','{n} พูดถึงผลครั้งก่อนแบบไม่ปิดบังเลย ปีนี้เราจะแก้ให้เอง'],['“{l}” Never again. Everybody who stopped voting for {n}, come back.','“{l}” จะไม่ให้เกิดขึ้นอีก ใครที่เลิกโหวตให้ {n} ไปแล้ว กลับมาเถอะ']],
+ creative:[['{n} turned an election video into “{ap}” and it works?!','{n} ทำคลิปหาเสียงเป็น “{ap}” แล้วมันดันเวิร์ก?!'],['Of all the videos, {n}\'s is the one people will still talk about next year.','ในบรรดาคลิปทั้งหมด คลิปของ {n} คือคลิปที่ปีหน้าคนยังพูดถึงแน่']],
+ calm:[['No tricks, just {n} talking. I liked it more than the loud ones.','ไม่มีลูกเล่นอะไร แค่ {n} นั่งคุย แต่ชอบมากกว่าคลิปที่จัดเต็มอีก'],['{n}\'s video feels like a talk after a show. Very {n}.','คลิปของ {n} เหมือนคุยกันหลังจบโชว์ เป็น {n} มาก ๆ']],
+ nq:[['“{l}” Is {n} serious? That sounded arrogant.','“{l}” {n} พูดจริงเหรอ ฟังแล้วดูมั่นเกินไปหน่อยนะ'],['{n}\'s video rubbed me the wrong way, and I am a fan.','เป็นแฟน {n} นะ แต่คลิปนี้ฟังแล้วขัดหูจริง ๆ'],['People are overreacting to {n}\'s video. It is confidence, not disrespect.','คนดราม่าคลิป {n} เกินไป นั่นมั่นใจ ไม่ใช่ไม่ให้เกียรติใคร']],
+ nV:[['{n}\'s video did not tell me why I should vote.','ดูคลิป {n} จบแล้วยังไม่รู้เลยว่าทำไมต้องโหวต'],['I love {n} but that video was hard to sit through.','รัก {n} นะ แต่คลิปนี้ดูจนจบยากอยู่'],['{o} spoke with so much more feeling than {n}.','{o} พูดได้มีอารมณ์ร่วมกว่า {n} เยอะเลย']],
+ uV:[['{n} went for “{ap}”, {o} went for “{ob}”. This year\'s videos are all over the place and I love it.','{n} มาแนว “{ap}” ส่วน {o} มา “{ob}” คลิปปีนี้หลากหลายดี ชอบ'],['My guess: {n}\'s video will be the one clipped everywhere by next week.','เดาว่าอาทิตย์หน้าคลิปของ {n} จะโดนตัดไปลงทุกที่'],['Has anyone noticed {n} wears the same outfit as on the poster? It looks different when {n} moves.','มีใครสังเกตไหมว่า {n} ใส่ชุดเดียวกับในโปสเตอร์ พอขยับแล้วดูคนละฟีลเลย']],
+ viral:[['{n}\'s election video is all over my timeline and half of these people do not even follow the group.','คลิปหาเสียงของ {n} เต็มไทม์ไลน์เลย ครึ่งหนึ่งไม่ได้ตามวงด้วยซ้ำ'],['My coworker sent me {n}\'s video. My COWORKER.','เพื่อนร่วมงานส่งคลิป {n} มาให้ดู เพื่อนร่วมงานนะ!']],
+ talk:[['Still thinking about {n}\'s video. Watch it again before you use your codes.','ยังคิดถึงคลิปของ {n} อยู่เลย ก่อนใช้โค้ดโหวตลองกลับไปดูอีกรอบนะ'],['{t} fans, we are putting together a voting project for {n}. Small budgets welcome.','แฟน {t} เรากำลังรวมโปรเจกต์โหวตให้ {n} งบน้อยก็มาด้วยกันได้'],['{n}\'s poster is up at our local record shop now. Fans made it happen.','โปสเตอร์ {n} ขึ้นที่ร้านซีดีแถวบ้านแล้ว แฟน ๆ ช่วยกันเอง']],
+ war:[['{o} fans, please stop comparing. {n}\'s video has its own charm.','แฟน {o} เลิกเอามาเทียบเถอะ คลิป {n} ก็มีเสน่ห์ของมัน'],['“Better than {o}” is not praise for {n}. Just vote.','“ดีกว่า {o}” ไม่ใช่คำชม {n} นะ ไปโหวตกันดีกว่า']]};
+function gkrSay(e,F,id,k,tone,imp,o){const L=GKR_TX[k],m=get(+id);if(!L||!m||typeof cmS!='function'||!bsDeb(m))return 0;const C=cmS(),gid=m.group,A=cmAccs(gid);if(!A||!A.length)return 0;const U=F.ut=F.ut||{};let b=-1,bn=9;gkcShuf(L.map((_,i)=>i)).forEach(i=>{const n=U[k+i]||0;if(n<bn){bn=n;b=i}});if(bn>=2)return 0;U[k+b]=bn+1;
+ const z=e.cm.c[id],ot=o&&e.cm.c[o],ln=z.v.bt.map(x=>x[0]).filter(x=>!/^(hi|me|bye|sile|drk|duck)/.test(x)),lk=ln.length?gkcR(ln):null;if(/\{l\}/.test(L[b][0])&&!lk||/\{ob?\}/.test(L[b][0])&&!ot||/\{ob\}/.test(L[b][0])&&ot.v.ap==z.v.ap)return 0;
+ const f=i=>L[b][i].replace(/\{(\w+)\}/g,(a,x)=>x=='n'?gkcFirst(z.nm):x=='o'?gkcFirst(ot.nm):x=='l'?gkcLine(e,id,lk,!i).replace(/[“”]/g,''):x=='ap'?GKCA[z.v.ap][i?'th':'en']:x=='ob'?GKCA[ot.v.ap][i?'th':'en']:x=='m'?GKR_MD[z.p.md][i]:x=='t'?z.tm.slice(gsName().length).trim()||gsName():a);
+ const th0=UIP.lang;let th,en;try{UIP.lang='th';th=f(1);UIP.lang='en';en=f(0)}finally{UIP.lang=th0}
+ const fans=A.filter(a=>a.oshi==+id),a=fans.length&&tone!='n'&&!/^new|^viral/.test(k)?gkcR(fans):gkcR(A);
+ const p={id:'cp'+(++C.seq),d:S.day,hr:Math.floor(gkcJ(8,24)),gid,a:a.id,h:a.h,ag:a.gid!=null?a.gid:gid,i:'gecamp',cat:'ge',imp:imp||1,en,th,tone,tag:null,top:'gecamp:'+e.id+':'+id,lb:{en:'Election campaign',th:'แคมเปญเลือกตั้ง'},rel:{m:+id,s:null,t:null},lk:Math.round(gkcJ(15,140)*(1+F.c[id].ht/40)*(k=='viral'?4:1)),rp:[],ev:'gecamp:'+e.id};C.posts.push(p);
+ try{const n=Math.floor(gkcJ(0,2.4)+(imp>1?1.5:0));if(n&&typeof cm3Reply=='function')cm3Reply(p,n)}catch(x){}return 1}
+// posts are about a few candidates a day: the most and least liked, surprises, and some at random
+function gkrTalk(e,F,ids,d,vid,day){const C=F.c,rnd=gkcShuf(ids),oth=id=>rnd.find(x=>x!=id),by=k=>ids.slice().sort((a,b)=>C[b][k]-C[a][k]),low=ids.map(i=>get(+i).fans||0).sort((a,b)=>a-b)[Math.floor(ids.length*.35)]||0;
+ if(d==0){const us=new Set(),B=by('P'),top=i=>{const k=C[i].p.map((v,j)=>[us.has(j)?v-60:v,j]).sort((a,b)=>b[0]-a[0])[0][1];us.add(k);return k},bad=i=>C[i].p.indexOf(Math.min(...C[i].p));B.slice(0,3).forEach(i=>gkrSay(e,F,i,'pP'+top(i),'p',1,oth(i)));const w=B.at(-1);if(C[w].P<42)gkrSay(e,F,w,'nP'+bad(w),'n',1,oth(w));const u=B.find(i=>C[i].P>60&&(get(+i).fans||0)<=low);if(u)gkrSay(e,F,u,'newP','p',1);rnd.slice(0,2).forEach(i=>gkrSay(e,F,i,'uP','u',1,oth(i)));return}
+ if(vid){const B=by('V');B.slice(0,4).forEach(i=>gkrSay(e,F,i,C[i].st,'p',1,oth(i)));ids.filter(i=>C[i].vi).slice(0,2).forEach(i=>gkrSay(e,F,i,'viral','p',2));gkcShuf(ids.filter(i=>C[i].q)).slice(0,2).forEach(i=>gkrSay(e,F,i,'nq','n',2,oth(i)));const w=B.at(-1);if(C[w].V<40)gkrSay(e,F,w,'nV','n',1,B[0]);rnd.slice(0,2).forEach(i=>gkrSay(e,F,i,'uV','u',1,oth(i)));return}
+ day.slice(0,1).forEach(([k,i])=>gkrSay(e,F,i,'talk','p',1));if(!F.vr||Math.random()>gkrC(.55-d*.012,.1,.5))return;
+ const i=rnd[0],c=C[i],x=Math.random();if(c.q&&x<.5)gkrSay(e,F,i,'nq','n',1,oth(i));else if(c.V<42&&x<.5)gkrSay(e,F,i,'nV','n',1,oth(i));else if(x<.2&&c.ht>25)gkrSay(e,F,i,'war','n',1,oth(i));else if(c.V>55)gkrSay(e,F,i,c.st,'p',1,oth(i));else gkrSay(e,F,i,'uV','u',1,oth(i))}
 
 </script>
 <script>
@@ -57420,6 +57620,835 @@ function geaNote(p){const e=geActive();if(!e||!e.ap||!geaPre(e))return'';const a
 ['music','senann'].forEach(k=>{const f=V[k];V[k]=function(){let h=f.apply(this,arguments);try{if(view==k){const n=geaNote(S.pj);if(n)h=n+h}}catch(x){console.error(x)}return h}});
 {const f=V.dash;V.dash=function(){let h=f.apply(this,arguments);try{const e=geActive();if(e&&e.ap&&geaPre(e)&&e.ap.st=='open'){const r=geaRel(e);h=`<div class="geant" data-notr>${geaIc('crown')}<p><b>${esc(e.name)}</b> ${geaT(`${Object.keys(e.ap.c).length} candidates`,`ผู้สมัคร ${Object.keys(e.ap.c).length} คน`)}${r!=null?' · '+geaT(`closes in ${r-S.day} days`,`ปิดรับในอีก ${r-S.day} วัน`):''}</p><button onclick="goView('ge')">${geaT('Candidates','ดูผู้สมัคร')}</button></div>`+h}}catch(x){console.error(x)}return h}}
 {const f=gcalEvents;gcalEvents=function(d0,d1){const M=f.apply(this,arguments);try{const e=geActive();if(e&&e.ap&&e.ap.st=='open'){const r=geaRel(e);if(r!=null&&r-1>=d0&&r-1<=d1)(M[r-1]=M[r-1]||[]).push({t:`${e.name} · ${geaT('last day of applications','วันสุดท้ายของการสมัคร')}`,c:'sa'})}}catch(x){console.error(x)}return M}}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 2 — drawing of the candidate posters
+// -------------------------------------------------------------------------------------
+//  A poster is drawn from a saved concept (made once by js/ui/ge-camp.js), 600 x 848 units:
+//    gkpArt(q)   the artwork: background, member, light, decoration  (rasterised by ge-camp-ui.js)
+//    gkpText(q)  the title bar in the group colour, the name, "group + team"  (live text, always sharp)
+//  GKPB backgrounds (besides the shared library BGLIB) · GKPD decorations · GKPC compositions
+//  GKPL light on the member · GKPT treatment of the whole picture · GKPN name styles · GKPY name layouts
+//  gkpPose(spec) turns an arm / head / leg description into a pose of the normal figure.
+// =====================================================================================
+const GKPW=600,GKPH=848,GKPTOP=64;let GKP_U=0;
+const gkpH=(h,s,l)=>czoHex(h,s,l),gkpR=(r,a)=>a[Math.floor(r()*a.length)],gkpV=(r,a,b)=>a+r()*(b-a),gkpN=x=>+x.toFixed(1);
+// ---- poses: one raised arm + one low arm, or both arms together; written for the left side of the picture -------------------------------------------
+const GKPA_UP={wave:[[22,59],[19,40],'palm'],high:[[22,40],[18,21],'palm'],peace:[[24,60],[24,41],'peace'],fist:[[24,62],[28,44],'fist'],up1:[[25,62],[27,42],'point'],mini:[[25,62],[26,44],'mini'],rock:[[23,60],[20,41],'rock'],offer:[[26,65],[9,57],'offer'],
+ cheek:[[23,58],0,'cheek',[20,80]],chin:[[34,67],0,'chin',[44,97]],hair:[[20,46],0,'cheek',[12,58]],pcheek:[[21,56],0,'peace',[4,76]],salute:[[17,43],0,'flat',[14,44]],heart:[[20,53],0,'cheekheart',[16,70]],collar:[[26,64],[43,54],'chin'],chest:[[27,66],[49,59],'flat'],lip:[[33,67],0,'chin',[47,92]],nape:[[15,38],0,'none',[6,40]]};
+const GKPA_LO={down:[[28.500,65.700],[26,83],'relax'],out:[[28,65.500],[22,81.500],'relax'],hip:[[25,64],[39.500,73],'none'],back:[[29,66],[44,80],'none'],belt:[[28,67],[45,77],'relax'],arm:[[30,66],[57,71],'relax'],skirt:[[25,66],[30,85],'relax']};
+const GKPA_TWO={clasp:{L:[[31,67],[47,82],'none'],R:[[69,67],[53,82],'clasp']},pray:{L:[[30,64],[47,52],'none'],R:[[70,64],[53,52],'pray']},heart2:{L:[[29,67],[46.600,59],'none'],R:[[71,67],[53.400,59],'heart2']},cross:{L:[[30,65],[59,60],'none'],R:[[70,65],[41,63.500],'none']},cheeks:{L:[[25,60],0,'cheek',[20,86]],R:[[75,60],0,'cheek',[80,86]]},
+ fists:{L:[[28,64],[43,51],'fist'],R:[[72,64],[57,51],'fist']},open:{L:[[20,56],[6,46],'palm'],R:[[80,56],[94,46],'palm']},hips:{L:[[25,64],[39.500,73],'none'],R:[[75,64],[60.500,73],'none']},behind:{L:[[29,66],[44,80],'none'],R:[[71,66],[56,80],'none'],b:'B'},chest2:{L:[[28,66],[47,58],'flat'],R:[[72,66],[53,63],'flat']},chins:{L:[[32,66],0,'none',[44,98]],R:[[68,66],0,'clasp',[56,98]]},
+ hold:{L:[[27,66],[40.500,61],'fist'],R:[[73,66],[59.500,61],'fist']},write:{L:[[28,67],[41,79],'relax'],R:[[72,66],[58,75],'fist']},sip:{L:[[27,66],[45,51],'fist'],R:[[72,66],[57,79],'relax']},
+ desk:{L:[[28,66],[43,79],'relax'],R:[[72,66],[57,79],'relax']}};
+const GKP_PI=new Map();let GKP_PN=1000;
+const gkpArm=(z,mir)=>{const f=p=>p&&(mir?[100-p[0],p[1]]:p),o={e:f(z[0])};if(z[3])o.f=f(z[3]);else o.h=f(z[1]);return o};
+// s: {a:'two' key | u: raised arm, w: low arm, m:1 mirrored, t: head tilt, n: turn, l: legs, k: id of an existing pose}
+function gkpPoseDef(s){if(s.k!=null&&PSX[s.k])return{...PSX[s.k],tilt:(PSX[s.k].tilt||0)+(s.t||0)};const P={legs:s.l||0,tilt:s.t||0,turn:s.n||0};
+ if(s.a){const A=GKPA_TWO[s.a]||GKPA_TWO.clasp,l=s.m?A.R:A.L,r=s.m?A.L:A.R;P.L=gkpArm(l,s.m);P.R=gkpArm(r,s.m);P.gL=l[2];P.gR=r[2];if(A.b)P.behind=A.b}
+ else{const u=GKPA_UP[s.u]||GKPA_LO[s.u]||GKPA_LO.down,w=GKPA_LO[s.w]||GKPA_UP[s.w]||GKPA_LO.down;if(s.m){P.R=gkpArm(u,1);P.L=gkpArm(w);P.gR=u[2];P.gL=w[2];if(s.w=='back')P.behind='L'}else{P.L=gkpArm(u);P.R=gkpArm(w,1);P.gL=u[2];P.gR=w[2];if(s.w=='back')P.behind='R'}P.top=s.m?'R':'L'}
+ return P}
+// hidden ids (not listed in the pose pickers)
+function gkpPoseId(P,key){key=key||JSON.stringify(P);let id=GKP_PI.get(key);if(!id){if(GKP_PI.size>900)GKP_PI.clear();id=GKP_PN=GKP_PN>=3000?1000:GKP_PN+1;const D={...P,id,cat:'ge'};Object.defineProperty(PSX,id,{value:D,enumerable:false,configurable:true});Object.defineProperty(NPOSE,id,{value:()=>psPz(D),enumerable:false,configurable:true});GKP_PI.set(key,id)}return id}
+const gkpPose=s=>gkpPoseId(gkpPoseDef(s),'s'+JSON.stringify(s));
+function gkpFig(m,ap,cd,pose,ex,u){return figBuild({...m,ap:{...ap}},{pose,of:0,oh:0,ac:0,cd,ex,prop:0},u||'gp'+(++GKP_U)+'_')}
+// ---- backgrounds: (P palette, r random, u id) ------------------------------------------------------------------------------------------------------
+const gkpRep=(n,f)=>{let s='';for(let i=0;i<n;i++)s+=f(i);return s};
+const gkpBase=(P,u,a,b,v=1)=>`<linearGradient id="${u}b" x2="${v?0:1}" y2="${v?1:0}"><stop stop-color="${a||P.a}"/><stop offset="1" stop-color="${b||P.b}"/></linearGradient><rect width="600" height="848" fill="url(#${u}b)"/>`;
+const gkpFlower=(x,y,s,c,d,k=5,rot=0)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(rot)}) scale(${gkpN(s/20)||.1})">${gkpRep(k,i=>`<ellipse cy="-11" rx="${k>6?5:8}" ry="12" fill="${c}" transform="rotate(${i*360/k})"/>`)}<circle r="5.500" fill="${d}"/></g>`;
+const gkpRose=(x,y,s,c,d)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) scale(${gkpN(s/20)||.1})"><path d="M-18 4Q-22-14-4-18Q16-22 19-3Q21 15 3 18Q-14 20-18 4Z" fill="${c}"/><path d="M-12 2Q-13-10-1-12Q12-13 12-1Q12 11 0 11Q-10 11-12 2Z" fill="${d}"/><path d="M-6 1Q-6-6 0-6Q7-6 6 1Q5 6 0 5Q-3 4-2 0M-16 6Q-4 16 12 8M12-12Q18-2 12 8" stroke="${c}" stroke-width="2.200" fill="none"/></g>`;
+const gkpStar=(x,y,s,c,k=5,q=.45,rot=0)=>{let d='';for(let i=0;i<k*2;i++){const a=Math.PI*i/k-Math.PI/2+rot,R=i%2?s*q:s;d+=(i?'L':'M')+gkpN(x+Math.cos(a)*R)+' '+gkpN(y+Math.sin(a)*R)}return`<path d="${d}Z" fill="${c}"/>`};
+const gkpHeart=(x,y,s,c,rot=0)=>`<path transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(rot)}) scale(${gkpN(s/10)||.1})" d="M0 9C-15-1-10-11-4-10Q-1-9 0-5Q1-9 4-10C10-11 15-1 0 9Z" fill="${c}"/>`;
+const GKPB={
+ flat:(P)=>`<rect width="600" height="848" fill="${P.a}"/>`,
+ seamless:(P,r,u)=>gkpBase(P,u,P.a,P.c)+`<ellipse cx="300" cy="860" rx="520" ry="190" fill="${P.w}" opacity=".35"/>`,
+ halo:(P,r,u)=>`<rect width="600" height="848" fill="${P.a}"/><radialGradient id="${u}h"><stop stop-color="${P.w}"/><stop offset="1" stop-color="${P.w}" stop-opacity="0"/></radialGradient><circle cx="${gkpN(gkpV(r,220,380))}" cy="340" r="440" fill="url(#${u}h)"/>`,
+ diag:(P,r)=>{const k=gkpV(r,-180,180);return`<rect width="600" height="848" fill="${P.a}"/><path d="M${gkpN(300+k)} 0H600V848H${gkpN(300-k)}Z" fill="${P.c}"/><path d="M${gkpN(300+k)} 0h14L${gkpN(314-k)} 848h-14Z" fill="${P.w}"/>`},
+ bands:(P,r)=>{const n=3+Math.floor(r()*3),C=[P.a,P.c,P.w,P.b,P.d];return gkpRep(n,i=>`<rect y="${gkpN(848*i/n)}" width="600" height="${gkpN(848/n+1)}" fill="${C[i%5]}"/>`)},
+ rays:(P,r)=>{const cx=gkpV(r,200,400),cy=gkpV(r,300,620),n=14+Math.floor(r()*10);return`<rect width="600" height="848" fill="${P.a}"/>`+gkpRep(n,i=>{const a=2*Math.PI*i/n,b=a+Math.PI/n;return`<path d="M${gkpN(cx)} ${gkpN(cy)}L${gkpN(cx+1200*Math.cos(a))} ${gkpN(cy+1200*Math.sin(a))}L${gkpN(cx+1200*Math.cos(b))} ${gkpN(cy+1200*Math.sin(b))}Z" fill="${P.c}"/>`})},
+ disc:(P,r)=>{const x=gkpV(r,220,380),y=gkpV(r,330,430);return`<rect width="600" height="848" fill="${P.a}"/><circle cx="${gkpN(x)}" cy="${gkpN(y)}" r="250" fill="${P.d}"/><circle cx="${gkpN(x)}" cy="${gkpN(y)}" r="278" fill="none" stroke="${P.d}" stroke-width="3"/>`},
+ arches:(P,r,u)=>gkpBase(P,u,P.a,P.b)+gkpRep(4,i=>`<path d="M${40+i*52} 860V${330+i*30}a${260-i*52} ${260-i*52} 0 0 1 ${520-i*104} 0V860Z" fill="${i%2?P.a:P.c}" stroke="${P.w}" stroke-opacity=".5" stroke-width="2"/>`),
+ stripes:(P,r)=>{const w=gkpV(r,24,70),a=gkpR(r,[0,0,35,-35,90]);return`<rect width="600" height="848" fill="${P.a}"/><g transform="rotate(${a} 300 424)">${gkpRep(Math.ceil(1500/w/2),i=>`<rect x="${gkpN(-450+i*w*2)}" y="-400" width="${gkpN(w)}" height="1700" fill="${P.c}"/>`)}</g>`},
+ checker:(P,r,u)=>{const s=gkpV(r,50,90);return`<rect width="600" height="848" fill="${P.a}"/><pattern id="${u}k" width="${gkpN(s*2)}" height="${gkpN(s*2)}" patternUnits="userSpaceOnUse"><path d="M0 0h${gkpN(s)}v${gkpN(s)}H0ZM${gkpN(s)} ${gkpN(s)}h${gkpN(s)}v${gkpN(s)}h-${gkpN(s)}Z" fill="${P.c}"/></pattern><rect y="0" width="600" height="848" fill="url(#${u}k)" opacity=".8"/>`},
+ room:(P,r,u)=>`<rect width="600" height="848" fill="${P.a}"/>${gkpRep(9,i=>`<rect x="${i*70-4}" width="2.500" height="640" fill="${P.b}" opacity=".5"/>`)}<rect y="640" width="600" height="14" fill="${P.w}"/><rect y="654" width="600" height="200" fill="${P.d}" opacity=".75"/><path d="M90 120h170v260H90Z" fill="${P.w}" opacity=".85"/><path d="M175 120v260M90 250h170" stroke="${P.b}" stroke-width="6"/>`,
+ dotfade:(P,r)=>{let s=`<rect width="600" height="848" fill="${P.a}"/><g fill="${P.c}">`;for(let y=0;y<30;y++)for(let x=0;x<21;x++)s+=`<circle cx="${x*30+(y%2?15:0)}" cy="${y*29}" r="${gkpN(1+13*y/30)}"/>`;return s+'</g>'},
+ brush:(P,r)=>`<rect width="600" height="848" fill="${P.w}"/>`+gkpRep(9,i=>{const y=90+i*88+gkpV(r,-20,20),x=gkpV(r,-60,120),l=gkpV(r,360,620);return`<path d="M${gkpN(x)} ${gkpN(y)}q${gkpN(l*.3)} ${gkpN(gkpV(r,-40,20))} ${gkpN(l)} ${gkpN(gkpV(r,-20,30))}" stroke="${[P.a,P.c,P.d][i%3]}" stroke-width="${gkpN(gkpV(r,40,90))}" stroke-linecap="round" fill="none" opacity=".8"/><path d="M${gkpN(x+20)} ${gkpN(y+22)}h${gkpN(l*.7)}" stroke="${P.w}" stroke-width="2.500" opacity=".6"/>`}),
+ clouds:(P,r,u)=>gkpBase(P,u,P.a,P.w)+gkpRep(8,i=>{const x=gkpV(r,-40,600),y=120+i*95,s=gkpV(r,.8,1.9);return`<path transform="translate(${gkpN(x)} ${gkpN(y)}) scale(${gkpN(s)})" d="M-90 20Q-96-8-62-10Q-54-44-14-38Q12-60 42-34Q78-38 78-6Q100 0 92 20Z" fill="#fff" opacity="${gkpN(gkpV(r,.55,.95))}"/>`}),
+ bokeh:(P,r,u)=>gkpBase(P,u,P.b,P.d)+gkpRep(38,()=>`<circle cx="${gkpN(r()*600)}" cy="${gkpN(r()*848)}" r="${gkpN(gkpV(r,12,70))}" fill="${gkpR(r,[P.w,P.a,P.c])}" opacity="${gkpN(gkpV(r,.12,.42))}"/>`),
+ city:(P,r,u)=>gkpBase(P,u,P.d,P.b)+gkpRep(16,i=>{const h=gkpV(r,160,520),w=gkpV(r,40,74);return`<rect x="${i*40-20}" y="${gkpN(848-h)}" width="${gkpN(w)}" height="${gkpN(h)}" fill="${P.k}" opacity="${i%2?.95:.7}"/>`+gkpRep(9,j=>r()<.6?`<rect x="${gkpN(i*40-12+(j%3)*14)}" y="${gkpN(848-h+16+j*22)}" width="7" height="10" fill="${gkpR(r,['#ffe7a3',P.w,P.a])}" opacity=".9"/>`:'')}),
+ drape:(P,r,u)=>`<linearGradient id="${u}d" x2="1" spreadMethod="repeat"><stop stop-color="${P.d}"/><stop offset=".45" stop-color="${P.a}"/><stop offset="1" stop-color="${P.b}"/></linearGradient>`+gkpRep(9,i=>`<path d="M${i*68-10} 0h70q${i%2?10:-10} 420 0 848h-70q${i%2?10:-10}-420 0-848Z" fill="url(#${u}d)"/>`),
+ flowerwall:(P,r)=>{let s=`<rect width="600" height="848" fill="${P.b}"/>`;for(let y=0;y<13;y++)for(let x=0;x<9;x++){const X=x*72+(y%2?36:0)+gkpV(r,-9,9),Y=y*68+gkpV(r,-9,9);s+=r()<.55?gkpRose(X,Y,gkpV(r,30,42),gkpR(r,[P.a,P.c,P.w]),gkpR(r,[P.c,P.a])):gkpFlower(X,Y,gkpV(r,26,40),gkpR(r,[P.w,P.a,P.c]),P.d,gkpR(r,[5,8]),r()*90)}return s},
+ meadow:(P,r,u)=>gkpBase(P,u,P.a,P.w)+`<path d="M0 560Q150 500 320 550T600 520V848H0Z" fill="#a9cf8c"/>`+gkpRep(70,()=>{const y=gkpV(r,560,848);return gkpFlower(r()*600,y,(y-480)/13,gkpR(r,[P.w,P.c,P.d,'#ffe38a']),'#f2b63c',5,r()*80)}),
+ grid:(P,r,u)=>gkpBase(P,u,P.k,P.b)+`<circle cx="300" cy="380" r="190" fill="${P.a}"/>${gkpRep(9,i=>`<rect x="100" y="${300+i*30}" width="400" height="${3+i*1.600}" fill="${P.k}"/>`)}<g stroke="${P.c}" stroke-width="2.500">${gkpRep(15,i=>`<path d="M${300+(i-7)*24} 590L${300+(i-7)*130} 850"/>`)}${gkpRep(8,i=>`<path d="M0 ${590+i*i*5.300}H600"/>`)}</g>`,
+ waves:(P,r)=>{let s=`<rect width="600" height="848" fill="${P.a}"/>`;for(let y=0;y<21;y++)for(let x=0;x<8;x++){const X=x*84+(y%2?42:0),Y=y*42+20;s+=`<g fill="none" stroke="${P.c}" stroke-width="4"><circle cx="${X}" cy="${Y}" r="40" fill="${P.a}"/><circle cx="${X}" cy="${Y}" r="27"/><circle cx="${X}" cy="${Y}" r="13"/></g>`}return s},
+ sunrise:(P,r)=>`<rect width="600" height="848" fill="${P.w}"/><circle cx="${gkpN(gkpV(r,200,400))}" cy="350" r="210" fill="${P.d}"/>${gkpRep(4,i=>`<path d="M-20 ${520+i*80}Q${120+i*40} ${420+i*74} ${260+i*30} ${520+i*76}T620 ${480+i*84}V860H-20Z" fill="${[P.c,P.a,P.b,P.d][i]}" opacity="${.75+i*.06}"/>`)}`,
+ smoke:(P,r,u)=>`<rect width="600" height="848" fill="${P.k}"/><filter id="${u}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="38"/></filter><g filter="url(#${u}s)">${gkpRep(10,i=>`<ellipse cx="${gkpN(r()*600)}" cy="${gkpN(r()*848)}" rx="${gkpN(gkpV(r,70,190))}" ry="${gkpN(gkpV(r,40,110))}" fill="${[P.a,P.d,P.c][i%3]}" opacity="${gkpN(gkpV(r,.35,.8))}"/>`)}</g>`,
+ beams:(P,r,u)=>gkpBase(P,u,P.k,P.d)+gkpRep(6,i=>{const x=i*110+20,t=gkpV(r,-160,160);return`<path d="M${x-8} 0h16L${gkpN(x+t+90)} 860h-180Z" fill="${i%2?P.w:P.a}" opacity=".26"/>`})+`<ellipse cx="300" cy="830" rx="360" ry="60" fill="${P.w}" opacity=".3"/>`,
+ splash:(P,r)=>`<rect width="600" height="848" fill="${P.w}"/>`+gkpRep(11,i=>{const x=r()*600,y=80+r()*720,R=gkpV(r,40,130),c=[P.a,P.c,P.d][i%3];let d='';for(let j=0;j<12;j++){const a=j*Math.PI/6,q=R*gkpV(r,.65,1.15);d+=(j?'T':'M')+gkpN(x+q*Math.cos(a))+' '+gkpN(y+q*Math.sin(a))+(j?'':`Q${gkpN(x+R*1.100)} ${gkpN(y+R*.4)} ${gkpN(x+R*.86)} ${gkpN(y+R*.5)}`)}return`<path d="${d}Z" fill="${c}" opacity=".9"/>`+gkpRep(4,()=>`<circle cx="${gkpN(x+gkpV(r,-1.700,1.700)*R)}" cy="${gkpN(y+gkpV(r,-1.700,1.700)*R)}" r="${gkpN(gkpV(r,4,13))}" fill="${c}"/>`)}),
+ space:(P,r,u)=>gkpBase(P,u,P.k,P.d)+gkpRep(90,()=>`<circle cx="${gkpN(r()*600)}" cy="${gkpN(r()*848)}" r="${gkpN(gkpV(r,.8,3))}" fill="#fff" opacity="${gkpN(gkpV(r,.4,1))}"/>`)+`<circle cx="${gkpN(gkpV(r,80,520))}" cy="${gkpN(gkpV(r,170,330))}" r="${gkpN(gkpV(r,70,130))}" fill="${P.a}"/><ellipse cx="300" cy="620" rx="480" ry="60" fill="none" stroke="${P.c}" stroke-width="10" opacity=".5" transform="rotate(-14 300 620)"/>`,
+ gobo:(P,r)=>{const k=gkpV(r,-60,60);return`<rect width="600" height="848" fill="${P.b}"/><g transform="skewX(${gkpN(-12+k/8)}) translate(${gkpN(70+k)} 0)">${gkpRep(2,i=>gkpRep(3,j=>`<rect x="${70+i*200}" y="${110+j*210}" width="180" height="190" fill="${P.w}" opacity=".7"/>`))}</g>`},
+ polka:(P,r,u)=>{const s=gkpV(r,50,110);return`<rect width="600" height="848" fill="${P.a}"/><pattern id="${u}p" width="${gkpN(s)}" height="${gkpN(s)}" patternUnits="userSpaceOnUse"><circle cx="${gkpN(s*.25)}" cy="${gkpN(s*.25)}" r="${gkpN(s*.19)}" fill="${P.w}"/><circle cx="${gkpN(s*.75)}" cy="${gkpN(s*.75)}" r="${gkpN(s*.19)}" fill="${P.c}"/></pattern><rect width="600" height="848" fill="url(#${u}p)"/>`},
+ burst:(P,r)=>`<rect width="600" height="848" fill="${P.c}"/>${gkpStar(300,400,560,P.a,16,.66,r())}${gkpStar(300,400,400,P.w,14,.72,r())}`,
+ torn:(P,r)=>{const e=(y,k)=>{let d=`M-5 ${y}`;for(let x=0;x<=620;x+=20)d+=`L${x} ${gkpN(y+gkpV(r,-9,9)+k*(x-300))}`;return d};const k=gkpV(r,-.3,.3);return`<rect width="600" height="848" fill="${P.a}"/><path d="${e(470,k)}V850H-5Z" fill="#fffdf8"/><path d="${e(484,k)}V850H-5Z" fill="${P.d}"/>`},
+ holo:(P,r,u)=>`<linearGradient id="${u}o" x2="1" y2="1">${['#ffd6ec','#d5e7ff','#dcffe9','#fff6c9','#ffd9d2','#e6d6ff'].map((c,i)=>`<stop offset="${i/5}" stop-color="${i%2?c:P.a}"/>`).join('')}</linearGradient><rect width="600" height="848" fill="url(#${u}o)"/>${gkpRep(8,()=>`<path d="M${gkpN(r()*600)} ${gkpN(r()*848)}l${gkpN(gkpV(r,-200,200))} ${gkpN(gkpV(r,40,200))}l${gkpN(gkpV(r,-160,160))} ${gkpN(gkpV(r,-120,120))}Z" fill="#fff" opacity=".28"/>`)}`,
+ blocks:(P,r)=>{let s='';const C=[P.a,P.c,P.w,P.d,P.b];for(let y=0;y<6;y++)for(let x=0;x<4;x++){const X=x*150,Y=y*142,c=gkpR(r,C),d=gkpR(r,C),t=Math.floor(r()*5);s+=`<rect x="${X}" y="${Y}" width="151" height="143" fill="${c}"/>`+(t==0?`<circle cx="${X+75}" cy="${Y+71}" r="52" fill="${d}"/>`:t==1?`<path d="M${X} ${Y}h150L${X} ${Y+142}Z" fill="${d}"/>`:t==2?`<path d="M${X} ${Y+142}a150 142 0 0 1 150-142v142Z" fill="${d}"/>`:t==3?gkpRep(4,i=>`<rect x="${X}" y="${Y+i*36}" width="150" height="17" fill="${d}"/>`):'')}return s},
+ sash:(P,r)=>{const a=gkpV(r,-24,24);return`<rect width="600" height="848" fill="${P.a}"/><g transform="rotate(${gkpN(a)} 300 424)"><rect x="-200" y="300" width="1000" height="230" fill="${P.d}"/><rect x="-200" y="284" width="1000" height="5" fill="${P.d}"/><rect x="-200" y="541" width="1000" height="5" fill="${P.d}"/></g>`},
+ ribbons:(P,r,u)=>gkpBase(P,u,P.a,P.w)+gkpRep(6,i=>{const y=60+i*140;return`<path d="M-20 ${y}C140 ${gkpN(y+gkpV(r,60,190))} 300 ${gkpN(y-gkpV(r,40,170))} 620 ${gkpN(y+gkpV(r,-40,130))}" stroke="${[P.c,P.d,P.w][i%3]}" stroke-width="${gkpN(gkpV(r,8,34))}" fill="none" opacity=".75"/>`}),
+ petalsky:(P,r,u)=>gkpBase(P,u,P.a,P.c)+`<path d="M-10 90Q160 60 330 150" stroke="#7a5148" stroke-width="13" fill="none"/><path d="M180 90Q260 50 330 60" stroke="#7a5148" stroke-width="7" fill="none"/>`+gkpRep(46,()=>gkpFlower(gkpV(r,-10,380),gkpV(r,64,200),gkpV(r,14,27),gkpR(r,['#ffd9e6','#ffeef4','#ffbdd3']),'#e58aa9',5,r()*72)),
+ pages:(P,r)=>`<rect width="600" height="848" fill="${P.b}"/>`+gkpRep(7,i=>{const a=gkpV(r,-22,22),x=gkpV(r,40,420),y=70+i*105;return`<g transform="rotate(${gkpN(a)} ${gkpN(x+80)} ${y+80})"><rect x="${gkpN(x)}" y="${y}" width="200" height="220" fill="${i%2?'#fffdf6':P.w}"/>${i%3?gkpRep(9,j=>`<rect x="${gkpN(x+18)}" y="${y+22+j*20}" width="${gkpN(gkpV(r,90,165))}" height="5" fill="${P.d}" opacity=".35"/>`):`<rect x="${gkpN(x+14)}" y="${y+14}" width="172" height="150" fill="${P.c}"/>`}</g>`}),
+ pool:(P,r)=>`<rect width="600" height="848" fill="${P.a}"/>`+gkpRep(40,()=>{const x=r()*600,y=r()*848,w=gkpV(r,30,90);return`<path d="M${gkpN(x)} ${gkpN(y)}q${gkpN(w/2)} ${gkpN(gkpV(r,-26,26))} ${gkpN(w)} 0t${gkpN(w)} 0" stroke="${gkpR(r,[P.w,P.c])}" stroke-width="${gkpN(gkpV(r,3,9))}" fill="none" opacity=".7" stroke-linecap="round"/>`}),
+ folding:(P,r,u)=>`<linearGradient id="${u}g" x2="1" y2="1"><stop stop-color="#f3dfa2"/><stop offset=".5" stop-color="#d9b25c"/><stop offset="1" stop-color="#f6e6b6"/></linearGradient><rect width="600" height="848" fill="url(#${u}g)"/>${gkpRep(6,i=>`<path d="M${i*100} 0v848" stroke="#9b7433" stroke-width="2"/><rect x="${i*100}" width="18" height="848" fill="#8a6426" opacity=".16"/>`)}<path d="M-20 620Q140 380 330 470T640 250" stroke="#4b3a2b" stroke-width="18" fill="none"/>${gkpRep(26,()=>gkpFlower(r()*600,gkpV(r,230,640),gkpV(r,18,34),gkpR(r,['#fff',P.a,P.c]),'#c0392b',5,r()*72))}`
+};
+// ---- decoration: one thing at x,y ---------------------------------------------------------------------------------------------------------------
+const GKPD={
+ petal:(x,y,s,P,r)=>`<path transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(r()*360)}) scale(${gkpN(s/14)||.1})" d="M0-12Q11-6 4 9L0 6L-4 9Q-11-6 0-12Z" fill="${gkpR(r,['#ffc4d8','#ffdfea',P.c])}"/>`,
+ rose:(x,y,s,P,r)=>gkpRose(x,y,s*1.200,gkpR(r,[P.a,P.c,P.d]),P.w),
+ flower:(x,y,s,P,r)=>gkpFlower(x,y,s*1.100,gkpR(r,[P.w,P.c,P.d]),'#f4c04e',gkpR(r,[5,6,8]),r()*90),
+ bubble:(x,y,s,P)=>`<circle cx="${gkpN(x)}" cy="${gkpN(y)}" r="${gkpN(s*1.100)}" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2"/><path d="M${gkpN(x-s*.7)} ${gkpN(y-s*.2)}q${gkpN(s*.1)}-${gkpN(s*.5)} ${gkpN(s*.6)}-${gkpN(s*.55)}" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/>`,
+ star:(x,y,s,P,r)=>gkpStar(x,y,s,gkpR(r,[P.w,P.d,'#ffe38a']),5,.46,r()),
+ twinkle:(x,y,s,P)=>gkpStar(x,y,s*1.300,'#fff',4,.16),
+ confetti:(x,y,s,P,r)=>`<rect x="${gkpN(x)}" y="${gkpN(y)}" width="${gkpN(s*.9)}" height="${gkpN(s*.45)}" fill="${gkpR(r,[P.w,P.c,P.d,P.a,'#ffe38a'])}" transform="rotate(${gkpN(r()*180)} ${gkpN(x)} ${gkpN(y)})"/>`,
+ heart:(x,y,s,P,r)=>gkpHeart(x,y,s,gkpR(r,[P.d,P.w,P.c]),gkpV(r,-25,25)),
+ bow:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(gkpV(r,-30,30))}) scale(${gkpN(s/14)||.1})" fill="${gkpR(r,[P.d,P.c])}"><path d="M0 0L-18-10Q-22 0-18 10ZM0 0L18-10Q22 0 18 10ZM-2 2L-9 20L-3 17ZM2 2L9 20L3 17Z"/><circle r="4.500" fill="${P.w}"/></g>`,
+ feather:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(r()*360)}) scale(${gkpN(s/13)||.1})"><path d="M0 20Q-11 4-3-19Q0-25 3-19Q11 4 0 20Z" fill="#fff" opacity=".92"/><path d="M0 26V-18" stroke="${P.b}" stroke-width="1"/></g>`,
+ butterfly:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(gkpV(r,-40,40))}) scale(${gkpN(s/14)||.1})"><path d="M0 0Q-20-20-21-5Q-20 5 0 3Q-15 8-10 17Q-4 18 0 4Q4 18 10 17Q15 8 0 3Q20 5 21-5Q20-20 0 0Z" fill="${gkpR(r,[P.c,P.d,P.w])}" stroke="${P.k}" stroke-opacity=".5"/></g>`,
+ snow:(x,y,s)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)})" stroke="#fff" stroke-width="${gkpN(s/7)}" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M0-${gkpN(s)}V${gkpN(s)}" transform="rotate(${a})"/>`).join('')}</g>`,
+ leaf:(x,y,s,P,r)=>`<path transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(r()*360)}) scale(${gkpN(s/13)||.1})" d="M0-16Q12-3 0 16Q-12-3 0-16Z" fill="${gkpR(r,['#d9793a','#e3a63d','#b84c3a','#8aa35a'])}"/>`,
+ geo:(x,y,s,P,r)=>{const c=gkpR(r,[P.w,P.d,P.c]),t=Math.floor(r()*4),a=gkpN(r()*90);return t==0?`<circle cx="${gkpN(x)}" cy="${gkpN(y)}" r="${gkpN(s)}" fill="none" stroke="${c}" stroke-width="5"/>`:t==1?`<path d="M${gkpN(x)} ${gkpN(y-s)}L${gkpN(x+s)} ${gkpN(y+s)}H${gkpN(x-s)}Z" fill="${c}" transform="rotate(${a} ${gkpN(x)} ${gkpN(y)})"/>`:t==2?`<path d="M${gkpN(x-s)} ${gkpN(y)}h${gkpN(s*2)}M${gkpN(x)} ${gkpN(y-s)}v${gkpN(s*2)}" stroke="${c}" stroke-width="7" transform="rotate(${a} ${gkpN(x)} ${gkpN(y)})"/>`:`<path d="M${gkpN(x-s*1.500)} ${gkpN(y)}q${gkpN(s*.4)}-${gkpN(s)} ${gkpN(s*.75)} 0t${gkpN(s*.75)} 0t${gkpN(s*.75)} 0t${gkpN(s*.75)} 0" stroke="${c}" stroke-width="5" fill="none"/>`},
+ note:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(gkpV(r,-20,20))}) scale(${gkpN(s/12)||.1})" fill="${gkpR(r,[P.w,P.d])}"><ellipse cx="-8" cy="11" rx="6" ry="4.500"/><ellipse cx="10" cy="8" rx="6" ry="4.500"/><path d="M-4 11V-14L16-17V8H13V-10L-1-8V11Z"/></g>`,
+ bolt:(x,y,s,P,r)=>`<path transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(gkpV(r,-20,20))}) scale(${gkpN(s/11)||.1})" d="M4-18L-9 3H-1L-5 19L10-4H2Z" fill="${gkpR(r,['#ffe14d',P.d,P.w])}" stroke="${P.k}"/>`,
+ balloon:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) scale(${gkpN(s/12)||.1})"><path d="M0 18q6 16-2 34" stroke="${P.k}" stroke-opacity=".5" fill="none"/><ellipse rx="15" ry="18" fill="${gkpR(r,[P.d,P.c,P.w,P.a])}"/><path d="M-7-8q2-5 6-5" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>`,
+ firework:(x,y,s,P,r)=>{const c=gkpR(r,[P.w,P.a,'#ffe38a']);return`<g transform="translate(${gkpN(x)} ${gkpN(y)})" stroke="${c}" stroke-width="2.600" stroke-linecap="round">${gkpRep(14,i=>`<path d="M0-${gkpN(s*.8)}V-${gkpN(s*2.100)}" transform="rotate(${gkpN(i*25.700)})"/>`)}</g>`},
+ paint:(x,y,s,P,r)=>`<circle cx="${gkpN(x)}" cy="${gkpN(y)}" r="${gkpN(s*gkpV(r,.4,1))}" fill="${gkpR(r,[P.d,P.c,P.a])}"/><circle cx="${gkpN(x+s*1.400)}" cy="${gkpN(y+s*.6)}" r="${gkpN(s*.28)}" fill="${P.d}"/>`,
+ streak:(x,y,s,P,r)=>`<path d="M${gkpN(x-s*3)} ${gkpN(y+s)}L${gkpN(x+s*3)} ${gkpN(y-s)}" stroke="${gkpR(r,['#fff',P.a])}" stroke-width="${gkpN(gkpV(r,2,6))}" opacity=".75" stroke-linecap="round"/>`,
+ berry:(x,y,s,P,r)=>`<g transform="translate(${gkpN(x)} ${gkpN(y)}) rotate(${gkpN(gkpV(r,-30,30))}) scale(${gkpN(s/12)||.1})"><path d="M0 16Q-15 4-12-7Q0-14 12-7Q15 4 0 16Z" fill="#e8465b"/><path d="M-11-8Q-4-5 0-9Q4-5 11-8Q5-16 0-13Q-5-16-11-8Z" fill="#63a45a"/><path d="M-5-1v2M4-2v2M0 5v2" stroke="#ffe9b0" stroke-width="1.800"/></g>`
+};
+// where decoration sits: around the edge, falling, rising from a corner, a ring around the head, a garland below
+const GKPD_PL={edge:(r,i,n)=>{const t=i/n*4;return t<1?[r()*600,80+r()*90]:t<2?[r()*90,80+r()*640]:t<3?[510+r()*90,80+r()*640]:[r()*600,620+r()*120]},fall:(r)=>[r()*600,80+r()*700],corner:(r)=>{const q=r()*r();return[q*420,720-r()*(1-q)*520]},ring:(r,i,n)=>{const a=2*Math.PI*i/n;return[300+gkpV(r,210,270)*Math.cos(a),370+gkpV(r,240,300)*Math.sin(a)]},low:(r)=>[r()*600,640+r()*120],top:(r)=>[r()*600,80+r()*150]};
+function gkpDecor(c,P,front){if(!c.dk||!GKPD[c.dk])return'';const r=mulb((c.sd|0)+(front?91:17)),n=Math.round((c.dn||18)*(front?.35:.65)),pl=GKPD_PL[c.dp]||GKPD_PL.edge;return gkpRep(n,i=>{let[x,y]=pl(r,i,n);if(front&&Math.hypot(x-300-(c.x||0),(y-330)*.8)<170)y=700+r()*60;return GKPD[c.dk](x,y,gkpV(r,front?15:9,front?27:20)*(c.ds||1),P,r)})}
+// ---- light on the member, treatment of the picture (svg filters) ---------------------------------------------------------------------------------------
+const gkpFl=(u,b,o='x="-12%" y="-12%" width="124%" height="124%"')=>`<filter id="${u}" ${o} color-interpolation-filters="sRGB">${b}</filter>`;
+const GKPL={none:()=>'',
+ rim:(u,P,c)=>gkpFl(u,`<feOffset in="SourceAlpha" dx="${c.m?-10:10}" dy="7" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feGaussianBlur stdDeviation="3.500" result="e"/><feFlood flood-color="${P.w}"/><feComposite in2="e" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="l"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="l"/></feMerge>`),
+ gel:(u,P)=>gkpFl(u,`<feFlood flood-opacity=".66" flood-color="${P.a}" x="-20%" y="-20%" width="68%" height="140%" result="a"/><feFlood flood-opacity=".66" flood-color="${P.d}" x="48%" y="-20%" width="80%" height="140%" result="b"/><feMerge result="g"><feMergeNode in="a"/><feMergeNode in="b"/></feMerge><feGaussianBlur stdDeviation="46"/><feComposite in2="SourceAlpha" operator="in" result="k"/><feBlend in="SourceGraphic" in2="k" mode="soft-light" result="s"/><feComponentTransfer in="k" result="t"><feFuncA type="linear" slope=".08"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="t"/></feMerge>`),
+ sticker:(u,P)=>gkpFl(u,`<feMorphology in="SourceAlpha" operator="dilate" radius="8"/><feGaussianBlur stdDeviation="1"/><feComponentTransfer result="d"><feFuncA type="linear" slope="5" intercept="-1.200"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>`),
+ hard:(u,P,c)=>gkpFl(u,`<feOffset in="SourceAlpha" dx="${c.m?-24:24}" dy="14" result="o"/><feFlood flood-color="${P.d}"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>`),
+ glow:(u,P)=>gkpFl(u,`<feMorphology in="SourceAlpha" operator="dilate" radius="6"/><feGaussianBlur stdDeviation="16" result="b"/><feFlood flood-color="${P.w}"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>`),
+ cast:(u,P,c)=>gkpFl(u,`<feOffset in="SourceAlpha" dx="${c.m?-40:40}" dy="18"/><feGaussianBlur stdDeviation="14" result="b"/><feFlood flood-color="${P.k}" flood-opacity=".42"/><feComposite in2="b" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>`),
+ moon:(u,P,c)=>gkpFl(u,`<feOffset in="SourceAlpha" dx="${c.m?34:-34}" dy="-6"/><feGaussianBlur stdDeviation="20" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="${P.k}" flood-opacity=".34"/><feComposite in2="e" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge>`)};
+const gkpRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),gkpTab=cs=>['R','G','B'].map((k,i)=>`<feFunc${k} type="table" tableValues="${cs.map(c=>gkpRgb(c)[i].toFixed(3)).join(' ')}"/>`).join('');
+const GKP_ALL='x="0" y="0" width="100%" height="100%"',GKP_GR='<feColorMatrix values=".34 .5 .16 0 0 .34 .5 .16 0 0 .34 .5 .16 0 0 0 0 0 1 0"/>';
+const GKPT={none:()=>'',
+ duo:(u,P)=>gkpFl(u,GKP_GR+`<feComponentTransfer>${gkpTab([P.k,P.d,P.w])}</feComponentTransfer>`,GKP_ALL),
+ mono:(u)=>gkpFl(u,GKP_GR+`<feComponentTransfer>${gkpTab(['#15131a','#8f8c95','#ffffff'])}</feComponentTransfer>`,GKP_ALL),
+ sepia:(u)=>gkpFl(u,GKP_GR+`<feComponentTransfer>${gkpTab(['#33201a','#b88c62','#fff3dc'])}</feComponentTransfer>`,GKP_ALL),
+ film:(u)=>gkpFl(u,`<feColorMatrix values=".9 .08 0 0 .06 .03 .86 .04 0 .05 .02 .1 .74 0 .08 0 0 0 1 0"/>`,GKP_ALL),
+ cool:(u)=>gkpFl(u,`<feColorMatrix values=".86 .04 .04 0 0 .02 .93 .05 0 .01 .04 .08 1 0 .05 0 0 0 1 0"/>`,GKP_ALL),
+ warm:(u)=>gkpFl(u,`<feColorMatrix values="1.040 .04 0 0 .03 .02 .96 .02 0 .01 0 .05 .82 0 0 0 0 0 1 0"/>`,GKP_ALL),
+ vivid:(u)=>gkpFl(u,`<feColorMatrix type="saturate" values="1.450"/>`,GKP_ALL),
+ print:(u)=>gkpFl(u,`<feComponentTransfer>${['R','G','B'].map(k=>`<feFunc${k} type="discrete" tableValues="0 .2 .42 .64 .84 1"/>`).join('')}</feComponentTransfer>`,GKP_ALL),
+ dream:(u)=>gkpFl(u,`<feGaussianBlur stdDeviation="9" result="b"/><feBlend in="SourceGraphic" in2="b" mode="screen" result="s"/><feComponentTransfer><feFuncR type="linear" slope=".9"/><feFuncG type="linear" slope=".86"/><feFuncB type="linear" slope=".9"/></feComponentTransfer>`,GKP_ALL)};
+// extra print over the picture
+const GKPO={dust:(P,r)=>gkpRep(60,()=>`<circle cx="${gkpN(r()*600)}" cy="${gkpN(r()*848)}" r="${gkpN(gkpV(r,.5,1.600))}" fill="#fff" opacity=".6"/>`),lines:(P)=>`<g stroke="${P.k}" stroke-opacity=".13" stroke-width="2">${gkpRep(106,i=>`<path d="M0 ${i*8}H600"/>`)}</g>`,
+ vign:(P,r,u)=>`<radialGradient id="${u}v" cy=".45" r=".75"><stop offset=".6" stop-color="${P.k}" stop-opacity="0"/><stop offset="1" stop-color="${P.k}" stop-opacity=".6"/></radialGradient><rect width="600" height="848" fill="url(#${u}v)"/>`,
+ leak:(P,r,u)=>`<radialGradient id="${u}l" cx="${r()<.5?0:1}" cy="${gkpN(.2+r()*.5)}" r=".8"><stop stop-color="#ffb36b" stop-opacity=".62"/><stop offset=".5" stop-color="#ff7d9c" stop-opacity=".22"/><stop offset="1" stop-color="#ff7d9c" stop-opacity="0"/></radialGradient><rect width="600" height="848" fill="url(#${u}l)"/>`,
+ frame:(P)=>`<rect x="18" y="82" width="564" height="748" fill="none" stroke="${P.w}" stroke-width="5"/>`,dbl:(P)=>`<rect x="16" y="80" width="568" height="752" fill="none" stroke="${P.w}" stroke-width="2.500"/><rect x="25" y="89" width="550" height="734" fill="none" stroke="${P.w}" stroke-width="1.200"/>`,
+ corner:(P)=>`<g stroke="${P.w}" stroke-width="5" fill="none"><path d="M24 150V88H86M514 88h62v62M24 762v62H86M514 824h62v-62"/></g>`,rain:(P,r)=>`<g stroke="#fff" stroke-opacity=".5" stroke-width="2">${gkpRep(50,()=>{const x=r()*640,y=r()*800;return`<path d="M${gkpN(x)} ${gkpN(y)}l-9 40"/>`})}</g>`,
+ tone:(P,r,u)=>`<pattern id="${u}t" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="4.500" cy="4.500" r="1.700" fill="${P.k}"/></pattern><rect y="500" width="600" height="348" fill="url(#${u}t)" opacity=".28"/>`};
+// ---- framing: s figure units -> px, y top of the picture in figure units ------------------------------------------------------------------------------
+const GKPF={close:{s:9.700,y:-1},bust:{s:8,y:-5},waist:{s:6.500,y:-9},low:{s:7.200,y:-12,k:1.120},knee:{s:5,y:-12},full:{s:3.750,y:-15}};
+function gkpPlace(c,f,k=1){const F=GKPF[c.fr]||GKPF.bust,s=F.s*k;let o='';
+ if(c.fr=='full'||c.fr=='knee'){const P=PSX[c._p];if(P&&(P.cat=='sit'||P.rot||P.dy)){try{const b=psBox(c._p),q=Math.min(540/b[2],650/b[3],6.200);return`<g transform="translate(${gkpN(300+(c.x||0)*.5-(b[0]+b[2]/2)*q)} ${gkpN(92-b[1]*q)}) scale(${gkpN(q)})">${f}</g>`}catch(e){}}}
+ return`<g transform="translate(${gkpN(300+(c.x||0))} ${GKPTOP}) rotate(${gkpN(c.r||0)} 0 420) scale(${s}) translate(-50 ${gkpN(-F.y)})">${f}</g>`}
+// ---- compositions: f(pose, expression) draws the member, hd(..) only head and shoulders -----------------------------------------------------------------
+const gkpTile=(x,y,w,h,a,bg,f,rd=0,bd=8)=>{const u='gt'+(++GKP_U);return`<g transform="rotate(${a} ${x+w/2} ${y+h/2})"><rect x="${x-bd}" y="${y-bd}" width="${w+bd*2}" height="${h+bd*2}" rx="${rd?rd+bd:0}" fill="#fff"/><clipPath id="${u}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rd}"/></clipPath><g clip-path="url(#${u})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}"/>${f}</g></g>`};
+const gkpHd=(x,y,w,f,k=1)=>{const s=w/56*k;return`<g transform="translate(${gkpN(x+w/2)} ${gkpN(y)}) scale(${gkpN(s*100)/100}) translate(-50 1)">${f}</g>`};
+const GKPC={
+ solo:()=>({}),
+ photo:(c,P,f)=>{const a=c.m?338:40,y=430;return{front:gkpTile(a,y,210,190,c.m?6:-6,P.c,gkpHd(a,y+4,210,f(c.q2,c.e2)))}},
+ photos:(c,P,f)=>{const x=c.m?36:424;return{front:[0,1,2].map(i=>gkpTile(x,100+i*168,136,146,[3,-4,2][i],[P.a,P.c,P.d][i],gkpHd(x,104+i*168,136,f([c.q2,c.q3,c.q4][i],[c.e2,c.e3,c.e4][i])))).join('')}},
+ bubbles:(c,P,f)=>{const X=c.m?[40,150,30]:[400,300,420],g=(x,y,w,i)=>gkpTile(x,y,w,w,0,[P.a,P.c,P.w][i],gkpHd(x,y+w*.06,w,f([c.q2,c.q3,c.q4][i],[c.e2,c.e3,c.e4][i])),w/2,4);return{front:g(X[0],96,170,0)+g(X[2],300,150,1)+g(X[0]+(c.m?-10:30),478,130,2)}},
+ echo:(c,P,f)=>({back:`<g opacity=".34" transform="translate(${c.m?260:-260} 0)">${gkpHd(-60,70,720,f(c.q2,c.e2))}</g>`}),
+ pop:(c,P,f)=>({back:[0,1,2,3].map(i=>{const x=i%2*300,y=GKPTOP+(i>>1)*392,u='gq'+(++GKP_U);return`<clipPath id="${u}"><rect x="${x}" y="${y}" width="300" height="392"/></clipPath><g clip-path="url(#${u})"><rect x="${x}" y="${y}" width="300" height="392" fill="${[P.a,P.c,P.d,P.w][i]}"/>${GKPT.duo(u+'f',[P,{...P,k:P.d,d:P.a},{...P,k:'#2b2436',d:P.c},{...P,k:P.k,d:P.a}][i])}<g filter="url(#${u}f)">${gkpHd(x-10,y+20,320,f([c.q2,c.q3,c.q4,c.q2][i],[c.e2,c.e3,c.e4,c.e3][i]))}</g></g>`}).join('')}),
+ panel:(c,P)=>({back:`<rect x="70" y="130" width="460" height="560" fill="${P.w}" transform="rotate(${c.m?4:-4} 300 410)"/><rect x="88" y="148" width="424" height="524" fill="${P.d}" transform="rotate(${c.m?4:-4} 300 410)"/>`}),
+ shade:(c,P,f)=>{const u='gs'+(++GKP_U);return{back:gkpFl(u,`<feFlood flood-color="${P.d}"/><feComposite in2="SourceAlpha" operator="in"/>`)+`<g filter="url(#${u})" opacity=".6" transform="translate(${c.m?-90:90} -30) scale(1.100)">${gkpPlace(c,f(c._p,c.ex))}</g>`}},
+ mirror:(c,P,f)=>({back:`<g opacity=".8" transform="translate(${c.m?-170:170} 30)">${gkpPlace({...c,r:-(c.r||0)},f(c.q2,c.e2),.86)}</g><rect width="600" height="848" fill="${P.a}" opacity=".45"/>`}),
+ strips:(c,P,f)=>({front:`<g>${[0,1,2].map(i=>gkpTile(34+i*182,536,166,134,0,[P.a,P.c,P.w][i],gkpHd(52+i*182,538,130,f([c.q2,c.q3,c.q4][i],[c.e2,c.e3,c.e4][i])),0,5)).join('')}</g>`}),
+ window:(c,P)=>({front:`<path d="M0 ${GKPTOP}H600V848H0ZM46 ${GKPTOP+44}V804H554V${GKPTOP+44}Z" fill="${P.d}" fill-rule="evenodd"/>`}),
+ petals:(c,P)=>({front:`<g opacity=".9">${gkpRose(-4,770,110,P.d,P.a)}${gkpRose(600,790,130,P.c,P.w)}${gkpRose(560,130,80,P.a,P.w)}</g>`})
+};
+function gkpBg(c,P,u,r){const b=c.b||{};if(b.k!='l')return(GKPB[b.id]||GKPB.flat)(P,r,u);let s='';try{s=BGLIB.render(b.id,{v:b.v,tod:b.td,lt:b.lt,wx:b.wx,fr:{z:b.z||1,x:b.x||0}},GKPW,GKPH)}catch(e){console.error(e)}if(!s)return GKPB.seamless(P,r,u);
+ const f=b.bl?gkpFl(u+'B',`<feGaussianBlur stdDeviation="${b.bl}"/>`,'x="-4%" y="-4%" width="108%" height="108%"'):'';return`${f}<g ${f?`filter="url(#${u}B)"`:''}>${s}</g>${b.w?`<rect width="600" height="848" fill="${P.w}" opacity="${b.w}"/>`:''}`}
+// q: {m: member, ap: appearance, cd: outfit, c: concept}
+function gkpArt(q){const c={...q.c},P=c.P,u='gp'+(++GKP_U),r=mulb(c.sd|0),F=(p,e)=>gkpFig(q.m,q.ap,q.cd,p,e);c._p=gkpPose(c.po);['q2','q3','q4'].forEach((k,i)=>{c[k]=c.pa&&c.pa[i]?gkpPose(c.pa[i]):c._p});['e2','e3','e4'].forEach((k,i)=>{c[k]=c.ea&&c.ea[i]!=null?c.ea[i]:c.ex});
+ const X=(GKPC[c.cp]||GKPC.solo)(c,P,F),L=(GKPL[c.lt]||GKPL.none)(u+'L',P,c),T=(GKPT[c.tr]||GKPT.none)(u+'T',P);
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${GKPW} ${GKPH}" width="${GKPW}" height="${GKPH}"><defs>${L}${T}</defs><g ${T?`filter="url(#${u}T)"`:''}>${gkpBg(c,P,u,r)}${X.back||''}${gkpDecor(c,P,0)}<g ${L?`filter="url(#${u}L)"`:''}>${gkpPlace(c,F(c._p,c.ex))}</g>${X.front||''}${gkpDecor(c,P,1)}${c.ov&&GKPO[c.ov]?GKPO[c.ov](P,r,u):''}</g></svg>`}
+// ---- text -------------------------------------------------------------------------------------------------------------------------------------------
+const GKP_FF="'Dela Gothic One','Mitr','Noto Sans Thai Looped','Noto Sans JP',sans-serif";let GKP_CX=null;
+function gkpTw(t,fs,ff,w=400){try{GKP_CX=GKP_CX||document.createElement('canvas').getContext('2d');GKP_CX.font=`${w} 100px ${ff||GKP_FF}`;return GKP_CX.measureText(t).width*fs/100}catch(e){return t.length*fs*.66}}
+const gkpCJK=t=>/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t);
+// name styles: fill, outline, second outline, extra
+const GKPN={line:P=>({f:'#fff',s:P.d,w:.15}),grad:P=>({g:[P.d,P.c,P.d],s:'#fff',w:.17}),solid:P=>({f:P.d,s:'#fff',w:.17}),dbl:P=>({f:'#fff',s:P.d,w:.13,s2:'#fff',w2:.24}),drop:P=>({f:P.d,s:'#fff',w:.1,sh:P.k}),neon:P=>({f:'#fff',s:P.d,w:.07,gl:P.d}),two:P=>({g2:[P.d,P.c],s:'#fff',w:.16}),grunge:P=>({f:'#fff',s:P.k,w:.12,cr:1}),foil:P=>({g:['#8c6420','#fbe9ae','#b8862f','#fff4cb','#9a6d24'],s:'#fff',w:.12,s2:'#6b4a17',w2:.17}),hollow:P=>({f:'none',s:P.d,w:.045,hs:'#fff'}),candy:P=>({cy:[P.d,P.c,P.b],s:'#fff',w:.17}),ink:P=>({f:P.k,s:'#fff',w:.13}),chrome:()=>({g:['#4b5468','#f6f9ff','#8c98ae','#ffffff','#59647a'],s:'#fff',w:.1,s2:'#2c3344',w2:.16}),night:P=>({g:['#fff',P.a],s:P.k,w:.17})};
+const GKPY={bot:1,bot2:1,tilt:1,arc:1,vr:1,vl:1,side:1,top:1,cen:1};
+function gkpT1(t,x,y,fs,S,P,u,o={}){const an=o.an||'middle',b=`x="${gkpN(x)}" y="${gkpN(y)}" font-size="${gkpN(fs)}" text-anchor="${an}" ${o.tl?`textLength="${gkpN(o.tl)}" lengthAdjust="spacingAndGlyphs"`:''} ${o.at||''}`,Z=esc(t),st=(c,w)=>`stroke="${c}" stroke-width="${gkpN(fs*w*2)}" stroke-linejoin="round" paint-order="stroke"`,f=S.g||S.g2?`url(#${u}n)`:S.f;
+ const body=S.cy?[...t].map((ch,i)=>`<tspan fill="${S.cy[i%3]}">${esc(ch)}</tspan>`).join(''):Z;
+ return(S.sh?`<text ${b} fill="${S.sh}" ${st(S.sh,S.w)} transform="translate(${gkpN(fs*.07)} ${gkpN(fs*.08)})">${Z}</text>`:'')+(S.gl?`<text ${b} fill="${S.gl}" ${st(S.gl,.16)} filter="url(#${u}w)">${Z}</text>`:'')+(S.s2?`<text ${b} fill="${S.s2}" ${st(S.s2,S.w2)}>${Z}</text>`:'')+(S.hs?`<text ${b} fill="${S.hs}" fill-opacity=".72" ${st(S.hs,.12)}>${Z}</text>`:'')+`<text ${b} fill="${S.cy?P.d:f}" ${st(S.s,S.w)} ${S.cr?`mask="url(#${u}m)"`:''}>${body}</text>`}
+function gkpName(name,c){const P=c.P,S=(GKPN[c.ns]||GKPN.line)(P),u='gn'+(++GKP_U),W=String(name).trim().split(/\s+/),one=W.join(' '),fit=(t,w,mx)=>Math.min(mx,w/Math.max(.01,gkpTw(t,1)+.34));let d='',s='',L=c.ny;const jp=gkpCJK(one);
+ if(L=='bot2'&&W.length<2)L='bot';
+ if(S.g)d+=`<linearGradient id="${u}n" x2="${c.m?1:0}" y2="${c.m?0:1}">${S.g.map((k,i)=>`<stop offset="${i/(S.g.length-1)}" stop-color="${k}"/>`).join('')}</linearGradient>`;if(S.g2)d+=`<linearGradient id="${u}n" x2="0" y2="1"><stop offset=".52" stop-color="${S.g2[0]}"/><stop offset=".52" stop-color="${S.g2[1]}"/></linearGradient>`;if(S.gl)d+=`<filter id="${u}w" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>`;
+ if(S.cr){const r=mulb(c.sd|0);d+=`<mask id="${u}m" maskUnits="userSpaceOnUse" x="-900" y="-900" width="2400" height="2700"><rect x="-900" y="-900" width="2400" height="2700" fill="#fff"/>${gkpRep(150,()=>`<circle cx="${gkpN(gkpV(r,-20,620))}" cy="${gkpN(gkpV(r,80,848))}" r="${gkpN(gkpV(r,.6,2.600))}" fill="#000"/>`)}${gkpRep(16,()=>`<path d="M${gkpN(r()*600)} ${gkpN(gkpV(r,80,848))}l${gkpN(gkpV(r,-50,50))} ${gkpN(gkpV(r,-16,16))}" stroke="#000" stroke-width="1.600"/>`)}</mask>`}
+ const T=(t,x,y,fs,o)=>gkpT1(t,x,y,fs,S,P,u,o);
+ if(L=='vr'||L=='vl'){const x=L=='vr'?548:52;if(jp){const G=[...one.replace(/\s/g,'')],fs=Math.min(112,600/G.length);s=G.map((g,i)=>T(g,x+(L=='vr'?-8:8),120+fs*.86+i*fs,fs)).join('')}else{const fs=fit(one,640,76);s=`<g transform="translate(${x} 450) rotate(${L=='vr'?90:-90})">${T(one,0,fs*.36,fs)}</g>`}}
+ else if(L=='bot2'){const a=W.slice(0,-1).join(' '),b=W.at(-1),f1=fit(a,540,c.m?112:58),f2=fit(b,540,c.m?58:112);const y2=792,y1=y2-f2*.86;s=T(a,c.m?30:300,y1,f1,{an:c.m?'start':'middle'})+T(b,c.m?30:300,y2,f2,{an:c.m?'start':'middle'})}
+ else if(L=='side'){const fs=Math.min(...W.map(w=>fit(w,300,84)));s=W.map((w,i)=>T(w,c.m?30:570,(c.sy||560)+i*fs*1.040,fs,{an:c.m?'start':'end'})).join('')}
+ else if(L=='tilt'){const fs=fit(one,540,100);s=`<g transform="rotate(-7 300 740)">${T(one,300,772,fs)}</g>`}
+ else if(L=='arc'){const fs=fit(one,500,84);d+=`<path id="${u}a" d="M14 800Q300 690 586 800"/>`;const t0=T('\u0001',0,0,fs).replace(/x="0" y="0"/g,'').replace(/\u0001/g,`<textPath href="#${u}a" startOffset="50%">${esc(one)}</textPath>`);s=t0}
+ else if(L=='top'){const fs=fit(one,552,84);s=T(one,300,GKPTOP+22+fs*.8,fs)}
+ else{const fs=fit(one,560,110);s=T(one,300,L=='cen'?690:790,fs)}
+ return`<defs>${d}</defs><g font-family="${GKP_FF.replace(/"/g,'')}">${s}</g>`}
+// colour of the title bar: always the group colour; only the letters change when it is very light
+function gkpHead(h,col){const l=czoLum(col),ff="'M PLUS Rounded 1c','Mitr','Noto Sans Thai Looped',sans-serif",tw=Math.min(572,gkpTw(h,36,ff,800));return`<rect width="600" height="${GKPTOP-6}" fill="${col}"/><rect width="600" height="${GKPTOP-6}" fill="#000" opacity="${l>.72?.08:0}"/><rect y="${GKPTOP-6}" width="600" height="2.500" fill="#4c4540"/><rect y="${GKPTOP-3.500}" width="600" height="3.500" fill="#efe7da"/>
+ <text x="300" y="41" font-family="${ff}" font-weight="800" font-size="36" text-anchor="middle" textLength="${gkpN(tw)}" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="${l>.45?'#3a2f3a':'#17131c'}" stroke-opacity="${l>.45?.78:.6}" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(h)}</text>`}
+function gkpText(q){const ff="'M PLUS Rounded 1c','Mitr','Noto Sans Thai Looped',sans-serif",w=gkpTw(q.sub,22,ff,800),tw=Math.min(560,w);return`<svg class="gptx" viewBox="0 0 ${GKPW} ${GKPH}" aria-hidden="true">${gkpName(q.name,q.c)}${gkpHead(q.head,q.col)}<text x="588" y="834" text-anchor="end" font-family="${ff}" font-weight="800" font-size="22" ${w>560?`textLength="${tw}" lengthAdjust="spacingAndGlyphs"`:''} fill="#2c2530" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(q.sub)}</text></svg>`}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 2 — drawing of the campaign appeal videos (stage 960 x 540)
+// -------------------------------------------------------------------------------------
+//  Always there: the event sign above, the name plate, the microphone, the desk, and the member speaking to
+//  the camera. Everything around that changes: set (GKV_SET or a place of BGLIB), desk, sign, things on the desk.
+//  gkvFig() draws the member in separate layers, so that head, mouth, arms and body can move on their own.
+// =====================================================================================
+const GKV_W=960,GKV_H=540,GKV_F={x:-10,y:-20,w:120,h:150,s:3.4},GKV_TY=436;
+const gkvWall=(h,s,l,s2,l2)=>{const u='gvw'+(++GKP_U);return`<linearGradient id="${u}" x2="0" y2="1"><stop stop-color="${gkpH(h,s,l)}"/><stop offset="1" stop-color="${gkpH(h,s2??s,l2??l-6)}"/></linearGradient><rect width="960" height="540" fill="url(#${u})"/>`};
+const GKV_SET={
+ white:(h)=>gkvWall(h,10,99,14,95)+`<ellipse cx="480" cy="250" rx="380" ry="240" fill="#fff" opacity=".8"/>`,
+ paper:(h)=>gkvWall(h,55,86,50,78)+`<path d="M150 0H810V540H150Z" fill="${gkpH(h,60,90)}"/><path d="M150 0h10v540h-10ZM800 0h10v540h-10Z" fill="${gkpH(h,45,74)}"/>`,
+ curtain:(h)=>gkvWall(h,40,54)+gkpRep(17,i=>`<path d="M${i*58-10} 0h60q${i%2?8:-8} 270 0 540h-60q${i%2?8:-8}-270 0-540Z" fill="${gkpH(h,42,i%2?60:68)}"/><path d="M${i*58+6} 0q8 270 0 540" stroke="${gkpH(h,50,80)}" stroke-width="5" fill="none" opacity=".6"/>`),
+ panel:(h,r)=>gkvWall(h,20,92)+gkpRep(3,y=>gkpRep(7,x=>`<g transform="translate(${x*144-20} ${y*150-30})"><rect width="140" height="146" fill="${(x+y)%2?gkpH(h,48,84):'#fff'}"/>${(x+y)%2?gkpStar(70,73,24,'#fff'):gkpHeart(70,73,22,gkpH(h,55,74))}</g>`)),
+ shelf:(h,r)=>gkvWall(h,26,88)+gkpRep(3,y=>`<rect y="${130+y*130}" width="960" height="12" fill="${gkpH(28,40,58)}"/>`+gkpRep(26,x=>{const t=r(),X=x*38+8;return t<.68?`<rect x="${X}" y="${gkpN(130+y*130-50-t*44)}" width="${gkpN(18+t*16)}" height="${gkpN(50+t*44)}" fill="${gkpH(h+x*47,46,66)}"/>`:t<.86?`<circle cx="${X+16}" cy="${112+y*130}" r="18" fill="${gkpH(h+x*30,50,78)}"/>`:''})),
+ window:(h)=>gkvWall(h,24,90)+`<rect x="90" y="50" width="780" height="330" fill="#cfeaff"/><path d="M90 300q160-90 300-30t260-20t220 10V380H90Z" fill="#b7dba0"/><g fill="#fff" opacity=".9"><ellipse cx="260" cy="130" rx="80" ry="22"/><ellipse cx="690" cy="160" rx="96" ry="24"/></g><path d="M90 50H870V380H90ZM350 50V380M610 50V380" fill="none" stroke="#fff" stroke-width="16"/><path d="M40 20h90q-10 220-60 400H40ZM920 20h-90q10 220 60 400h30Z" fill="${gkpH(h,50,82)}"/>`,
+ flowers:(h,r)=>gkvWall(h,40,92)+gkpRep(62,i=>{const e=r()*300,l=i%2;return gkpRose(l?e*.9:960-e*.9,r()*540,gkpV(r,24,46),gkpH(h+gkpV(r,-24,24),62,gkpV(r,74,88)),'#fff')}),
+ stage:(h,r)=>gkvWall(h,46,20,50,34)+gkpRep(6,i=>`<path d="M${80+i*160} -10l-90 560h180Z" fill="${gkpH(h+i*14,80,78)}" opacity=".2"/>`)+gkpRep(44,()=>`<circle cx="${gkpN(r()*960)}" cy="${gkpN(r()*520)}" r="${gkpN(gkpV(r,2,9))}" fill="#fff" opacity="${gkpN(gkpV(r,.2,.7))}"/>`),
+ brick:(h)=>`<rect width="960" height="540" fill="${gkpH(h,14,90)}"/><g fill="${gkpH(h,26,82)}">${gkpRep(18,y=>gkpRep(13,x=>`<rect x="${x*80-(y%2?40:0)}" y="${y*31}" width="75" height="26" rx="2"/>`))}</g>`,
+ wood:(h)=>gkpRep(12,i=>`<rect x="${i*80}" width="80" height="540" fill="${gkpH(30+h%12,38,i%2?72:76)}"/><path d="M${i*80+22} 0q9 270 0 540M${i*80+54} 0q-9 270 0 540" stroke="${gkpH(28,36,64)}" stroke-width="2" fill="none"/>`),
+ lights:(h,r)=>gkvWall(h,30,26,34,40)+gkpRep(5,y=>{const Y=40+y*84;return`<path d="M0 ${Y}Q480 ${Y+60} 960 ${Y}" stroke="${gkpH(h,20,60)}" stroke-width="2" fill="none"/>`+gkpRep(17,x=>{const t=x/16;return`<circle cx="${x*60}" cy="${gkpN(Y+120*t*(1-t)+8)}" r="15" fill="#ffdf9a" opacity=".25"/><circle cx="${x*60}" cy="${gkpN(Y+120*t*(1-t)+8)}" r="6" fill="#fff0c4"/>`})}),
+ stripe:(h)=>gkpRep(16,i=>`<rect x="${i*60}" width="60" height="540" fill="${i%2?'#fffdfa':gkpH(h,58,86)}"/>`)
+};
+function gkvBg(v){const r=mulb(v.sd|0),e=v.en;if(e.k=='l'){try{const s=BGLIB.render(e.id,{v:e.v,tod:e.td,fr:{z:1.050,x:e.x||0}},960,540);if(s)return`<filter id="gvbl" x="-3%" y="-3%" width="106%" height="106%"><feGaussianBlur stdDeviation="2.600"/></filter><g filter="url(#gvbl)">${s}</g><rect width="960" height="540" fill="#fff" opacity=".14"/>`}catch(x){console.error(x)}}return(GKV_SET[e.id]||GKV_SET.white)(e.h||0,r)}
+// ---- event sign ------------------------------------------------------------------------------------------------------------------------------------
+const GKV_FF="'M PLUS Rounded 1c','Mitr','Noto Sans Thai Looped',sans-serif",gkvInk=c=>czoLum(c)>.62?'#3b2a35':'#fff';
+function gkvTone(c,d){const[r,g,b]=gkpRgb(c);const f=x=>Math.max(0,Math.min(255,Math.round((x+(d>0?(1-x)*d:x*d))*255))).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)}
+const gkvTx=(t,x,y,fs,mw,f,o='')=>{const w=gkpTw(t,fs,GKV_FF,800);return`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${f}" ${w>mw?`textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:''} ${o}>${esc(t)}</text>`};
+function gkvSign(k,col,H){const a=gkvTone(col,.28),b=gkvTone(col,-.12),ink=gkvInk(col),l1=`${H.g} ${H.s}`.trim(),u='gvs'+(++GKP_U),gr=`<linearGradient id="${u}" x2="1" y2=".4"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const T=(c)=>gkvTx(l1+'  選抜総選挙',480,57,17,290,c)+gkvTx(H.t,480,84,26,308,c),box=`x="312" y="32" width="336" height="66"`;
+ return`<g font-family="${GKV_FF}">${gr}${{panel:`<rect x="316" y="37" width="336" height="66" fill="#000" opacity=".14"/><rect ${box} fill="url(#${u})"/><path d="M312 96h336v3H312Z" fill="${gkvTone(col,-.35)}"/>${T(ink)}`,
+  banner:`<path d="M330 0v34M630 0v34" stroke="#b9a58c" stroke-width="3"/><path d="M300 32H660L648 65L660 98H300L312 65Z" fill="url(#${u})"/>${T(ink)}`,
+  led:`<rect x="302" y="24" width="356" height="82" rx="8" fill="#1c1822"/><rect ${box} rx="3" fill="${gkvTone(col,-.55)}"/><rect ${box} rx="3" fill="none" stroke="${a}" stroke-width="2"/>${T('#fff')}`,
+  board:`<path d="M360 0v32M600 0v32" stroke="#8a6a48" stroke-width="4"/><rect x="304" y="28" width="352" height="74" rx="5" fill="#c99f6c"/><rect ${box} rx="2" fill="url(#${u})"/>${T(ink)}`,
+  card:`<rect x="306" y="28" width="348" height="74" rx="37" fill="#fff" stroke="url(#${u})" stroke-width="6"/>${T(gkvTone(col,-.35))}`}[k]||''}</g>`}
+// ---- desk, name plate, microphone, things on the desk ---------------------------------------------------------------------------------------------------
+const GKV_OB={jug:()=>`<path d="M-44-40q-30-2-28 30t34 34" fill="none" stroke="#b9c3cc" stroke-width="6"/><path d="M-42-52H30L36 20Q34 42-4 42T-46 20Z" fill="#dfe6ec"/><path d="M-30-46L-34 24M-8-50V40M14-48L20 30" stroke="#fff" stroke-width="7" opacity=".8"/><path d="M-42-52Q-10-66 30-52Q-6-40-42-52Z" fill="#aab6c0"/><path d="M58-20H98L92 42H64Z" fill="#dfe6ec"/><path d="M58-20H98L97-10H59Z" fill="#aab6c0"/><path d="M70-8V38" stroke="#fff" stroke-width="5"/>`,
+ flowers:(h)=>`<path d="M-20-4H20L14 42H-14Z" fill="#fff" stroke="#d6dde4" stroke-width="2"/><path d="M0 0V-40M-4 0L-24-34M4 0L26-32" stroke="#7fae73" stroke-width="4"/>${gkpRose(0,-46,22,gkpH(h,64,72),'#fff')}${gkpRose(-28,-34,19,gkpH(h+25,64,80),'#fff')}${gkpRose(28,-32,19,gkpH(h-25,60,76),'#fff')}`,
+ plush:(h)=>`<circle cx="-18" cy="-44" r="11" fill="${gkpH(h,45,66)}"/><circle cx="18" cy="-44" r="11" fill="${gkpH(h,45,66)}"/><ellipse cy="16" rx="28" ry="27" fill="${gkpH(h,48,72)}"/><circle cy="-24" r="28" fill="${gkpH(h,50,76)}"/><ellipse cy="-15" rx="11" ry="8" fill="#fff6ea"/><circle cx="-10" cy="-27" r="3.400" fill="#3b2c2c"/><circle cx="10" cy="-27" r="3.400" fill="#3b2c2c"/><path d="M-4-18h8l-4 5Z" fill="#3b2c2c"/>`,
+ books:(h)=>[0,1,2].map(i=>`<rect x="${-46+i*5}" y="${24-i*18}" width="${88-i*8}" height="17" rx="2" fill="${gkpH(h+i*70,46,64)}"/><rect x="${-38+i*5}" y="${28-i*18}" width="${20}" height="4" fill="#fff" opacity=".7"/>`).join(''),
+ candle:()=>`<rect x="-14" y="-10" width="28" height="52" rx="3" fill="#fff6e4"/><path d="M0-12v-8" stroke="#5b4a3c" stroke-width="2"/><path d="M0-42Q12-26 0-18Q-12-26 0-42Z" fill="#ffc15e"/>`,
+ clock:(h)=>`<circle cy="6" r="34" fill="${gkpH(h,50,62)}"/><circle cy="6" r="26" fill="#fff"/><path d="M0 6V-12M0 6L12 12" stroke="#3b2f3a" stroke-width="4" stroke-linecap="round"/><circle cx="-24" cy="-30" r="10" fill="${gkpH(h,50,56)}"/><circle cx="24" cy="-30" r="10" fill="${gkpH(h,50,56)}"/>`,
+ fan:(h)=>`<path d="M0 42V4" stroke="#c8a06c" stroke-width="7"/><circle cy="-22" r="36" fill="${gkpH(h,68,78)}"/><circle cy="-22" r="36" fill="none" stroke="#fff" stroke-width="4"/>${gkpHeart(0,-20,16,'#fff')}`,
+ cards:(h)=>[0,1,2].map(i=>`<rect x="${-34+i*18}" y="${0-i*3}" width="34" height="46" rx="4" fill="#fff" stroke="${gkpH(h,40,76)}" stroke-width="2" transform="rotate(${-14+i*14} ${-16+i*18} 24)"/>`).join('')+gkpHeart(0,20,8,gkpH(h,60,66)),
+ daruma:()=>`<path d="M0-44Q38-42 36 6Q34 42 0 42T-36 6Q-38-42 0-44Z" fill="#d9433f"/><path d="M0-28Q25-30 24-8Q20 10 0 10T-24-8Q-25-30 0-28Z" fill="#fff1de"/><circle cx="-10" cy="-10" r="6" fill="#fff" stroke="#333"/><circle cx="10" cy="-10" r="6" fill="#222"/><path d="M-18 22Q0 34 18 22" stroke="#f3c35c" stroke-width="4" fill="none"/>`,
+ frame:(h)=>`<rect x="-30" y="-38" width="60" height="80" fill="#c9a061"/><rect x="-23" y="-31" width="46" height="66" fill="${gkpH(h,45,86)}"/><circle cy="-8" r="11" fill="${gkpH(h,30,60)}"/><path d="M-18 34Q-16 8 0 8T18 34Z" fill="${gkpH(h,30,60)}"/>`,
+ plant:()=>`<path d="M-22 6H22L16 42H-16Z" fill="#d98a66"/><g fill="#7fb37a"><ellipse cx="-16" cy="-14" rx="10" ry="24" transform="rotate(-28 -16 -14)"/><ellipse cx="16" cy="-14" rx="10" ry="24" transform="rotate(28 16 -14)"/><ellipse cy="-24" rx="10" ry="28"/></g>`,
+ tea:(h)=>`<ellipse cy="36" rx="40" ry="8" fill="#fff" stroke="#dcd3cc"/><path d="M-26-6H26Q24 32 0 32T-26-6Z" fill="${gkpH(h,46,84)}"/><path d="M25 0q18 2 10 16t-18 6" stroke="${gkpH(h,46,76)}" stroke-width="5" fill="none"/><path d="M-8-16q-6-8 0-16M8-16q-6-8 0-16" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`};
+function gkvFront(v,z,col,nm){const h=v.h,T=GKV_TY,tb={cloth:`<path d="M60 ${T}H900L960 540H0Z" fill="#fdfcfb"/><path d="M60 ${T}H900L904 ${T+6}H56Z" fill="#e8e3e6"/><path d="M140 ${T+10}q-10 50-30 94M420 ${T+10}q4 50-6 94M720 ${T+10}q14 50 30 94" stroke="#e6e0e4" stroke-width="5" fill="none"/>`,
+  wood:`<path d="M40 ${T}H920L960 ${T+34}H0Z" fill="#c9966a"/><rect y="${T+34}" width="960" height="90" fill="#a97549"/><path d="M100 ${T+12}H640M420 ${T+24}H880" stroke="#b5835a" stroke-width="3"/>`,
+  school:`<path d="M210 ${T}H750L790 ${T+26}H170Z" fill="#dcb68a"/><rect x="170" y="${T+26}" width="620" height="14" fill="#b88c5f"/><rect x="194" y="${T+40}" width="572" height="80" fill="#8c95a3"/><rect x="212" y="${T+40}" width="536" height="80" fill="#6c7482"/>`,
+  lectern:`<path d="M250 ${T-4}H710L740 ${T+20}H220Z" fill="${gkvTone(col,.55)}"/><path d="M236 ${T+20}H724L696 560H264Z" fill="${gkvTone(col,.1)}"/><path d="M262 ${T+30}H698" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+  glass:`<path d="M120 ${T}H840L880 ${T+24}H80Z" fill="#dff1f5" opacity=".86"/><rect x="80" y="${T+24}" width="800" height="9" fill="#a8cbd4"/><path d="M180 ${T+33}L160 560M780 ${T+33}L800 560" stroke="#c4ced6" stroke-width="12"/>`,
+  round:`<ellipse cx="480" cy="${T+46}" rx="430" ry="52" fill="${gkpH(h,44,90)}"/><path d="M50 ${T+46}V560H910V${T+46}Q900 ${T+98} 480 ${T+98}T50 ${T+46}Z" fill="${gkpH(h,44,82)}"/><path d="M50 ${T+60}Q60 ${T+112} 480 ${T+112}T910 ${T+60}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>`}[v.tb]||'';
+ const X=[[215,T-20],[760,T-18],[140,T+6]],ob=v.ob.map((o,i)=>`<g transform="translate(${X[i][0]} ${X[i][1]}) scale(${i==2?.8:1})">${(GKV_OB[o]||GKV_OB.tea)(h+i*60)}</g>`).join('');
+ const ink=gkvInk(col),u='gvp'+(++GKP_U),big=String(nm.big).toUpperCase(),pl=`<linearGradient id="${u}" x2="1" y2=".5"><stop stop-color="${gkvTone(col,.24)}"/><stop offset="1" stop-color="${gkvTone(col,-.1)}"/></linearGradient><rect x="342" y="${T+4}" width="284" height="86" fill="#000" opacity=".12"/><rect x="338" y="${T-1}" width="284" height="86" fill="url(#${u})"/><g font-family="${GKV_FF}">${gkvTx(nm.team,480,T+20,15,262,ink)}${nm.full?gkvTx(nm.full,480,T+35,11,262,ink,'opacity=".92"'):''}${gkvTx(big,480,T+(nm.full?72:66),nm.full?36:40,262,ink)}</g>`;
+ const mic={stand:(x)=>`<path d="M${x} 436V366" stroke="#26242b" stroke-width="9"/><ellipse cx="${x}" cy="437" rx="30" ry="7" fill="#26242b"/><path d="M${x-9} 372L${x-13} 322H${x+13}L${x+9} 372Z" fill="#2f2d36"/><rect x="${x-15}" y="290" width="30" height="34" rx="14" fill="#55535e"/><path d="M${x-13} 300h26M${x-14} 308h28M${x-13} 316h26" stroke="#7d7b88" stroke-width="2"/>`,
+  boom:()=>`<path d="M900 437V250L566 322" stroke="#2c2a33" stroke-width="7" fill="none" stroke-linejoin="round"/><rect x="510" y="306" width="62" height="28" rx="14" fill="#3a3843" transform="rotate(-12 541 320)"/><path d="M522 314l8 20M534 311l8 20" stroke="#74727e" stroke-width="2.500"/>`,
+  retro:()=>`<path d="M492 436V376" stroke="#9c8a62" stroke-width="8"/><ellipse cx="492" cy="437" rx="32" ry="7" fill="#7d6d49"/><rect x="468" y="306" width="48" height="72" rx="23" fill="#d9c48d" stroke="#8a7748" stroke-width="3"/><path d="M478 322h28M474 334h36M474 346h36M478 358h28" stroke="#8a7748" stroke-width="4"/>`};mic.duo=()=>mic.stand(450)+mic.stand(514);
+ return tb+ob+(v.mc=='stand'||!mic[v.mc]?mic.stand(492):mic[v.mc]())+pl}
+// ---- things in her hands (figure units, 0,0 between the hands) --------------------------------------------------------------------------------------------
+const GKV_PR={plush:h=>`<g transform="translate(0 -4) scale(.27)">${GKV_OB.plush(h)}</g>`,cat:h=>`<g transform="scale(.27) translate(0 -14)"><path d="M-26-40L-24-68L-6-50ZM26-40L24-68L6-50Z" fill="${gkpH(h,40,62)}"/><ellipse cy="18" rx="26" ry="26" fill="${gkpH(h,42,70)}"/><ellipse cy="-26" rx="31" ry="27" fill="${gkpH(h,44,74)}"/><path d="M-16-28q5-6 10 0M6-28q5-6 10 0M-5-18q5 5 10 0" stroke="#3b2c2c" stroke-width="3" fill="none"/></g>`,penguin:()=>`<g transform="scale(.27) translate(0 -10)"><ellipse rx="32" ry="46" fill="#41506e"/><ellipse cy="10" rx="21" ry="33" fill="#fff"/><circle cx="-10" cy="-22" r="4" fill="#222"/><circle cx="10" cy="-22" r="4" fill="#222"/><path d="M-8-14h16l-8 9Z" fill="#f5a53c"/></g>`,
+ book:h=>`<path d="M0-8Q-8-12-15-9V9Q-8 6 0 10Q8 6 15 9V-9Q8-12 0-8Z" fill="${gkpH(h,50,58)}"/><path d="M0-6Q-7-9.500-13-7V6.500Q-7 4 0 7.500Q7 4 13 6.500V-7Q7-9.500 0-6Z" fill="#fffaf0"/><path d="M0-6V7.500" stroke="#d8ccba" stroke-width=".6"/>`,
+ charm:()=>`<path d="M0-13v5" stroke="#d9433f" stroke-width="1"/><path d="M-5-8H5L6.500-4V10H-6.500V-4Z" fill="#d9433f"/><rect x="-3" y="-3" width="6" height="10" fill="#fff3d6"/><path d="M0-1v6M-1.500 1h3" stroke="#a5352f" stroke-width=".8"/>`,
+ camera:()=>`<rect x="-12" y="-8" width="24" height="16" rx="2.500" fill="#3c3a45"/><rect x="-6" y="-11" width="9" height="4" rx="1" fill="#57555f"/><circle r="6" fill="#23222a" stroke="#a9a7b4" stroke-width="1.200"/><circle r="2.800" fill="#6f93b8"/>`,
+ ball:()=>`<circle cy="-2" r="10" fill="#f2f0ee" stroke="#555" stroke-width=".6"/><path d="M0-7l4.500 3.300-1.700 5.400h-5.600l-1.700-5.400Z" fill="#3b3a44"/><path d="M0-12v5M9.500-4l-5 .3M5.800 6l-3-4.300M-5.800 6l3-4.300M-9.500-4l5 .3" stroke="#555" stroke-width=".7"/>`,
+ frame:h=>`<rect x="-11" y="-13" width="22" height="26" fill="#c9a061"/><rect x="-8.500" y="-10.500" width="17" height="21" fill="${gkpH(h,45,88)}"/><circle cx="-2.500" cy="-2" r="3.400" fill="${gkpH(h,40,60)}"/><circle cx="4" cy="-1" r="3" fill="${gkpH(h+60,40,60)}"/><path d="M-8.500 10.500q1-9 6-9t5 4q5-4 6 5Z" fill="${gkpH(h+20,36,66)}"/>`,
+ shoe:h=>`<path d="M-13-6H-4L2 0Q12 1 13 5V8H-13Z" fill="${gkpH(h,58,70)}"/><rect x="-13.500" y="7" width="27" height="3" rx="1.500" fill="#fff" stroke="#ccc" stroke-width=".4"/><path d="M-4-4l4 4M-1-2l3-2" stroke="#fff" stroke-width="1"/>`,
+ flower:h=>`<path d="M0 12Q2 2 0-6" stroke="#79a86d" stroke-width="1.400" fill="none"/>${gkpRose(0,-10,7,gkpH(h,66,70),'#fff')}`,
+ cake:()=>`<path d="M-13 2H13V10H-13Z" fill="#fff4e0"/><path d="M-13 2Q-9 6-5 2T3 2T13 2V-3H-13Z" fill="#ff9fb8"/><path d="M0-10q4 2 0 7q-4-5 0-7" fill="#e0344c"/>`,
+ sketch:()=>`<rect x="-15" y="-11" width="30" height="21" fill="#fffdf6" stroke="#b8a68c" stroke-width=".6"/><path d="M-12-11v-2M-6-11v-2M0-11v-2M6-11v-2M12-11v-2" stroke="#777" stroke-width="1"/>`,
+ cup:h=>`<path d="M-6-7H6L4.500 7H-4.500Z" fill="#dfe6ec"/><path d="M-6-7H6L5.700-4.500H-5.700Z" fill="#aab6c0"/><path d="M-2-3L-1.600 6" stroke="#fff" stroke-width="1.400"/>`,
+ pad:h=>`<path d="M-12-5Q-15 8-9 8Q-6 7-4 3H4Q6 7 9 8Q15 8 12-5Q6-9-12-5Z" fill="${gkpH(h,30,40)}"/><circle cx="7" cy="-2" r="1.500" fill="#ff7d9c"/><circle cx="10" cy="0" r="1.500" fill="#7ec8ff"/><path d="M-10-1h5M-7.500-3.500v5" stroke="#fff" stroke-width="1.300"/>`,
+ toymic:h=>`<path d="M-1.700-1H1.700L1.300 12H-1.300Z" fill="${gkpH(h,60,70)}"/><circle cy="-5" r="5" fill="#ffe38a" stroke="#fff" stroke-width="1"/>`,onigiri:()=>`<path d="M0-10Q4-10 12 5Q13 9 8 9H-8Q-13 9-12 5Q-4-10 0-10Z" fill="#fff" stroke="#ddd" stroke-width=".5"/><rect x="-4.500" y="1" width="9" height="8" fill="#2f3b33"/>`,
+ jar:h=>`<rect x="-8" y="-3" width="16" height="12" rx="2.500" fill="${gkpH(h,52,84)}"/><rect x="-9" y="-8" width="18" height="6" rx="1.500" fill="#fff" stroke="#ddd" stroke-width=".5"/>`,paper:()=>`<path d="M-10-12H10V11H-10Z" fill="#fffdf4" stroke="#d9cdb8" stroke-width=".5"/><path d="M-7-7H7M-7-3.500H7M-7 0H5M-7 3.500H7M-7 7H2" stroke="#9a8d9a" stroke-width=".7"/>`};
+// the finished drawing: herself and the viewer, a little different for everybody
+const gkvDoodle=(h,sd)=>{const r=mulb(sd|0),c=gkpH(h,62,58),f=(x,k)=>`<circle cx="${x}" cy="-2" r="${gkpN(3+r())}" fill="none" stroke="${k}" stroke-width=".9"/><path d="M${x-1.300}-2.600v.8M${x+1.300}-2.600v.8M${x-1.400}-.4q1.400 1.500 2.800 0M${x} 1.700v4M${x} 3l-2.400-${gkpN(r()*3)}M${x} 3l2.400-${gkpN(r()*3)}" stroke="${k}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;return f(-6,c)+f(5,'#5b6b8c')+gkpHeart(0,-7,2,'#ff6f95')+gkpStar(10,-6,1.800,'#f3c35c')};
+// ---- the member in layers ------------------------------------------------------------------------------------------------------------------------------
+let GKV_M=0,GKV_H0=null;
+{const f=headParts;headParts=function(){if(!GKV_M)return f.apply(this,arguments);const r=GKV_M==2&&GKV_H0||f.apply(this,arguments);GKV_H0=r;const s=v=>v||'';return{...r,back:'\u0001'+s(r.back)+'\u0002',face:'\u0003'+s(r.face),feat:'\u0007'+s(r.feat),brow:s(r.brow)+'\u0008',ties:s(r.ties)+'\u0004',sl:'\u0005'+s(r.sl),top:s(r.top)+'\u0006'}}}
+// m, ap, cd, P: pose definition, ex: face; keep: the head has not changed since the last call
+function gkvFig(m,ap,cd,P,ex,u,keep){GKV_M=keep?2:1;let s='';try{s=figBuild({...m,ap:{...ap}},{pose:gkpPoseId(P),of:0,oh:0,ac:0,cd,ex,prop:0},u)}finally{GKV_M=0}
+ const i1=s.indexOf('\u0001'),i2=s.indexOf('\u0002'),i3=s.indexOf('\u0003'),i4=s.indexOf('\u0004'),i5=s.indexOf('\u0005'),i6=s.indexOf('\u0006');if(i1<0||i6<0)return null;const op=i=>s.lastIndexOf('<g transform="rotate(',i),a1=op(i1),a3=op(i3),a5=op(i5),E='</g></g>',G=s.slice(a1,i1),d=s.indexOf('</defs>')+7;
+ const face=s.slice(i3+1,i4),f1=face.indexOf('\u0007'),f2=face.indexOf('\u0008');
+ return{defs:s.slice(0,d),back:G+s.slice(i1+1,i2)+E,body:s.slice(d,a1)+s.slice(i2+1+E.length,a3),G,E,f0:face.slice(0,f1),feat:face.slice(f1+1,f2),f9:face.slice(f2+1),arms:s.slice(i4+1+E.length,a5),top:G+s.slice(i5+1,i6)+E,hand:s.slice(i6+1+E.length)}}
+// mouth shapes of speech on top of a face; eyes: 0 as drawn, 1 shut
+const gkvExId=new Map();let GKV_EN=500;
+function gkvEx(base,mo,shut){const k=base+mo+(shut?1:0);let id=gkvExId.get(k);if(!id){id=++GKV_EN;const B=EXS[base]||EXS[2],X={...B};delete X.arm;if(mo)X.mo=mo;if(shut){X.e='c';delete X.x}Object.defineProperty(EXS,id,{value:X,enumerable:false,configurable:true});gkvExId.set(k,id)}return id}
+function gkvFeat(m,ap,ex,u){const r=headParts({...m,_x:1,ap:{...ap}},ex,u,{a:{...ap}});return(r.feat||'')+(r.brow||'')}
+// a still of the video (thumbnails)
+function gkvStill(q){const v=q.v,F=GKV_F,X=480-F.w*F.s/2,Y=GKV_TY-(82-F.y)*F.s,a=q.pose||{a:'desk'};return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">${gkvBg(v)}${gkvSign(v.sg,q.col,q.H)}<g transform="translate(${X-F.x*F.s} ${Y-F.y*F.s}) scale(${F.s})">${gkpFig(q.m,q.ap,q.cd,gkpPose(a),q.ex)}</g>${gkvFront(v,0,q.col,q.nm)}</svg>`}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 2 — words of the campaign appeal videos
+// -------------------------------------------------------------------------------------
+//  GKCL[pool] = [[English, Thai, face, pose, action], …]. A saved video keeps "pool.index", so lines are
+//  only ever added at the END of a pool. {n} name {g} group {t} team {s} election single {r} last rank
+//  {b} best rank {f} friend {h} hobby {y} years {c} times run before {gen} generation
+//  Thai is written in the female voice; thMan() turns it into the male voice for male members.
+// =====================================================================================
+const GKCL={},GKCL_SRC={
+// ---- opening: a greeting, then who is speaking ------------------------------------------------------------------------------------------
+hi:`Hello, everyone!|สวัสดีค่ะทุกคน!|12|wave|
+Good evening. Thank you for watching.|สวัสดีตอนค่ำค่ะ ขอบคุณที่เปิดมาดูนะคะ|14|clasp|bow
+Is this on? Ah, the red light. Okay.|เปิดอยู่ใช่ไหมคะ อ๊ะ ไฟแดงขึ้นแล้ว โอเคค่ะ|30|up1|lean
+Um… hi. Can you hear me well?|เอ่อ… สวัสดีค่ะ ได้ยินชัดไหมคะ|19|chest|
+Long time no see! Or maybe we met yesterday.|ไม่ได้เจอกันนานเลย! หรือว่าเพิ่งเจอกันเมื่อวานนะ|12|high|sway
+First of all, let me bow properly.|ก่อนอื่น ขอโค้งให้ดี ๆ หนึ่งครั้งนะคะ|36|clasp|bow
+Yes, yes, it is my turn at last.|มาแล้วค่ะ ในที่สุดก็ถึงตาสักที|13|fist|nod
+I practised this in front of the mirror, so please be kind.|ซ้อมหน้ากระจกมาแล้วค่ะ ใจดีกับเราหน่อยนะคะ|20|cheek|
+Thank you for choosing this video out of so many.|มีตั้งหลายคลิป ขอบคุณที่กดเลือกคลิปนี้นะคะ|14|chest2|
+Are you eating something while you watch? I knew it.|กำลังกินอะไรไปดูไปใช่ไหมคะ ว่าแล้วเชียว|17|up1|lean
+Please sit down. This will be quick, I promise.|เชิญนั่งก่อนค่ะ สัญญาว่าจะไม่นาน|13|offer|
+Three, two, one… I started too early, didn’t I?|สาม สอง หนึ่ง… เริ่มเร็วไปใช่ไหมคะ|28|open|shake
+I am looking straight at you. Yes, you.|กำลังมองคุณอยู่ค่ะ ใช่ค่ะ คุณนั่นแหละ|21|up1|lean
+The microphone is taller than I expected.|ไมค์สูงกว่าที่คิดไว้อีกค่ะ|30|desk|lean
+I told the staff I would not cry today. Let’s see.|บอกทีมงานไว้ว่าวันนี้จะไม่ร้องไห้ เดี๋ยวรู้กันค่ะ|14|fists|
+Good morning! I don’t know what time it is there, but good morning!|อรุณสวัสดิ์ค่ะ! ไม่รู้ว่าที่นั่นกี่โมง แต่อรุณสวัสดิ์ค่ะ!|12|peace|sway`,
+me:`I am {n} from {g} {t}.|{n} จาก {g} {t} ค่ะ|14|chest|nod
+My name is {n}. Please remember it today.|ชื่อ {n} ค่ะ วันนี้ช่วยจำชื่อนี้ไว้หน่อยนะคะ|13|up1|
+{t}, {n}. That is what the plate says, so it must be me.|{t} {n} ป้ายเขียนไว้แบบนั้น แปลว่าต้องเป็นเราแน่ ๆ ค่ะ|17|up1|lean
+This is {n}, generation {gen}.|{n} รุ่นที่ {gen} ค่ะ|14|clasp|nod
+For anyone meeting me for the first time, I am {n}.|สำหรับคนที่เพิ่งเจอกันครั้งแรก เราชื่อ {n} ค่ะ|44|collar|
+It’s {n}! {n}! I said it twice so you won’t forget.|{n} ค่ะ! {n}! พูดสองรอบจะได้ไม่ลืม|28|peace|sway
+You already know me, but rules are rules. {n}, {g}.|รู้จักกันอยู่แล้วแหละ แต่ต้องพูดตามกติกาค่ะ {n} จาก {g}|45|hip|
+{n} of {t} speaking.|{n} แห่ง {t} พูดอยู่ค่ะ|21|desk|
+They call me {n}. I like how it sounds when you say it.|ทุกคนเรียกเราว่า {n} ชอบเวลาที่พวกคุณเรียกชื่อนี้ค่ะ|18|cheek|
+I am {n}. I have been in {g} for {y}.|{n} ค่ะ อยู่ {g} มา {y}แล้ว|14|chest|
+{g}, {t}, {n}. I will stand for the election.|{g} {t} {n} ขอลงสมัครเลือกตั้งค่ะ|16|fist|nod
+The one sitting here is {n}. The one being nervous is also {n}.|คนที่นั่งอยู่ตรงนี้คือ {n} ส่วนคนที่ตื่นเต้นอยู่ก็คือ {n} เหมือนกันค่ะ|20|fists|`,
+// ---- circumstances ------------------------------------------------------------------------------------------------------------------------
+first:`This is my first General Election. I don’t know what to do with my hands.|นี่คือการเลือกตั้งครั้งแรกค่ะ ไม่รู้จะเอามือไปวางไว้ตรงไหนเลย|20|desk|shake
+I used to watch this event from the audience side. Now my name is on the list.|เมื่อก่อนนั่งดูงานนี้อยู่ฝั่งคนดู ตอนนี้มีชื่อตัวเองอยู่ในรายชื่อแล้วค่ะ|44|chest|
+I have no past ranking to talk about. That means nothing can hold me back either.|ยังไม่มีอันดับเก่าให้พูดถึงค่ะ แปลว่าไม่มีอะไรรั้งเราไว้เหมือนกัน|22|fist|nod
+Everyone asks a first-timer for a number. Honestly, I can’t imagine one yet.|ใคร ๆ ก็ถามว่าอยากได้อันดับเท่าไหร่ พูดตรง ๆ ครั้งแรกแบบนี้ยังนึกไม่ออกเลยค่ะ|40|chin|
+The older members told me: “Just show them who you are.” So here I am.|รุ่นพี่บอกว่า “แค่แสดงให้เห็นว่าเราเป็นใครก็พอ” ก็เลยมานั่งอยู่ตรงนี้ค่ะ|14|collar|
+On the day the list came out, I read my own name eleven times.|วันที่รายชื่อออก เราอ่านชื่อตัวเองไปสิบเอ็ดรอบค่ะ|13|lip|`,
+unrank:`I have run {c}, and my name was never called.|ลงมาแล้ว {c}แต่ยังไม่เคยถูกเรียกชื่อเลยค่ะ|25|clasp|
+Last time I sat there until the very last rank. The chair was very cold.|ครั้งก่อนเรานั่งรอจนถึงอันดับสุดท้าย เก้าอี้ตัวนั้นเย็นมากค่ะ|33|arm|
+After the last ceremony I said “I’m fine” about thirty times. I wasn’t.|หลังงานครั้งก่อน เราพูดว่า “ไม่เป็นไร” ไปสามสิบรอบได้ ความจริงคือเป็นค่ะ|25|hair|
+Not being ranked taught me something. People who still come to see me are real treasures.|การไม่ติดอันดับสอนให้รู้ว่า คนที่ยังมาหาเราอยู่คือของมีค่าจริง ๆ ค่ะ|44|chest2|
+I want to walk to that microphone once. Just once. I even know which foot goes first.|อยากเดินไปที่ไมค์ตัวนั้นสักครั้งค่ะ ครั้งเดียวก็ได้ คิดไว้แล้วด้วยว่าจะก้าวเท้าไหนก่อน|14|fists|
+I am tired of clapping only for other people. There, I said it.|เบื่อที่จะปรบมือให้แต่คนอื่นแล้วค่ะ เอาล่ะ พูดออกไปแล้ว|22|cross|`,
+fell:`Last time I was ranked {r}. It was lower than before, and it hurt.|ครั้งก่อนได้อันดับ {r} ค่ะ ต่ำกว่าเดิม แล้วก็เจ็บด้วย|25|chest|
+My rank went down to {r}. I watched that video again last night, on purpose.|อันดับเราตกลงมาที่ {r} เมื่อคืนตั้งใจเปิดคลิปวันนั้นดูอีกรอบค่ะ|21|arm|
+Falling to {r} made me angry. Mostly at myself.|ตกไปอยู่อันดับ {r} แล้วโกรธค่ะ โกรธตัวเองเป็นส่วนใหญ่|38|fist|
+I smiled on stage when they said “{r}”. I’d like to apologise to my fans for that smile.|ตอนประกาศว่าอันดับ {r} เรายิ้มบนเวที อยากขอโทษแฟนคลับสำหรับรอยยิ้มนั้นค่ะ|35|clasp|bow
+Going down once is allowed. Twice is not my style.|ตกครั้งเดียวพออนุโลมได้ สองครั้งไม่ใช่สไตล์ค่ะ|45|hip|`,
+rose:`Last time you lifted me up to {r}. I still keep the printed result.|ครั้งก่อนทุกคนดันเราขึ้นมาถึงอันดับ {r} ใบประกาศผลยังเก็บไว้อยู่เลยค่ะ|14|chest2|
+Rank {r}. When I heard it, my legs forgot how to walk.|อันดับ {r} ตอนได้ยินขาลืมวิธีเดินไปเลยค่ะ|28|cheeks|shake
+I climbed to {r}, and the view was different. Now I want to see the next floor.|ขึ้นมาถึงอันดับ {r} แล้ววิวเปลี่ยนไปเลยค่ะ คราวนี้อยากเห็นชั้นถัดไป|13|up1|nod
+Being ranked {r} was not luck. I say that because I know how hard you worked.|อันดับ {r} ไม่ใช่โชคค่ะ กล้าพูดเพราะรู้ว่าพวกคุณพยายามแค่ไหน|16|chest|`,
+top:`I have stood in the Senbatsu through this election before. I know how heavy that place is.|เราเคยยืนในเซ็มบัตสึจากการเลือกตั้งมาแล้ว รู้ดีว่าที่ตรงนั้นหนักแค่ไหนค่ะ|21|clasp|
+People say it is natural for me to rank high. Nothing about it is natural.|มีคนบอกว่าเราได้อันดับสูงเป็นเรื่องปกติ ไม่มีอะไรปกติเลยสักนิดค่ะ|16|cross|shake
+My best rank is {b}. I don’t want it to be the best thing in my story.|อันดับดีที่สุดคือ {b} ค่ะ แต่ไม่อยากให้มันเป็นเรื่องดีที่สุดในชีวิตเรา|22|fist|
+Every year somebody says my time is over. Every year I come back to this chair.|ทุกปีมีคนบอกว่าหมดเวลาของเราแล้ว ทุกปีเราก็กลับมานั่งเก้าอี้ตัวนี้ค่ะ|45|hip|`,
+one:`I know the sound the hall makes when number one is called. I want to hear it again.|เรารู้ว่าฮอลล์เสียงเป็นยังไงตอนประกาศที่หนึ่ง อยากได้ยินอีกครั้งค่ะ|21|chest|
+Defending is scarier than chasing. But I chose to sit here.|การป้องกันแชมป์น่ากลัวกว่าการไล่ตามค่ะ แต่เราเลือกมานั่งตรงนี้เอง|22|fists|nod`,
+hi1:`I will take first place.|เราจะเอาที่หนึ่งค่ะ|22|up1|lean
+I’m aiming at the Center of the {s}. I’m not going to say “if possible”.|เป้าหมายคือเซ็นเตอร์ของ{s} ค่ะ จะไม่พูดคำว่า “ถ้าเป็นไปได้”|16|fist|nod
+Number one. I wrote it on my ceiling, so I see it every morning.|ที่หนึ่งค่ะ เขียนแปะเพดานไว้เลย ลืมตามาก็เห็นทุกเช้า|45|high|
+I don’t need to beat anyone. I just need to stand at the front.|ไม่ได้อยากเอาชนะใครค่ะ แค่ต้องไปยืนข้างหน้าสุดให้ได้|21|hip|
+If you think it’s impossible, please watch very carefully.|ถ้าคิดว่าเป็นไปไม่ได้ ช่วยดูให้ดี ๆ นะคะ|45|lip|lean`,
+mid:`I want to be in the Senbatsu of the {s}. I want to sing it from the first day.|อยากอยู่ในเซ็มบัตสึของ{s} ค่ะ อยากร้องเพลงนั้นตั้งแต่วันแรก|14|chest|
+I want to go higher than last time. Even one step is fine, as long as it is up.|อยากได้สูงกว่าครั้งก่อนค่ะ ขั้นเดียวก็ได้ ขอให้เป็นขาขึ้น|13|up1|nod
+My target is a number I told only {f}. Ask later.|เป้าหมายเป็นตัวเลขที่บอก {f} ไว้คนเดียวค่ะ ไว้ค่อยไปถามนะ|17|lip|lean
+I want a rank that makes you proud when you say my name to friends.|อยากได้อันดับที่ทำให้คุณภูมิใจเวลาพูดชื่อเราให้เพื่อนฟังค่ะ|44|chest2|`,
+low:`I just want my name to be called.|แค่อยากให้มีคนเรียกชื่อเราค่ะ|18|fists|
+I don’t have a big target. I want to be a little better than the me of last year.|ไม่ได้ตั้งเป้าใหญ่โตค่ะ แค่อยากดีกว่าตัวเองเมื่อปีก่อนสักหน่อย|14|collar|
+If one new person learns my name from this video, today is a success.|ถ้าคลิปนี้ทำให้มีคนใหม่จำชื่อเราได้สักคน วันนี้ก็สำเร็จแล้วค่ะ|13|mini|
+Any rank. Really. I would frame it.|อันดับไหนก็ได้ค่ะ จริง ๆ จะใส่กรอบเลย|28|open|`,
+lowpop:`I know I’m not a popular member. The line in front of me is short, so I remember every face.|รู้ตัวค่ะว่าไม่ใช่เมมเบอร์ยอดนิยม แถวของเราสั้น ก็เลยจำหน้าได้ทุกคน|18|chest|
+Sometimes my fans apologise to me for being few. Please stop. You are plenty.|บางทีแฟน ๆ ก็ขอโทษที่มีกันน้อย อย่าขอโทษเลยนะคะ มีแค่นี้ก็เต็มหัวใจแล้ว|44|chest2|shake
+I counted the penlights in my colour. I found them all. Thank you for holding them up.|เรานับแท่งไฟสีของเราค่ะ หาเจอครบทุกแท่งเลย ขอบคุณที่ชูไว้นะคะ|14|high|`,
+bigpop:`So many of you support me that I can’t thank everyone by name. I did try.|มีคนสนับสนุนเยอะจนขอบคุณทีละชื่อไม่ไหวแล้วค่ะ ลองพยายามแล้วด้วย|28|open|
+When people call me popular, I think of the days nobody stopped at my lane.|เวลามีคนบอกว่าเราดัง เราจะนึกถึงวันที่ไม่มีใครแวะมาที่เลนเราเลยค่ะ|21|arm|`,
+anx:`To be honest, I haven’t slept very well lately. Numbers are scary.|พูดตรง ๆ ช่วงนี้นอนไม่ค่อยหลับค่ะ ตัวเลขมันน่ากลัว|25|arm|
+There were days I wanted to run away. I came back because the stage was still warm.|มีวันที่อยากหนีไปเหมือนกันค่ะ ที่กลับมาเพราะเวทียังอุ่นอยู่|33|hair|
+My hands are shaking a little. I’ll show you. See?|มือสั่นนิดหน่อยค่ะ ให้ดูนะ เห็นไหม|20|open|shake`,
+forced:`I didn’t put my own name on this list. But since I’m here, I won’t do it halfway.|เราไม่ได้เป็นคนใส่ชื่อตัวเองลงไปค่ะ แต่ในเมื่อมาแล้วก็จะไม่ทำครึ่ง ๆ กลาง ๆ|16|cross|
+My feelings about this election are complicated. I’d rather tell you that than pretend.|ความรู้สึกที่มีกับการเลือกตั้งครั้งนี้มันซับซ้อนค่ะ ขอพูดตรง ๆ ดีกว่าแกล้งทำ|25|clasp|
+I asked myself “why me?” for a week. Then I read your letters, and the question got smaller.|ถามตัวเองว่า “ทำไมต้องเป็นเรา” อยู่ทั้งอาทิตย์ พออ่านจดหมายของพวกคุณ คำถามก็เล็กลงค่ะ|44|chest|`,
+loyal:`I love {g}. I know everyone says that, so I’ll say it louder. I love {g}!|เรารัก {g} ค่ะ ใคร ๆ ก็พูดแบบนี้ งั้นขอพูดดังกว่า รัก {g} ค่ะ!|12|open|jump
+I want to show {g} to people who have never heard our songs. That’s why I run.|อยากพา {g} ไปให้คนที่ไม่เคยฟังเพลงของเราได้รู้จัก เลยลงเลือกตั้งค่ะ|14|offer|`,
+vet:`{y} in this group. Somehow I became the one who knows where the good lunch boxes are.|อยู่วงนี้มา {y} รู้ตัวอีกทีก็กลายเป็นคนที่รู้ว่าข้าวกล่องอร่อยอยู่ตรงไหนแล้วค่ะ|28|up1|
+I have seen many friends leave. I am still here, and I think that means something.|ส่งเพื่อนออกจากวงไปหลายคนแล้วค่ะ เรายังอยู่ตรงนี้ คิดว่ามันต้องมีความหมายอะไรสักอย่าง|21|clasp|`,
+newb:`I only joined {y} ago. Some of you still check the profile page when I walk in. It’s okay!|เพิ่งเข้าวงมา {y} เองค่ะ บางคนยังต้องเปิดโปรไฟล์ดูตอนเราเดินเข้ามา ไม่เป็นไรเลย!|13|wave|
+Everything is still new to me. Even this table. Nice table.|ทุกอย่างยังใหม่สำหรับเราหมดเลยค่ะ โต๊ะตัวนี้ก็ด้วย โต๊ะสวยดีนะคะ|28|desk|lean`,
+center:`I know what it is like to stand in the centre of a song. I want to earn it with your votes this time.|เรารู้ว่าการยืนตรงกลางเพลงเป็นยังไงค่ะ ครั้งนี้อยากได้มันมาด้วยคะแนนของพวกคุณ|22|chest|
+Center is not a place where you stand alone. I learned that in front of everybody.|เซ็นเตอร์ไม่ใช่ที่ที่ยืนคนเดียวค่ะ เรียนรู้เรื่องนี้ต่อหน้าทุกคนเลย|21|open|`,
+nosen:`I have never been chosen for a Title Track. I still know all the choreography, just in case.|ยังไม่เคยได้เป็นเซ็มบัตสึเพลงหลักเลยค่ะ แต่ท่าเต้นจำได้ทุกเพลงนะ เผื่อไว้|14|fist|sway
+When the Senbatsu is announced I always smile. My cheeks are very strong now.|ทุกครั้งที่ประกาศเซ็ม เรายิ้มตลอดค่ะ ตอนนี้กล้ามแก้มแข็งแรงมาก|45|cheeks|`,
+sen:`I have been in the Senbatsu before, but this one is different. You decide it.|เคยติดเซ็มมาแล้วค่ะ แต่ครั้งนี้ต่างออกไป เพราะคุณเป็นคนเลือก|16|up1|
+The staff chose me before. This time I want to be chosen by you.|ก่อนหน้านี้ทีมงานเป็นคนเลือกเรา ครั้งนี้อยากถูกเลือกโดยคุณค่ะ|44|chest|`,
+friend:`{f} told me to drink water and breathe. So, one moment.|{f} บอกให้ดื่มน้ำแล้วหายใจลึก ๆ ขอเวลาแป๊บนึงค่ะ|36|chest|breath
+{f} and I promised to stand next to each other on that stage.|เรากับ {f} สัญญากันไว้ว่าจะยืนข้างกันบนเวทีนั้นค่ะ|14|mini|
+I share a dressing room mirror with {f}. This spring we both stopped joking in front of it.|เราใช้กระจกแต่งตัวบานเดียวกับ {f} ค่ะ ช่วงนี้ไม่มีใครเล่นมุกหน้ากระจกกันเลย|21|hair|
+{f} is probably watching this and laughing. Hey, stop laughing.|{f} น่าจะกำลังดูคลิปนี้แล้วขำอยู่ นี่ หยุดขำเลยนะคะ|28|up1|lean`,
+dance:`My strong point is dancing. If you look at my fingertips, you’ll understand.|จุดแข็งของเราคือการเต้นค่ะ ลองมองที่ปลายนิ้วแล้วจะเข้าใจ|22|high|sway
+My shoes wore out three times this year. I am a little proud of that.|ปีนี้รองเท้าซ้อมพังไปสามคู่ค่ะ แอบภูมิใจนิดนึง|14|hip|`,
+sing:`I want people to hear my voice, not just my name.|อยากให้คนได้ยินเสียงร้องของเรา ไม่ใช่แค่ชื่อค่ะ|21|chest|
+When I sing, I stop being shy. It is a strange switch.|พอได้ร้องเพลงแล้วจะเลิกเขินค่ะ เป็นสวิตช์ที่แปลกดี|18|collar|`,
+talk:`They say I’m the noisy one. I prefer “the one who keeps the room warm”.|มีคนบอกว่าเราเป็นคนเสียงดัง ขอเรียกว่า “คนที่ทำให้ห้องอบอุ่น” ดีกว่าค่ะ|28|open|
+On variety shows I fall over a lot. I’m proud to say half of it is skill.|เวลาออกรายการเราล้มบ่อยมากค่ะ ภูมิใจจะบอกว่าครึ่งนึงเป็นฝีมือ|45|hip|`,
+fans:`You lined up in the rain that day. I saw the wet sleeves. I won’t forget them.|วันนั้นพวกคุณต่อแถวกลางฝน เราเห็นแขนเสื้อที่เปียกค่ะ ไม่มีวันลืมเลย|44|chest2|
+I read the letters on the train home. Once I missed my stop because of you.|เราอ่านจดหมายบนรถไฟตอนกลับบ้านค่ะ เคยนั่งเลยสถานีเพราะพวกคุณด้วย|13|cheek|
+Somebody told me my smile helped them go to work on Monday. I think about that every Monday.|เคยมีคนบอกว่ารอยยิ้มของเราทำให้เขาไปทำงานวันจันทร์ไหว ทุกวันจันทร์เราจะนึกถึงเรื่องนี้ค่ะ|14|chest|
+If I can return even one tenth of what I received, I need about forty more years.|ถ้าจะคืนสิ่งที่ได้รับมาสักหนึ่งในสิบ คงต้องใช้เวลาอีกสี่สิบปีค่ะ|28|open|
+I want to see you cry from happiness. Sorry, that sounds mean.|อยากเห็นพวกคุณร้องไห้ด้วยความดีใจค่ะ ขอโทษนะ ฟังดูใจร้ายไปหน่อย|17|lip|`,
+team:`{t} is loud, messy and the best. I carry them on my back today.|{t} ทั้งเสียงดัง ทั้งวุ่นวาย และดีที่สุดเลยค่ะ วันนี้แบกทุกคนมาด้วย|12|fist|
+When I rank, I want to scream “{t}!” first.|ถ้าติดอันดับ คำแรกที่จะตะโกนคือ “{t}!” ค่ะ|13|high|jump
+Half of {t} is hiding behind the camera right now. I can see your feet.|ตอนนี้ {t} ครึ่งทีมซ่อนอยู่หลังกล้องค่ะ เห็นเท้ากันหมดแล้วนะ|28|up1|lean`,
+single:`The {s} will be somebody’s first song of ours. I want to be inside it.|{s} ต้องเป็นเพลงแรกของเราสำหรับใครบางคนแน่ ๆ อยากอยู่ในเพลงนั้นค่ะ|14|chest|
+I already imagine the costume of the {s}. It has pockets.|นึกภาพชุดของ{s}ไว้แล้วค่ะ มีกระเป๋าด้วย|17|hip|`,
+dream:`One day I want to sing in a hall so big that I can’t see the last row.|สักวันอยากร้องเพลงในฮอลล์ที่ใหญ่จนมองไม่เห็นแถวสุดท้ายค่ะ|18|high|
+My grandmother watches every stream. She types with one finger. I want to give her good news.|คุณยายดูไลฟ์ทุกครั้งเลยค่ะ พิมพ์ด้วยนิ้วเดียวด้วย อยากมีข่าวดีไปบอกคุณยาย|44|collar|
+I want little kids to copy my dance in front of the TV.|อยากให้เด็ก ๆ เต้นตามเราหน้าทีวีค่ะ|13|cheeks|sway
+I don’t want to be somebody’s copy. I want to be the first of me.|ไม่อยากเป็นก๊อบปี้ของใครค่ะ อยากเป็นคนแรกที่เป็นเรา|22|hip|`,
+// ---- what she does in front of the camera: three steps each ---------------------------------------------------------------------------------------
+show1:`I brought something from home today.|วันนี้เอาของจากบ้านมาด้วยค่ะ|13|desk|prop
+Look at this. No, closer.|ดูนี่สิคะ ไม่ ๆ ใกล้กว่านี้|17|hold|prop
+The staff said “bring one thing that is you”. It took me two days to decide.|ทีมงานบอกให้เอาของที่เป็นตัวเรามาหนึ่งอย่าง คิดอยู่สองวันค่ะ|14|hold|prop`,
+show2:`I’ve had it since before I joined {g}. It knows all my secrets.|มีมาตั้งแต่ก่อนเข้า {g} แล้วค่ะ รู้ความลับเราหมดทุกเรื่อง|44|hold|prop
+I hold it before every show. It is a bit worn out because of that.|เรากำไว้ก่อนขึ้นโชว์ทุกครั้งค่ะ เลยเก่าไปหน่อย|18|hold|prop
+I bought it with my very first salary. I was so happy I forgot the change.|ซื้อด้วยเงินเดือนก้อนแรกเลยค่ะ ดีใจจนลืมเอาเงินทอน|28|hold|prop`,
+show3:`If I rank, I’ll bring it onto the stage. Look for it.|ถ้าติดอันดับจะพามันขึ้นเวทีด้วยค่ะ ลองมองหานะ|13|hold|prop
+That’s all. I just wanted you to meet.|แค่นี้แหละค่ะ แค่อยากให้รู้จักกันไว้|14|hold|prop`,
+hob1:`You know I like {h}, right? Today I’ll talk about it seriously.|รู้ใช่ไหมคะว่าเราชอบ{h} วันนี้จะพูดเรื่องนี้แบบจริงจังค่ะ|13|up1|nod
+Let me do a little {h} while I talk. It calms me down.|ขอทำเรื่อง{h}ไปด้วยพูดไปด้วยนะคะ มันทำให้ใจเย็น|14|hold|prop`,
+hob2:`{h} and idol work are the same. Nobody sees the boring part.|{h}กับงานไอดอลเหมือนกันค่ะ ไม่มีใครเห็นช่วงที่น่าเบื่อ|21|hold|prop
+I’m still bad at it, but I don’t quit. That’s my whole campaign.|ยังไม่เก่งหรอกค่ะ แต่ไม่เลิก นี่แหละแคมเปญของเราทั้งหมด|28|hold|prop
+I once talked about {h} for two hours on stream. Forty people stayed. Heroes.|เคยไลฟ์เล่าเรื่อง{h}สองชั่วโมงค่ะ มีคนอยู่จนจบสี่สิบคน ฮีโร่ชัด ๆ|12|open|`,
+draw1:`I’ll draw my campaign poster now. Time limit: ten seconds.|จะวาดโปสเตอร์หาเสียงตรงนี้เลยค่ะ จับเวลาสิบวิ|13|write|draw
+Instead of a long speech, I’ll draw it.|แทนที่จะพูดยาว ๆ ขอวาดให้ดูดีกว่าค่ะ|14|write|draw`,
+draw2:`Done! It’s me. And you. Okay, mostly circles.|เสร็จแล้ว! นี่เราค่ะ ส่วนนี่คุณ โอเค ส่วนใหญ่เป็นวงกลม|28|hold|board
+Ta-da. Art is about feeling, please don’t ask questions.|ตะด้า ศิลปะอยู่ที่ความรู้สึกค่ะ ห้ามถามนะคะ|17|hold|board`,
+song1:`Can I sing one line? Just one.|ขอร้องสักท่อนได้ไหมคะ ท่อนเดียว|19|chest|breath
+I’d like to answer with my voice.|อยากตอบด้วยเสียงร้องค่ะ|21|collar|breath`,
+song2:`La la la… bloom in the morning light… ♪|ลา ลา ลา… ผลิบานในแสงยามเช้า… ♪|49|chest|sing
+♪ Even if the petals fall, I will find you… la la…|♪ ต่อให้กลีบดอกไม้ร่วง ก็จะตามหาเธอ… ลา ลา…|36|offer|sing
+♪ One more step, one more light… reach for me…|♪ อีกก้าวเดียว อีกแสงเดียว… เอื้อมมาหากัน…|49|high|sing`,
+song3:`…I went a little sharp. My heart was fast.|…เสียงเพี้ยนขึ้นนิดนึงค่ะ หัวใจเต้นเร็วไปหน่อย|20|cheeks|
+That is all I have. My voice, and you who listen.|เรามีแค่นี้ค่ะ เสียงของเรา กับคุณที่คอยฟัง|44|chest|`,
+move1:`Watch my upper body only. The table is in the way.|ดูแค่ช่วงบนนะคะ โต๊ะมันบัง|22|fists|
+Eight counts. Don’t blink.|แปดจังหวะค่ะ ห้ามกะพริบตา|21|up1|`,
+move2:`Five, six, seven, eight!|ห้า หก เจ็ด แปด!|12|high|dance
+And one, two, three… here!|แล้วก็ หนึ่ง สอง สาม… ตรงนี้!|15|rock|dance`,
+move3:`Phew. I’ll do the full version on the election stage.|เฮ้อ เวอร์ชันเต็มไว้เจอกันบนเวทีเลือกตั้งนะคะ|28|hip|breath
+I’m out of breath, but this is when I like myself the most.|หอบเลยค่ะ แต่เวลาแบบนี้แหละที่ชอบตัวเองที่สุด|13|chest|breath`,
+stare1:`Let’s have a staring contest. If I win, remember my name.|มาเล่นจ้องตากันค่ะ ถ้าเราชนะต้องจำชื่อเรานะ|45|chins|lean
+Look into my eyes for five seconds. Ready?|มองตาเราห้าวินาทีนะคะ พร้อมไหม|21|chins|lean`,
+stare2:`…………|…………|21|chins|hold
+One… two… three… four…|หนึ่ง… สอง… สาม… สี่…|41|chins|hold`,
+stare3:`You blinked! I saw it through the lens.|กะพริบตาแล้ว! เห็นผ่านเลนส์นะ|12|up1|jump
+…I lost. Cameras don’t blink.|…แพ้ค่ะ กล้องมันไม่กะพริบตา|28|cheeks|shake`,
+let1:`I wrote a letter. To myself on the night of the result.|เราเขียนจดหมายมาค่ะ ถึงตัวเองในคืนประกาศผล|14|hold|prop
+I’m bad at speaking, so I wrote it down.|พูดไม่เก่งค่ะ เลยเขียนมา|19|hold|prop`,
+let2:`“Whatever number you hear, go and hug the people who waited for you.”|“ไม่ว่าจะได้ยินเลขอะไร ไปกอดคนที่รอเธออยู่นะ”|44|hold|prop
+“Dear me. You didn’t run away. That alone deserves cake.”|“ถึงตัวเรา เธอไม่ได้หนีไปไหน แค่นี้ก็สมควรได้กินเค้กแล้ว”|18|hold|prop
+“To everyone. I become brave when you are in the same room.”|“ถึงทุกคน เราจะกล้าขึ้นเสมอ เวลาที่พวกคุณอยู่ในห้องเดียวกัน”|14|hold|prop`,
+let3:`I can’t read the last line. I’ll read it on the stage.|บรรทัดสุดท้ายอ่านไม่ไหวค่ะ ไว้ไปอ่านบนเวทีนะ|25|chest|
+The rest is a secret. It has a spelling mistake too.|ที่เหลือเป็นความลับค่ะ แถมสะกดผิดด้วย|17|lip|`,
+duck1:`Wait, I dropped something.|เดี๋ยวนะคะ ทำของตก|30|desk|duck
+Hm? Where did {n} go?|หืม {n} หายไปไหนแล้ว|40|desk|duck`,
+duck2:`Boo! Were you surprised? Please vote with that heartbeat.|แฮ่! ตกใจไหมคะ ใช้จังหวะหัวใจตอนนี้โหวตเลยค่ะ|12|open|jump
+I’m back! It is surprisingly comfortable under there.|กลับมาแล้ว! ใต้โต๊ะสบายกว่าที่คิดค่ะ|28|peace|jump`,
+duck3:`The manager is shaking their head. Let’s be serious now.|ผู้จัดการส่ายหน้าแล้วค่ะ มาจริงจังกันดีกว่า|45|clasp|
+Jokes aside, I did mean to make you smile. That is the job I’m proud of.|ล้อเล่นค่ะ แต่ที่อยากให้ยิ้มน่ะเรื่องจริง เป็นงานที่เราภูมิใจ|14|chest|`,
+news1:`Breaking news. A member of {t} is reported to be extremely motivated.|ข่าวด่วนค่ะ มีรายงานว่าเมมเบอร์ {t} คนหนึ่งกำลังไฟแรงมาก|16|desk|
+Good evening, this is the {n} evening news.|สวัสดีค่ะ รายการข่าวค่ำของ {n}|21|clasp|nod`,
+news2:`Experts say one vote makes her jump twenty centimetres.|ผู้เชี่ยวชาญระบุว่า หนึ่งคะแนนทำให้กระโดดได้สูงยี่สิบเซนติเมตรค่ะ|16|up1|jump
+Tomorrow’s weather: clear, with a strong chance of {n}.|พยากรณ์อากาศพรุ่งนี้ ฟ้าใส มีโอกาสเจอ {n} สูงมากค่ะ|22|offer|`,
+news3:`That was the news. I have always wanted to say that.|จบข่าวค่ะ อยากพูดคำนี้มานานแล้ว|28|cheeks|
+Back to the studio. …This is the studio.|กลับไปที่ห้องส่งค่ะ …ที่นี่แหละห้องส่ง|17|salute|`,
+plu1:`Today I have a guest. Say hello.|วันนี้มีแขกรับเชิญค่ะ ทักทายหน่อยสิ|13|hold|plush
+My campaign manager will speak for me.|ผู้จัดการแคมเปญจะพูดแทนเราค่ะ|45|hold|plush`,
+plu2:`“She cried over a cooking show yesterday.” Hey! That’s private!|“เมื่อวานเธอร้องไห้เพราะรายการทำอาหาร” เฮ้! เรื่องส่วนตัวนะ!|30|hold|plush
+“She practises until the guard turns off the lights.” …You didn’t have to say that.|“เธอซ้อมจนลุงยามมาปิดไฟ” …ไม่ต้องพูดก็ได้นี่นา|19|hold|plush`,
+plu3:`My manager is too honest. I’ll take over from here.|ผู้จัดการพูดตรงเกินไปค่ะ ต่อจากนี้เราพูดเองดีกว่า|28|hold|plush
+See? Even the quiet ones are cheering for me.|เห็นไหมคะ แม้แต่คนเงียบ ๆ ก็ยังเชียร์เราเลย|14|hold|plush`,
+drk1:`My throat is dry. Excuse me.|คอแห้งค่ะ ขออนุญาตนะคะ|19|hold|drink
+This cup has been looking at me since the beginning.|แก้วใบนี้มองเราตั้งแต่เริ่มแล้วค่ะ|45|hold|drink`,
+drk2:`…It’s just water. I don’t know why I expected juice.|…น้ำเปล่านี่นา ไม่รู้ทำไมคิดว่าเป็นน้ำผลไม้|40|hold|prop
+Okay. Now I can say the important part.|โอเคค่ะ ทีนี้พูดเรื่องสำคัญได้แล้ว|16|desk|breath`,
+quiet1:`I’ll speak quietly. It’s only for you.|ขอพูดเบา ๆ นะคะ บอกคุณคนเดียว|19|lip|lean
+Come closer. Closer. Good.|เข้ามาใกล้ ๆ ค่ะ อีกนิด ดีค่ะ|17|lip|lean`,
+quiet2:`I practise the winner’s speech in the bath.|เราซ้อมพูดสุนทรพจน์ตอนได้ที่หนึ่งในอ่างอาบน้ำค่ะ|18|lip|lean
+I still get nervous before every handshake event. Every single one.|ทุกวันนี้ก่อนงานจับมือยังตื่นเต้นอยู่เลยค่ะ ทุกครั้งเลย|20|lip|lean
+I want this much, much more than I show.|เราอยากได้มันมากกว่าที่แสดงออกมาเยอะเลยค่ะ|21|chest|lean`,
+quiz1:`Quiz! What do I do right before I go on stage?|ทายหน่อยค่ะ! ก่อนขึ้นเวทีเราทำอะไรเป็นอย่างสุดท้าย|13|up1|
+Question one. What is my favourite sound?|คำถามข้อแรก เสียงที่เราชอบที่สุดคือเสียงอะไรคะ|45|up1|lean`,
+quiz2:`Tick, tock, tick, tock…|ติ๊ก ต่อก ติ๊ก ต่อก…|17|up1|sway
+Here’s a hint: you are part of it.|คำใบ้ค่ะ คุณเป็นส่วนหนึ่งของมัน|14|lip|`,
+quiz3:`The answer: I listen to you calling my name. Full marks for everyone.|เฉลยค่ะ เราฟังเสียงพวกคุณเรียกชื่อ ให้คะแนนเต็มทุกคนเลย|12|high|jump
+Correct answer: your voices. Was it too easy?|คำตอบคือเสียงของพวกคุณค่ะ ง่ายไปไหมนะ|13|chest2|`,
+tong1:`I’ll say something difficult three times. If I succeed, I rank. That’s the rule.|จะพูดประโยคยาก ๆ สามรอบค่ะ ถ้าผ่านแปลว่าติดอันดับ นี่คือกติกา|22|fist|
+Tongue twister time. Nobody asked for it.|ได้เวลาพูดลิ้นพันกันค่ะ ไม่มีใครขอหรอก|28|hip|`,
+tong2:`Senbatsu sousenkyo, senbatsu sousenkyo, senbatsu sou— sen…|เซ็มบัตสึโซเซ็งเคียว เซ็มบัตสึโซเซ็งเคียว เซ็มบัตสึโซ… เซ็ง…|30|fists|shake
+Bloom blossoms, blue blossoms, bloom bloss— ugh.|ดอกบลูมบาน ดอกบลูบาน ดอกบลูม… โอ๊ย|48|fists|shake`,
+tong3:`One more! No? They say no.|ขออีกรอบ! ไม่ได้เหรอ เขาบอกว่าไม่ได้ค่ะ|20|pray|
+I failed, but I ran straight at it. Please judge that part.|พลาดค่ะ แต่พุ่งเข้าใส่เต็มที่นะ ให้คะแนนตรงนั้นด้วย|28|salute|`,
+sile1:`I prepared a speech. I’m not going to use it.|เตรียมบทพูดมาแล้วค่ะ แต่จะไม่ใช้|16|desk|
+Let me take a breath first.|ขอหายใจก่อนนะคะ|36|chest|breath`,
+sile2:`…Sorry. I thought I could say this without my voice shaking.|…ขอโทษค่ะ นึกว่าจะพูดได้โดยที่เสียงไม่สั่น|25|lip|hold
+I always say I’m okay. Today I will say I want it.|เราพูดว่าไม่เป็นไรมาตลอด วันนี้ขอพูดว่าอยากได้ค่ะ|21|chest|hold`,
+luck1:`I drew a fortune slip this morning. Want to see?|เมื่อเช้าเสี่ยงเซียมซีมาค่ะ อยากดูไหม|13|hold|prop
+I don’t believe in luck, but I went to three shrines.|ไม่เชื่อเรื่องดวงหรอกค่ะ แต่ไปมาสามศาลเจ้า|45|pray|`,
+luck2:`“Small luck. Effort will be noticed.” That’s you, isn’t it?|“โชคเล็กน้อย จะมีคนเห็นความพยายาม” หมายถึงพวกคุณใช่ไหมคะ|14|hold|prop
+It said “wait”. I don’t like waiting, so I’ll run.|มันบอกว่า “จงรอ” เราไม่ชอบรอค่ะ เลยจะวิ่งเอง|22|fist|`,
+train1:`Before the speech, ten squats. You can’t see them, but they’re happening.|ก่อนพูด ขอสควอตสิบครั้งค่ะ มองไม่เห็นหรอก แต่ทำอยู่จริง ๆ|16|fists|squat
+Warm-up is important for elections too.|การเลือกตั้งก็ต้องวอร์มอัปค่ะ|12|high|sway`,
+train2:`Nine… ten! See? This is what I call spirit.|เก้า… สิบ! เห็นไหมคะ นี่แหละใจสู้|28|hip|breath
+I’m not strong. I just don’t stop. Those are different things.|เราไม่ได้แข็งแรงค่ะ แค่ไม่หยุด สองอย่างนี้ไม่เหมือนกัน|22|fist|nod`,
+// ---- closing: a request, then the goodbye -----------------------------------------------------------------------------------------------------------
+ask:`Please lend me your strength this year.|ปีนี้ขอยืมแรงของทุกคนหน่อยนะคะ|14|clasp|bow
+Please vote for me. I won’t waste a single one.|ฝากโหวตให้ด้วยนะคะ จะไม่ให้เสียเปล่าแม้แต่คะแนนเดียว|16|chest|
+If you’re hesitating between two people, please hesitate toward me.|ถ้ากำลังลังเลระหว่างสองคน ช่วยลังเลมาทางนี้นะคะ|17|up1|lean
+One vote is enough. Your one is heavy.|คะแนนเดียวก็พอค่ะ หนึ่งคะแนนของคุณมีน้ำหนักมาก|44|up1|
+Let’s go and see that view together.|ไปดูวิวตรงนั้นด้วยกันนะคะ|14|offer|
+I will run as fast as I can, so please run beside me.|เราจะวิ่งให้เต็มที่ ช่วยวิ่งไปข้าง ๆ กันนะคะ|13|fist|nod
+Please write my name slowly and carefully.|ตอนเขียนชื่อเรา เขียนช้า ๆ สวย ๆ นะคะ|18|write|
+Make me number… no, just make me happy. And I’ll do the same for you.|ช่วยทำให้เราเป็นที่… ไม่สิ ทำให้เรามีความสุขก็พอ แล้วเราจะทำให้คุณเหมือนกัน|13|heart2|
+I leave the rest to you. I trust you.|ที่เหลือฝากด้วยนะคะ เราเชื่อใจคุณ|21|clasp|bow
+Whatever happens, please be there that night.|ไม่ว่าผลจะเป็นยังไง คืนนั้นขอให้อยู่ด้วยกันนะคะ|44|pray|
+I’m asking properly. Please.|ขอร้องจริง ๆ ค่ะ ได้โปรดนะคะ|36|pray|bow
+Your voice decides my place. Make it loud.|เสียงของคุณจะกำหนดที่ยืนของเรา ขอดัง ๆ นะคะ|22|high|
+I’d like to borrow one minute of your day and one vote of your heart.|ขอเวลาหนึ่งนาที กับหนึ่งคะแนนจากใจคุณค่ะ|17|mini|`,
+bye:`This was {n}!|{n} ค่ะ!|12|peace|
+See you at the theater.|แล้วเจอกันที่เธียเตอร์นะคะ|14|wave|
+That’s all from {n}. Was I okay?|จบแล้วค่ะ {n} ทำได้ดีไหมคะ|20|cheek|
+Thank you for listening to the end.|ขอบคุณที่ฟังจนจบนะคะ|36|clasp|bow
+Bye-bye! …Is it still recording?|บ๊ายบายค่ะ! …ยังอัดอยู่ไหมคะ|30|wave|lean
+I’ll be waiting on that stage.|จะรออยู่บนเวทีนั้นนะคะ|21|chest|
+Watch me.|คอยดูนะคะ|45|hip|
+Good night. Sleep well, then vote.|ฝันดีค่ะ นอนให้อิ่ม แล้วค่อยโหวตนะ|17|lip|
+{n}, going my own way!|{n} จะไปในแบบของตัวเองค่ะ!|12|fist|jump
+Okay, cut! I always wanted to say that.|โอเค คัต! อยากพูดคำนี้มานานแล้วค่ะ|28|salute|
+I love you all. There, I said it.|รักทุกคนนะคะ เอาล่ะ พูดออกไปแล้ว|19|heart2|
+Until the day of the results, please stay healthy.|จนกว่าจะถึงวันประกาศผล รักษาสุขภาพด้วยนะคะ|14|wave|bow
+Thank you very much.|ขอบคุณมากค่ะ|36|clasp|bow`
+};
+for(const k in GKCL_SRC)GKCL[k]=GKCL_SRC[k].split('\n').map(l=>{const a=l.split('|');return[a[0],a[1],+a[2],a[3],a[4]||'']});
+// approaches: the beats of a video. '*' = something about her own situation, '#' = her aim, the rest are pools.
+// w: weight by personality (Genki, Cool, Shy, Elegant, Airhead, Serious); sh: camera rhythm
+const GKCA={
+ plain:{th:'สัมภาษณ์ตรง ๆ',en:'Straight interview',b:[['hi','me','*','*','#','ask','bye'],['hi','me','*','#','*','ask','bye'],['me','*','*','fans','#','ask','bye']],w:[1,2,2,3,1,3]},
+ vow:{th:'ประกาศเจตนา',en:'Declaration',b:[['#','hi','me','*','*','ask','bye'],['me','#','*','fans','ask','bye'],['*','me','*','#','ask']],w:[2,4,0,2,1,4]},
+ honest:{th:'เปิดใจ',en:'From the heart',b:[['sile1','me','*','sile2','*','#','ask','bye'],['hi','me','*','sile2','fans','ask','bye'],['sile1','*','sile2','me','#','ask']],w:[1,2,4,3,1,3]},
+ show:{th:'ของชิ้นสำคัญ',en:'A treasured object',b:[['hi','me','show1','show2','*','show3','#','bye'],['show1','hi','me','show2','#','show3','ask','bye'],['me','*','show1','show2','show3','ask','bye']],w:[2,1,3,3,2,2],pr:1},
+ hobby:{th:'คุยไปทำงานอดิเรกไป',en:'Talking over a hobby',b:[['hi','me','hob1','hob2','*','#','bye'],['hob1','me','hob2','hob2','*','ask','bye'],['hi','hob1','hob2','me','#','ask']],w:[2,2,3,2,3,2],pr:2},
+ draw:{th:'วาดรูปหาเสียง',en:'Drawing a poster',b:[['hi','me','draw1','*','draw2','ask','bye'],['draw1','hi','me','#','draw2','bye']],w:[3,1,3,1,3,1]},
+ song:{th:'ร้องสด',en:'A line of song',b:[['hi','me','song1','song2','song3','*','ask','bye'],['song2','hi','me','song3','#','ask'],['me','sing','song1','song2','song3','#','bye']],w:[2,2,2,3,1,2],sk:'vo'},
+ move:{th:'โชว์เต้นหลังโต๊ะ',en:'Dancing behind the table',b:[['hi','me','move1','move2','move3','*','ask','bye'],['move1','move2','hi','me','dance','#','bye']],w:[4,3,1,1,2,2],sk:'da'},
+ stare:{th:'แข่งจ้องตา',en:'Staring contest',b:[['hi','me','stare1','stare2','stare3','#','bye'],['stare1','stare2','stare3','me','*','ask','bye']],w:[2,3,1,1,3,2]},
+ letter:{th:'อ่านจดหมาย',en:'Reading a letter',b:[['hi','me','let1','let2','let3','ask','bye'],['let1','me','let2','*','let3','bye'],['me','*','let1','let2','#','ask']],w:[1,1,4,4,1,3],pr:3},
+ hide:{th:'มุกใต้โต๊ะ',en:'Under the table',b:[['duck1','duck2','me','duck3','*','ask','bye'],['hi','duck1','duck2','me','#','bye']],w:[4,1,0,0,4,0]},
+ news:{th:'ผู้ประกาศข่าว',en:'News anchor',b:[['news1','me','news2','news3','*','#','bye'],['news1','news2','*','news3','me','ask']],w:[3,1,0,2,2,3],sk:'va'},
+ plush:{th:'แขกรับเชิญ',en:'A plush guest',b:[['hi','me','plu1','plu2','plu3','#','bye'],['plu1','me','plu2','plu3','*','ask','bye']],w:[3,0,3,1,4,0],pr:4},
+ drink:{th:'พักดื่มน้ำ',en:'A cup of water',b:[['hi','me','drk1','drk2','*','#','ask','bye'],['drk1','hi','me','*','drk2','#','bye']],w:[1,2,2,1,4,2],pr:5},
+ whisper:{th:'กระซิบความลับ',en:'A whispered secret',b:[['quiet1','quiet2','me','*','#','bye'],['hi','me','quiet1','quiet2','ask','bye'],['quiet1','me','quiet2','fans','#','ask']],w:[1,2,4,3,2,1]},
+ quiz:{th:'ตั้งคำถาม',en:'A quiz',b:[['hi','me','quiz1','quiz2','quiz3','*','ask','bye'],['quiz1','hi','me','quiz2','quiz3','#','bye']],w:[4,1,1,1,3,1]},
+ tongue:{th:'ลิ้นพันกัน',en:'Tongue twister',b:[['hi','me','tong1','tong2','tong3','#','bye'],['tong1','tong2','tong3','me','*','ask','bye']],w:[3,1,1,0,4,2],sk:'va'},
+ luck:{th:'เซียมซี',en:'A fortune slip',b:[['hi','me','luck1','luck2','*','#','bye'],['luck1','luck2','me','*','ask','bye']],w:[2,1,2,3,3,1],pr:3},
+ train:{th:'วอร์มอัป',en:'Warm-up',b:[['train1','train2','me','*','#','bye'],['hi','me','train1','train2','*','ask','bye']],w:[4,1,0,0,2,3],sk:'da'},
+ thanks:{th:'ถึงแฟน ๆ',en:'To the fans',b:[['hi','me','fans','*','fans','ask','bye'],['fans','me','fans','#','ask','bye'],['me','*','fans','team','ask']],w:[2,2,3,3,2,2]},
+ story:{th:'เล่าเรื่องที่ผ่านมา',en:'Her own story',b:[['me','*','*','*','dream','#','bye'],['hi','me','*','dream','*','ask','bye'],['dream','me','*','*','ask']],w:[1,2,2,3,2,3]}};
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 2 — campaign posters and appeal videos: making and keeping them
+// -------------------------------------------------------------------------------------
+//  When the candidate list is closed every candidate gets, once and for all:
+//    e.cm.c[id] = {nm, tm        name and "group + team" on that day
+//                  a             her appearance on that day
+//                  o             the campaign outfit (ONE design; poster and video both read it)
+//                  p             poster concept (drawn by js/art/ge-poster-art.js)
+//                  v}            video concept: set, desk, approach, lines, camera (played by ge-camp-ui.js)
+//  Every new concept is compared with all others of the election and with the member's earlier elections
+//  (gkcSimP / gkcSimV); a concept that is too close is thrown away and made again.
+//  The last GKC_KEEP elections keep everything, older ones keep only the concept keys (e.cm.k) for the comparison.
+// =====================================================================================
+const GKC_KEEP=3,GKC_T=(en,th)=>geaT(en,th),gkcR=a=>a[Math.floor(Math.random()*a.length)],gkcJ=(a,b)=>a+Math.random()*(b-a);
+const gkcShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// least used first, so a big election goes through everything before anything comes back
+const gkcLeast=(pool,use,key)=>{let b=1e9,o=[];pool.forEach(x=>{const n=use[key?key(x):x]||0;if(n<b){b=n;o=[x]}else if(n==b)o.push(x)});return gkcR(o)};
+// ---- the outfit -------------------------------------------------------------------------------------------------------------------------
+const GKC_CORE=['top','bottom','dr','sleeve','collar','outer','over','legs','shoes'],GKC_DEF={v:0,pat:'solid',ps:1,pd:.75,fab:'cotton'};
+function gkcPack(p){const w=o=>{if(!o||typeof o!='object'||Array.isArray(o))return o;if(typeof o.t=='string'){const r={...o};for(const k in GKC_DEF)if(r[k]===GKC_DEF[k])delete r[k];if(r.pc===r.c2)delete r.pc;if(r.dc===r.c2)delete r.dc;return r}const r={};for(const k in o){const v=o[k];if(v&&typeof v=='object'&&!Array.isArray(v)&&(v.t=='none'||!Object.keys(v).length))continue;r[k]=w(v)}return r};return w(p)}
+function gkcOpen(p){const w=o=>{if(!o||typeof o!='object'||Array.isArray(o))return o;if(typeof o.t=='string'){const r={...GKC_DEF,...o};if(r.pc===undefined&&r.c2!==undefined)r.pc=r.c2;if(r.dc===undefined&&r.c2!==undefined)r.dc=r.c2;return r}const r={};for(const k in o)r[k]=w(o[k]);return r};const r=w(JSON.parse(JSON.stringify(p||{})));GKC_CORE.forEach(k=>{if(!r[k])r[k]={t:'none'}});r.x=r.x||{};r.a=r.a||{};return r}
+const GKC_MEN={cool:3,casual:2,mature:3,street:2,sporty:2,school:2,winter:2,stage:2,summer:1},GKC_TRS=['pants','trousers','wide','pants','trousers','cargo','baggy'];
+// personality and appeal decide how likely a fashion direction is; what was already used in this election comes later
+const GKC_TASTE={Genki:['sporty','street','cute','idol','summer','stage'],Cool:['cool','street','stage','gothic','mature'],Shy:['romantic','casual','cute','school','winter'],Elegant:['elegant','princess','mature','romantic','idold'],Airhead:['cute','street','summer','princess','idol'],Serious:['mature','school','elegant','cool','winter']};
+function gkcCut(p){const d=p.dr&&p.dr.t!='none';return d?'d:'+p.dr.t:p.top.t+'+'+p.bottom.t+(p.outer&&p.outer.t!='none'?'+'+p.outer.t:'')}
+const gkcHue=h=>{const[r,g,b]=gkpRgb(h),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(d<.1)return M>.8?'w':M<.3?'k':'n';const H=(M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4)*60;return String(Math.floor(((H+15)%360)/30))};
+const gkcMain=p=>p.dr&&p.dr.t!='none'?p.dr.c1:p.top.c1;
+function gkcOutfit(m,X,old){const man=m.gender=='m',T=CZO_T.filter(t=>!man||GKC_MEN[t.k]),use={};T.forEach(t=>use[t.k]=(X.sty[t.k]||0)*2+(old.has('s:'+t.k)?1.500:0)-((GKC_TASTE[m.pers]||[]).includes(t.k)?1:0)+Math.random()*1.200);
+ const L=T.slice().sort((a,b)=>use[a.k]-use[b.k]);let best=null;
+ for(let i=0;i<46;i++){const t=L[Math.min(L.length-1,Math.floor(i/6))];let p;try{p=czoBuild(t)}catch(e){continue}
+  if(man){p.dr={t:'none'};if(!p.top||p.top.t=='none'||['tube','haltop','offshoulder','bardot','cami','asymtop','oneshtop','sweettop','stagebod','perftop','unitop','knotcrop','crop','croptee','crophoodie','teeknot','peasant','smockblouse','blouse'].includes(p.top.t))p.top={...(p.top||{}),t:gkcR(['shirt','tee','shirt','sweatshirt']),v:0};const b=p.bottom&&p.bottom.c1?p.bottom:czPiece('pants',gkcR(['#27304f','#2f2c3a','#efe3cf','#5b7aa8']),p.top.c1,p.top.c2,{});p.bottom={...b,t:gkcR(GKC_TRS),v:0,pat:'solid'};
+   ['hd','bk','sdet','shair','nck','slace','trim'].forEach(k=>delete p[k]);if(p.sleeve&&['puff','lpuff','flutter','osl'].includes(p.sleeve.t))p.sleeve={t:'none'};if(p.collar&&!['shirtc','high','vneck','round'].includes(p.collar.t))p.collar={t:'none'};if(p.legs)p.legs={t:'none'};if(p.shoes&&!['sneakers','loafers','boots','ankle'].includes(p.shoes.t))p.shoes={...p.shoes,t:gkcR(['sneakers','loafers','ankle']),v:0};if(p.a){['hbow','clip','headband','choker','necklace'].forEach(k=>delete p.a[k])}}
+  try{p=cz3Resolve(p)||p}catch(e){}delete p._sty;let bad=0;if(!man)try{bad=czoQC(p,t)}catch(e){}if(bad&&bad!='repeat')continue;
+  const cut=gkcCut(p),hue=gkcHue(gkcMain(p)||'#ffffff'),n=(X.cut[cut]||0)*3+(X.cuth[cut+hue]||0)*9+(old.has('c:'+cut)?4:0)+(X.hue[hue]||0)*.05+Math.floor(i/6)*.3;if(!best||n<best.n)best={n,p,k:t.k,cut,hue};if(n<.9)break}
+ if(!best){const p=czRandom();best={p,k:'idol',cut:gkcCut(p),hue:'w'}}
+ X.sty[best.k]=(X.sty[best.k]||0)+1;X.cut[best.cut]=(X.cut[best.cut]||0)+1;X.cuth[best.cut+best.hue]=1;X.hue[best.hue]=(X.hue[best.hue]||0)+1;return best}
+// ---- colours of a picture: a base, b deep base, c second, d strong accent, w light, k dark -------------------------------------------------------------------
+const GKC_PAL={
+ pastel:h=>({a:gkpH(h,gkcJ(55,80),86),b:gkpH(h+gkcR([0,20,-25]),55,76),c:gkpH(h+gkcR([30,-35,60,180]),65,80),d:gkpH(h+gkcR([0,150,-30,40]),62,52),w:'#ffffff',k:gkpH(h,34,20)}),
+ vivid:h=>({a:gkpH(h,gkcJ(76,92),gkcJ(56,64)),b:gkpH(h,70,44),c:gkpH(h+gkcR([35,-40,160,200]),85,68),d:gkpH(h+gkcR([180,150,210]),78,42),w:'#ffffff',k:gkpH(h,45,12)}),
+ dark:h=>({a:gkpH(h,gkcJ(25,50),32),b:gkpH(h,40,15),c:gkpH(h+gkcR([30,-40,180]),48,44),d:gkpH(h+gkcR([20,-20,160]),68,48),w:gkpH(h,40,93),k:gkpH(h,45,8)}),
+ cream:h=>({a:'#f1e8da',b:'#d8c8b2',c:gkpH(h,32,78),d:gkpH(h,48,40),w:'#fffdf8',k:'#33291f'}),
+ grey:h=>({a:gkpH(h,8,gkcJ(74,88)),b:gkpH(h,8,58),c:gkpH(h,10,90),d:gkpH(h,gkcJ(50,80),42),w:'#ffffff',k:'#1d1b22'}),
+ duo:h=>{const q=gkcR([[0,200],[330,190],[210,45],[265,55],[150,330],[20,220]]);return{a:gkpH(q[0],70,60),b:gkpH(q[0],66,40),c:gkpH(q[1],72,66),d:gkpH(q[1],70,36),w:'#fffaf0',k:gkpH(q[0],50,14)}},
+ dusk:h=>({a:gkpH(h,60,70),b:gkpH(h+60,50,40),c:gkpH(h+30,75,76),d:gkpH(h+80,55,36),w:'#fff3e6',k:gkpH(h+70,45,13)}),
+ jewel:h=>({a:gkpH(h,58,40),b:gkpH(h,62,24),c:gkpH(h+gkcR([40,-40]),54,52),d:gkpH(h+gkcR([0,30]),66,34),w:'#fbf1dc',k:gkpH(h,55,9)})};
+// which decoration / light goes with which mood; everything else is free
+const GKC_DECO={pastel:['petal','rose','flower','bubble','heart','bow','feather','butterfly','twinkle','berry','note','balloon'],vivid:['star','confetti','heart','geo','bolt','balloon','paint','note','flower','berry'],dark:['twinkle','feather','rose','butterfly','streak','firework','snow','petal'],cream:['leaf','flower','petal','feather','rose','berry'],grey:['geo','streak','twinkle','feather','paint'],duo:['geo','confetti','star','bolt','paint','streak','note'],dusk:['petal','leaf','twinkle','butterfly','firework','bubble'],jewel:['rose','twinkle','feather','butterfly','confetti','firework']};
+const GKC_BGD=['drape','city','grid','smoke','beams','space','gobo','bokeh','folding','waves'],GKC_ALLBG=Object.keys(GKPB);
+// shared library: places that work behind a portrait, and the graphic covers
+let GKC_LOC=null;function gkcLocs(){if(GKC_LOC)return GKC_LOC;const no=/hospital|darkforest|hauntball|underground|subway|digital|hologram|railcross/;const L=BGLIB.list.filter(d=>d.kind=='loc'&&!no.test(d.id)).map(d=>d.id),G=BGLIB.list.filter(d=>d.kind!='loc'&&/^(ng|jk):/.test(d.id)&&!/typo|magazine|election|graduation|anniversary|newspaper|tokyomag|diploma|farewell|postcard|tarot|blueprint|swiss|cameo|filmstrip|film|polaroid|scrap|collage/.test(d.id)).map(d=>d.id);return GKC_LOC={L,G}}
+const GKC_NY={solo:['bot','bot2','tilt','arc','vr','vl','side','cen','top'],photo:['bot','bot2','side'],photos:['bot','tilt','bot2'],bubbles:['bot','bot2','tilt','arc'],echo:['bot','bot2','tilt','vr','side'],pop:['bot','tilt','bot2'],panel:['bot','bot2','tilt','arc','vr','vl'],shade:['bot','bot2','side','vr','vl'],mirror:['bot','bot2','tilt'],strips:['bot','arc'],window:['bot','bot2','cen','arc'],petals:['bot','vr','vl','bot2','cen']};
+const GKC_FR={echo:['waist','knee','bust'],pop:['bust','waist','knee'],photos:['bust','waist','low'],bubbles:['bust','waist','low'],strips:['bust','close','waist'],photo:['bust','close','waist','low']};
+const GKC_EXP={Genki:['smile','smile','base','wow'],Cool:['cool','cool','base'],Shy:['shy','shy','smile'],Elegant:['smile','cool','shy'],Airhead:['smile','wow','shy','base'],Serious:['cool','base','smile']};
+const GKC_NOEX=new Set([6,9,26,27,30,31,32,35,37,38,40,41,42,43,51,52,57,58]);
+function gkcEx(m,use,any){const g=any||Math.random()<.3?null:gkcR(GKC_EXP[m.pers]||['smile','cool','shy']),L=Object.keys(EXS).map(Number).filter(i=>i<64&&!GKC_NOEX.has(i)&&!((i==47||i==62)&&(m.age||0)<18)&&(!g?!['sad','mad'].includes(EXS_GRP[i]):EXS_GRP[i]==g));return gkcLeast(L.length?L:[2,13,14,21],use)}
+let GKC_KP=null;const gkcKeyPoses=()=>GKC_KP=GKC_KP||{full:Object.values(PSX).filter(p=>['stand','soft','move','sit'].includes(p.cat)&&!p.mic&&![145,149,153,150,144,175,114,115,140].includes(p.id)).map(p=>p.id),up:Object.values(PSX).filter(p=>p.cat=='jacket'||['soft','stand'].includes(p.cat)&&!p.mic&&p.id!=175).map(p=>p.id)};
+function gkcPose(fr,use){const full=fr=='full'||fr=='knee',K=gkcKeyPoses(),t=Math.round(gkcJ(-9,9)),C=[];for(let i=0;i<9;i++){const q=Math.random();let s;
+  if(q<(full?.62:.34))s={k:gkcR(full?K.full:K.up)};else if(q<.62)s={a:gkcR(Object.keys(GKPA_TWO).filter(k=>!['desk','hold','write','sip'].includes(k)))};else s={u:gkcR(Object.keys(GKPA_UP)),w:gkcR(Object.keys(GKPA_LO))};
+  if(s.k==null){if(Math.random()<.5)s.m=1;if(Math.random()<.35)s.n=gkcR([-.5,.5,-.3,.3]);if(full)s.l=Math.floor(Math.random()*6)}C.push(s)}
+ const k=s=>s.k!=null?'k'+s.k:s.a||s.u+'/'+s.w,s=gkcLeast(C,use,x=>k(x));return{...s,t:s.k!=null?Math.round(t/2):t,_:k(s)}}
+// ---- poster concept --------------------------------------------------------------------------------------------------------------------------
+function gkcPoster(m,X,out){const md=gkcLeast(gkcShuf(Object.keys(GKC_PAL)),X.md),h=Math.round(gkcLeast(gkcShuf([0,1,2,3,4,5,6,7,8,9,10,11]),X.ph)*30+gkcJ(-12,12)),P=GKC_PAL[md]((h+360)%360),dark=md=='dark'||md=='jewel',L=gkcLocs();
+ const q=Math.random();let b;if(q<.52){const A=GKC_ALLBG.filter(k=>dark?GKC_BGD.includes(k)||Math.random()<.4:!['smoke','space','beams'].includes(k));b={k:'g',id:gkcLeast(A,X.bg)}}
+ else if(q<.86){const id=gkcLeast(L.L,X.bg),d=BGLIB.by[id];b={k:'l',id,v:Math.floor(Math.random()*d.vars.length),z:+gkcJ(1,1.600).toFixed(2),x:Math.round(gkcJ(-160,160))};if(d.tods)b.td=gkcR(d.tods);if(d.lts)b.lt=gkcR(d.lts);const z=Math.random();if(z<.5)b.bl=gkcR([2,4,7]);if(Math.random()<.3)b.w=.22}
+ else{const id=gkcLeast(L.G,X.bg),d=BGLIB.by[id];b={k:'l',id,v:Math.floor(Math.random()*d.vars.length)};if(Math.random()<.4)b.w=.25}
+ const cp=gkcLeast(gkcShuf(['solo','solo',...Object.keys(GKPC)]),X.cp),fr=gkcLeast(gkcShuf(GKC_FR[cp]||Object.keys(GKPF)),X.fr),ny=gkcLeast(gkcShuf(GKC_NY[cp]||['bot']),X.ny),mi=Math.random()<.5?1:0,c={md,P,b,cp,fr,m:mi,sd:Math.floor(Math.random()*1e6)};
+ c.po=gkcPose(fr,X.po);c.ex=gkcEx(m,X.ex);if(['photo','photos','bubbles','echo','pop','mirror','strips'].includes(cp)){c.pa=[0,1,2].map(()=>{const s=gkcPose('bust',{});delete s._;return s});c.ea=[0,1,2].map(()=>gkcEx(m,{},1))}
+ c.lt=gkcLeast(gkcShuf(Object.keys(GKPL).filter(k=>!(cp=='window'&&k=='cast')&&!(dark&&(k=='cast'||k=='moon')))),X.lt);c.tr=gkcLeast(gkcShuf(['none','none','none',...Object.keys(GKPT)]),X.tr,k=>k);if(cp=='pop'&&['duo','mono','sepia'].includes(c.tr))c.tr='none';if(c.tr=='none')X.trn=1;
+ if(Math.random()<.78){c.dk=gkcLeast(gkcShuf(GKC_DECO[md]),X.dk);c.dp=gkcR(Object.keys(GKPD_PL));c.dn=Math.round(gkcJ(10,34));c.ds=+gkcJ(.8,1.700).toFixed(2)}
+ if(Math.random()<.5)c.ov=gkcLeast(gkcShuf(Object.keys(GKPO)),X.ov);
+ c.ny=ny;c.ns=gkcLeast(gkcShuf(Object.keys(GKPN)),X.ns);c.x=Math.round(ny=='vr'?gkcJ(-90,-60):ny=='vl'?gkcJ(60,90):ny=='side'?(mi?gkcJ(40,80):gkcJ(-80,-40)):cp=='photo'||cp=='bubbles'||cp=='photos'?(mi?gkcJ(60,100):gkcJ(-100,-60)):gkcJ(-45,45));c.r=Math.random()<.5?0:Math.round(gkcJ(-8,8));if(fr=='full')c.r=Math.round(c.r/2);
+ c.k=[b.id+'.'+(b.v||0),cp,fr,c.po._,md+Math.floor(((h+360)%360)/30),c.tr,c.dk||'-',ny+'.'+c.ns,out.k,out.cut,c.lt,c.ex];delete c.po._;return c}
+// 0 = nothing in common, 1 = the same picture. key order: see c.k above
+const GKC_W=[.2,.13,.09,.16,.1,.06,.06,.06,.06,.16,.03,.05];
+const gkcSimP=(a,b)=>{let s=0;for(let i=0;i<GKC_W.length;i++)if(a[i]===b[i]&&!(i==5&&a[i]=='none')&&!(i==6&&a[i]=='-'))s+=GKC_W[i];if(a[0]===b[0])s+=.15;if(a[9]===b[9])s+=.12;return s};
+// ---- facts a member can talk about --------------------------------------------------------------------------------------------------------------
+const GKC_HOB={baking:['baking','อบขนม','cake'],anime:['anime','อนิเมะ','book'],fashion:['fashion','แฟชั่น','sketch'],photography:['photography','ถ่ายรูป','camera'],games:['games','เล่นเกม','pad'],'cafés':['cafés','คาเฟ่','cup'],karaoke:['karaoke','คาราโอเกะ','toymic'],reading:['reading','อ่านหนังสือ','book'],travel:['travel','ท่องเที่ยว','camera'],cooking:['cooking','ทำอาหาร','onigiri'],manga:['manga','มังงะ','book'],skincare:['skincare','สกินแคร์','jar'],'music production':['making music','ทำเพลง','pad'],sports:['sports','กีฬา','ball'],drawing:['drawing','วาดรูป','sketch']};
+function gkcFacts(m,e){const R=(m.geRec||[]).filter(h=>h.eid!=e.id||h.name!=e.name).sort((a,b)=>(a.ed||0)-(b.ed||0)),l=R.at(-1),rk=R.filter(r=>r.rank),o=(e.ap&&e.ap.c||{})[m.id]||{},n=geaCount(m,e.id),d=Math.max(0,S.day-(m.joined||0)),W=m.wel||{},H=gkcR((m.rp&&m.rp.hob)||['karaoke']),sk=m.skl||{},top=Object.entries({da:sk.da||0,vo:sk.vo||0,va:sk.va||0}).sort((a,b)=>b[1]-a[1])[0][0];
+ const F={n,l,rk:l&&l.rank||0,b:rk.length?Math.min(...rk.map(r=>r.rank)):0,prev:R.at(-2)?R.at(-2).rank||999:null,one:rk.some(r=>r.rank==1),fc:!!o.r,mh:W.mh??70,loy:m.loy??50,d,H:GKC_HOB[H]?H:'karaoke',sk:top,sen:(m.senRec&&m.senRec.sel)||0,cen:(m.senRec&&m.senRec.cen)||0,gen:m.gen||1,pop:X0(m)};
+ const P=relOf(m.id).map(r=>[r.a==m.id?r.b:r.a,(r.x||[0,0])[0]+(r.x||[0,0])[1]]).filter(z=>z[1]>70).sort((a,b)=>b[1]-a[1]).slice(0,4).map(z=>get(z[0])).filter(z=>z&&z.status!='graduated');F.f=P.length?gkcR(P).id:null;return F;
+ function X0(z){return z.pop||0}}
+const gkcFirst=s=>{const a=String(s).trim().split(/\s+/);return gkpCJK(s)||a.length<2?s:a[0]};
+// what is true for her now, strongest first
+function gkcTopics(m,F,X){const L=[];const p=(k,w)=>L.push([k,w*gkcJ(.6,1.400)]);if(F.fc)p('forced',6);if(F.n==0)p('first',5);else if(!F.b&&F.l)p('unrank',5);if(F.l&&F.rk&&F.prev!=null&&F.prev<F.rk)p('fell',5);if(F.l&&F.rk&&(F.prev==null||F.prev>F.rk))p('rose',4);if(F.one)p('one',5);else if(F.b&&F.b<=16)p('top',3.500);
+ if(F.pop<=X.lo)p('lowpop',2.600);if(F.pop>=X.hi)p('bigpop',2.200);if(F.mh<50||F.mh<66&&m.pers=='Shy')p('anx',3);if(F.loy>=80)p('loyal',1.400);if(F.d>=1095)p('vet',2);if(F.d<270)p('newb',2.800);if(F.cen)p('center',2.400);if(!F.sen)p('nosen',2);else p('sen',1.300);if(F.f)p('friend',2);
+ p({da:'dance',vo:'sing',va:'talk'}[F.sk],1.700);p('fans',1.500);p('team',1.400);p('single',1);p('dream',1.500);return L.sort((a,b)=>b[1]-a[1]).map(z=>z[0])}
+function gkcAim(m,F,X){const G=(m.gt&&m.gt.z&&m.gt.z.a)||.9,c=(F.pop-X.lo)/Math.max(1,X.hi-X.lo)*50+(G-.9)*70+(m.pers=='Cool'||m.pers=='Genki'?10:m.pers=='Shy'?-16:0)+(F.b&&F.b<=7?26:F.b&&F.b<=16?10:0)+gkcJ(-16,16)-(F.fc?22:0);return c>56?'hi1':c>20?'mid':'low'}
+// ---- video concept: set, desk, things on it, approach, lines, camera -----------------------------------------------------------------------------------------
+const GKC_SETS=['white','paper','curtain','panel','shelf','window','flowers','stage','brick','wood','lights','stripe'],GKC_TAB=['cloth','wood','school','lectern','glass','round'],GKC_SIGN=['panel','banner','led','board','card'],GKC_MIC=['stand','boom','retro','duo'],GKC_OBJ=['jug','flowers','plush','books','candle','clock','fan','cards','daruma','frame','plant','tea'];
+const GKC_IN=/^(cl:(classroom|corridor|studio|hall|garden|park|beach|rooftop)|mx:(library|musicroom|artroom|cafeteria|auditorium|sakurapark|flowergarden|jpgarden|tatami|teahouse|cafe|apartment|bedroom|living|restaurant|bakery|flowershop|bookstore|hotellobby|ballroom|gallery|museum|theaterstage|tvstudio|radio|recording|photostudio|aquarium|planetarium|chapel|observatory|pasteldream|sweetwonder|magicgarden|starrysky|cloudworld|candyhouse|dollhouse|marblehall|goldpalace|hotelsuite|royalgarden|retro80|diner|vintagecafe|recordshop|gothlib|popart|geometric|toyroom|instruroom|sakuragarden|springhouse|xmasliving|autumngarden|dancestudio|cyclorama|meadow|lake|nightsky|matsuri|engawa|jphouse|ryokan))$/;
+let GKC_ENV=null;const gkcEnvs=()=>GKC_ENV=GKC_ENV||gkcLocs().L.filter(i=>GKC_IN.test(i));
+function gkcVideo(m,e,X,old){const F=gkcFacts(m,e),pi=['Genki','Cool','Shy','Elegant','Airhead','Serious'].indexOf(m.pers),sc={};
+ for(const k in GKCA){const A=GKCA[k];sc[k]=(X.app[k]||0)*1.600-((A.w[pi<0?0:pi])*.75)-(A.sk&&A.sk==F.sk?1:0)+(old.has('a:'+k)?6:0)+(F.fc&&['hide','stare','tongue','train','news','quiz'].includes(k)?3:0)+(F.mh<50&&['honest','letter'].includes(k)?-2:0)+(A.w[pi]==0?4:0)+Math.random()*1.800}
+ const ap=Object.keys(GKCA).sort((a,b)=>sc[a]-sc[b])[0],A=GKCA[ap],plan=gkcLeast(gkcShuf(A.b.map((b,i)=>i)),X.pl,i=>ap+i),T=gkcTopics(m,F,X),aim=gkcAim(m,F,X),bt=[],done=new Set(),ln=X.ln;let ti=0;
+ // the strongest facts first, one weaker topic mixed in so that two rookies do not tell the same story
+ const own=T.slice(0,2).concat(gkcShuf(T.slice(2,8)));
+ const line=(pool,o)=>{const L=GKCL[pool];let best=null;L.forEach((l,i)=>{const k=pool+'.'+i;if(done.has(k))return;if(!F.f&&/\{f\}/.test(l[0]))return;if(k=='mid.1'&&!F.l)return;const n=(ln[k]||0)*3+(old.has('l:'+k)?5:0)+Math.random()*2;if(!best||n<best.n)best={n,k}});if(!best)return;done.add(best.k);bt.push([best.k])};
+ A.b[plan].forEach(b=>{if(b=='*'){const k=own[ti++];if(k)line(k)}else if(b=='#')line(aim);else line(b)});
+ // camera: no cut repeats the last one; quiet people get longer, closer shots
+ const calm=['Shy','Elegant','Serious'].includes(m.pers),pool=ap=='plain'?[1,0,2,1]:['whisper','honest','letter'].includes(ap)?[2,1,6,3,2]:['move','train','hide'].includes(ap)?[0,1,5,3,4,0]:[0,1,2,3,4,5,1];let last=-1;
+ bt.forEach((b,i)=>{let s;do{s=gkcR(pool)}while(s==last&&pool.some(z=>z!=last));if(i&&calm&&Math.random()<.3)s=last;if(/^(duck|move2|train1)/.test(b[0]))s=gkcR([0,5]);last=s;b.push(s,Math.random()<.5?1:0)});
+ const loc=Math.random()<.5,en=loc?{k:'l',id:gkcLeast(gkcEnvs(),X.en)}:{k:'s',id:gkcLeast(GKC_SETS,X.en,k=>k)};if(loc){const d=BGLIB.by[en.id];en.v=Math.floor(Math.random()*d.vars.length);if(d.tods)en.td=gkcR(d.tods.filter(t=>!/night|n$/.test(t)).concat(d.tods[0]));en.x=Math.round(gkcJ(-60,60))}else en.h=Math.round(gkcJ(0,359));
+ const ob=gkcShuf(GKC_OBJ).sort((a,b)=>(X.ob[a]||0)-(X.ob[b]||0)).slice(0,gkcR([1,2,2,3]));if(ap=='drink'&&!ob.includes('jug'))ob[0]='jug';
+ const v={en,tb:gkcLeast(GKC_TAB,X.tb),sg:gkcLeast(GKC_SIGN,X.sg),mc:gkcLeast(GKC_MIC,X.mc),ob,ap,pl:plan,bt,h:Math.round(gkcJ(0,359)),pi:+gkcJ(.86,1.240).toFixed(2),sp:+(({Genki:1.140,Airhead:.94,Shy:.9,Elegant:.92,Cool:.98,Serious:1}[m.pers]||1)*gkcJ(.95,1.060)).toFixed(2),mu:gkcR([0,1,2,3,4,5]),sd:Math.floor(Math.random()*1e6),
+  f:{rk:F.rk,b:F.b,n:F.n,f:F.f,d:F.d,H:F.H,g:F.gen,fn:F.f!=null?gkcFirst(geaNm(get(F.f))):''}};if(A.pr)v.pr={1:gkcR(['plush','book','charm','camera','ball','frame','shoe','flower']),2:GKC_HOB[F.H][2],3:'paper',4:gkcR(['plush','cat','penguin']),5:'cup'}[A.pr];if(ap=='draw')v.pr='sketch';
+ v.k=[en.id+(en.h!=null?'.'+Math.floor(en.h/60):'.'+en.v),ap+'.'+plan,v.tb+v.sg,ob[0],bt.slice(0,5).map(b=>b[1]).join(''),bt.map(b=>b[0])];return v}
+function gkcSimV(a,b){let s=0;if(a[0]===b[0])s+=.3;else if(a[0].split('.')[0]==b[0].split('.')[0]&&!a[0].includes(':'))s+=.1;if(a[1]===b[1])s+=.22;else if(a[1].split('.')[0]==b[1].split('.')[0])s+=.14;if(a[2]===b[2])s+=.1;if(a[3]===b[3])s+=.05;if(a[4]===b[4])s+=.08;const B=new Set(b[5]),n=a[5].filter(x=>B.has(x)).length;s+=.5*n/Math.max(4,Math.min(a[5].length,b[5].length));if(a[5][0]==b[5][0]&&a[5][1]==b[5][1])s+=.3;if(a[5].at(-1)==b[5].at(-1)&&a[5].at(-2)==b[5].at(-2))s+=.3;return s}
+// ---- making the campaign of an election ----------------------------------------------------------------------------------------------------------------
+const gkcReady=e=>!!e&&(e.ap&&e.ap.st=='closed'||['voting','closed','scheduled','ceremony'].includes(e.st)),gkcHas=e=>!!(e&&e.cm&&e.cm.c&&Object.keys(e.cm.c).length);
+const gkcKeys=(z)=>({p:z.p.k,v:z.v.k});
+function gkcOld(id,e){const s=new Set();try{const L=geS().list.filter(z=>z!==e&&z.cm).slice(-GKC_KEEP-2);L.forEach(z=>{const r=z.cm.c&&z.cm.c[id]?gkcKeys(z.cm.c[id]):(z.cm.k||{})[id];if(!r)return;const p=r.p,v=r.v;s.add('s:'+p[8]);s.add('c:'+p[9]);s.add('b:'+p[0].split('.')[0]);s.add('o:'+p[1]);s.add('p:'+p[3]);s.add('a:'+v[1].split('.')[0]);s.add('e:'+v[0].split('.')[0]);v[5].forEach(l=>s.add('l:'+l))})}catch(x){}return s}
+function gkcMake(e){if(!gkcReady(e))return 0;const C=e.cm=e.cm||{v:1,d:S.day,c:{}};if(!C.c)return 0;const ids=(e.parts||[]).filter(id=>!C.c[id]&&get(id));if(!ids.length)return 0;
+ const P=ids.map(get).map(m=>m.pop||0).sort((a,b)=>a-b),X={lo:P[Math.floor(P.length*.25)]||0,hi:P[Math.floor(P.length*.82)]||99};['sty','cut','cuth','hue','md','ph','bg','cp','fr','ny','po','ex','lt','tr','dk','ov','ns','app','pl','en','tb','sg','mc','ob','ln'].forEach(k=>X[k]={});
+ const inc=(k,v)=>{X[k][v]=(X[k][v]||0)+1},noteP=c=>{const k=c.k;inc('bg',c.b.id);inc('cp',c.cp);inc('fr',c.fr);inc('po',k[3]);inc('md',c.md);inc('ph',+k[4].replace(/\D/g,''));if(c.tr!='none')inc('tr',c.tr);else X.tr.none=Math.min(1e9,(X.tr.none||0)+.2);if(c.dk)inc('dk',c.dk);if(c.ov)inc('ov',c.ov);inc('ny',c.ny);inc('ns',c.ns);inc('lt',c.lt);inc('ex',c.ex)},noteV=v=>{inc('en',v.en.id);inc('app',v.ap);inc('pl',v.ap+v.pl);inc('tb',v.tb);inc('sg',v.sg);inc('mc',v.mc);v.ob.forEach(o=>inc('ob',o));v.bt.forEach(b=>inc('ln',b[0]))};
+ const DP=[],DV=[];Object.values(C.c).forEach(z=>{noteP(z.p);noteV(z.v);DP.push(z.p.k);DV.push(z.v.k);inc('sty',z.p.k[8]);inc('cut',z.p.k[9])});let redo=0;
+ gkcShuf(ids).forEach(id=>{const m=get(id);try{const old=gkcOld(id,e),o=gkcOutfit(m,X,old);let p=null,pb=9,v=null,vb=9;
+   for(let i=0;i<26;i++){const q=gkcPoster(m,X,o),k=q.k;let s=0;DP.forEach(d=>{const z=gkcSimP(k,d);if(z>s)s=z});if(old.has('b:'+k[0].split('.')[0]))s+=.35;if(old.has('o:'+k[1]))s+=.15;if(old.has('p:'+k[3]))s+=.2;if(s<pb){pb=s;p=q}if(s<.36)break;redo++}
+   for(let i=0;i<26;i++){const q=gkcVideo(m,e,X,old);let s=0;DV.forEach(d=>{const z=gkcSimV(q.k,d);if(z>s)s=z});if(old.has('e:'+q.k[0].split('.')[0]))s+=.3;if(s<vb){vb=s;v=q}if(s<.36)break;redo++}
+   noteP(p);noteV(v);DP.push(p.k);DV.push(v.k);const t=teamOf(m);C.c[id]={nm:geaNm(m),tm:`${gsName()} ${t?t.name:TL()}`.trim(),a:JSON.parse(JSON.stringify(ap(m))),o:gkcPack(o.p),p,v}}catch(x){console.error('campaign',id,x)}});
+ if(e.ap)C.es=e.ap.es;C.redo=redo;gkcTrim();return ids.length}
+// older elections keep the keys only
+function gkcTrim(){const L=geS().list.filter(z=>z.cm&&z.cm.c);L.slice(0,-GKC_KEEP).forEach(z=>{if(z.st!='done')return;const k={};for(const id in z.cm.c)k[id]=gkcKeys(z.cm.c[id]);z.cm={v:1,k}})}
+function gkcAuto(){(S.groups||[]).forEach(g=>{if(!g||g.dis)return;const G=gsCtx(g.id,'ge'),L=G&&G.list;if(!L||!L.some(e=>gkcReady(e)&&(e.parts||[]).some(id=>!(e.cm&&(e.cm.k||e.cm.c&&e.cm.c[id])))))return;gsWith(g.id,()=>{try{geS().list.forEach(e=>{if(gkcReady(e))gkcMake(e)})}catch(x){console.error('campaign',x)}})})}
+{const f=geaClose;geaClose=function(e){const r=f.apply(this,arguments);try{if(r)gkcMake(e)}catch(x){console.error('campaign',x)}return r}}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{gkcAuto()}catch(x){console.error('campaign',x)}return r}}
+// title of the event in the pattern "AKB48 18th SINGLE SENBATSU GENERAL ELECTION"
+const gkcHead=e=>{const n=(e.cm&&e.cm.es)||(e.ap&&e.ap.es);return{g:gsName(),s:n?`${ordN(n)} SINGLE`:'',t:'SENBATSU GENERAL ELECTION'}},gkcHeadT=e=>{const h=gkcHead(e);return`${h.g} ${h.s?h.s+' ':''}${h.t}`},gkcCol=()=>{const g=grp(gsAg());return g&&/^#[0-9a-f]{6}$/i.test(g.color||'')?g.color:'#7a6ad8'};
+// one line of a video in the language of the game
+function gkcLine(e,id,b,en){const z=e.cm.c[id],v=z.v,F=v.f,m=get(+id)||(S.alumni||[]).find(x=>x.id==id),[k,i]=b.split('.'),l=(GKCL[k]||[])[+i];if(!l)return'';const th=!en&&geaT(0,1),y=Math.floor(F.d/365),mo=Math.max(1,Math.floor(F.d/30)),es=e.cm.es||(e.ap&&e.ap.es),M={n:gkcFirst(z.nm),g:gsName(),t:z.tm.slice(gsName().length).trim()||gsName(),gen:F.g,f:F.fn,r:th?F.rk:ordN(F.rk),b:th?F.b:ordN(F.b||1),h:(GKC_HOB[F.H]||['karaoke','คาราโอเกะ'])[th?1:0],y:th?(y?y+' ปี':mo+' เดือน'):(y?y+(y>1?' years':' year'):mo+(mo>1?' months':' month')),c:th?F.n+' ครั้ง':F.n==1?'once':F.n+' times',s:th?(es?`ซิงเกิลที่ ${es}`:'ซิงเกิลหน้า'):(es?ordN(es)+' single':'next single')};
+ let s=l[th?1:0].replace(/\{(\w+)\}/g,(a,x)=>M[x]??'');if(!th)s=s.replace(/^./,c=>c.toUpperCase());return th&&m&&m.gender=='m'?thMan(s,[M.n,M.f,M.g,M.t].filter(Boolean)):s}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election, phase 2 — the campaign pages: poster gallery, poster view, video list, video player
+// -------------------------------------------------------------------------------------
+//  Only viewing: nothing here can change a poster, an outfit or a script (they are made by js/ui/ge-camp.js).
+//  Pictures are drawn one at a time, only when they come into view, and kept as images while the game is open.
+// =====================================================================================
+GEA_I.pulse='<path d="M3 12.500h4l2.500-7 4.500 13 2.500-6h4.500"/>';GEA_I.film='<rect x="3.500" y="6" width="17" height="12" rx="1.500"/><path d="M10.500 9.500l4 2.500-4 2.500Z"/>';GEA_I.image='<rect x="5" y="3.500" width="14" height="17" rx="1.200"/><circle cx="12" cy="9.500" r="2.600"/><path d="M7.500 17.500q0-4 4.500-4t4.500 4"/>';GEA_I.left='<path d="M14.500 5.500L8 12l6.500 6.500"/>';GEA_I.right='<path d="M9.500 5.500L16 12l-6.500 6.500"/>';GEA_I.close='<path d="M6 6l12 12M18 6L6 18"/>';GEA_I.pause='<path d="M9 6v12M15 6v12"/>';GEA_I.snd='<path d="M4.500 9.500v5h3.500l4.500 4v-13l-4.500 4ZM15.500 9q2 3 0 6M18 6.500q4 5.500 0 11"/>';GEA_I.mute='<path d="M4.500 9.500v5h3.500l4.500 4v-13l-4.500 4ZM16 9.500l5 5M21 9.500l-5 5"/>';
+const gkcE=()=>{let e=ui.gkE&&geGet(ui.gkE);if(!e||!gkcHas(e)){const L=geS().list.filter(gkcHas);e=L.at(-1)||null}return e},gkcM=id=>get(+id)||(S.alumni||[]).find(x=>x.id==id)||{id:+id,name:'',gender:'f',hue:0};
+const GKI=new Map(),GKQ=[];let GKB=0,GKO=null;
+function gkcPic(k,mk,w,h,cb,first){let y=GKI.get(k);if(y){GKI.delete(k);GKI.set(k,y);if(y.url)return cb(y.url);y.cb.push(cb);if(first){const i=GKQ.indexOf(y);if(i>0){GKQ.splice(i,1);GKQ.unshift(y)}}return}
+ y={k,mk,w:Math.round(w),h:Math.round(h),url:'',cb:[cb]};GKI.set(k,y);first?GKQ.unshift(y):GKQ.push(y);if(GKI.size>170)for(const[a,b]of GKI){if(GKI.size<=150)break;if(b.url&&!document.querySelector(`img[src="${b.url}"]`)){URL.revokeObjectURL(b.url);GKI.delete(a)}}gkcPump()}
+function gkcPump(){if(GKB||!GKQ.length)return;GKB=1;setTimeout(()=>{const y=GKQ.shift();if(!y){GKB=0;return}let src='',dn=0;const fin=u=>{if(dn)return;dn=1;y.url=u||src;y.cb.splice(0).forEach(f=>{try{f(y.url)}catch(e){}});if(u&&src)setTimeout(()=>URL.revokeObjectURL(src),1500);if(!y.url)GKI.delete(y.k);GKB=0;if(GKQ.length)setTimeout(gkcPump,20)};
+  try{const g=saSvg(y.mk);if(!g)return fin('');src=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),12000);im.onerror=()=>{clearTimeout(t);console.error('campaign picture',y.k);fin('')};im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d').drawImage(im,0,0,y.w,y.h);c.toBlob(b=>{c.width=c.height=0;fin(b?URL.createObjectURL(b):'')},'image/jpeg',.9)}catch(e){fin('')}};im.src=src}catch(e){console.error(e);fin('')}},0)}
+const gkcKey=(e,id)=>`${gsAg()}|${e.id}|${id}`;
+const gkcArt=(e,id,w,cb,first)=>{const z=e.cm.c[id];gkcPic(`p${w}|${gkcKey(e,id)}|${z.p.sd}`,()=>gkpArt({m:gkcM(id),ap:z.a,cd:gkcOpen(z.o),c:z.p}),w,w*GKPH/GKPW,cb,first)};
+const gkcNm=(z)=>{const big=gkcFirst(z.nm);return{team:z.tm,full:big==z.nm?'':z.nm,big}};
+const gkcThumb=(e,id,w,cb)=>{const z=e.cm.c[id],v=z.v,l=v.bt.map(b=>{const[k,i]=b[0].split('.');return GKCL[k]&&GKCL[k][+i]}).filter(Boolean),b=l.find(x=>!['hold','write','desk'].includes(x[3]))||l[0];gkcPic(`v${w}|${gkcKey(e,id)}|${v.sd}`,()=>gkvStill({m:gkcM(id),ap:z.a,cd:gkcOpen(z.o),v,col:gkcCol(),H:gkcHead(e),nm:gkcNm(z),pose:gkvSpec(b[3],v.sd&1,v.sd),ex:b[2]}),w,w*540/960,cb)};
+const gkcTxt=(e,id)=>{const z=e.cm.c[id];return gkpText({name:z.nm,c:z.p,head:gkcHeadT(e),sub:z.tm,col:gkcCol()})};
+let GK_FR=0;function gkcFonts(){if(GK_FR||!document.fonts)return;GK_FR=1;Promise.all(['400 40px "Dela Gothic One"','800 40px "M PLUS Rounded 1c"','600 40px Mitr'].map(f=>document.fonts.load(f,'Aกa選').catch(()=>0))).then(()=>{document.querySelectorAll('[data-gkt]').forEach(el=>{const e=gkcE();if(e&&e.cm.c[el.dataset.gkt])el.innerHTML=gkcTxt(e,el.dataset.gkt)})})}
+// ---- the page ---------------------------------------------------------------------------------------------------------------------------------------
+const gkcTm=(z)=>z.tm.slice(gsName().length).trim()||z.tm;
+function gkcSort(e){const D=Object.entries(e.cm.c);return D.sort((a,b)=>a[1].tm.localeCompare(b[1].tm)||(+a[0])-(+b[0]))}
+V.gecm=function(){const e=gkcE();if(!e)return`<div class="gk" data-notr><div class="gkno">${geaIc('image')}<p>${GKC_T('Campaign posters and videos are made when the candidate list of an election is closed.','โปสเตอร์และคลิปหาเสียงจะถูกสร้างเมื่อปิดรับสมัครและได้รายชื่อผู้สมัครครบแล้ว')}</p><button class="geab" onclick="goView('ge')">${geaT('General Election','การเลือกตั้ง')}</button></div></div>`;
+ const t=ui.gkT=='s'&&e.cf&&e.cf.c?'s':ui.gkT=='v'?'v':'p',L=gkcSort(e),tm=[...new Set(L.map(x=>gkcTm(x[1])))],H=gkcHead(e),col=gkcCol(),ink=gkvInk(col),all=geS().list.filter(gkcHas),f=ui.gkF||'',q=ui.gkQ||'';setTimeout(gkcWatch,0);setTimeout(gkcFonts,0);
+ const card=([id,z])=>t=='p'?`<button class="gkp" data-gkc data-tm="${esc(gkcTm(z)).replace(/"/g,'&quot;')}" data-n="${esc(z.nm.toLowerCase()).replace(/"/g,'&quot;')}" onclick="gkcOpenP(${+id})" aria-label="${esc(z.nm).replace(/"/g,'&quot;')}"><span class="gkim" style="--b:${z.p.P.a}"><img alt="" data-gki="p${+id}"><span data-gkt="${+id}">${gkcTxt(e,id)}</span></span></button>`
+  :`<button class="gkvd" data-gkc data-tm="${esc(gkcTm(z)).replace(/"/g,'&quot;')}" data-n="${esc(z.nm.toLowerCase()).replace(/"/g,'&quot;')}" onclick="gkvPlay(${+id})"><span class="gkth" style="--b:${col}"><img alt="" data-gki="v${+id}"><i>${geaIc('play')}</i><em>${gkvClock(gkvDur(e,id))}</em></span><span class="gkvn"><b>${esc(z.nm)}</b><small>${esc(z.tm)}</small></span></button>`;
+ return`<div class="gk" data-notr style="--gc:${col};--gi:${ink};--gd:${gkvTone(col,-.3)}"><header class="gkh"><button class="gkbk" onclick="goView('ge')">${geaIc('left')}${geaT('General Election','การเลือกตั้ง')}</button><div><small>${esc(H.g)} ${esc(H.s)} 選抜総選挙</small><h2>${esc(H.t)}</h2><p>${esc(e.name)}</p></div>${all.length>1?`<select class="gks" aria-label="${GKC_T('Election','การเลือกตั้ง')}" onchange="ui.gkE=this.value;render()">${all.map(z=>`<option value="${z.id}" ${z===e?'selected':''}>${esc(z.name)} · ${z.year||''}</option>`).join('')}</select>`:''}</header>
+ <div class="gkt" role="tablist"><button role="tab" aria-selected="${t=='p'}" class="${t=='p'?'on':''}" onclick="ui.gkT='p';render()">${geaIc('image')}<b>${GKC_T('Election Posters','โปสเตอร์เลือกตั้ง')}</b></button><button role="tab" aria-selected="${t=='v'}" class="${t=='v'?'on':''}" onclick="ui.gkT='v';render()">${geaIc('film')}<b>${GKC_T('Campaign Appeal Videos','คลิปหาเสียง')}</b></button>${e.cf&&e.cf.c?`<button role="tab" aria-selected="${t=='s'}" class="${t=='s'?'on':''}" onclick="ui.gkT='s';render()">${geaIc('pulse')}<b>${GKC_T('Campaign Response','กระแสตอบรับ')}</b></button>`:''}</div>
+ <div class="gkf"><label>${GKC_T('Team','ทีม')}<select onchange="ui.gkF=this.value;gkcFil()"><option value="">${GKC_T('All teams','ทุกทีม')}</option>${tm.map(x=>`<option ${x==f?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>${GKC_T('Name','ชื่อ')}<input type="search" value="${esc(q).replace(/"/g,'&quot;')}" placeholder="${GKC_T('Search a member','ค้นหาสมาชิก')}" oninput="ui.gkQ=this.value;gkcFil()"></label><span class="gkct" aria-live="polite">${L.length}</span></div>
+ ${t=='s'?gkrHtml(e,L):`<div class="${t=='p'?'gkgr':'gkvl'}">${L.map(card).join('')}</div>`}<p class="gknr" hidden>${GKC_T('No candidate matches.','ไม่พบผู้สมัครที่ตรงกับคำค้น')}</p></div>`};
+SUBLOC.gecm='Election Headquarters';if(typeof SC_VIEW=='object')SC_VIEW.gecm=SC_VIEW.ge;
+function gkcFil(){const f=ui.gkF||'',q=(ui.gkQ||'').trim().toLowerCase();let n=0;document.querySelectorAll('[data-gkc]').forEach(b=>{const on=(!f||b.dataset.tm==f)&&(!q||b.dataset.n.includes(q));b.hidden=!on;if(on)n++});const c=document.querySelector('.gkct'),z=document.querySelector('.gknr');if(c)c.textContent=n;if(z)z.hidden=n>0}
+const gkcIds=()=>{const a=[...document.querySelectorAll('[data-gkc]:not([hidden]) [data-gki]')].map(i=>+i.dataset.gki.slice(1)),e=gkcE();return a.length?a:gkcSort(e).map(x=>+x[0])};
+function gkcWatch(){if(view!='gecm')return;if(GKO)GKO.disconnect();GKQ.slice().forEach(y=>{if(/^p4|^v4/.test(y.k)){GKI.delete(y.k)}});GKQ.length=0;gkcFil();const e=gkcE();if(!e)return;const go=i=>{const t=i.dataset.gki[0],id=i.dataset.gki.slice(1),put=u=>{if(u&&i.isConnected){i.src=u;i.classList.add('in')}};t=='p'?gkcArt(e,id,440,put):gkcThumb(e,id,480,put)};
+ GKO=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){GKO.unobserve(x.target);go(x.target)}}),{rootMargin:'260px 0px'});document.querySelectorAll('[data-gki]').forEach(i=>GKO.observe(i))}
+// ---- campaign response (phase 3): how the public takes each campaign; no votes, no ranks -----------------------------------------------------------
+const gkrSg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v)).toLocaleString(),gkrW=v=>v>=75?GKC_T('Excellent','ดีมาก'):v>=58?GKC_T('Good','ดี'):v>=42?GKC_T('Mixed','ปานกลาง'):GKC_T('Weak','อ่อน');
+const GKR_SO={ht:['Attention now','กระแสตอนนี้'],P:['Poster','โปสเตอร์'],V:['Video','คลิป'],aw:['Awareness','การรับรู้'],nf:['New followers','คนเริ่มตาม']};
+const gkrBar=(v,c='')=>`<span class="gkm ${c}"><i style="width:${Math.max(2,Math.min(100,v))}%"></i></span>`;
+function gkrHtml(e,L){const F=e.cf,k=GKR_SO[ui.gkS]?ui.gkS:'ht',on=S.day>=F.vd&&F.vr,R=L.filter(x=>F.c[x[0]]).sort((a,b)=>(F.c[b[0]][k]||0)-(F.c[a[0]][k]||0));if(!F.pr)return`<p class="gkrn">${GKC_T('The first reactions arrive tomorrow.','กระแสตอบรับแรกจะมาถึงพรุ่งนี้')}</p>`;
+ const num=(a,b,c='')=>`<span class="gkn ${c}"><small>${a}</small><b>${b}</b></span>`;
+ return`<div class="gkrb"><p class="gkrn">${GKC_T('How fans and the public respond to each campaign. This is not a ranking and does not show votes: fans with a strong Kami Oshi may vote a lot without talking about it.','ดูว่าแฟน ๆ และคนทั่วไปตอบรับแคมเปญของแต่ละคนอย่างไร หน้านี้ไม่ใช่อันดับและไม่แสดงคะแนนโหวต แฟนที่มีคามิโอชิอาจโหวตเยอะโดยไม่ได้พูดถึงเลยก็ได้')}</p><label class="gkrs">${GKC_T('Sort by','เรียงตาม')}<select onchange="ui.gkS=this.value;render()">${Object.entries(GKR_SO).filter(x=>on||x[0]!='V').map(([a,b])=>`<option value="${a}" ${a==k?'selected':''}>${GKC_T(b[0],b[1])}</option>`).join('')}</select></label>
+ <div class="gkrl">${R.map(([id,z])=>{const c=F.c[id],m=gkcM(id);return`<button class="gkr" data-gkc data-tm="${esc(gkcTm(z)).replace(/"/g,'&quot;')}" data-n="${esc(z.nm.toLowerCase()).replace(/"/g,'&quot;')}" onclick="gkrOpen(${+id})"><span class="gkrh"><img alt="" data-gki="p${+id}"></span><span class="gkrm"><b>${esc(z.nm)}</b><small>${esc(z.tm)}</small></span><span class="gkrq"><small>${GKC_T('Poster','โปสเตอร์')} · ${gkrW(c.P)}</small>${gkrBar(c.P)}<small>${on?`${GKC_T('Video','คลิป')} · ${gkrW(c.V)}`:GKC_T('Video not out yet','คลิปยังไม่ออก')}</small>${gkrBar(on?c.V:0)}</span><span class="gkrx">${num(GKC_T('Attention','กระแส'),Math.round(c.ht))}${num(GKC_T('Awareness','การรับรู้'),gkrSg(c.aw)+'%')}${num(GKC_T('New followers','คนเริ่มตาม'),gkrSg(c.nf+(c.cas||0)))}</span></button>`}).join('')}</div></div>`}
+function gkrOpen(id){const e=gkcE(),F=e&&e.cf,c=F&&F.c&&F.c[id],z=e.cm.c[id];if(!c)return;gkcShut();const on=S.day>=F.vd&&F.vr,vt=F.pd!=null,tot=Math.max(1,c.pos+c.neg+c.nu),row=(N,v)=>N.map((n,i)=>`<li><span>${GKC_T(n[0],n[1])}</span>${gkrBar(v[i])}<b>${v[i]}</b></li>`).join(''),st=GKR_ST[c.st],old=((gkcM(id).geRec||[]).filter(r=>r.cf&&r.eid!=e.id).slice(-1)[0]||{}),d=document.createElement('div');
+ const li=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,H=c.h.length>1?`<svg class="gkrc" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="${GKC_T('Attention over time','กระแสตามเวลา')}"><path d="M0 69.500H300" stroke="#d9cfd3"/><polyline fill="none" stroke="var(--gd)" stroke-width="2" vector-effect="non-scaling-stroke" points="${c.h.map((v,i)=>`${(i/(c.h.length-1)*300).toFixed(1)},${(68-v*.64).toFixed(1)}`).join(' ')}"/></svg>`:'';
+ d.className='gkl gkrd';d.style.cssText=`--gd:${gkvTone(gkcCol(),-.3)}`;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-notr','');d.innerHTML=`<div class="gkrp"><button class="gkx" aria-label="${GKC_T('Close','ปิด')}" onclick="gkcShut()">${geaIc('close')}</button><header><b>${esc(z.nm)}</b><small>${esc(z.tm)}${on?` · ${GKC_T('Video style','แนวคลิป')}: ${GKC_T(st[0],st[1])}`:''}</small></header>
+ <dl>${li(GKC_T('Awareness','การรับรู้'),gkrSg(c.aw)+'%')}${li(GKC_T('Fan engagement','ความมีส่วนร่วมของแฟน'),(c.en>=0?'+':'−')+Math.abs(c.en).toFixed(1))}${li(GKC_T('New followers','คนเริ่มตาม'),gkrSg(c.nf+(c.cas||0)))}${c.bk?li(GKC_T('Fans who came back','แฟนที่กลับมา'),gkrSg(c.bk)):''}${li(GKC_T('Positive reactions','เสียงตอบรับบวก'),`${c.pos.toLocaleString()} (${Math.round(c.pos/tot*100)}%)`)}${li(GKC_T('Negative reactions','เสียงตอบรับลบ'),`${c.neg.toLocaleString()} (${Math.round(c.neg/tot*100)}%)`)}${li(GKC_T('Fans more motivated to vote (net)','แฟนที่อยากโหวตมากขึ้น (สุทธิ)'),vt?gkrSg(c.mo)+'%':'—')}${li(GKC_T('Participation compared with no campaign','การร่วมโหวตเทียบกับไม่มีแคมเปญ'),vt?gkrSg(c.pa)+'%':GKC_T('After voting opens','ดูได้เมื่อเปิดโหวต'))}</dl>
+ ${H?`<h3>${GKC_T('Attention over time','กระแสตามเวลา')}</h3>${H}`:''}${c.vi&&on?`<p>${GKC_T('The video went viral outside the fandom.','คลิปนี้ไวรัลออกไปนอกกลุ่มแฟน')}</p>`:''}${c.q&&on?`<p>${GKC_T('Part of the audience was annoyed by what was said.','คนดูบางส่วนไม่พอใจกับคำพูดในคลิป')}</p>`:''}${old.cf?`<p>${GKC_T(`Last campaign (${old.name}): poster ${old.cf[0]}, video ${old.cf[1]}.`,`แคมเปญครั้งก่อน (${old.name}): โปสเตอร์ ${old.cf[0]} คลิป ${old.cf[1]}`)}</p>`:''}
+ <h3>${GKC_T('Poster','โปสเตอร์')} <b>${c.P}</b></h3><ul>${row(GKR_P,c.p)}</ul>${on?`<h3>${GKC_T('Campaign video','คลิปหาเสียง')} <b>${c.V}</b></h3><ul>${row(GKR_V,c.v)}</ul>`:''}</div>`;document.body.appendChild(d);GKL={d,e,ids:[id],id,rd:1,foc:document.activeElement};d.onclick=x=>{if(x.target===d)gkcShut()};d.querySelector('.gkx').focus({preventScroll:true})}
+// ---- one poster, full size -----------------------------------------------------------------------------------------------------------------------------
+let GKL=null;
+function gkcOpenP(id){gkcShut();const e=gkcE();if(!e||!e.cm.c[id])return;const d=document.createElement('div');d.className='gkl';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-notr','');document.body.appendChild(d);GKL={d,e,ids:gkcIds(),id,foc:document.activeElement};gkcShow(id);d.onclick=x=>{if(x.target===d||x.target.classList.contains('gklb'))gkcShut()};
+ let sx=null;d.addEventListener('touchstart',t=>{sx=t.touches.length==1?t.touches[0].clientX:null},{passive:true});d.addEventListener('touchend',t=>{if(sx==null)return;const k=t.changedTouches[0].clientX-sx;sx=null;if(Math.abs(k)>60)gkcGo(k<0?1:-1)},{passive:true})}
+function gkcShow(id){const{d,e}=GKL,z=e.cm.c[id];GKL.id=id;d.innerHTML=`<div class="gklb"><div class="gkim big" style="--b:${z.p.P.a}"><img alt=""><span data-gkt="${id}">${gkcTxt(e,id)}</span></div></div><button class="gkx" aria-label="${GKC_T('Close','ปิด')}" onclick="gkcShut()">${geaIc('close')}</button><button class="gka l" aria-label="${GKC_T('Previous','ก่อนหน้า')}" onclick="gkcGo(-1)">${geaIc('left')}</button><button class="gka r" aria-label="${GKC_T('Next','ถัดไป')}" onclick="gkcGo(1)">${geaIc('right')}</button><div class="gklf"><p><b>${esc(z.nm)}</b><small>${esc(z.tm)}</small></p><button class="gkgo" onclick="gkvPlay(${id})">${geaIc('play')}${GKC_T('Campaign video','ดูคลิปหาเสียง')}</button></div>`;
+ const im=d.querySelector('img'),put=u=>{if(GKL&&GKL.id==id&&im.isConnected&&u){im.src=u;im.classList.add('in')}},lo=GKI.get(`p440|${gkcKey(e,id)}|${z.p.sd}`);if(lo&&lo.url)put(lo.url);gkcArt(e,id,1080,put,1);d.querySelector('.gkx').focus({preventScroll:true})}
+function gkcGo(k){if(!GKL)return;const a=GKL.ids,i=a.indexOf(GKL.id);gkcShow(a[(i+k+a.length)%a.length])}
+function gkcShut(){if(!GKL)return;const f=GKL.foc;GKL.d.remove();GKL=null;try{f&&f.focus({preventScroll:true})}catch(e){}}
+addEventListener('keydown',x=>{if(GKV){if(x.key=='Escape')gkvStop();else if(x.key==' '){x.preventDefault();gkvTog()}else if(x.key=='ArrowRight')gkvNext(1);else if(x.key=='ArrowLeft')gkvNext(-1)}else if(GKL){if(x.key=='Escape')gkcShut();else if(GKL.rd);else if(x.key=='ArrowRight')gkcGo(1);else if(x.key=='ArrowLeft')gkcGo(-1)}});
+// ---- speech: syllables of a line with their time and mouth ------------------------------------------------------------------------------------------------
+const GKV_VO={'า':'a','ะ':'a','ั':'a','ำ':'a','แ':'a','ไ':'a','ใ':'a','ิ':'i','ี':'i','ึ':'i','ื':'i','ุ':'u','ู':'u','เ':'e','โ':'o','อ':'o',a:'a',e:'e',i:'i',o:'o',u:'u',y:'i'};
+function gkvSyl(s,sp,act){const o=[];let t=.28,c=0;const k=(act=='sing'?1.9:1)/sp,D=.155*k;if(/^[….\s]+$/.test(s))return{o,d:2.6};
+ for(const ch of s.toLowerCase()){if(/[.!?。…]/.test(ch)){t+=.26/sp;c=0;continue}if(/[,;:—♪“”]/.test(ch)){t+=.13/sp;c=0;continue}if(ch==' '){t+=(/[ก-๙]/.test(s)?.12:.045)/sp;c=0;continue}const v=GKV_VO[ch];if(v){const l=o.at(-1);if(l&&!c&&/[a-z]/.test(ch)&&l.e>t-.02){continue}o.push({t,e:t+D,v});t+=D;c=0}else if(/[ก-ฮ]/.test(ch)){if(++c>=2){o.push({t,e:t+D*.8,v:'o'});t+=D*.8;c=0}}else if(/[0-9\u3040-\u9fff\uac00-\ud7af]/.test(ch)){o.push({t,e:t+D,v:'aiueo'[ch.charCodeAt(0)%5]});t+=D}else c++}
+ return{o,d:Math.max(1.5,t+.62)}}
+const gkvBeats=(e,id)=>{const v=e.cm.c[id].v;return v.bt.map(b=>{const[k,i]=b[0].split('.'),l=(GKCL[k]||[])[+i];if(!l)return null;const s=gkcLine(e,id,b[0]),y=gkvSyl(s,v.sp,l[4]);let d=y.d;if(l[4]=='duck')d+=.7;if(l[4]=='dance')d=Math.max(d,3.4);if(l[4]=='squat')d=Math.max(d,3.2);if(l[4]=='draw')d+=1.4;if(l[4]=='drink')d+=1.3;return{s,o:y.o,d,ex:l[2],po:l[3],ac:l[4],sh:b[1],mi:b[2],k}}).filter(Boolean)};
+const gkvDur=(e,id)=>gkvBeats(e,id).reduce((a,b)=>a+b.d,0),gkvClock=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+// voice: two formants over a soft pulse, pitched for every member, music far below it
+const GKA={on:(()=>{try{return localStorage.getItem('gk_snd')!='0'}catch(e){return true}})(),c:null,
+ boot(){if(!this.on)return;try{if(!this.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.c=new C();this.g=this.c.createGain();this.g.gain.value=.55;this.g.connect(this.c.destination)}if(this.c.state=='suspended')this.c.resume()}catch(e){}},
+ say(v,d,f,song){if(!this.on||!this.c)return;try{const c=this.c,t=c.currentTime+.01,o=c.createOscillator(),g=c.createGain(),F={a:[850,1350],i:[330,2500],u:[370,1250],e:[560,2100],o:[520,950]}[v]||[500,1400],L=Math.max(.07,d*.92);o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*(song?1:.95),t+L);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(song?.3:.26,t+.022);g.gain.setValueAtTime(song?.28:.22,t+L*.6);g.gain.exponentialRampToValueAtTime(.0008,t+L);
+  F.forEach((z,i)=>{const b=c.createBiquadFilter(),q=c.createGain();b.type='bandpass';b.frequency.value=z;b.Q.value=i?9:6;q.gain.value=i?.55:1;o.connect(b);b.connect(q);q.connect(g)});g.connect(this.g);o.start(t);o.stop(t+L+.03)}catch(e){}},
+ note(f,d,v){if(!this.on||!this.c)return;try{const c=this.c,t=c.currentTime+.01,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+d+.05)}catch(e){}},
+ stop(){if(this.c)try{this.c.suspend()}catch(e){}}};
+const GKV_MU=[[.42,[[0,4,7],[5,9,12],[7,11,14],[0,4,12]]],[.34,[[9,12,16],[5,9,12],[0,7,12],[7,11,14]]],[.52,[[0,7,11],[9,12,16],[2,5,9],[7,11,14]]],[.28,[[0,4,7],[0,5,9],[7,11,14],[5,9,12]]],[.6,[[5,9,12],[4,7,11],[2,5,9],[0,4,7]]],[.38,[[2,5,9],[7,11,14],[4,7,11],[9,12,16]]]];
+// ---- poses of the speaker ----------------------------------------------------------------------------------------------------------------------------------
+function gkvSpec(k,mi,sd){if(GKPA_TWO[k])return{a:k,m:mi&&!['hold','write','sip','desk','clasp','pray','heart2','fists','cheeks'].includes(k)?1:0};if(GKPA_UP[k])return{u:k,w:['belt','down','arm','hip','belt'][(sd|0)%5],m:mi?1:0};return GKPA_LO[k]?{u:k,w:'down',m:mi?1:0}:{a:'desk'}}
+function gkvPts(sp,tilt){const P=gkpPoseDef(sp),f=a=>{if(Array.isArray(a))return{e:[0,0],h:[0,0]};if(!a.f)return{e:a.e,h:a.h};return{e:a.e,h:psHd(a.f,{...P,tilt,rot:0})}};return{...P,L:f(P.L),R:f(P.R),tilt:0,turn:0,legs:0}}
+const gkvMix=(A,B,k)=>{const m=(a,b)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],w=(a,b)=>({e:m(a.e,b.e),h:m(a.h,b.h)});return{...(k<.5?A:B),L:w(A.L,B.L),R:w(A.R,B.R)}};
+// ---- player --------------------------------------------------------------------------------------------------------------------------------------------------
+let GKV=null,GKV_SP=null;const GKV_SHOT=[[1,480,270,0],[1.42,480,316,0],[2.1,480,268,0],[1.6,548,292,0],[1.6,412,292,0],[1.16,480,296,-2.5],[2.7,484,258,1]];
+function gkvPlay(id){const e=gkcE();if(!e||!e.cm.c[id])return;const ids=GKL?GKL.ids:gkcIds();gkcShut();gkvStop(1);GKA.boot();const d=document.createElement('div');d.className='gkv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-notr','');document.body.appendChild(d);document.body.classList.add('gkvon');
+ const z=e.cm.c[id],v=z.v,m=gkcM(id),F=GKV_F,pc=(a,b)=>gkpN(a/b*100)+'%',col=gkcCol(),B=gkvBeats(e,id),tot=B.reduce((a,b)=>a+b.d,0),lay=k=>`<svg data-l="${k}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}"></svg>`;let a=0;B.forEach(b=>{b.t=a;a+=b.d});
+ d.innerHTML=`<div class="gkvb"><div class="gkvs"><div class="gkvc"><img class="gkvg" alt=""><svg class="gkvi" viewBox="0 0 960 540" aria-hidden="true">${gkvSign(v.sg,col,gkcHead(e))}</svg><div class="gkvf" style="left:${pc(480-F.w*F.s/2,960)};top:${pc(GKV_TY-(82-F.y)*F.s,540)};width:${pc(F.w*F.s,960)};height:${pc(F.h*F.s,540)}">${['back','body','face','arms','top','hand'].map(lay).join('')}</div><svg class="gkvi" viewBox="0 0 960 540" aria-hidden="true">${gkvFront(v,z,col,gkcNm(z))}</svg><div class="gkvm" aria-hidden="true"></div></div></div><p class="gkvq" aria-live="polite"></p>
+ <div class="gkvp">${B.map(b=>`<i style="flex:${b.d.toFixed(2)}"><b></b></i>`).join('')}</div><div class="gkvk"><p><b>${esc(z.nm)}</b><small>${esc(z.tm)}</small></p><button onclick="gkvNext(-1)" aria-label="${GKC_T('Previous member','คนก่อนหน้า')}">${geaIc('left')}</button><button class="pl" onclick="gkvTog()" aria-label="${GKC_T('Play / pause','เล่น / หยุด')}">${geaIc('pause')}</button><button onclick="gkvNext(1)" aria-label="${GKC_T('Next member','คนถัดไป')}">${geaIc('right')}</button><button class="sn" onclick="gkvSnd()" aria-label="${GKC_T('Sound','เสียง')}">${geaIc(GKA.on?'snd':'mute')}</button><button onclick="gkvToP()" aria-label="${GKC_T('Poster','โปสเตอร์')}">${geaIc('image')}</button><button onclick="gkvStop()" aria-label="${GKC_T('Close','ปิด')}">${geaIc('close')}</button></div></div>`;
+ const q=s=>d.querySelector(s),L={};d.querySelectorAll('[data-l]').forEach(x=>L[x.dataset.l]=x);const P=GKV={d,e,id,ids,z,v,m,ap:{...z.a},cd:gkcOpen(z.o),B,tot,L,c:q('.gkvc'),f:q('.gkvf'),cap:q('.gkvq'),bars:[...d.querySelectorAll('.gkvp b')],mus:q('.gkvm'),t:0,i:-1,on:1,last:0,u:'gkv_',ft:new Map(),ex:-1,po:null,to:null,ms:12,hr:0,bl:2+Math.random()*2,mt:0,mn:0,f0:(m.gender=='m'?128:232)*v.pi,sy:0};
+ const im=q('.gkvg');gkcPic(`b|${gkcKey(e,id)}|${v.sd}`,()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">${gkvBg(v)}</svg>`,1280,720,u=>{if(u&&GKV===P){im.src=u}},1);
+ try{gkvBeat(P,0);P.raf=requestAnimationFrame(gkvTick)}catch(x){console.error(x);gkvStop()}const pb=q('.pl');pb&&pb.focus({preventScroll:true})}
+const gkvSet=(el,s)=>{if(el._s!==s){el._s=s;el.innerHTML=s}};
+// draws pose Q (and the face when it changed)
+function gkvDraw(P,Q,ex){const keep=P.ex===ex,t0=performance.now(),R=gkvFig(P.m,P.ap,P.cd,Q,ex,P.u,keep);if(!R)return;gkvSet(P.L.back,R.defs+R.back);gkvSet(P.L.body,R.body);gkvSet(P.L.arms,(P.prop||'')+R.arms);gkvSet(P.L.hand,R.hand);gkvSet(P.L.top,R.top);
+ if(!keep){P.ex=ex;const f=(k,mo,sh)=>{const key=ex+mo+sh;let s=P.ft.get(key);if(s==null){s=gkvFeat(P.m,P.ap,mo||sh?gkvEx(ex,mo,sh):ex,P.u);P.ft.set(key,s)}return`<g data-m="${k}" style="display:none">${s}</g>`};const cl=['flat','smile','soft','shy','firm','smirk','sad','frown','wavy','pout'].includes(EXS[ex].mo)?'':({h:'smile',half:'soft'}[EXS[ex].e]||'soft');
+  P.L.face.innerHTML=R.G+R.f0+f('x',cl,0)+f('xb',cl,1)+f('i','part',0)+f('ib','part',1)+f('e','open',0)+f('a',EXS[ex].mo=='big'?'big':'sing',0)+f('o','o',0)+R.f9+R.E;P.L.face._s=null;P.mg={};P.L.face.querySelectorAll('[data-m]').forEach(g=>P.mg[g.dataset.m]=g);P.mk=''}
+ P.ms=P.ms*.6+(performance.now()-t0)*.4}
+function gkvMouth(P,k){if(P.mk===k)return;const a=P.mg[P.mk],b=P.mg[k]||P.mg.x;if(a)a.style.display='none';b.style.display='';P.mk=P.mg[k]?k:'x'}
+function gkvProp(P,b){const h=P.v.h,pr=b.ac=='draw'||b.ac=='board'?'sketch':b.ac=='drink'?'cup':P.v.pr;if(b.ac=='draw')return`<g transform="translate(50 74) scale(1.1 .7)">${GKV_PR.sketch()}</g>`;if(b.ac=='board')return`<g transform="translate(50 60) scale(1.15)">${GKV_PR.sketch()}${gkvDoodle(h,P.v.sd)}</g>`;if(b.ac=='drink')return`<g data-cup transform="translate(47 47)">${GKV_PR.cup(h)}</g>`;if((b.ac=='prop'||b.ac=='plush')&&pr&&GKV_PR[pr])return`<g transform="translate(50 ${pr=='cup'?60:59})">${GKV_PR[pr](h)}</g>`;return''}
+function gkvBeat(P,i){const b=P.B[i],pv=P.B[i-1];P.i=i;P.si=0;const pr=gkvProp(P,b);let k=b.po;if(k=='hold'&&!pr)k='desk';if(b.ac=='drink')k='sip';P.tl=((gkpPoseDef(gkvSpec(k,b.mi,P.v.sd+i)).tilt)||0)+[0,-4,4,-2,3][(P.v.sd+i)%5];const to=gkvPts(gkvSpec(k,b.mi,P.v.sd+i),P.tl);P.prop=pr;
+ if(!P.po||pv&&pv.ac=='duck'){P.po=to;P.tw=null;gkvDraw(P,to,b.ex)}else{P.tw={a:P.po,b:to,k:0};gkvDraw(P,P.po,b.ex)}
+ P.cap.textContent=b.s;P.cap.classList.toggle('sing',b.ac=='sing');const s=GKV_SHOT[b.sh]||GKV_SHOT[1],z=s[0],cx=Math.max(480/z,Math.min(960-480/z,s[1])),cy=Math.max(270/z,Math.min(540-270/z,s[2])),c=P.c.style;c.width=z*100+'%';c.height=z*100+'%';c.left=(50-cx/960*z*100).toFixed(2)+'%';c.top=(50-cy/540*z*100).toFixed(2)+'%';c.transformOrigin=`${(cx/9.6).toFixed(1)}% ${(cy/5.4).toFixed(1)}%`;P.sr=s[3]*(b.mi?-1:1);P.mus.innerHTML=b.ac=='sing'?'<i>♪</i><i>♫</i><i>♪</i>':'';
+ P.bars.forEach((x,j)=>x.style.width=j<i?'100%':'0')}
+const gkvE=(x)=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function gkvTick(now){const P=GKV;if(!P)return;P.raf=requestAnimationFrame(gkvTick);const dt=Math.min(.1,(now-(P.last||now))/1000);P.last=now;if(!P.on||document.hidden)return;P.t+=dt;let b=P.B[P.i],t=P.t-b.t;if(t>=b.d){if(P.i+1>=P.B.length)return gkvEnd(P);gkvBeat(P,P.i+1);b=P.B[P.i];t=P.t-b.t}
+ P.bars[P.i].style.width=Math.min(100,t/b.d*100)+'%';
+ // arms: drawn in a few steps, like animation on twos
+ if(P.tw&&now-(P.fr||0)>75){P.fr=now;P.tw.k+=P.ms>34?.5:P.ms>18?.34:.25;const k=Math.min(1,P.tw.k);P.po=k>=1?P.tw.b:gkvMix(P.tw.a,P.tw.b,gkvE(k));gkvDraw(P,P.po,b.ex);if(k>=1){P.tw=null;P.gt=now+900+Math.random()*900}}
+ else if(!P.tw&&b.ac=='dance'&&now>(P.dn||0)){P.dn=now+430;P.ds=(P.ds||0)+1;const K=['high','fists','up1','open','rock','hips','chest2','wave'];P.tw={a:P.po,b:gkvPts(gkvSpec(K[(P.ds+P.v.sd)%K.length],P.ds%2,1),0),k:.25}}
+ else if(!P.tw&&b.ac=='draw'&&now>(P.dn||0)){P.dn=now+170;const q=gkvPts({a:'write'},0);q.R={e:q.R.e,h:[54+Math.random()*8,72+Math.random()*5]};P.po=q;gkvDraw(P,q,b.ex)}
+ else if(!P.tw&&b.ac!='hold'&&now>(P.gt||0)&&b.o.some(o=>o.t>t)){P.gt=now+1100+Math.random()*1300;const q=JSON.parse(JSON.stringify(P.po)),j=()=>(Math.random()-.5)*5;if(!P.prop&&b.po!='chins'){const w=b.mi?'R':'L',dx=j(),dy=j();q[w].h=[q[w].h[0]+dx,q[w].h[1]+dy];q[w].e=[q[w].e[0]+dx*.4,q[w].e[1]+dy*.4];q.gL=P.po.gL;q.gR=P.po.gR;const base=P.bs===P.i?P.bp:(P.bs=P.i,P.bp=P.po);if(Math.abs(q[w].h[0]-base[w].h[0])<4&&Math.abs(q[w].h[1]-base[w].h[1])<4)P.tw={a:P.po,b:q,k:.25}}}
+ // mouth and voice
+ let sy=null;while(P.si<b.o.length&&b.o[P.si].e<t)P.si++;const o=b.o[P.si];if(o&&o.t<=t){sy=o;if(P.sy!==o){P.sy=o;const n=b.o.length,sing=b.ac=='sing',f=sing?P.f0*1.5*Math.pow(2,[0,2,4,7,4,5,2,0][P.si%8]/12):P.f0*(1+.16*Math.sin(P.si*1.3+P.v.sd)+.1*(1-P.si/n))*(/\?|ไหม|คะ$/.test(b.s)&&P.si>n-3?1.22:1)*(/lip/.test(b.po)?.94:1);GKA.say(o.v,o.e-o.t,f,sing)}}
+ P.bl-=dt;if(P.bl<-.13)P.bl=b.po=='chins'&&b.ac=='hold'?9:1.4+Math.random()*3.4;const sh=P.bl<0;gkvMouth(P,sy&&(t-sy.t)<(sy.e-sy.t)*.72?(sh?'ib':{a:'a',i:'i',u:'o',e:'e',o:'o'}[sy.v]):sh?'xb':'x');
+ // head and body
+ const T=P.t,ac=b.ac,e1=gkvE(t/.4);let hr=P.tl+1.5*Math.sin(T*1.15+P.v.sd)+(sy?.9*Math.sin(T*6.3):0),hx=0,hy=.35*Math.sin(T*1.9),by=.3*Math.sin(T*1.9+.4),br=.5*Math.sin(T*.9),bs=1;
+ if(ac=='bow'){const k=gkvE((t-(b.d-1.5))/.35)*(1-gkvE((t-(b.d-.5))/.4));hy+=11*k;by+=3*k}else if(ac=='lean')bs=1+.11*e1*(1-gkvE((t-b.d+.35)/.35));else if(ac=='nod')hy+=2.6*Math.max(0,Math.sin(Math.min(t,1.5)*8.4));else if(ac=='shake')hr+=6*Math.sin(t*10)*Math.max(0,1-t/1.3);else if(ac=='sway'||ac=='sing')br+=2.6*Math.sin(t*(ac=='sing'?1.8:3));else if(ac=='jump')by-=t<1.1?8*Math.abs(Math.sin(t*5.7)):0;else if(ac=='squat')by+=17*Math.abs(Math.sin(t*3));else if(ac=='duck')by+=104*gkvE((t-.5)/.35);else if(ac=='dance'){br+=3*Math.sin(t*7.3);by-=2.4*Math.abs(Math.sin(t*7.3))}else if(ac=='breath')bs=1+.016*Math.sin(Math.min(Math.PI,t*2.4));else if(ac=='draw')hy+=5*e1;else if(ac=='hold'){hr=P.tl;hy*=.3}
+ const pv=P.B[P.i-1];if(pv&&pv.ac=='duck'&&ac!='duck')by+=104*(1-gkvE(t/.22));P.hr+=(hr-P.hr)*Math.min(1,dt*9);
+ const U=100/GKV_F.h,hd=`translateY(${(hy*U).toFixed(2)}%) rotate(${P.hr.toFixed(2)}deg)`;P.L.back.style.transform=P.L.face.style.transform=P.L.top.style.transform=hd;P.f.style.transform=`translateY(${(by*U).toFixed(2)}%) rotate(${br.toFixed(2)}deg) scale(${bs.toFixed(3)})`;
+ if(ac=='drink'){const c=P.L.arms.querySelector('[data-cup]');if(c){const k=gkvE((t-.3)/.4)*(1-gkvE((t-1.8)/.4));c.setAttribute('transform',`translate(${47+k*1.5} ${47-k*5}) rotate(${-34*k})`)}}
+ P.c.style.transform=`scale(${(1+.035*Math.min(1,t/b.d)).toFixed(4)}) rotate(${P.sr}deg)`;
+ P.mt-=dt;if(P.mt<=0){const M=GKV_MU[P.v.mu%6],c=M[1][Math.floor(P.mn/8)%4],k=P.mn%8,hz=n=>261.63*Math.pow(2,n/12);P.mt+=M[0];P.mn++;const q=sy?.011:.02;if(!k)GKA.note(hz(c[0]-12),M[0]*7,q*1.5);if(ac!='sing'||k%2==0)GKA.note(hz(c[[0,1,2,1,2,1,0,1][k]]+(P.v.mu%2?12:0)),M[0]*2,q)}}
+function gkvEnd(P){P.on=0;P.end=1;P.bars.forEach(x=>x.style.width='100%');gkvMouth(P,'x');P.d.querySelector('.pl').innerHTML=geaIc('play');P.d.classList.add('end')}
+function gkvTog(){const P=GKV;if(!P)return;GKA.boot();if(P.end){P.end=0;P.t=0;P.po=null;P.on=1;P.d.classList.remove('end');gkvBeat(P,0)}else P.on=P.on?0:1;if(!P.on)GKA.stop();P.d.querySelector('.pl').innerHTML=geaIc(P.on?'pause':'play')}
+function gkvSnd(){GKA.on=!GKA.on;try{localStorage.setItem('gk_snd',GKA.on?'1':'0')}catch(e){}GKA.on?GKA.boot():GKA.stop();const b=GKV&&GKV.d.querySelector('.sn');if(b)b.innerHTML=geaIc(GKA.on?'snd':'mute')}
+function gkvNext(k){const P=GKV;if(!P)return;const i=P.ids.indexOf(P.id),ids=P.ids;gkvPlay(ids[(i+k+ids.length)%ids.length]);if(GKV)GKV.ids=ids}
+function gkvToP(){const P=GKV;if(!P)return;gkvStop();gkcOpenP(P.id)}
+function gkvStop(k){const P=GKV;GKV=null;if(!P)return;cancelAnimationFrame(P.raf);P.d.remove();document.body.classList.remove('gkvon');if(!k)GKA.stop()}
+{const f=goView;goView=function(){gkcShut();gkvStop();return f.apply(this,arguments)}}
+// ---- the way in: election page and archive -----------------------------------------------------------------------------------------------------------------------
+function gkcGate(e){if(!gkcHas(e))return e&&e.ap&&e.ap.st=='open'?`<p class="gkwt" data-notr>${geaIc('image')}${GKC_T('Posters and campaign videos of every candidate are made when applications close.','เมื่อปิดรับสมัคร ผู้สมัครทุกคนจะมีโปสเตอร์และคลิปหาเสียงของตัวเอง')}</p>`:'';const n=Object.keys(e.cm.c).length,col=gkcCol(),b=(t,ic,a)=>`<button onclick="ui.gkE='${e.id}';ui.gkT='${t}';goView('gecm')">${geaIc(ic)}<b>${a}</b><small>${GKC_T(`${n} candidates`,`ผู้สมัคร ${n} คน`)}</small></button>`;
+ return`<div class="gkgt" data-notr style="--gc:${col};--gi:${gkvInk(col)};--gd:${gkvTone(col,-.3)}">${b('p','image',GKC_T('Election Posters','โปสเตอร์เลือกตั้ง'))}${b('v','film',GKC_T('Campaign Appeal Videos','คลิปหาเสียง'))}</div>`}
+{const f=V.ge;V.ge=function(){let h=f.apply(this,arguments);try{const e=geCur();if(e&&e.st!='done'){if(gkcReady(e)&&!e.cm)gkcMake(e);const g=gkcGate(e);if(g){const i=h.indexOf('<div class="geabd">');h=i>=0?h.slice(0,i+19)+g+h.slice(i+19):g+h}}}catch(x){console.error('campaign',x)}return h}}
+{const f=V.gearch;V.gearch=function(){let h=f.apply(this,arguments);try{const e=geS().list.find(z=>z.id==ui.gea&&z.st=='done');if(gkcHas(e)){const i=h.indexOf('<div class="c gearch">');if(i>=0)h=h.slice(0,i)+gkcGate(e)+h.slice(i)}}catch(x){console.error(x)}return h}}
 
 </script>
 <script>
