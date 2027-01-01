@@ -1818,3 +1818,5 @@ Management › Display, **off by default** (stored with the display options, not
 - `js/ui/stability.js`: opening the browser storage is retried, and the title screen says so when it cannot be read instead of "no saved game".
 
 **In-game look (visual only)** — `js/scenes/bloom-env.js` (30 drawn places, wide + tall, one per category/sub-category; `BENV.key(view,scene)` picks the place, `setScene` shows it and sets `--env` for the page banner), `css/bloom-ui.css` (background, top bar, navigation, banner, titles, pop-ups, motion), `js/ui/bloom-skin.js` (icon family in `ICO`, game logo in the bars). No game rules, buttons or saved data are changed.
+
+**Updates & contact** — `js/ui/updates.js`: announcement shown once per entry on the title screen (`UPD_NEWS`), and Management & Settings › Updates with the Facebook link and the update list (`UPD_LOG`).

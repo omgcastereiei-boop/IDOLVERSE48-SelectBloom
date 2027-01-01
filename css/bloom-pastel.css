@@ -109,3 +109,5 @@ body .bsapp{background:linear-gradient(180deg,#fff8fb,#f6f0fd)}
 .czspi b{font-size:12px;line-height:1.25;color:#6a3a55}
 .czspt{display:block;height:64px;border-radius:8px;background:#dfe9f3;overflow:hidden}.czspt svg{width:100%;height:100%}
 .czspi.sep{border-color:#d86aa0;background:#fff4f9}.czspi.sep .czspt{opacity:1}
+/* updates & contact (js/ui/updates.js) */
+.updfb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.updl{margin:6px 0 0;padding-left:20px;line-height:1.7}.updn{text-align:center}.updn .row{justify-content:center}

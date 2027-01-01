@@ -3388,6 +3388,8 @@ body .bsapp{background:linear-gradient(180deg,#fff8fb,#f6f0fd)}
 .czspi b{font-size:12px;line-height:1.25;color:#6a3a55}
 .czspt{display:block;height:64px;border-radius:8px;background:#dfe9f3;overflow:hidden}.czspt svg{width:100%;height:100%}
 .czspi.sep{border-color:#d86aa0;background:#fff4f9}.czspi.sep .czspt{opacity:1}
+/* updates & contact (js/ui/updates.js) */
+.updfb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.updl{margin:6px 0 0;padding-left:20px;line-height:1.7}.updn{text-align:center}.updn .row{justify-content:center}
 
 </style>
 <style>
@@ -60065,6 +60067,41 @@ V.pstat=function(){const P=h=>`<div class="c psx" data-notr><h2 class="ht">${pst
  <details><summary>${pstT('Table of all days','ตารางรายวัน')}</summary><div class="pstb"><table><thead><tr><th>${pstT('Day','วันที่')}</th><th>${pstT('Players','ผู้เล่น')}</th><th>${pstT('New','ใหม่')}</th><th>${pstT('Highest at once','พร้อมกันสูงสุด')}</th><th>${pstT('Average time','เวลาเฉลี่ย')}</th></tr></thead><tbody>${M.slice().reverse().map(x=>`<tr><th>${pstD(x.day)}</th><td>${N(x.n)}</td><td>${N(x.nw)}</td><td>${N(x.pk)}</td><td>${pstH(pstAv(x))}</td></tr>`).join('')}</tbody></table></div></details>
  <p class="st">${pstT('Counted only while a game is open and in use. A day starts at midnight in Thailand. Guests are counted per browser; players who log in are counted once on all their devices.','นับเฉพาะตอนเปิดเกมและกำลังเล่นอยู่ ตัดวันตอนเที่ยงคืนเวลาไทย คนที่ไม่ได้เข้าสู่ระบบนับตามเบราว์เซอร์ ส่วนคนที่เข้าสู่ระบบนับเป็นคนเดียวแม้เล่นหลายเครื่อง')}</p>`)};
 {const f=V.manage;V.manage=function(){const h=f.apply(this,arguments);return OCL.on&&PST.id?h+`<p class="st" data-notr style="padding:0 6px">${pstT('The game counts players and play time anonymously, with a random number for this browser.','เกมนับจำนวนผู้เล่นและเวลาเล่นแบบไม่ระบุตัวตน โดยใช้เลขสุ่มของเบราว์เซอร์นี้')}</p>`:h}}
+
+</script>
+<script>
+// =====================================================================================
+//  Updates & contact
+//  · One announcement each time the player enters the game (once per page load, on the title screen).
+//  · Management & Settings › Updates: contact link and the list of recent updates.
+//  To post a new announcement: change UPD_NEWS. To add to the list: put an entry first in UPD_LOG.
+// =====================================================================================
+const UPD_FB='https://www.facebook.com/share/1KJEF9VA81/';
+const updT=(en,th)=>UIP.lang=='th'?th:en;
+const UPD_NEWS={t:['The game now has a Facebook page!','เกมมีเพจ Facebook แล้ว!'],d:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย']};
+const UPD_LOG=[
+ ['2027-01-01',['Facebook page opened','เปิดเพจ Facebook'],[
+  ['Contact us there about bugs and ideas for the game.','ติดต่อเรื่องบัคและข้อเสนอระบบเกมได้ที่เพจ'],
+  ['Updates are now listed on this page.','ดูรายการอัปเดตได้ที่หน้านี้']]],
+ ['2027-01-01',['New look and Costume Studio','โฉมใหม่และสตูดิโอชุด'],[
+  ['Pastel flower colours and a sakura pink logo.','ปรับสีเกมเป็นพาสเทลดอกไม้ และโลโก้สีชมพูซากุระ'],
+  ['Garment parts are filed in their own categories, so you can mix them freely.','แยกชิ้นส่วนเสื้อผ้าลงหมวดต่าง ๆ เลือกผสมกันเองได้'],
+  ['Fixed Theater pages that failed in long saves.','แก้หน้าเธียเตอร์ที่เปิดไม่ได้ในเซฟที่เล่นมานาน']]],
+ ['2027-01-01',['Gallery','แกลเลอรี'],[
+  ['Share groups, members, costumes and covers with other players.','แบ่งปันวง เมมเบอร์ ชุด และปกซีดีกับผู้เล่นคนอื่น'],
+  ['New CD jacket template, poses and a unique face generator.','เพิ่มเทมเพลตปกซีดี ท่าโพส และระบบสุ่มหน้าตาไม่ซ้ำ']]],
+ ['2026-12-31',['Accounts and online save','บัญชีและเซฟออนไลน์'],[
+  ['Save online and continue on another device.','เซฟออนไลน์ แล้วเล่นต่อในเครื่องอื่นได้'],
+  ['New main menu, song picker by team and search for old saves.','หน้าหลักใหม่ เลือกเพลงตามทีมได้ และค้นหาเซฟเก่าได้']]]];
+const updFb=c=>`<a class="b p updfb ${c||''}" href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Open the Facebook page','ไปที่เพจ Facebook')}</a>`;
+const updDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString(UIP.lang=='th'?'th-TH-u-ca-gregory':'en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}};
+function updGo(){ui.mod=null;goView('updates')}
+V.updates=function(){return`<div data-notr><h2 class="ht">${updT('Updates','อัปเดต')}</h2><div class="c"><h3>${updT('Contact us','ติดต่อเรา')}</h3><p>${updT(...UPD_NEWS.d)}</p><div class="row">${updFb()}</div></div>${UPD_LOG.map(([d,t,L])=>`<div class="c"><h3>${updT(...t)}</h3><p class="st">${updDate(d)}</p><ul class="updl">${L.map(x=>`<li>${updT(...x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+{const s=SECS.find(x=>x.k=='manage');if(s&&!s.v.some(x=>x[0]=='updates'))s.v.push(['updates','Updates']);I18N_TH['Updates']='อัปเดต'}
+{const f=V.manage;V.manage=function(){return`<div class="c" data-notr><h3>${updT('Updates and contact','อัปเดตและติดต่อ')}</h3><p class="st">${updT(...UPD_NEWS.d)}</p><div class="row"><button class="b" onclick="updGo()">${updT('See updates','ดูอัปเดต')}</button>${updFb()}</div></div>`+f.apply(this,arguments)}}
+// once per entry: shown over the title screen as soon as it is up
+let UPD_SHOWN=0;
+{const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;ui.mod={t:'html',upd:1,h:`<div data-notr class="updn"><h2 class="ht">ประกาศอัปเดต · Update</h2><p><b>${UPD_NEWS.t[1]}</b></p><p>${UPD_NEWS.d[1]}</p><p class="st">${UPD_NEWS.t[0]} ${UPD_NEWS.d[0]}</p><div class="row"><a class="b p updfb" href="${UPD_FB}" target="_blank" rel="noopener noreferrer">ไปที่เพจ Facebook</a></div></div>`}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
 
 </script>
 <script>
