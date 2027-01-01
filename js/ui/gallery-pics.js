@@ -30,6 +30,20 @@ function glyRows(P,w,h,o={}){const n=P.length,r=n<=5?1:n<=12?2:3,per=Math.ceil(n
 const GLY_POSE=[0,1,0,2,0];
 const glyLine=(L,n=18)=>L.slice(0,n).map((z,i)=>[z[0],z[1],GLY_POSE[i%5]]);
 const glyNmA=m=>mcolTxt(m&&m.name,60),glyAlive=ids=>(ids||[]).map(id=>get(id)||(S.alumni||[]).find(m=>m.id==id)).filter(m=>m&&m.ap!==undefined);
+// ---- a theater song on the stage of the player: her own building and stage light, the saved positions and the costumes --------------------
+// r = {it} a song of the Stage as it is set up now, or {z} a song of a recorded performance (tb = [group, design] of that day).
+// What is needed is read at once, so that the picture can be drawn later; null without performers.
+function glyThSpec(gid,s,r,tb){return glyIn(gid,()=>{const it=r.it,z=r.z;let o=[],rows=[],nc=0,song,cz;if(it){const M=thMem(s,it),F=thForm(s,it,M),sc=thStageCz(s);o=F.o||[];rows=F.rows||[];nc=F.c2!=null?2:F.c!=null?1:0;song=it.song;cz=id=>(it.cz||it.cdz||!sc?thCzOf(it,id):thStageCzOf(s,id))||thCzOf(it,id)}else if(z){o=(z.mem||[]).slice();rows=z.rows&&z.rows.reduce((a,b)=>a+b,0)==o.length?z.rows:fxRows(o.length,1);nc=o.length<=2?0:z.c2!=null?2:1;song=z.song;cz=id=>gaSnapCz({z},{id})}
+ const L=glyAlive(o);if(!L.length)return null;if(L.length!=o.length){o=L.map(m=>m.id);rows=fxRows(o.length,1)}
+ const cm={};o.forEach(id=>{try{cm[id]=cz(id)||null}catch(e){}});const c0=!it&&tb&&TB_LAY[tb[1]]?{g:tb[0],l:tb[1],song}:tbCxOf(s.k,song);if(c0&&!S.songs[song]&&z)c0.t=z.title;
+ const cx=c0?{...c0,mood:tbMood(c0.l,c0)}:null,df=S.songs[song]&&S.songs[song].df;
+ return{gid,o,L,rows:rows.slice(),nc,song,cm,cx,sig:[o,rows,nc,o.map(id=>cm[id]),cx&&[cx.l,cx.mood,cx.g,(grp(cx.g)||{}).name],df&&df.pos&&o.map(id=>df.pos[id]),df&&df.stage]}})}
+const GLY_TW=900,GLY_TH=506;
+async function glyThImg(P){const svg=glyIn(P.gid,()=>{const add=P.L.filter(m=>!get(m.id));if(add.length)S.members.push(...add);try{const f=()=>thStageSvg(++PTC[0],P.o,P.rows,P.nc,id=>P.cm[id]||null,()=>null,0,null,null,null);return gaRaw(()=>P.cx?tbIn(P.cx,f):f())}finally{if(add.length)S.members=S.members.filter(m=>!add.includes(m))}});
+ const v=(/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg)||[0,GLY_TW,GLY_TH]);return glySvgEl(svg.replace('<svg ',`<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="${v[1]*2}" height="${v[2]*2}" `))}
+// fills w × h; only the old stage without a building has another shape and is cut at the sides
+async function glyThDraw(x,P,X,Y,w,h){const i=await glyThImg(P),k=Math.max(w/i.width,h/i.height);x.imageSmoothingQuality='high';x.drawImage(i,X+(w-i.width*k)/2,Y+(h-i.height*k)/2,i.width*k,i.height*k)}
+const glyThPic=(k,n,P)=>glyPic(k,n,1280,720,async()=>{const c=glyCv(1280,720);await glyThDraw(c.getContext('2d'),P,0,0,1280,720);return glyJpg(c)});
 const glyPic=(k,n,w,h,make)=>({k,n,w,h,make}),glyShot=(k,n,w,h,o)=>glyPic(k,n,w,h,()=>glyPaint({w,h,...o}));
 const glyCovPic=(k,n,d)=>{const r=cvHt(d)/512;return glyPic(k,n,640,Math.round(640*r),async()=>{const i=await glyImEl(await exportCov(d,640)),c=glyCv(640,Math.round(640*r)),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return glyJpg(c)})};
 const glyPop=L=>L.slice().sort((a,b)=>(b.pop||0)-(a.pop||0));
@@ -62,8 +76,8 @@ function glyFrom(cat,typ,id){
  if(typ=='rh'){const h=rhS().hist.find(x=>String(x.eid)==id);if(!h)return null;const E=glyRhPack(h),R=(h.rank||[]).slice().sort((a,b)=>a.r-b.r),W=glyAlive(R[0].mem),g=grp(h.gid);
   return{name:h.name,grp:(h.groups||[]).map(z=>z.name).join(', '),tags:['request hour'],meta:{kind:glyTypN('stage','rh'),date:jd(h.date),set:E.items.map((i,n)=>({k:'song',t:i.t,g:i.g,c:i.c,l:i.l,r:E.items.length-n}))},d:E,pics:[glyShot('win',GLY_T('The winning song','เพลงอันดับหนึ่ง'),960,600,{env:'concert',g:()=>glyRows(glyLine(W.map(m=>[m,null])),960,600)}),
    ...R.slice(1,3).filter(z=>glyAlive(z.mem).length).map(z=>glyShot('r'+z.r,'#'+z.r+' '+z.title,960,600,{env:'concert',g:()=>glyRows(glyLine(glyAlive(z.mem).map(m=>[m,null])),960,600)}))]}}
- if(cat=='stage'){const q=glyStages(typ).find(z=>z.id==id);if(!q)return null;const d=glyStagePack(q),T=glyTypN('stage',typ);return glyIn(q.K.gid,()=>{const s=q.s,its=thAll(s).filter(it=>!q.u||thPt(it)=='unit'&&String(it.unit)==String(q.u.id)),line=it=>{const M=thMem(s,it),ord=(thForm(s,it,M)||{}).o||[];return glyAlive(ord.length?ord:M.map(x=>x&&x.id?x.id:x)).map(m=>[m,thCzOf(it,m.id)])};
-   const seen=new Set(),pics=[];its.forEach(it=>{if(pics.length>=6)return;let P=[];try{P=line(it)}catch(e){console.error(e)}if(!P.length)return;const o=S.songs[it.song],k=P.slice(0,3).map(z=>z[0].id+csH(z[1]||{})).join();if(seen.has(k))return;seen.add(k);pics.push(glyShot('s'+it.id,(o&&o.title)||T,960,600,{env:'theater',g:()=>glyRows(glyLine(P),960,600)}))});
+ if(cat=='stage'){const q=glyStages(typ).find(z=>z.id==id);if(!q)return null;const d=glyStagePack(q),T=glyTypN('stage',typ);return glyIn(q.K.gid,()=>{const s=q.s,its=thAll(s).filter(it=>!q.u||thPt(it)=='unit'&&String(it.unit)==String(q.u.id));
+   const seen=new Set(),pics=[];its.forEach(it=>{if(pics.length>=6)return;let P=null;try{P=glyThSpec(q.K.gid,s,{it})}catch(e){console.error(e)}if(!P)return;const o=S.songs[it.song],k=P.o.slice(0,3).map(id=>id+csH(P.cm[id]||{})).join();if(seen.has(k))return;seen.add(k);pics.push(glyThPic('s'+it.id,(o&&o.title)||T,P))});
    const row=(i,e)=>({k:i.k,t:i.t||i.name,g:i.g,c:i.c,l:i.l,u:i.u!=null&&d.un[i.u]?d.un[i.u].n:'',...(e?{e:1}:{})});
    return{name:q.u?q.u.name:s.name,grp:(grp(q.K.gid)||{}).name||'',tags:[],meta:{kind:T+(q.u?' · '+s.name:s.no?' · '+thLabel(s.k)+' '+ordN(s.no)+' Stage':' · '+thLabel(s.k)),set:[...d.items.map(i=>row(i)),...(d.enc.on?d.enc.items.map(i=>row(i,1)):[])],units:d.un.map(u=>u.n),pcs:[]},d,pics}})}
  if(typ=='song'){const g=csGroups().find(x=>x.key==id);if(!g)return null;const ds=g.it.slice(0,64).map(e=>({p:glyCzCut(e.p),name:mcolTxt(e.d.name)||'Costume',c:e.c?1:0,o:e.o?1:0})),M=glyPop(S.members.filter(isAct)).concat(S.members);

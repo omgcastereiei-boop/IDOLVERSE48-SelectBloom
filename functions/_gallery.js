@@ -11,7 +11,7 @@
 //  · A group may carry an archive (g_ar): the data of its showcase pages. It is only ever read (GET g/arc), is never a
 //    package and cannot be downloaded or imported. Its pictures belong to the creation like all others.
 // =====================================================================================
-const DAY=864e5,HR=36e5,PG=24,IMG=360000,DATA=900000,RPN=5,GIM=26,GMAX=12;
+const DAY=864e5,HR=36e5,PG=24,IMG=360000,DATA=900000,RPN=5,GIM=46,GMAX=12;
 const CAT={group:['group'],member:['look'],single:['single','album'],stage:['theater','team','unit','solo','revival','rh'],costume:['song','set'],cover:['tpl'],concert:['concert']};
 const DL=new Set(['member','stage','costume','cover']);           // the only categories that may carry a package
 const WHY=['copy','bad','spam','real','hate','other'];

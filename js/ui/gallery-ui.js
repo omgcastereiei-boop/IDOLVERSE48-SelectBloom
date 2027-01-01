@@ -170,7 +170,7 @@ const GLY_SHARE={member:['Players get the face, hair, eyes and body only. Name, 
 async function glyPublish(){const U=GLY.up;if(!U||U.busy||U.dup||!glyNeed(1))return;const say=t=>{U.st=t;const e=document.getElementById('glypst');if(e)e.textContent=t},no=t=>{say(t);toast(t,'err')};
  if((U.name||'').trim().length<2)return no(glyErr({err:'name0'}));if(!U.mode)return no(GLY_T('Choose Showcase or Downloadable.','เลือกโชว์เคสหรือดาวน์โหลดได้ก่อน'));const P=[U.cov,...U.sel].map(k=>U.pics.find(p=>p.k==k)).filter(p=>p&&!p.x);if(!P.length)return no(glyErr({err:'noimg'}));
  U.busy=1;const b=document.getElementById('glypb_');if(b)b.disabled=true;
- try{if(U.F&&U.F.arc&&U.edit){const a=U.ar?(await oclCall('GET','g/arc?id='+U.edit,null,{ms:60000})).a:null;if(a)P.forEach(p=>{if(a.ph&&a.ph[p.k]==p.hs)p.key=gaKeyOf(a,p.k)||p.key})}
+ try{if(U.F&&U.F.arc&&U.edit){const a=U.ar?(await oclCall('GET','g/arc?id='+U.edit,null,{ms:60000})).a:null;if(a)P.forEach(p=>{p.key=gaSame(a,p)||p.key})}
   let i=0;for(const p of P){i++;if(p.key)continue;say(GLY_T(`Sending picture ${i} of ${P.length}…`,`กำลังส่งรูป ${i} จาก ${P.length}…`));if(!p.j)try{p.j=await p.make()}catch(e){if(!p.sh)throw e;console.error(e);continue}p.key=(await oclCall('PUT','g/im',p.j,{text:1,ms:90000})).k}
   say(GLY_T('Publishing…','กำลังเผยแพร่…'));const meta={...(U.F?U.F.meta:U.meta||{})};if(['group','single','concert'].includes(U.cat))meta.concept=U.concept||'';
   const B={...(U.edit?{id:U.edit}:{cat:U.cat,typ:U.typ}),mode:U.mode,name:U.name,grp:U.grp,descr:U.descr,tags:glyTags(U.tags),meta,imgs:P.map(p=>p.key).filter(Boolean),note:U.note||''};if(U.mode=='d'&&U.F&&U.F.d)B.pack=glyPack(U.cat,U.typ,U.F.d);if(U.F&&U.F.arc)B.arc=U.F.arc.arc(p=>(P.find(z=>z.k==p.k)||{}).key);
