@@ -1757,6 +1757,10 @@ Garments (tops, dresses, skirts / trousers, outerwear, collars, sleeves) are div
 
 Pack supplied by the producer: 115 presets in the groups Idol Styles Costume (42), B3 (61) and K5 (12), with all their separate, recolourable pieces (prefixes `pa cs gb rb sn sm tn pj js tm jd ys bs bc pr sa gk er wn`). Loaded after every other costume script; presets are appended, so older preset numbers stay the same.
 
+## Song costumes, K5 part 2 and A1 (`js/art/cz-k5a1.js`)
+
+Pack supplied by the producer, loaded right after `cz-pinac.js`: 39 presets. Group K5 (20 more): Ai no Iro, Dakishimeraretara, Mushi no Ballad, Furi Shite Mane Shite, Plaid Punk School, Glen Check Jumpsuit. New group A1 (19): Party ga Hajimaru yo, Skirt Hirari, Classmate, Anata to Christmas Eve (with a stage piano prop), Kiss wa Dame yo, Hoshi no Ondo, Sakura no Hanabiratachi, Aozora no Soba ni Ite. Each song is its own block (prefixes `ai dk mb fm ns js pg hi cm ac kd hn sz`). The last block (`ts`) redraws the game's T-shirts under their old keys and adds jeans, a denim skirt and a studded belt. The parts of the new garments are in `cz-parts.js`; the T-shirt entries there keep the part ids old saves use.
+
 ## H2 outfits, part 3 (`js/art/cz-h2d.js`, `js/ui/cz-h2d-ui.js`)
 
 - 22 more looks in the preset group "H2" (57 in all): dark blazer with gold and red piping (buttoned / open); four wedding dresses with flowers in the hair, long gloves and a bow behind; four fringed western designs, each in yellow, orange, red and blue.
