@@ -1669,6 +1669,7 @@ CD Cover Studio → "Smart cover" tab. It fills the normal editable cover design
 - `js/ui/cover-gen.js` engine: 21 concepts, 20 text styles, 12 layouts, 12 photo arrangements, member choice, costume colours → palette, layout measuring (faces, texts, logo, decorations). Each run tries several candidates and keeps the cleanest
 - `js/ui/cover-genui.js` tab, settings per Type, all-Types preview, quality check before Confirm (advice only)
 - `js/ui/cover-shoot.js` photoshoot costumes of one cover; the release, stage and equipped outfits never change
+- `js/art/poses-jacket.js` 18 CD jacket poses (ids 200-217, pose group "CD jacket")
 - `js/ui/cover-cutout.js` Template tab: "Summer sticker jacket" template, sticker outline for everyone (round, shadow), packed rows, outfit colours by row (`d.tp`, costumes through `d.pc`), title mark as its own piece
 - `js/ui/cover-bged.js` background editor and own presets (`S.cvBgP`)
 

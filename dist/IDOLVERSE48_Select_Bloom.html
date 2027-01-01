@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="412590ee57">
+<meta name="art-v" content="0065bd075e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -56748,6 +56748,26 @@ const sedLog=p=>{const L=(p.sa&&p.sa.ed)||[];if(!L.length)return'';const N=a=>a.
 </script>
 <script>
 // =====================================================================================
+//  CD jacket poses (ids 200-217, group "jacket"): hands by the face, hair and chest, arm over the head, leaning in.
+//  Same description as js/art/poses-x.js, so they work in every pose picker, with every outfit and every member.
+// =====================================================================================
+PSX_CAT.splice(1,0,['jacket','CD jacket','ปกซีดี']);
+{const A=(id,en,th,o)=>{psAdd(id,'jacket',en,th,o);NPOSE[id]=()=>psPz(PSX[id])},two=(id,en,th,o)=>{A(id,en+' (left)',th+'ซ้าย',o);A(id+1,en+' (right)',th+'ขวา',psMir(o))},rel=[14,6],hip={e:[78,66],h:[62,78]};
+ two(200,'Hand on the cheek, arm folded','แตะแก้มกอดแขน',{tilt:-5,L:{e:[30,65],f:[22,88]},gL:'cheek',R:{e:[69,68],h:[37,69]},top:'L',ex:14});
+ two(202,'Both hands by the cheek','สองมือแนบแก้ม',{tilt:-9,L:{e:[25,61],f:[17,84]},gL:'cheek',R:{e:[58,67],f:[24,98]},gR:'cheek',top:'L',ex:13});
+ A(204,'Hands crossed on the chest','ไขว้มือแตะอก',{L:{e:[31,65],h:[57,54]},gL:'flat',R:{e:[69,65],h:[43,54]},gR:'flat',ex:14});
+ A(205,'Hands clasped under the chin','กุมมือใต้คาง',{tilt:4,L:{e:[32,65],f:[47,109]},R:{e:[68,65],f:[53,109]},gL:'none',gR:'clasp',ex:13});
+ two(206,'Hand behind the head','มือแตะหลังหัว',{tilt:4,L:{e:[17,33],f:[22,46]},behind:'L',R:rel,gR:'relax',ex:14});
+ two(208,'Arm over the head','ยกแขนพาดหัว',{tilt:7,rot:-3,L:{e:[19,21],f:[44,8]},gL:'flat',behind:'L',R:hip,ex:13});
+ two(210,'Fist under the chin','กำมือใต้คาง',{tilt:3,R:{e:[66,69],f:[55,106]},gR:'fist',L:{e:[31,68],h:[62,72]},top:'R',ex:14});
+ two(212,'Hand on the shoulder','มือแตะไหล่',{tilt:5,L:{e:[35,63],h:[60,51]},gL:'flat',R:rel,gR:'relax',ex:13});
+ two(214,'Leaning in, hand on the chest','เอนตัวเข้ามา มือแตะอก',{rot:9,tilt:17,L:{e:[30,66],h:[50,56]},gL:'flat',R:[10,2],gR:'relax',ex:15});
+ A(216,'Fists under the chin','กำสองมือใต้คาง',{tilt:-5,L:{e:[29,64],f:[36,106]},gL:'fist',R:{e:[71,64],f:[64,106]},gR:'fist',ex:17});
+ A(217,'Hands on the headband','สองมือแตะที่คาดผม',{tilt:-4,L:{e:[19,45],f:[13,40]},gL:'cheek',R:{e:[81,45],f:[87,40]},gR:'cheek',ex:13})}
+
+</script>
+<script>
+// =====================================================================================
 //  IDOLVERSE48: Select Bloom! — CD Cover Studio: "Template" tab, sticker cut-out covers
 //  · Template "Summer sticker jacket": title band, sea background, the whole Senbatsu as cut-outs in packed rows, the back rows
 //    in colour groups and the front rows in white. Title, group name and coupling title are the player's own.
@@ -56785,11 +56805,11 @@ function tpRows(n,R){let best=null;for(let k=1;k<=Math.min(6,n);k++){const S0=Ar
  C.forEach((c,j)=>{const s=b*S0[j];if(j)y+=TP_GAP*s+eg;const sp=c>1?Math.min(62*s,(R.w-50*s)/(c-1)):0,off=j&&C[j-1]==c&&c>1?Math.min(sp*.25,R.w/2-25*s-sp*(c-1)/2):0;for(let i=0;i<c;i++){const t=c>1?i/(c-1)*2-1:0;P.push({j,i,c,x:R.x+R.w/2+(i-(c-1)/2)*sp+off*(j%2?1:-1),y:y+(c>2?(i%2?-1:1)*2.600*s:0)+Math.abs(t)*3*s*(j==k-1?1:-.5),s,r:-t*3+((i*7+j*5)%5-2)*1.300})}});return{P,k}}
 // members from the front: Center, then the rows of the formation
 function tpOrder(ids,d){const P=cvPool(),c=cgCenters(ids),q=id=>{const x=P.map&&P.map.get(id);return(c.includes(id)?-100:0)+(x?x.r*40+x.n*.1:20)};const fm=Math.max(1,...ids.map(i=>get(i).fans||0));return ids.map((id,i)=>[id,P.map?q(id):(c.includes(id)?-100:0)-(get(id).fans||0)/fm,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}
-const TP_POSE=[0,7,8,3,1,163,187,182,180,181],TP_EX=[1,2,12,13,2,1,11,3];
+const TP_POSE=[200,204,212,205,209,214,211,187,203,206,163,215,217,201,207,213,216,210],TP_EX=[1,2,12,13,2,1,11,3];
 function tpPlace(d,ids,R,o={}){const{P,k}=tpRows(ids.length,R),old={};d.layers.forEach(l=>{if(l.t=='m')old[l.mid]=old[l.mid]||l});const lk=d.layers.filter(l=>l.t=='m'&&l.lock).map(l=>l.mid),rows=[];P.forEach(p=>(rows[p.j]=rows[p.j]||[]).push(p));let q=0;const L=[];
  for(let j=k-1;j>=0;j--){const c=rows[j].slice().sort((a,b)=>Math.abs(a.i-(a.c-1)/2)-Math.abs(b.i-(b.c-1)/2));c.forEach(p=>p.id=ids[q++])}
  P.forEach((p,n)=>{const id=p.id;if(id==null||lk.includes(id))return;const o0=old[id],l=o0&&!o.fresh?o0:mkM(id);if(l!==o0){if(d.cmode)inh(l,d);if(o0){l.id=o0.id;['cd','pck','rvm','czSrc'].forEach(f=>{if(o0[f]!=null)l[f]=o0[f]})}if(!l.cd){const c=cgBaseCz(id);if(c)l.cd=czClone(c)}}
-  if(o.fresh){l.pose=p.id===ids[0]?7:TP_POSE[(n*3+p.j)%TP_POSE.length];l.ex=TP_EX[(n*5+1)%TP_EX.length];l.fl=(n+p.j)%2;if(cgHeld(l.cd||cgCzOf(d,id)))l.pose=0}
+  if(o.fresh){l.pose=p.id===ids[0]?210:TP_POSE[n%TP_POSE.length];l.ex=TP_EX[(n*5+1)%TP_EX.length];l.fl=0;if(cgHeld(l.cd||cgCzOf(d,id)))l.pose=0}
   const a=p.r*Math.PI/180,f=69-cgOff(l.cd||cgCzOf(d,id));l.s=+p.s.toFixed(3);l.r=+p.r.toFixed(1);l.x=+(p.x-f*p.s*Math.sin(a)).toFixed(1);l.y=+(p.y+f*p.s*Math.cos(a)).toFixed(1);delete l.crop;l.hide=0;if(l.sk||o.sk)l.sk={c:(l.sk&&l.sk.c)||'#ffffff',sh:1,...(l.sk||{}),w:tpW(l),rd:1};l._o=p.j*100+(p.i%2?50:0)+p.i+(id===ids[0]?60:0);L.push(l)});
  L.sort((a,b)=>a._o-b._o);const S1=new Set(L);d.layers=d.layers.filter(l=>!S1.has(l)&&!(l.t=='m'&&old[l.mid]===l&&L.some(x=>x.id==l.id)));let at=0;const rk=l=>({bg:0,lay:1,cell:1})[l.gz];d.layers.forEach((l,i)=>{if(rk(l)!=null||l.t=='m')at=i+1});const fm=d.layers.findIndex(l=>l.t=='x'||l.lg);if(fm>=0&&fm<at&&!d.layers.slice(fm).some(l=>rk(l)!=null))at=fm;L.forEach(l=>{delete l._o;l.gz='mem'});d.layers.splice(at,0,...L);
  return P.filter(p=>p.id!=null).map(p=>({id:p.id,j:p.j,x:p.x,k}))}
