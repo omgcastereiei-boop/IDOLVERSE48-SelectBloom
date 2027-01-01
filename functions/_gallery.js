@@ -8,8 +8,10 @@
 //    checks and cleans it again before anything reaches a save. Groups, singles / albums and concerts never have one.
 //  · Moderation: word and link filter, limits per account, reports (5 different people hide an item until it is
 //    reviewed), block. Moderators = login names in the Cloudflare variable GALLERY_MODS (separated by commas).
+//  · A group may carry an archive (g_ar): the data of its showcase pages. It is only ever read (GET g/arc), is never a
+//    package and cannot be downloaded or imported. Its pictures belong to the creation like all others.
 // =====================================================================================
-const DAY=864e5,HR=36e5,PG=24,IMG=360000,DATA=900000,RPN=5;
+const DAY=864e5,HR=36e5,PG=24,IMG=360000,DATA=900000,RPN=5,GIM=26,GMAX=12;
 const CAT={group:['group'],member:['look'],single:['single','album'],stage:['theater','team','unit','solo','revival','rh'],costume:['song','set'],cover:['tpl'],concert:['concert']};
 const DL=new Set(['member','stage','costume','cover']);           // the only categories that may carry a package
 const WHY=['copy','bad','spam','real','hate','other'];
@@ -28,7 +30,9 @@ const T=[
  `CREATE TABLE IF NOT EXISTS g_cm(id INTEGER PRIMARY KEY,cid TEXT NOT NULL,uid INTEGER NOT NULL,t TEXT NOT NULL,at INTEGER NOT NULL,hide INTEGER NOT NULL DEFAULT 0)`,`CREATE INDEX IF NOT EXISTS g_cm_c ON g_cm(cid,id)`,`CREATE INDEX IF NOT EXISTS g_cm_u ON g_cm(uid,at)`,
  `CREATE TABLE IF NOT EXISTS g_rp(k TEXT NOT NULL,ref TEXT NOT NULL,uid INTEGER NOT NULL,ip TEXT NOT NULL,why TEXT NOT NULL,t TEXT NOT NULL,at INTEGER NOT NULL,ok INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(k,ref,uid))`,
  `CREATE TABLE IF NOT EXISTS g_ok(v INTEGER PRIMARY KEY)`];
-export const ginit=db=>gok||(gok=(async()=>{try{await db.prepare('SELECT v FROM g_ok LIMIT 1').first()}catch(e){await db.batch(T.map(q=>db.prepare(q)))}})().catch(e=>{gok=null;throw e}));
+// added later, so it has its own check: databases from before the archives already have g_ok
+const TA=[`CREATE TABLE IF NOT EXISTS g_ar(cid TEXT PRIMARY KEY,uid INTEGER NOT NULL,fp TEXT NOT NULL,h TEXT NOT NULL,day INTEGER NOT NULL,au INTEGER NOT NULL DEFAULT 1,at INTEGER NOT NULL,d TEXT NOT NULL)`,`CREATE INDEX IF NOT EXISTS g_ar_u ON g_ar(uid,fp)`];
+export const ginit=db=>gok||(gok=(async()=>{for(const[q,L]of[['SELECT v FROM g_ok LIMIT 1',T],['SELECT cid FROM g_ar LIMIT 1',TA]])try{await db.prepare(q).first()}catch(e){await db.batch(L.map(x=>db.prepare(x)))}})().catch(e=>{gok=null;throw e}));
 
 // ---- text -------------------------------------------------------------------------------------------------------------------------------
 // plain text only: no markup, no control characters; optional line breaks
@@ -45,7 +49,7 @@ const badTx=(...a)=>a.some(x=>x&&LINK.test(x))?'link':a.some(rude)?'words':'';
 // ---- packages: only plain values, then the shape of the category -------------------------------------------------------------------------
 const KEY=/^[\w-]{1,40}$/,NO=/[<>\u0000-\u0009\u000b-\u001f]|javascript:|data:|https?:|url\s*\(|@import|expression\s*\(/i;
 function plain(v,d,c){if(d>12||++c.n>60000)return false;if(v===null||typeof v=='boolean')return true;if(typeof v=='number')return Number.isFinite(v)&&Math.abs(v)<1e13;if(typeof v=='string')return v.length<=300&&!NO.test(v);
- if(Array.isArray(v))return v.length<=400&&v.every(x=>plain(x,d+1,c));if(typeof v=='object')return Object.keys(v).length<=400&&Object.keys(v).every(k=>KEY.test(k)&&k!='__proto__'&&k!='constructor'&&k!='prototype'&&plain(v[k],d+1,c));return false}
+ if(Array.isArray(v))return v.length<=(c.a||400)&&v.every(x=>plain(x,d+1,c));if(typeof v=='object')return Object.keys(v).length<=400&&Object.keys(v).every(k=>KEY.test(k)&&k!='__proto__'&&k!='constructor'&&k!='prototype'&&plain(v[k],d+1,c));return false}
 const obj=v=>!!v&&typeof v=='object'&&!Array.isArray(v),arr=(v,a,b)=>Array.isArray(v)&&v.length>=a&&v.length<=b,str=(v,n)=>typeof v=='string'&&v.length<=n,only=(o,K)=>Object.keys(o).every(k=>K.includes(k)),idx=(n,m)=>Number.isInteger(n)&&n>=0&&n<m;
 const LOOK=['gd','fc','ey','br','bth','bln','bhy','bag','bsp','mt','mo','feS','feSp','feY','feA','fbS','fbA','fbY','fbX','fmS','fmW','fmY','fmH','hc','hcx','hc2x','ec','ecx','lcx','bc','bcx','sk','skx','ft','bk','bkx','sx','ah','bt'];
 const cos=p=>obj(p)&&Object.keys(p).length>0;
@@ -56,6 +60,12 @@ const SHAPE={
  costume:(d,typ)=>typ=='song'?only(d,['song','ds'])&&str(d.song,100)&&arr(d.ds,1,64)&&d.ds.every(x=>obj(x)&&only(x,['p','name','c','o'])&&str(x.name,40)&&cos(x.p)):only(d,['cz'])&&arr(d.cz,1,30)&&d.cz.every(x=>obj(x)&&only(x,['p','name','style'])&&str(x.name,40)&&cos(x.p)),
  cover:d=>only(d,['ar','bg','fx','layers'])&&['1:1','3:4'].includes(d.ar)&&obj(d.bg)&&str(d.bg.type,12)&&arr(d.layers,1,160)&&d.layers.every(l=>obj(l)&&['m','x','s'].includes(l.t)&&Number.isFinite(l.x)&&Number.isFinite(l.y)&&!('mid' in l)&&!('cd' in l)&&(l.t!='x'||str(l.txt,300)))};
 export function checkPack(cat,typ,o){if(!DL.has(cat))return'nodl';if(!obj(o)||o.iv48g!==1||!only(o,['iv48g','cat','typ','fmt','d'])||o.cat!==cat||o.typ!==typ||!Number.isInteger(o.fmt)||o.fmt<1||o.fmt>99)return'pack';if(!obj(o.d)||!plain(o.d,0,{n:0}))return'pack';try{return SHAPE[cat](o.d,typ)?'':'pack'}catch(e){return'pack'}}
+// the archive of a group: known parts, plain values, every picture one of the creation
+const ARK=['v','day','d','fp','h','g','m','t','r','s','e','p','ph'];
+function checkArc(a,im){if(!obj(a)||!only(a,ARK)||a.v!==1||!Number.isInteger(a.day)||!str(a.fp,24)||!str(a.h,24)||!a.fp||!a.h||!obj(a.g)||!obj(a.p)||!obj(a.ph)||!['m','t','r','s','e'].every(k=>arr(a[k],0,3000)&&a[k].every(x=>typeof x=='object'&&x))||!plain(a,0,{n:0,a:3000}))return'arc';
+ const ks=new Set(im);let n=0;const walk=v=>{if(typeof v=='string'){if(/^[0-9a-f]{32}$/.test(v)){n++;if(!ks.has(v))n=NaN}}else if(v&&typeof v=='object')Object.values(v).forEach(walk)};walk(a.p);return n>0?'':'img'}
+// every text of the archive once, in one pass; the first bad one is named so that the creator can find it
+function arcTx(a){const L=new Set(),walk=v=>{if(typeof v=='string'){if(v.length>2&&!/^[\d:-]+$/.test(v))L.add(v)}else if(v&&typeof v=='object')Object.values(v).forEach(walk)};['g','m','t','r','s','e'].forEach(k=>walk(a[k]));const A=[...L];if(!badTx(A.join(' ; ')))return null;const w=A.find(x=>badTx(x));return w?[badTx(w),w]:null}
 // the information shown on the page of a creation
 function cleanMeta(m){const o={};if(!obj(m))return o;const S=(k,n,nl)=>{const v=txt(m[k],n,nl);if(v)o[k]=v},L=(k,n,f)=>{if(Array.isArray(m[k])){const a=m[k].slice(0,n).map(f).filter(Boolean);if(a.length)o[k]=a}};
  S('concept',300,1);S('prof',500,1);S('center',80);S('song',100);S('venue',100);S('date',40);S('kind',60);S('scale',60);S('gen',60);
@@ -69,15 +79,15 @@ export function jpeg(u){const n=u.length;if(n<200||u[0]!=255||u[1]!=216||u[2]!=2
 
 // ---- helpers ----------------------------------------------------------------------------------------------------------------------------
 const isId=s=>typeof s=='string'&&/^[0-9a-f]{20}$/.test(s),jp=(s,d)=>{try{return JSON.parse(s)}catch(e){return d}};
-const COLS=`c.id,c.cat,c.typ,c.mode,c.name,c.grp,c.tags,c.imgs,c.v,c.made,c.upd,c.likes,c.dls,c.cms,c.bms,c.hide,p.pid,p.disp,p.av,EXISTS(SELECT 1 FROM g_lk WHERE cid=c.id AND uid=?1) lk,EXISTS(SELECT 1 FROM g_bm WHERE cid=c.id AND uid=?1) bm`;
+const COLS=`c.id,c.cat,c.typ,c.mode,c.name,c.grp,c.tags,c.imgs,c.v,c.made,c.upd,c.likes,c.dls,c.cms,c.bms,c.hide,substr(c.descr,1,160) ds,p.pid,p.disp,p.av,EXISTS(SELECT 1 FROM g_lk WHERE cid=c.id AND uid=?1) lk,EXISTS(SELECT 1 FROM g_bm WHERE cid=c.id AND uid=?1) bm`;
 const FROM=`FROM g_cr c JOIN g_prof p ON p.uid=c.uid`,SEEN=`(c.hide=0 AND p.ban=0 OR c.uid=?1)`,NOBL=`NOT EXISTS(SELECT 1 FROM g_bl WHERE uid=?1 AND who=c.uid)`;
 const POP=`(c.likes*3.0+c.dls*2.0+c.bms*2.0+c.cms+1.0)/((?2-c.made)/86400000.0+4.0)`;
-const card=r=>({id:r.id,cat:r.cat,typ:r.typ,mode:r.mode,name:r.name,grp:r.grp,tags:jp(r.tags,[]),im:jp(r.imgs,[])[0]||'',n:jp(r.imgs,[]).length,v:r.v,made:r.made,upd:r.upd,likes:r.likes,dls:r.dls,cms:r.cms,lk:r.lk?1:0,bm:r.bm?1:0,hide:r.hide?1:0,by:{pid:r.pid,n:r.disp,av:r.av}});
+const card=r=>({id:r.id,cat:r.cat,typ:r.typ,mode:r.mode,name:r.name,grp:r.grp,tags:jp(r.tags,[]),im:jp(r.imgs,[])[0]||'',n:jp(r.imgs,[]).length,v:r.v,made:r.made,upd:r.upd,likes:r.likes,dls:r.dls,cms:r.cms,lk:r.lk?1:0,bm:r.bm?1:0,hide:r.hide?1:0,...(r.cat=='group'&&r.ds?{ds:r.ds}:{}),by:{pid:r.pid,n:r.disp,av:r.av}});
 
 // removes everything an account has in the gallery (used when the account is deleted)
 export async function gwipe(db,uid){await ginit(db);const mine='SELECT id FROM g_cr WHERE uid=?1';
  await db.batch([['UPDATE g_cr SET likes=likes-1 WHERE id IN (SELECT cid FROM g_lk WHERE uid=?1)'],['UPDATE g_cr SET bms=bms-1 WHERE id IN (SELECT cid FROM g_bm WHERE uid=?1)'],['UPDATE g_cr SET cms=MAX(0,cms-(SELECT COUNT(*) FROM g_cm m WHERE m.cid=g_cr.id AND m.uid=?1 AND m.hide=0)) WHERE id IN (SELECT cid FROM g_cm WHERE uid=?1)'],
-  ...['g_lk','g_bm','g_cm','g_dt'].map(t=>[`DELETE FROM ${t} WHERE cid IN (${mine})`]),['DELETE FROM g_im WHERE uid=?1'],...['g_lk','g_bm','g_dl','g_cm','g_rp'].map(t=>[`DELETE FROM ${t} WHERE uid=?1`]),['DELETE FROM g_fo WHERE uid=?1 OR who=?1'],['DELETE FROM g_bl WHERE uid=?1 OR who=?1'],['DELETE FROM g_cr WHERE uid=?1'],['DELETE FROM g_prof WHERE uid=?1']].map(([q])=>db.prepare(q).bind(uid)))}
+  ...['g_lk','g_bm','g_cm','g_dt','g_ar'].map(t=>[`DELETE FROM ${t} WHERE cid IN (${mine})`]),['DELETE FROM g_im WHERE uid=?1'],...['g_lk','g_bm','g_dl','g_cm','g_rp'].map(t=>[`DELETE FROM ${t} WHERE uid=?1`]),['DELETE FROM g_fo WHERE uid=?1 OR who=?1'],['DELETE FROM g_bl WHERE uid=?1 OR who=?1'],['DELETE FROM g_cr WHERE uid=?1'],['DELETE FROM g_prof WHERE uid=?1']].map(([q])=>db.prepare(q).bind(uid)))}
 
 // ---- routes -----------------------------------------------------------------------------------------------------------------------------
 export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,H}=X,now=Date.now(),Q=k=>url.searchParams.get(k)||'',get=at.startsWith('GET ');at=at.replace(' g/',' ');
@@ -100,9 +110,11 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
    const q=txt(Q('q'),40).toLowerCase();if(q)add(by=='name'?'instr(lower(c.name),?)>0':by=='by'?'instr(p.dk,?)>0':by=='grp'?'instr(lower(c.grp),?)>0':by=='tag'?'instr(c.tags,?)>0':'(instr(c.q,?)>0 OR instr(p.dk,?'+(a.length+3)+')>0)',by=='tag'?q.replace(/^#/,''):q);
    const o={pop:`${POP} DESC,c.made DESC`,new:'c.made DESC',like:'c.likes DESC,c.made DESC',dl:'c.dls DESC,c.made DESC',upd:'c.upd DESC'}[Q('sort')]||`${POP} DESC,c.made DESC`;
    return J({ok:1,...await list(w.map(x=>'AND '+x).join(' '),a,o,p)})}
-  if(at=='GET c'){const id=Q('id');if(!isId(id))return bad('gone',404);const r=await one(`SELECT ${COLS},c.descr,c.meta,c.fmt,c.uid,p.ban,(SELECT COUNT(*) FROM g_cr z WHERE z.uid=c.uid AND z.hide=0) pn,(SELECT COUNT(*) FROM g_fo WHERE who=c.uid) pf,EXISTS(SELECT 1 FROM g_fo WHERE uid=?1 AND who=c.uid) fo,EXISTS(SELECT 1 FROM g_bl WHERE uid=?1 AND who=c.uid) bl,(SELECT v FROM g_dl WHERE cid=c.id AND uid=?1 AND off=0) dv,(SELECT col FROM g_bm WHERE cid=c.id AND uid=?1) col ${FROM} WHERE c.id=?2`,uid,id);
+  if(at=='GET c'){const id=Q('id');if(!isId(id))return bad('gone',404);const r=await one(`SELECT ${COLS},c.descr,c.meta,c.fmt,c.uid,p.ban,(SELECT COUNT(*) FROM g_cr z WHERE z.uid=c.uid AND z.hide=0) pn,(SELECT COUNT(*) FROM g_fo WHERE who=c.uid) pf,EXISTS(SELECT 1 FROM g_fo WHERE uid=?1 AND who=c.uid) fo,EXISTS(SELECT 1 FROM g_bl WHERE uid=?1 AND who=c.uid) bl,(SELECT au FROM g_ar WHERE cid=c.id) ar,(SELECT v FROM g_dl WHERE cid=c.id AND uid=?1 AND off=0) dv,(SELECT col FROM g_bm WHERE cid=c.id AND uid=?1) col ${FROM} WHERE c.id=?2`,uid,id);
    if(!r||((r.hide||r.ban)&&r.uid!=uid&&!mod))return bad('gone',404);const V=await all('SELECT v,note,at FROM g_dt WHERE cid=? ORDER BY v DESC LIMIT 20',id);
-   return J({ok:1,c:{...card(r),descr:r.descr,meta:jp(r.meta,{}),imgs:jp(r.imgs,[]),fmt:r.fmt,mine:r.uid==uid?1:0,bl:r.bl?1:0,dv:r.dv||0,col:r.col||'',vs:V,by:{pid:r.pid,n:r.disp,av:r.av,cr:r.pn,fo:r.pf,on:r.fo?1:0}}})}
+   return J({ok:1,c:{...card(r),descr:r.descr,meta:jp(r.meta,{}),imgs:jp(r.imgs,[]),fmt:r.fmt,mine:r.uid==uid?1:0,bl:r.bl?1:0,dv:r.dv||0,col:r.col||'',vs:V,...(r.ar==null?{}:{ar:1,au:r.ar}),by:{pid:r.pid,n:r.disp,av:r.av,cr:r.pn,fo:r.pf,on:r.fo?1:0}}})}
+  // the archive of a group showcase: to be read on its pages, there is no download
+  if(at=='GET arc'){const id=Q('id');if(!isId(id))return bad('gone',404);const r=await one('SELECT a.d,c.uid,c.hide,p.ban FROM g_ar a JOIN g_cr c ON c.id=a.cid JOIN g_prof p ON p.uid=c.uid WHERE a.cid=?',id);if(!r||((r.hide||r.ban)&&r.uid!=uid&&!mod))return bad('gone',404);return J({ok:1,a:jp(r.d,null)})}
   if(at=='GET cm'){const id=Q('id'),p=Math.min(100,Math.max(0,parseInt(Q('p'))||0));if(!isId(id))return bad('gone',404);const c=await one('SELECT uid FROM g_cr WHERE id=?',id);if(!c)return bad('gone',404);
    const L=await all(`SELECT m.id,m.t,m.at,m.uid,m.hide,p.pid,p.disp,p.av FROM g_cm m JOIN g_prof p ON p.uid=m.uid WHERE m.cid=?2 AND (m.hide=0 AND p.ban=0 OR m.uid=?1${mod?' OR 1=1':''}) AND NOT EXISTS(SELECT 1 FROM g_bl WHERE uid=?1 AND who=m.uid) ORDER BY m.id DESC LIMIT 31 OFFSET ${p*30}`,uid,id);
    return J({ok:1,more:L.length>30,L:L.slice(0,30).map(m=>({id:m.id,t:m.t,at:m.at,hide:m.hide?1:0,mine:m.uid==uid?1:0,del:uid&&(m.uid==uid||c.uid==uid||mod)?1:0,own:m.uid==c.uid?1:0,by:{pid:m.pid,n:m.disp,av:m.av}}))})}
@@ -110,6 +122,7 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
    if(!r||(r.ban&&r.uid!=uid&&!mod))return bad('gone',404);const C=await all('SELECT cat,COUNT(*) n FROM g_cr WHERE uid=? AND hide=0 GROUP BY cat',r.uid);
    return J({ok:1,p:{pid:r.pid,n:r.disp,bio:r.bio,av:r.av,at:r.made,cr:r.n,fo:r.fo,dls:r.dls,likes:r.likes,on:r.oni?1:0,bl:r.bl?1:0,me:r.uid==uid?1:0,ban:r.ban?1:0,cats:Object.fromEntries(C.map(x=>[x.cat,x.n]))}})}
   if(!u)return bad('auth',401);
+  if(at=='GET arcs')return J({ok:1,L:await all('SELECT a.cid id,a.fp,a.h,a.day,a.au,a.at,c.hide FROM g_ar a JOIN g_cr c ON c.id=a.cid WHERE a.uid=? ORDER BY a.at DESC LIMIT 60',uid)});
   if(at=='GET lib'){const[D,B,F,K]=await db.batch([st(`SELECT d.cid,d.v dv,d.at dat,d.nm,d.cat dcat,${COLS} FROM g_dl d LEFT JOIN g_cr c ON c.id=d.cid AND c.hide=0 LEFT JOIN g_prof p ON p.uid=c.uid WHERE d.uid=?1 AND d.off=0 ORDER BY d.at DESC LIMIT 300`,uid),st(`SELECT b.col,b.at bat,${COLS} FROM g_bm b JOIN g_cr c ON c.id=b.cid JOIN g_prof p ON p.uid=c.uid WHERE b.uid=?1 AND c.hide=0 AND p.ban=0 ORDER BY b.at DESC LIMIT 300`,uid),
     st('SELECT p.pid,p.disp,p.av,(SELECT COUNT(*) FROM g_cr WHERE uid=p.uid AND hide=0) n,(SELECT COUNT(*) FROM g_fo WHERE who=p.uid) fo FROM g_fo f JOIN g_prof p ON p.uid=f.who WHERE f.uid=? AND p.ban=0 ORDER BY f.at DESC LIMIT 200',uid),st('SELECT p.pid,p.disp,p.av FROM g_bl b JOIN g_prof p ON p.uid=b.who WHERE b.uid=? LIMIT 200',uid)]);
    return J({ok:1,dl:D.results.map(r=>({id:r.cid,v:r.dv,at:r.dat,nm:r.nm,cat:r.dcat,c:r.id?card(r):null})),bm:B.results.map(r=>({...card(r),col:r.col})),fo:F.results.map(r=>({pid:r.pid,n:r.disp,av:r.av,cr:r.n,fo:r.fo})),bl:K.results.map(r=>({pid:r.pid,n:r.disp,av:r.av}))})}
@@ -119,7 +132,7 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
  const P=await one('SELECT * FROM g_prof WHERE uid=?',uid);if(P&&P.ban)return bad('ban',403);
  if(at=='PUT im'){if(+(req.headers.get('content-length')||0)>IMG)return bad('big',413);if(await over(db,'gi|'+uid,150,DAY))return bad('many',429);const d=await req.text();if(!d||d.length>IMG||d.length%4||!/^[A-Za-z0-9+/]+={0,2}$/.test(d))return bad('img');let ok=null;try{ok=jpeg(b64(d))}catch(e){}if(!ok)return bad('img');
   const k=rnd(16);await db.batch([st("DELETE FROM g_im WHERE cid='' AND at<?",now-DAY),st("INSERT INTO g_im(k,uid,cid,at,d) VALUES(?,?,'',?,?)",k,uid,now,d)]);return J({ok:1,k})}
- let B={};try{if(+(req.headers.get('content-length')||0)>DATA)return bad('big',413);const t=await req.text();if(t.length>(at=='POST pub'?DATA:6000))return bad('big',413);B=JSON.parse(t)||{}}catch(e){return bad('data')}
+ let B={};try{if(+(req.headers.get('content-length')||0)>DATA)return bad('big',413);const t=await req.text();if(t.length>(at=='POST pub'||at=='POST arc'?DATA:6000))return bad('big',413);B=JSON.parse(t)||{}}catch(e){return bad('data')}
  const lim=async(k,n,ms)=>over(db,k+'|'+uid,n,ms),id=isId(B.id)?B.id:'';
  if(at=='POST prof'){const n=txt(B.n,24),bio=txt(B.bio,200,1),e=badTx(n,bio);if(n.length<2)return bad('pname');if(e)return bad(e);if(await lim('gp',20,DAY))return bad('many',429);const dk=n.toLowerCase();
   if(dk==u.name)return bad('pnlogin');                       // the public name must not give the login name away
@@ -138,7 +151,7 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
   if(act=='ok'||act=='hide'){await db.batch([st(`UPDATE ${k=='c'?'g_cr':'g_cm'} SET hide=? WHERE id=?`,act=='hide'?2:0,k=='c'?ref:+ref),st('UPDATE g_rp SET ok=1 WHERE k=? AND ref=?',k,ref),...(k=='m'?[st('UPDATE g_cr SET cms=(SELECT COUNT(*) FROM g_cm WHERE cid=g_cr.id AND hide=0) WHERE id=(SELECT cid FROM g_cm WHERE id=?)',+ref)]:[])]);return J({ok:1})}
   if(act=='ban'&&o.uid!=uid){await run('UPDATE g_prof SET ban=? WHERE uid=?',B.on?1:0,o.uid);return J({ok:1})}return bad('data')}
  if(at=='POST unlib'){if(!id)return bad('gone',404);await run('UPDATE g_dl SET off=1 WHERE cid=? AND uid=?',id,uid);return J({ok:1})}
- if(at=='POST del'){const c=id&&await one('SELECT uid FROM g_cr WHERE id=?',id);if(!c||c.uid!=uid)return bad('gone',404);await db.batch([...['g_lk','g_bm','g_cm','g_dt','g_im'].map(t=>st(`DELETE FROM ${t} WHERE cid=?`,id)),st("DELETE FROM g_rp WHERE k='c' AND ref=?",id),st('DELETE FROM g_cr WHERE id=?',id)]);return J({ok:1})}
+ if(at=='POST del'){const c=id&&await one('SELECT uid FROM g_cr WHERE id=?',id);if(!c||c.uid!=uid)return bad('gone',404);await db.batch([...['g_lk','g_bm','g_cm','g_dt','g_ar','g_im'].map(t=>st(`DELETE FROM ${t} WHERE cid=?`,id)),st("DELETE FROM g_rp WHERE k='c' AND ref=?",id),st('DELETE FROM g_cr WHERE id=?',id)]);return J({ok:1})}
  if(at=='POST get'){const c=id&&await one('SELECT * FROM g_cr WHERE id=?',id);if(!c||(c.hide&&c.uid!=uid))return bad('gone',404);if(c.mode!='d'||!DL.has(c.cat))return bad('nodl',403);if(await lim('gd',200,DAY))return bad('many',429);const d=await one('SELECT d FROM g_dt WHERE cid=? AND v=?',id,c.v);if(!d||!d.d)return bad('gone',404);
   // a download counts once per player, and not for the creator
   await db.batch([st('INSERT INTO g_dl(cid,uid,v,at,nm,cat) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(cid,uid) DO UPDATE SET v=?3,at=?4,nm=?5,off=0',id,uid,c.v,now,c.name,c.cat),st('UPDATE g_cr SET dls=(SELECT COUNT(*) FROM g_dl WHERE cid=?1 AND uid<>g_cr.uid) WHERE id=?1',id)]);return J({ok:1,v:c.v,name:c.name,d:d.d})}
@@ -148,12 +161,22 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
   if(await lim('gc',8,6e5)||await lim('gC',80,DAY))return bad('many',429);if(await one('SELECT 1 a FROM g_cm WHERE uid=? AND t=? AND at>?',uid,t,now-DAY))return bad('same');
   await db.batch([st('INSERT INTO g_cm(cid,uid,t,at) VALUES(?,?,?,?)',id,uid,t,now),st('UPDATE g_cr SET cms=(SELECT COUNT(*) FROM g_cm WHERE cid=?1 AND hide=0) WHERE id=?1',id)]);return J({ok:1})}
  if(at=='POST cmdel'){const m=await one('SELECT m.cid,m.uid,c.uid o FROM g_cm m JOIN g_cr c ON c.id=m.cid WHERE m.id=?',B.ref|0);if(!m||(m.uid!=uid&&m.o!=uid&&!mod))return bad('gone',404);await db.batch([st('DELETE FROM g_cm WHERE id=?',B.ref|0),st('UPDATE g_cr SET cms=(SELECT COUNT(*) FROM g_cm WHERE cid=?1 AND hide=0) WHERE id=?1',m.cid)]);return J({ok:1})}
+ const setIm=(cid,im)=>[st(`UPDATE g_im SET cid=? WHERE uid=? AND k IN (${im.map(()=>'?').join()})`,cid,uid,...im),st(`DELETE FROM g_im WHERE cid=? AND k NOT IN (${im.map(()=>'?').join()})`,cid,...im)];
+ const setAr=(cid,a)=>st('INSERT INTO g_ar(cid,uid,fp,h,day,au,at,d) VALUES(?1,?2,?3,?4,?5,1,?6,?7) ON CONFLICT(cid) DO UPDATE SET fp=?3,h=?4,day=?5,at=?6,d=?7',cid,uid,a.fp,a.h,a.day,now,JSON.stringify(a));
+ const badT=r=>J({err:r[0],w:r[1].slice(0,100)},400);
+ // the game sends newer records of a group that is already published; name and description stay as the creator wrote them
+ if(at=='POST arc'){const old=id?await one('SELECT c.uid,c.hide,c.meta FROM g_cr c JOIN g_ar a ON a.cid=c.id WHERE c.id=?',id):null;if(!old||old.uid!=uid)return bad('gone',404);
+  if(B.au!==undefined){await run('UPDATE g_ar SET au=? WHERE cid=?',B.au?1:0,id);return J({ok:1,au:B.au?1:0})}if(old.hide)return bad('hidden',403);
+  const im=Array.isArray(B.imgs)?[...new Set(B.imgs)]:[];if(!im.length||im.length>GIM||!im.every(k=>/^[0-9a-f]{32}$/.test(k)))return bad('noimg');const e=checkArc(B.arc,im);if(e)return bad(e);const w=arcTx(B.arc);if(w)return badT(w);
+  const own=await all(`SELECT k FROM g_im WHERE uid=? AND (cid='' OR cid=?) AND k IN (${im.map(()=>'?').join()})`,uid,id,...im);if(own.length!=im.length)return bad('img');if(await lim('gu',60,DAY))return bad('many',429);
+  const m=cleanMeta(B.meta),o=jp(old.meta,{});if(badTx(...metaTx(m)))return bad('words');if(o.concept)m.concept=o.concept;await db.batch([st('UPDATE g_cr SET imgs=?,meta=?,upd=? WHERE id=?',JSON.stringify(im),JSON.stringify(m),now,id),setAr(id,B.arc),...setIm(id,im)]);return J({ok:1,id})}
  if(at=='POST pub'){const old=id?await one('SELECT * FROM g_cr WHERE id=?',id):null;if(B.id&&(!old||old.uid!=uid))return bad('gone',404);if(old&&old.hide)return bad('hidden',403);
   const cat=old?old.cat:B.cat,typ=old?old.typ:B.typ;if(!Object.prototype.hasOwnProperty.call(CAT,String(cat))||!CAT[cat].includes(typ))return bad('data');
   const name=txt(B.name,80),descr=txt(B.descr,1000,1),grp=txt(B.grp,60),note=txt(B.note,120),tags=[...new Set((Array.isArray(B.tags)?B.tags:[]).slice(0,20).map(t=>txt(t,24).toLowerCase().replace(/[#,]/g,'').trim()).filter(Boolean))].slice(0,10),meta=cleanMeta(B.meta);
   if(name.length<2)return bad('name0');const e=badTx(name,descr,grp,note,...tags,...metaTx(meta));if(e)return bad(e);
-  const im=Array.isArray(B.imgs)?[...new Set(B.imgs)]:[];if(!im.length||im.length>7||!im.every(k=>/^[0-9a-f]{32}$/.test(k)))return bad('noimg');
+  const arc=cat=='group'&&B.arc?B.arc:null,har=!!(old&&cat=='group'&&!arc&&await one('SELECT cid FROM g_ar WHERE cid=?',id)),im=har?jp(old.imgs,[]):Array.isArray(B.imgs)?[...new Set(B.imgs)]:[];if(!im.length||im.length>(arc||har?GIM:7)||!im.every(k=>/^[0-9a-f]{32}$/.test(k)))return bad('noimg');
   const own=await all(`SELECT k FROM g_im WHERE uid=? AND (cid='' OR cid=?) AND k IN (${im.map(()=>'?').join()})`,uid,id||'-',...im);if(own.length!=im.length)return bad('img');
+  if(arc){const e=checkArc(arc,im);if(e)return bad(e);const w=arcTx(arc);if(w)return badT(w);if(await one('SELECT 1 a FROM g_ar WHERE uid=? AND fp=? AND cid<>?',uid,arc.fp,id||'-'))return bad('dupg',409);if(!old&&(await one("SELECT COUNT(*) n FROM g_cr WHERE uid=? AND cat='group'",uid)).n>=GMAX)return bad('quota')}
   const mode=B.mode=='d'?'d':'s';if(mode=='d'&&!DL.has(cat))return bad('nodl');let d='',fmt=1;
   if(mode=='d'){if(B.pack){const o=typeof B.pack=='string'?jp(B.pack,null):B.pack,r=checkPack(cat,typ,o);if(r)return bad(r);d=JSON.stringify(o);fmt=o.fmt;if(d.length>DATA-50000)return bad('big',413);
     // free text inside the package is read by players too
@@ -163,9 +186,9 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
   if(old){const cur=mode=='d'?await one('SELECT d FROM g_dt WHERE cid=? AND v=?',id,old.v):null,nd=mode=='d'&&d&&(!cur||cur.d!=d),v=nd?old.v+1:old.v;
    await db.batch([st('UPDATE g_cr SET mode=?,name=?,descr=?,grp=?,tags=?,meta=?,imgs=?,q=?,v=?,fmt=?,upd=? WHERE id=?',mode,name,descr,grp,JSON.stringify(tags),JSON.stringify(meta),JSON.stringify(im),q,v,d?fmt:old.fmt,now,id),
     ...(nd?[st('INSERT OR REPLACE INTO g_dt(cid,v,d,note,at) VALUES(?,?,?,?,?)',id,v,d,note,now),st("UPDATE g_dt SET d='' WHERE cid=? AND v<?",id,v)]:[]),...(mode=='s'?[st("UPDATE g_dt SET d='' WHERE cid=?",id)]:[]),
-    st(`UPDATE g_im SET cid=? WHERE uid=? AND k IN (${im.map(()=>'?').join()})`,id,uid,...im),st(`DELETE FROM g_im WHERE cid=? AND k NOT IN (${im.map(()=>'?').join()})`,id,...im)]);return J({ok:1,id,v})}
+    ...setIm(id,im),...(arc?[setAr(id,arc)]:[])]);return J({ok:1,id,v})}
   const n=await one('SELECT COUNT(*) n FROM g_cr WHERE uid=?',uid);if(n.n>=150)return bad('quota');
   // the same package published twice is a slip, not a second creation
   if(d&&await one('SELECT 1 a FROM g_dt t JOIN g_cr c ON c.id=t.cid AND c.v=t.v WHERE c.uid=? AND t.d=?',uid,d))return bad('dup',409);
-  const nid=rnd(10);await db.batch([st('INSERT INTO g_cr(id,uid,cat,typ,mode,name,descr,grp,tags,meta,imgs,q,v,fmt,made,upd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)',nid,uid,cat,typ,mode,name,descr,grp,JSON.stringify(tags),JSON.stringify(meta),JSON.stringify(im),q,fmt,now,now),st('INSERT INTO g_dt(cid,v,d,note,at) VALUES(?,1,?,?,?)',nid,d,'',now),st(`UPDATE g_im SET cid=? WHERE uid=? AND k IN (${im.map(()=>'?').join()})`,nid,uid,...im)]);return J({ok:1,id:nid,v:1})}
+  const nid=rnd(10);await db.batch([st('INSERT INTO g_cr(id,uid,cat,typ,mode,name,descr,grp,tags,meta,imgs,q,v,fmt,made,upd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)',nid,uid,cat,typ,mode,name,descr,grp,JSON.stringify(tags),JSON.stringify(meta),JSON.stringify(im),q,fmt,now,now),st('INSERT INTO g_dt(cid,v,d,note,at) VALUES(?,1,?,?,?)',nid,d,'',now),st(`UPDATE g_im SET cid=? WHERE uid=? AND k IN (${im.map(()=>'?').join()})`,nid,uid,...im),...(arc?[setAr(nid,arc)]:[])]);return J({ok:1,id:nid,v:1})}
  return bad('path',404)}
