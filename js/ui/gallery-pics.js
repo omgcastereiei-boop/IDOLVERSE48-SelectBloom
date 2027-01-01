@@ -14,7 +14,9 @@ function glyJpg(c,max=270000){let q=.88,b='';for(let i=0;i<9;i++){b=c.toDataURL(
 const GLY_ENV={};
 async function glyEnv(k,tall){const q=k+(tall?1:0);return GLY_ENV[q]||(GLY_ENV[q]=await glySvgEl(BENV.svg(k,tall)))}
 // o: w, h, env (background place) or bg [colour, colour], g: () => SVG inside 0 0 w h, tx: lines of text
-async function glyPaint(o){const c=glyCv(o.w,o.h),x=c.getContext('2d');
+// pictures of the Gallery never carry the election frame / TOP ribbon
+const glyNoGe=f=>{GEDX_OFF++;try{return f()}finally{GEDX_OFF--}};
+async function glyPaint(o){if(o.g){const g=o.g;o={...o,g:function(){return glyNoGe(()=>g.apply(this,arguments))}}}const c=glyCv(o.w,o.h),x=c.getContext('2d');
  if(o.env){const e=await glyEnv(o.env,o.h>o.w),k=Math.max(o.w/e.width,o.h/e.height);x.drawImage(e,(o.w-e.width*k)/2,(o.h-e.height*k)*(o.ey==null?.5:o.ey),e.width*k,e.height*k);if(o.dim){x.fillStyle=o.dim;x.fillRect(0,0,o.w,o.h)}}
  else{const g=x.createLinearGradient(0,0,o.w,o.h),B=o.bg||['#fff4fa','#e6dbfb'];B.forEach((z,i)=>g.addColorStop(i/(B.length-1),z));x.fillStyle=g;x.fillRect(0,0,o.w,o.h)}
  if(o.g){PT_RAW++;PT_INLINE++;let s='';try{s=o.g()}finally{PT_RAW--;PT_INLINE--}x.drawImage(await glySvgEl(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${o.w} ${o.h}" width="${o.w}" height="${o.h}">${s}</svg>`),0,0,o.w,o.h)}
