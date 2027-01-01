@@ -1820,3 +1820,9 @@ Management › Display, **off by default** (stored with the display options, not
 **In-game look (visual only)** — `js/scenes/bloom-env.js` (30 drawn places, wide + tall, one per category/sub-category; `BENV.key(view,scene)` picks the place, `setScene` shows it and sets `--env` for the page banner), `css/bloom-ui.css` (background, top bar, navigation, banner, titles, pop-ups, motion), `js/ui/bloom-skin.js` (icon family in `ICO`, game logo in the bars). No game rules, buttons or saved data are changed.
 
 **Updates & contact** — `js/ui/updates.js`: announcement shown once per entry on the title screen (`UPD_NEWS`), and Management & Settings › Updates with the Facebook link and the update list (`UPD_LOG`).
+
+## General Election phase 1: announcement & applications (`js/ui/ge-apply.js`, `js/ui/ge-apply-ui.js`, `css/ge-apply.css`)
+- The plan (`e.ap`) names a Voting Ticket Single (the single with `p.ge`); the Election Single is always the next number (the single with `p.geNext`) and stays reserved until the results.
+- `saCommit()` opens the applications; `saSteps()` gets the election scenes after the last Senbatsu position (official VTR with 3 templates, or the Producer).
+- Candidates: automatic (first three elections of a member), voluntary (`geaWill()`), mandatory (designated). No withdrawal. `e.parts` always follows `e.ap.c`.
+- Applications close on the release day (`tick`, and again in `geStartVoting`). Elections announced before this system keep the old flow.
