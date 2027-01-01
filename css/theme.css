@@ -3028,3 +3028,5 @@ html[lang=th] .tt3 .ttbtn b,.tt3 .ttbtn b:lang(th){letter-spacing:0}
 .swl button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:56px}
 .swl button span{display:flex;flex-direction:column}.swl small{opacity:.75}
 body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[onclick^="czPickOpen"],[onclick^="plCzCopy"],select[onchange*="CZ_PRESETS"],select[onchange*="plCzLib"],.czpsb,.hkb,.czzx[data-t="text"],.czzx[data-t="logo"],.sw0){display:none!important}
+
+.tpc{display:flex;gap:10px;align-items:flex-start}.tpc>.cvpic{flex:none;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0003}.tpc>div{min-width:0}.tpc .b{margin-top:4px}.tpsw i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}.cvchip.tpgo{background:linear-gradient(135deg,#ffe0ee,#ece4ff);color:#b0407a;font-weight:800}.tpp .cvrow2{flex-wrap:wrap}

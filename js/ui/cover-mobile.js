@@ -35,7 +35,7 @@ function cvStudioRand(){if(typeof RCCV!='undefined'&&RCCV){try{snap();ui.cd=rcCv
   // group drawer + properties + cover tools into one scrolling panel
   const cut=(s,a,b)=>{const i=s.indexOf(a);if(i<0)return[s,'',-1];const j=s.indexOf(b,i);if(j<0)return[s,'',-1];return[s.slice(0,i)+s.slice(j+b.length),s.slice(i,j+b.length),i]};
   let dr,pr,pt,at;[h,dr]=cut(h,'<aside class="cvdrawer','</aside>');[h,pr,at]=cut(h,'<aside class="cvprops','</aside>');[h,pt]=cut(h,'<details class="c cvprod"','</details>');
-  if(at>=0)h=h.slice(0,at)+`<div class="cvpanel cvkeep" data-k="pn">${!cvSelIds().length&&!ui.cvCrop&&ui.cd.bg.type=='jk'||ui.cvTab=='gen'?dr+pr:pr+dr}${pt}</div>`+h.slice(at);
+  if(at>=0)h=h.slice(0,at)+`<div class="cvpanel cvkeep" data-k="pn">${!cvSelIds().length&&!ui.cvCrop&&ui.cd.bg.type=='jk'||ui.cvTab=='gen'||ui.cvTab=='tp'?dr+pr:pr+dr}${pt}</div>`+h.slice(at);
   h=h.replace('<div class="cvx">',`<div class="cvx ${cvmIsMob()?'cvmob':''}">`)}catch(e){console.error(e)}return h}}
 // ---- sizing: the workspace fills the visible screen between the app header and the bottom tab bar -------------------------
 function cvmLayout(){const x=document.querySelector('.cvx');if(!x)return;const mob=cvmIsMob();x.classList.toggle('cvmob',mob);const st=document.getElementById('cvstage');

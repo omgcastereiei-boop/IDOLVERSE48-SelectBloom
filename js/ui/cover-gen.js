@@ -150,11 +150,11 @@ function cgEval(d){const H=cvHt(d),L=(d.layers||[]).filter(l=>!l.hide),M=L.map((
   F.forEach(q=>{if(q.i<=i)return;const s=q.l.s,dx=f.x-q.l.x,dy=f.y-q.l.y;if(q.l.crop){const b=q.l.crop,X=dx/s+50,Y=dy/s+100;if(X<b.x-6||X>b.x+b.w+6||Y<b.y-6||Y>b.y+b.h+6)return}
    // head of the front member (radius 17) or her body over this face
    const hd=Math.hypot(f.x-q.f.x,f.y-q.f.y),nr=(f.r*.72+q.f.r*1.05);if(hd<nr)E.push({k:'cover',id:l.id,by:q.l.id,w:5*c*(1-hd/nr)+1.2});else if(Math.abs(dx)<(13*s+f.r*.45)&&dy>-52*s&&dy<90*s)E.push({k:'cover',id:l.id,by:q.l.id,w:4*c})})});
- const X=L.map((l,i)=>[l,i]).filter(x=>x[0].t=='x'&&String(x[0].txt||'').trim()),B=X.map(([l,i])=>({l,i,b:cgTbox(l)})),G=L.map((l,i)=>[l,i]).filter(x=>x[0].lg).map(([l,i])=>({l,i,b:cgLbox(l)}));
+ const X=L.map((l,i)=>[l,i]).filter(x=>x[0].t=='x'&&x[0].name!='Title mark'&&String(x[0].txt||'').trim()),B=X.map(([l,i])=>({l,i,b:cgTbox(l)})),G=L.map((l,i)=>[l,i]).filter(x=>x[0].lg).map(([l,i])=>({l,i,b:cgLbox(l)}));
  const inn=(b,l)=>l&&l.bgx&&l.bgx.on?b:({x:b.x+b.w*.04,y:b.y+b.h*.12,w:b.w*.92,h:b.h*.76});
  B.concat(G).forEach(({l,i,b})=>{const ti=l.name=='Single Title';const mg=ti?7:-2;if(b.x<mg||b.y<mg||b.x+b.w>512-mg||b.y+b.h>H-mg)E.push({k:'out',id:l.id,w:ti?4:2});F.forEach(q=>{if(q.i<i&&cgHit(q.f,inn(b,l)))E.push({k:l.lg?'logoface':'textface',id:l.id,by:q.l.id,w:ti?5:4});else if(q.i>i&&(cgHit(q.f,inn(b,l))))E.push({k:'hidtext',id:l.id,by:q.l.id,w:3})})});
  for(let a=0;a<B.length;a++)for(let b=a+1;b<B.length;b++)if(cgBx(inn(B[a].b),inn(B[b].b)))E.push({k:'texts',id:B[a].l.id,by:B[b].l.id,w:3});G.forEach(g=>B.forEach(b=>{if(cgBx(inn(g.b),inn(b.b)))E.push({k:'logotext',id:g.l.id,by:b.l.id,w:3})}));
- L.forEach((l,i)=>{if(l.t!='s'||l.lg||l.gz=='bg'||l.gz=='lay'||(cvElInfo(l.k,l.ev)||{}).hit=='frame'||(CVEL.E[l.k]||{}).full||(l.op!=null&&l.op<.35))return;const w=40*l.s,b={x:l.x-w/2,y:l.y-w/2,w,h:w};F.forEach(q=>{if(q.i<i&&cgHit({...q.f,r:q.f.r*.8},b))E.push({k:'decoface',id:l.id,by:q.l.id,w:3})})});return E}
+ L.forEach((l,i)=>{if(l.t!='s'||l.lg||l.gz=='bg'||l.gz=='lay'||l.gz=='over'||(cvElInfo(l.k,l.ev)||{}).hit=='frame'||(CVEL.E[l.k]||{}).full||(l.op!=null&&l.op<.35))return;const w=40*l.s,b={x:l.x-w/2,y:l.y-w/2,w,h:w};F.forEach(q=>{if(q.i<i&&cgHit({...q.f,r:q.f.r*.8},b))E.push({k:'decoface',id:l.id,by:q.l.id,w:3})})});return E}
 const cgCost=d=>cgEval(d).reduce((s,e)=>s+e.w,0);
 // ---- building the parts ----------------------------------------------------------------------------------------------------------------
 const CG_RANK={bg:0,lay:1,cell:1.5,mem:2,over:3,dec:4,tx:5,logo:6},cgZ=l=>l.gz||(l.t=='m'?'mem':l.lg?'logo':l.t=='x'?'tx':null);
