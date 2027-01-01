@@ -3,7 +3,7 @@
 .gk :is(h2,p):not(#_){all:unset;display:block}.gk button{font-family:inherit;cursor:pointer}
 .gkh{position:relative;background:linear-gradient(115deg,var(--gc),var(--gd));color:var(--gi);padding:14px clamp(14px,4vw,44px) 26px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
 .gkh>div{flex:1 1 320px;min-width:0}.gkh small{font:700 14px 'M PLUS Rounded 1c','Noto Sans Thai Looped',sans-serif}
-.gk .gkh h2:not(#_):not(#_){font:400 clamp(25px,5.4vw,56px)/1.05 'Dela Gothic One','Mitr',sans-serif;color:inherit;margin:4px 0 6px;overflow-wrap:break-word}.gk .gkh p:not(#_):not(#_){font-size:15px}
+.gk .gkh h2:not(#_):not(#_){font:800 clamp(25px,5.4vw,56px)/1.05 'Kanit',sans-serif;font-weight:800;color:inherit;margin:4px 0 6px;overflow-wrap:break-word}.gk .gkh p:not(#_):not(#_){font-size:15px}
 .gkbk{flex:1 0 100%;display:flex;align-items:center;gap:4px;min-height:44px;background:none;border:0;color:inherit;font-size:14px;font-weight:600;padding:0}
 .gks{min-height:44px;max-width:100%;border-radius:4px;border:1px solid var(--gi);background:#fff;color:var(--tx);padding:0 10px;font-size:14px}
 .gkt{display:flex;border-bottom:1px solid var(--ln);background:#fff;padding:0 clamp(6px,4vw,44px)}
@@ -12,7 +12,7 @@
 .gkf{display:flex;gap:12px;align-items:flex-end;padding:16px clamp(14px,4vw,44px)}
 .gkf label{display:grid;gap:4px;font-size:13px;color:var(--mu);flex:0 1 220px;min-width:0}
 .gkf :is(select,input):not(#_){min-height:44px;width:100%;border:1px solid #cdbfc4;border-radius:4px;background:#fff;color:var(--tx);font-size:16px;padding:0 10px;margin:0;box-sizing:border-box}
-.gkct{margin-left:auto;font:400 26px 'Dela Gothic One',sans-serif;color:var(--gd);line-height:44px}
+.gkct{margin-left:auto;font:800 26px Kanit,sans-serif;color:var(--gd);line-height:44px}
 .gkgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px;padding:4px clamp(14px,4vw,44px)}
 .gk :is(.gkp,.gkvd)[hidden]{display:none}
 .gkp,.gkvd{all:unset;box-sizing:border-box;display:block;cursor:pointer;min-width:0}
