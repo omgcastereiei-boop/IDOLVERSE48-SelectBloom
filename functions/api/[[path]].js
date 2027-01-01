@@ -5,8 +5,10 @@
 //    the result; here it is hashed again with a random salt. Session tokens are stored as hashes.
 //  · A save is sent in parts and becomes the current one only at "commit", so an interrupted upload never damages
 //    the save that is already online. One older save per account is kept as a backup.
+//  · Paths that start with g/ belong to SELECT BLOOM! GALLERY (../_gallery.js): same accounts, same database.
 //  · The tables create themselves. Without the binding /api/ping answers db:false and the game hides the feature.
 // =====================================================================================
+import{gallery,gwipe}from'../_gallery.js';
 const PART=950000,PARTS=12,DAY=864e5,SESS=400*DAY;
 const H={'content-type':'application/json; charset=utf-8','cache-control':'no-store','access-control-allow-origin':'*','x-content-type-options':'nosniff'};
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:H}),bad=(e,s=400)=>J({err:e},s);
@@ -33,12 +35,13 @@ export async function onRequest({request:req,env}){
  if(req.method=='OPTIONS')return new Response(null,{status:204,headers:{...H,'access-control-allow-methods':'GET,POST,PUT','access-control-allow-headers':'authorization,content-type','access-control-max-age':'86400'}});
  const url=new URL(req.url),path=url.pathname.replace(/^\/api\//,'').replace(/\/$/,''),db=env.DB,at=req.method+' '+path;
  if(!db)return at=='GET ping'?J({ok:1,db:false}):bad('off',503);
- try{await init(db);if(at=='GET ping')return J({ok:1,db:true});return await route(at,req,url,db)}
+ try{await init(db);if(at=='GET ping')return J({ok:1,db:true});return await route(at,req,url,db,env)}
  catch(e){const m=String(e&&e.message||e);console.error(at,m);if(/UNIQUE/.test(m))return bad('taken',409);if(/maximum DB size|SQLITE_FULL|exceeded/i.test(m))return bad('full',507);return at=='GET ping'?J({ok:1,db:false,why:'error'}):bad('server',500)}}
 
-async function route(at,req,url,db){const now=Date.now();
+async function route(at,req,url,db,env){const now=Date.now();
  let ip=req.headers.get('cf-connecting-ip')||'-';if(ip.includes(':'))ip=ip.split(':').slice(0,4).join(':');ip=(await sha('ip|'+ip)).slice(0,16);
  const body=async()=>{if(+(req.headers.get('content-length')||0)>4000)return{};try{const t=await req.text();return t.length>4000?{}:JSON.parse(t)||{}}catch(e){return{}}};
+ if(/ g\//.test(at))return gallery(at,req,url,db,{J,bad,over,rnd,user,ip,env,H});
  if(at=='POST register'){const b=await body(),name=nm(b.name);if(!name)return bad('name');if(!isHex(b.key)||!isHex(b.rkey))return bad('data');
   if(await over(db,'reg|'+ip,15,36e5))return bad('slow',429);
   await db.batch([db.prepare('DELETE FROM tries WHERE til<?').bind(now),db.prepare('DELETE FROM sess WHERE exp<?').bind(now)]);
@@ -55,7 +58,7 @@ async function route(at,req,url,db){const now=Date.now();
  if(at=='GET me')return J({ok:1,...pub(u)});
  if(at=='POST logout'){await db.prepare('DELETE FROM sess WHERE tok=?').bind(await sha(req.headers.get('authorization').slice(7))).run();return J({ok:1})}
  if(at=='POST password'||at=='POST delete'){const b=await body();if(await over(db,'pw|'+u.id,10,9e5))return bad('slow',429);if(!isHex(b.key)||!same(await sha(u.salt+b.key),u.hash))return bad('login',403);
-  if(at=='POST delete'){await db.batch([['parts','uid'],['sess','uid'],['users','id']].map(([t,c])=>db.prepare(`DELETE FROM ${t} WHERE ${c}=?`).bind(u.id)));return J({ok:1})}
+  if(at=='POST delete'){await gwipe(db,u.id);await db.batch([['parts','uid'],['sess','uid'],['users','id']].map(([t,c])=>db.prepare(`DELETE FROM ${t} WHERE ${c}=?`).bind(u.id)));return J({ok:1})}
   if(!isHex(b.nkey)||!isHex(b.nrkey))return bad('data');const salt=rnd(16);
   await db.batch([db.prepare('UPDATE users SET salt=?,hash=?,rhash=? WHERE id=?').bind(salt,await sha(salt+b.nkey),await sha(salt+b.nrkey),u.id),db.prepare('DELETE FROM sess WHERE uid=?').bind(u.id)]);return J({ok:1,tok:await session(db,u.id)})}
  const up=url.searchParams.get('up'),i=+url.searchParams.get('i');
