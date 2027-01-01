@@ -1750,6 +1750,9 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Under Girls wear the Senbatsu's Title Track costumes by default (random, never a Center's); a design per member or one for everybody is possible.
 - `csPlan`: "wear this set" gives members of that song their own costume back before anything is dealt out by position.
 
+## Costume parts (`js/art/cz-split.js`, `js/art/cz-parts.js`, `js/ui/cz-split-ui.js`)
+Garments (tops, dresses, skirts / trousers, outerwear, sleeves) are divided into their parts: bows, buttons, ruffles, collars, inner shirts, trims, belts … `cz-parts.js` is the measured list of which shapes belong to which part. In the editor each part can be hidden, or detached into a piece of its own (own colours, size, position, layer) that also appears under "Costume parts" and can be worn with any garment. Saved as `piece.pt` (parts left out) and `design.pz…` (detached pieces); designs without them draw exactly as before. When a garment's drawing code changes, its entry in `cz-parts.js` must be measured again (if the number of shapes differs the garment is simply drawn whole). Headwear is listed in three categories: accessories, hats, twin tails / ponytails.
+
 ## Costume pack "Pinstripe Academy" and song costumes (`js/art/cz-pinac.js`)
 
 Pack supplied by the producer: 115 presets in the groups Idol Styles Costume (42), B3 (61) and K5 (12), with all their separate, recolourable pieces (prefixes `pa cs gb rb sn sm tn pj js tm jd ys bs bc pr sa gk er wn`). Loaded after every other costume script; presets are appended, so older preset numbers stay the same.

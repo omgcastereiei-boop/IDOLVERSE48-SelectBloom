@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="6e74e5d509">
+<meta name="art-v" content="a2410df26f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -3382,6 +3382,12 @@ body .bsapp{background:linear-gradient(180deg,#fff8fb,#f6f0fd)}
 /* small white letters sit on the deeper button colour */
 .thsl2.on,.capb.tvice,.langsw button.on,body .cmav,.czsh i,.czgrid .on i{text-shadow:0 1px 2px rgba(80,30,90,.6)}.thsl2.on{background:var(--btn)}
 .ht .st,.ht small.st{color:#85637f;-webkit-text-fill-color:currentColor}
+/* costume studio: parts of a garment */
+.czspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0}
+.czspi{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px;border:1px solid #f3cfe0;border-radius:12px;background:#fff;text-align:center;min-width:0}
+.czspr{display:flex;gap:4px}.czspr .b{flex:1;min-width:0;padding:4px 2px}.czspi b{font-size:12px;line-height:1.25;color:#6a3a55}.czspi .b{margin:0;min-height:34px;padding:4px 6px}
+.czspt{display:block;height:64px;border-radius:8px;background:#dfe9f3;overflow:hidden}.czspt svg{width:100%;height:100%}
+.czspi.off .czspt{opacity:.3}.czspi.sep{border-color:#d86aa0;background:#fff4f9}.czspi.sep .czspt{opacity:1}
 
 </style>
 <style>
@@ -5026,6 +5032,7 @@ function modOutfit(cd,id,D,sk){const W='#fffefc';let defs='';const F={},pat=(k,P
  if(SH.t=='boots'||SH.t=='ankle'){const bt={t:'boot',c:SH.c1,from:SH.t=='boots'?.6:.86,lace:SH.c2};leg=leg?{...leg,over:bt}:bt}
  O.leg=leg||{};O.shoe={t:{boots:'boot',ankle:'boot',heels:'heel',mary:'mary',sneakers:'sneaker',loafers:'loafer'}[SH.t]||'sneaker',c:SH.c1,a:SH.c2,deco:A.sdeco?A.sdeco.c1:null};
  if(A.legacc)O.garter=A.legacc.c1;
+ if(typeof czspLeg=='function'){const X=typeof CZX_TOP!='undefined';if(!(X&&CZX_TOP[T._x||T.t]))top=czspLeg('top',T,top);if(!(X&&CZX_BOT[BO.t]))bottom=czspLeg('bottom',BO,bottom);if(OU.t!='none'&&!(X&&CZX_OUT[OU.t]))outer=czspLeg('outer',OU,outer)}
  O.top=top;O.vestL='';O.skirt=bottom+over;O.cover=0;O.mid=mid;O.outer=outer;O.collar=collar+front;O.back=back;O.pantsFn=pantsFn;
  O.defs=defs;O.hemY=hemY;O.topHem=hem;O.bot=BO.t;try{O.skB=hemY?czSkB(bottom):null}catch(e){O.skB=null}return O}
 
@@ -58709,6 +58716,574 @@ Object.assign(I18N_TH,{'Silver sequin bodice, starry corset':'เกาะอก
  for(let i=K2_GRP.length-1;i>=0;i--)if(K.includes(K2_GRP[i][0]))K2_GRP.splice(i,1);return[k,e,t,i=>F.some(f=>f(i))]}).forEach(g=>K2_GRP.push(g));
 if(typeof S!='undefined'&&S&&typeof render=='function')render();
 })();
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Costume Studio: the parts of every garment (data for cz-split.js)
+//  "category.garment": "shapes drawn|part|part…", one text per variant when the variants differ.
+//  part = id ~ colours it uses ~ drawing:shape numbers. Made by measuring each drawing; do not edit by hand.
+// =====================================================================================
+const CZSP={
+"top.blouse":["L:9|detail3~c3~L:3-6","L:10|trimc~dc~L:3-7","L:6|panelc~dc~L:2-3"],
+"top.shirt":["L:9|detail3~c3~L:3-6","L:10|detail3~c3~L:3-6"],
+"top.crop":["L:4|panelc~dc~L:3",""],
+"top.offshoulder":"L:4|panel2~c2~L:3",
+"top.tube":"L:6|trim2~c2~L:4",
+"top.tee":"L:6|panel2~c2~L:2|panel3~c3~L:3",
+"top.thaitop":["T:1|trim3~c3~T:0","T:6|detail3~c3~T:1-5","T:8|trim3~c3~T:0|detail2~c2~T:2-7"],
+"top.dusit":"T:75|trim3~c3~T:0|detail2~c2~T:1-46,53,60,67,74",
+"top.qipaotop":"T:10|trim3~c3~T:0,2,5,8|detail3~c3~T:3,6,9",
+"top.teeringer":"T:6|trim2~c2~T:2|panel2~c2~T:3|panel3~c3~T:5",
+"top.teeknot":"T:3 M.mid:2|panel1~c1~M.mid:1",
+"top.teeraglan":"T:5|collar2~c2~T:2-3|panel3~c3~T:4",
+"top.perftop":"T:10|panel2~c3,c2~T:2,4,6-9|trim3~c3~T:3|collar3~c3~T:5",
+"top.smockblouse":"T:13 M.mid:1|trim2~c2~T:3-6",
+"top.layertop":"T:24 M.mid:1|panel2~c2~T:2|body~c1~T:3|trimc~dc~T:4-23|hem2~c2~M.mid:0",
+"top.unitop":"T:21|panel2~c3,c2~T:2-3,20|collar3~c3~T:4-7|panel3~c3~T:8-19",
+"top.stagebod":"T:31 M.mid:2|panel2~c2~T:2,7-30|trimc~dc~T:3|trim3~c3~T:4|panel3~c3~T:5-6|hem2~c2~M.mid:0|panel1~c1~M.mid:1",
+"top.middy":"T:4 M.mid:3|trim2~c2~M.mid:1-2",
+"top.hoodie":"T:16|cord~c3~T:2-4|rib~c1,c2~T:7-15",
+"top.crophoodie":"T:14|cord~c3~T:2-4~x|rib~c1,c2~T:5-13",
+"top.sweatshirt":"T:12|trim2~c2~T:0|panel3~c3~T:11",
+"top.pracTank":"T:3|trim2~c2~T:0-1",
+"top.jersey":"T:3|trim2~c2~T:0|panel3~c3~T:2",
+"top.trackjkt":"T:13|rib~c1,c2~T:4-12~x",
+"top.zipup":"T:4|collar2~c2~T:0|detail3~c3~T:2|trim2~c2~T:3",
+"top.athtop":"T:5|trim2~c2~T:0-1",
+"top.graphictee":"T:4|trim2~c2~T:0|panel3~c3~T:2",
+"top.croptee":"T:3|trim2~c2~T:0",
+"top.k2shirt":["T:3 M.mid:11|detail3~c3~M.mid:2-7","T:5 M.mid:12|detail3~c3~M.mid:3-8"],
+"top.k2layer":["M.mid:9|panel2u~c2~M.mid:0","M.mid:11|panel2u~c2~M.mid:0","M.mid:9|panel2u~c2~M.mid:0|panel1~c1~M.mid:8","M.mid:9|panel2u~c2~M.mid:0|hem1~c1~M.mid:8","M.mid:9|panel2u~c2~M.mid:0"],
+"top.k2wrapv":"T:1 M.mid:9|panel2~c2,c1~M.mid:2-4",
+"top.k2spicy":"M.mid:14|collar2u~c2~M.mid:0-3|trim3~c3~M.mid:4",
+"top.k2anime":"T:18 M.mid:1|trim3~c3~M.mid:0~x",
+"top.k2panel":"M.mid:6|panel3~c3~M.mid:4-5",
+"top.ppbib":"M.mid:20|trim2~c2~M.mid:7,9|trim3~c3~M.mid:8|detail3~c3~M.mid:10-19",
+"top.ppstrip":"M.mid:23|trim2~c2~M.mid:7,9-10,12|trim3~c3~M.mid:8,11|detail3~c3~M.mid:13-22~x",
+"top.ppplain":["M.mid:17|detail3~c3~M.mid:7-16~x","M.mid:19|detail3~c3~M.mid:9-18~x"],
+"top.gttail":"M.mid:39|braid~c2~M.mid:6-9,11-14,16-23|btn~c3~M.mid:24-38",
+"top.gtlace":"M.mid:64|trim3~c3~M.mid:8-12,26-30|detail3~c3~M.mid:13-24,31-42|btn~c2~M.mid:43-63",
+"top.gtruche":"M.mid:33|panel2~c2~M.mid:17-24|collar3~c3~M.mid:25-26|btn~c2~M.mid:27-32",
+"top.mkshirt":"M.mid:23|trim3~c3~M.mid:2,4,6,8|trim2~c2~M.mid:9-22",
+"top.bntop":"M.mid:35|trim2~c2~M.mid:2-5|rib~c2~M.mid:6-21|panel2~c2~M.mid:22-26,28,30|detail1~c1~M.mid:27,29,31-34",
+"top.ftvest":"M.mid:32|panel3~c3~M.mid:1|panel1~c1~M.mid:3,5|trim2~c2~M.mid:4,6|stud~c2~M.mid:30-31",
+"top.fttunic":"M.mid:12|panel2~c2~M.mid:3-10|trim2~c2~M.mid:11",
+"top.ftharl":"M.mid:28|panel3~c3~M.mid:0-12|braid~c1~M.mid:14-15|print~c2~M.mid:17-20,22-25|panel2~c2~M.mid:21,26|trim3~c3~M.mid:27",
+"top.ftheart":"M.mid:8|panel2~c2~M.mid:2-4,7|braid~c2~M.mid:5-6",
+"top.ftrain":"M.mid:78|panel3~c3~M.mid:3|panel2~c2~M.mid:60-73|panel1~c1~M.mid:74,76|trim2~c2~M.mid:75,77",
+"top.ftlilac":"M.mid:8|braid~c1~M.mid:1-2|cord~c2~M.mid:4-7",
+"top.s5tee":["","","","","T:1 M.mid:57|hem1~c1~M.mid:40|flap1~c1~M.mid:51"],
+"top.s5drape":"T:3 M.mid:32|panel2u~c2~T:1-2|sparkle~c3~M.mid:14-15,28-31",
+"top.s5wrapd":"T:5 M.mid:37|panel2~c2~T:3-4|body~c1~M.mid:2-12,17-32|sparkle~c3~M.mid:13-16,33-36",
+"top.s5sail":"T:1 M.mid:33|hem1~c1~M.mid:31-32",
+"top.scbod":["T:2 M.mid:39|lace~c1,c2~M.mid:2|cord~c2~M.mid:3-20|trim2~c2~M.mid:25|panel2~c2~M.mid:28-31,33,36|panel1~c1,c2~M.mid:32,34-35,37|trim3~c3~M.mid:38","T:2 M.mid:91|lace~c2,c1~M.mid:1,60-86|panel2~c2,c1~M.mid:2-3,5,18-21|trim2~c2~M.mid:4,22|cord~c2~M.mid:6-17|detail~~M.mid:24-28,30-34,36-40,42-46,48-52,54-58|detail2~c2~M.mid:29,35,41,47,53,59|collar1~c1,c2~M.mid:87-90","T:2 M.mid:31|lace~c1,c2~M.mid:2|panel2~c2,c1~M.mid:3-4,11-18|cord~c2~M.mid:5-10|btn~c3~M.mid:19-30","T:2 M.mid:24|lace~c1,c2~M.mid:2|panel2~c2,c1~M.mid:3-4,6,19-22|trim2~c2~M.mid:5,23|cord~c2~M.mid:7-18"],
+"top.tyvest":"T:1 M.mid:26|panel2u~c2~M.mid:0-11|panel3u~c3~M.mid:12-13|btn~c1~M.mid:20-25",
+"top.tytee":["T:1 M.mid:18|hem2u~c2~M.mid:0-7","T:1 M.mid:43|trim2~c2~M.mid:2,4,31|lace~c1,c2~M.mid:5-29|btn~c2~M.mid:39-42"],
+"top.tyshirt":["T:1 M.mid:48|lace~c2,c1~M.mid:1-26|panel1~c1~M.mid:33|btn~c3~M.mid:34-43|collar2~c2,c1~M.mid:44-47","T:1 M.mid:52|lace~c2,c1~M.mid:1-26|panel1~c1~M.mid:33|btn~c3~M.mid:34-43|panel2~c2,c1~M.mid:44-47|collar2~c2,c1~M.mid:48-51"],
+"top.o4bnk":["T:1 M.mid:40|shirt~~M.mid:0-2,7-8|body~~M.mid:3-4|trim2~c2~M.mid:5-6,9-10,13|braid~c2~M.mid:11-12|btn~c3~M.mid:14-25|panel2~c2~M.mid:26,28|trim3~c3~M.mid:27,29,31-32,34-35|collar2~c2~M.mid:30,33|collar~~M.mid:36-39","T:1 M.mid:63|shirt~~M.mid:0-2,31-32|body~~M.mid:3-4|trim2~c2~M.mid:5-6,8-9,14-15,20-21,33-34,36-37,42-43,48-49|braid~c2~M.mid:7,35|btn~c3~M.mid:10-13,16-19,22-27,38-41,44-47,50-53|collar~c3,c2~M.mid:28-30,56-62|trim3~c3~M.mid:54-55","T:1 M.mid:69|shirt~~M.mid:0-2,12-13|body~~M.mid:3-4|trim2~c2~M.mid:5-6,14-15|braid~c2~M.mid:7,16|panel2~c2~M.mid:8,17|panel3~c3~M.mid:9,18|btn~c3~M.mid:10-11,19-20|detail3~c3~M.mid:21-64|collar~~M.mid:65-68","T:1 M.mid:73|shirt~~M.mid:0-2,8-9|body~~M.mid:3-4|trim2~c2~M.mid:5-6,11-12|braid~c2~M.mid:7,10|collar~c2,c3~M.mid:13-20,69-72|detail3~c3~M.mid:21-60|btn~c3~M.mid:61-68"],
+"top.o4akb":["T:1 M.mid:51|hem2u~c2~M.mid:0|shirt~~M.mid:1-4,8|body~c1~M.mid:5,9,12|trim2~c2~M.mid:6-7,10-11,13-14|collar~c3,c2~M.mid:15,19-21,25-26,47-50|braid~c3~M.mid:16-18,22-24|btn~c3~M.mid:27-46","T:1 M.mid:33|shirt~~M.mid:0-2,9-12|body~~M.mid:3-5|detail~~M.mid:6|trim2~c2~M.mid:7-8,13-14|collar~c1,c2~M.mid:15-20,29-32|btn~c3~M.mid:21-24~x|braid~c2,c1~M.mid:25-26|panel2~c2~M.mid:27-28","T:1 M.mid:37|shirt~~M.mid:0-2,7|body~c1~M.mid:3-4,8|trim2~c2~M.mid:5-6,9-10|collar~c1,c2~M.mid:11-16,33-36|btn~c3~M.mid:17-32","T:1 M.mid:35|shirt~~M.mid:0-2,7-8|body~~M.mid:3-4|trim2~c2~M.mid:5-6,9-10|collar~c2~M.mid:11-22,31-34|btn~c3~M.mid:23-26~x|braid~c2,c1~M.mid:27-28|panel2~c2~M.mid:29-30","T:1 M.mid:44|shirt~~M.mid:0-2,7|body~c1~M.mid:3-4,8|trim2~c2~M.mid:5-6,9-10|collar~c2~M.mid:11-20,40-43|btn~c3~M.mid:21-36|braid~c2~M.mid:37|panel2~c2~M.mid:38-39","T:1 M.mid:30|shirt~~M.mid:0-2,7-8|body~~M.mid:3-4|trim2~c2~M.mid:5-6,9-10|collar~c2~M.mid:11-13,17-19,26-29|detail2~c2~M.mid:14-16,20-22|braid~c2,c1~M.mid:23-25"],
+"top.o4kim":["T:1 M.mid:46|btn~c1~M.mid:3-10,40-43|frill~c2~M.mid:11-31|collar2~c2~M.mid:32-39,44-45","T:1 M.mid:46|btn~c1~M.mid:3-10,40-43|frill~c2~M.mid:11-31|collar2~c2~M.mid:32-39,44-45","T:1 M.mid:38|frill~c1~M.mid:3-23|collar2~c2~M.mid:24-31,36-37|btn~~M.mid:32-35"],
+"top.o4pts":["T:1 M.mid:58|shirt~~M.mid:0-2|body~c1~M.mid:3,11|braid~c2~M.mid:4-5,12-13|bow~c2~M.mid:6-10,14-18|btn~c3,c1~M.mid:19-25|lace~c1~M.mid:26-49|collar1~c1~M.mid:50,52|trim2~c2~M.mid:51,53|collar~~M.mid:54-57~x","T:1 M.mid:22|shirt~~M.mid:0-3|btn~c3~M.mid:4-5,8-9,12-13|body~c1~M.mid:6,10|braid~c2~M.mid:7,11|collar1~c1~M.mid:14,16|trim2~c2~M.mid:15,17|collar~~M.mid:18-21~x","T:1 M.mid:22|shirt~~M.mid:0-2|body~c1~M.mid:3,6|braid~c2~M.mid:4-5,7-8|btn~c3,c1~M.mid:9-13|collar1~c1~M.mid:14,16|trim2~c2~M.mid:15,17|collar~~M.mid:18-21~x","T:1 M.mid:30|shirt~~M.mid:0-2|body~c1~M.mid:3-4|frill~c2~M.mid:5-14|btn~c3,c1~M.mid:15-21|collar1~c1~M.mid:22,24|trim2~c2~M.mid:23,25|collar~~M.mid:26-29~x"],
+"top.o4hvy":["T:1 M.mid:149|shirt~~M.mid:0-2|body~c1~M.mid:3-5|trim2~c2~M.mid:6-7,9,24,39,54,69,84,99|detail~c2~M.mid:8,10-18,23,25-33,38,40-48,53,55-63,68,70-78,83,85-93,98,100-108,113-142|btn~c2~M.mid:19-22,34-37,49-52,64-67,79-82,94-97,109-112|collar3~c3~M.mid:143-144|collar~~M.mid:145-148~x","T:1 M.mid:100|shirt~~M.mid:0-2|body~c1~M.mid:3-5|trim2~c2~M.mid:6-11,16-19,24-27,32-35,40-43,48-51,56-59|btn~c2~M.mid:12-15,20-23,28-31,36-39,44-47,52-55,60-63|panel2~c2~M.mid:64,79|detail2~c2~M.mid:65-78,80-93|collar3~c3~M.mid:94-95|collar~~M.mid:96-99~x","T:1 M.mid:64|shirt~~M.mid:0-2|body~c1~M.mid:3-5|trim2~c2~M.mid:6-7|btn~c2~M.mid:8-27|panel2~c2~M.mid:28,43|detail2~c2~M.mid:29-42,44-57|collar3~c3~M.mid:58-59|collar~~M.mid:60-63~x"],
+"top.o4iiw":["T:1 M.mid:76|shirt~~M.mid:0-8|btn~c3~M.mid:9-16,37-38,44-45,47-51,58,60,65-66,71|body~c1~M.mid:17,25|braid~c3~M.mid:18-20,22-24,26-28,30-32|panel2~c2~M.mid:21,29|collar~c3,c1,c2~M.mid:33-36,40-43,72-75|trim3~c3~M.mid:39,46,52-57,59,61-64,67-70","T:1 M.mid:78|shirt~~M.mid:0-8|btn~c3~M.mid:9-16,38-39,46-47,49-53,60,62,67-68,73|body~c1~M.mid:17,25|braid~c3~M.mid:18-20,22-24,26-28,30-32,35-37,43-45|panel2~c2~M.mid:21,29|collar~c1,c2~M.mid:33-34,41-42,74-77|trim3~c3~M.mid:40,48,54-59,61,63-66,69-72","T:1 M.mid:80|shirt~~M.mid:0-2|frill~~M.mid:3-30|panel2~c2~M.mid:31,39,47|body~c1~M.mid:32,40|braid~c3~M.mid:33-38,41-46,49-51,53-55|collar~c2~M.mid:48,52,76-79|btn~c3~M.mid:56-68,75|trim3~c3~M.mid:69-74","T:1 M.mid:65|shirt~~M.mid:0-2|frill~~M.mid:3-30|body~c1~M.mid:31,35|braid~c3~M.mid:32-34,37-42,45-47,50-52|panel2~c2~M.mid:36|collar~c1,c2~M.mid:43-44,48-49,61-64|btn~c3~M.mid:53-60"],
+"top.h2rom":["T:3 M.mid:10|panel2~c2,c1~M.mid:3,5-7|strap~c2~M.mid:8-9","T:3 M.mid:24|trim2~c2~M.mid:3,6-7|hem1~c1,c2~M.mid:5|detail~c2~M.mid:8-16|panel3~c3~M.mid:17-23","T:3 M.mid:8|panel3~c3,c1~M.mid:2,5-7","T:3 M.mid:22|panel3~c3~M.mid:3|frill~c2~M.mid:8-21","T:3 M.mid:80|detail~c1~M.mid:6-78|collar1~c1,c2~M.mid:79","T:3 M.mid:15|panel2~c2,c1~M.mid:1,3-6|frill~c2~M.mid:7-14","T:3 M.mid:81|panel2~c2,c1~M.mid:2,6-79|lace~c2~M.mid:4|collar2~c2~M.mid:80","T:3 M.mid:14|panel3~c3~M.mid:1|rib~c3~M.mid:2|body~c1,c3,c2~M.mid:3-4,6-7|collar2~c2~M.mid:5,8-9|frill~c2~M.mid:10-13","T:3 M.mid:35|panel2~c2,c1~M.mid:3-4,6|lace~c2~M.mid:5,7-34","T:3 M.mid:49|panel3~c3~M.mid:1|rib~c3~M.mid:2|body~c1,c3,c2~M.mid:3-4,6-7|collar2~c2~M.mid:5|frill~c2~M.mid:8-24|lace~c2~M.mid:25-48","T:3 M.mid:54|lace~c2~M.mid:12-23|detail2~c2~M.mid:24-53","T:3 M.mid:22|panel2~c2,c1~M.mid:1,4-7|lace~c2~M.mid:2|frill~c2~M.mid:8-21","T:3 M.mid:15|panel2~c2~M.mid:1|panel3~c3,c1~M.mid:3,5|frill~c2~M.mid:6-13|collar3~c3~M.mid:14","T:3 M.mid:13|frill~c2~M.mid:8-12","T:3 M.mid:96|detail~c1~M.mid:6-84|collar1~c1~M.mid:85|frill~c2~M.mid:86-95","T:3 M.mid:16|hem1~c1,c2~M.mid:4|collar3~c3~M.mid:5-8|panel3~c3~M.mid:9-14|detail3~c3~M.mid:15"],
+"top.h2lam":["T:3 M.mid:73|trim2~c2~M.mid:1-2,71-72|frill~c1~M.mid:5-70","T:3 M.mid:30|frill~c1~M.mid:7-29","T:3 M.mid:15|trim2~c2~M.mid:1-2,6-14","T:3 M.mid:82|trim2~c2~M.mid:1-2,78-81|frill~c1~M.mid:5-77","T:3 M.mid:12|trim2~c2~M.mid:4-5|panel1~c1~M.mid:6-8|braid~c1~M.mid:9-11"],
+"top.h2velv":"T:1 M.mid:73|frill~c2,c3~M.mid:3-30,45-56,61-72|btn~~M.mid:31-40|collar2~c2~M.mid:41,57|trim3~c3~M.mid:42-44,58-60",
+"top.h2vin":"T:1 M.mid:32|panel2u~c2~M.mid:1|flap1~c1~M.mid:5,8,13,16|btn~c1~M.mid:6-7,14-15,21-26|collar1~c1~M.mid:9-11,17-19",
+"top.h2nvt":"T:1 M.mid:51|btn~c3~M.mid:3-8|panel1~c1,c3~M.mid:9,23|frill~c1~M.mid:10-18,24-32|trim2~c2~M.mid:19-22,33-36,39-40,42-49|collar1~c1~M.mid:38,41|detail2~c2~M.mid:50",
+"top.h2ivt":["T:3 M.mid:30|lace~c2,c1,c3~M.mid:2,5-22|detail2~c2~M.mid:24-29","T:3 M.mid:49|flap1~c1,c3~M.mid:3|lace~c2,c1~M.mid:9-42|detail2~c2~M.mid:43-48","T:3 M.mid:30|trim2~c2~M.mid:3-4|frill~c2~M.mid:10-22|detail2~c2~M.mid:23-28|detail3~c3~M.mid:29","T:3 M.mid:35|lace~c2,c1,c3~M.mid:4,7-32|trim2~c2~M.mid:34"],
+"top.h2crop":"T:3 M.mid:134|detail1~c1~M.mid:3-4,6-7,9,12-13,15-16,18-19,21-22,24-25,27-28,30-31,33-40,42-43,45-49,51-52,54-58,60-61,64-70,72,75-76,78-79,81-85,87-88,90,93-94,96-97,99-103,105-115,117-123,132-133|collar1~c1~M.mid:10,63,73,91|ring~c2~M.mid:126-127,130-131",
+"top.h2shrt":"T:1 M.mid:14|detail3~c3~M.mid:3-8|collar2~c2,c1~M.mid:10-13",
+"top.h2wdt":["T:3 M.mid:47|detail2~c2,c1~M.mid:4-7,9-10,12-13,15-16,18-19,21-22,24-25,27-28,31|panel2~c2,c1~M.mid:8,11,14,17,20,23,26,29,32-33|panel3~c3~M.mid:34-39|detail3~c3~M.mid:40-46","T:3 M.mid:60|detail2~c2,c1~M.mid:3-6,8-9,11-12,14-15,17-18,20-21,23-24,26-27,30|panel2~c2~M.mid:7,10,13,16,19,22,25,28|fur~c2~M.mid:31-59","T:3 M.mid:96|detail2~c2,c1~M.mid:4-7,9-10,12-13,15-16,18-19,21-22,24-25,27-28,30-31,40-47,50,53-59,68-75,78,81-87|panel2~c2~M.mid:8,11,14,17,20,23,26,29,36-38,48-49,51-52,64-66,76-77,79-80|trim2~c2~M.mid:33,61|collar2~c2~M.mid:34-35,39,62-63,67|frill~c2~M.mid:88-95","T:3 M.mid:70|detail2~c2,c1~M.mid:4-7,9-10,12-13,15-16,18-19,21-22,24-25,27-28,30,34-69|panel2~c2~M.mid:8,11,14,17,20,23,26,29|trim2~c2~M.mid:33"],
+"top.h2wst":["T:1 M.mid:31|collar2~c2~M.mid:3,6-7|trim2~c2~M.mid:4-5|print~c3~M.mid:8|stud~c2~M.mid:9-13|collar~c2~M.mid:14-15|frill~c3~M.mid:16-30","T:1 M.mid:27|trim2~c2~M.mid:3-6,10-13,25-26|stud~c2~M.mid:7-9,14-16,18-22|print~c2~M.mid:17|collar~c2~M.mid:23-24","T:1 M.mid:24|trim2~c2~M.mid:3-6|panel2~c2~M.mid:7|trim3~c3~M.mid:8|frill~c3~M.mid:9-23","T:1 M.mid:25|trim2~c2~M.mid:3-6,9|collar2~c2~M.mid:7-8|frill~c3~M.mid:10-24"],
+"top.mmopen":["T:17|panel2~c1,c2~T:1-3,10,15|detail3~c3~T:5-8","T:12|panel2~c1,c2~T:1-8|detail3~c3~T:9-10"],
+"top.paShirt":"T:1 M.mid:17|btn~c3~M.mid:4-15",
+"top.csDress":"T:3 M.mid:11|panel2~c2~M.mid:2|panel3~c3~M.mid:3-4|trimc~dc~M.mid:5|collarc~dc~M.mid:7-10",
+"top.csBlouse":"T:1 M.mid:17|panel2~c2~M.mid:2|btn~~M.mid:3-10|trim3~c3~M.mid:11,13-14,16|collar2~c2~M.mid:12,15",
+"top.csLapel":"T:3 M.mid:24|panel2~c1,c2~M.mid:2,4-5|trim3~c3~M.mid:3|panel1~c1~M.mid:6,8-9,11|trimc~dc~M.mid:7,10|detail2~c2~M.mid:12-17|detail3~c3~M.mid:18-23",
+"top.gbBlouse":"T:1 M.mid:29|lace~c2,c1~M.mid:2-17|btn~c3~M.mid:19-28",
+"top.rbTube":["T:3 M.mid:127|frill~c1~M.mid:1-23,31-102,112-126|body~c1~M.mid:24-30,107|trim3~c3~M.mid:103-106|panel2~c2~M.mid:108-111","T:3 M.mid:92|frill~c1~M.mid:1-23,31-62,72-90|body~c1~M.mid:24-28|panel1~c1~M.mid:29-30,67|trim3~c3~M.mid:63-66|panel2~c2~M.mid:68-71|belt~~M.mid:91","T:3 M.mid:141|frill~c1~M.mid:2-7,9-37,45-116,126-140|body~c1~M.mid:38-44,121|trim3~c3~M.mid:117-120|panel2~c2~M.mid:122-125"],
+"top.rbSquare":["T:3 M.mid:39|panel1~c1~M.mid:8|frill~c1~M.mid:9-18,24-38|trim3~c3~M.mid:19-23","T:3 M.mid:55|panel2~c2,c1~M.mid:2-9,35-36|panel1~c1~M.mid:10,22,38|frill~c1~M.mid:11-21,23-33,39-48|braid~c2~M.mid:34,37|trim3~c3~M.mid:49-53|belt~~M.mid:54~x"],
+"top.rbVest":["T:3 M.mid:211|frill~c1~M.mid:7-50,53-96,99-142,145-188,196-210|trim3~c3~M.mid:51-52,97-98,143-144,189-190,193,195|collar1~c1~M.mid:192,194","T:3 M.mid:136|panel1~c1,c2~M.mid:2-5|frill~c1~M.mid:7-30,33-56,59-82,85-108,116-134|trim3~c3~M.mid:31-32,57-58,83-84,109-110,113,115|collar1~c1~M.mid:112,114|belt~~M.mid:135~x"],
+"top.smTie":"T:3 M.mid:43|panel2~c2~M.mid:1|frill~c1~M.mid:2-27|trim3~c3~M.mid:28,33-35,39-41|body~c1~M.mid:29-31,36-37|collar1~c1~M.mid:32,38|belt~~M.mid:42~x",
+"top.smCami":["T:3 M.mid:42|frill~c2~M.mid:5-40|trim3~c3~M.mid:41","T:3 M.mid:37|frill~c2~M.mid:5-35|trim3~c3~M.mid:36"],
+"top.tnTop":["T:3 M.mid:215|panel2~c2~M.mid:2|frill~c1~M.mid:7-42,44-79,81-116,118-153,164-200,202-214|collar~c3~M.mid:43,80,117,154|detail3~c3,c1~M.mid:155-163|trim3~c3~M.mid:201","T:3 M.mid:138|panel2~c2,c1~M.mid:2,94|frill~c1~M.mid:7-42,46-81,95-131,133-137|collar~c3~M.mid:43,82|trim3~c3~M.mid:44-45,83-84,132|detail3~c3~M.mid:85-93","T:3 M.mid:200|panel2~c2~M.mid:2|frill~c1,c2~M.mid:7-42,44-79,82-117,119-154,166-185,187-199|collar~c3~M.mid:43,80,118,155|trim3~c3~M.mid:81,156,186|detail3~c3,c1~M.mid:157-165"],
+"top.pjCam":"T:3 M.mid:56|panel2~c2,c1~M.mid:2,4|panel3~c3~M.mid:3|frill~c2~M.mid:5-26|detail2~c2~M.mid:27-50|bow~c2~M.mid:51-55",
+"top.pjKnit":"T:3 M.mid:31|trim2~c2~M.mid:2-27|trim3~c3~M.mid:30",
+"top.pjGown":"T:3 M.mid:99|lace~c2~M.mid:4-39,43-72|trim2~c2~M.mid:40-42|bow~c3~M.mid:73-77~x|frill~c2~M.mid:78-98",
+"top.jsDress":"T:3 M.mid:159|sparkle~c1~M.mid:4-122|pearl~c2,c3~M.mid:123-148|panel2~c2~M.mid:149,151,153,155,157|detail3~c3~M.mid:150,152,154,156,158",
+"top.jsCrop":"T:3 M.mid:101|sparkle~c2~M.mid:4-68|braid~c3~M.mid:69-70,73-74|panel1~c1~M.mid:71-72|btn~~M.mid:75-80|frill~c1~M.mid:81-97|belt~~M.mid:98~x",
+"top.jsBlk":"T:1 M.mid:14|braid~c3,c1~M.mid:6-11",
+"top.jsShirt":["T:3 M.mid:22|collar1~c1~M.mid:5-6,9-10|btn~c3~M.mid:12-21","T:3 M.mid:16|collar1~c1~M.mid:5-6,9-10|belt~~M.mid:11~x|panel1~c1~M.mid:12-13|flap1~c1~M.mid:14-15"],
+"top.tmTop":["T:3 M.mid:151|braid~c3~M.mid:20|flower~c3,c2~M.mid:21-38|lace~c1~M.mid:39-108|frill~c3,c1~M.mid:109-150","T:3 M.mid:186|braid~c3~M.mid:30|flower~c3,c2~M.mid:31-48|lace~c1~M.mid:49-158|frill~c2~M.mid:159-185"],
+"top.jdMil":["T:3 M.mid:43|btn~c3~M.mid:5-6,8-9,11-12,14-15,17-18,20-21,23-24,26-27,29-30,32-33|trim3~c3~M.mid:7,10,13,16,19,22,25,28,31,34|trimc~dc~M.mid:35-36,38-39,41-42|collar1~c1~M.mid:37,40","T:3 M.mid:25|btn~c3~M.mid:6-7,9-10,12-13,15-16,18-19,21-22|trim3~c3~M.mid:8,11,14,17,20,23|belt~~M.mid:24~x"],
+"top.jdShirt":"T:3 M.mid:23|btn~c3~M.mid:11-22",
+"top.ysShirt":["T:3 M.mid:26|btn~c3~M.mid:13-24","T:3 M.mid:28|panel2~c2,c1~M.mid:3,5,10-13|body~c1~M.mid:4,6-9,14,27|btn~c3~M.mid:15-26"],
+"top.bsTop":"T:3 M.mid:18|panel2~c2,c1~M.mid:3-4,9|btn~c3~M.mid:10-17",
+"top.bcJer":["T:3 M.mid:19|braid~c3~M.mid:4-7|trim2~c2~M.mid:12-13,15-16|trim3~c3~M.mid:14,17|belt~~M.mid:18","T:3 M.mid:21|panel2~c2,c1~M.mid:2,11-13,17-18|braid~c3~M.mid:4-9|trim2~c2~M.mid:14-15|trim3~c3~M.mid:16,19|belt~~M.mid:20","T:3 M.mid:27|panel2~c1,c2~M.mid:4,11-12|braid~c3~M.mid:5-10|trim2~c2~M.mid:14-15,17-18,20-21,23-24|trim3~c3~M.mid:16,19|detail3~c3~M.mid:22,25|belt~~M.mid:26"],
+"top.bcTank":["T:3 M.mid:343|sparkle~c1~M.mid:1-322,326,330|panel2~c2~M.mid:323,327,335,337|braid~c3~M.mid:324-325,328-329|trim2~c2~M.mid:331,334,339-340|trim3~c3~M.mid:332-333,336,338,341|belt~~M.mid:342~x","T:3 M.mid:22|panel2~c2~M.mid:1-2,5-6,9-10,13-14,16,18-19|braid~c3~M.mid:3-4,7-8|trim3~c3~M.mid:11-12,15,17,20|belt~~M.mid:21~x"],
+"top.prShirt":["T:3 M.mid:20|btn~c3~M.mid:12-19","T:3 M.mid:19|btn~c3~M.mid:11-18"],
+"top.saShirt":"T:3 M.mid:14|btn~c3~M.mid:6-13",
+"top.gkTop":["T:3 M.mid:65|belt~~M.mid:1~x|detail~c1~M.mid:5-6|panel1~c1~M.mid:7-13|flap1~c1~M.mid:14|lace~c3~M.mid:15-25|gem~c2~M.mid:26-64","T:3 M.mid:80|belt~~M.mid:1~x|detail~c1~M.mid:5-6|flap1~c1~M.mid:18|lace~c3~M.mid:19-29,31-43|panel1~c1~M.mid:30|gem~c2~M.mid:44-79","T:3 M.mid:13|belt~~M.mid:1~x|panel2~c2,c1~M.mid:2-12"],
+"top.erTank":["","T:3 M.mid:16|hem2~c2,c1~M.mid:2-3|panel1~c1~M.mid:4-5,8-9,12-14|panel2~c2,c1~M.mid:6-7,10-11"],
+"top.wnTop":["T:3 M.mid:543|sparkle~c1~M.mid:1-426,444-460,465,468,471-472,474,484|panel3~c3,c1~M.mid:427-440,442,461-464,466-467,469-470,473,475-483,486-487|trim3~c3~M.mid:441,443,485|strap~c2~M.mid:488-498,500,502-512,514|trim2~c2~M.mid:499,501,513,515|bow~c2~M.mid:516-542","T:3 M.mid:537|sparkle~c1~M.mid:1-426,444-460,465,468,471-472,474,484|panel3~c3,c1~M.mid:427-440,442,461-464,466-467,469-470,473,475-483,486-487|trim3~c3~M.mid:441,443,485|strap~c2~M.mid:488-509|bow~c2~M.mid:510-536"],
+"outer.jacket":"L:5|panel2~c2~L:2|detail3~c3~L:3-4",
+"outer.cardigan":"L:8|detail3~c3~L:4-7",
+"outer.vest":"L:7|detail3~c3~L:1-6",
+"outer.coat":"L:10|panel2~c2~L:2~x|detail3~c3~L:4-9",
+"outer.idoljacket":"O.outer:12|trim3~c3~O.outer:1,7|collar2~c2~O.outer:2,8|collar3~c3~O.outer:3,9|detail3~c3~O.outer:4-5,10-11",
+"outer.cropblazer":"O.outer:11|collar2~c2~O.outer:1,6|detail3~c3~O.outer:3-4,8-9|collar3~c3~O.outer:10",
+"outer.k2cvest":"O.outer:29|trim3~c3~O.outer:2|trim2~c2~O.outer:3|bow~c1,c2,c3~O.outer:6-24",
+"outer.k2oshirt":["O.outer:21|detail3~c3~O.outer:2-6,12-16|collar1~c1~O.outer:7,17","O.outer:21|detail3~c3~O.outer:2-6,12-16|collar1~c1~O.outer:7,17","O.outer:20|detail3~c3~O.outer:2-6,12-16|collar1~c1~O.outer:7,17"],
+"outer.k2dvest":"O.outer:26|collar1~c1~O.outer:1,14|btn~c3~O.outer:4-11,17-24|trim2~c2~O.outer:12,25",
+"outer.k2sweatz":["O.outer:16|trim3~c3~O.outer:1,9|collar1~c1~O.outer:6-7,14-15","O.outer:14|trim3~c3~O.outer:1,8|collar1~c1~O.outer:6,13"],
+"outer.k2tweed":["O.outer:174|print~c3~O.outer:2-59,75-86,89-146,162-173|btn~c3~O.outer:60-73,147-160|collar1~c1~O.outer:74,161","O.outer:160|trim3~c3~O.outer:1,3,5,7,9,11,13,15,81,83,85,87,89,91,93,95|print~c3~O.outer:17-66,68-79,97-146,148-159","O.outer:250|print~c3~O.outer:2-111,113-124,127-236,238-249|collar1~c1~O.outer:112,237","O.outer:222|print~c3~O.outer:1-96,99-110,112-207,210-221|panel3~c3~O.outer:97,208|collar1~c1~O.outer:98,209"],
+"outer.k2bikerj":"O.outer:15|panel2~c2,c1~O.outer:2-3,5,7,10-11,13|trim2~c2~O.outer:4,12|collar1~c1~O.outer:6,14",
+"outer.k2lcoat":["O.back:1 O.outer:17|collar~c2~O.outer:1,3|body~c1~O.outer:2,4-8|btn~c3~O.outer:9-16","O.back:1 O.outer:16|collar~c2~O.outer:1,3|btn~c3~O.outer:8-15"],
+"outer.k2embc":"O.back:12 O.outer:118|printb~c2~O.back:2-11|panel1~c1~O.outer:1-4|print~c2~O.outer:5-112|trim2~c2~O.outer:113-115|btn~~O.outer:116-117",
+"outer.k2drumj":"O.back:3 O.outer:24|panel2b~c2~O.back:1-2|trim3~c3~O.outer:1,13|panel2~c2~O.outer:2-3,14-15|btn~c1,c3~O.outer:4-11,16-23",
+"outer.k2punkj":"O.outer:52|panel2~c2~O.outer:1-2,27-28|btn~c3~O.outer:3-20,24-25,29-46,50-51|collar1~c1~O.outer:21-22,47-48|collar2~c2~O.outer:23,49",
+"outer.k2trackj":"O.outer:12|collar2~c2~O.outer:1,4|trim3~c3~O.outer:2,5|collar1~c1~O.outer:3,6|detail~c1~O.outer:10-11",
+"outer.k2royalc":["O.back:4 O.outer:69|trim2b~c2~O.back:1,3|panel3~c3~O.outer:0|print~c2~O.outer:1-32,51-53,64-66|btn~c2~O.outer:33-40,43-50,56-63|panel1~c1~O.outer:41-42,54-55|collar2~c2~O.outer:67-68","O.back:4 O.outer:38|trim2b~c2~O.back:1,3|collar1~c1~O.outer:2,19|print~c2~O.outer:3-10,20-27|btn~c2~O.outer:11-18,28-35|collar2~c2~O.outer:36-37","O.back:4 O.outer:54|trim2b~c2~O.back:1,3|panel3~c3~O.outer:0,15|trim2~c2~O.outer:1,14,23,38|print~c2~O.outer:2-7,16-21|btn~c2~O.outer:8-13,24-35,39-50|panel1~c1~O.outer:22,37|collar1~c1~O.outer:36,51|collar2~c2~O.outer:52-53","O.back:4 O.outer:21|trim2b~c2~O.back:1,3|panel1~c1~O.outer:1,3|trim2~c2~O.outer:2,5,7|collar1~c1,c2~O.outer:4,6,18|btn~c2~O.outer:8-17|collar2~c2~O.outer:19-20","O.outer:46|print~c2~O.outer:1-15,18-32|collar1~c1~O.outer:16,33,44-45|btn~c2~O.outer:34-43","O.back:4 O.outer:69|trim2b~c2~O.back:1,3|trim2~c2~O.outer:1,4,7,10,13,16,19,22,25,28,34,37,40,43,46,49,52,55,58,61,66|btn~c2~O.outer:2-3,5-6,8-9,11-12,14-15,17-18,20-21,23-24,26-27,35-36,38-39,41-42,44-45,47-48,50-51,53-54,56-57,59-60|collar1~c1~O.outer:29,62|print~c2~O.outer:30-32,63-65|collar2~c2~O.outer:67-68","O.back:4 O.outer:36|trim2b~c2~O.back:1,3|trim2~c2~O.outer:1,15|collar3~c3~O.outer:2,16|print~c2~O.outer:3-13,17-27|btn~c2~O.outer:28-33|collar1~c1~O.outer:34-35"],
+"outer.ppblazer":["O.outer:27|frill~c2,c1~O.outer:6-8|collar~c1~O.outer:9-14|btn~c3~O.outer:15-26","O.outer:27|frill~c2,c1~O.outer:6-8|collar~c1~O.outer:9-14|btn~c3~O.outer:15-26","O.outer:24|collar~c1~O.outer:6-11|btn~c3~O.outer:12-23","O.outer:30|frill~c2,c1~O.outer:6-11|collar~c1~O.outer:12-17|btn~c3~O.outer:18-29"],
+"outer.fwcoat":["O.back:4 O.outer:104|hem2b~c2~O.back:1-3|star~c3~O.outer:8-46,50-88|detail3~c3~O.outer:47-49,89-91|hem2~c2~O.outer:92-97|collar~c2~O.outer:98-103","O.back:4 O.outer:20|hem2b~c2~O.back:1-3|hem2~c2~O.outer:8-13|collar~c2~O.outer:14-19","O.back:4 O.outer:104|hem2b~c2~O.back:1-3|star~c3~O.outer:8-46,50-88|detail3~c3~O.outer:47-49,89-91|hem2~c2~O.outer:92-97|collar~c2~O.outer:98-103"],
+"outer.mkcoat":"O.back:2 O.outer:135|panel2b~c2~O.back:0-1|braid~c3,c1,c2~O.outer:1-2,4-10,12-13,15-21,23,25,29-31,41-43,53-55,62-64,66,68,72-74,84-86,96-98,105-107,116-118,126-128|panel2~c2~O.outer:3,14,24,67|panel1~c1~O.outer:22,65|panel3~c3~O.outer:26-28,38-40,50-52,69-71,81-83,93-95|stud~~O.outer:32-37,44-49,56-61,75-80,87-92,99-104,109-114,119-124,129-134|trim2~c2~O.outer:108|pocket~c2~O.outer:115,125",
+"outer.mkjack":"O.outer:72|braid~c3,c2,c1~O.outer:1,4-5,7-9,23-26,37,40-41,43-45,59-62|lace~c2~O.outer:3,6,39,42|stud~~O.outer:10-21,46-57|panel2~c2~O.outer:22,34-35,58,70-71|trim2~c2~O.outer:27-33,63-69",
+"outer.mkruf":"O.back:11 O.outer:200|panel3b~c3~O.back:0|hem2b~c2~O.back:1-10|tail~c2,c1~O.outer:0-7,9,13-20,22|braid~c2~O.outer:8,10-12,21,23-25,28-30|chain~~O.outer:32-63,65-96,98-129,144-199|stud~~O.outer:130-141|panel3~c3~O.outer:142-143",
+"outer.mkred":"O.back:4 O.outer:46|braidb~c3~O.back:1-3|panel2u~c2~O.outer:0-6,11-20|panel1u~c1~O.outer:7|braid~c1~O.outer:8,23-26|trim2~c2~O.outer:9,44|trim3~c3~O.outer:10,45|stud~~O.outer:28-43",
+"outer.s5vest":["O.outer:16|panel2~c2~O.outer:7,15","O.outer:20|panel2~c2,c1~O.outer:7-9,17-19","O.outer:40|collar2~c2~O.outer:7,27|collar1~c1~O.outer:8,28|panel2~c2,c1~O.outer:9,11,13,19,29,31,33,39|flap1~c1~O.outer:10,12,14,18,30,32,34,38|detail2~c2~O.outer:15,17,35,37|detail1~c1~O.outer:16,36","","O.outer:28|panel2~c2~O.outer:7,21|btn~c3~O.outer:8-13,22-27"],
+"outer.s5uvest":"O.outer:22|trim2~c2~O.outer:1|btn~c3~O.outer:4-9|panel2~c2~O.outer:10-11",
+"outer.s5wjkt":"O.outer:22|collar2~c2~O.outer:1,12|flap1~c1~O.outer:2,13|btn~c3~O.outer:4-5,15-16",
+"outer.h2ivo":["O.outer:204|trim3~c3~O.outer:1-33,103-135|lace~c2,c1~O.outer:34-77,136-179|detail2~c2~O.outer:78-101,180-203","O.outer:212|trim3~c3~O.outer:1-47,107-153|lace~c2,c1~O.outer:48-105,154-211","O.outer:198|trim3~c3~O.outer:1-38,100-137|lace~c1,c2~O.outer:39-89,138-188|frill~c2~O.outer:90-98,189-197","O.outer:128|trim3~c3~O.outer:1-31,65-95|frill~c2,c1~O.outer:32-63,96-127"],
+"outer.h2furj":["O.back:4 O.outer:126|tailb~c1~O.back:0-3|flap1~c1~O.outer:3,66|fur~~O.outer:4-62,67-125","O.outer:126|flap1~c1~O.outer:3,66|fur~~O.outer:4-62,67-125"],
+"outer.h2blz":["O.outer:39|braid~c3,c2~O.outer:3-4,6-7,21-22,24-25|panel1~c1~O.outer:5,23|btn~c2~O.outer:8-13,16-17,26-31,34-35|collar1~c1~O.outer:14,32|trim2~c2~O.outer:15,33,37|body~c1~O.outer:18-20,38|panel3~c3~O.outer:36","O.outer:35|braid~c3,c2~O.outer:3-4,6-7,19-20,22-23|panel1~c1~O.outer:5,21,34|btn~c2~O.outer:8-11,14-15,24-27,30-31|collar1~c1~O.outer:12,28|trim2~c2~O.outer:13,29,33|panel3~c3~O.outer:32"],
+"outer.paBlazer":["O.outer:46|trim2~c2~O.outer:2-8,12-15,19-25,29-32|panel1~c1~O.outer:11,16,28,33|body~c1~O.outer:17-18,26-27,34,38,42|btn~c3~O.outer:35-36,39-40,43-44|trim3~c3~O.outer:37,41,45","O.outer:40|trim2~c2~O.outer:2-8,12-15,19-25,29-32|panel1~c1~O.outer:11,16,28,33|btn~c3~O.outer:34-39","O.outer:46|trim2~c2~O.outer:2-8,12-15,19-25,29-32|panel1~c1~O.outer:11,16,28,33|body~c1~O.outer:17-18,26-27,34,38,42|btn~c3~O.outer:35-36,39-40,43-44|trim3~c3~O.outer:37,41,45","O.outer:40|trim2~c2~O.outer:2-8,12-15,19-25,29-32|panel1~c1~O.outer:11,16,28,33|btn~c3~O.outer:34-39"],
+"outer.gbVest":"O.outer:38|detail1~c1~O.outer:1-12,18-29|trim3~c3~O.outer:13,15,30,32|panel2~c2~O.outer:14,16,31,33|btn~c2~O.outer:34-37",
+"outer.snJkt":["O.outer:89|trim2~c2~O.outer:1,3,5,7,9,11,13,19,21,23,25,27,38,40,42,44,46,48,50,56,58,60,62,64|collar1~c1,c2~O.outer:18,20,22,24,26,28-30,55,57,59,61,63,65-67|cord~c3~O.outer:31-36,68-76|body~c1,c2~O.outer:37,39,41,43,45,47,49,51-54|belt~c1~O.outer:77,80-81,84-85,88|btn~~O.outer:78-79,82-83,86-87","O.outer:82|trim2~c2~O.outer:1,3,5,7,9,11,13,19,21,23,25,27,41,43,45,47,49,51,53,59,61,63,65,67|panel1~c1,c2~O.outer:18,20,22,24,26,29-30,58,60,62,64,66,68-70|cord~c3~O.outer:31-39,71-79|btn~~O.outer:80-81","O.outer:84|trim2~c2~O.outer:1,3,5,7,9,11,13,19,21,23,25,27,41,43,45,47,49,51,53,59,61,63,65,67|panel1~c1,c2~O.outer:18,20,22,24,29-30,58,60,62,64,69-70|cord~c3~O.outer:31-39,71-79|btn~~O.outer:80-83","O.outer:86|trim2~c2~O.outer:1,3,5,7,9,11,13,19,21,23,25,27,41,43,45,47,49,51,53,59,61,63,65,67|collar1~c1,c2~O.outer:18,20,22,24,26,29-30,58,60,62,64,66,69-70|cord~c3~O.outer:31-39,71-79|btn~~O.outer:82-85"],
+"outer.smCoat":"O.outer:60|tieru~c1,c3~O.outer:0-14,30-44|collar1~c1~O.outer:18,48|trim3~c3~O.outer:19,28-29,49,58-59|frill~c1~O.outer:20-27,50-57",
+"outer.pjHood":["O.outer:42|flap1~c1~O.outer:7,28|frill~c1~O.outer:8-15,29-36|collar1~c1~O.outer:16-17,37-38|trim3~c3~O.outer:18-19,39-40|detail3~c3~O.outer:20,41","O.outer:90|print~c2~O.outer:3-29,48-74|frill~c1~O.outer:34-39,79-84|collar1~c1~O.outer:40-41,85-86|trim3~c3~O.outer:42-43,87-88|detail3~c3~O.outer:44,89","O.outer:96|print~c2,c1~O.outer:3-30,51-78|flap1~c1~O.outer:34,82|frill~c1~O.outer:35-42,83-90|collar1~c1~O.outer:43-44,91-92|trim3~c3~O.outer:45-46,93-94|detail3~c3~O.outer:47,95","O.outer:36|frill~c1~O.outer:7-12,25-30|collar1~c1~O.outer:13-14,31-32|trim3~c3~O.outer:15-16,33-34|detail3~c3~O.outer:17,35"],
+"outer.jdCoat":"O.back:6 O.outer:47|panel2~c2,c1~O.outer:0-1,7,12-14,30-32|panel1~c1~O.outer:2-3,8-11,15,18,29,33,36|flap1~c1~O.outer:4|trim3~c3~O.outer:5-6,16-17,34-35|btn~~O.outer:19-24,26-27,37-42,44-45|strap~c1~O.outer:25,28,43,46",
+"outer.jdJkt":["O.outer:38|collar1~c1~O.outer:4,23|panel2~c2~O.outer:5-8,24-27|btn~c3~O.outer:9-10,12-13,16-17,28-29,31-32,35-36|trim3~c3~O.outer:11,14,30,33|strap~c1,c3~O.outer:15,18,34,37~x","O.outer:40|collar2~c2~O.outer:2,22|collar1~c1~O.outer:5,25|panel2~c2~O.outer:6-9,26-29|btn~c3~O.outer:10-11,13-14,17-18,30-31,33-34,37-38|trim3~c3~O.outer:12,15,32,35|strap~c2,c3~O.outer:16,19,36,39~x"],
+"outer.jdGil":["O.outer:40|panel2~c2,c1~O.outer:1-2,4,21-22,24|panelc~dc~O.outer:6,26|btn~c3~O.outer:7-8,10-11,13-14,17-18,27-28,30-31,33-34,37-38|trim3~c3~O.outer:9,12,15,29,32,35|strap~dc,c3~O.outer:16,19,36,39~x","O.outer:42|panel2~c2,c1~O.outer:1-2,4,20,22-23,25,41|panelc~dc~O.outer:6,27|btn~c3~O.outer:7-8,10-11,13-14,17-18,28-29,31-32,34-35,38-39|trim3~c3~O.outer:9,12,15,30,33,36|strap~dc,c3~O.outer:16,19,37,40~x"],
+"outer.ysBlz":"O.outer:26|braid~c2~O.outer:2-3,5-6,8-9,18-19,21-22,24-25|panel1~c1~O.outer:4,20|flap1~c1~O.outer:7,23|btn~c3~O.outer:10-15",
+"outer.ysHood":"O.outer:24|flap1~c1~O.outer:3,17|panel1~c1~O.outer:4,18|collar2~c2~O.outer:5-6,19-20|trim2~c2~O.outer:7-8,21-22|detail3~c3~O.outer:9,23|btn~c3~O.outer:10-13",
+"outer.ysCard":["O.outer:26|trim2~c2~O.outer:1-2,10-11|btn~c3~O.outer:18-25","","O.outer:18|trim2~c2~O.outer:1-2,10-11"],
+"outer.ysVst":["O.outer:8|trim2~c2~O.outer:1-2,5-6","O.outer:14|btn~c3~O.outer:8-13~x",""],
+"outer.prVestA":"O.outer:102|trim2~c2~O.outer:3,54|cord~~O.outer:4-7,55-58|pocket~c3~O.outer:19-21,24-26,32-40,70-72,75-77,83-91|detail~~O.outer:27-30,78-81|panel1~c1~O.outer:31,41,82,92|sparkle~~O.outer:42-46,93-97|epaulette~c1~O.outer:47-50,98-101",
+"outer.prVestB":"O.outer:88|cord~~O.outer:3-4,31-32,47-48,75-76|flap1~c1~O.outer:12-15,19-26,56-59,63-70|pocket~c3~O.outer:16-18,33-35,60-62,77-79|detail~~O.outer:27-28,71-72|collar1~c1~O.outer:29-30,73-74|sparkle~~O.outer:36-39,80-83|epaulette~c1~O.outer:40-43,84-87~x",
+"outer.prJkt":["O.outer:66|cord~~O.outer:2-3,34-35|detail~~O.outer:12,22-27,44,54-59,64-65|pocket~c3~O.outer:13-15,18-20,45-47,50-52|epaulette~c1~O.outer:28-31,60-63","O.outer:114|cord~~O.outer:2-3,34-35,58-59,90-91|sparkle~c1~O.outer:4-33,36,40-43,60-89,92,112-113|pocket~c3~O.outer:45-47,101-103|detail~~O.outer:50-51,106-107|epaulette~c1~O.outer:52-55,108-111"],
+"outer.saVst":["O.outer:64|panel1~c1~O.outer:3,35|star~c2~O.outer:4-15,36-47|btn~c3~O.outer:16-27,29-31,48-59,61-63|trim2~c2~O.outer:28,60","O.outer:53|panel1~c1~O.outer:3,23|star~c2~O.outer:4-15,24-35|trim2~c2~O.outer:16,36|btn~c3~O.outer:17-19,37-39,41-52"],
+"outer.erDen":["O.outer:131|flap1~c1~O.outer:5,33|btn~c3~O.outer:6-13,34-35|panel2~c2,c1~O.outer:14-15,36-37|sparkle~~O.outer:16-27,38-49|fur~c2,c3~O.outer:50-122,128-130|trim3~c3~O.outer:123-127","O.outer:123|flap1~c1~O.outer:5,27|btn~c3~O.outer:6-7,28-35|panel2~c2,c1~O.outer:8-9,36-37|sparkle~~O.outer:10-21,38-49|fur~c2~O.outer:50-122"],
+"outer.erBlz":"O.outer:54|flap1~c1~O.outer:3,30|panel2~c2~O.outer:4,31|detail3~c3,c1~O.outer:5,7-8,10-17,19-21,32,34-35,37-44,46-48|collar3~c3~O.outer:6,9,33,36|panel3~c3~O.outer:18,45|sparkle~~O.outer:22-26,49-53",
+"outer.erVst":"O.outer:21|trim3~c3~O.outer:3|btn~c3~O.outer:7-16|heart~c2~O.outer:17-20",
+"dr.ballgown":"D.svg:5|trim2~c2~D.svg:1",
+"dr.princess":"D.svg:9|panel2~c2~D.svg:1|body~c1~D.svg:2|bow~c2~D.svg:3-8",
+"dr.mermaid":"D.svg:2|trim2~c2~D.svg:1",
+"dr.wrap":"D.svg:5|bow~c1~D.svg:2-4",
+"dr.highlow":"D.svg:3|panel1~c1~D.svg:2",
+"dr.ruffle":"D.svg:3|panel2~c2~D.svg:1-2",
+"dr.gothlolita":"D.svg:25|trim2~c2~D.svg:2|bow~c2~D.svg:3-24",
+"dr.kimonodress":"D.svg:4|panel2~c2,c3~D.svg:2-3",
+"dr.thaidress":"D.svg:15|hem2~c2~D.svg:1|panel3~c3~D.svg:2-9|body~c1~D.svg:10-14",
+"dr.tulleparty":"D.svg:9|detail~~D.svg:3-8",
+"dr.shirtdress":"D.svg:7|detail3~c3~D.svg:2-5|belt2~c2~D.svg:6",
+"bottom.layered":["L:5|panelc~dc~L:1,3|panel2~c2~L:2|panel1~c1~L:4","L:5|panelc~dc~L:1,3|panel2~c2~L:2|body~c1~L:4"],
+"bottom.shorts":"B.svg:14 B.pf:14|hem2~c2~B.svg:4,9 B.pf:4,9|trim2~c2~B.svg:11 B.pf:11|btn~c3~B.svg:12-13 B.pf:12-13",
+"bottom.pants":"B.svg:12 B.pf:12|trim2~c2~B.svg:9 B.pf:9~x|btn~c3~B.svg:10-11 B.pf:10-11~x",
+"bottom.wide":"B.svg:12 B.pf:12|trim2~c2~B.svg:9 B.pf:9~x|btn~c3~B.svg:10-11 B.pf:10-11~x",
+"bottom.phasin":["B.svg:11|hem2~c2~B.svg:1~x|panel3~c3~B.svg:2-9~x|body~c1~B.svg:10","B.svg:15|hem2~c2~B.svg:1~x|panel3~c3~B.svg:2-9~x|body~c1~B.svg:10-14~x"],
+"bottom.hakama":"B.svg:7|panel2~c2~B.svg:5",
+"bottom.mamian":"B.svg:18|hem2~c2~B.svg:8|panel3~c3~B.svg:9-16|detail2~c2~B.svg:17~x",
+"bottom.ruqun":"B.svg:9|panel2~c2~B.svg:5|bow~c3~B.svg:6-7",
+"bottom.fluffy":"B.svg:15|panelcu~dc~B.svg:0-1|trim2~c2~B.svg:12",
+"bottom.triple":"B.svg:7|frill~dc~B.svg:1,3,5|panel2~c2~B.svg:2|body~c1,c3~B.svg:4,6",
+"bottom.tulle":["B.svg:17|panel2u~c2~B.svg:0,2|detailc~pc~B.svg:5-15","B.svg:17|panel2u~c2~B.svg:0,2|detailc~pc~B.svg:5-15","B.svg:17|panel2u~c2~B.svg:0,2|detailc~pc~B.svg:5-15","B.svg:19|panel2u~c2~B.svg:0,2|detailc~pc~B.svg:5-17"],
+"bottom.ruffles":["B.svg:82|panel2~c2~B.svg:1,49|lace~dc~B.svg:2-26,28-48,50-66,68-80|body~c1,c3~B.svg:27,67,81","B.svg:82|panel2~c2~B.svg:1,49|lace~dc~B.svg:2-26,28-48,50-66,68-80|body~c1,c3~B.svg:27,67,81","B.svg:112|lace~dc~B.svg:2-30,32-56,58-78,80-96,98-110|panel2~c2~B.svg:31,79|body~c1~B.svg:57|panel1~c1,c3~B.svg:97,111","B.svg:82|panel2~c2~B.svg:1,49|lace~dc~B.svg:2-26,28-48,50-66,68-80|body~c1,c3~B.svg:27,67,81","B.svg:82|panel2~c2~B.svg:1,49|lace~dc~B.svg:2-26,28-48,50-66,68-80|body~c1~B.svg:27|panel1~c1,c3~B.svg:67,81","B.svg:112|lace~dc~B.svg:2-30,32-56,58-78,80-96,98-110|panel2~c2~B.svg:31,79|body~c1~B.svg:57|panel1~c1,c3~B.svg:97,111"],
+"bottom.uneven":"B.svg:4|panel2u~c2~B.svg:0",
+"bottom.dblhem":"B.svg:39|panel2u~c2~B.svg:0|lace~dc~B.svg:11-37",
+"bottom.boxstage":"B.svg:15|hem2~c2,c3~B.svg:8-9|belt2~c2~B.svg:10|panel2~c2~B.svg:11,13|detail3~c3~B.svg:12,14",
+"bottom.bowskirt":"B.svg:12|panelcu~dc~B.svg:0|panel3~c3~B.svg:9|bow~c3~B.svg:10-11~x",
+"bottom.sidepanel":["B.svg:41|panel2u~c3,c2~B.svg:0,22-23,38-39|trimc~dc~B.svg:8-18,24-34","B.svg:49|panel2u~c3,c2~B.svg:0,26-27,46-47|trimc~dc~B.svg:8-22,28-42","B.svg:63|panel2u~c3,c2~B.svg:0,33-34,60-61|trimc~dc~B.svg:8-29,35-56","B.svg:43|panel2u~c3,c2~B.svg:0,23-24,40-41|trimc~dc~B.svg:8-19,25-36","B.svg:51|panel2u~c3,c2~B.svg:0,27-28,48-49|trimc~dc~B.svg:8-23,29-44","B.svg:63|panel2u~c3,c2~B.svg:0,33-34,60-61|trimc~dc~B.svg:8-29,35-56"],
+"bottom.pickup":["B.svg:18|panelcu~dc~B.svg:0|bow~c3,c1~B.svg:3-4,6-7,9-16","B.svg:18|panelcu~dc~B.svg:0|bow~c3~B.svg:3-4,6-7,9-10,12-13,15-16","B.svg:18|panelcu~dc~B.svg:0|bow~c3~B.svg:3-4,6-7,9-10,12-13,15-16","B.svg:18|panelcu~dc~B.svg:0|bow~c3,c1~B.svg:3-4,6-7,9-16","B.svg:18|panelcu~dc~B.svg:0|bow~c3~B.svg:3-4,6-7,9-10,12-13,15-16"],
+"bottom.bikinib":["","B.svg:7|bow~c2~B.svg:1-6","B.svg:2|panel2~c2~B.svg:1"],
+"bottom.hwbikini":"B.svg:5|trim2~c2~B.svg:1|detail3~c3~B.svg:2-4",
+"bottom.denimsh":["B.svg:68 B.pf:68|waistband~c1~B.svg:52-54 B.pf:52-54|btn~c3~B.svg:55-56,67 B.pf:55-56,67|stud~~B.svg:57-58,61-62 B.pf:57-58,61-62","B.svg:70 B.pf:70|hem1~c1~B.svg:20-23,44-47 B.pf:20-23,44-47|waistband~c1~B.svg:54-56 B.pf:54-56|btn~c3~B.svg:57-58,69 B.pf:57-58,69|stud~~B.svg:59-60,63-64 B.pf:59-60,63-64","B.svg:68 B.pf:68|waistband~c1~B.svg:52-54 B.pf:52-54|btn~c3~B.svg:55-56,67 B.pf:55-56,67|stud~~B.svg:57-58,61-62 B.pf:57-58,61-62","B.svg:72 B.pf:72|waistband~c1~B.svg:56-58 B.pf:56-58|btn~c3~B.svg:59-60,71 B.pf:59-60,71|stud~~B.svg:61-62,65-66 B.pf:61-62,65-66"],
+"bottom.wrapsk":"B.svg:5|bow~c2~B.svg:2-4~x",
+"bottom.athshorts":"B.svg:12 B.pf:12|hem2~c2~B.svg:4,9 B.pf:4,9|trim2~c2~B.svg:11 B.pf:11~x",
+"bottom.bikeshorts":"B.svg:12 B.pf:12|trim2~c2~B.svg:4,9,11 B.pf:4,9,11",
+"bottom.joggers":"B.svg:17 B.pf:17|panel2~c2,c1~B.svg:5-6,12-13 B.pf:5-6,12-13|trim2~c2~B.svg:15 B.pf:15~x|trim3~c3~B.svg:16 B.pf:16",
+"bottom.sweatpants":"B.svg:14 B.pf:14|panel2~c2,c1~B.svg:4-5,10-11 B.pf:4-5,10-11|trim2~c2~B.svg:13 B.pf:13~x",
+"bottom.leggings":"B.svg:10 B.pf:10|trim2~c2~B.svg:9 B.pf:9~x",
+"bottom.flareleg":"B.svg:12 B.pf:12|trim2~c2~B.svg:11 B.pf:11~x",
+"bottom.baggy":"B.svg:12 B.pf:12|trim2~c2~B.svg:11 B.pf:11~x",
+"bottom.cargo":"B.svg:17 B.pf:17|panel2~c2,c1~B.svg:5-6,12-13 B.pf:5-6,12-13|trim2~c2~B.svg:15 B.pf:15~x",
+"bottom.trackpants":"B.svg:12 B.pf:12|trim2~c2~B.svg:4,9,11 B.pf:4,9,11",
+"bottom.trousers":"B.svg:13 B.pf:13|trim2~c2~B.svg:11 B.pf:11~x|detail3~c3~B.svg:12 B.pf:12",
+"bottom.hilotrain":"B.svg:163|trimc~dc~B.svg:24,26,28,30,32,34,36,38,40,43,107,109,111,113,115,117,119|panelc~dc~B.svg:25,27,29,31,33,35,37,39,41,108,110,112,114,116,118,120-122,152-154,159-160|body~c1,dc,c2~B.svg:44-63,75-77,87-106|trim2~c2~B.svg:64,66,68,70,72,139,141,143,145|panel2~c2,dc~B.svg:65,67,69,71,73,81-83,140,142,144,146|trim3~c3~B.svg:74,147|panel1~c1,c2~B.svg:78-80,84-86,123-138|belt3~c3~B.svg:148|panel3~c3~B.svg:149|beltc~dc~B.svg:150-151,155,157-158,161-162|detail2~c2~B.svg:156",
+"bottom.k2wide":["B.svg:31 B.pf:31|waistband~c1~B.svg:26 B.pf:26|flap1~c1~B.svg:27-28 B.pf:27-28|btn~c3~B.svg:29-30 B.pf:29-30~x","B.svg:31 B.pf:31|waistband~c1~B.svg:26 B.pf:26|flap1~c1~B.svg:27-28 B.pf:27-28|btn~c3~B.svg:29-30 B.pf:29-30~x","B.svg:28 B.pf:28|waistband~c1~B.svg:22 B.pf:22|flap1~c1~B.svg:23-24 B.pf:23-24|btn~c3~B.svg:25-26 B.pf:25-26~x|trim2~c2~B.svg:27 B.pf:27"],
+"bottom.k2jean":["B.svg:98 B.pf:98|waistband~c1~B.svg:82-84 B.pf:82-84~x|btn~c3~B.svg:85-86,97 B.pf:85-86,97~x|stud~~B.svg:87-88,91-92 B.pf:87-88,91-92~x","B.svg:134 B.pf:134|bow~~B.svg:38-40,49,95-97 B.pf:38-40,49,95-97|patch~~B.svg:41-44,50-51,54,93-94,98-103,107,109-110 B.pf:41-44,51,54,93-94,98-103|detail~~B.svg:45-46,48,52,105,111 B.pf:45-46,48,50,52,105,107,109,111|waistband~c1~B.svg:118-120 B.pf:118-120~x|btn~c3~B.svg:121-122,133 B.pf:121-122,133~x|stud~~B.svg:123-124,127-128 B.pf:123-124,127-128~x","B.svg:149 B.pf:149|detail~~B.svg:43-46,55-56,101-104,113-116,124-125 B.pf:43-46,55-56,101-104,113-116,124-125|waistband~c1~B.svg:133-135 B.pf:133-135~x|btn~c3~B.svg:136-137,148 B.pf:136-137,148~x|stud~~B.svg:138-139,142-143 B.pf:138-139,142-143~x","B.svg:106 B.pf:106|waistband~c1~B.svg:90-92 B.pf:90-92~x|btn~c3~B.svg:93-94,105 B.pf:93-94,105~x|stud~~B.svg:95-96,99-100 B.pf:95-96,99-100~x","B.svg:104 B.pf:104|detail~~B.svg:79-81 B.pf:79-81|waistband~c1~B.svg:88-90 B.pf:88-90~x|btn~c3~B.svg:91-92,103 B.pf:91-92,103~x|stud~~B.svg:93-94,97-98 B.pf:93-94,97-98~x"],
+"bottom.k2acidc":"B.svg:59 B.pf:59|pocket~c1~B.svg:8-13,32-37 B.pf:8-13,32-37|waistband~c1~B.svg:54 B.pf:54~x|flap1~c1~B.svg:55-56 B.pf:55-56~x|btn~c3~B.svg:57-58 B.pf:57-58~x",
+"bottom.k2paintl":"B.svg:35 B.pf:35|waistband~c1~B.svg:29 B.pf:29~x|flap1~c1~B.svg:30-31 B.pf:30-31~x|btn~c3~B.svg:32-33 B.pf:32-33~x",
+"bottom.k2culotte":["B.svg:21 B.pf:21|waistband~c1~B.svg:16 B.pf:16~x|flap1~c1~B.svg:17-18 B.pf:17-18~x|btn~c3~B.svg:19-20 B.pf:19-20~x","B.svg:23 B.pf:23|waistband~c1~B.svg:18 B.pf:18~x|flap1~c1~B.svg:19-20 B.pf:19-20~x|btn~c3~B.svg:21-22 B.pf:21-22~x","B.svg:27 B.pf:27|waistband~c1~B.svg:22 B.pf:22~x|flap1~c1~B.svg:23-24 B.pf:23-24~x|btn~c3~B.svg:25-26 B.pf:25-26~x","B.svg:27 B.pf:27|patch~c2~B.svg:4-7,12-15 B.pf:4-7,12-15|waistband~c1~B.svg:22 B.pf:22~x|flap1~c1~B.svg:23-24 B.pf:23-24~x|btn~c3~B.svg:25-26 B.pf:25-26~x"],
+"bottom.k2cuffj":"B.svg:88 B.pf:88|hem2~c2~B.svg:31-32,64-65 B.pf:31-32,64-65|waistband~c1~B.svg:72-74 B.pf:72-74~x|btn~c3~B.svg:75-76,87 B.pf:75-76,87~x|stud~~B.svg:77-78,81-82 B.pf:77-78,81-82~x",
+"bottom.k2dung":["B.svg:48 B.pf:48|pocket~c1~B.svg:13-15,29-31 B.pf:13-15,29-31|panel1~c1~B.svg:34,38,42-45,47 B.pf:34,38,42-45,47|flap1~c1~B.svg:35,39,46 B.pf:35,39,46|btn~c3~B.svg:36-37,40-41 B.pf:36-37,40-41","B.svg:27 B.pf:27|panel1~c1~B.svg:14,18,22-26 B.pf:14,18,22-26|flap1~c1~B.svg:15,19 B.pf:15,19|btn~c3~B.svg:16-17,20-21 B.pf:16-17,20-21","B.svg:33 B.pf:33|patch~c2~B.svg:6-9,16-17 B.pf:6-9,16-17|panel1~c1~B.svg:20,24,28-32 B.pf:20,24,28-32|flap1~c1~B.svg:21,25 B.pf:21,25|btn~c3~B.svg:22-23,26-27 B.pf:22-23,26-27"],
+"bottom.k2breech":["B.svg:23 B.pf:23|waistband~c1~B.svg:18 B.pf:18~x|flap1~c1~B.svg:19-20 B.pf:19-20~x|btn~c3~B.svg:21-22 B.pf:21-22~x","B.svg:87 B.pf:87|detail3~c3~B.svg:8-39,48-79 B.pf:8-39,48-79|waistband~c1~B.svg:82 B.pf:82~x|flap1~c1~B.svg:83-84 B.pf:83-84~x|btn~c3~B.svg:85-86 B.pf:85-86~x"],
+"bottom.k2strapp":"B.svg:46 B.pf:46|panel2~c2~B.svg:6-7,15,17,19,21-23,30-31 B.pf:6-7,15,17,19,21-23,30-31|stud~c3~B.svg:8-14,32-38 B.pf:8-14,32-38|trim3~c3~B.svg:16,18,20 B.pf:16,18,20|waistband~c1~B.svg:41 B.pf:41~x|flap1~c1~B.svg:42-43 B.pf:42-43~x|btn~c3~B.svg:44-45 B.pf:44-45~x",
+"bottom.k2double":"B.svg:55 B.pf:55|print~c3~B.svg:27-43 B.pf:27-43|waistband~c1~B.svg:46,51 B.pf:46,51|flap1~c1~B.svg:47-48 B.pf:47-48~x|btn~c3~B.svg:49-50 B.pf:49-50~x|bow~~B.svg:52-54 B.pf:52-54",
+"bottom.ppskirt":["B.svg:39|panel1~c1~B.svg:38","B.svg:39|panel1~c1~B.svg:38","B.svg:55|hem1~c1~B.svg:38-53|panel1~c1~B.svg:54","B.svg:44|bow~c2~B.svg:40-42~x|panel1~c1~B.svg:43"],
+"bottom.fwknit":"B.svg:148|panel2~c2~B.svg:145|trim3~c3~B.svg:146",
+"bottom.gtdrape":"B.svg:92|panel3u~c3~B.svg:0-7|panel1~c1~B.svg:9-12,51-54|sparkle~c2~B.svg:15-49,57-91",
+"bottom.gtsash":"B.svg:42|braid~c2~B.svg:28-31,35-38|panel3~c3~B.svg:32-34|belt3~c3~B.svg:39-41",
+"bottom.gttier":"B.svg:34|tieru~c1,c3~B.svg:0-9,14-22|braid~c2~B.svg:10-13,23-26,28-31|trim3~c3~B.svg:32-33",
+"bottom.mkpant":"B.svg:23 B.pf:23|braid~c3~B.svg:5-7,13-15 B.pf:5-7,13-15|waistband~c1~B.svg:18 B.pf:18~x|flap1~c1~B.svg:19-20 B.pf:19-20~x|btn~c3~B.svg:21-22 B.pf:21-22~x",
+"bottom.mkflar":"B.svg:98 B.pf:98|fringe~c2,c3~B.svg:4-30,39,45-71,80 B.pf:4-30,39,45-71,80|panel1~c1~B.svg:31-32,72-73 B.pf:31-32,72-73|panel2~c2~B.svg:33-35,74-76 B.pf:33-35,74-76|braid~c3~B.svg:36-38,77-79 B.pf:36-38,77-79|trim3~c3~B.svg:40,81 B.pf:40,81|waistband~c1~B.svg:84 B.pf:84~x|flap1~c1~B.svg:85-86 B.pf:85-86~x|btn~c3~B.svg:87-88 B.pf:87-88~x|stud~~B.svg:90-97 B.pf:90-97",
+"bottom.mkbree":"B.svg:31 B.pf:31|braid~c3~B.svg:4-6,16-18 B.pf:4-6,16-18|detail2~c2~B.svg:9,21 B.pf:9,21|stud~~B.svg:10-11,22-23 B.pf:10-11,22-23|panel1~c1~B.svg:13-15,19-20,24-25 B.pf:13-15,19-20,24-25|waistband~c1~B.svg:26 B.pf:26~x|flap1~c1~B.svg:27-28 B.pf:27-28~x|btn~c3~B.svg:29-30 B.pf:29-30~x",
+"bottom.mkculo":"B.svg:53 B.pf:53|hem2~c2~B.svg:4-13,27-36 B.pf:4-13,27-36|panel1~c1~B.svg:14-17,37-40 B.pf:14-17,37-40|trim3~c3~B.svg:18-19,41-42 B.pf:18-19,41-42|braid~c3~B.svg:20-22,43-45 B.pf:20-22,43-45|waistband~c1~B.svg:48 B.pf:48~x|flap1~c1~B.svg:49-50 B.pf:49-50~x|btn~c3~B.svg:51-52 B.pf:51-52~x",
+"bottom.bnskirt":"B.svg:42|trim3~c3~B.svg:13,26|panel2~c2~B.svg:35-40|panel1~c1~B.svg:41",
+"bottom.fttier":"B.svg:96|panel3~c3~B.svg:17-33|panel2~c2~B.svg:34-50|body~c1~B.svg:51-95",
+"bottom.fttunsk":"B.svg:22|trim3~c3~B.svg:2-3,16,18,20|cord~c2~B.svg:6-11|panel2~c2~B.svg:12-15,19|detail~~B.svg:17,21",
+"bottom.ftbubble":"B.svg:34|panel2u~c2~B.svg:0-16|braid~c1~B.svg:25-27|trim2~c2~B.svg:28-29|panel3~c3~B.svg:30-31|belt3~c3~B.svg:32-33",
+"bottom.ftpump":"B.svg:30 B.pf:30|panel1~c1~B.svg:1-3,9-10,14-16,22,26-27 B.pf:1-3,9-10,14-16,22,26-27|panel2~c2,c1~B.svg:4-8,11,17-21,23-24 B.pf:4-8,11,17-21,23-24|detail3~c3~B.svg:12,25 B.pf:12,25~x|belt3~c3~B.svg:28-29 B.pf:28-29",
+"bottom.ftcirc":"B.svg:12|trim2~c2~B.svg:1,7-9|braid~c1~B.svg:4-6|belt3~c3~B.svg:10-11",
+"bottom.ftlilsk":"B.svg:21|braid~c1~B.svg:2-3|trim2~c2~B.svg:4-5|cord~c2~B.svg:6-11|panel2~c2~B.svg:12-14|bow~c2~B.svg:15-20",
+"bottom.s5jean":["B.svg:84 B.pf:84|waistband~c1~B.svg:68-70 B.pf:68-70~x|btn~c3~B.svg:71-72,83 B.pf:71-72,83~x|stud~~B.svg:73-74,77-78 B.pf:73-74,77-78~x","B.svg:92 B.pf:92|waistband~c1~B.svg:76-78 B.pf:76-78~x|btn~c3~B.svg:79-80,91 B.pf:79-80,91~x|stud~~B.svg:81-82,85-86 B.pf:81-82,85-86~x","B.svg:84 B.pf:84|waistband~c1~B.svg:68-70 B.pf:68-70~x|btn~c3~B.svg:71-72,83 B.pf:71-72,83~x|stud~~B.svg:73-74,77-78 B.pf:73-74,77-78~x","B.svg:100 B.pf:100|waistband~c1~B.svg:84-86 B.pf:84-86~x|btn~c3~B.svg:87-88,99 B.pf:87-88,99~x|stud~~B.svg:89-90,93-94 B.pf:89-90,93-94~x","B.svg:88 B.pf:88|hem1~c1~B.svg:31-32,64-65 B.pf:31-32,64-65|waistband~c1~B.svg:72-74 B.pf:72-74~x|btn~c3~B.svg:75-76,87 B.pf:75-76,87~x|stud~~B.svg:77-78,81-82 B.pf:77-78,81-82~x"],
+"bottom.s5petal":["B.svg:73|panel2u~c2~B.svg:0-22|sparkle~c3~B.svg:46-47,71-72","B.svg:64|panel2u~c2~B.svg:0-15|sparkle~c3~B.svg:26-27,52-53"],
+"bottom.s5baggy":["B.svg:39 B.pf:39|waistband~c1~B.svg:34 B.pf:34~x|flap1~c1~B.svg:35-36 B.pf:35-36~x|btn~c3~B.svg:37-38 B.pf:37-38~x","B.svg:41 B.pf:41|detail1~c1~B.svg:14,29 B.pf:14,29|panel1~c1~B.svg:16-28,30-32,35 B.pf:16-28,30-32,35|waistband~c1~B.svg:36 B.pf:36~x|flap1~c1~B.svg:37-38 B.pf:37-38~x|btn~c3~B.svg:39-40 B.pf:39-40~x"],
+"bottom.s5rara":"B.svg:34|belt2~c2~B.svg:33",
+"bottom.s6k01":"B.svg:21|braid~c1,c2~B.svg:1-3,5-19|waistband~c1~B.svg:20",
+"bottom.s6k02":"B.svg:7|waistband~c1~B.svg:5-6",
+"bottom.s6k03":"B.svg:8|braidu~c2,c1~B.svg:0-3|stud~c1~B.svg:5",
+"bottom.s6k04":"B.svg:8|waistband~c1~B.svg:6-7~x",
+"bottom.s6k05":"B.svg:21|panel2~c2,c1~B.svg:13-14,17|panel1~c1~B.svg:16,18-19|waistband~c1~B.svg:20~x",
+"bottom.s6k06":"B.svg:13|waistband~c1~B.svg:5-6,9|body~c1~B.svg:7-8|buckle~c3~B.svg:10-12",
+"bottom.s6k07":"B.svg:17|panel2u~c2,c1~B.svg:0-3,5-7,9-10,13|waistband~c1~B.svg:16~x",
+"bottom.s6k08":"B.svg:10|waistband~c1~B.svg:9~x",
+"bottom.s6k09":"B.svg:10|hem2~c2~B.svg:3|waistband~c1~B.svg:4~x|bow~c3~B.svg:5-9",
+"bottom.s6k10":"B.svg:13|waistband~c1~B.svg:10-11~x",
+"bottom.s6k11":"B.svg:13|waistband~c1~B.svg:12~x",
+"bottom.s6k12":"B.svg:6|waistband~c1~B.svg:5~x",
+"bottom.s6k14":"B.svg:12|waistband~c1~B.svg:5-6,9~x|body~c1~B.svg:7-8|btn~c1~B.svg:10-11",
+"bottom.s6k15":"B.svg:11|braid~c1,c2~B.svg:1-3,5-7|stud~c1~B.svg:9|waistband~c1~B.svg:10~x",
+"bottom.s6k16":"B.svg:8|waistband~c1~B.svg:5-6~x",
+"bottom.s6k17":"B.svg:26|hem3u~c3,c1~B.svg:0-1|braid~c1,c2~B.svg:3-5,9-11,13-15|panel3~c3,c1~B.svg:6-7|body~c1~B.svg:8,12|panel1~c1~B.svg:16,18-20,22-25|trim3~c3~B.svg:17,21",
+"bottom.s6k18":"B.svg:7|waistband~c1~B.svg:4~x|detail3~c3~B.svg:6",
+"bottom.s6k19":"B.svg:18|panel2u~c2,c1~B.svg:0-3,6-7,10-11|panel1~c1~B.svg:5,9|waistband~c1~B.svg:12~x|bow~c3~B.svg:13-17~x",
+"bottom.s6k20":"B.svg:8|waistband~c1~B.svg:6-7~x",
+"bottom.s6k21":"B.svg:12|panel2~c1,c2~B.svg:1-3,5-6|body~c1~B.svg:4,7-10|waistband~c1~B.svg:11~x",
+"bottom.s6k22":"B.svg:20|waistband~c1~B.svg:4-5~x|trim2~c2~B.svg:9-10,12,15,17|flap1~c1~B.svg:13,16|btn~c3~B.svg:18-19",
+"bottom.s6k23":"B.svg:13|braid~c1,c2~B.svg:1-3,5-7,9-11|waistband~c1~B.svg:12~x",
+"bottom.s6k24":"B.svg:14|waistband~c1,c2~B.svg:5-6,8~x|buckle~c3~B.svg:9-11~x|flap1~c1~B.svg:12-13",
+"bottom.s6k25":"B.svg:18|braid~c1,c2~B.svg:1-3,5-7,9-11|waistband~c1~B.svg:12~x|bow~c3~B.svg:13-17~x",
+"bottom.s6k26":"B.svg:10|waistband~c1~B.svg:5-6,9~x|body~c1~B.svg:7-8",
+"bottom.s6k27":"B.svg:11|hem3u~c3,c1~B.svg:0-1|panel2~c2~B.svg:5|braid~c1,c2~B.svg:7-9|waistband~c1~B.svg:10~x",
+"bottom.s6k28":"B.svg:7|waistband~c1~B.svg:5-6~x",
+"bottom.s6k29":"B.svg:6|hem2u~c2~B.svg:0-1|waistband~c1~B.svg:5~x",
+"bottom.s6k31":"B.svg:20|braidu~c2,c1~B.svg:0-3|stud~c1~B.svg:5|detail3~c3~B.svg:6-18|waistband~c1~B.svg:19~x",
+"bottom.s6k32":"B.svg:12|waistband~c1~B.svg:10-11~x",
+"bottom.s6k33":"B.svg:15|panel2~c1,c2~B.svg:1-3,5-7,9-10|body~c1~B.svg:4,8,11-13|waistband~c1~B.svg:14~x",
+"bottom.s6k34":"B.svg:7|waistband~c1~B.svg:5-6~x",
+"bottom.s6k35":"B.svg:9|braid~c1,c2~B.svg:1-3,5-7|waistband~c1~B.svg:8~x",
+"bottom.s6k36":"B.svg:4|waistband~c1~B.svg:3~x",
+"bottom.s6k37":"B.svg:15|braid~c1,c2~B.svg:1-3,5-7,9-11|stud~c1~B.svg:13|waistband~c1~B.svg:14~x",
+"bottom.s6k38":"B.svg:7|waistband~c1~B.svg:5-6~x",
+"bottom.s6k39":"B.svg:27|panel2u~c2,c1~B.svg:0-3,5-6,9-10,13|bow~c3~B.svg:16-25|waistband~c1~B.svg:26~x",
+"bottom.s6k40":"B.svg:8|waistband~c1~B.svg:5-6~x",
+"bottom.s6p01":"B.svg:31 B.pf:31|waistband~c1~B.svg:12 B.pf:12~x|flap1~c1~B.svg:13-14 B.pf:13-14~x|btn~c3~B.svg:15-16,18-23,25-30 B.pf:15-16,18-23,25-30",
+"bottom.s6p02":"B.svg:23 B.pf:23|trim2~c2~B.svg:6,14 B.pf:6,14|waistband~c1~B.svg:18 B.pf:18~x|flap1~c1~B.svg:19-20 B.pf:19-20~x|btn~c3~B.svg:21-22 B.pf:21-22~x",
+"bottom.s6p03":"B.svg:21 B.pf:21|trim2~c2~B.svg:4,11 B.pf:4,11|trim3~c3~B.svg:5-6,12-13 B.pf:5-6,12-13|waistband~c1~B.svg:16-18 B.pf:16-18|btn~c3~B.svg:19-20 B.pf:19-20~x",
+"bottom.s6p04":"B.svg:29 B.pf:29|tail~c2~B.svg:5,14 B.pf:5,14|pocket~c1~B.svg:6-8,15-17 B.pf:6-8,15-17|waistband~c1~B.svg:20 B.pf:20~x|flap1~c1~B.svg:21-22 B.pf:21-22~x|btn~c3~B.svg:23-24 B.pf:23-24~x|panel2~c2~B.svg:25-28 B.pf:25-28",
+"bottom.s6p05":"B.svg:64 B.pf:64|stud~c3~B.svg:7-20,28-41,50-61 B.pf:7-20,28-41,50-61|waistband~c2~B.svg:44 B.pf:44~x|buckle~c3~B.svg:45-47 B.pf:45-47|belt~c2~B.svg:48-49 B.pf:48-49",
+"bottom.s6p06":"B.svg:37 B.pf:37|tail~c2~B.svg:11,26 B.pf:11,26|pocket~c1~B.svg:12-14,27-29 B.pf:12-14,27-29~x|waistband~c1~B.svg:32-33 B.pf:32-33",
+"bottom.s6p07":"B.svg:21 B.pf:21|panel1~c1~B.svg:6,13 B.pf:6,13|waistband~c1~B.svg:16 B.pf:16~x|flap1~c1~B.svg:17-18 B.pf:17-18~x|btn~c3~B.svg:19-20 B.pf:19-20~x",
+"bottom.s6p08":"B.svg:37 B.pf:37|waistband~c1~B.svg:14,29 B.pf:14,29|flap1~c1~B.svg:15-16,33 B.pf:15-16,33|btn~c3~B.svg:17-18 B.pf:17-18~x|body~c1~B.svg:19-22|panel2~c1,c2~B.svg:23-28 B.pf:23-28|buckle~c3~B.svg:30-32,34-36 B.pf:30-32,34-36",
+"bottom.s6p09":"B.svg:55 B.pf:55|panel2~c2~B.svg:4-5,29-30 B.pf:4-5,29-30|flap1~c1~B.svg:20-24,45-49 B.pf:20-24,45-49|waistband~c1~B.svg:52-53 B.pf:52-53|trim2~c2~B.svg:54 B.pf:54",
+"bottom.s6p10":"B.svg:50 B.pf:50|ring~c3~B.svg:14-15,17-18,33-34,36-37 B.pf:14-15,17-18,33-34,36-37|panel2~c2~B.svg:16,35,38 B.pf:16,35,38|buckle~c3~B.svg:39-41,45-47 B.pf:39-41,45-47~x|waistband~c2~B.svg:44 B.pf:44~x|belt~c2~B.svg:48-49 B.pf:48-49~x",
+"bottom.s6p11":"B.svg:31 B.pf:31|trim2~c2~B.svg:8-11,21-24,30 B.pf:8-11,21-24,30|hem2~c2~B.svg:12,25 B.pf:12,25|waistband~c2~B.svg:28 B.pf:28|flap1~c1~B.svg:29 B.pf:29",
+"bottom.s6p12":"B.svg:29 B.pf:29|waistband~c1~B.svg:10,15 B.pf:10,15~x|flap1~c1~B.svg:11-12,20 B.pf:11-12,20|btn~c3~B.svg:13-14 B.pf:13-14~x|body~c1~B.svg:18-19|belt2~c2~B.svg:21 B.pf:21|buckle~c3~B.svg:22-24,26-28 B.pf:22-24,26-28~x|panel2~c2~B.svg:25 B.pf:25",
+"bottom.s6p13":"B.svg:28 B.pf:28|waistband~c1~B.svg:25 B.pf:25~x|flap1~c1~B.svg:26-27 B.pf:26-27~x",
+"bottom.s6p14":"B.svg:130 B.pf:130|trim3~c3~B.svg:6,13 B.pf:6,13|waistband~c1~B.svg:16 B.pf:16~x|flap1~c1~B.svg:17-18 B.pf:17-18~x|btn~c3~B.svg:19-20 B.pf:19-20~x|chain~c3~B.svg:22-129 B.pf:22-129",
+"bottom.s6p15":"B.svg:41 B.pf:41|trim3~c3~B.svg:5-14,21-30 B.pf:5-14,21-30|waistband~c2~B.svg:34 B.pf:34~x|buckle~c3~B.svg:35-37 B.pf:35-37~x|belt~c2~B.svg:38-39 B.pf:38-39~x",
+"bottom.s6p16":"B.svg:21|waistband~c1~B.svg:14-15|panel2~c2~B.svg:16|bow~c2~B.svg:17-20",
+"bottom.s6p17":"B.svg:26 B.pf:26|panel1~c1~B.svg:4,11 B.pf:4,11|trim2~c2~B.svg:5-6,12-13,17,19-20 B.pf:5-6,12-13,17,19-20|flap1~c1~B.svg:14,22-23 B.pf:14,22-23|waistband~c1~B.svg:21 B.pf:21~x|btn~c3~B.svg:24-25 B.pf:24-25~x",
+"bottom.s6p18":"B.svg:21 B.pf:21|panel2~c2,c1~B.svg:5-12 B.pf:5-12|waistband~c1~B.svg:13 B.pf:13~x|flap1~c1~B.svg:14-15 B.pf:14-15~x|btn~c3~B.svg:16-17,19-20 B.pf:16-17,19-20|belt2~c2~B.svg:18 B.pf:18",
+"bottom.s6p19":"B.svg:45 B.pf:45|buckle~c2~B.svg:4-5,7-8,22-23,25-26 B.pf:4-5,7-8,22-23,25-26|panel2~c2~B.svg:6,24,43-44 B.pf:6,24,43-44|tail~c2~B.svg:14,32 B.pf:14,32|pocket~c1~B.svg:15-17,33-35 B.pf:15-17,33-35~x|waistband~c1~B.svg:38 B.pf:38~x|flap1~c1~B.svg:39-40 B.pf:39-40~x|btn~c3~B.svg:41-42 B.pf:41-42~x",
+"bottom.s6p20":"B.svg:164 B.pf:164|ring~c3~B.svg:10-11,22-23 B.pf:10-11,22-23|waistband~c2~B.svg:26 B.pf:26~x|buckle~c3~B.svg:27-29 B.pf:27-29~x|belt~c2~B.svg:30-31 B.pf:30-31~x|chain~c3~B.svg:32-163 B.pf:32-163",
+"bottom.s6p21":"B.svg:22 B.pf:22|panel2~c2~B.svg:5-6,13-14 B.pf:5-6,13-14|trim3~c3~B.svg:7,15,21 B.pf:7,15,21|waistband~c1~B.svg:19-20 B.pf:19-20~x",
+"bottom.s6p22":"B.svg:59 B.pf:59|print~c3~B.svg:5-22,31-48 B.pf:5-22,31-48|detail~c3~B.svg:23,49 B.pf:23,49|trim3~c3~B.svg:24-25,50-51 B.pf:24-25,50-51|waistband~c1~B.svg:54 B.pf:54~x|flap1~c1~B.svg:55-56 B.pf:55-56~x|btn~c3~B.svg:57-58 B.pf:57-58~x",
+"bottom.s6p23":"B.svg:27 B.pf:27|pocket~c1~B.svg:5-7,14-16 B.pf:5-7,14-16~x|flap1~c1~B.svg:8,17,21-22 B.pf:8,17,21-22|waistband~c1~B.svg:20 B.pf:20~x|btn~c3~B.svg:23-24 B.pf:23-24~x",
+"bottom.s6p24":"B.svg:21 B.pf:21|waistband~c1~B.svg:16 B.pf:16~x|flap1~c1~B.svg:17-18 B.pf:17-18~x|btn~c3~B.svg:19-20 B.pf:19-20~x",
+"bottom.s6p25":"B.svg:659 B.pf:671|chain~c3~B.svg:6-291,304-589,603-658 B.pf:6-297,310-601,615-670|detail~~B.svg:292-297,590-595 B.pf:298-303,602-607|waistband~c1~B.svg:598 B.pf:610~x|flap1~c1~B.svg:599-600 B.pf:611-612~x|btn~c3~B.svg:601-602 B.pf:613-614~x",
+"bottom.sctier":"B.svg:244|panel2~c2~B.svg:1-2|tier~c2,c1~B.svg:3-6,57-60,108-111,157-160,201-204|lace~c2,c1~B.svg:7-56,61-107,112-156,161-200,205-243",
+"bottom.scopen":"B.svg:195|tieru~c2,c1~B.svg:0-3,51-54,99-102,144-147|laceu~c1,c2~B.svg:4-50,55-98,103-143,148-184|trim2~c2~B.svg:186,191",
+"bottom.tyhank":"B.svg:13|panel2~c1,c2~B.svg:2,4-11|panel1~c1~B.svg:12",
+"bottom.tyorg":"B.svg:36|panel2u~c2~B.svg:0-13|belt2~c2~B.svg:35",
+"bottom.typle":"B.svg:8|panel2u~c2~B.svg:0-2",
+"bottom.o4bsk":["B.svg:120|lace~c3,c2~B.svg:1-46,74-119|body~~B.svg:47-72|panel2~c2~B.svg:73","B.svg:48|hem3~c3~B.svg:27|trim2~c2~B.svg:28-29|panel2~c2~B.svg:30-31,36-37,42-43|btn~c3~B.svg:32-35,38-41,44-47","B.svg:84|hem3~c3~B.svg:27|trim2~c2~B.svg:28-29|body~c3~B.svg:30|detail3~c3~B.svg:31-70|panel2~c2~B.svg:71-73,78-79|btn~c3~B.svg:74-77,80-83"],
+"bottom.o4ask":["B.svg:31|panel2~c2~B.svg:4-5,7,10-11,13,15,17,19,23,25,27|body~c1~B.svg:6,8-9,21|panel3~c3~B.svg:12,14,16,18,20,22,24,26,28|trim2~c2~B.svg:29|braid~c2~B.svg:30","B.svg:29|panel2~c2~B.svg:1,4,7,19|panel3~c3~B.svg:2,6,9-11,13-15,18,22,26|body~c1~B.svg:3,5,8,17,21,23,25|flap1~c1~B.svg:12,16,20,24|trim2~c2~B.svg:27|braid~c2~B.svg:28"],
+"bottom.o4ging":"B.svg:125|trim2~c2~B.svg:3,5,7,9,11,13,15,17,67,69,71,73,75,77,79|frill~~B.svg:18-63,80-120|braid~c1~B.svg:121-124",
+"bottom.o4midi":["B.svg:31|trim2~c2~B.svg:1,30","B.svg:15|trim2~c2~B.svg:14"],
+"bottom.o4psk":["B.svg:37|panel2u~c2~B.svg:0-1,14,25|trim2~c2~B.svg:15,26,35|btn~c3~B.svg:16-23,27-34|braid~c1~B.svg:36","B.svg:22|panel2u~c2~B.svg:0-1,14,17|trim2~c2~B.svg:15,18-20|braid~c1~B.svg:21"],
+"bottom.o4hsk":["B.svg:45|panel2~c2~B.svg:5-13,24-31,38-43|body~c1~B.svg:14-15,18-19,22-23,32-33|panel3~c3~B.svg:16-17,20-21,34-37,44","B.svg:40|panel3~c3~B.svg:1-2,9-10,15-16,27-28,31-32|panel2~c2~B.svg:3-6,11-12,19-26,29-30,33-39|body~c1~B.svg:7-8,13-14,17-18"],
+"bottom.o4isk":["B.svg:54|panel3u~c3~B.svg:0|frillu~c3~B.svg:1-22|braid~c2~B.svg:50-52","B.svg:54|panel3u~c3~B.svg:0|frill~c3~B.svg:1-22|braid~c2~B.svg:50-52"],
+"bottom.h2romsk":["B.svg:15|hem1~c1~B.svg:1,4|panel1~c1~B.svg:6,9,11,14","B.svg:15|hem2~c2~B.svg:1,4","B.svg:14|hem1~c1~B.svg:1,4|panel2~c2~B.svg:5-9|body~c1~B.svg:10,12-13|panel1~c1~B.svg:11","B.svg:39|panel3u~c3~B.svg:0|hem2~c2~B.svg:3,6|body~c3,c2~B.svg:7-8|lace~c2~B.svg:9-38","B.svg:13|panel3u~c3~B.svg:0,12|hem2~c2~B.svg:3,6","B.svg:17|panel3u~c3~B.svg:0,2-3|hem3~c3~B.svg:1,4","B.svg:10|panel3u~c3~B.svg:0,2-3|hem3~c3~B.svg:1,4|panel1~c1~B.svg:6,9","B.svg:8|hem3~c3~B.svg:1,4|panel2~c2~B.svg:6-7","B.svg:10|hem1~c1~B.svg:1,4|panel2~c2,c3~B.svg:5|panel3~c3~B.svg:6,9|trim3~c3~B.svg:7-8"],
+"bottom.h2lamsk":["B.svg:31|tailu~c3~B.svg:0-2|trim2~c2~B.svg:5-6,8-9,11-12|braid~c2~B.svg:13|belt~c2~B.svg:14-30","B.svg:89|tailu~c3~B.svg:0-2|frill~c1~B.svg:8-70|braid~c2~B.svg:71|belt~c2~B.svg:72-88","B.svg:92|tailu~c3~B.svg:0-5|frill~c1~B.svg:11-73|braid~c2~B.svg:74|belt~c2~B.svg:75-91"],
+"bottom.s6ph2ls":"B.svg:74 B.pf:74|frill~c1~B.svg:4-15,20-31,52-73 B.pf:4-15,20-31,52-73|body~c1~B.svg:17-19,32-33|braid~c2~B.svg:34 B.pf:34|belt~c2~B.svg:35-51 B.pf:35-51",
+"bottom.h2ball":"B.svg:33|panel3u~c3~B.svg:0,2-3,10-13|hem3~c3~B.svg:1|panel2u~c2~B.svg:4,6-9|hem2~c2~B.svg:5|panel1~c1~B.svg:15|frill~c1~B.svg:18-32",
+"bottom.h2vsk":"B.svg:22|panel2u~c2~B.svg:0-4|flap1~c1~B.svg:11,14|btn~~B.svg:12-13,15-16",
+"bottom.h2nvsk":"B.svg:30|panel3u~c3~B.svg:0-1|frillu~c1~B.svg:2-19|trim2~c2~B.svg:28-29",
+"bottom.h2ivsk":["B.svg:86|lace~c1,c2~B.svg:1,46-85|frill~c2~B.svg:4-21|flap1~c1~B.svg:23-45","B.svg:7|panel2~c1,c2~B.svg:4-6","B.svg:8|panel2u~c1,c2~B.svg:0,2-3|hem1u~c1,c3~B.svg:1|trim2~c2~B.svg:4",""],
+"bottom.h2dns":"B.svg:70|frillu~c3~B.svg:0-15",
+"bottom.h2pls":"B.svg:25|braid~c3,c2~B.svg:9-14,16-17,21-22|flap1~c1~B.svg:15,20|btn~c2~B.svg:18-19,23-24",
+"bottom.h2gown":["B.svg:61|detail~c1~B.svg:15-58","B.svg:16|panel2~c2,c1~B.svg:14-15","B.svg:151|lace~c2,c1~B.svg:14-57|detail2~c2~B.svg:60,63,67,70,74,77,81,84,88,91,95,98,102,105,109,112,116,119,123,126,130,133,137,140,144,147|panel2~c2~B.svg:61-62,64-65,68-69,71-72,75-76,78-79,82-83,85-86,89-90,92-93,96-97,99-100,103-104,106-107,110-111,113-114,117-118,120-121,124-125,127-128,131-132,134-135,138-139,141-142,145-146,148-149|detail3~c3~B.svg:66,73,80,87,94,101,108,115,122,129,136,143,150"],
+"bottom.h2wsk":["B.svg:11|trim2~c2~B.svg:0-1,5-9","B.svg:31|trim2~c2~B.svg:0-1|panel2~c2~B.svg:4-7|frill~c3~B.svg:8-30","B.svg:24|trim2~c2~B.svg:0-1,4-7,23|frill~c3~B.svg:8-22"],
+"bottom.h2chap":"B.svg:16 B.pf:16|panel2~c2,c1~B.svg:4-5,11-12 B.pf:4-5,11-12|body~c1~B.svg:7-10,13-15",
+"bottom.paSkirt":"B.svg:33|trim2~c2~B.svg:21-31",
+"bottom.csLove":["B.svg:108|frillu~c3~B.svg:0-3|panel2u~c2~B.svg:4-5|detail1~c1~B.svg:7-102|trimc~dc~B.svg:104-106|trim2~c2~B.svg:107","B.svg:106|frillu~c3~B.svg:0-3|panel2u~c2~B.svg:4-5|detail1~c1~B.svg:7-102|trimc~dc~B.svg:104|trim2~c2~B.svg:105"],
+"bottom.csPetal":"B.svg:24|frillu~~B.svg:0-1|panel1~c1~B.svg:4|trimc~dc~B.svg:5|panel3~c3~B.svg:6-13,22-23|panelc~dc~B.svg:14-21",
+"bottom.csPanel":"B.svg:13|frillu~~B.svg:0-1|panel2~c2~B.svg:3,8|panel3~c3~B.svg:4-5,7,9|body~c1~B.svg:6,10,12|trim2~c2~B.svg:11",
+"bottom.gbSkirt":"B.svg:12|trim2~c2~B.svg:2-4|panel1~c1~B.svg:6,10",
+"bottom.rbWrap":"B.svg:45|frillu~c1,c2~B.svg:0-11,16-44",
+"bottom.rbPuff":["B.svg:21|frillu~c2~B.svg:0-11|trim3~c3~B.svg:17-20","B.svg:19|frillu~c2~B.svg:0-11|trim3~c3~B.svg:17-18"],
+"bottom.snYoke":["B.svg:50|panel1~c1,c2~B.svg:1-12,14,16,18,20,22,24,26,28,30,32,34,36,38|trim2~c2~B.svg:13,15,17,19,21,23,25,27,29,31,33,35,37,40,42,44|btn~~B.svg:46-49","B.svg:53|panel1~c1,c2~B.svg:1-12,14,16,18,20,22,24,26,28,30,32,34,36,38|trim2~c2~B.svg:13,15,17,19,21,23,25,27,29,31,33,35,37,40,42,44|btn~~B.svg:46-49|cord~c3~B.svg:50-52"],
+"bottom.snWrap":"B.svg:33|trim2~c2~B.svg:2,4,6,8,10,12,14,16,18,20,22,24|cord~c3~B.svg:26-31",
+"bottom.smMini":"B.svg:43|frill~c1~B.svg:10-41|trim3~c3~B.svg:42",
+"bottom.smShort":"B.svg:27|frill~c1~B.svg:2-26",
+"bottom.tnSkirt":["B.svg:113|frillu~c1,c2~B.svg:0-3,60-91|lace~c1~B.svg:12-55|trim3~c3~B.svg:92|bow~c3~B.svg:93-112","B.svg:90|frillu~c1,c2~B.svg:0-3,60-88|lace~c1~B.svg:12-55|trim3~c3~B.svg:89","B.svg:98|frillu~c1,c2~B.svg:0-3,60-96|lace~c1~B.svg:12-55|trim3~c3~B.svg:97"],
+"bottom.pjBer":"B.svg:2 B.pf:26|panel1~c1~B.pf:1,14|panel3~c3~B.pf:2,6,15,19|panel2~c2,c1~B.pf:3-5,9-11,16-18,22-24|hem1~c1~B.pf:7-8,12,20-21,25",
+"bottom.pjRuf":"B.svg:2 B.pf:12|hem2~c2~B.pf:0-1,6-7|panel1~c1~B.pf:2-5,8-11",
+"bottom.pjLace":"B.svg:75|frill~c2,c1~B.svg:2-32|lace~c3~B.svg:33-74",
+"bottom.jsRuf":["B.svg:72|trim3~c3~B.svg:1,4,7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58,61,64,67,70|panel2~c2~B.svg:27,29,33,35-36,38,42,44-45,47,51,53-54,56-57,59-60,62-63,65-66,68-69,71|panel1~c1~B.svg:30,32,39,41|body~c1~B.svg:48,50","B.svg:72|trim3~c3~B.svg:1,4,7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58,61,64,67,70|panel1~c1~B.svg:17-18,20-21,23-24,26,39,41,48,50|panel2~c2~B.svg:27,29,33,35-36,38,42,44-45,47,51,53-54,56-57,59-60,62-63,65-66,68-69,71|body~c1~B.svg:30,32"],
+"bottom.jsPlt":["","B.svg:55|trim2~c2~B.svg:1,5,9,13,17,21,25,29,33,37,41,45,49,53","B.svg:29|braid~c3~B.svg:27-28"],
+"bottom.tmPick":"B.svg:64|frillu~c1,c2,c3~B.svg:0-4,29-63",
+"bottom.tmFlare":"B.svg:94|frillu~c1,c3,c2~B.svg:0-3,61-92|panel3~c3~B.svg:5,7,9,11|panel2~c2~B.svg:6,8,10|trim3~c3~B.svg:93",
+"bottom.jdSho":"B.svg:3 B.pf:16|panel1~c1~B.pf:1,9|flap1~c1~B.pf:2,10|btn~~B.pf:3-5,11-13",
+"bottom.jdCgo":"B.svg:2 B.pf:30|panel1~c1~B.pf:9,24|flap1~c1~B.pf:10,25|btn~~B.pf:11-13,26-28",
+"bottom.jdRuf":"B.svg:55|trim3~c3~B.svg:1-16|frillu~c1~B.svg:17-18|belt2~c2~B.svg:22|lace~c3~B.svg:23-54",
+"bottom.ysPld":"B.svg:58|panel3~c3~B.svg:1-15|trim2~c2~B.svg:16-45|body~c1~B.svg:46-57",
+"bottom.bsSkt":"B.svg:69|panel3u~c3~B.svg:0-22|panel2u~c2~B.svg:23-44|trim3~c3~B.svg:64-65|braid~c3~B.svg:67-68",
+"bottom.bcZig":"B.svg:282|frillu~c3,c2~B.svg:0-3|sparkle~c1~B.svg:5-259|trim3~c3~B.svg:276,278|braid~c3,c2~B.svg:279-281",
+"bottom.bcGor":"B.svg:561|frillu~~B.svg:0-1|sparkle~c2,c1~B.svg:29-543,545|trim2~c2~B.svg:544|trim3~c3~B.svg:546-549|braid~c1~B.svg:550-552~x|flap1~c1~B.svg:553-560",
+"bottom.bcLin":"B.svg:357|frillu~~B.svg:0-1|sparkle~c1,c2~B.svg:3-257,282-283,285,287-352|trim3~c3~B.svg:284,286,353|braid~c2~B.svg:354-356~x",
+"bottom.prSkt":["B.svg:225|frillu~c1~B.svg:0-1|sparkle~c1~B.svg:22-72,74-134,136-201,203-204,221|panel2~c2~B.svg:73,135,202|trim3~c3~B.svg:222|braid~c1~B.svg:223-224","B.svg:231|frillu~c1~B.svg:0-1|sparkle~c1~B.svg:21-72,75-176,179-180,199-222,224-226|body~c1~B.svg:73-74,177-178,181-197|panel2~c2,c1~B.svg:198,223,227-228|braid~c1~B.svg:229-230","B.svg:212|frillu~c1~B.svg:0-1|sparkle~c1~B.svg:22-121,123-133,135-187,190-191|panel2~c2,c1~B.svg:122,188,208|body~c1~B.svg:134,189,192-207|trim3~c3~B.svg:209|braid~c1~B.svg:210-211"],
+"bottom.saSkt":"B.svg:89|trim2~c2~B.svg:1-65|panel2~c2,c1~B.svg:66-74,76-84|trim3~c3~B.svg:85-87|braid~c1,c2~B.svg:88",
+"bottom.gkSho":"B.svg:24 B.pf:30|lace~c3~B.svg:4-21 B.pf:3-13,18-28|braid~c2~B.svg:22-23",
+"bottom.gkSkt":"B.svg:14|panel3u~c3~B.svg:0|braid~c2~B.svg:13",
+"bottom.erJen":["B.svg:7 B.pf:18|braid~c1~B.svg:3|btn~c3,c1~B.svg:4-6|panel2~c2,c1~B.pf:16-17","B.svg:7 B.pf:16|braid~c1~B.svg:3|btn~c3,c1~B.svg:4-6|hem2~c2,c1~B.pf:6-7,14-15"],
+"bottom.erCpr":"B.svg:7 B.pf:34|braid~c2~B.svg:2|trim2~c2~B.svg:3-4|btn~c3~B.svg:5-6~x|panel1~c1~B.pf:6,23|frill~c2~B.pf:7-9,11-13,24-26,28-30|fringe~c2~B.pf:10,14,27,31|hem2~c2~B.pf:15,32",
+"bottom.erPlt":"B.svg:27|braid~c2~B.svg:26",
+"bottom.erBlm":"B.svg:13|frill~c1,c2~B.svg:1-7,9-12|braid~c2~B.svg:8",
+"bottom.wnSkt":"B.svg:160|frillu~~B.svg:0-1|sparkle~~B.svg:130-159",
+"collar.jpcollar":"C:2|trim2~c2~C:0",
+"collar.bigsailor":"C:4|trim2~c2~C:1|panel3~c3~C:2-3",
+"collar.dblcollar":"C:3|panel2u~c2~C:0|trimc~dc~C:2",
+"collar.scallop":"C:14|detail3~c3~C:1-12|trim2~c2~C:13",
+"collar.unicollar":"C:5|panel3~c3~C:3-4",
+"collar.bigpeter":"C:2|trim2~c2~C:1",
+"collar.layfrill":"C:3|panel2~c2~C:1|body~c1~C:2",
+"collar.ruff":"C:47|detail1~c1~C:29-45",
+"collar.ppcol":["","C:8|trim2~c2~C:2,6|trim3~c3~C:3,7",""],
+"collar.gtcol":["C:8|btn~c2~C:2-7","C:9|btn~c2~C:3-8","C:12|braid~c2~C:2-5|btn~c2~C:6-11"],
+"collar.mkcol":"C:9|braid~c2~C:2-4,6-8",
+"collar.bncol":"C:4|panel2~c2~C:2-3",
+"collar.ftcol":["C:4|panel2u~c2~C:0,2",""],
+"collar.s5scol":"C:10|trim2~c2~C:3-5,7-9",
+"collar.paCollar":"C:6|trim2~c2~C:1,3|btn~c3~C:4-5",
+"collar.csPin":"C:72|lace~c2~C:1-20,36-55|print~c3,c1~C:21-34,56-69|btn~c2~C:70-71",
+"collar.bsCol":"C:5|trim2~c2~C:2,4",
+"sleeve.hanfuw":"S:5|hem2~c2~S:4",
+"sleeve.water":"S:2|panel2~c2~S:1",
+"sleeve.cold":"S:2|detail2~c2~S:1",
+"sleeve.wingrib":"S:13|braid~c3~S:11-12",
+"sleeve.wingstripe":"S:44|panel2~pc,c2~S:7,20-28,30|panelc~pc~S:8-17|braid~c3~S:18-19,42-43|trim2~c2~S:29",
+"sleeve.tulletier":"S:32|braid~c3~S:29-30|trim3~c3~S:31",
+"sleeve.k2short":["","S:5|cuff~c2~S:1|panel1~c1~S:2,4"],
+"sleeve.k2boxy":["","S:6|cuff~c2~S:1~x|panel1~c1~S:2,5"],
+"sleeve.k2wide":"S:5|cuff~c2~S:4~x",
+"sleeve.ppfrill":"S:9|frill~c2~S:2-8",
+"sleeve.ppcuffed":"S:4|panel2~c2~S:2-3",
+"sleeve.pppuff":"S:3|detail2~c2~S:2",
+"sleeve.fwfur":"S:7|hem2~c2~S:4-6",
+"sleeve.gtgigot":"S:35|trim2~c2~S:1-7,17-20,22,34|frill~~S:8-15,23-30|body~c1~S:16,21,33|bow~c2~S:31-32~x",
+"sleeve.gtcape":"S:13|braid~c2~S:5-12",
+"sleeve.mkslv":"S:16|hem2~c2~S:6|braid~c3~S:7-15",
+"sleeve.mkslg":"S:19|trim2~c2~S:8|panel2~c2~S:14-15|braid~c3~S:16-18",
+"sleeve.mkslr":"S:36|hem3~c3~S:0-9|trim2~c2~S:10|panel2~c2~S:11-25|braid~c2~S:33-35",
+"sleeve.mkbell":"S:25|braid~c3~S:5-7,14-16,22-24|trim3~c3~S:8,17",
+"sleeve.bnslv":"S:6|panel2~c2~S:3-5",
+"sleeve.ftcap":"S:5|trim2~c2~S:3-4",
+"sleeve.ftpuff":["","S:13|trim3~c3~S:8-9|detail3~c3~S:12"],
+"sleeve.s5wing":["S:30|sparkle~c3~S:18-19|panel2~c2~S:26-29","S:31|sparkle~c3~S:18-19|panel2~c2~S:27-30"],
+"sleeve.s5slsail":"S:13|hem1~c1~S:9|trim2~c2~S:10-12",
+"sleeve.scslv":["S:20|trim2~c2~S:17|trim3~c3~S:19","S:30|lace~c1,c2~S:15-28|trim2~c2~S:29","S:18|trim2~c2~S:9","S:34|lace~c1,c2~S:15-32|trim2~c2~S:33"],
+"sleeve.tyslv":["","","S:7|hem2~c2~S:4-6","S:22|trim2~c2~S:9|panel2~c1,c2~S:10-21"],
+"sleeve.o4bslv":"S:8|hem2~c2~S:5-6|trim3~c3~S:7",
+"sleeve.o4aslv":["S:12|trim3~c3~S:3-4|hem2~c2~S:5|braid~c3~S:6-11","S:5|hem2~c2~S:3-4","S:6|trim2~c2~S:5"],
+"sleeve.o4kslv":["S:47|panel1~c1~S:1|print~~S:2-28|hem1~c1~S:29-38|body~c1~S:39-46","S:23|panel2~c2~S:10-22",""],
+"sleeve.o4pslv":"S:8|trim2~c2~S:2|bow~c2~S:4-7",
+"sleeve.o4hslv":["S:17|hem1~c1~S:3|trim2~c2~S:4-6,9-10,13-14|btn~c2~S:7-8,11-12,15-16","S:12|hem2~c2~S:3|detail2~c2~S:4-11"],
+"sleeve.o4islv":["S:12|hem2~c2~S:5|btn~c3~S:6-11","S:6|hem2~c2~S:2|braid~c3~S:3-5"],
+"sleeve.h2romsl":["S:6|braid~c2~S:5","","S:14|trim2~c2~S:1-3|hem2~c2~S:4-12|braid~c2~S:13","S:13|trim2~c2~S:10-12","S:13|trim2~c2~S:1-3|hem2~c2~S:4-12","","","S:3|braid~~S:2",""],
+"sleeve.h2lamsl":["","","S:22|panel2~c2~S:3-21","S:13|panel2~c2~S:3-12"],
+"sleeve.h2velsl":"S:57|trim2~c2~S:12,23,34,45,56",
+"sleeve.h2nvsl":"S:25|trim2~c2~S:9,14-15,24|panel1~c1~S:16-23",
+"sleeve.h2ivsl":["S:19|print~c2~S:10-18","S:38|print~c2~S:12-35","S:40|panel2~c1,c2~S:10-17|body~c1~S:18|print~c2~S:19-39","S:18|trim2~c2~S:8|panel2~c1,c2~S:9-17"],
+"sleeve.h2furs":"S:38|fur~~S:7-37",
+"sleeve.h2blsl":"S:11|braid~c3,c2~S:5-10",
+"sleeve.h2wssl":["S:3|cord~c2~S:0-1","S:7|trim3~c3~S:4-5","S:4|cord~c2~S:0-1|trim2~c2~S:3"],
+"sleeve.paSleeve":"S:9|trim2~c2~S:2-5",
+"sleeve.paShort":"S:7|trim2~c2~S:1-4",
+"sleeve.csAsym":["","S:4|cuff~c2~S:3~x"],
+"sleeve.csSheer":"S:4|cuff~c2~S:3~x",
+"sleeve.gbSl":["S:34|fur~c1~S:20-21,32-33","S:15|panel2~c2,c1~S:1-2|lace~c1~S:3-14","S:12|lace~c1~S:2-11"],
+"sleeve.rbOff":"S:12|trim2~c2~S:10-11",
+"sleeve.snSl":"S:25|trim2~c2~S:1,3,5,7,9,14-17|hem1~c1~S:13|trim3~c3~S:18|cord~c3~S:19-24",
+"sleeve.smSl":"S:5|trim3~c3~S:3-4",
+"sleeve.pjLong":"S:30|print~c2~S:1-25|cuff~c1~S:29~x",
+"sleeve.pjPuff":"S:13|hem2~c2,c1~S:3-12",
+"sleeve.jdBlo":"S:8|cuff~c1~S:4-5|btn~~S:6-7",
+"sleeve.jdCuf":"S:19|hem1~c1~S:6|trim3~c3~S:7-9|btn~~S:10-18",
+"sleeve.ysShirtS":["S:30|hem2~c2~S:6|detail2~c2~S:7-29","S:8|collar~c1~S:6-7","S:11|panel2~c2~S:6-8|hem2~c2~S:9|cuff~c1~S:10"],
+"sleeve.ysJkS":"S:11|btn~~S:6-9",
+"sleeve.bsPuf":"S:5|cuff~c2~S:3-4",
+"sleeve.bcSl":["S:21|braid~c3~S:1-2|panel2~c2~S:4-20","S:7|braid~c3,c1~S:1-2,4-5|trim3~c3~S:6","S:7|braid~c3~S:1-2,4-5|trim3~c3~S:6"],
+"sleeve.prPuf":["S:9|cuff~c2~S:3,7-8|pocket~c3~S:4-6","S:7|cuff~c2~S:3-6"],
+"sleeve.prJs":"S:5|trim2~c2~S:1|panel3~c3~S:3-4",
+"sleeve.saSl":"S:14|hem2~c2~S:2-5|btn~c3~S:12-13",
+"sleeve.gkFal":["S:234|sparkle~c1~S:1-227,229-230|trim2~c2~S:232-233","S:234|sparkle~c1~S:1-231|trim2~c2~S:232-233"],
+"sleeve.erJs":"S:12|collar~c1~S:7-9|btn~~S:10-11~x",
+"sleeve.erStr":"S:20|panel1~c1~S:1-14,17-19|hem1~c1~S:15-16"};
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Costume Studio: every garment is made of parts
+// -------------------------------------------------------------------------------------
+//  A garment is drawn by one function, so its bows, buttons, ruffles, collars, trims … used to be fixed to it.
+//  js/art/cz-parts.js lists which shapes of a garment make up which part. With that list this file can
+//   · leave a part out of a garment        piece.pt = {part: {off:1}}
+//   · draw a part in another colour        piece.pt = {part: {c:'#rrggbb'}}
+//   · draw one part alone, as a piece of its own (category "gp"), which can be worn with any other garment, moved,
+//     resized, turned, recoloured, duplicated and layered like every other piece.
+//  A garment without pt draws exactly as before. If a drawing does not have the number of shapes the list was made for,
+//  the garment is drawn whole.
+// =====================================================================================
+const CZSP_LEAF=new Set(['path','circle','ellipse','rect','line','polyline','polygon','text','use','image']),CZSP_DEF=new Set(['defs','clipPath','pattern','linearGradient','radialGradient','mask','symbol','filter','marker']);
+const CZSP_RE=/<(\/?)([a-zA-Z]+)((?:"[^"]*"|[^">])*?)(\/?)>/g;
+// fn(index, text) for every visible shape; what it returns is put in its place (undefined: unchanged)
+function czspMap(s,fn){let out='',last=0,n=0,def=0,m;CZSP_RE.lastIndex=0;while((m=CZSP_RE.exec(s))){const[t,cl,tag,,sc]=m;
+  if(CZSP_DEF.has(tag)){if(cl)def--;else if(!sc)def++;continue}if(def||cl||!CZSP_LEAF.has(tag))continue;
+  let a=m.index,b=a+t.length;if(!sc){const e=s.indexOf(`</${tag}>`,b);if(e>=0)b=e+tag.length+3}
+  const r=fn(n++,s.slice(a,b));if(r!==undefined){out+=s.slice(last,a)+r;last=b}CZSP_RE.lastIndex=b}
+ return{s:last?out+s.slice(last):s,n}}
+// ---- the list -------------------------------------------------------------------------------------------------------------------
+const CZSP_DC={},czspRng=s=>{const o=new Set();s.split(',').forEach(x=>{const[a,b]=x.split('-').map(Number);for(let i=a;i<=(b??a);i++)o.add(i)});return o},czspCh=s=>s.split(' ').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),x.slice(i+1)]});
+function czspDef(cat,t,v){const d=CZSP[cat+'.'+t];if(!d)return null;const V=Array.isArray(d)?d[Math.min(v|0,d.length-1)]:d;if(!V)return null;if(CZSP_DC[V])return CZSP_DC[V];
+ const[n,...p]=V.split('|'),D={n:Object.fromEntries(czspCh(n).map(([c,x])=>[c,+x])),parts:{}};p.forEach(x=>{const[id,r,c,dup]=x.split('~');D.parts[id]={id,under:/u$/.test(id),kind:id.match(/^[a-z]{3,}?(?=[123cbu]*$)/)[0],roles:r?r.split(','):[],ch:Object.fromEntries(czspCh(c).map(([k,y])=>[k,czspRng(y)])),dup:!!dup}});return CZSP_DC[V]=D}
+// the switches of a piece count only for the garment they were made for
+const czspPt=(P,t)=>P&&P.pt&&typeof P.pt=='object'&&P.pt.k==t&&Object.keys(P.pt).length>1?P.pt:null;
+// ---- drawing a garment without some of its parts, and collecting the drawing of one garment -------------------------------------------------
+let CZSP_CAP=null,CZSP_D=[{},['#f6d6c4','#e8b8a0','#d89880']];
+function czspOut(cat,t,c,s,P){if(typeof s!='string'||!s)return s;if(CZSP_CAP){if(CZSP_CAP.cat==cat&&CZSP_CAP.t==t)CZSP_CAP.L.push([c,s]);return s}
+ const pt=czspPt(P,t),d=pt&&czspDef(cat,t,P.v);if(!d||d.n[c]==null)return s;const off=new Set();for(const id in d.parts)if((pt[id]||(P.nb&&d.parts[id].kind=='bow'))&&d.parts[id].ch[c])d.parts[id].ch[c].forEach(i=>off.add(i));
+ if(!off.size)return s;const r=czspMap(s,i=>off.has(i)?'':undefined);return r.n==d.n[c]?r.s:s}
+let czspLeg=(cat,P,s)=>P&&P._dr?s:czspOut(cat,P._x||P.t,'L',s,P);
+function czspW(R,c,cat,pick){Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!='function'||f.__sp||k=='__dr')return;const w=function(){const P=pick(arguments),pt=czspPt(P,k),nb=pt&&P.nb;let r;
+   // the bow switch changes the number of shapes: draw with the bow, then leave it out like any other part
+   if(nb)delete P.nb;try{r=f.apply(this,arguments)}finally{if(nb)P.nb=nb}
+   if(!CZSP_CAP&&!pt)return r;const t=P&&P._dr?null:k;if(!t)return r;if(typeof r=='string')return czspOut(cat,t,c,r,P);
+   if(r&&typeof r=='object'){r={...r};for(const q in r){if(q=='defs')continue;if(typeof r[q]=='string')r[q]=czspOut(cat,t,c+'.'+q,r[q],P);else if(q=='pf'&&typeof r.pf=='function'&&!CZSP_CAP){const g=r.pf;r.pf=function(){return czspOut(cat,t,c+'.pf',g.apply(this,arguments),P)}}}}return r};
+  Object.assign(w,f);w.__sp=1;w.__czb=1;R[k]=w})}
+function czspWrapAll(){if(typeof czbWrapAll=='function')czbWrapAll();const a0=a=>a[0];czspW(CZX_TOP,'T','top',a0);czspW(T4X,'M','top',a0);czspW(CZX_BOT,'B','bottom',a0);czspW(CZX_COL,'C','collar',a0);czspW(CZX_OUT,'O','outer',a0);czspW(CZX_SLV,'S','sleeve',a=>a[3]&&a[3].slp);
+ Object.keys(CZX_DR).forEach(k=>{const R=CZX_DR[k];if(!R||!R.sk||R.sk.__sp)return;const T={[k]:R.sk};czspW(T,'D','dr',a=>{const P=a[0];return P&&P._dr?{...P,_dr:null}:P});R.sk=T[k]})}
+czspWrapAll();
+// sleeves without their own colours record still need their switches
+{const f=modOutfit;modOutfit=function(cd,id,D,sk){if(!CZSP_CAP)CZSP_D=[D,sk];const O=f.apply(this,arguments);if(O&&cd&&cd.sleeve&&cd.sleeve.pt&&!O.slp&&O.sleeve==cd.sleeve.t)O.slp=cd.sleeve;return O}}
+// ---- one part alone ---------------------------------------------------------------------------------------------------------------
+const CZSP_MC=new Map();let CZSP_N=0;
+// groups (clip to the body, length and volume of a skirt …) the finished outfit puts around a drawing
+function czspIn(O,x){for(const k of['top','vestL','skirt','mid','outer','collar','back','over']){const F=O[k],i=typeof F=='string'?F.indexOf(x):-1;if(i<0)continue;const st=[];F.slice(0,i).replace(/<(\/?)g\b[^>]*>/g,(t,c)=>{if(c)st.pop();else if(!t.endsWith('/>'))st.push(t);return t});return st}return[]}
+function czspPart(D,E,arm){const sp=D.sp,P=E.P,v=sp.vs[Math.min(P.v|0,sp.vs.length-1)],d=czspDef(sp.cat,sp.t,v),p=d&&d.parts[sp.id];if(!p)return'';
+ const base={...czPiece(sp.t,'#ffffff','#ffffff','#f3c35c'),...((CZ_PHOTO[sp.cat]||{})[sp.t]||{}),t:sp.t,v};delete base.gc;if(P.b)for(const k in P.b)base[k]=P.b[k];
+ ['c1','c2','c3'].forEach((k,i)=>{if(p.roles[i])base[p.roles[i]]=P[k]||base[p.roles[i]]});const c1=p.roles[0]=='c1',own=P.pat&&P.pat!='solid';
+ if(c1)['pat','ps','pd','pr','gc','ga','gh','fab',...(p.roles.includes('pc')?[]:['pc']),...(p.roles.includes('dc')?[]:['dc'])].forEach(k=>{if(P[k]!=null)base[k]=P[k]});
+ const key=JSON.stringify([D.key,base,arm?[arm[0],arm[4]]:0,arm?0:sp.cat=='top'||sp.cat=='outer'?CZSP_D[0]&&CZSP_D[0].id:0]);let M=CZSP_MC.get(key);
+ if(!M){const keep=[CZSP_CAP,CZB_IN,CZB_CUR,CZL_CTX],C=CZSP_CAP={cat:sp.cat,t:sp.t,L:[]};CZL_CTX=null;let defs='',OO=null;
+  try{const cd={top:{t:'none'},sleeve:{t:'none'},collar:{t:'none'},outer:{t:'none'},bottom:{t:'nobot'},over:{t:'none'},shoes:{t:'none'},legs:{t:'none'},x:{},a:{}};cd[sp.cat]=base;const O=modOutfit(cd,'sp'+(CZSP_N=(CZSP_N+1)%1e6),CZSP_D[0],CZSP_D[1]);OO=O;defs=O.defs||'';if(arm){C.L=[];if(!O.slp)O.slp=base;CZX_SLV[sp.t](arm[0],arm[1],arm[2],O,arm[4])}}
+  finally{[CZSP_CAP,CZB_IN,CZB_CUR,CZL_CTX]=keep}
+  const seen=new Set();let s='';C.L.forEach(([c,x])=>{if(seen.has(c)||c.endsWith('.pf'))return;seen.add(c);if(!p.ch[c]){if(/<(clipPath|pattern|mask|linearG|radialG)/.test(x))s=(x.match(/<(clipPath|pattern|mask|linearGradient|radialGradient)\b[\s\S]*?<\/\1>/g)||[]).join('')+s;return}const r=czspMap(x,(i,y)=>p.ch[c].has(i)?undefined:'');if(r.n!=d.n[c])return;const w=arm?[]:czspIn(OO,x);s+=w.join('')+r.s+'</g>'.repeat(w.length)});
+  // shapes the part is clipped or filled with can be defined elsewhere in the garment
+  if(s&&OO){const all=['top','vestL','skirt','mid','outer','collar','back','over'].map(k=>typeof OO[k]=='string'?OO[k]:'').join('');new Set((s.match(/url\(#[^)]+\)/g)||[]).map(x=>x.slice(5,-1))).forEach(id=>{if((s+defs).includes(`id="${id}"`))return;const m=all.match(new RegExp(`<(clipPath|pattern|mask|linearGradient|radialGradient) id="${id}"[\\s\\S]*?</\\1>`));if(m)defs+=m[0]})}
+  M=s?{s:s.replace(/<g[^>]*><\/g>/g,''),defs,c:base[p.roles[0]]}:{s:''};if(CZSP_MC.size>400)CZSP_MC.delete(CZSP_MC.keys().next().value);CZSP_MC.set(key,M)}
+ if(!M.s)return'';return(M.defs?`<defs>${M.defs}</defs>`:'')+(own&&!c1&&M.c?M.s.split(`fill="${M.c}"`).join(`fill="${E.f}"`):M.s)}
+// ---- the parts as pieces of their own -----------------------------------------------------------------------------------------------
+const CZSP_KIND={btn:['Buttons','กระดุม'],stud:['Studs','หมุด'],ring:['Metal rings','ห่วงโลหะ'],buckle:['Buckle','หัวเข็มขัด'],bow:['Bow','โบว์'],frill:['Ruffles','ระบาย'],tier:['Ruffle layers','ระบายซ้อนชั้น'],lace:['Lace','ลูกไม้'],sparkle:['Sequins & sparkle','เลื่อมและประกาย'],flower:['Flowers','ดอกไม้'],star:['Stars','ดาว'],heart:['Hearts','หัวใจ'],gem:['Gems','อัญมณี'],pearl:['Pearls & beads','มุกและลูกปัด'],chain:['Chains','โซ่'],fur:['Fur','ขนเฟอร์'],fringe:['Fringe & tassels','พู่ระย้า'],collar:['Collar & lapels','ปกเสื้อ'],shirt:['Inner shirt','เสื้อตัวใน'],cuff:['Cuffs','ข้อมือเสื้อ'],pocket:['Pockets','กระเป๋า'],belt:['Belt','เข็มขัด'],waistband:['Waistband','ขอบเอว'],epaulette:['Epaulettes','อินทรธนู'],hood:['Hood','ฮู้ด'],cord:['Cords & lacing','เชือกและสายร้อย'],braid:['Braid & piping','เส้นขลิบ'],rib:['Ribbed edge','ขอบผ้ายืด'],print:['Pattern motif','ลวดลาย'],strap:['Straps','สายคาด'],patch:['Patches','ผ้าปะ'],leaf:['Leaves','ใบไม้'],tail:['Tails','ชายยาว'],trim:['Trim lines','เส้นแต่ง'],detail:['Small details','รายละเอียดเล็ก'],body:['Outer layer','ตัวเสื้อชั้นนอก'],panel:['Panel','แผ่นผ้าตกแต่ง'],flap:['Flaps & tabs','แถบและฝาปิด'],hem:['Hem band','ขอบชาย']};
+const CZSP_GC=[['pzpan','Panels & inner shirts','แผ่นผ้าและเสื้อตัวใน',['body','panel','shirt','flap','pocket','tail','patch','hood']],['pzfrl','Ruffles, lace & hems','ระบาย ลูกไม้ ชายผ้า',['frill','tier','lace','hem','fur','fringe']],['pztrm','Trim lines & cords','เส้นขลิบและเชือก',['trim','braid','cord','rib','strap','cuff']],['pzblt','Belts & waistbands (parts)','เข็มขัดและขอบเอว',['belt','waistband','buckle']],['pzdec','Motifs & sparkle','ลวดลายและประกาย',['print','sparkle','star','heart','flower','leaf','gem','pearl','chain','detail']],['pzcol','Collars & lapels (parts)','ปกและปกเทเลอร์',['collar','epaulette']],['pzbow','Bows (parts)','โบว์จากชุด',['bow']],['pzbtn','Buttons & studs','กระดุมและหมุด',['btn','stud','ring']]];
+const CZSP_SL=['pzslv','Sleeve parts','ชิ้นส่วนแขนเสื้อ'],czspKey=(cat,t,id)=>`pz_${cat}_${t}_${id}`;
+(function(){const K={};CZSP_GC.forEach(([c,n,,ks])=>{czxCat(c,n,'パーツ');ks.forEach(k=>K[k]=c)});czxCat(CZSP_SL[0],CZSP_SL[1],'パーツ');const nmT=k=>(I18N_TH[k]||k),add={};
+ Object.keys(CZSP).forEach(ck=>{const i=ck.indexOf('.'),cat=ck.slice(0,i),t=ck.slice(i+1),C=CZ_CATS.find(c=>c.k==cat),it=C&&C.items.find(x=>x[0]==t);if(!it)return;const d=CZSP[ck],vn=(C.vars||{})[t]||[],n=Math.max(1,vn.length,Array.isArray(d)?d.length:1),seen={},cnt={};
+  for(let v=0;v<n;v++){const D=czspDef(cat,t,v);if(!D)continue;for(const id in D.parts){const p=D.parts[id];if(!Object.keys(p.ch).some(c=>!c.endsWith('.pf')))continue;if(!seen[id]){seen[id]={p,vs:[]};cnt[p.kind]=(cnt[p.kind]||0)+1;seen[id].no=cnt[p.kind]}seen[id].vs.push(v)}}
+  for(const id in seen){const{p,vs,no}=seen[id],[en,th]=CZSP_KIND[p.kind]||['Detail','รายละเอียด'],nx=no>1?' '+no:'',key=czspKey(cat,t,id),nm=`${en}${nx} · ${it[1]}`,gc=cat=='sleeve'?CZSP_SL[0]:K[p.kind]||'pzdec',back=Object.keys(p.ch).every(c=>c.endsWith('.back')),pd={...czPiece(t,'#ffffff','#ffffff','#f3c35c'),...((CZ_PHOTO[cat]||{})[t]||{})};
+   const[ax,ay]=CZL_ANC[cat]||[50,56],D={z:cat=='sleeve'?'arm':back?'back':cat=='outer'?'front':'mid',ax,ay,sc:CZL_R.sc.slice(),mv:CZL_R.mv,rot:CZL_R.rot,col:[0,1,2].map(i=>pd[p.roles[i]]||['#ffffff','#ffffff','#f3c35c'][i]),sp:{cat,t,id,vs},dup:p.dup,key};if(cat!='sleeve')D.zs=['back','mid','front','over'];else{D.lr=1;D.sc=[1,1];D.mv=0;D.rot=0}
+   if(vs.length>1&&vn.length>1)D.vars=vs.map(v=>vn[v]||'');if(cat=='sleeve')D.arm=(J,a,b,E,side)=>czspPart(D,E,[J,a,b,0,side]);else D.draw=E=>czspPart(D,E);czxAdd(gc,key,nm,D);I18N_TH[nm]=`${th}${nx} · ${nmT(it[1])}`}});
+ [...CZSP_GC,CZSP_SL].forEach(([c,n,th])=>{const C=CZX_CAT.find(x=>x.k==c),vars={};C.items.forEach(([k])=>{if(CZX[k].vars)vars[k]=CZX[k].vars});CZ_CATS.push({...C,vars});I18N_TH[n]=th});
+ if(typeof CZ_CROP!='undefined')[...CZSP_GC,CZSP_SL].forEach(([c])=>CZ_CROP[c]='18 36 64 64')})();
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Costume Studio: "Parts of this garment" + catalogue rows for the parts
+//  (engine: js/art/cz-split.js) and the three headwear categories: accessories, hats, twin tails / ponytails.
+//  Display only: where a piece is stored in a design never changes.
+// =====================================================================================
+(function(){const at=k=>CZT.findIndex(u=>u[0]==k),row=k=>CZT[at(k)];
+ // ---- three headwear categories ----
+ const H=row('u_head'),A=row('u_hat'),R=row('u_hrb');if(H&&A&&R){
+  ['u_hgirl','u_hboy','u_hboy2','u_h48','u_h2h'].forEach(k=>{const i=at(k);if(i<0)return;CZT.splice(i,1)[0][3].forEach(c=>{if(!H[3].includes(c))H[3].push(c)})});
+  const mv=(u,x)=>{[H,A,R].forEach(q=>{if(q!=u)q[4]=q[4].filter(y=>y!=x)});if(!u[4].includes(x))u[4].push(x)};
+  ['a.hat','a.mortar','hd.santahat','hd.witchhat','hd.miniwitch','hd.rbHat','hd.tnRose','hd.jsGold','hgirl.h7g13','hboy.h7b22','h48.o4h6','h48.o4h18','h48.o4h19'].forEach(x=>mv(A,x));
+  H[3].forEach(c=>{const C=CZ_CATS.find(x=>x.k==c);if(C)C.items.forEach(([k])=>{if(CZX[k]&&CZX[k].full)mv(A,c+'.'+k)})});
+  const g=row('u_glass');if(g&&CZX.hairscarf)mv(H,'sbeach.hairscarf');
+  const fl=row('u_flower');if(fl&&!fl[4].includes('stro.corsage'))fl[4].push('stro.corsage');
+  H[1]='Head accessories';A[1]='Hats';R[1]='Twin tails & ponytails';
+  Object.assign(I18N_TH,{'Head accessories':'เครื่องประดับหัว','Hats':'หมวก','Twin tails & ponytails':'ทวินเทล / โพนี่เทล'})}
+ // ---- rows for the parts ----
+ if(!CZT_SEC.some(s=>s[0]=='part')){CZT_SEC.splice(1,0,['part','Costume parts']);I18N_TH['Costume parts']='ชิ้นส่วนชุด';CZZ_IC['Costume parts']=CZZ_IC['ชิ้นส่วนชุด']='split'}
+ CZI.split='<path d="M8 4 4 6v5l3-1v9h4M16 4l4 2v5l-3-1v9h-4M12 3v2M12 8v2M12 13v2M12 18v2"/>';
+ ['pzcol','pzbow','pzbtn','pzfrl','pztrm','pzpan','pzblt','pzdec','pzslv'].forEach(c=>{if(at('u_'+c)<0)CZT.push(['u_'+c,CZ_CATS.find(x=>x.k==c).n,'part',[c],[]])})})();
+// the same part used by several garments is listed once (the others stay available from their garment)
+{const f=cztList;cztList=function(){const L=f.apply(this,arguments),E=ui.czE;L.forEach(u=>{if(u.sec=='part')u.items=u.items.filter(([c,k])=>!CZX[k].dup||(E&&E.p&&czGetSlot(E.p,c+'.'+k)))});return L}}
+// ---- the garment being edited ------------------------------------------------------------------------------------------------------
+const CZSP_ED=['top','outer','dr','bottom','sleeve'],czspSel=()=>{const E=ui.czE;if(!E||!E.p||!CZSP_ED.includes(E.sel))return null;const P=E.p[E.sel];if(!P||!P.t)return null;const d=czspDef(E.sel,P.t,P.v);return d&&{E,P,d,cat:E.sel}};
+const czspNm=(x,p)=>{const k=CZSP_KIND[p.kind]||['Detail','รายละเอียด'],same=Object.values(x.d.parts).filter(q=>q.kind==p.kind),i=same.indexOf(p);return CZL_T(k[0],k[1])+(same.length>1?' '+(i+1):'')};
+const czspP=(x)=>{const P=x.P;if(!P.pt||P.pt.k!=P.t)P.pt={k:P.t};return P.pt};
+const czspClean=P=>{if(P.pt&&Object.keys(P.pt).length<2)delete P.pt};
+function czspTog(id){const x=czspSel();if(!x||!czlEd())return;const pt=czspP(x);if(pt[id])delete pt[id];else pt[id]=1;czspClean(x.P);x.E.dirty=1;render()}
+// the detached pieces of this garment that are worn now
+function czspWorn(x){const L=[];for(const id in x.d.parts){const k=czspKey(x.cat,x.P.t,id),D=CZX[k];if(D&&x.E.p[D.cat]&&x.E.p[D.cat][k])L.push([id,D.cat,k])}return L}
+function czspTake1(x,id,ord){const p=x.d.parts[id],k=czspKey(x.cat,x.P.t,id),D=CZX[k];if(!D)return false;const P=x.P,pt=czspP(x);if(pt[id]&&x.E.p[D.cat]&&x.E.p[D.cat][k])return false;pt[id]=1;
+ const q=czPiece(k,...[0,1,2].map(i=>P[p.roles[i]]||['#ffffff','#ffffff','#f3c35c'][i]));q.v=Math.max(0,D.sp.vs.indexOf(Math.min(P.v|0,99)));if(q.v<0)q.v=0;
+ if(p.roles[0]=='c1')['pat','ps','pd','pr','gc','ga','gh','fab','pc','dc'].forEach(f=>{if(P[f]!=null)q[f]=Array.isArray(P[f])?P[f].slice():P[f]});
+ if(x.cat!='sleeve')['s','dx','dy','r'].forEach(f=>{if(P[f]!=null)q[f]=P[f]});
+ // colours of the garment that the three colour boxes do not cover (shading taken from the main colour …)
+ q.b={};['c1','c2','c3','pc','dc'].forEach(f=>{if(!p.roles.includes(f)&&P[f])q.b[f]=P[f]});
+ (x.E.p[D.cat]=x.E.p[D.cat]||{})[k]=q;if(ord){const i=ord.indexOf(x.cat);if(p.under){ord.splice(Math.max(0,i),0,D.cat+'.'+k);return true}let j=i;while(ord[j+1]&&ord[j+1].includes('_'+P.t+'_'))j++;ord.splice(i<0?ord.length:j+1,0,D.cat+'.'+k)}return true}
+const czspM=p=>!!(p&&p.top&&T4X[p.top.t]&&!czlOnT(p.dr));
+function czspOrd(x){if(x.cat=='sleeve')return null;const p=x.E.p,cov=czlCover(x.E)||czspM(p);if(czlArr(p.LY).length||(x.cat=='top'&&!cov)||(x.cat=='bottom'&&cov)||czlOnT(p.collar)||(czlOnT(p.outer)&&x.cat!='outer')||Object.values(x.d.parts).some(q=>q.under))return czlOrder(p,cov);return null}
+// a top with pieces in front of the skirt keeps them there when layers are used
+{const f=czlNat;czlNat=function(cd,cover){return f.call(this,cd,cover||czspM(cd))}}
+// shapes of a garment are drawn back to front: detach in that order
+const czspIds=x=>Object.keys(x.d.parts).sort((a,b)=>{const m=id=>{const c=Object.entries(x.d.parts[id].ch)[0];return(c[0][0]=='M'?1e4:0)+Math.min(...c[1])};return m(a)-m(b)});
+function czspDetach(id){const x=czspSel();if(!x||!czlEd())return;const ord=czspOrd(x);if(!czspTake1(x,id,ord))return;if(ord)x.E.p.LY=ord;x.E.dirty=1;toast(CZL_T('Detached. It is now a piece of its own in the list of worn pieces.','แยกแล้ว ตอนนี้เป็นชิ้นอิสระ อยู่ในรายการชิ้นที่สวมอยู่'));render()}
+function czspAll(){const x=czspSel();if(!x||!czlEd())return;const ord=czspOrd(x),pt=x.P.pt||{};let n=0;czspIds(x).forEach(id=>{if(!pt[id]&&czspTake1(x,id,ord))n++});czspClean(x.P);if(!n)return;if(ord)x.E.p.LY=ord;x.E.dirty=1;toast(CZL_T(`${n} parts are now pieces of their own.`,`แยกเป็นชิ้นอิสระ ${n} ชิ้นแล้ว`));render()}
+function czspPlain(){const x=czspSel();if(!x||!czlEd())return;const pt=czspP(x);for(const id in x.d.parts)pt[id]=1;x.E.dirty=1;render()}
+function czspBack(){const x=czspSel();if(!x||!czlEd())return;const gone=czspWorn(x).map(([,c,k])=>{delete x.E.p[c][k];return c+'.'+k});delete x.P.pt;if(x.E.p.LY)x.E.p.LY=czlArr(x.E.p.LY).filter(q=>!gone.includes(q));x.E.dirty=1;render()}
+function czspTh(x,id){try{const k=czspKey(x.cat,x.P.t,id),D=CZX[k],p=x.d.parts[id];if(!D||!D.draw)return czIco('split');const bb=czlBBox(D.cat,k),P=czPiece(k,...[0,1,2].map(i=>x.P[p.roles[i]]||'#ffffff'));P.v=Math.max(0,D.sp.vs.indexOf(x.P.v|0));const s=D.draw({P,f:P.c1});if(!s)return czIco('split');let vb='18 36 64 64';if(bb){const w=Math.max(bb[2]-bb[0],bb[3]-bb[1],8)*1.15;vb=[(bb[0]+bb[2]-w)/2,(bb[1]+bb[3]-w)/2,w,w].map(N2).join(' ')}return`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`}catch(e){return czIco('split')}}
+function czspHtml(){const x=czspSel();if(!x)return'';const ids=czspIds(x),ed=czlEd()?'':'disabled',pt=x.P.pt&&x.P.pt.k==x.P.t?x.P.pt:{},W=new Set(czspWorn(x).map(w=>w[0])),any=ids.some(i=>pt[i]),left=ids.some(i=>!pt[i]&&CZX[czspKey(x.cat,x.P.t,i)]);
+ return`<div class="czspx" data-notr><div class="czsub">${CZL_T('Parts of this garment','ชิ้นย่อยของชิ้นนี้')} <small>${ids.length}</small></div><p class="st">${CZL_T('Hide a part, or detach it to recolour, move, resize, layer and combine it on its own.','ซ่อนทีละชิ้นได้ หรือกด “แยก” ให้เป็นชิ้นอิสระ แล้วเปลี่ยนสี ย้าย ย่อขยาย สลับเลเยอร์ได้เอง')}</p>
+ <div class="row"><button class="b s" ${ed||!left?'disabled':''} onclick="czspAll()">${CZL_T('Detach all','แยกทั้งหมด')}</button><button class="b s" ${ed} onclick="czspPlain()">${CZL_T('Plain garment','ตัวเปล่า')}</button><button class="b s" ${ed||!(any||W.size)?'disabled':''} onclick="czspBack()">${CZL_T('Put back together','คืนเป็นชิ้นเดิม')}</button></div>
+ <div class="czspg">${ids.map(id=>{const p=x.d.parts[id],off=!!pt[id],w=W.has(id),can=!!CZX[czspKey(x.cat,x.P.t,id)];return`<div class="czspi ${off?'off':''} ${w?'sep':''}"><span class="czspt">${czspTh(x,id)}</span><b>${esc(czspNm(x,p))}</b><span class="czspr">${w?`<button class="b s" onclick="cz3Edit('${CZX[czspKey(x.cat,x.P.t,id)].cat}.${czspKey(x.cat,x.P.t,id)}')">${CZL_T('Edit','แก้ไข')}</button>`:`<button class="b s" ${ed} onclick="czspTog('${id}')">${off?CZL_T('Show','แสดง'):CZL_T('Hide','ซ่อน')}</button>${can&&!off?`<button class="b s p" ${ed} onclick="czspDetach('${id}')">${CZL_T('Detach','แยก')}</button>`:''}`}</span></div>`}).join('')}</div></div>`}
+{const f=czGridHtml;czGridHtml=function(E){let h=f.apply(this,arguments);try{const s=E===ui.czE?czspHtml():'';if(s){const i=h.indexOf('<div class="czedit">'),j=i<0?-1:h.indexOf('</h3>',i);if(j>=0)h=h.slice(0,j+5)+s+h.slice(j+5)}}catch(e){console.error(e)}return h}}
 
 </script>
 <script>

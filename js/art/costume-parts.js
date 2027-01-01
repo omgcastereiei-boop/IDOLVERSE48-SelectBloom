@@ -158,6 +158,7 @@ function modOutfit(cd,id,D,sk){const W='#fffefc';let defs='';const F={},pat=(k,P
  if(SH.t=='boots'||SH.t=='ankle'){const bt={t:'boot',c:SH.c1,from:SH.t=='boots'?.6:.86,lace:SH.c2};leg=leg?{...leg,over:bt}:bt}
  O.leg=leg||{};O.shoe={t:{boots:'boot',ankle:'boot',heels:'heel',mary:'mary',sneakers:'sneaker',loafers:'loafer'}[SH.t]||'sneaker',c:SH.c1,a:SH.c2,deco:A.sdeco?A.sdeco.c1:null};
  if(A.legacc)O.garter=A.legacc.c1;
+ if(typeof czspLeg=='function'){const X=typeof CZX_TOP!='undefined';if(!(X&&CZX_TOP[T._x||T.t]))top=czspLeg('top',T,top);if(!(X&&CZX_BOT[BO.t]))bottom=czspLeg('bottom',BO,bottom);if(OU.t!='none'&&!(X&&CZX_OUT[OU.t]))outer=czspLeg('outer',OU,outer)}
  O.top=top;O.vestL='';O.skirt=bottom+over;O.cover=0;O.mid=mid;O.outer=outer;O.collar=collar+front;O.back=back;O.pantsFn=pantsFn;
  O.defs=defs;O.hemY=hemY;O.topHem=hem;O.bot=BO.t;try{O.skB=hemY?czSkB(bottom):null}catch(e){O.skB=null}return O}
 
