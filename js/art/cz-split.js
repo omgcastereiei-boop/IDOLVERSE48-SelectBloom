@@ -3,8 +3,8 @@
 // -------------------------------------------------------------------------------------
 //  A garment is drawn by one function, so its bows, buttons, ruffles, collars, trims … used to be fixed to it.
 //  js/art/cz-parts.js lists which shapes of a garment make up which part. With that list this file can
-//   · leave a part out of a garment        piece.pt = {part: {off:1}}
-//   · draw a part in another colour        piece.pt = {part: {c:'#rrggbb'}}
+//   · leave a part out of a garment        piece.pt = {k: garment, part: 1}
+//   · draw the plain garment               piece.pt = {k: garment, all: 1}   (what choosing a garment in the studio gives)
 //   · draw one part alone, as a piece of its own (category "gp"), which can be worn with any other garment, moved,
 //     resized, turned, recoloured, duplicated and layered like every other piece.
 //  A garment without pt draws exactly as before. If a drawing does not have the number of shapes the list was made for,
@@ -25,12 +25,17 @@ function czspDef(cat,t,v){const d=CZSP[cat+'.'+t];if(!d)return null;const V=Arra
 // the switches of a piece count only for the garment they were made for
 const czspPt=(P,t)=>P&&P.pt&&typeof P.pt=='object'&&P.pt.k==t&&Object.keys(P.pt).length>1?P.pt:null;
 // ---- drawing a garment without some of its parts, and collecting the drawing of one garment -------------------------------------------------
+// garments whose cloth itself is one of the parts: that part stays when the garment is plain, and is not offered as a detail
+const CZSP_KEEP={'bottom.ftpump':'panel1 panel2','bottom.s6p18':'panel2','outer.jdCoat':'panel2','outer.paBlazer':'body','sleeve.water':'panel2','top.bcJer':'panel2','top.bcTank':'sparkle panel2','top.csLapel':'panel1 panel2','top.gkTop':'panel1 panel2','top.h2rom':'panel2 panel3 body','top.pjKnit':'trim2','top.rbSquare':'panel1','top.rbTube':'body','top.smTie':'body','top.wnTop':'sparkle panel3','top.ysShirt':'body'};
+const czspKeep=(cat,t,id)=>(' '+(CZSP_KEEP[cat+'.'+t]||'')+' ').includes(' '+id+' ');
+const czspCut=(pt,cat,t,id)=>pt[id]||(pt.all&&!czspKeep(cat,t,id)&&!!CZX[`pz_${cat}_${t}_${id}`]);
+let CZSP_TH=null; // the garment whose picture is being made for the list (shown plain)
 let CZSP_CAP=null,CZSP_D=[{},['#f6d6c4','#e8b8a0','#d89880']];
 function czspOut(cat,t,c,s,P){if(typeof s!='string'||!s)return s;if(CZSP_CAP){if(CZSP_CAP.cat==cat&&CZSP_CAP.t==t)CZSP_CAP.L.push([c,s]);return s}
- const pt=czspPt(P,t),d=pt&&czspDef(cat,t,P.v);if(!d||d.n[c]==null)return s;const off=new Set();for(const id in d.parts)if((pt[id]||(P.nb&&d.parts[id].kind=='bow'))&&d.parts[id].ch[c])d.parts[id].ch[c].forEach(i=>off.add(i));
+ const pt=czspPt(P,t)||(CZSP_TH&&CZSP_TH.cat==cat&&CZSP_TH.t==t?{k:t,all:1}:null),d=pt&&czspDef(cat,t,P.v);if(!d||d.n[c]==null)return s;const off=new Set();for(const id in d.parts)if((czspCut(pt,cat,t,id)||(P.nb&&d.parts[id].kind=='bow'))&&d.parts[id].ch[c])d.parts[id].ch[c].forEach(i=>off.add(i));
  if(!off.size)return s;const r=czspMap(s,i=>off.has(i)?'':undefined);return r.n==d.n[c]?r.s:s}
 let czspLeg=(cat,P,s)=>P&&P._dr?s:czspOut(cat,P._x||P.t,'L',s,P);
-function czspW(R,c,cat,pick){Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!='function'||f.__sp||k=='__dr')return;const w=function(){const P=pick(arguments),pt=czspPt(P,k),nb=pt&&P.nb;let r;
+function czspW(R,c,cat,pick){Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!='function'||f.__sp||k=='__dr')return;const w=function(){const P=pick(arguments),pt=czspPt(P,k)||(CZSP_TH&&CZSP_TH.cat==cat&&CZSP_TH.t==k),nb=pt&&P.nb;let r;
    // the bow switch changes the number of shapes: draw with the bow, then leave it out like any other part
    if(nb)delete P.nb;try{r=f.apply(this,arguments)}finally{if(nb)P.nb=nb}
    if(!CZSP_CAP&&!pt)return r;const t=P&&P._dr?null:k;if(!t)return r;if(typeof r=='string')return czspOut(cat,t,c,r,P);

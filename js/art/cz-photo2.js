@@ -17,7 +17,7 @@ const k2Sh=(k,n=5.2,ny=45.2)=>`M${Q(50-k*n)} ${ny}Q${Q(50-k*k2Hw(49)*.66)} 45.5 
 // one front panel: neck → shoulder → side → hem → the points of the inner edge (distances from the centre line)
 const k2Panel=(k,y1,e,inn,n,ny)=>k2Sh(k,n,ny)+k2Side(k,y1,e)+inn.map(p=>p.length==4?`Q${Q(50-k*p[0])} ${Q(p[1])} ${Q(50-k*p[2])} ${Q(p[3])}`:`L${Q(50-k*p[0])} ${Q(p[1])}`).join('')+'Z';
 const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${x}/>`;
-const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${x}/>`;
 const k2Btn=(x,y,r,c)=>`<circle cx="${Q(x)}" cy="${Q(y)}" r="${r}" fill="${c}" stroke="${czLine(c)}" stroke-width=".2"/><circle cx="${Q(x-r*.3)}" cy="${Q(y-r*.3)}" r="${Q(r*.32)}" fill="#fff" opacity=".75"/>`;
 const k2G=(x,y,s,g,r=0)=>`<g transform="translate(${Q(x)} ${Q(y)}) rotate(${Q(r)}) scale(${Q(s)})">${g}</g>`;
 // limb frame: at(t,u) = point at t along the limb, u across (-1..1, + = screen right when it hangs down)

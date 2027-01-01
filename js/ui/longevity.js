@@ -17,7 +17,7 @@
 //  Runs on load and on the 1st of every month (light), with the snapshot clean-up once a year (January 1).
 // =====================================================================================
 const LG_TH_DAYS=365,LG_RES_DAYS=400,LG_SKH_MON=24,LG_BD_IMG=3;
-const LG_PF3=['id','k','show','st','no','nm','day','mem','att','cap','rev','cost','sat','sp','cmp'];
+const LG_PF3=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap','price','online','rev','cost','sat','sp','cmp'];
 const LG_AUD=['live','cap','occ','liveFan','liveNew','online','onFan','lc'];
 const LG_PF=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap','price','rev','cost','online','sat','q','nf','sp','cmp','snap'];
 function lgTheater(gc){let n=0;const T=S.th;if(!T||!Array.isArray(T.pf))return 0;const keep=typeof thcKeep=='function'?thcKeep(T):new Set();
@@ -53,3 +53,10 @@ function lgRun(heavy){const o={pf:0,snap:0,res:0};try{if(S.fb&&Array.isArray(S.f
   o.res=lgRes();lgSkh();lgMembers();lgXe();lgInd();if(heavy)o.snap=lgSnapGC();S.lgv={day:S.day,...o}}catch(e){console.error('longevity',e)}return o}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)lgRun(true)}catch(e){console.error(e)}return r}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{const d=dt();if(d.getDate()==1)lgRun(d.getMonth()==0)}catch(e){console.error(e)}return r}}
+// report of a slimmed performance: what is still stored (the detail tables are gone, so the full report cannot be drawn)
+{const f=thOpenPerf;thOpenPerf=function(id){const p=thS().pf.find(z=>z.id==id);if(!p||!(p.cmp>=2||!p.fx))return f.apply(this,arguments);ui.thRes=false;ui.thFromH=0;
+ const M=(p.mem||[]).map(i=>ctMem(i)).filter(Boolean),it=(S.th.snap||{})[p.snap];
+ ui.mod={t:'html',h:`<h2 class="ht">🎭 ${esc(thLabel(p.k))}${p.no?' '+ordN(p.no)+' Stage':''} — “${esc(p.nm||'')}”</h2><div class="st">${wd(p.day)}${TH_SLOT[p.sl]?' · '+TH_SLOT[p.sl]:''}</div>
+ <div class="gekg">${thKpi('Physical audience',`${p.att}/${p.cap}`)}${thKpi('Ticket revenue',yen(p.rev||0))}${p.online==null?'':thKpi('Online viewers',p.online.toLocaleString())}${thKpi('Satisfaction',p.sat+'%')}</div>
+ ${it?`<h3>Setlist as performed</h3>${thItemsHtml(it)}`:''}${M.length?`<h3>Members</h3><div class="thfx2">${M.map(m=>`<div class="thfxm">${ptc(m,34)}<b>${esc(m.name)}</b></div>`).join('')}</div>`:''}
+ <p class="st" data-notr>${typeof UIP!='undefined'&&UIP.lang=='th'?'การแสดงเก่า เก็บไว้เฉพาะข้อมูลสรุป':'Older performance: only the summary is kept.'}</p>`};render()}}

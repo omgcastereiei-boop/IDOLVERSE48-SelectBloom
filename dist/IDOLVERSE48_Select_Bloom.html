@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="a2410df26f">
+<meta name="art-v" content="ae1777b5a7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -3383,11 +3383,11 @@ body .bsapp{background:linear-gradient(180deg,#fff8fb,#f6f0fd)}
 .thsl2.on,.capb.tvice,.langsw button.on,body .cmav,.czsh i,.czgrid .on i{text-shadow:0 1px 2px rgba(80,30,90,.6)}.thsl2.on{background:var(--btn)}
 .ht .st,.ht small.st{color:#85637f;-webkit-text-fill-color:currentColor}
 /* costume studio: parts of a garment */
-.czspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0}
-.czspi{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px;border:1px solid #f3cfe0;border-radius:12px;background:#fff;text-align:center;min-width:0}
-.czspr{display:flex;gap:4px}.czspr .b{flex:1;min-width:0;padding:4px 2px}.czspi b{font-size:12px;line-height:1.25;color:#6a3a55}.czspi .b{margin:0;min-height:34px;padding:4px 6px}
+.czspg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:8px 0}
+.czspi{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px;border:1px solid #f3cfe0;border-radius:12px;background:#fff;text-align:center;min-width:0;cursor:pointer;font:inherit}
+.czspi b{font-size:12px;line-height:1.25;color:#6a3a55}
 .czspt{display:block;height:64px;border-radius:8px;background:#dfe9f3;overflow:hidden}.czspt svg{width:100%;height:100%}
-.czspi.off .czspt{opacity:.3}.czspi.sep{border-color:#d86aa0;background:#fff4f9}.czspi.sep .czspt{opacity:1}
+.czspi.sep{border-color:#d86aa0;background:#fff4f9}.czspi.sep .czspt{opacity:1}
 
 </style>
 <style>
@@ -6521,7 +6521,7 @@ const k2Sh=(k,n=5.2,ny=45.2)=>`M${Q(50-k*n)} ${ny}Q${Q(50-k*k2Hw(49)*.66)} 45.5 
 // one front panel: neck → shoulder → side → hem → the points of the inner edge (distances from the centre line)
 const k2Panel=(k,y1,e,inn,n,ny)=>k2Sh(k,n,ny)+k2Side(k,y1,e)+inn.map(p=>p.length==4?`Q${Q(50-k*p[0])} ${Q(p[1])} ${Q(50-k*p[2])} ${Q(p[3])}`:`L${Q(50-k*p[0])} ${Q(p[1])}`).join('')+'Z';
 const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${x}/>`;
-const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${x}/>`;
 const k2Btn=(x,y,r,c)=>`<circle cx="${Q(x)}" cy="${Q(y)}" r="${r}" fill="${c}" stroke="${czLine(c)}" stroke-width=".2"/><circle cx="${Q(x-r*.3)}" cy="${Q(y-r*.3)}" r="${Q(r*.32)}" fill="#fff" opacity=".75"/>`;
 const k2G=(x,y,s,g,r=0)=>`<g transform="translate(${Q(x)} ${Q(y)}) rotate(${Q(r)}) scale(${Q(s)})">${g}</g>`;
 // limb frame: at(t,u) = point at t along the limb, u across (-1..1, + = screen right when it hangs down)
@@ -13070,6 +13070,8 @@ function thRandN(key,n){const T=thOf(key);n=Math.max(1,Math.min(7,+n|0));T.sched
 function thCustomTog(key,d,sl){const T=thOf(key);if(T.sched.mode!='custom')return toast('Switch to Custom weekly schedule to edit individual weeks.','err');const ex=thShowsOf(key).find(x=>x.day==d&&x.sl==sl&&x.st=='sched');
  if(ex){if(ex.pin)return toast('This performance is part of a scheduled Stage transition. Cancel the transition first.','err');thS().sh=thS().sh.filter(x=>x!==ex);toast(`${jd(d)} ${TH_SLOT[sl]} removed.`);return render()}const e=thAdd(key,d,sl,'custom');if(e)return toast(e,'err');toast(`${wd(d)} ${TH_SLOT[sl]} added.`);render()}
 function thShowCancel(id){const x=thS().sh.find(z=>z.id==id);if(!x||x.st!='sched')return;if(x.pin)return toast('This performance is part of a scheduled Stage transition. Cancel the transition first.','err');ask(`Cancel the ${TH_SLOT[x.sl]} performance on ${wd(x.day)}?`,()=>{x.st='cancel';x.why='Cancelled by the producer';x.ex=1;render()},'Cancel performance')}
+// old records (3+ years) were saved without the time of day, the price and the online audience: shown as unknown, never an error
+const thSl1=p=>(TH_SLOT[p.sl]||'')[0]||'',thNv=(v,f)=>v==null?'—':f?f(v):v.toLocaleString();
 const thSlotTxt=x=>`${wd(x.day)} · ${TH_SLOT[x.sl]}`;
 const thNext=key=>thShowsOf(key).filter(x=>x.st=='sched').sort((a,b)=>a.day-b.day||(a.sl=='a'?-1:1))[0]||null;
 
@@ -13245,7 +13247,7 @@ function thArt(s,it,w){const F=s&&it?thForm(s,it):{o:[],rows:[]};const L=F.o.map
  <rect x="0" y="${H-48}" width="${W}" height="48" fill="#2a1638"/><path d="M60 ${H-48}H${W-60}" stroke="#e9c46a" stroke-width="3"/>${fg}${L.length?'':`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#ffe8a3" font-size="22">No performers yet</text>`}</svg>`}
 function thBar(){const K=thKeys(),key=thCur();if(!K.length)return'';return`<div class="thbar">${K.map(k=>{const T=S.th&&S.th.T[k.key],a=T&&thStage(T.active);return`<button class="thtk ${k.key==key?'on':''}" style="--tc:${k.color||'#cdbdf5'}" onclick="ui.thk='${k.key}';ui.ths=null;ui.thtr=null;render()"><b>${esc(k.label)}</b><small>${a?`${ordN(a.no)} Stage · ${esc(a.name)}`:'No active Stage'}</small></button>`}).join('')}</div>`}
 function thHead(key,sub){const T=thOf(key),K=thK(key),a=thStage(T.active);return`<div class="c thhero"><div><span class="thkick">劇場公演 · THEATER</span><h2>${esc(T.name)}</h2><div class="st">${esc(K.kind=='tr'?'Trainee group':'Team')} · ${esc(K.label)}${sub?' · '+sub:''}</div></div><div class="thhs">${a?`<span class="thno">${ordN(a.no)}<small>Stage</small></span><div><b>${esc(a.name)}</b><small>${thAll(a).length} songs · since ${jd(a.runs&&a.runs.at(-1)?a.runs.at(-1).from:a.debut)}</small></div>`:'<div><b>No active Stage</b><small>Create a Stage and schedule its debut.</small></div>'}</div></div>`}
-const thAvgs=key=>{const P=thS().pf.filter(p=>p.k==key),R=P.slice(-20);return{n:P.length,att:R.length?Math.round(avg(R.map(p=>p.att))):0,on:R.length?Math.round(avg(R.map(p=>p.online))):0,rev:R.length?Math.round(avg(R.map(p=>p.rev))):0,sat:R.length?Math.round(avg(R.map(p=>p.sat))):0}};
+const thAvgs=key=>{const P=thS().pf.filter(p=>p.k==key),R=P.slice(-20);return{n:P.length,att:R.length?Math.round(avg(R.map(p=>p.att))):0,on:R.length?Math.round(avg(R.map(p=>p.online||0))):0,rev:R.length?Math.round(avg(R.map(p=>p.rev))):0,sat:R.length?Math.round(avg(R.map(p=>p.sat))):0}};
 const thKpi=(a,b,c)=>`<div class="gek"><small>${a}</small><b>${b}</b>${c?`<span>${c}</span>`:''}</div>`;
 
 // ---- views ---------------------------------------------------------------------------------------------------
@@ -13258,7 +13260,7 @@ V.thov=function(){const key=thCur();if(!key)return thEmpty();thGen(key);const T=
  <div class="gekg">${thKpi('Next performance',nx?thSlotTxt(nx):'—',nx?esc((thStageFor(T,nx)||{}).name||'No Stage'):'')}${thKpi('Performances this week',week.length,week.map(x=>TH_DOW[dowOf(x.day)]+' '+TH_SLOT[x.sl][0]).join(' · '))}${thKpi('Avg. attendance',`${A.att}/${TH_CAP}`,'last 20 shows')}${thKpi('Avg. online viewers',A.on.toLocaleString())}${thKpi('Avg. ticket revenue',yen(A.rev))}${thKpi('Online members',subs.toLocaleString(),'active subscriptions')}${thKpi('Membership revenue',yen(mrev),'last month')}${thKpi('Total performances',A.n,A.n?`avg. satisfaction ${A.sat}%`:'')}</div>
  <div class="g2"><div class="c"><h3>Weekly schedule</h3>${thWeekGrid(key,wk,2,1)}</div><div class="c"><h3>Recent performances</h3>${P.map(thPfRow).join('')||'<p class="st">No performances yet.</p>'}</div></div>
  <div class="c"><h3>Stage history</h3><div class="thsth">${SL.map(s=>`<button class="thstc ${s.status}" onclick="thOpenStage('${s.id}')"><span class="thno sm">${ordN(s.no)}</span><b>${esc(s.name)}</b>${thStBadge(s)}<small>${jd(s.debut)}${s.final!=null?' – '+jd(s.final):''} · ${s.perfs|0} shows</small></button>`).join('')||'<p class="st">No Stage has debuted yet.</p>'}</div></div>`};
-function thPfRow(p){return`<button class="thpf" onclick="thOpenPerf('${p.id}')"><span>${jd(p.day)} ${TH_SLOT[p.sl][0]}</span><b>${p.no?ordN(p.no)+' · ':''}${esc(p.nm)}</b><span>${p.att}/${p.cap}</span><span>${p.online.toLocaleString()} online</span><span>${p.sat}%</span></button>`}
+function thPfRow(p){return`<button class="thpf" onclick="thOpenPerf('${p.id}')"><span>${jd(p.day)} ${thSl1(p)}</span><b>${p.no?ordN(p.no)+' · ':''}${esc(p.nm)}</b><span>${p.att}/${p.cap}</span><span>${thNv(p.online)} online</span><span>${p.sat}%</span></button>`}
 function thWeekGrid(key,from,weeks,ro){let h='<div class="thwg"><div></div>'+[1,2,3,4,5,6,0].map(d=>`<b>${TH_DOW[d]}</b>`).join('')+'</div>';const T=thOf(key),cu=T.sched.mode=='custom';
  for(let w=0;w<weeks;w++){const wk=from+w*7;h+=`<div class="thwg"><small>${jd(wk).replace(/, \d{4}/,'')}</small>`;for(let i=0;i<7;i++){const d=wk+i,dw=dowOf(d);h+=`<div class="thwd ${d==S.day?'today':''}">`+(dw==0||dw==6?['a','e']:['e']).map(sl=>{const x=thShowsOf(key).find(z=>z.day==d&&z.sl==sl&&z.st!='cancel'),cx=thShowsOf(key).find(z=>z.day==d&&z.sl==sl&&z.st=='cancel'),err=x?'':thSlotErr(key,d,sl,true);const cls=x?(x.st=='done'?'done':'on'):err?'no':'free',lbl=TH_SLOT[sl][0];
   const tip=x?`${TH_SLOT[sl]} · ${x.st=='done'?'performed':'scheduled'}${x.pin?' · Stage transition':''}`:cx?`${TH_SLOT[sl]} · cancelled: ${cx.why||''}`:err||`${TH_SLOT[sl]} · free`;const act=ro?'':x&&x.st=='sched'?(cu?`thCustomTog('${key}',${d},'${sl}')`:`thShowCancel('${x.id}')`):!x&&!err&&cu?`thCustomTog('${key}',${d},'${sl}')`:'';
@@ -13344,8 +13346,8 @@ V.thsched=function(){const key=thCur();if(!key)return thEmpty();thGen(key);const
   ${C.miss.some(z=>z.id==cid)?`<div class="row"><span class="st">Center for this performance</span><select onchange="thCenOv('${x.id}',this.value)"><option value="">Automatic replacement</option>${C.B.filter(m=>!C.miss.some(z=>z.id==m.id)).map(m=>`<option value="${m.id}" ${x.cen==m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`:''}</div>`}).join('')||'<p class="st">No performances in the next 3 weeks.</p>'}</div>`};
 V.thaud=function(){const key=thCur();if(!key)return thEmpty();const T=thOf(key),P=thS().pf.filter(p=>p.k==key),R=P.slice(-12).reverse(),A=thAvgs(key),last=T.subH.at(-1),subs=Object.values(T.subs).reduce((a,b)=>a+b,0);
  return thBar()+thHead(key,'Audience & Online Membership')+`<div class="g2"><div class="c"><h3>Ticket sales</h3><div class="row"><label class="st">Ticket price <input type="number" min="500" max="20000" step="100" value="${T.price}" onchange="thPrice(this.value)" style="width:100px"></label><span class="tag">Capacity ${TH_CAP} seats</span></div>
- <div class="gekg">${thKpi('Avg. tickets sold',A.att?`${Math.round(avg(P.slice(-20).map(p=>p.sold)))}/${TH_CAP}`:'—')}${thKpi('Avg. attendance',A.att)}${thKpi('Avg. ticket revenue',yen(A.rev))}${thKpi('Total ticket revenue',yen(P.reduce((a,p)=>a+p.rev,0)))}</div>
- <div class="wrap"><table><tr><th>Date</th><th>Price</th><th>Sold</th><th>Available</th><th>Attended</th><th>Revenue</th></tr>${R.map(p=>`<tr><td>${jd(p.day)} ${TH_SLOT[p.sl][0]}</td><td>${yen(p.price)}</td><td>${p.sold}</td><td>${p.cap-p.sold}</td><td>${p.att}</td><td>${yen(p.rev)}</td></tr>`).join('')||'<tr><td colspan="6" class="st">No performances yet.</td></tr>'}</table></div></div>
+ <div class="gekg">${thKpi('Avg. tickets sold',A.att?`${Math.round(avg(P.slice(-20).map(p=>p.sold??p.att)))}/${TH_CAP}`:'—')}${thKpi('Avg. attendance',A.att)}${thKpi('Avg. ticket revenue',yen(A.rev))}${thKpi('Total ticket revenue',yen(P.reduce((a,p)=>a+p.rev,0)))}</div>
+ <div class="wrap"><table><tr><th>Date</th><th>Price</th><th>Sold</th><th>Available</th><th>Attended</th><th>Revenue</th></tr>${R.map(p=>`<tr><td>${jd(p.day)} ${thSl1(p)}</td><td>${thNv(p.price,yen)}</td><td>${thNv(p.sold)}</td><td>${p.sold==null?'—':p.cap-p.sold}</td><td>${p.att}</td><td>${yen(p.rev)}</td></tr>`).join('')||'<tr><td colspan="6" class="st">No performances yet.</td></tr>'}</table></div></div>
  <div class="c"><h3>Online Theater Membership</h3><div class="gekg">${thKpi('Online members',subs.toLocaleString(),'active subscriptions')}${thKpi('New subscribers',last?Object.values(last.pk).reduce((a,x)=>a+x.new,0).toLocaleString():'—','last month')}${thKpi('Cancelled',last?Object.values(last.pk).reduce((a,x)=>a+x.can,0).toLocaleString():'—','last month')}${thKpi('Membership revenue',yen(last?last.rev:0),'billed once a month')}${thKpi('Online viewers / show',A.on.toLocaleString(),'no capacity limit')}</div>
  ${T.pk.map(pk=>`<div class="thpk ${pk.on?'':'off'}"><input value="${esc(pk.name)}" maxlength="40" onchange="thPk('${pk.id}','name',this.value)"><label class="st">¥/month <input type="number" min="100" max="20000" step="10" value="${pk.price}" style="width:90px" onchange="thPk('${pk.id}','price',this.value)"></label><input class="thpkb" value="${esc(pk.ben||'')}" placeholder="Benefits" maxlength="80" onchange="thPk('${pk.id}','ben',this.value)"><span class="tag">${(T.subs[pk.id]|0).toLocaleString()} members</span><button class="b s ${pk.on?'on':''}" onclick="thPk('${pk.id}','on')">${pk.on?'On sale':'Paused'}</button></div>`).join('')}<button class="b s" onclick="thPkNew()">+ Package</button>
  <div class="wrap"><table><tr><th>Month</th>${T.pk.map(pk=>`<th>${esc(pk.name)}</th>`).join('')}<th>Revenue</th></tr>${T.subH.slice(-6).reverse().map(r=>`<tr><td>${fbMonName(r.mon)}</td>${T.pk.map(pk=>{const x=r.pk[pk.id];return`<td>${x?`${x.act.toLocaleString()} <small class="st">+${x.new}/−${x.can}</small>`:'—'}</td>`}).join('')}<td>${yen(r.rev)}</td></tr>`).join('')||`<tr><td colspan="${T.pk.length+2}" class="st">Membership is billed on the 1st of each month (and when the first performance takes place).</td></tr>`}</table></div></div></div>`};
@@ -14322,7 +14324,7 @@ function thPerfPics(rec){const items=(S.th.snap[rec.snap]||[]).filter(x=>x.k=='s
  let n=0,e=0;items.forEach(x=>{const lbl=x.enc?'E'+String(++e).padStart(2,'0'):'M'+String(++n).padStart(2,'0');if(x.pt!='unit')return;const m=(x.mem||[]).slice();P.push({lbl,title:x.title||(S.songs[x.song]||{}).title||'',unit:x.unit?x.unit.name:'Unit',o:m,rows:(x.rows||[]).slice(),nc:m.length<=2?0:x.c2!=null?2:1,cm:{...(x.cm||{})},po:pose(m),hue:Math.floor(rnd()*360),day:rec.day,sub:(x.sub||[]).map(p=>p[1])})});return P}
 function thPerfPicsHtml(rec){const L=thPerfPics(rec);if(!L.length)return'';const subs=new Set((rec.subs||[]).map(z=>z.n));
  return`<h3>📸 Performance photos</h3><div class="thpics">${L.map((p,i)=>`<figure class="thpic" onclick="thPerfPicBig('${rec.id}',${i})">${thPicSvg(p)}<figcaption>${p.grp?`<b>Stage</b> ${p.o.length} performer(s)${p.o.some(id=>subs.has(id))?` · incl. ${p.o.filter(id=>subs.has(id)).length} substitute(s)`:''}`:`<b>${p.lbl}</b> ${esc(p.title)} <span class="thptb unit">UNIT · ${esc(p.unit)}</span>`}</figcaption></figure>`).join('')}</div>`}
-function thPerfPicBig(pid,i){const rec=thS().pf.find(z=>z.id==pid),p=rec&&thPerfPics(rec)[i];if(!p)return;const subs=new Set((rec.subs||[]).map(z=>z.n));ui.mod={t:'html',h:`<h2 class="ht">${p.grp?'📸 Stage photo':`${p.lbl} ${esc(p.title)}`}</h2><p class="st">${esc(rec.nm||'')} · ${wd(rec.day)} · ${TH_SLOT[rec.sl]}${p.unit?' · Unit '+esc(p.unit):''}</p><div class="thpicbig">${thPicSvg(p)}</div>
+function thPerfPicBig(pid,i){const rec=thS().pf.find(z=>z.id==pid),p=rec&&thPerfPics(rec)[i];if(!p)return;const subs=new Set((rec.subs||[]).map(z=>z.n));ui.mod={t:'html',h:`<h2 class="ht">${p.grp?'📸 Stage photo':`${p.lbl} ${esc(p.title)}`}</h2><p class="st">${esc(rec.nm||'')} · ${wd(rec.day)} · ${TH_SLOT[rec.sl]||''}${p.unit?' · Unit '+esc(p.unit):''}</p><div class="thpicbig">${thPicSvg(p)}</div>
  <div class="row thpicm">${p.o.map(id=>{const m=get(id);return m?`<span class="thmfc ${subs.has(id)?'bt':''}">${esc(m.name)}${subs.has(id)?' · substitute':''}</span>`:''}).join('')}</div><div class="row"><button class="b s" onclick="thOpenPerf('${pid}')">◀ Performance report</button></div>`};render()}
 // substitutions in the report: original main member → actual performer
 function thSubsHtml(rec){const L=rec.subs||(rec.rp||[]).map(([o,n])=>({o:+o,n:+n}));if(!L.length)return'';return`<h3>Substitutions</h3><p class="st">${esc(TH_SUBM[rec.subm||'keep'][0])}: ${esc(TH_SUBM[rec.subm||'keep'][1])}</p><div class="thsubl">${L.map(z=>{const a=ctMem(z.o),b=ctMem(z.n);return`<div class="thsubi"><span>${a?ptc(a,30):''}<small>Main member</small><b>${esc(a?a.name:z.on||'#'+z.o)}</b></span><i>→</i><span>${b?ptc(b,30):''}<small>Performed</small><b>${esc(b?b.name:z.nn||'#'+z.n)}</b>${b&&b.status=='trainee'?'<small>Trainee</small>':''}</span></div>`}).join('')}</div>`}
@@ -19425,7 +19427,7 @@ function tf7BdPics(rec){const sp=rec.sp;if(!sp||sp.kind!='bd')return[];const img
   if(p.grp)s=s.replace(/<\/svg>$/,`<g><rect x="250" y="34" width="400" height="34" rx="17" fill="#fff" opacity=".88"/><text x="450" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#c2185b">${esc(t)}</text></g></svg>`);return s}}))}
 function tf7BdHtml(rec){const L=tf7BdPics(rec);return L.length?`<div class="thpics tf7bd">${L.map(p=>`<figure class="thpic">${p.svg()}<figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`:''}
 {const f=bdPhotoOpen;bdPhotoOpen=function(pf,mid){const r=thS().pf.find(z=>z.id==pf);if(!r||!r.sp||r.sp.kind!='bd')return f.apply(this,arguments);
- ui.mod={t:'html',h:`<h2 class="ht">🎂 Birthday Stage — ${esc((r.sp.names||[]).join(', '))}</h2><p class="st">${wd(r.day)} · ${TH_SLOT[r.sl]} · ${esc(tf7Lab(r.k))} · “${esc(r.nm||'')}”</p>${tf7BdHtml(r)}<div class="row"><button class="b s" onclick="thOpenPerf('${r.id}')">Performance report</button></div>`};render()}}
+ ui.mod={t:'html',h:`<h2 class="ht">🎂 Birthday Stage — ${esc((r.sp.names||[]).join(', '))}</h2><p class="st">${wd(r.day)} · ${TH_SLOT[r.sl]||''} · ${esc(tf7Lab(r.k))} · “${esc(r.nm||'')}”</p>${tf7BdHtml(r)}<div class="row"><button class="b s" onclick="thOpenPerf('${r.id}')">Performance report</button></div>`};render()}}
 // compact special-stage summary (no member / row list)
 function tf7SpSum(p){const sp=p.sp,ss=sp.songs||[];return`<div class="c spsum"><h3>${TF7_SPT[sp.kind]||''} — ${esc((sp.names||[]).join(', '))}</h3><p class="st">${esc(sp.stno||'')} “${esc(sp.stage||'')}” + ${ss.length} extra song(s) at the end of the Encore: ${ss.map(z=>`“${esc(z.title)}”${z.center!=null?` (Center ${esc((ctMem(z.center)||{}).name||'')})`:''}`).join(', ')}</p></div>`}
 
@@ -19451,7 +19453,7 @@ function tf7BdFix(){if(!S||!S.th)return;try{thAllK(()=>thS().sh.forEach(x=>{cons
   CTQ.push(`<div class="ctbd">🎂 Birthday Stage of <b>${esc(m.name)}</b> on ${jd(x.day)} ${bad?`moved: no Birthday Stage on ${TF7_BDW[bad]}`:'moved: one member per Birthday Stage'}. ${moved?`New date: ${wd(moved.day)} ${TH_SLOT[moved.sl]}.`:'Choose another performance in her profile (🎂 Plan Birthday Stage).'}</div>`)})}))}catch(e){console.error(e)}}
 
 // ---- 11. Stage Archive: first and last performance only ---------------------------------------------------------------
-function tf7PfCard(p,lbl){const M=(p.mem||[]).map(id=>ctMem(id)).filter(Boolean);return`<div class="c tf7pf"><div class="row"><b>${esc(lbl)}</b>${tf7Tag(p)}<span class="st">${wd(p.day)} · ${TH_SLOT[p.sl]} · ${p.att}/${p.cap} · ${M.length} member(s)</span><button class="b s" onclick="thOpenPerf('${p.id}')">Report</button></div>
+function tf7PfCard(p,lbl){const M=(p.mem||[]).map(id=>ctMem(id)).filter(Boolean);return`<div class="c tf7pf"><div class="row"><b>${esc(lbl)}</b>${tf7Tag(p)}<span class="st">${wd(p.day)} · ${TH_SLOT[p.sl]||''} · ${p.att}/${p.cap} · ${M.length} member(s)</span><button class="b s" onclick="thOpenPerf('${p.id}')">Report</button></div>
  <div class="tf7mem">${M.map(m=>`<span class="tf7m">${ptc(m,40)}<small>${esc(m.stage||m.name)}</small></span>`).join('')}</div></div>`}
 {const f=thOpenStage;thOpenStage=function(id){const r=f.apply(this,arguments);try{const s=thStage(id);if(!s||!ui.mod||ui.mod.t!='html')return r;let h=ui.mod.h;const k=h.indexOf('<h3>Performances</h3>');if(k<0)return r;const e=h.indexOf('<div class="row">',k);
  const P=thS().pf.filter(p=>p.st==s.id),a=P[0],b=P.at(-1),live=s.status=='active'||s.status=='upcoming';
@@ -35147,7 +35149,7 @@ try{Object.assign(I18N_TH,{'Venue Progression':'ความก้าวหน�
 //  Runs on load and on the 1st of every month (light), with the snapshot clean-up once a year (January 1).
 // =====================================================================================
 const LG_TH_DAYS=365,LG_RES_DAYS=400,LG_SKH_MON=24,LG_BD_IMG=3;
-const LG_PF3=['id','k','show','st','no','nm','day','mem','att','cap','rev','cost','sat','sp','cmp'];
+const LG_PF3=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap','price','online','rev','cost','sat','sp','cmp'];
 const LG_AUD=['live','cap','occ','liveFan','liveNew','online','onFan','lc'];
 const LG_PF=['id','k','show','st','no','nm','day','sl','mem','sold','att','cap','price','rev','cost','online','sat','q','nf','sp','cmp','snap'];
 function lgTheater(gc){let n=0;const T=S.th;if(!T||!Array.isArray(T.pf))return 0;const keep=typeof thcKeep=='function'?thcKeep(T):new Set();
@@ -35183,6 +35185,13 @@ function lgRun(heavy){const o={pf:0,snap:0,res:0};try{if(S.fb&&Array.isArray(S.f
   o.res=lgRes();lgSkh();lgMembers();lgXe();lgInd();if(heavy)o.snap=lgSnapGC();S.lgv={day:S.day,...o}}catch(e){console.error('longevity',e)}return o}
 {const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)lgRun(true)}catch(e){console.error(e)}return r}}
 {const f=tick;tick=function(){const r=f.apply(this,arguments);try{const d=dt();if(d.getDate()==1)lgRun(d.getMonth()==0)}catch(e){console.error(e)}return r}}
+// report of a slimmed performance: what is still stored (the detail tables are gone, so the full report cannot be drawn)
+{const f=thOpenPerf;thOpenPerf=function(id){const p=thS().pf.find(z=>z.id==id);if(!p||!(p.cmp>=2||!p.fx))return f.apply(this,arguments);ui.thRes=false;ui.thFromH=0;
+ const M=(p.mem||[]).map(i=>ctMem(i)).filter(Boolean),it=(S.th.snap||{})[p.snap];
+ ui.mod={t:'html',h:`<h2 class="ht">🎭 ${esc(thLabel(p.k))}${p.no?' '+ordN(p.no)+' Stage':''} — “${esc(p.nm||'')}”</h2><div class="st">${wd(p.day)}${TH_SLOT[p.sl]?' · '+TH_SLOT[p.sl]:''}</div>
+ <div class="gekg">${thKpi('Physical audience',`${p.att}/${p.cap}`)}${thKpi('Ticket revenue',yen(p.rev||0))}${p.online==null?'':thKpi('Online viewers',p.online.toLocaleString())}${thKpi('Satisfaction',p.sat+'%')}</div>
+ ${it?`<h3>Setlist as performed</h3>${thItemsHtml(it)}`:''}${M.length?`<h3>Members</h3><div class="thfx2">${M.map(m=>`<div class="thfxm">${ptc(m,34)}<b>${esc(m.name)}</b></div>`).join('')}</div>`:''}
+ <p class="st" data-notr>${typeof UIP!='undefined'&&UIP.lang=='th'?'การแสดงเก่า เก็บไว้เฉพาะข้อมูลสรุป':'Older performance: only the summary is kept.'}</p>`};render()}}
 
 </script>
 <script>
@@ -44716,7 +44725,7 @@ czDesignThumb=(d,m,w=70)=>!d||!m?'':csImg(d.p,w,m);
 const csUrl=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(/xmlns=/.test(s.slice(0,200))?s:s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'));
 function csSet(k,u){document.querySelectorAll(`img.cslz[data-cs="${k}"]`).forEach(i=>{i.src=u;if(i.dataset.sl)CS_LAST[i.dataset.sl]=u})}
 function csDraw(k){const J=CS_JOB.get(k);if(!J)return;CS_JOB.delete(k);
- if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){if(csBmp(k,u))return;csKeep(k,u);csSet(k,u)}return}
+ if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';const o=CZSP_TH;CZSP_TH=CZSP_ONE.has(J.cat)?{cat:J.cat,t:J.t}:null;try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}finally{CZSP_TH=o}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){if(csBmp(k,u))return;csKeep(k,u);csSet(k,u)}return}
  const raw=PT_RAW;let u='';PT_RAW=1;try{const a=ap(J.m);u=csUrl(`<svg viewBox="10 -2 80 200" width="128" height="320">${fig(J.m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:J.p})}</svg>`)}catch(e){console.error(e)}finally{PT_RAW=raw}if(!u)return;
  if(csBmp(k,u,128,320))return;
  const im=new Image();im.onload=()=>{let r=u;try{const c=document.createElement('canvas');c.width=128;c.height=320;c.getContext('2d').drawImage(im,0,0,128,320);const q=c.toDataURL('image/webp',.88);if(q.length>200)r=q}catch(e){}csKeep(k,r);csSet(k,r)};im.onerror=()=>csSet(k,u);im.src=u}
@@ -59161,8 +59170,8 @@ const CZSP={
 // -------------------------------------------------------------------------------------
 //  A garment is drawn by one function, so its bows, buttons, ruffles, collars, trims … used to be fixed to it.
 //  js/art/cz-parts.js lists which shapes of a garment make up which part. With that list this file can
-//   · leave a part out of a garment        piece.pt = {part: {off:1}}
-//   · draw a part in another colour        piece.pt = {part: {c:'#rrggbb'}}
+//   · leave a part out of a garment        piece.pt = {k: garment, part: 1}
+//   · draw the plain garment               piece.pt = {k: garment, all: 1}   (what choosing a garment in the studio gives)
 //   · draw one part alone, as a piece of its own (category "gp"), which can be worn with any other garment, moved,
 //     resized, turned, recoloured, duplicated and layered like every other piece.
 //  A garment without pt draws exactly as before. If a drawing does not have the number of shapes the list was made for,
@@ -59183,12 +59192,17 @@ function czspDef(cat,t,v){const d=CZSP[cat+'.'+t];if(!d)return null;const V=Arra
 // the switches of a piece count only for the garment they were made for
 const czspPt=(P,t)=>P&&P.pt&&typeof P.pt=='object'&&P.pt.k==t&&Object.keys(P.pt).length>1?P.pt:null;
 // ---- drawing a garment without some of its parts, and collecting the drawing of one garment -------------------------------------------------
+// garments whose cloth itself is one of the parts: that part stays when the garment is plain, and is not offered as a detail
+const CZSP_KEEP={'bottom.ftpump':'panel1 panel2','bottom.s6p18':'panel2','outer.jdCoat':'panel2','outer.paBlazer':'body','sleeve.water':'panel2','top.bcJer':'panel2','top.bcTank':'sparkle panel2','top.csLapel':'panel1 panel2','top.gkTop':'panel1 panel2','top.h2rom':'panel2 panel3 body','top.pjKnit':'trim2','top.rbSquare':'panel1','top.rbTube':'body','top.smTie':'body','top.wnTop':'sparkle panel3','top.ysShirt':'body'};
+const czspKeep=(cat,t,id)=>(' '+(CZSP_KEEP[cat+'.'+t]||'')+' ').includes(' '+id+' ');
+const czspCut=(pt,cat,t,id)=>pt[id]||(pt.all&&!czspKeep(cat,t,id)&&!!CZX[`pz_${cat}_${t}_${id}`]);
+let CZSP_TH=null; // the garment whose picture is being made for the list (shown plain)
 let CZSP_CAP=null,CZSP_D=[{},['#f6d6c4','#e8b8a0','#d89880']];
 function czspOut(cat,t,c,s,P){if(typeof s!='string'||!s)return s;if(CZSP_CAP){if(CZSP_CAP.cat==cat&&CZSP_CAP.t==t)CZSP_CAP.L.push([c,s]);return s}
- const pt=czspPt(P,t),d=pt&&czspDef(cat,t,P.v);if(!d||d.n[c]==null)return s;const off=new Set();for(const id in d.parts)if((pt[id]||(P.nb&&d.parts[id].kind=='bow'))&&d.parts[id].ch[c])d.parts[id].ch[c].forEach(i=>off.add(i));
+ const pt=czspPt(P,t)||(CZSP_TH&&CZSP_TH.cat==cat&&CZSP_TH.t==t?{k:t,all:1}:null),d=pt&&czspDef(cat,t,P.v);if(!d||d.n[c]==null)return s;const off=new Set();for(const id in d.parts)if((czspCut(pt,cat,t,id)||(P.nb&&d.parts[id].kind=='bow'))&&d.parts[id].ch[c])d.parts[id].ch[c].forEach(i=>off.add(i));
  if(!off.size)return s;const r=czspMap(s,i=>off.has(i)?'':undefined);return r.n==d.n[c]?r.s:s}
 let czspLeg=(cat,P,s)=>P&&P._dr?s:czspOut(cat,P._x||P.t,'L',s,P);
-function czspW(R,c,cat,pick){Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!='function'||f.__sp||k=='__dr')return;const w=function(){const P=pick(arguments),pt=czspPt(P,k),nb=pt&&P.nb;let r;
+function czspW(R,c,cat,pick){Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!='function'||f.__sp||k=='__dr')return;const w=function(){const P=pick(arguments),pt=czspPt(P,k)||(CZSP_TH&&CZSP_TH.cat==cat&&CZSP_TH.t==k),nb=pt&&P.nb;let r;
    // the bow switch changes the number of shapes: draw with the bow, then leave it out like any other part
    if(nb)delete P.nb;try{r=f.apply(this,arguments)}finally{if(nb)P.nb=nb}
    if(!CZSP_CAP&&!pt)return r;const t=P&&P._dr?null:k;if(!t)return r;if(typeof r=='string')return czspOut(cat,t,c,r,P);
@@ -59232,7 +59246,7 @@ const CZSP_SL=['pzslv','Sleeve parts','ชิ้นส่วนแขนเส�
 </script>
 <script>
 // =====================================================================================
-//  IDOLVERSE48: Select Bloom! — Costume Studio: "Parts of this garment" + catalogue rows for the parts
+//  IDOLVERSE48: Select Bloom! — Costume Studio: garments are plain, their details are listed by category
 //  (engine: js/art/cz-split.js) and the three headwear categories: accessories, hats, twin tails / ponytails.
 //  Display only: where a piece is stored in a design never changes.
 // =====================================================================================
@@ -59247,42 +59261,57 @@ const CZSP_SL=['pzslv','Sleeve parts','ชิ้นส่วนแขนเส�
   const fl=row('u_flower');if(fl&&!fl[4].includes('stro.corsage'))fl[4].push('stro.corsage');
   H[1]='Head accessories';A[1]='Hats';R[1]='Twin tails & ponytails';
   Object.assign(I18N_TH,{'Head accessories':'เครื่องประดับหัว','Hats':'หมวก','Twin tails & ponytails':'ทวินเทล / โพนี่เทล'})}
- // ---- rows for the parts ----
- if(!CZT_SEC.some(s=>s[0]=='part')){CZT_SEC.splice(1,0,['part','Costume parts']);I18N_TH['Costume parts']='ชิ้นส่วนชุด';CZZ_IC['Costume parts']=CZZ_IC['ชิ้นส่วนชุด']='split'}
+ // ---- every part is listed in the category of what it is ----
  CZI.split='<path d="M8 4 4 6v5l3-1v9h4M16 4l4 2v5l-3-1v9h-4M12 3v2M12 8v2M12 13v2M12 18v2"/>';
- ['pzcol','pzbow','pzbtn','pzfrl','pztrm','pzpan','pzblt','pzdec','pzslv'].forEach(c=>{if(at('u_'+c)<0)CZT.push(['u_'+c,CZ_CATS.find(x=>x.k==c).n,'part',[c],[]])})})();
-// the same part used by several garments is listed once (the others stay available from their garment)
-{const f=cztList;cztList=function(){const L=f.apply(this,arguments),E=ui.czE;L.forEach(u=>{if(u.sec=='part')u.items=u.items.filter(([c,k])=>!CZX[k].dup||(E&&E.p&&czGetSlot(E.p,c+'.'+k)))});return L}}
+ const add=(k,n,th)=>{if(at(k)<0)CZT.splice(Math.max(0,at('u_bod')),0,[k,n,'detail',[],[]]);I18N_TH[n]=th};
+ add('u_bow','Bows & ribbons','โบว์และริบบิ้น');add('u_btn','Buttons & studs','กระดุมและหมุด');add('u_inner','Inner shirts & front panels','เสื้อตัวในและแผ่นหน้าอก');add('u_pock','Pockets & tabs','กระเป๋าและแถบ');
+ const put=(k,x)=>{const u=row(k)||row('u_bod');if(!u[4].includes(x))u[4].push(x)},SK=new Set(['panel','body','frill','tier','hem','tail','fur','fringe']);
+ const TO={collar:'u_collar',epaulette:'u_shd',belt:'u_belt',waistband:'u_belt',buckle:'u_belt',bow:'u_bow',btn:'u_btn',stud:'u_btn',ring:'u_btn',frill:'u_trim',tier:'u_trim',lace:'u_trim',hem:'u_trim',fur:'u_trim',fringe:'u_trim',trim:'u_trim',braid:'u_trim',cord:'u_trim',rib:'u_trim',strap:'u_trim',panel:'u_inner',shirt:'u_inner',body:'u_inner',pocket:'u_pock',flap:'u_pock',patch:'u_pock',tail:'u_bk',hood:'u_collar'};
+ CZX_CAT.filter(c=>/^pz/.test(c.k)).forEach(c=>c.items.forEach(([k])=>{const{cat,t,id,vs}=CZX[k].sp,p=czspDef(cat,t,vs[0]).parts[id];put(cat=='sleeve'?'u_sleeve':(cat=='bottom'||cat=='dr')&&SK.has(p.kind)?'u_layer':TO[p.kind]||'u_bod',c.k+'.'+k)}));
+ // bows that were spread over other categories
+ ['bod','nck','sdet','belt','bk'].forEach(c=>{const C=CZ_CATS.find(x=>x.k==c);if(C)C.items.forEach(([k,n])=>{if(/\b(bows?|ribbon tie|neck ribbon)\b/i.test(n))put('u_bow',c+'.'+k)})})})();
+// the same part used by several garments is listed once
+{const f=cztList;cztList=function(){const L=f.apply(this,arguments),E=ui.czE;L.forEach(u=>{u.items=u.items.filter(([c,k])=>!/^pz/.test(c)||(!CZX[k].dup&&!(CZX[k].sp&&czspKeep(CZX[k].sp.cat,CZX[k].sp.t,CZX[k].sp.id)))||(E&&E.p&&czGetSlot(E.p,c+'.'+k)))});return L}}
+// ---- choosing a garment gives the plain garment; its details are chosen in their own categories --------------------------------------
+const CZSP_ONE=new Set(['top','outer','dr','bottom','collar','sleeve']);
+{const f=czThumb;czThumb=function(cat,t){const o=CZSP_TH;CZSP_TH=CZSP_ONE.has(cat)?{cat,t}:null;try{return f.apply(this,arguments)}finally{CZSP_TH=o}}}
+{const f=czItem;czItem=function(cat,t){const E=ui.czE,p=E&&E.p,a=arguments,self=this;if(!p||!czlEd())return f.apply(this,a);
+  if(CZSP_ONE.has(cat)){const b=(p[cat]||{}).t;if(b==t||!CZSP[cat+'.'+t])return f.apply(this,a);const r=cz3Quiet(()=>f.apply(self,a)),P=ui.czE&&ui.czE.p&&ui.czE.p[cat];if(P&&P.t==t)P.pt={k:t,all:1};render();return r}
+  // a part of the garment worn now: its place, its order and its colours
+  const D=CZX[t];if(D&&D.sp&&D.cat==cat&&!czGetSlot(p,cat+'.'+t)&&p[D.sp.cat]&&p[D.sp.cat].t==D.sp.t){const r=cz3Quiet(()=>f.apply(self,a)),q=ui.czE.p;if(q[cat]&&q[cat][t]){delete q[cat][t];const P=q[D.sp.cat],d=czspDef(D.sp.cat,P.t,P.v),x={E:ui.czE,P,d,cat:D.sp.cat};if(d&&d.parts[D.sp.id]){const ord=czspOrd(x);czspTake1(x,D.sp.id,ord);if(ord)q.LY=ord}else q[cat][t]=czPiece(t,...D.col)}render();return r}
+  return f.apply(this,a)}}
+{const f=cz3BowHas;cz3BowHas=function(path,P){return P&&P.pt&&P.pt.all&&P.pt.k==P.t?false:f.apply(this,arguments)}}
 // ---- the garment being edited ------------------------------------------------------------------------------------------------------
 const CZSP_ED=['top','outer','dr','bottom','sleeve'],czspSel=()=>{const E=ui.czE;if(!E||!E.p||!CZSP_ED.includes(E.sel))return null;const P=E.p[E.sel];if(!P||!P.t)return null;const d=czspDef(E.sel,P.t,P.v);return d&&{E,P,d,cat:E.sel}};
 const czspNm=(x,p)=>{const k=CZSP_KIND[p.kind]||['Detail','รายละเอียด'],same=Object.values(x.d.parts).filter(q=>q.kind==p.kind),i=same.indexOf(p);return CZL_T(k[0],k[1])+(same.length>1?' '+(i+1):'')};
 const czspP=(x)=>{const P=x.P;if(!P.pt||P.pt.k!=P.t)P.pt={k:P.t};return P.pt};
 const czspClean=P=>{if(P.pt&&Object.keys(P.pt).length<2)delete P.pt};
-function czspTog(id){const x=czspSel();if(!x||!czlEd())return;const pt=czspP(x);if(pt[id])delete pt[id];else pt[id]=1;czspClean(x.P);x.E.dirty=1;render()}
 // the detached pieces of this garment that are worn now
 function czspWorn(x){const L=[];for(const id in x.d.parts){const k=czspKey(x.cat,x.P.t,id),D=CZX[k];if(D&&x.E.p[D.cat]&&x.E.p[D.cat][k])L.push([id,D.cat,k])}return L}
-function czspTake1(x,id,ord){const p=x.d.parts[id],k=czspKey(x.cat,x.P.t,id),D=CZX[k];if(!D)return false;const P=x.P,pt=czspP(x);if(pt[id]&&x.E.p[D.cat]&&x.E.p[D.cat][k])return false;pt[id]=1;
+function czspTake1(x,id,ord){const p=x.d.parts[id],k=czspKey(x.cat,x.P.t,id),D=CZX[k];if(!D)return false;const P=x.P,pt=czspP(x);if(x.E.p[D.cat]&&x.E.p[D.cat][k])return false;if(!pt.all)pt[id]=1;
  const q=czPiece(k,...[0,1,2].map(i=>P[p.roles[i]]||['#ffffff','#ffffff','#f3c35c'][i]));q.v=Math.max(0,D.sp.vs.indexOf(Math.min(P.v|0,99)));if(q.v<0)q.v=0;
  if(p.roles[0]=='c1')['pat','ps','pd','pr','gc','ga','gh','fab','pc','dc'].forEach(f=>{if(P[f]!=null)q[f]=Array.isArray(P[f])?P[f].slice():P[f]});
  if(x.cat!='sleeve')['s','dx','dy','r'].forEach(f=>{if(P[f]!=null)q[f]=P[f]});
  // colours of the garment that the three colour boxes do not cover (shading taken from the main colour …)
  q.b={};['c1','c2','c3','pc','dc'].forEach(f=>{if(!p.roles.includes(f)&&P[f])q.b[f]=P[f]});
- (x.E.p[D.cat]=x.E.p[D.cat]||{})[k]=q;if(ord){const i=ord.indexOf(x.cat);if(p.under){ord.splice(Math.max(0,i),0,D.cat+'.'+k);return true}let j=i;while(ord[j+1]&&ord[j+1].includes('_'+P.t+'_'))j++;ord.splice(i<0?ord.length:j+1,0,D.cat+'.'+k)}return true}
+ (x.E.p[D.cat]=x.E.p[D.cat]||{})[k]=q;if(ord){const i=ord.indexOf(x.cat);if(p.under){ord.splice(Math.max(0,i),0,D.cat+'.'+k);return true}const ids=czspIds(x),n=ids.indexOf(id);let j=i<0?ord.length-1:i;ids.slice(0,n).forEach(o=>{const kk=czspKey(x.cat,x.P.t,o),z=CZX[kk]?ord.indexOf(CZX[kk].cat+'.'+kk):-1;if(z>j)j=z});ord.splice(j+1,0,D.cat+'.'+k)}return true}
 const czspM=p=>!!(p&&p.top&&T4X[p.top.t]&&!czlOnT(p.dr));
 function czspOrd(x){if(x.cat=='sleeve')return null;const p=x.E.p,cov=czlCover(x.E)||czspM(p);if(czlArr(p.LY).length||(x.cat=='top'&&!cov)||(x.cat=='bottom'&&cov)||czlOnT(p.collar)||(czlOnT(p.outer)&&x.cat!='outer')||Object.values(x.d.parts).some(q=>q.under))return czlOrder(p,cov);return null}
 // a top with pieces in front of the skirt keeps them there when layers are used
 {const f=czlNat;czlNat=function(cd,cover){return f.call(this,cd,cover||czspM(cd))}}
 // shapes of a garment are drawn back to front: detach in that order
-const czspIds=x=>Object.keys(x.d.parts).sort((a,b)=>{const m=id=>{const c=Object.entries(x.d.parts[id].ch)[0];return(c[0][0]=='M'?1e4:0)+Math.min(...c[1])};return m(a)-m(b)});
-function czspDetach(id){const x=czspSel();if(!x||!czlEd())return;const ord=czspOrd(x);if(!czspTake1(x,id,ord))return;if(ord)x.E.p.LY=ord;x.E.dirty=1;toast(CZL_T('Detached. It is now a piece of its own in the list of worn pieces.','แยกแล้ว ตอนนี้เป็นชิ้นอิสระ อยู่ในรายการชิ้นที่สวมอยู่'));render()}
-function czspAll(){const x=czspSel();if(!x||!czlEd())return;const ord=czspOrd(x),pt=x.P.pt||{};let n=0;czspIds(x).forEach(id=>{if(!pt[id]&&czspTake1(x,id,ord))n++});czspClean(x.P);if(!n)return;if(ord)x.E.p.LY=ord;x.E.dirty=1;toast(CZL_T(`${n} parts are now pieces of their own.`,`แยกเป็นชิ้นอิสระ ${n} ชิ้นแล้ว`));render()}
-function czspPlain(){const x=czspSel();if(!x||!czlEd())return;const pt=czspP(x);for(const id in x.d.parts)pt[id]=1;x.E.dirty=1;render()}
-function czspBack(){const x=czspSel();if(!x||!czlEd())return;const gone=czspWorn(x).map(([,c,k])=>{delete x.E.p[c][k];return c+'.'+k});delete x.P.pt;if(x.E.p.LY)x.E.p.LY=czlArr(x.E.p.LY).filter(q=>!gone.includes(q));x.E.dirty=1;render()}
+const czspIds=x=>Object.keys(x.d.parts).filter(id=>!czspKeep(x.cat,x.P.t,id)||(x.P.pt&&x.P.pt.k==x.P.t&&x.P.pt[id])).sort((a,b)=>{const m=id=>{const c=Object.entries(x.d.parts[id].ch)[0];return(c[0][0]=='M'?1e4:0)+Math.min(...c[1])};return m(a)-m(b)});
+// wear / take off one detail; wear all of them
+function czspTap(id){const x=czspSel();if(!x||!czlEd())return;const k=czspKey(x.cat,x.P.t,id),D=CZX[k],W=x.E.p[D.cat]&&x.E.p[D.cat][k];
+ if(W){delete x.E.p[D.cat][k];if(x.E.p.LY)x.E.p.LY=czlArr(x.E.p.LY).filter(q=>q!=D.cat+'.'+k)}else if(!czspIsPlain(x)&&!(x.P.pt&&x.P.pt[id])){czspP(x)[id]=1}else{const ord=czspOrd(x);czspTake1(x,id,ord);if(ord)x.E.p.LY=ord}x.E.dirty=1;render()}
+const czspIsPlain=x=>!!(x.P.pt&&x.P.pt.k==x.P.t&&x.P.pt.all);
+function czspAll(){const x=czspSel();if(!x||!czlEd())return;const ord=czspOrd(x),plain=czspIsPlain(x),pt=x.P.pt&&x.P.pt.k==x.P.t?{...x.P.pt}:{};czspIds(x).forEach(id=>{if(plain||!pt[id])czspTake1(x,id,ord)});x.P.pt={k:x.P.t,all:1};if(ord)x.E.p.LY=ord;x.E.dirty=1;render()}
+function czspPlain(){const x=czspSel();if(!x||!czlEd())return;const gone=czspWorn(x).map(([,c,k])=>{delete x.E.p[c][k];return c+'.'+k});x.P.pt={k:x.P.t,all:1};if(x.E.p.LY)x.E.p.LY=czlArr(x.E.p.LY).filter(q=>!gone.includes(q));x.E.dirty=1;render()}
 function czspTh(x,id){try{const k=czspKey(x.cat,x.P.t,id),D=CZX[k],p=x.d.parts[id];if(!D||!D.draw)return czIco('split');const bb=czlBBox(D.cat,k),P=czPiece(k,...[0,1,2].map(i=>x.P[p.roles[i]]||'#ffffff'));P.v=Math.max(0,D.sp.vs.indexOf(x.P.v|0));const s=D.draw({P,f:P.c1});if(!s)return czIco('split');let vb='18 36 64 64';if(bb){const w=Math.max(bb[2]-bb[0],bb[3]-bb[1],8)*1.15;vb=[(bb[0]+bb[2]-w)/2,(bb[1]+bb[3]-w)/2,w,w].map(N2).join(' ')}return`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`}catch(e){return czIco('split')}}
-function czspHtml(){const x=czspSel();if(!x)return'';const ids=czspIds(x),ed=czlEd()?'':'disabled',pt=x.P.pt&&x.P.pt.k==x.P.t?x.P.pt:{},W=new Set(czspWorn(x).map(w=>w[0])),any=ids.some(i=>pt[i]),left=ids.some(i=>!pt[i]&&CZX[czspKey(x.cat,x.P.t,i)]);
- return`<div class="czspx" data-notr><div class="czsub">${CZL_T('Parts of this garment','ชิ้นย่อยของชิ้นนี้')} <small>${ids.length}</small></div><p class="st">${CZL_T('Hide a part, or detach it to recolour, move, resize, layer and combine it on its own.','ซ่อนทีละชิ้นได้ หรือกด “แยก” ให้เป็นชิ้นอิสระ แล้วเปลี่ยนสี ย้าย ย่อขยาย สลับเลเยอร์ได้เอง')}</p>
- <div class="row"><button class="b s" ${ed||!left?'disabled':''} onclick="czspAll()">${CZL_T('Detach all','แยกทั้งหมด')}</button><button class="b s" ${ed} onclick="czspPlain()">${CZL_T('Plain garment','ตัวเปล่า')}</button><button class="b s" ${ed||!(any||W.size)?'disabled':''} onclick="czspBack()">${CZL_T('Put back together','คืนเป็นชิ้นเดิม')}</button></div>
- <div class="czspg">${ids.map(id=>{const p=x.d.parts[id],off=!!pt[id],w=W.has(id),can=!!CZX[czspKey(x.cat,x.P.t,id)];return`<div class="czspi ${off?'off':''} ${w?'sep':''}"><span class="czspt">${czspTh(x,id)}</span><b>${esc(czspNm(x,p))}</b><span class="czspr">${w?`<button class="b s" onclick="cz3Edit('${CZX[czspKey(x.cat,x.P.t,id)].cat}.${czspKey(x.cat,x.P.t,id)}')">${CZL_T('Edit','แก้ไข')}</button>`:`<button class="b s" ${ed} onclick="czspTog('${id}')">${off?CZL_T('Show','แสดง'):CZL_T('Hide','ซ่อน')}</button>${can&&!off?`<button class="b s p" ${ed} onclick="czspDetach('${id}')">${CZL_T('Detach','แยก')}</button>`:''}`}</span></div>`}).join('')}</div></div>`}
+function czspHtml(){const x=czspSel();if(!x)return'';const ids=czspIds(x).filter(id=>CZX[czspKey(x.cat,x.P.t,id)]);if(!ids.length)return'';const ed=czlEd()?'':'disabled',pl=czspIsPlain(x),pt=x.P.pt&&x.P.pt.k==x.P.t?x.P.pt:{},W=new Set(czspWorn(x).map(w=>w[0])),on=id=>W.has(id)||(!pl&&!pt[id]),all=ids.every(id=>W.has(id)),none=pl&&!W.size;
+ return`<div class="czspx" data-notr><div class="czsub">${CZL_T('Details made for this piece','รายละเอียดที่เข้าชุดกับชิ้นนี้')}</div><p class="st">${CZL_T('Tap to wear or take off. The same pieces are in their own categories (collars, bows, buttons, waist, trims …) and fit any garment.','แตะเพื่อใส่หรือถอด ชิ้นเดียวกันนี้อยู่ในหมวดของมันด้วย (ปก โบว์ กระดุม เอว ขอบแต่ง ฯลฯ) และใส่กับชุดอื่นได้')}</p>
+ <div class="row"><button class="b s" ${ed||all?'disabled':''} onclick="czspAll()">${CZL_T('Wear all','ใส่ครบทุกชิ้น')}</button><button class="b s" ${ed||none?'disabled':''} onclick="czspPlain()">${CZL_T('Take all off','ถอดทั้งหมด')}</button></div>
+ <div class="czspg">${ids.map(id=>`<button class="czspi ${on(id)?'sep':''}" ${ed} onclick="czspTap('${id}')" aria-pressed="${on(id)}"><span class="czspt">${czspTh(x,id)}</span><b>${esc(czspNm(x,x.d.parts[id]))}${on(id)?' ✓':''}</b></button>`).join('')}</div></div>`}
 {const f=czGridHtml;czGridHtml=function(E){let h=f.apply(this,arguments);try{const s=E===ui.czE?czspHtml():'';if(s){const i=h.indexOf('<div class="czedit">'),j=i<0?-1:h.indexOf('</h3>',i);if(j>=0)h=h.slice(0,j+5)+s+h.slice(j+5)}}catch(e){console.error(e)}return h}}
 
 </script>

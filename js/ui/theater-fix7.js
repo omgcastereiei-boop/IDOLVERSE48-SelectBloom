@@ -81,7 +81,7 @@ function tf7BdPics(rec){const sp=rec.sp;if(!sp||sp.kind!='bd')return[];const img
   if(p.grp)s=s.replace(/<\/svg>$/,`<g><rect x="250" y="34" width="400" height="34" rx="17" fill="#fff" opacity=".88"/><text x="450" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#c2185b">${esc(t)}</text></g></svg>`);return s}}))}
 function tf7BdHtml(rec){const L=tf7BdPics(rec);return L.length?`<div class="thpics tf7bd">${L.map(p=>`<figure class="thpic">${p.svg()}<figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`:''}
 {const f=bdPhotoOpen;bdPhotoOpen=function(pf,mid){const r=thS().pf.find(z=>z.id==pf);if(!r||!r.sp||r.sp.kind!='bd')return f.apply(this,arguments);
- ui.mod={t:'html',h:`<h2 class="ht">🎂 Birthday Stage — ${esc((r.sp.names||[]).join(', '))}</h2><p class="st">${wd(r.day)} · ${TH_SLOT[r.sl]} · ${esc(tf7Lab(r.k))} · “${esc(r.nm||'')}”</p>${tf7BdHtml(r)}<div class="row"><button class="b s" onclick="thOpenPerf('${r.id}')">Performance report</button></div>`};render()}}
+ ui.mod={t:'html',h:`<h2 class="ht">🎂 Birthday Stage — ${esc((r.sp.names||[]).join(', '))}</h2><p class="st">${wd(r.day)} · ${TH_SLOT[r.sl]||''} · ${esc(tf7Lab(r.k))} · “${esc(r.nm||'')}”</p>${tf7BdHtml(r)}<div class="row"><button class="b s" onclick="thOpenPerf('${r.id}')">Performance report</button></div>`};render()}}
 // compact special-stage summary (no member / row list)
 function tf7SpSum(p){const sp=p.sp,ss=sp.songs||[];return`<div class="c spsum"><h3>${TF7_SPT[sp.kind]||''} — ${esc((sp.names||[]).join(', '))}</h3><p class="st">${esc(sp.stno||'')} “${esc(sp.stage||'')}” + ${ss.length} extra song(s) at the end of the Encore: ${ss.map(z=>`“${esc(z.title)}”${z.center!=null?` (Center ${esc((ctMem(z.center)||{}).name||'')})`:''}`).join(', ')}</p></div>`}
 
@@ -107,7 +107,7 @@ function tf7BdFix(){if(!S||!S.th)return;try{thAllK(()=>thS().sh.forEach(x=>{cons
   CTQ.push(`<div class="ctbd">🎂 Birthday Stage of <b>${esc(m.name)}</b> on ${jd(x.day)} ${bad?`moved: no Birthday Stage on ${TF7_BDW[bad]}`:'moved: one member per Birthday Stage'}. ${moved?`New date: ${wd(moved.day)} ${TH_SLOT[moved.sl]}.`:'Choose another performance in her profile (🎂 Plan Birthday Stage).'}</div>`)})}))}catch(e){console.error(e)}}
 
 // ---- 11. Stage Archive: first and last performance only ---------------------------------------------------------------
-function tf7PfCard(p,lbl){const M=(p.mem||[]).map(id=>ctMem(id)).filter(Boolean);return`<div class="c tf7pf"><div class="row"><b>${esc(lbl)}</b>${tf7Tag(p)}<span class="st">${wd(p.day)} · ${TH_SLOT[p.sl]} · ${p.att}/${p.cap} · ${M.length} member(s)</span><button class="b s" onclick="thOpenPerf('${p.id}')">Report</button></div>
+function tf7PfCard(p,lbl){const M=(p.mem||[]).map(id=>ctMem(id)).filter(Boolean);return`<div class="c tf7pf"><div class="row"><b>${esc(lbl)}</b>${tf7Tag(p)}<span class="st">${wd(p.day)} · ${TH_SLOT[p.sl]||''} · ${p.att}/${p.cap} · ${M.length} member(s)</span><button class="b s" onclick="thOpenPerf('${p.id}')">Report</button></div>
  <div class="tf7mem">${M.map(m=>`<span class="tf7m">${ptc(m,40)}<small>${esc(m.stage||m.name)}</small></span>`).join('')}</div></div>`}
 {const f=thOpenStage;thOpenStage=function(id){const r=f.apply(this,arguments);try{const s=thStage(id);if(!s||!ui.mod||ui.mod.t!='html')return r;let h=ui.mod.h;const k=h.indexOf('<h3>Performances</h3>');if(k<0)return r;const e=h.indexOf('<div class="row">',k);
  const P=thS().pf.filter(p=>p.st==s.id),a=P[0],b=P.at(-1),live=s.status=='active'||s.status=='upcoming';
