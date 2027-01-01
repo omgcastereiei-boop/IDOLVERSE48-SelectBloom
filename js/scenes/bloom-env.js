@@ -238,7 +238,11 @@ const BENV=(()=>{
    return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${D.join('')}</svg>`.replace(/-?\d+\.\d{2,}/g,n=>String(+(+n).toFixed(2)))},
   key(v,sc){if(VIEW[v])return VIEW[v];if(['costume','songcz','thcz','cccz','profcz','drcz','drcos','covcz','defcz','gradcz','dressing'].includes(v)||sc=='dressing')return'dressing';let s=null;try{s=SECS.find(z=>z.v.some(x=>x[0]==v)||(z.hid||[]).includes(v))}catch(e){}return(s&&SEC[s.k])||OLD[sc]||(V[sc]?sc:'office')}}})();
 const BENV_URL={};let _beKey=null;
-const benvUrl=(k,t)=>BENV_URL[k+(t?1:0)]||(BENV_URL[k+(t?1:0)]=URL.createObjectURL(new Blob([BENV.svg(k,t)],{type:'image/svg+xml'})));
+// the same picture in pastel flower colours: every colour keeps its hue and becomes lighter and softer
+const benvPastel=s=>{const m={};return s.replace(/#([0-9a-f]{6})\b/gi,(x,h)=>m[x]||(m[x]=(()=>{const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),a=Math.max(...c),b=Math.min(...c),l=(a+b)/2,d=a-b;
+ let sa=d?d/(1-Math.abs(2*l-1)):0,hu=!d?0:a==c[0]?((c[1]-c[2])/d+6)%6:a==c[1]?(c[2]-c[0])/d+2:(c[0]-c[1])/d+4;if(hu>3.9&&hu<4.85)hu+=.22;const L=.68+.32*l;sa=Math.min(.72,sa*.85);const C=(1-Math.abs(2*L-1))*sa,X=C*(1-Math.abs(hu%2-1)),o=L-C/2;
+ return'#'+[[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][hu|0].map(v=>Math.round((v+o)*255).toString(16).padStart(2,'0')).join('')})()))};
+const benvUrl=(k,t)=>BENV_URL[k+(t?1:0)]||(BENV_URL[k+(t?1:0)]=URL.createObjectURL(new Blob([benvPastel(BENV.svg(k,t))],{type:'image/svg+xml'})));
 
 // ---- the fixed picture behind the pages, and the banner on top of each page (var --env) ---------------------------------------------
 const benvTall=()=>{try{return innerWidth/innerHeight<1}catch(e){return false}};

@@ -136,6 +136,7 @@ card, the modal frame) and every control calls the original game functions.
   Eyebrows: thickness (5 steps), length (3), height, angle and spacing (−3..+3). Applicants get a random face,
   brow shape, thickness, length and small brow offsets from the pool matching their gender.
 * **Idol Design Atelier** (`js/ui/atelier-ui.js`, place `atelier` in `js/scenes/bloom-env.js`, style `.atl` in `css/bloom-ui.css`) — the look of the Character Creator: lit-mirror preview, category icons, option cards, sticky preview on phones. Visual only. Member pictures are framed head to waist at every size (`PT_HALF` in `js/art/characters.js`).
+* **Pastel flower colours** (`css/bloom-pastel.css`, `benvPastel` in `js/scenes/bloom-env.js`) — the colours of the whole game and of the pictures behind the pages. Colours only; loaded after `css/bloom-ui.css`.
 * **Smart Unique Idol Appearance Generator** (`js/ui/face-gen.js`) — Character Creator › Smart Generator: 11 combinable beauty styles, hair colour restrictions, separate randomize buttons and locks. Every new face (applicants, BLOOM contestants, new rival members) is measured from what is really drawn, checked for harmony and compared with every character in the save; existing looks are never changed.
 * **Facial adjustment & Contact Lenses** (`js/art/face-adj.js`) — new Character Creator tabs:
   *Eye Position* (size, horizontal, vertical, spacing, depth = eyes over the front hair, optional left/right
