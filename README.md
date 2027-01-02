@@ -1830,6 +1830,8 @@ Management › Display, **off by default** (stored with the display options, not
 `js/ui/ge-camp-fx.js` — General Election phase 3: reception of posters/videos, attention, fan growth, voting motivation through `geProf` (loaded before `ge-vote4.js`), fan posts, campaign response page; saved in `e.cf`
 `js/ui/ge-pre.js`, `ge-pre-lines.js`, `css/ge-pre.css` — General Election: member reactions, statements, fan talk and the change of each fandom's voting after every Preliminary Result (loaded before `ge-vote4.js`)  
 
+`js/ui/ge-soc.js`, `ge-soc-lines.js`, `ge-chat.js`, `css/ge-soc.css` — General Election: social life. Members' Bloom Social posts (category `ge`) and fan talk in the Fan Community for every part of the election, the archive of each election (`e.so`), and the live comments of the final results with their history (`e.ch`, `UIP.gch`). Nothing reads the result before it is announced; no votes or ranks are touched. Lines are stored by number: append only.
+
 `js/ui/ge-live.js`, `ge-live-run.js`, `ge-live-lines.js`, `ge-live-speech.js`, `js/art/ge-live-art.js`, `css/ge-live.css` — General Election: the final results as a live broadcast (the grand stage of `ge-stage.js` with the seat of every rank, and opposite it the members' waiting zone by group, team and name; tier by tier reveals, trophies, speeches whose length grows with the tier, Kami 7, the last three, champion, closing). The plan of the show is decided once and kept in `e.lv`; the official result is only read.
 
 `js/ui/ge-hosts.js`, `js/art/ge-host-wear.js` — the two hosts of the ceremony (male host and female co-host), their per-election look and name editor, kept in `e.hosts`.
