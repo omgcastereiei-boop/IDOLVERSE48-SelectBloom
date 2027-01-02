@@ -3819,6 +3819,71 @@ body.lite .gls .fl,body.lite .gls .fa{animation:none}
 .gls-big.sec{align-items:flex-start;padding-top:36px}.gls-big.sec>div{background:rgba(20,5,36,.72);border:1px solid rgba(242,207,119,.6);border-radius:12px;padding:6px 26px 9px}.gls-big.sec b{font-size:clamp(24px,5.500vmin,46px);text-shadow:none}.gls-big.sec em{margin:0}
 
 </style>
+<style>
+/* =====================================================================================
+   IDOLVERSE48: Select Bloom! — one page frame for computers
+   Every block of a page (banner, title, tabs, cards, notes) starts and ends on the same two lines. The frame is centred in
+   the space beside the menu by the padding of <main>, never by the margins of the single blocks. Phones are not affected.
+   ===================================================================================== */
+@media(min-width:1000px){
+ main{--pcw:1680px;padding-left:max(26px,calc((100% - var(--nav) - var(--pcw))/2));padding-right:max(26px,calc((100% - var(--nav) - var(--pcw))/2))}
+ main>*{max-width:100%;margin-left:0;margin-right:0}
+}
+@media(min-width:1000px){
+ /* pages that used a narrower column of their own */
+ main>.fnwrap,main>.lgp,main>.ssv,main>.hof{max-width:none;margin-left:0;margin-right:0}
+ /* election pages with their own paper: inside the frame, with the corners of the other cards */
+ main>.gea:not(.in),main>.gk{margin-left:0;margin-right:0;border-radius:18px;overflow:clip}
+}
+@media(min-width:1000px){
+ main .locb .lt{min-height:148px}
+ /* one distance between blocks */
+ main>:is(.c,.g2,.g3,.g4,.board,.ofc,.gekg,.apps,.row)+:is(.c,.g2,.g3,.g4,.board,.gekg,.apps){margin-top:14px}
+ main>.c{margin-bottom:0}
+ main>.c+*{margin-top:14px}
+ .g2,.g3,.g4{gap:14px}
+ /* rows of figures and shortcuts use the whole width */
+ .kv,main>.gekg,main .gekg{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+ main>.apps{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin:14px 0}
+ main .fnkpis:not(.sm){grid-template-columns:repeat(6,minmax(0,1fr))}
+ /* home: character, desk and boards without empty corners */
+ main>.ofc{grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:stretch;margin:14px 0}
+ main>.ofc .vn{min-height:380px;border:2px solid #f3c6da;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(250,233,246,.82));overflow:hidden;padding:0 12px 12px}
+ main>.ofc .vnart{inset:14px 0 96px}
+ main>.ofc .desk{display:flex;flex-direction:column}
+ main>.ofc .desk .lineup{margin-top:auto;padding-top:14px}
+ main>.ofc .desk .lineup>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;overflow:visible}
+ main>.ofc .lu{font-size:12px;min-width:0}
+ main>.ofc .lu svg,main>.ofc .lu img{width:100%;max-width:104px;height:auto}
+ main>.ofc .kv>div{padding:10px 14px}
+ main>.board{gap:14px;margin-top:14px}
+ main>.board .dchip{width:auto;min-width:50px;padding:3px 7px}
+}
+@media(min-width:1240px){
+ main>.board{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(320px,1fr)}
+ main>.board:has(>:nth-child(5):last-child)>:nth-child(4){grid-column:3;grid-row:1/span 2}
+}
+@media(min-width:1560px){
+ main>.board{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(320px,1.05fr);grid-template-rows:auto 1fr}
+ main>.board:has(>:nth-child(5):last-child)>:nth-child(4){grid-column:4}
+ main>.board:has(>:nth-child(5):last-child)>:nth-child(5){grid-column:1/span 3}
+ main>.board:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+ main>.empty{width:100%}
+ /* the day list under the home calendar scrolls by itself */
+ main>.board ul.ms{max-height:250px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}
+}
+@media(min-width:1000px){
+ main .drsumk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ main .drsumk>.c{margin:0}
+ /* production list of the Song Library (outside the dark/light player frame) */
+ main>.slgrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+ main>.slgrid .slcard{flex-direction:row;align-items:center;gap:10px;margin:0;padding:12px;background:#fffdf8;color:var(--ink);overflow:hidden}
+ main>.slgrid .slc{flex:1;min-width:0}
+}
+
+</style>
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div><div class="s3">กำลังโหลดเกม… · Loading…</div></div></div><script>document.body.classList.add("ldg")</script><div id="app"></div><div id="toast"></div>
 <!-- load order mirrors the original single-file script: base → art → systems → scenes → UI -->
