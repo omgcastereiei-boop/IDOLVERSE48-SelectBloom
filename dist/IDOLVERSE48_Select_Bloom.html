@@ -60891,7 +60891,7 @@ function fgEyeTone(h){const J=(a,b)=>a+Math.random()*(b-a),n=parseInt((h||'#3333
  const v=Math.random();if(!nat&&v<.4)return AC_HSL(hu+J(-12,12),J(38,58),J(40,52));
  if(v<.76)return fgPickW([0,1,2],k=>[3,2.4,1][k])==0?AC_HSL(J(18,28),J(38,55),J(22,30)):Math.random()<.7?AC_HSL(J(20,32),J(42,58),J(30,40)):AC_HSL(J(32,42),J(48,62),J(38,46));
  const c=fgPickW([[208,40,48],[222,30,50],[190,32,44],[150,28,40],[268,32,50],[334,40,54],[215,12,40],[30,60,48]],x=>x[0]==334||x[0]==150?.6:1);return AC_HSL(c[0]+J(-8,8),c[1]+J(-6,8),c[2]+J(-4,4))}
-function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=fgEyeTone(a.hcx||(HC[a.hc]||HC[0])[1]);if(Math.random()<.08)a.lensD=Math.floor(Math.random()*9);return a}
+function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=fgEyeTone(a.hcx||(HC[a.hc]||HC[0])[1]);return a}
 // what: all · face · hair · hc · eyes ; lk = locks {face,hair,hc,ec}. Returns the changed appearance (a is not modified)
 function fgMake(a0,what,o={}){const lk=o.lk||{},male=(o.male!=null?o.male:a0.gd=='m'),all=fgAll(o.skip),q={...o,male,all};let a={...a0},r=null;
  if((what=='all'||what=='face')&&!lk.face){r=fgFace(a,q);if(r)a=r.a;a.mo=fgPickW([0,2,3,4],k=>[5,0,3,1,1.5][k]);if(what=='all'&&o.skin){a.sk=fgPickW([0,1,2,3,4],k=>[3,3.4,2,.8,.5][k]);delete a.skx}}
