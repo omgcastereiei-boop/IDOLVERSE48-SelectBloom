@@ -125,9 +125,9 @@ const GLS_CS=1.5;
 const glsWideRaw=(e,o)=>{const v=GX_RAW;GX_RAW=1;try{return saSvg(()=>gxWide(e,{aud:0,...o}))}finally{GX_RAW=v}};
 const glsStageSvg=(P,vb,o)=>glsWideRaw(P.e,{screen:['','',''],...(o||{})}).replace(/<svg[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}">`);
 function glsHallInit(P){const e=P.e,n=P.lv.od.length,H=P.SH,fy=P.fy,cs=Math.min(GLS_CS,Math.sqrt(5.5e6/(1600*H))),st=P.q('.st'),sg=P.q('.sg'),se=P.q('.se'),fa=P.q('.fa'),ms=P.sc.main.el;P.cs=cs;ms.style.height=H+'px';ms.querySelectorAll('.bg,.st,.sg').forEach(x=>x.style.height=H+'px');[st,sg].forEach(c=>{c.width=1600*cs;c.height=H*cs});se.width=1600*GLS_CS;se.height=900*GLS_CS;fa.style.top=fy+190+'px';fa.width=1600*GLS_CS;fa.height=132*GLS_CS;P.sg0=(fy+168)/H*100;sg.style.transformOrigin=`50% ${P.sg0}%`;
- const im=(k,key,mk,w,h)=>gkcPic(`gls|${key}|${e.id}`,mk,w,h,u=>{if(GLS===P)P.sc[k].el.querySelector('.bg').src=u},k=='main');
- im('main','main',()=>glsStageSvg(P,[0,0,1600,H],{mic:'empty'}),2000,Math.round(2000*H/1600));im('zone','zone|'+n,()=>glvZone({e,L:P.zl}),2000,1125);
- im('over','over|'+n,()=>glvOver({e,L:P.zl,sh:fy+190,hair:P.lv.od.map(id=>apHairC((e.snap[id]||glsM(e,id)).ap||{})[1]),stage:glsWideRaw(e)}),1600,900);
+ const im=(k,key,mk,w,h)=>gkcPic(`gls|${key}|${e.id}`,mk,w,h,u=>{if(GLS===P)P.sc[k].el.querySelector('.bg').src=u},1);
+ // the last one asked for is drawn first
+ im('zone','zone|'+n,()=>glvZone({e,L:P.zl}),2000,1125);im('main','main',()=>glsStageSvg(P,[0,0,1600,H],{mic:'empty'}),2000,Math.round(2000*H/1600));im('over','over|'+n,()=>glvOver({e,L:P.zl,sh:fy+190,hair:P.lv.od.map(id=>apHairC((e.snap[id]||glsM(e,id)).ap||{})[1]),stage:glsWideRaw(e)}),1600,900);
  glsBmp('fans',()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${fy+190} 1600 132" width="1600" height="132">${gxAudience('glf',fy+190,H,gxH(e.id)).replace(/^<rect[^>]*>/,'')}</svg>`,1600*GLS_CS,132*GLS_CS,c=>{if(GLS===P)fa.getContext('2d').drawImage(c,0,0)},1);glsLed(P);P.wt={};
  P.lo.rows.forEach((row,ri)=>row.seats.forEach(z=>P.rk[z.id]={x:z.x,y:row.y-2*row.sc,k:46*row.sc/80,sc:row.sc,gi:row.gi,ri,rank:z.rank}));if(P.lo.win)P.rk[P.lo.win.id]={x:800,y:P.lo.T-8,k:78/80,ri:-1,gi:0,rank:1,one:1};
  P.lv.od.forEach(id=>{const z=P.lv.m[id]||{},w=GLS_WT[z.wt]||GLS_WT.calm;glsSit(P,id,w[0],w[1])})}
