@@ -1761,6 +1761,10 @@ Pack supplied by the producer: 115 presets in the groups Idol Styles Costume (42
 
 Pack supplied by the producer, loaded right after `cz-pinac.js`: 39 presets. Group K5 (20 more): Ai no Iro, Dakishimeraretara, Mushi no Ballad, Furi Shite Mane Shite, Plaid Punk School, Glen Check Jumpsuit. New group A1 (19): Party ga Hajimaru yo, Skirt Hirari, Classmate, Anata to Christmas Eve (with a stage piano prop), Kiss wa Dame yo, Hoshi no Ondo, Sakura no Hanabiratachi, Aozora no Soba ni Ite. Each song is its own block (prefixes `ai dk mb fm ns js pg hi cm ac kd hn sz`). The last block (`ts`) redraws the game's T-shirts under their old keys and adds jeans, a denim skirt and a studded belt. The parts of the new garments are in `cz-parts.js`; the T-shirt entries there keep the part ids old saves use.
 
+### Private clothes, A2 songs and catalogue hair
+- `js/art/cz-private.js`: 184 everyday outfits (preset group "Private outfits", five sub-groups), their pieces in the studio section "Private clothes", and a "Private outfits" tab in the costume windows of dramas and cover shoots. They also join the pools of automatic drama costumes and of new male members.
+- `js/art/cz-a2.js`: 7 looks of group "A2", Aitakatta in "Original 48 Costume"; back hair, bangs, eye shapes and mouths in the Character Creator (grouped, one group open at a time). Random faces do not use the catalogue. `S.nwB` remembers where the catalogue starts, so saved looks follow when more styles are added before it.
+
 ## H2 outfits, part 3 (`js/art/cz-h2d.js`, `js/ui/cz-h2d-ui.js`)
 
 - 22 more looks in the preset group "H2" (57 in all): dark blazer with gold and red piping (buttoned / open); four wedding dresses with flowers in the hair, long gloves and a bow behind; four fringed western designs, each in yellow, orange, red and blue.
