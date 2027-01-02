@@ -7,6 +7,7 @@
 // =====================================================================================
 const RV_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 let RVCV=null;
+const RV_AC='Album Cover'; // the cover of an album shown in every list
 const rvId=x=>x&&(x.rid||x.id);
 function rvRecs(rid){const L=[...(S.singles||[]),...(S.albums||[])];try{((srxS()||{}).list||[]).forEach(p=>{if(p.rec)L.push(p.rec)})}catch(e){}return[...new Set(L)].filter(x=>x&&(x.rid==rid||x.id==rid))}
 function rvKeys(x){const K=Object.keys(x.covers||{});return K.length?K:[x.kind=='album'||!x.num?'Album Cover':'Type A']}
@@ -20,7 +21,9 @@ function rvOpen(rid,ed){const x=rvRecs(rid)[0];if(!x)return;if(RVCV)rvExit(1);if
  ui.mod=null;ui.cvCtx='album';syncEds();initCov(K.includes(ed)?ed:K[0]);view='cover';render();try{window.scrollTo(0,0)}catch(e){}}
 // write every changed edition to the release; the first change keeps the original
 function rvCommit(){const R=RVCV;if(!R)return 0;if(ui.cd&&R.keys.includes(ui.ed))S.cov[ui.ed]=JSON.parse(JSON.stringify(ui.cd));let n=0;
- R.keys.forEach(k=>{if(!S.cov[k])return;const c=rvClean(S.cov[k]);c.status='confirmed';let hit=0;rvRecs(R.rid).forEach(x=>{const o=x.covers&&x.covers[k];if(rvSame(o,c))return;if(o){x.cov0=x.cov0||{};if(!x.cov0[k])x.cov0[k]=o;else if(rvSame(x.cov0[k],c))delete x.cov0[k]}x.covers=x.covers||{};x.covers[k]=JSON.parse(JSON.stringify(c));hit=1});n+=hit});
+ // an album's main cover is a copy of one Type's cover: as long as the two are the same picture, it follows the Type
+ const K=[...R.keys].sort((a,b)=>(b==RV_AC)-(a==RV_AC)),M=!K.includes(RV_AC)||!S.cov[RV_AC]||rvRecs(R.rid).every(x=>!x.covers||!x.covers[RV_AC]||rvSame(x.covers[RV_AC],rvClean(S.cov[RV_AC])));
+ K.forEach(k=>{if(!S.cov[k])return;const c=rvClean(S.cov[k]);c.status='confirmed';let hit=0;rvRecs(R.rid).forEach(x=>{const o=x.covers&&x.covers[k];if(rvSame(o,c))return;if(o){x.cov0=x.cov0||{};if(!x.cov0[k])x.cov0[k]=o;else if(rvSame(x.cov0[k],c))delete x.cov0[k]}x.covers=x.covers||{};x.covers[k]=JSON.parse(JSON.stringify(c));if(M&&o&&k!=RV_AC&&x.covers[RV_AC]&&rvSame(x.covers[RV_AC],o)){x.cov0=x.cov0||{};if(!x.cov0[RV_AC])x.cov0[RV_AC]=x.covers[RV_AC];else if(rvSame(x.cov0[RV_AC],c))delete x.cov0[RV_AC];x.covers[RV_AC]=JSON.parse(JSON.stringify(c));S.cov[RV_AC]=rvClean(c,1);if(ui.ed==RV_AC&&ui.cd)ui.cd=rvClean(c,1)}hit=1});n+=hit});
  if(n)try{[...DC_IMG.keys()].filter(k=>/^cv:/.test(k)).forEach(k=>DC_IMG.delete(k))}catch(e){}return n}
 function rvExit(keep){const R=RVCV;if(!R)return 0;let n=0;if(R.S===S&&keep)try{n=rvCommit()}catch(e){console.error(e)}
  RVCV=null;const b=R.bak;if(R.S===S){S.cov=b.cov;S.al=b.al;if(b.wip)S.cvWip=b.wip;else delete S.cvWip}HX=Math.max(0,HX-1);HX_AT=b.at;get=b.get;ui.cvCtx=b.ctx;ui.ed=b.ed;ui.cd=null;EDS.length=0;return n}
@@ -47,10 +50,13 @@ function rvDress(){if(!RVCV||!ui.cd)return;const o=S.songs[RVCV.x.mainId];ui.cd.
 {const f=V.cover;V.cover=function(){if(!RVCV)return f.apply(this,arguments);if(ui.cd)rvDress();let h=f.apply(this,arguments);const x=RVCV.x;
   return h.replace(/<h2 class="ht">[^<]*<\/h2>/,()=>`<h2 class="ht" data-notr>${RV_T('Edit a released cover','แก้ไขปกย้อนหลัง')} · ${esc(String(x.title||'').replace(/^Album: /,''))}</h2>`).split('Back to Production').join(RV_T('Save and go back','บันทึกและกลับ'))}}
 // ---- the mode in the Discography ------------------------------------------------------------------------------------------------
-const rvBtns=x=>rvKeys(x).map(k=>`<button class="b s" data-rv="${esc(k)}" onclick="event.stopPropagation();rvOpen('${rvId(x)}',this.dataset.rv)">✎ ${esc(k)}</button>`).join('');
+const rvBtns=x=>rvKeys(x).map(k=>`<button class="b s" data-rv="${esc(k)}" onclick="event.stopPropagation();rvOpen('${rvId(x)}',this.dataset.rv)">✎ ${k==RV_AC&&rvKeys(x).length>1?RV_T('Main cover (shown in lists)','ปกหลัก (ที่แสดงในรายการ)'):esc(k)}</button>`).join('');
 {const f=srxDiscHtml;srxDiscHtml=function(){const has=srxAllRel().length;if(!has)return f.apply(this,arguments);const on=ui.rvm,bar=`<div class="row rcvbar" data-notr><button class="b s ${on?'p':''}" onclick="ui.rvm=${on?0:1};render()">${on?'✔ '+RV_T('Done editing covers','ออกจากโหมดแก้ไขปก'):'✎ '+RV_T('Cover editing mode','โหมดแก้ไขปกย้อนหลัง')}</button></div>`;
   if(!on)return bar+f.apply(this,arguments);
   return bar+`<p class="st" data-notr>${RV_T('Choose the edition whose cover you want to change. Sales, fans and records stay the same.','เลือกเวอร์ชันที่ต้องการแก้ปก ยอดขาย แฟนคลับ และสถิติไม่เปลี่ยน')}</p>`+srxAllRel().map(({x,d})=>{const cv=x.covers&&(x.covers['Album Cover']||fc(x));return`<div class="row disc srxrow rcvrow">${cv?srxThumb(cv,64):`<span class="cover" style="width:64px;height:64px;background:${x.color||'#cdbdf5'}"></span>`}<span class="srxinf"><b data-notr>${esc(String(x.title||'').replace(/^Album: /,''))}</b><small>${d!=null?jd(d):''}</small><span class="row">${rvBtns(x)}</span></span></div>`}).join('')}}
 {const add=x=>{if(x&&ui.mod&&ui.mod.t=='html'){ui.mod.h=ui.mod.h.replace('</h2>',()=>`</h2><div class="row"><span class="st" data-notr>${RV_T('Edit cover','แก้ไขปก')}:</span>${rvBtns(x)}</div>`);render()}},a=showEds,b=srxShow;
  showEds=function(i){const r=a.apply(this,arguments);try{add(S.singles[i])}catch(e){console.error(e)}return r};srxShow=function(id){const r=b.apply(this,arguments);try{const p=srxGet(id);if(p&&p.st=='released')add(p.rec)}catch(e){console.error(e)}return r}}
 {const s=document.createElement('style');s.textContent='.rcvrow{cursor:default}.rcvrow .srxinf{min-width:0}.rcvrow .srxinf .row{flex-wrap:wrap;gap:6px;margin-top:4px}.rcvbar{margin-bottom:8px}.cvchip.rcvx{color:var(--err)}';document.head.appendChild(s)}
+// albums edited before the main cover followed its Type: bring the main cover up to date once
+function rvHeal(x){if(!x||!x.covers||!x.cov0||x.cvh)return 0;x.cvh=1;const m=x.covers[RV_AC];if(!m||x.cov0[RV_AC])return 0;const k=Object.keys(x.cov0).find(k=>k!=RV_AC&&x.covers[k]&&rvSame(x.cov0[k],m)&&!rvSame(x.covers[k],m));if(!k)return 0;x.cov0[RV_AC]=m;x.covers[RV_AC]=JSON.parse(JSON.stringify(x.covers[k]));return 1}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{S&&(S.groups||[]).forEach(g=>{const X=gsCtx(g.id,'srx');[...(gsCtx(g.id,'singles')||[]),...(gsCtx(g.id,'albums')||[]),...((X&&X.list)||[]).map(p=>p.rec)].forEach(rvHeal)})}catch(e){console.error('covers',e)}return r}}

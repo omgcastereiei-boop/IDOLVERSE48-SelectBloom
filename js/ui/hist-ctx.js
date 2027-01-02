@@ -20,14 +20,17 @@ hxWrap('coverSvg');
 // Music Videos: each MV as it was when it was published
 const hxMvAt=o=>{const v=o&&o.mv;return v&&v.st=='published'?{rid:v.rid,day:v.pub}:null};
 hxWrap('mvThumb',o=>hxMvAt(o));hxWrap('mvOpen',id=>hxMvAt(mvSg(id)));
-hxWrap('plSongInfo',id=>{const o=S.songs[id];if(!o)return null;const x=S.singles.find(s=>s.mainId==id||(s.coup||[]).includes(id)||(s.tracks||[]).some(t=>t.id==id));return x?hxSingleAt(x):(o.relDay!=null?{day:o.relDay}:null)});
+hxWrap('plSongInfo',id=>{const o=S.songs[id];if(!o)return null;return hxSongAt(o)});
+// the portraits of a release wear the costume of its song; without one, what the member wore at that time
+function hxSongAt(o,x){if(!o)return null;x=x||S.singles.find(s=>s.mainId==o.id||(s.coup||[]).includes(o.id)||(s.tracks||[]).some(t=>t==o.id||t&&t.id==o.id));return{...(x?hxSingleAt(x):o.relDay!=null?{day:o.relDay}:{}),song:o}}
+hxWrap('slSongHtml',(o,x)=>hxSongAt(o,x));
 // election ceremony pictures
 hxWrap('geScenes',e=>e?{day:(e.cer&&e.cer.day)||e.vEnd||S.day}:null);
 // history pages
 const HX_VIEWS=new Set(['mvlib','songlib','gearch','thhist','tharch','hist','rechist','reclib','recdvd','xehist','blpg','blep','blcon']);
 {const f=render;render=function(){if(typeof view!='undefined'&&HX_VIEWS.has(view))return hxRun(null,f,this,arguments);return f.apply(this,arguments)}}
 // as she was then: profile costume of that single
-{const f=apEff;apEff=function(m){const a=f.apply(this,arguments);try{const A=HX_AT;if(!A||!m||m._x)return a;const L=[...(m.czHist||[]),...(m.profCz?[m.profCz]:[])].filter(z=>z&&z.p);
+{const f=apEff;apEff=function(m){const a=f.apply(this,arguments);try{const A=HX_AT;if(!A||!m||m._x)return a;if(A.song){let c=null;try{c=czFor(A.song,m.id)}catch(e){}if(c)return{...a,cd:c}}const L=[...(m.czHist||[]),...(m.profCz?[m.profCz]:[])].filter(z=>z&&z.p);
   let z=A.rid?L.find(z=>z.rid==A.rid):null;if(!z&&A.day!=null)z=L.filter(z=>(z.day??0)<=A.day).sort((p,q)=>(q.day??0)-(p.day??0))[0];if(z)return{...a,cd:z.p};const b={...a};delete b.cd;return b}catch(e){return a}}}
 // …and her election rank of that time
 function hxRankAt(m,day){let best=null;S.groups.forEach(g=>{const G=gsCtx(g.id,'ge');const E=((G&&G.list)||[]).filter(e=>e.st=='done'&&e.final&&((e.cer&&e.cer.day)||e.vEnd||0)<=day).sort((a,b)=>(b.vEnd||0)-(a.vEnd||0))[0];if(!E)return;const row=E.final.rows.find(r=>r.id==m.id&&!r.withdrawn);if(!row)return;if(!best||(E.vEnd||0)>(best.e.vEnd||0))best={e:E,row,g}});

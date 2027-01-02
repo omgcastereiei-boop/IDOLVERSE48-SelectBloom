@@ -26,7 +26,20 @@ function rmHash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0)
 // former idols keep getting older
 function rmAge(m){if(!m)return 0;const a=+m.age||0;if(relAct(m)||!m.bd||!m.bd.y)return a;const t=dayDate(S.day);let y=t.getFullYear()-m.bd.y;if(t.getMonth()+1<m.bd.mo||(t.getMonth()+1==m.bd.mo&&t.getDate()<m.bd.d))y--;return Math.max(a,y)}
 function rmOkAge(a,b){if(!(a>=RM_MIN&&b>=RM_MIN))return false;return a<20&&b<20?Math.abs(a-b)<=2:a>=20&&b>=20}
-const rmOk=(A,B)=>!!A&&!!B&&A.id!=B.id&&rmOkAge(rmAge(A),rmAge(B));
+const rmOk=(A,B)=>!!A&&!!B&&A.id!=B.id&&rmOkAge(rmAge(A),rmAge(B))&&rmAllow(A,B);
+// ---- relationship settings of the player (S.rom.set; a missing value means allowed) ------------------------------------------
+const RM_SET={ff:1,mm:1,mf:1,grp:1,co:1},rmSet=()=>({...RM_SET,...(rmS().set||{})}),rmSx=m=>mGd(m)=='m'?'m':'f';
+const rmGOk=(g,h)=>!!rmSet()[g==h?g+g:'mf']; // may these two genders love each other?
+// same group (sister-group seats count) / anybody the company has under contract; former members are no longer either
+const rmGids=m=>[gsGid(m),m.kn&&m.kn.gid].filter(g=>g!=null),rmSameG=(A,B)=>relAct(A)&&relAct(B)&&rmGids(A).some(g=>rmGids(B).includes(g));
+function rmAllow(A,B){const s=rmSet();if(!rmGOk(rmSx(A),rmSx(B)))return false;const in2=!rmIsX(A)&&!rmIsX(B)&&relAct(A)&&relAct(B);if(in2&&!s.co)return false;return!(in2&&!s.grp&&rmSameG(A,B))}
+// everything that is no longer allowed ends quietly: no news, no hard feelings; past couples stay in the history
+function rmClear(){const R=rmS();let n=0;rmAll().forEach(C=>{const A=rmM(C.a),B=rmM(C.b);if(!A||!B||rmAllow(A,B)||C.st=='ex')return;R.pend=R.pend.filter(p=>p.k!=C.k);
+  if(C.st=='date'){if(C.af)rmAfEnd(C,0);if(C.afOf){const O=R.p[C.afOf];if(O)O.af=null;C.afOf=null}rmAll().forEach(D=>{if(D.afOf==C.k)D.afOf=null});C.e.push({s:C.s,e:S.day,v:C.vis,o:C.out?1:0,pd:C.pd,w:'set',by:null});if(C.e.length>8)C.e.splice(1,1);C.l=[0,0];C.xr='friend';C.w='set';n++;rmLog(C,'They went back to being friends.','ตกลงกลับไปเป็นเพื่อนกัน')}
+  rmUn(C);if(C.e.length)C.st='ex';else{delete R.p[C.k];[A,B].forEach(rmForget)}});
+ R.pend=R.pend.filter(p=>p.kind!='false'||(p.b!=null?rmAllow(rmM(p.a)||{},rmM(p.b)||{}):!p.g||rmGOk(rmSx(rmM(p.a)||{}),p.g=='m'?'m':'f')));return n}
+function rmSetTog(k){const R=rmS(),on=rmSet()[k],go=()=>{R.set={...rmSet(),[k]:on?0:1};if(on)rmClear();ui.mod=null;toast(RM_T('Relationship settings saved.','บันทึกการตั้งค่าความสัมพันธ์แล้ว'));render()};
+ if(!on)return go();ask(RM_T('Turn this off? Couples of this kind go back to being friends, without news or scandal. Their past stays in the history.','ปิดความสัมพันธ์แบบนี้ไหม? คู่แบบนี้ที่คบกันอยู่จะกลับไปเป็นเพื่อนกันเงียบๆ ไม่มีข่าวและไม่เป็นเรื่องฉาว ประวัติเดิมยังอยู่'),go,RM_T('Turn off','ปิด'))}
 // ---- who somebody can fall for, and how well two people fit -----------------------------------------------------------------
 function rmPref(m,g){const R=rmS(),me=mGd(m)=='m'?'m':'f';let p=R.pr[m.id];if(!p){const r=Math.random(),op=me=='m'?'f':'m',v=r<.52?[1,.06]:r<.8?[.8,.8]:[.1,1];p=R.pr[m.id]={[op]:v[0],[me]:v[1]}}return p[g=='m'?'m':'f']||0}
 const RM_PC={Genki:{Genki:8,Cool:10,Shy:12,Elegant:2,Airhead:12,Serious:-4},Cool:{Cool:-2,Shy:8,Elegant:10,Airhead:0,Serious:8},Shy:{Shy:-4,Elegant:10,Airhead:6,Serious:6},Elegant:{Elegant:4,Airhead:-4,Serious:10},Airhead:{Airhead:6,Serious:-10},Serious:{Serious:2}};
@@ -59,7 +72,7 @@ function rmLab(m){if(!m)return{en:'?',th:'?',s:{en:'?',th:'?'}};if(!rmIsX(m)){co
  return j[5]>0?{en:`a ${j[1+k]}`,th:j[3+k],s:{en:'the partner',th:'อีกฝ่าย'}}:{en:'a person outside showbiz',th:k?'สาวนอกวงการ':'หนุ่มนอกวงการ',s:{en:'the partner',th:'อีกฝ่าย'}}}
 const rmFull=m=>{if(!rmIsX(m))return rmNm(m);const j=rmJob(m),k=m.gender=='m'?0:1;return`${m.name} (${RM_T(j[1+k],j[3+k])})`};
 // somebody new, or somebody already known to the records who is free: one person is never created twice
-function rmMeet(m){const R=rmS(),a=rmAge(m),g=Math.random()*(rmPref(m,'m')+rmPref(m,'f'))<rmPref(m,'m')?'m':'f',old=Object.values(R.x).filter(x=>x.gender==g&&!R.p[relKey(x.id,m.id)]&&!rmTaken(x.id)&&rmOk(m,x));if(old.length&&Math.random()<.15)return nzR(old);
+function rmMeet(m){if(!['m','f'].some(g=>rmGOk(rmSx(m),g)&&rmPref(m,g)>=.05))return null;const R=rmS(),a=rmAge(m),pm=rmGOk(rmSx(m),'m')?rmPref(m,'m'):0,pf=rmGOk(rmSx(m),'f')?rmPref(m,'f'):0,g=Math.random()*(pm+pf)<pm?'m':'f',old=Object.values(R.x).filter(x=>x.gender==g&&!R.p[relKey(x.id,m.id)]&&!rmTaken(x.id)&&rmOk(m,x));if(old.length&&Math.random()<.15)return nzR(old);
  const id=-(++R.xs),j=nzW(RM_JOB.map(z=>[z,z[6]])),age=a<20?rnd(18,19):Math.max(20,a+rnd(-3,7)),y=dayDate(S.day).getFullYear(),x={id,name:rmName(g),gender:g,job:j[0],age,bd:{mo:1,d:1,y:y-age},pers:nzR(PERS),traits:[],d:S.day};x.pop=Math.round(j[5]*rmRnd(35,75));relRp(x);R.x[id]=x;const me=mGd(m)=='m'?'m':'f';R.pr[id]={[me]:1,[me=='m'?'f':'m']:.2};return rmOk(m,x)?x:(delete R.x[id],null)}
 function rmForget(m){if(!rmIsX(m))return;const R=rmS();if(rmOf(m.id).length||R.ch.some(c=>c.third==m.id)||R.pend.some(p=>p.third==m.id))return;delete R.x[m.id];delete R.pr[m.id]}
 // ---- a new feeling -----------------------------------------------------------------------------------------------------------------
@@ -127,7 +140,7 @@ const RM_W={
  love:['fell out of love','หมดรักกันแล้ว','ความรู้สึกที่ค่อยๆ จางหายไป'],cheat:['cheating','มีมือที่สาม นอกใจ','การนอกใจ'],argue:['frequent arguments','ทะเลาะกันบ่อย','การทะเลาะที่เกิดซ้ำแทบทุกสัปดาห์'],
  time:['no time together','ไม่มีเวลาให้กัน','ตารางงานที่ทำให้แทบไม่ได้เจอกัน'],clash:['conflicting personalities','นิสัยเข้ากันไม่ได้','นิสัยที่ต่างกันเกินไป'],family:['family disagreement','ครอบครัวไม่เห็นด้วย','ครอบครัวที่ไม่เห็นด้วยกับความสัมพันธ์'],
  dist:['distance','รักทางไกลไปต่อไม่ไหว','ระยะทางและชีวิตที่อยู่กันคนละที่'],third:['third-party interference','มีคนอื่นเข้ามาแทรกแซง','คนรอบข้างที่เข้ามาก้าวก่าย'],pile:['unresolved conflicts piling up','ปัญหาสะสมที่ไม่เคยเคลียร์','ปัญหาคาใจที่สะสมมานาน'],
- plan:['different plans for the future','วางอนาคตไว้คนละทาง','เส้นทางชีวิตที่อยากเดินไปคนละทาง'],toxic:['an unhealthy relationship','ความสัมพันธ์ที่บั่นทอนกัน','ความสัมพันธ์ที่ทำร้ายจิตใจกัน'],co:['pressure from the company','แรงกดดันจากต้นสังกัด','แรงกดดันจากต้นสังกัด']};
+ plan:['different plans for the future','วางอนาคตไว้คนละทาง','เส้นทางชีวิตที่อยากเดินไปคนละทาง'],toxic:['an unhealthy relationship','ความสัมพันธ์ที่บั่นทอนกัน','ความสัมพันธ์ที่ทำร้ายจิตใจกัน'],set:['they are better as friends','กลับไปเป็นเพื่อนกัน','การตกลงกลับไปเป็นเพื่อนกัน'],co:['pressure from the company','แรงกดดันจากต้นสังกัด','แรงกดดันจากต้นสังกัด']};
 function rmWhy(C,A,B,by){const m=by==null?null:rmM(by),l=m?C.l[rmDir(C,by)]:Math.min(...C.l),cp=rmCp(A,B),op=rmOpp(A,B),act=relAct(A)&&relAct(B),same=act&&gsGid(A)==gsGid(B),fam=x=>x.mot&&typeof x.mot.fam=='number'?x.mot.fam:25,ch=rmChOf(C);
  return nzW([['love',Math.max(0,50-l)/9],['cheat',ch&&ch.found&&S.day-ch.d<400?5:0],['argue',C.ar*.7],['time',Math.max(0,.55-op)*7],['clash',Math.max(0,52-cp)/9],['family',.35+Math.max(fam(A),fam(B))/90],['dist',same?0:act?.9:1.2],['third',.25+C.know.length*.12],['pile',C.ar>=3?C.cf/28:0],['plan',.4+(act?0:.7)+Math.max(0,Math.max(rmAge(A),rmAge(B))-23)*.12],['toxic',C.tr<30&&C.cf>65?4:0]])||'love'}
 function rmBreak(C,by,why,o){o=o||{};const A=rmM(C.a),B=rmM(C.b);if(!A||!B)return;why=why||rmWhy(C,A,B,by);const now=S.day,ch=rmChOf(C),vic=why=='cheat'&&ch?ch.vic:null,pub=C.vis=='pub'||!!C.out,cp=rmCp(A,B),cf=C.cf;if(C.af)rmAfEnd(C,0);if(C.afOf){const O=rmS().p[C.afOf];if(O)O.af=null;C.afOf=null}

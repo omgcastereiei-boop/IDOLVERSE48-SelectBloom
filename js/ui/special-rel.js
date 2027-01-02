@@ -127,7 +127,7 @@ const SRX_CATS=[['all','All releases','ทั้งหมด'],['single','Single
 const srxThumb=(cv,w)=>cv?cvPic(cv,{w}):'';
 // Center(s) of the main song, next to the cover
 function srxCenHtml(x){try{const o=S.songs[x.mainId||(x.tracks||[])[0]];if(!o)return'';const C=[...new Set(hfSongLine(o).filter(s=>s.c).map(s=>s.m))].map(hfMem).filter(Boolean);if(!C.length)return'';
- return`<span class="srxcen">${C.slice(0,3).map(m=>`<span class="srxcp" title="${esc(m.name)}">${ptc(m,52)}<small>★ ${esc(String(m.stage||m.name).split(' ')[0])}</small></span>`).join('')}</span>`}catch(e){console.error(e);return''}}
+ return`<span class="srxcen">${C.slice(0,3).map(m=>`<span class="srxcp" title="${esc(m.name)}">${hxRun(hxSongAt(o,x),()=>ptc(m,52))}<small>★ ${esc(String(m.stage||m.name).split(' ')[0])}</small></span>`).join('')}</span>`}catch(e){console.error(e);return''}}
 function srxDiscHtml(){const t=ui.srxdt||'all',L=srxAllRel().filter(r=>t=='all'||r.c==t),N={single:SRX_T('Single','ซิงเกิล'),album:SRX_T('Album','อัลบั้ม'),ssingle:SRX_T('Special Single','ซิงเกิลพิเศษ'),salbum:SRX_T('Special Album','อัลบั้มพิเศษ')};
  return`<div class="row srxtabs">${SRX_CATS.map(([k,en,th])=>`<button class="b s ${t==k?'on p':''}" onclick="ui.srxdt='${k}';render()">${SRX_T(en,th)}</button>`).join('')}</div>${L.map(r=>{const x=r.x,sp=r.sp,cv=r.c=='single'?fc(x):(x.covers&&(x.covers['Album Cover']||Object.values(x.covers)[0])),units=sp&&sp.fmt=='digital'?((x.dig&&x.dig.units)||x.sales||0):(x.sales||0);
   const click=r.c=='single'?`showEds(${r.i})`:sp?`srxShow('${sp.id}')`:'';

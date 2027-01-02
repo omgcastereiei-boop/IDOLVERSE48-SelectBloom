@@ -1880,3 +1880,15 @@ Management › Display, **off by default** (stored with the display options, not
 - The preview uses the member's own resting face (no fixed expression), so every mouth and resting expression shows.
 - `ap.fo=1`: bangs chosen by the player replace the fringe that comes with a men's hairstyle; choosing a back hair clears it.
 - Cancel (`casCancel`) goes back to what was saved; Undo brings the changes back. The random menu and the piece editor can be closed.
+
+## Relationship settings, release portraits and album covers
+
+- **Relationship settings** (`js/ui/romance.js` `rmAllow/rmSetTog`, card `rmSetCard` in Love & Private Life and in Management): women–women, men–men, men–women, same group and same company can each be turned off (`S.rom.set`, missing = on). Couples of a kind that is turned off quietly become friends again; no new ones start and no rumours are written.
+- **Release portraits** (`hxSongAt` in `js/ui/hist-ctx.js`): in the Discography, single details and Song Library every member wears the costume of that song; without one, what they wore at that time.
+- **Album covers** (`js/ui/cover-retro.js`): the main cover of an album follows the Type it was copied from when that Type's cover is edited; `fc(x)` returns the main cover. Albums edited before this are repaired once on load (`rvHeal`).
+
+## Loading speed
+
+- `sw.js`: versioned game files (`?v=<hash>`) come from the device's own copy first, so opening the game again asks the server for the page only. A copy is kept only if its SHA-1 matches the version. The page itself is still network first, so updates arrive at once.
+- `_headers`: the browser may reuse js/css for 4 hours (also in browsers without a service worker).
+- Guide screenshots (`<script data-later>` in index.html, 2.8 MB) are downloaded when the Guide opens; the single-file build still contains them. Web fonts no longer block the start.

@@ -3035,3 +3035,5 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 .fgp .fgb,.fgcs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fgc{display:inline-flex;align-items:center;gap:6px;min-height:36px}.fgc i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0003}
 .fglks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;margin:8px 0}.fglk{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}.fglk input{width:18px;height:18px;flex:none;margin:0}
 .fgh{margin-top:8px}.fgnum{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.fgnear{display:flex;gap:10px;margin:6px 0}.fgnear svg,.fgnear img{width:84px;height:auto;border-radius:10px}
+
+.rmset{justify-content:space-between;flex-wrap:nowrap;gap:10px;min-height:48px}.rmset .lbl{flex:1;min-width:0}.rmset .lbl small{display:block;font-weight:400}.rmset .b{min-width:64px;min-height:44px}

@@ -71,7 +71,7 @@ function rmWave(n,e,f,cap){const m=get(e.mid);if(!m||m.status=='graduated')retur
 // ---- unverified rumours that are simply wrong -------------------------------------------------------------------------------------------------
 function rmFalse(){const R=rmS(),P=S.members.filter(m=>rmPubOk(m)&&rmAge(m)>=RM_MIN);if(!P.length||R.pend.length>2||Math.random()>=Math.min(.075,.012+.003*P.length))return;const m=nzW(P.map(x=>[x,15+(x.pop||0)]));if(R.rl.some(z=>z.a==m.id&&S.day-z.d<60))return;
  const F=P.filter(o=>rmOk(m,o)&&!((R.p[relKey(m.id,o.id)]||{}).st=='date')).map(o=>[o,3+rmBond(m,o)]),ft=nzW([['two',F.length?3:0],['misread',F.length?2:0],['actor',3],['old',1.5],['social',2]]),mem=F.length&&(ft=='two'||ft=='misread'||(ft!='actor'&&Math.random()<.5)),p={kind:'false',ft,a:m.id,b:null,d:S.day,cr:+nzCl({two:.45,misread:.35,actor:.5,old:.3,social:.22}[ft]+nzRnd(-.12,.15)+(rmTaken(m.id)?.1:0),.1,.8).toFixed(2)};
- if(mem)p.b=nzW(F).id;else{const g=Math.random()<.85?(mGd(m)=='m'?'f':'m'):mGd(m),x={id:-1e9,gender:g=='m'?'m':'f',job:nzR(['act','sing','band','mc','model','live','sport']),name:rmName(g=='m'?'m':'f')};p.lab=rmLab(x);p.g=x.gender}
+ if(mem)p.b=nzW(F).id;else{const G=['m','f'].filter(g=>rmGOk(rmSx(m),g));if(!G.length)return;const g=G.length>1?(Math.random()<.85?(rmSx(m)=='m'?'f':'m'):rmSx(m)):G[0],x={id:-1e9,gender:g=='m'?'m':'f',job:nzR(['act','sing','band','mc','model','live','sport']),name:rmName(g=='m'?'m':'f')};p.lab=rmLab(x);p.g=x.gender}
  R.pend.push(p)}
 // ---- the answer -------------------------------------------------------------------------------------------------------------------------------------
 const rmNote=(n,en,th)=>n.rm.nt.push({en,th});

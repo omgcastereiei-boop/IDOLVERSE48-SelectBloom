@@ -12,7 +12,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <meta name="description" content="IDOLVERSE48: Select Bloom! — Choose Your Stars. Watch Them Bloom. A Japanese idol agency management simulation.">
 <meta name="theme-color" content="#f5a3c4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@500;700&family=Pacifico&family=Dela+Gothic+One&family=Shippori+Mincho:wght@700&family=DotGothic16&family=Mitr:wght@400;500;600&family=Kanit:wght@800&family=Noto+Sans+JP:wght@900&family=Noto+Sans+Thai+Looped:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@500;700&family=Pacifico&family=Dela+Gothic+One&family=Shippori+Mincho:wght@700&family=DotGothic16&family=Mitr:wght@400;500;600&family=Kanit:wght@800&family=Noto+Sans+JP:wght@900&family=Noto+Sans+Thai+Looped:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <!-- styles: original structural CSS, then the new visual identity -->
 <style>
 :root{--card:#fff;--ink:#4a3768;--mut:#9a89b8;--pk:#ff7eb6;--pk2:#ffd9ec;--lv:#a58df0;--lv2:#eee8ff;--bl:#8fd0ff;--bl2:#e0f3ff;--gold:#f4c24a;--err:#e0527a;--h:330;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3125,6 +3125,8 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 .fgp .fgb,.fgcs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fgc{display:inline-flex;align-items:center;gap:6px;min-height:36px}.fgc i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0003}
 .fglks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;margin:8px 0}.fglk{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}.fglk input{width:18px;height:18px;flex:none;margin:0}
 .fgh{margin-top:8px}.fgnum{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.fgnear{display:flex;gap:10px;margin:6px 0}.fgnear svg,.fgnear img{width:84px;height:auto;border-radius:10px}
+
+.rmset{justify-content:space-between;flex-wrap:nowrap;gap:10px;min-height:48px}.rmset .lbl{flex:1;min-width:0}.rmset .lbl small{display:block;font-weight:400}.rmset .b{min-width:64px;min-height:44px}
 
 </style>
 <style>
@@ -10018,7 +10020,7 @@ function albPrev(){const a=S.al;ui.mod={t:'html',h:`<h2 class="ht">${esc(a.title
 function showEds(i){const s=S.singles[i];ui.mod={t:'html',h:`<h2 class="ht">${s.title}</h2><div class="g">${Object.keys(s.covers||{}).map(e=>`<div class="c m">${coverSvg(s.covers[e],{size:150})}<div class="st">${e}</div></div>`).join('')||'<p class="st">No cover artwork.</p>'}</div>`};render()}
 const CFG={maxLineup:16,maxTypes:4,maxPerType:3,maxAlbum:10,base:150000,main:100000,song:40000,type:50000,cover:10000,albBase:100000,albNew:60000,albReuse:5000,albCover:15000};
 const COS=[['Sailor Theme',1,220,'Sailor'],['Gothic Theme',6,265,'Gothic'],['Kimono Theme',2,340,'Kimono'],['Ballgown Theme',5,300,'Ballgown'],['Sporty Theme',4,185,'Sporty'],['Cherry Blossom Stage Outfit',3,340],['Debut White Ruffle',2,45,null,0],['Summer Festival Outfit',4,15],['Cool Midnight Jacket',6,265,null,0],['Casual Day-off Hoodie',0,140]];
-const fc=o=>o&&o.covers?Object.values(o.covers)[0]:null,locked=()=>S.pj&&S.pj.status!='draft',lockedSong=id=>locked()&&!(typeof sedOn=='function'&&sedOn(id))&&(id==S.pj.mainId||S.pj.coup.includes(id)),CT=()=>ui.cvCtx=='album'?(S.al?.title||'Untitled'):(S.pj?.title||'Untitled');
+const fc=o=>o&&o.covers?o.covers['Album Cover']||Object.values(o.covers)[0]:null,locked=()=>S.pj&&S.pj.status!='draft',lockedSong=id=>locked()&&!(typeof sedOn=='function'&&sedOn(id))&&(id==S.pj.mainId||S.pj.coup.includes(id)),CT=()=>ui.cvCtx=='album'?(S.al?.title||'Untitled'):(S.pj?.title||'Untitled');
 function mkSong(role,x={}){const id='s'+(++S.sid),o={id,title:role=='Main'?'New Title Song':'New Song',genre:'Pop',concept:'Cute',costume:'Sailor',role,slots:[],centers:[],center:null,fm:{size:8,nc:1,sl:genForm(8,1),saved:false,v:2},sname:'Senbatsu',rep:{},tm:null,cid:null,coh:null,cosFinal:false,video:null,cosProd:null,...x};S.songs[id]=o;return o}
 const syncSaved=()=>{const m=S.songs[S.pj?.mainId];if(m)S.saved={slots:[...m.slots],center:m.center}};
 function syncEds(){EDS.length=0;if(ui.cvCtx=='album')EDS.push('Album Cover');else if(S.pj)S.pj.types.forEach(t=>EDS.push(t.name));if(ui.cd&&!EDS.includes(ui.ed))ui.cd=null}
@@ -20871,12 +20873,12 @@ function slSearch(){const U=slU(),q=(U.sq||'').trim(),D=slData(),L=q?D.filter(it
 function slHero(it,meta,extra){return`<div class="slhero">${slArt(it,'slbig')}<div><small class="sltag">${esc(SL_TN[it.k])}</small><h1>${esc(it.title)}</h1><p>${meta}</p>${extra||''}</div></div>`}
 const slBackBtn=()=>`<button class="slback" onclick="slBack()">◀ Back</button>`;
 function slSongRow(o,gid,n,extra,art){const it=slFind('song',o.id,gid)||{k:'song',id:o.id,gid,title:o.title,o,gn:'',x:null,a:null};return`<button class="slrow" onclick="slOpen('song','${o.id}',${gid==null?'null':gid})"><span class="sln">${n}</span>${art||slArt(it,'slth')}<span class="slrt"><b>${esc(o.title)}</b><small>${extra||esc(o.genre+' · '+o.concept)}</small></span><span class="sltype">${o.mv&&o.mv.st=='published'?'🎬':''}</span></button>`}
-const slFaces=(ids,cen)=>`<div class="slfaces">${(ids||[]).map(id=>{const m=ctMem(id);return m?`<span class="slface ${(cen||[]).includes(id)?'cen':''}">${ptc(m,34)}<small>${esc(m.stage||m.name)}</small></span>`:''}).join('')}</div>`;
+const slFaces=(ids,cen,o,x)=>o?hxRun(hxSongAt(o,x),()=>slFaces(ids,cen)):`<div class="slfaces">${(ids||[]).map(id=>{const m=ctMem(id);return m?`<span class="slface ${(cen||[]).includes(id)?'cen':''}">${ptc(m,34)}<small>${esc(m.stage||m.name)}</small></span>`:''}).join('')}</div>`;
 function slDetail(D){const it=slFind(D.k,D.id,D.gid);if(!it)return slBackBtn()+slEmpty('all');return slBackBtn()+gsWith(it.gid,()=>({single:slSingle,album:slAlbum,ep:slAlbum,song:slSong,stage:slStage,sr:slSR,dvd:slDVD}[it.k]||(()=>''))(it))}
 function slSingle(it){const x=it.x,mn=S.songs[x.mainId],types=(x.types||[]).filter(t=>t&&t.songs&&t.songs.length);
  return slHero(it,`${esc(it.gn)} · ${slDate(it.date)} · ${x.ge?'General Election Single':'Single'}${x.num?' #'+x.num:''} · ${it.n} track(s)${x.sales?` · ${(+x.sales||0).toLocaleString()} CDs`:''}`)+
  `<h3 class="slh3">Tracklist</h3>${types.map(t=>`<div class="sltyp"><div class="row"><b>${esc(t.name)}</b>${x.covers&&x.covers[t.name]?cvPic(x.covers[t.name],{cls:'slth'}):''}</div><div class="sllist">${t.songs.map((id,k)=>{const o=S.songs[id];return o?slSongRow(o,it.gid,k+1,`${id==x.mainId?'<b class="sltt">TITLE TRACK</b> ':'Coupling · '}${esc(o.sname||'Senbatsu')}`,x.covers&&x.covers[t.name]?cvPic(x.covers[t.name],{cls:'slth'}):null):''}).join('')}</div></div>`).join('')}
- ${mn?`<h3 class="slh3">Title Track Senbatsu — ${esc(mn.sname||'Senbatsu')}</h3><p class="st">Center: ${(mn.centers||[]).map(i=>esc((ctMem(i)||{}).name||'')).join(', ')||'—'}</p>${slFaces((mn.slots||[]).filter(Boolean),mn.centers)}${mn.mv&&mn.mv.st=='published'?`<p class="st">🎬 Music Video · ${(mn.mv.v||0).toLocaleString()} views</p>`:''}`:''}`}
+ ${mn?`<h3 class="slh3">Title Track Senbatsu — ${esc(mn.sname||'Senbatsu')}</h3><p class="st">Center: ${(mn.centers||[]).map(i=>esc((ctMem(i)||{}).name||'')).join(', ')||'—'}</p>${slFaces((mn.slots||[]).filter(Boolean),mn.centers,mn,x)}${mn.mv&&mn.mv.st=='published'?`<p class="st">🎬 Music Video · ${(mn.mv.v||0).toLocaleString()} views</p>`:''}`:''}`}
 function slAlbum(it){const a=it.a,ids=(a.tracks||[]).filter(Boolean);return slHero(it,`${esc(it.gn)} · ${slDate(it.date)} · ${it.k=='ep'?'EP':'Album'} · ${ids.length} track(s)${a.sales?` · ${(+a.sales||0).toLocaleString()} sold`:''}`)+`<h3 class="slh3">Tracklist</h3><div class="sllist">${ids.map((id,k)=>{const o=S.songs[id];return o?slSongRow(o,it.gid,k+1):''}).join('')}</div>`}
 function slSong(it){const o=it.o,pr=o.pref&&Number.isFinite(o.pref.s)?Math.round(o.pref.s):null,R=typeof rcS=='function'?rcS():null;
  const stages=Object.values((S.th&&S.th.st)||{}).filter(s=>s&&s.no&&(rcKey(s.k)||{}).gid==it.gid&&[...(s.items||[]),...((s.enc&&s.enc.items)||[])].some(z=>z.song==o.id));
@@ -20884,7 +20886,7 @@ function slSong(it){const o=it.o,pr=o.pref&&Number.isFinite(o.pref.s)?Math.round
  const link=(k,id,t)=>`<button class="slchip" onclick="slOpen('${k}','${id}',${it.gid})">${t}</button>`;
  return slHero(it,`${esc(it.gn)} · ${esc(o.genre)} · ${esc(o.concept)}${o.lyT?' · '+esc(o.lyT):''} · ${o.rel?'Released '+slDate(o.relDay):'Unreleased'}`,`<div class="slstats"><span><small>Song popularity</small><b>${it.pop}</b></span>${pr!=null?`<span><small>Song Preference</small><b>${pr}</b></span>`:''}${o.mv&&o.mv.st=='published'?`<span><small>MV views</small><b>${(o.mv.v||0).toLocaleString()}</b></span>`:''}</div>`)+
  `<div class="slrel">${it.x?link('single',it.x.rid,'💿 '+esc(it.x.title)):''}${it.a?link(it.a.kind=='ep'?'ep':'album',it.a.id,'📀 '+esc(it.a.title)):''}${stages.map(s=>link('stage',s.id,'🎭 '+esc(s.name))).join('')}${srs.map(p=>link('sr',p.id,'🎙 '+esc(p.name))).join('')}${dvds.map(p=>link('dvd',p.id,'📀 '+esc(p.name))).join('')}</div>
- ${(o.slots||[]).filter(Boolean).length?`<h3 class="slh3">${esc(o.sname||'Senbatsu')}</h3><p class="st">Center: ${(o.centers||[]).map(i=>esc((ctMem(i)||{}).name||'')).join(', ')||'—'}</p>${slFaces((o.slots||[]).filter(Boolean),o.centers)}`:''}
+ ${(o.slots||[]).filter(Boolean).length?`<h3 class="slh3">${esc(o.sname||'Senbatsu')}</h3><p class="st">Center: ${(o.centers||[]).map(i=>esc((ctMem(i)||{}).name||'')).join(', ')||'—'}</p>${slFaces((o.slots||[]).filter(Boolean),o.centers,o,it.x)}`:''}
  <h3 class="slh3">History</h3><ul class="ms">${o.rel?`<li>${slDate(o.relDay)} — released on “${esc(o.rel)}”</li>`:''}${(o.albums||[]).map(a=>`<li>Album “${esc(a.title)}” · track ${a.pos}</li>`).join('')}${stages.map(s=>`<li>${esc(rcLab(s.k))} ${ordN(s.no)} Stage “${esc(s.name)}”${s.debut!=null?' · from '+slDate(s.debut):''}</li>`).join('')}${osHist(o)}${o.rel||stages.length||(o.albums||[]).length?'':'<li class="st">Not released yet.</li>'}</ul>`}
 function slSetlist(items,fp,gid){let n=0,e=0,eh=0;const nm=id=>fp?rcMemNm(fp,id):((ctMem(id)||{}).name||'');return`<div class="sllist slset">${(items||[]).map(z=>{const hd=z.enc&&!eh++?'<div class="slenc">ENCORE</div>':'';if(z.k=='ov')return`<div class="slrow slmc"><span class="sln">OV</span><span class="slrt"><b>${esc(z.name||'Overture')}</b></span></div>`;if(z.k=='mc')return`${hd}<div class="slrow slmc"><span class="sln">MC</span><span class="slrt"><b>${esc(z.name||'MC')}</b><small>${(z.mem||[]).map(i=>esc(nm(i))).join(', ')}</small></span></div>`;
  if(z.k!='song')return'';if(z.enc)e++;else n++;const o=S.songs[z.song]||{id:z.song,title:z.title,genre:'',concept:''};return hd+slSongRow({...o,title:z.title||o.title},gid,z.enc?'E'+e:n,`${z.unit?'UNIT · '+esc(z.unit.name||'')+' · ':''}Center ${z.center!=null?esc(nm(z.center)):'—'} · ${(z.mem||[]).length} member(s)`)}).join('')}</div>`}
@@ -31587,14 +31589,17 @@ hxWrap('coverSvg');
 // Music Videos: each MV as it was when it was published
 const hxMvAt=o=>{const v=o&&o.mv;return v&&v.st=='published'?{rid:v.rid,day:v.pub}:null};
 hxWrap('mvThumb',o=>hxMvAt(o));hxWrap('mvOpen',id=>hxMvAt(mvSg(id)));
-hxWrap('plSongInfo',id=>{const o=S.songs[id];if(!o)return null;const x=S.singles.find(s=>s.mainId==id||(s.coup||[]).includes(id)||(s.tracks||[]).some(t=>t.id==id));return x?hxSingleAt(x):(o.relDay!=null?{day:o.relDay}:null)});
+hxWrap('plSongInfo',id=>{const o=S.songs[id];if(!o)return null;return hxSongAt(o)});
+// the portraits of a release wear the costume of its song; without one, what the member wore at that time
+function hxSongAt(o,x){if(!o)return null;x=x||S.singles.find(s=>s.mainId==o.id||(s.coup||[]).includes(o.id)||(s.tracks||[]).some(t=>t==o.id||t&&t.id==o.id));return{...(x?hxSingleAt(x):o.relDay!=null?{day:o.relDay}:{}),song:o}}
+hxWrap('slSongHtml',(o,x)=>hxSongAt(o,x));
 // election ceremony pictures
 hxWrap('geScenes',e=>e?{day:(e.cer&&e.cer.day)||e.vEnd||S.day}:null);
 // history pages
 const HX_VIEWS=new Set(['mvlib','songlib','gearch','thhist','tharch','hist','rechist','reclib','recdvd','xehist','blpg','blep','blcon']);
 {const f=render;render=function(){if(typeof view!='undefined'&&HX_VIEWS.has(view))return hxRun(null,f,this,arguments);return f.apply(this,arguments)}}
 // as she was then: profile costume of that single
-{const f=apEff;apEff=function(m){const a=f.apply(this,arguments);try{const A=HX_AT;if(!A||!m||m._x)return a;const L=[...(m.czHist||[]),...(m.profCz?[m.profCz]:[])].filter(z=>z&&z.p);
+{const f=apEff;apEff=function(m){const a=f.apply(this,arguments);try{const A=HX_AT;if(!A||!m||m._x)return a;if(A.song){let c=null;try{c=czFor(A.song,m.id)}catch(e){}if(c)return{...a,cd:c}}const L=[...(m.czHist||[]),...(m.profCz?[m.profCz]:[])].filter(z=>z&&z.p);
   let z=A.rid?L.find(z=>z.rid==A.rid):null;if(!z&&A.day!=null)z=L.filter(z=>(z.day??0)<=A.day).sort((p,q)=>(q.day??0)-(p.day??0))[0];if(z)return{...a,cd:z.p};const b={...a};delete b.cd;return b}catch(e){return a}}}
 // …and her election rank of that time
 function hxRankAt(m,day){let best=null;S.groups.forEach(g=>{const G=gsCtx(g.id,'ge');const E=((G&&G.list)||[]).filter(e=>e.st=='done'&&e.final&&((e.cer&&e.cer.day)||e.vEnd||0)<=day).sort((a,b)=>(b.vEnd||0)-(a.vEnd||0))[0];if(!E)return;const row=E.final.rows.find(r=>r.id==m.id&&!r.withdrawn);if(!row)return;if(!best||(E.vEnd||0)>(best.e.vEnd||0))best={e:E,row,g}});
@@ -33659,7 +33664,7 @@ const SRX_CATS=[['all','All releases','ทั้งหมด'],['single','Single
 const srxThumb=(cv,w)=>cv?cvPic(cv,{w}):'';
 // Center(s) of the main song, next to the cover
 function srxCenHtml(x){try{const o=S.songs[x.mainId||(x.tracks||[])[0]];if(!o)return'';const C=[...new Set(hfSongLine(o).filter(s=>s.c).map(s=>s.m))].map(hfMem).filter(Boolean);if(!C.length)return'';
- return`<span class="srxcen">${C.slice(0,3).map(m=>`<span class="srxcp" title="${esc(m.name)}">${ptc(m,52)}<small>★ ${esc(String(m.stage||m.name).split(' ')[0])}</small></span>`).join('')}</span>`}catch(e){console.error(e);return''}}
+ return`<span class="srxcen">${C.slice(0,3).map(m=>`<span class="srxcp" title="${esc(m.name)}">${hxRun(hxSongAt(o,x),()=>ptc(m,52))}<small>★ ${esc(String(m.stage||m.name).split(' ')[0])}</small></span>`).join('')}</span>`}catch(e){console.error(e);return''}}
 function srxDiscHtml(){const t=ui.srxdt||'all',L=srxAllRel().filter(r=>t=='all'||r.c==t),N={single:SRX_T('Single','ซิงเกิล'),album:SRX_T('Album','อัลบั้ม'),ssingle:SRX_T('Special Single','ซิงเกิลพิเศษ'),salbum:SRX_T('Special Album','อัลบั้มพิเศษ')};
  return`<div class="row srxtabs">${SRX_CATS.map(([k,en,th])=>`<button class="b s ${t==k?'on p':''}" onclick="ui.srxdt='${k}';render()">${SRX_T(en,th)}</button>`).join('')}</div>${L.map(r=>{const x=r.x,sp=r.sp,cv=r.c=='single'?fc(x):(x.covers&&(x.covers['Album Cover']||Object.values(x.covers)[0])),units=sp&&sp.fmt=='digital'?((x.dig&&x.dig.units)||x.sales||0):(x.sales||0);
   const click=r.c=='single'?`showEds(${r.i})`:sp?`srxShow('${sp.id}')`:'';
@@ -35208,7 +35213,10 @@ const GD=[
 const GD_T=(a)=>Array.isArray(a)?((typeof UIP!='undefined'&&UIP.lang=='th')?a[1]:a[0]):String(a||'');
 const GD_L=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 let GDS=null; // {pg:'home'|'cat'|'page'|'search', c, id, q, back:[]}
-const gdImg=k=>{if(typeof GD_IMG=='undefined')return'';const th=typeof UIP!='undefined'&&UIP.lang=='th';return(th&&GD_IMG[k+'_th'])||GD_IMG[k]||''};
+// the screenshots (2.8 MB) are downloaded when the Guide is opened, not when the game starts
+const gdShots=()=>{if(GDS&&document.getElementById('gdov'))gdDraw(0,1)};
+let GD_LD=0;function gdLater(){const e=document.querySelector('script[data-later]');if(GD_LD||!e||!e.dataset.later)return;GD_LD=1;const s=document.createElement('script');s.src=e.dataset.later;s.onload=()=>gdShots();s.onerror=e=>{GD_LD=0;s.remove();try{window.__ivMiss.pop()}catch(x){}};document.head.appendChild(s)}
+const gdImg=k=>{if(typeof GD_IMG=='undefined'){gdLater();return''}const th=typeof UIP!='undefined'&&UIP.lang=='th';return(th&&GD_IMG[k+'_th'])||GD_IMG[k]||''};
 const gdPage=id=>GD.find(p=>p.id==id);
 function gdOpen(id){GDS={pg:id?'page':'home',id,back:[]};if(id)gdRecent(id);gdDraw()}
 function gdClose(){GDS=null;const o=document.getElementById('gdov');if(o)o.remove();document.body.classList.remove('gdopen')}
@@ -51364,6 +51372,7 @@ Object.assign(I18N_TH,{'Booking Desk · Casting Sheet':'ฝ่ายรับง
 // =====================================================================================
 const RV_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 let RVCV=null;
+const RV_AC='Album Cover'; // the cover of an album shown in every list
 const rvId=x=>x&&(x.rid||x.id);
 function rvRecs(rid){const L=[...(S.singles||[]),...(S.albums||[])];try{((srxS()||{}).list||[]).forEach(p=>{if(p.rec)L.push(p.rec)})}catch(e){}return[...new Set(L)].filter(x=>x&&(x.rid==rid||x.id==rid))}
 function rvKeys(x){const K=Object.keys(x.covers||{});return K.length?K:[x.kind=='album'||!x.num?'Album Cover':'Type A']}
@@ -51377,7 +51386,9 @@ function rvOpen(rid,ed){const x=rvRecs(rid)[0];if(!x)return;if(RVCV)rvExit(1);if
  ui.mod=null;ui.cvCtx='album';syncEds();initCov(K.includes(ed)?ed:K[0]);view='cover';render();try{window.scrollTo(0,0)}catch(e){}}
 // write every changed edition to the release; the first change keeps the original
 function rvCommit(){const R=RVCV;if(!R)return 0;if(ui.cd&&R.keys.includes(ui.ed))S.cov[ui.ed]=JSON.parse(JSON.stringify(ui.cd));let n=0;
- R.keys.forEach(k=>{if(!S.cov[k])return;const c=rvClean(S.cov[k]);c.status='confirmed';let hit=0;rvRecs(R.rid).forEach(x=>{const o=x.covers&&x.covers[k];if(rvSame(o,c))return;if(o){x.cov0=x.cov0||{};if(!x.cov0[k])x.cov0[k]=o;else if(rvSame(x.cov0[k],c))delete x.cov0[k]}x.covers=x.covers||{};x.covers[k]=JSON.parse(JSON.stringify(c));hit=1});n+=hit});
+ // an album's main cover is a copy of one Type's cover: as long as the two are the same picture, it follows the Type
+ const K=[...R.keys].sort((a,b)=>(b==RV_AC)-(a==RV_AC)),M=!K.includes(RV_AC)||!S.cov[RV_AC]||rvRecs(R.rid).every(x=>!x.covers||!x.covers[RV_AC]||rvSame(x.covers[RV_AC],rvClean(S.cov[RV_AC])));
+ K.forEach(k=>{if(!S.cov[k])return;const c=rvClean(S.cov[k]);c.status='confirmed';let hit=0;rvRecs(R.rid).forEach(x=>{const o=x.covers&&x.covers[k];if(rvSame(o,c))return;if(o){x.cov0=x.cov0||{};if(!x.cov0[k])x.cov0[k]=o;else if(rvSame(x.cov0[k],c))delete x.cov0[k]}x.covers=x.covers||{};x.covers[k]=JSON.parse(JSON.stringify(c));if(M&&o&&k!=RV_AC&&x.covers[RV_AC]&&rvSame(x.covers[RV_AC],o)){x.cov0=x.cov0||{};if(!x.cov0[RV_AC])x.cov0[RV_AC]=x.covers[RV_AC];else if(rvSame(x.cov0[RV_AC],c))delete x.cov0[RV_AC];x.covers[RV_AC]=JSON.parse(JSON.stringify(c));S.cov[RV_AC]=rvClean(c,1);if(ui.ed==RV_AC&&ui.cd)ui.cd=rvClean(c,1)}hit=1});n+=hit});
  if(n)try{[...DC_IMG.keys()].filter(k=>/^cv:/.test(k)).forEach(k=>DC_IMG.delete(k))}catch(e){}return n}
 function rvExit(keep){const R=RVCV;if(!R)return 0;let n=0;if(R.S===S&&keep)try{n=rvCommit()}catch(e){console.error(e)}
  RVCV=null;const b=R.bak;if(R.S===S){S.cov=b.cov;S.al=b.al;if(b.wip)S.cvWip=b.wip;else delete S.cvWip}HX=Math.max(0,HX-1);HX_AT=b.at;get=b.get;ui.cvCtx=b.ctx;ui.ed=b.ed;ui.cd=null;EDS.length=0;return n}
@@ -51404,13 +51415,16 @@ function rvDress(){if(!RVCV||!ui.cd)return;const o=S.songs[RVCV.x.mainId];ui.cd.
 {const f=V.cover;V.cover=function(){if(!RVCV)return f.apply(this,arguments);if(ui.cd)rvDress();let h=f.apply(this,arguments);const x=RVCV.x;
   return h.replace(/<h2 class="ht">[^<]*<\/h2>/,()=>`<h2 class="ht" data-notr>${RV_T('Edit a released cover','แก้ไขปกย้อนหลัง')} · ${esc(String(x.title||'').replace(/^Album: /,''))}</h2>`).split('Back to Production').join(RV_T('Save and go back','บันทึกและกลับ'))}}
 // ---- the mode in the Discography ------------------------------------------------------------------------------------------------
-const rvBtns=x=>rvKeys(x).map(k=>`<button class="b s" data-rv="${esc(k)}" onclick="event.stopPropagation();rvOpen('${rvId(x)}',this.dataset.rv)">✎ ${esc(k)}</button>`).join('');
+const rvBtns=x=>rvKeys(x).map(k=>`<button class="b s" data-rv="${esc(k)}" onclick="event.stopPropagation();rvOpen('${rvId(x)}',this.dataset.rv)">✎ ${k==RV_AC&&rvKeys(x).length>1?RV_T('Main cover (shown in lists)','ปกหลัก (ที่แสดงในรายการ)'):esc(k)}</button>`).join('');
 {const f=srxDiscHtml;srxDiscHtml=function(){const has=srxAllRel().length;if(!has)return f.apply(this,arguments);const on=ui.rvm,bar=`<div class="row rcvbar" data-notr><button class="b s ${on?'p':''}" onclick="ui.rvm=${on?0:1};render()">${on?'✔ '+RV_T('Done editing covers','ออกจากโหมดแก้ไขปก'):'✎ '+RV_T('Cover editing mode','โหมดแก้ไขปกย้อนหลัง')}</button></div>`;
   if(!on)return bar+f.apply(this,arguments);
   return bar+`<p class="st" data-notr>${RV_T('Choose the edition whose cover you want to change. Sales, fans and records stay the same.','เลือกเวอร์ชันที่ต้องการแก้ปก ยอดขาย แฟนคลับ และสถิติไม่เปลี่ยน')}</p>`+srxAllRel().map(({x,d})=>{const cv=x.covers&&(x.covers['Album Cover']||fc(x));return`<div class="row disc srxrow rcvrow">${cv?srxThumb(cv,64):`<span class="cover" style="width:64px;height:64px;background:${x.color||'#cdbdf5'}"></span>`}<span class="srxinf"><b data-notr>${esc(String(x.title||'').replace(/^Album: /,''))}</b><small>${d!=null?jd(d):''}</small><span class="row">${rvBtns(x)}</span></span></div>`}).join('')}}
 {const add=x=>{if(x&&ui.mod&&ui.mod.t=='html'){ui.mod.h=ui.mod.h.replace('</h2>',()=>`</h2><div class="row"><span class="st" data-notr>${RV_T('Edit cover','แก้ไขปก')}:</span>${rvBtns(x)}</div>`);render()}},a=showEds,b=srxShow;
  showEds=function(i){const r=a.apply(this,arguments);try{add(S.singles[i])}catch(e){console.error(e)}return r};srxShow=function(id){const r=b.apply(this,arguments);try{const p=srxGet(id);if(p&&p.st=='released')add(p.rec)}catch(e){console.error(e)}return r}}
 {const s=document.createElement('style');s.textContent='.rcvrow{cursor:default}.rcvrow .srxinf{min-width:0}.rcvrow .srxinf .row{flex-wrap:wrap;gap:6px;margin-top:4px}.rcvbar{margin-bottom:8px}.cvchip.rcvx{color:var(--err)}';document.head.appendChild(s)}
+// albums edited before the main cover followed its Type: bring the main cover up to date once
+function rvHeal(x){if(!x||!x.covers||!x.cov0||x.cvh)return 0;x.cvh=1;const m=x.covers[RV_AC];if(!m||x.cov0[RV_AC])return 0;const k=Object.keys(x.cov0).find(k=>k!=RV_AC&&x.covers[k]&&rvSame(x.cov0[k],m)&&!rvSame(x.covers[k],m));if(!k)return 0;x.cov0[RV_AC]=m;x.covers[RV_AC]=JSON.parse(JSON.stringify(x.covers[k]));return 1}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{S&&(S.groups||[]).forEach(g=>{const X=gsCtx(g.id,'srx');[...(gsCtx(g.id,'singles')||[]),...(gsCtx(g.id,'albums')||[]),...((X&&X.list)||[]).map(p=>p.rec)].forEach(rvHeal)})}catch(e){console.error('covers',e)}return r}}
 
 </script>
 <script>
@@ -52447,7 +52461,20 @@ function rmHash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0)
 // former idols keep getting older
 function rmAge(m){if(!m)return 0;const a=+m.age||0;if(relAct(m)||!m.bd||!m.bd.y)return a;const t=dayDate(S.day);let y=t.getFullYear()-m.bd.y;if(t.getMonth()+1<m.bd.mo||(t.getMonth()+1==m.bd.mo&&t.getDate()<m.bd.d))y--;return Math.max(a,y)}
 function rmOkAge(a,b){if(!(a>=RM_MIN&&b>=RM_MIN))return false;return a<20&&b<20?Math.abs(a-b)<=2:a>=20&&b>=20}
-const rmOk=(A,B)=>!!A&&!!B&&A.id!=B.id&&rmOkAge(rmAge(A),rmAge(B));
+const rmOk=(A,B)=>!!A&&!!B&&A.id!=B.id&&rmOkAge(rmAge(A),rmAge(B))&&rmAllow(A,B);
+// ---- relationship settings of the player (S.rom.set; a missing value means allowed) ------------------------------------------
+const RM_SET={ff:1,mm:1,mf:1,grp:1,co:1},rmSet=()=>({...RM_SET,...(rmS().set||{})}),rmSx=m=>mGd(m)=='m'?'m':'f';
+const rmGOk=(g,h)=>!!rmSet()[g==h?g+g:'mf']; // may these two genders love each other?
+// same group (sister-group seats count) / anybody the company has under contract; former members are no longer either
+const rmGids=m=>[gsGid(m),m.kn&&m.kn.gid].filter(g=>g!=null),rmSameG=(A,B)=>relAct(A)&&relAct(B)&&rmGids(A).some(g=>rmGids(B).includes(g));
+function rmAllow(A,B){const s=rmSet();if(!rmGOk(rmSx(A),rmSx(B)))return false;const in2=!rmIsX(A)&&!rmIsX(B)&&relAct(A)&&relAct(B);if(in2&&!s.co)return false;return!(in2&&!s.grp&&rmSameG(A,B))}
+// everything that is no longer allowed ends quietly: no news, no hard feelings; past couples stay in the history
+function rmClear(){const R=rmS();let n=0;rmAll().forEach(C=>{const A=rmM(C.a),B=rmM(C.b);if(!A||!B||rmAllow(A,B)||C.st=='ex')return;R.pend=R.pend.filter(p=>p.k!=C.k);
+  if(C.st=='date'){if(C.af)rmAfEnd(C,0);if(C.afOf){const O=R.p[C.afOf];if(O)O.af=null;C.afOf=null}rmAll().forEach(D=>{if(D.afOf==C.k)D.afOf=null});C.e.push({s:C.s,e:S.day,v:C.vis,o:C.out?1:0,pd:C.pd,w:'set',by:null});if(C.e.length>8)C.e.splice(1,1);C.l=[0,0];C.xr='friend';C.w='set';n++;rmLog(C,'They went back to being friends.','ตกลงกลับไปเป็นเพื่อนกัน')}
+  rmUn(C);if(C.e.length)C.st='ex';else{delete R.p[C.k];[A,B].forEach(rmForget)}});
+ R.pend=R.pend.filter(p=>p.kind!='false'||(p.b!=null?rmAllow(rmM(p.a)||{},rmM(p.b)||{}):!p.g||rmGOk(rmSx(rmM(p.a)||{}),p.g=='m'?'m':'f')));return n}
+function rmSetTog(k){const R=rmS(),on=rmSet()[k],go=()=>{R.set={...rmSet(),[k]:on?0:1};if(on)rmClear();ui.mod=null;toast(RM_T('Relationship settings saved.','บันทึกการตั้งค่าความสัมพันธ์แล้ว'));render()};
+ if(!on)return go();ask(RM_T('Turn this off? Couples of this kind go back to being friends, without news or scandal. Their past stays in the history.','ปิดความสัมพันธ์แบบนี้ไหม? คู่แบบนี้ที่คบกันอยู่จะกลับไปเป็นเพื่อนกันเงียบๆ ไม่มีข่าวและไม่เป็นเรื่องฉาว ประวัติเดิมยังอยู่'),go,RM_T('Turn off','ปิด'))}
 // ---- who somebody can fall for, and how well two people fit -----------------------------------------------------------------
 function rmPref(m,g){const R=rmS(),me=mGd(m)=='m'?'m':'f';let p=R.pr[m.id];if(!p){const r=Math.random(),op=me=='m'?'f':'m',v=r<.52?[1,.06]:r<.8?[.8,.8]:[.1,1];p=R.pr[m.id]={[op]:v[0],[me]:v[1]}}return p[g=='m'?'m':'f']||0}
 const RM_PC={Genki:{Genki:8,Cool:10,Shy:12,Elegant:2,Airhead:12,Serious:-4},Cool:{Cool:-2,Shy:8,Elegant:10,Airhead:0,Serious:8},Shy:{Shy:-4,Elegant:10,Airhead:6,Serious:6},Elegant:{Elegant:4,Airhead:-4,Serious:10},Airhead:{Airhead:6,Serious:-10},Serious:{Serious:2}};
@@ -52480,7 +52507,7 @@ function rmLab(m){if(!m)return{en:'?',th:'?',s:{en:'?',th:'?'}};if(!rmIsX(m)){co
  return j[5]>0?{en:`a ${j[1+k]}`,th:j[3+k],s:{en:'the partner',th:'อีกฝ่าย'}}:{en:'a person outside showbiz',th:k?'สาวนอกวงการ':'หนุ่มนอกวงการ',s:{en:'the partner',th:'อีกฝ่าย'}}}
 const rmFull=m=>{if(!rmIsX(m))return rmNm(m);const j=rmJob(m),k=m.gender=='m'?0:1;return`${m.name} (${RM_T(j[1+k],j[3+k])})`};
 // somebody new, or somebody already known to the records who is free: one person is never created twice
-function rmMeet(m){const R=rmS(),a=rmAge(m),g=Math.random()*(rmPref(m,'m')+rmPref(m,'f'))<rmPref(m,'m')?'m':'f',old=Object.values(R.x).filter(x=>x.gender==g&&!R.p[relKey(x.id,m.id)]&&!rmTaken(x.id)&&rmOk(m,x));if(old.length&&Math.random()<.15)return nzR(old);
+function rmMeet(m){if(!['m','f'].some(g=>rmGOk(rmSx(m),g)&&rmPref(m,g)>=.05))return null;const R=rmS(),a=rmAge(m),pm=rmGOk(rmSx(m),'m')?rmPref(m,'m'):0,pf=rmGOk(rmSx(m),'f')?rmPref(m,'f'):0,g=Math.random()*(pm+pf)<pm?'m':'f',old=Object.values(R.x).filter(x=>x.gender==g&&!R.p[relKey(x.id,m.id)]&&!rmTaken(x.id)&&rmOk(m,x));if(old.length&&Math.random()<.15)return nzR(old);
  const id=-(++R.xs),j=nzW(RM_JOB.map(z=>[z,z[6]])),age=a<20?rnd(18,19):Math.max(20,a+rnd(-3,7)),y=dayDate(S.day).getFullYear(),x={id,name:rmName(g),gender:g,job:j[0],age,bd:{mo:1,d:1,y:y-age},pers:nzR(PERS),traits:[],d:S.day};x.pop=Math.round(j[5]*rmRnd(35,75));relRp(x);R.x[id]=x;const me=mGd(m)=='m'?'m':'f';R.pr[id]={[me]:1,[me=='m'?'f':'m']:.2};return rmOk(m,x)?x:(delete R.x[id],null)}
 function rmForget(m){if(!rmIsX(m))return;const R=rmS();if(rmOf(m.id).length||R.ch.some(c=>c.third==m.id)||R.pend.some(p=>p.third==m.id))return;delete R.x[m.id];delete R.pr[m.id]}
 // ---- a new feeling -----------------------------------------------------------------------------------------------------------------
@@ -52548,7 +52575,7 @@ const RM_W={
  love:['fell out of love','หมดรักกันแล้ว','ความรู้สึกที่ค่อยๆ จางหายไป'],cheat:['cheating','มีมือที่สาม นอกใจ','การนอกใจ'],argue:['frequent arguments','ทะเลาะกันบ่อย','การทะเลาะที่เกิดซ้ำแทบทุกสัปดาห์'],
  time:['no time together','ไม่มีเวลาให้กัน','ตารางงานที่ทำให้แทบไม่ได้เจอกัน'],clash:['conflicting personalities','นิสัยเข้ากันไม่ได้','นิสัยที่ต่างกันเกินไป'],family:['family disagreement','ครอบครัวไม่เห็นด้วย','ครอบครัวที่ไม่เห็นด้วยกับความสัมพันธ์'],
  dist:['distance','รักทางไกลไปต่อไม่ไหว','ระยะทางและชีวิตที่อยู่กันคนละที่'],third:['third-party interference','มีคนอื่นเข้ามาแทรกแซง','คนรอบข้างที่เข้ามาก้าวก่าย'],pile:['unresolved conflicts piling up','ปัญหาสะสมที่ไม่เคยเคลียร์','ปัญหาคาใจที่สะสมมานาน'],
- plan:['different plans for the future','วางอนาคตไว้คนละทาง','เส้นทางชีวิตที่อยากเดินไปคนละทาง'],toxic:['an unhealthy relationship','ความสัมพันธ์ที่บั่นทอนกัน','ความสัมพันธ์ที่ทำร้ายจิตใจกัน'],co:['pressure from the company','แรงกดดันจากต้นสังกัด','แรงกดดันจากต้นสังกัด']};
+ plan:['different plans for the future','วางอนาคตไว้คนละทาง','เส้นทางชีวิตที่อยากเดินไปคนละทาง'],toxic:['an unhealthy relationship','ความสัมพันธ์ที่บั่นทอนกัน','ความสัมพันธ์ที่ทำร้ายจิตใจกัน'],set:['they are better as friends','กลับไปเป็นเพื่อนกัน','การตกลงกลับไปเป็นเพื่อนกัน'],co:['pressure from the company','แรงกดดันจากต้นสังกัด','แรงกดดันจากต้นสังกัด']};
 function rmWhy(C,A,B,by){const m=by==null?null:rmM(by),l=m?C.l[rmDir(C,by)]:Math.min(...C.l),cp=rmCp(A,B),op=rmOpp(A,B),act=relAct(A)&&relAct(B),same=act&&gsGid(A)==gsGid(B),fam=x=>x.mot&&typeof x.mot.fam=='number'?x.mot.fam:25,ch=rmChOf(C);
  return nzW([['love',Math.max(0,50-l)/9],['cheat',ch&&ch.found&&S.day-ch.d<400?5:0],['argue',C.ar*.7],['time',Math.max(0,.55-op)*7],['clash',Math.max(0,52-cp)/9],['family',.35+Math.max(fam(A),fam(B))/90],['dist',same?0:act?.9:1.2],['third',.25+C.know.length*.12],['pile',C.ar>=3?C.cf/28:0],['plan',.4+(act?0:.7)+Math.max(0,Math.max(rmAge(A),rmAge(B))-23)*.12],['toxic',C.tr<30&&C.cf>65?4:0]])||'love'}
 function rmBreak(C,by,why,o){o=o||{};const A=rmM(C.a),B=rmM(C.b);if(!A||!B)return;why=why||rmWhy(C,A,B,by);const now=S.day,ch=rmChOf(C),vic=why=='cheat'&&ch?ch.vic:null,pub=C.vis=='pub'||!!C.out,cp=rmCp(A,B),cf=C.cf;if(C.af)rmAfEnd(C,0);if(C.afOf){const O=rmS().p[C.afOf];if(O)O.af=null;C.afOf=null}
@@ -52651,7 +52678,7 @@ function rmWave(n,e,f,cap){const m=get(e.mid);if(!m||m.status=='graduated')retur
 // ---- unverified rumours that are simply wrong -------------------------------------------------------------------------------------------------
 function rmFalse(){const R=rmS(),P=S.members.filter(m=>rmPubOk(m)&&rmAge(m)>=RM_MIN);if(!P.length||R.pend.length>2||Math.random()>=Math.min(.075,.012+.003*P.length))return;const m=nzW(P.map(x=>[x,15+(x.pop||0)]));if(R.rl.some(z=>z.a==m.id&&S.day-z.d<60))return;
  const F=P.filter(o=>rmOk(m,o)&&!((R.p[relKey(m.id,o.id)]||{}).st=='date')).map(o=>[o,3+rmBond(m,o)]),ft=nzW([['two',F.length?3:0],['misread',F.length?2:0],['actor',3],['old',1.5],['social',2]]),mem=F.length&&(ft=='two'||ft=='misread'||(ft!='actor'&&Math.random()<.5)),p={kind:'false',ft,a:m.id,b:null,d:S.day,cr:+nzCl({two:.45,misread:.35,actor:.5,old:.3,social:.22}[ft]+nzRnd(-.12,.15)+(rmTaken(m.id)?.1:0),.1,.8).toFixed(2)};
- if(mem)p.b=nzW(F).id;else{const g=Math.random()<.85?(mGd(m)=='m'?'f':'m'):mGd(m),x={id:-1e9,gender:g=='m'?'m':'f',job:nzR(['act','sing','band','mc','model','live','sport']),name:rmName(g=='m'?'m':'f')};p.lab=rmLab(x);p.g=x.gender}
+ if(mem)p.b=nzW(F).id;else{const G=['m','f'].filter(g=>rmGOk(rmSx(m),g));if(!G.length)return;const g=G.length>1?(Math.random()<.85?(rmSx(m)=='m'?'f':'m'):rmSx(m)):G[0],x={id:-1e9,gender:g=='m'?'m':'f',job:nzR(['act','sing','band','mc','model','live','sport']),name:rmName(g=='m'?'m':'f')};p.lab=rmLab(x);p.g=x.gender}
  R.pend.push(p)}
 // ---- the answer -------------------------------------------------------------------------------------------------------------------------------------
 const rmNote=(n,en,th)=>n.rm.nt.push({en,th});
@@ -52762,9 +52789,14 @@ function rmProf(m){const L=rmOf(m.id).filter(rmShow).sort((x,y)=>(y.st=='date')-
  return`<div class="c rmprof" data-notr><h3>${RM_T('Love history','ประวัติความรัก')}</h3>${L.length?L.map(C=>rmCard(C,m)).join(''):`<p class="st">${RM_T('Nothing the company knows about.','ไม่มีเรื่องที่ค่ายรับรู้')}</p>`}${ch}${Q.length?`<h4>${RM_T('Unverified rumours','ข่าวลือที่ไม่ยืนยัน')}</h4>${rmRumHtml(Q)}`:''}</div>`}
 {const f=profHtml;profHtml=function(m,cand){let h=f.apply(this,arguments);try{if(!cand&&m&&S.members.includes(m)&&(ui.ptab||'stats')=='stats'&&rmAge(m)>=RM_MIN)h+=rmProf(m)}catch(e){console.error('romance',e)}return h}}
 {const f=ctFormerOpen;ctFormerOpen=function(id){const r=f.apply(this,arguments);try{const m=rmM(id);if(m&&ui.mod&&ui.mod.h&&!ui.mod.h.includes('rmprof')&&(rmOf(m.id).some(rmShow)||rmChHtml(m))){ui.mod.h+=rmProf(m);render()}}catch(e){console.error('romance',e)}return r}}
+function rmSetCard(){const s=rmSet(),lk=k=>k=='grp'&&!s.co;if(!s.co)s.grp=0;const row=(k,en,th,d1,d2)=>`<div class="row rmset"><span class="lbl">${RM_T(en,th)}${d1?`<small class="st">${RM_T(d1,d2)}</small>`:''}</span><button class="b s ${s[k]?'on p':''}" role="switch" aria-checked="${!!s[k]}" aria-label="${RM_T(en,th)}" ${lk(k)?'disabled':''} onclick="rmSetTog('${k}')">${s[k]?RM_T('On','เปิด'):RM_T('Off','ปิด')}</button></div>`;
+ return`<div class="c" data-notr><h3>${RM_T('Relationship settings','ตั้งค่าความสัมพันธ์')}</h3><p class="st">${RM_T('Choose which romances can happen in this save. What is off never starts, and no rumours are written about it. Friendships are not affected.','เลือกว่าให้ความรักแบบไหนเกิดขึ้นได้ในเซฟนี้ แบบที่ปิดจะไม่เกิดขึ้นและไม่มีข่าวลือ มิตรภาพยังเป็นปกติ')}</p>
+ <h4>${RM_T('Who can fall in love','ใครรักกันได้บ้าง')}</h4>${row('ff','Women with women','หญิงกับหญิง')}${row('mm','Men with men','ชายกับชาย')}${row('mf','Men with women','ชายกับหญิง')}
+ <h4>${RM_T('Romance at work','ความรักในที่ทำงาน')}</h4>${row('grp','Members of the same group','คนในวงเดียวกัน')}${row('co','Members of the same company','คนในค่ายเดียวกัน','Every group of the company. Former members are not included.','รวมทุกวงในค่าย ไม่รวมคนที่จบการศึกษาไปแล้ว')}</div>`}
+{const f=V.manage;V.manage=function(){return f.apply(this,arguments)+rmSetCard()}}
 function rmAllTog(v){rmS().all=v?1:0;render()}
 V.rom=function(){const R=rmS(),L=rmAll().filter(rmShow),on=L.filter(C=>C.st=='date'&&rmKnown(C)).sort((x,y)=>(y.pd??y.s)-(x.pd??x.s)),mid=R.all?L.filter(C=>C.st=='crush'||C.st=='close'):[],ex=L.filter(C=>!on.includes(C)&&!mid.includes(C)&&C.e.length).sort((x,y)=>y.e[y.e.length-1].e-x.e[x.e.length-1].e),sec=(t,A,no)=>`<div class="c"><h3>${t} (${A.length})</h3>${A.length?`<div class="rmlist">${A.slice(0,40).map(C=>rmCard(C)).join('')}</div>`:`<p class="st">${no}</p>`}</div>`;
- return`<div data-notr><div class="c"><h2 class="ht">${RM_T('Love & Private Life','ความรักและชีวิตส่วนตัว')}</h2><p class="st">${RM_T('Members fall in love, argue and part on their own. You cannot pair anybody; you only see what has become public, and you answer when it reaches the news.','เมมเบอร์รักกัน ทะเลาะกัน และเลิกกันเองตามธรรมชาติ คุณจับคู่ใครไม่ได้ จะเห็นเฉพาะเรื่องที่เปิดเผยแล้ว และต้องตัดสินใจเมื่อเรื่องไปถึงสื่อ')}</p><label class="rmtog"><input type="checkbox" ${R.all?'checked':''} onchange="rmAllTog(this.checked)"> ${RM_T('Show secrets too (spoilers)','แสดงเรื่องลับทั้งหมดด้วย (สปอยล์)')}</label></div>
+ return`<div data-notr><div class="c"><h2 class="ht">${RM_T('Love & Private Life','ความรักและชีวิตส่วนตัว')}</h2><p class="st">${RM_T('Members fall in love, argue and part on their own. You cannot pair anybody; you only see what has become public, and you answer when it reaches the news.','เมมเบอร์รักกัน ทะเลาะกัน และเลิกกันเองตามธรรมชาติ คุณจับคู่ใครไม่ได้ จะเห็นเฉพาะเรื่องที่เปิดเผยแล้ว และต้องตัดสินใจเมื่อเรื่องไปถึงสื่อ')}</p><label class="rmtog"><input type="checkbox" ${R.all?'checked':''} onchange="rmAllTog(this.checked)"> ${RM_T('Show secrets too (spoilers)','แสดงเรื่องลับทั้งหมดด้วย (สปอยล์)')}</label></div>${rmSetCard()}
  ${sec(RM_T('Couples','คู่ที่คบกันอยู่'),on,RM_T('No relationship is known right now.','ตอนนี้ยังไม่มีคู่ที่เปิดเผย'))}${R.all?sec(RM_T('Feelings','กำลังมีใจ'),mid,RM_T('Nobody at the moment.','ยังไม่มีตอนนี้')):''}${sec(RM_T('Former couples','คู่ที่เลิกกันแล้ว'),ex,RM_T('None so far.','ยังไม่มี'))}
  <div class="c"><h3>${RM_T('Unverified rumours','ข่าวลือที่ไม่ยืนยัน')} (${R.rl.length})</h3>${R.rl.length?rmRumHtml(R.rl.slice(0,20)):`<p class="st">${RM_T('No rumours.','ยังไม่มีข่าวลือ')}</p>`}</div></div>`};
 (function(){try{const M=SECS.find(s=>s.k=='members');if(M&&!M.v.some(x=>x[0]=='rom'))M.v.push(['rom','Love & Private Life']);if(typeof SC_VIEW!='undefined')SC_VIEW.rom='lounge';SUBLOC.rom='Members’ Lounge · Private Life';Object.assign(I18N_TH,{'Love & Private Life':'ความรักและชีวิตส่วนตัว','Members’ Lounge · Private Life':'ห้องนั่งเล่นเมมเบอร์ · ชีวิตส่วนตัว','private life':'เรื่องชีวิตส่วนตัว','Company event':'งานของบริษัท'})}catch(e){console.error(e)}})();

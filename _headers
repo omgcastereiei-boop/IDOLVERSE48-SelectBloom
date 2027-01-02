@@ -1,0 +1,6 @@
+# game files are requested as name?v=<content hash>: no need to ask the server again within a play session
+# (sw.js keeps them for good, after checking the hash)
+/js/*
+  Cache-Control: public, max-age=14400
+/css/*
+  Cache-Control: public, max-age=14400

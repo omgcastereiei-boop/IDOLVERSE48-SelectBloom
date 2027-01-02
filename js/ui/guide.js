@@ -7,7 +7,10 @@
 const GD_T=(a)=>Array.isArray(a)?((typeof UIP!='undefined'&&UIP.lang=='th')?a[1]:a[0]):String(a||'');
 const GD_L=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 let GDS=null; // {pg:'home'|'cat'|'page'|'search', c, id, q, back:[]}
-const gdImg=k=>{if(typeof GD_IMG=='undefined')return'';const th=typeof UIP!='undefined'&&UIP.lang=='th';return(th&&GD_IMG[k+'_th'])||GD_IMG[k]||''};
+// the screenshots (2.8 MB) are downloaded when the Guide is opened, not when the game starts
+const gdShots=()=>{if(GDS&&document.getElementById('gdov'))gdDraw(0,1)};
+let GD_LD=0;function gdLater(){const e=document.querySelector('script[data-later]');if(GD_LD||!e||!e.dataset.later)return;GD_LD=1;const s=document.createElement('script');s.src=e.dataset.later;s.onload=()=>gdShots();s.onerror=e=>{GD_LD=0;s.remove();try{window.__ivMiss.pop()}catch(x){}};document.head.appendChild(s)}
+const gdImg=k=>{if(typeof GD_IMG=='undefined'){gdLater();return''}const th=typeof UIP!='undefined'&&UIP.lang=='th';return(th&&GD_IMG[k+'_th'])||GD_IMG[k]||''};
 const gdPage=id=>GD.find(p=>p.id==id);
 function gdOpen(id){GDS={pg:id?'page':'home',id,back:[]};if(id)gdRecent(id);gdDraw()}
 function gdClose(){GDS=null;const o=document.getElementById('gdov');if(o)o.remove();document.body.classList.remove('gdopen')}
