@@ -33,7 +33,7 @@ function csDraw(k){const J=CS_JOB.get(k);if(!J)return;CS_JOB.delete(k);
  if(J.f){const E=ui.czE;if(!E||!E.p)return;let s='';const o=CZSP_TH;CZSP_TH=CZSP_ONE.has(J.cat)?{cat:J.cat,t:J.t}:null;try{s=J.f(J.cat,J.t)}catch(e){console.error(e)}finally{CZSP_TH=o}const u=(/^<img[^>]*? src="([^"]+)"/.exec(s)||[])[1]||(s.indexOf('<svg')==0?csUrl(s):'');if(u){if(csBmp(k,u))return;csKeep(k,u);csSet(k,u)}return}
  const raw=PT_RAW;let u='';PT_RAW=1;try{const a=ap(J.m);u=csUrl(`<svg viewBox="10 -2 80 200" width="128" height="320">${fig(J.m,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:2,cd:J.p})}</svg>`)}catch(e){console.error(e)}finally{PT_RAW=raw}if(!u)return;
  if(csBmp(k,u,128,320))return;
- const im=new Image();im.onload=()=>{let r=u;try{const c=document.createElement('canvas');c.width=128;c.height=320;c.getContext('2d').drawImage(im,0,0,128,320);const q=c.toDataURL('image/webp',.88);if(q.length>200)r=q}catch(e){}csKeep(k,r);csSet(k,r)};im.onerror=()=>csSet(k,u);im.src=u}
+ const im=new Image();im.onload=()=>{let r=u;try{const c=document.createElement('canvas');c.width=128;c.height=320;cv2d(c).drawImage(im,0,0,128,320);const q=c.toDataURL('image/webp',.88);if(q.length>200)r=q}catch(e){}csKeep(k,r);csSet(k,r)};im.onerror=()=>csSet(k,u);im.src=u}
 // phones: the background threads (pt-worker.js) turn the drawing into a small bitmap, so the page neither draws nor carries the full SVG
 let CS_BN=0;
 function csBmp(k,u,w,h){if(!PT_WK||typeof PTW=='undefined'||!PTW.ok)return 0;let s;try{s=decodeURIComponent(u.slice(u.indexOf(',')+1))}catch(e){return 0}

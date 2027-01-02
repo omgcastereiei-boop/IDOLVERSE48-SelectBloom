@@ -8,10 +8,10 @@
 // =====================================================================================
 const glyImEl=u=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';i.onload=()=>ok(i);i.onerror=()=>no(new Error('picture'));i.src=u});
 async function glySvgEl(s){const u=URL.createObjectURL(new Blob([svgFix(s)],{type:'image/svg+xml'}));try{const i=await glyImEl(u);try{await i.decode()}catch(e){}return i}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}}
-const glyCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const glyCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;cv2d(c);return c};
 // JPEG as base64, small enough for the server (the quality goes down, then the size)
 function glyJpg(c,max=270000){let q=.88,b='';for(let i=0;i<24;i++){b=c.toDataURL('image/jpeg',q).split(',')[1]||'';if(b.length>200&&b.length<=max)return b;if(q>.58)q-=.1;else{const d=glyCv(Math.round(c.width*.8),Math.round(c.height*.8));d.getContext('2d').drawImage(c,0,0,d.width,d.height);c=d;q=.8}}if(!b||b.length>max)throw new Error('picture');return b}
-const GLY_ENV={};
+const GLY_ENV={},GLY_SP=36;
 async function glyEnv(k,tall){const q=k+(tall?1:0);return GLY_ENV[q]||(GLY_ENV[q]=await glySvgEl(BENV.svg(k,tall)))}
 // o: w, h, env (background place) or bg [colour, colour], g: () => SVG inside 0 0 w h, tx: lines of text
 // pictures of the Gallery never carry the election frame / TOP ribbon
@@ -44,6 +44,8 @@ async function glyThImg(P){const svg=glyIn(P.gid,()=>{const add=P.L.filter(m=>!g
 // fills w × h; only the old stage without a building has another shape and is cut at the sides
 async function glyThDraw(x,P,X,Y,w,h){const i=await glyThImg(P),k=Math.max(w/i.width,h/i.height);x.imageSmoothingQuality='high';x.drawImage(i,X+(w-i.width*k)/2,Y+(h-i.height*k)/2,i.width*k,i.height*k)}
 const glyThPic=(k,n,P)=>glyPic(k,n,1280,720,async()=>{const c=glyCv(1280,720);await glyThDraw(c.getContext('2d'),P,0,0,1280,720);return glyJpg(c)});
+// the small picture of one song in a setlist
+const glySongPic=(k,n,P)=>glyPic(k,n,640,360,async()=>{const c=glyCv(640,360);await glyThDraw(c.getContext('2d'),P,0,0,640,360);return glyJpg(c,90000)});
 const glyPic=(k,n,w,h,make)=>({k,n,w,h,make}),glyShot=(k,n,w,h,o)=>glyPic(k,n,w,h,()=>glyPaint({w,h,...o}));
 const glyCovPic=(k,n,d)=>{const r=cvHt(d)/512;return glyPic(k,n,640,Math.round(640*r),async()=>{const i=await glyImEl(await exportCov(d,640)),c=glyCv(640,Math.round(640*r)),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return glyJpg(c)})};
 const glyPop=L=>L.slice().sort((a,b)=>(b.pop||0)-(a.pop||0));
@@ -77,9 +79,11 @@ function glyFrom(cat,typ,id){
   return{name:h.name,grp:(h.groups||[]).map(z=>z.name).join(', '),tags:['request hour'],meta:{kind:glyTypN('stage','rh'),date:jd(h.date),set:E.items.map((i,n)=>({k:'song',t:i.t,g:i.g,c:i.c,l:i.l,r:E.items.length-n}))},d:E,pics:[glyShot('win',GLY_T('The winning song','เพลงอันดับหนึ่ง'),960,600,{env:'concert',g:()=>glyRows(glyLine(W.map(m=>[m,null])),960,600)}),
    ...R.slice(1,3).filter(z=>glyAlive(z.mem).length).map(z=>glyShot('r'+z.r,'#'+z.r+' '+z.title,960,600,{env:'concert',g:()=>glyRows(glyLine(glyAlive(z.mem).map(m=>[m,null])),960,600)}))]}}
  if(cat=='stage'){const q=glyStages(typ).find(z=>z.id==id);if(!q)return null;const d=glyStagePack(q),T=glyTypN('stage',typ);return glyIn(q.K.gid,()=>{const s=q.s,its=thAll(s).filter(it=>!q.u||thPt(it)=='unit'&&String(it.unit)==String(q.u.id));
-   const seen=new Set(),pics=[];its.forEach(it=>{if(pics.length>=6)return;let P=null;try{P=glyThSpec(q.K.gid,s,{it})}catch(e){console.error(e)}if(!P)return;const o=S.songs[it.song],k=P.o.slice(0,3).map(id=>id+csH(P.cm[id]||{})).join();if(seen.has(k))return;seen.add(k);pics.push(glyThPic('s'+it.id,(o&&o.title)||T,P))});
-   const row=(i,e)=>({k:i.k,t:i.t||i.name,g:i.g,c:i.c,l:i.l,u:i.u!=null&&d.un[i.u]?d.un[i.u].n:'',...(e?{e:1}:{})});
-   return{name:q.u?q.u.name:s.name,grp:(grp(q.K.gid)||{}).name||'',tags:[],meta:{kind:T+(q.u?' · '+s.name:s.no?' · '+thLabel(s.k)+' '+ordN(s.no)+' Stage':' · '+thLabel(s.k)),set:[...d.items.map(i=>row(i)),...(d.enc.on?d.enc.items.map(i=>row(i,1)):[])],units:d.un.map(u=>u.n),pcs:[]},d,pics}})}
+   const seen=new Set(),pics=[],sp=[],by=new Map();its.forEach(it=>{let P=null;try{P=glyThSpec(q.K.gid,s,{it})}catch(e){console.error(e)}if(!P)return;const o=S.songs[it.song];/* songs that look exactly the same share one picture */const g=JSON.stringify(P.sig);let x=sp.find(z=>z.g==g);if(!x&&sp.length<GLY_SP)sp.push(x={...glySongPic('m'+it.id,(o&&o.title)||T,P),g});if(x)by.set(it,x.k);if(pics.length>=6)return;const k=P.o.slice(0,3).map(id=>id+csH(P.cm[id]||{})).join();if(seen.has(k))return;seen.add(k);pics.push(glyThPic('s'+it.id,(o&&o.title)||T,P))});
+   // the rows of the package and the songs of the Stage are in the same order
+   const used=new Set(),find=i=>{const it=its.find(z=>!used.has(z)&&S.songs[z.song]&&mcolTxt(S.songs[z.song].title)==mcolTxt(i.t));if(it)used.add(it);return it?by.get(it):null};
+   const row=(i,e)=>({...(i.k=='song'?{sk:find(i)}:{}),k:i.k,t:i.t||i.name,g:i.g,c:i.c,l:i.l,u:i.u!=null&&d.un[i.u]?d.un[i.u].n:'',...(e?{e:1}:{})});
+   return{name:q.u?q.u.name:s.name,grp:(grp(q.K.gid)||{}).name||'',tags:[],meta:{kind:T+(q.u?' · '+s.name:s.no?' · '+thLabel(s.k)+' '+ordN(s.no)+' Stage':' · '+thLabel(s.k)),set:[...d.items.map(i=>row(i)),...(d.enc.on?d.enc.items.map(i=>row(i,1)):[])],units:d.un.map(u=>u.n),pcs:[]},d,pics,sp}})}
  if(typ=='song'){const g=csGroups().find(x=>x.key==id);if(!g)return null;const ds=g.it.slice(0,64).map(e=>({p:glyCzCut(e.p),name:mcolTxt(e.d.name)||'Costume',c:e.c?1:0,o:e.o?1:0})),M=glyPop(S.members.filter(isAct)).concat(S.members);
   return{name:g.t,grp:(String(g.sub||'').split(' · ')[0]||''),tags:[],meta:{song:mcolTxt(g.t,100),pcs:[...new Set(ds.flatMap(x=>glyCzPieces(x.p)))].slice(0,40)},d:{song:mcolTxt(g.t,100),ds},pics:glyCzPics(ds,M)}}
  if(typ=='set'){const ids=id.split(','),L=ids.map(i=>czLib().ds.find(d=>d.id==i)).filter(d=>d&&d.p);if(!L.length)return null;const ds=L.slice(0,30).map(d=>({p:glyCzCut(d.p),name:mcolTxt(d.name)||'Costume',style:mcolTxt(d.style,20)}));

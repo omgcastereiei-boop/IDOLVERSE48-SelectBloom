@@ -23,6 +23,9 @@ function ptPrune(){PT_PRUNE=0;try{const el=document.getElementById('ptspr');if(!
 //  the PNG is drawn by a software canvas (willReadFrequently), so the GPU only ever receives finished bitmaps.
 const PT_AND=(()=>{try{return/Android/i.test(navigator.userAgent||'')||(/Linux/i.test(navigator.platform||'')&&navigator.maxTouchPoints>0)||/[?&]ptand=1/.test(location.search)}catch(e){return false}})();
 const PT_WK=(()=>{try{const u=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(u);return ios||saf||PT_AND||/[?&]ptimg=1/.test(location.search)}catch(e){return false}})();
+// the drawing context for a canvas that turns an SVG into a picture file. On Android it is a software one: the GPU of some
+// phones leaves out everything filled with a gradient (black stage, member without face and clothes)
+const cv2d=c=>c.getContext('2d',PT_AND?{willReadFrequently:true}:undefined);
 // PT_RAW: draw plain SVG (for pictures that are themselves turned into an image file: an SVG shown as an image cannot load
 // the blob images used on WebKit, so its figures would be missing)
 let PT_RAW=0;

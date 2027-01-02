@@ -70,7 +70,7 @@ function arcTx(a){const L=new Set(),walk=v=>{if(typeof v=='string'){if(v.length>
 function cleanMeta(m){const o={};if(!obj(m))return o;const S=(k,n,nl)=>{const v=txt(m[k],n,nl);if(v)o[k]=v},L=(k,n,f)=>{if(Array.isArray(m[k])){const a=m[k].slice(0,n).map(f).filter(Boolean);if(a.length)o[k]=a}};
  S('concept',300,1);S('prof',500,1);S('center',80);S('song',100);S('venue',100);S('date',40);S('kind',60);S('scale',60);S('gen',60);
  L('mem',120,x=>txt(x,60));L('sen',80,x=>txt(x,60));L('teams',20,x=>txt(x,60));L('pcs',60,x=>txt(x,60));L('units',30,x=>txt(x,60));
- L('set',160,x=>{if(!obj(x))return null;const t=txt(x.t,100);if(!t)return null;const r={k:['song','mc','ov'].includes(x.k)?x.k:'song',t};['g','c','l','u'].forEach(k=>{const v=txt(x[k],60);if(v)r[k]=v});if(x.e)r.e=1;if(Number.isInteger(x.r)&&x.r>0&&x.r<1000)r.r=x.r;return r});return o}
+ L('set',160,x=>{if(!obj(x))return null;const t=txt(x.t,100);if(!t)return null;const r={k:['song','mc','ov'].includes(x.k)?x.k:'song',t};['g','c','l','u'].forEach(k=>{const v=txt(x[k],60);if(v)r[k]=v});if(x.e)r.e=1;if(Number.isInteger(x.r)&&x.r>0&&x.r<1000)r.r=x.r;if(/^[0-9a-f]{32}$/.test(x.p||''))r.p=x.p;return r});return o}
 const metaTx=m=>[m.concept,m.prof,m.center,m.song,m.venue,m.kind,...(m.mem||[]),...(m.sen||[]),...(m.teams||[]),...(m.pcs||[]),...(m.units||[]),...(m.set||[]).map(x=>x.t)].filter(Boolean);
 
 // ---- pictures ---------------------------------------------------------------------------------------------------------------------------
@@ -130,7 +130,7 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
   return bad('path',404)}
  if(!u)return bad('auth',401);
  const P=await one('SELECT * FROM g_prof WHERE uid=?',uid);if(P&&P.ban)return bad('ban',403);
- if(at=='PUT im'){if(+(req.headers.get('content-length')||0)>IMG)return bad('big',413);if(await over(db,'gi|'+uid,150,DAY))return bad('many',429);const d=await req.text();if(!d||d.length>IMG||d.length%4||!/^[A-Za-z0-9+/]+={0,2}$/.test(d))return bad('img');let ok=null;try{ok=jpeg(b64(d))}catch(e){}if(!ok)return bad('img');
+ if(at=='PUT im'){if(+(req.headers.get('content-length')||0)>IMG)return bad('big',413);if(await over(db,'gi|'+uid,400,DAY))return bad('many',429);const d=await req.text();if(!d||d.length>IMG||d.length%4||!/^[A-Za-z0-9+/]+={0,2}$/.test(d))return bad('img');let ok=null;try{ok=jpeg(b64(d))}catch(e){}if(!ok)return bad('img');
   const k=rnd(16);await db.batch([st("DELETE FROM g_im WHERE cid='' AND at<?",now-DAY),st("INSERT INTO g_im(k,uid,cid,at,d) VALUES(?,?,'',?,?)",k,uid,now,d)]);return J({ok:1,k})}
  let B={};try{if(+(req.headers.get('content-length')||0)>DATA)return bad('big',413);const t=await req.text();if(t.length>(at=='POST pub'||at=='POST arc'?DATA:6000))return bad('big',413);B=JSON.parse(t)||{}}catch(e){return bad('data')}
  const lim=async(k,n,ms)=>over(db,k+'|'+uid,n,ms),id=isId(B.id)?B.id:'';
@@ -174,7 +174,9 @@ export async function gallery(at,req,url,db,X){const{J,bad,over,rnd,user,ip,env,
   const cat=old?old.cat:B.cat,typ=old?old.typ:B.typ;if(!Object.prototype.hasOwnProperty.call(CAT,String(cat))||!CAT[cat].includes(typ))return bad('data');
   const name=txt(B.name,80),descr=txt(B.descr,1000,1),grp=txt(B.grp,60),note=txt(B.note,120),tags=[...new Set((Array.isArray(B.tags)?B.tags:[]).slice(0,20).map(t=>txt(t,24).toLowerCase().replace(/[#,]/g,'').trim()).filter(Boolean))].slice(0,10),meta=cleanMeta(B.meta);
   if(name.length<2)return bad('name0');const e=badTx(name,descr,grp,note,...tags,...metaTx(meta));if(e)return bad(e);
-  const arc=cat=='group'&&B.arc?B.arc:null,har=!!(old&&cat=='group'&&!arc&&await one('SELECT cid FROM g_ar WHERE cid=?',id)),im=har?jp(old.imgs,[]):Array.isArray(B.imgs)?[...new Set(B.imgs)]:[];if(!im.length||im.length>(arc||har?GIM:7)||!im.every(k=>/^[0-9a-f]{32}$/.test(k)))return bad('noimg');
+  const arc=cat=='group'&&B.arc?B.arc:null,har=!!(old&&cat=='group'&&!arc&&await one('SELECT cid FROM g_ar WHERE cid=?',id)),im=har?jp(old.imgs,[]):Array.isArray(B.imgs)?[...new Set(B.imgs)]:[],
+   // a Stage also has a picture per song; those are named in its setlist
+   sp=new Set();(meta.set||[]).forEach(x=>{if(!x.p)return;if(cat=='stage'&&im.includes(x.p))sp.add(x.p);else delete x.p});if(!im.length||im.length>(arc||har?GIM:GIM-3)||!(arc||har)&&im.filter(k=>!sp.has(k)).length>7||!im.every(k=>/^[0-9a-f]{32}$/.test(k)))return bad('noimg');
   const own=await all(`SELECT k FROM g_im WHERE uid=? AND (cid='' OR cid=?) AND k IN (${im.map(()=>'?').join()})`,uid,id||'-',...im);if(own.length!=im.length)return bad('img');
   if(arc){const e=checkArc(arc,im);if(e)return bad(e);const w=arcTx(arc);if(w)return badT(w);if(await one('SELECT 1 a FROM g_ar WHERE uid=? AND fp=? AND cid<>?',uid,arc.fp,id||'-'))return bad('dupg',409);if(!old&&(await one("SELECT COUNT(*) n FROM g_cr WHERE uid=? AND cat='group'",uid)).n>=GMAX)return bad('quota')}
   const mode=B.mode=='d'?'d':'s';if(mode=='d'&&!DL.has(cat))return bad('nodl');let d='',fmt=1;
