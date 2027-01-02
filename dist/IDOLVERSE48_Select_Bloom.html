@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="f356771657">
+<meta name="art-v" content="520f3b4f4d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -3154,6 +3154,8 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 @media(max-width:420px){.gmbpk{gap:6px}.gmbh h2{font-size:20px}.gmbbar{justify-content:center}.gmbbm{width:100%}}
 .gmbdl{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#3a1f5c80}.gmbdl>div{width:min(400px,100%);box-sizing:border-box;background:#fff;border:1px solid #e9c987;border-radius:18px;padding:20px 18px 14px;box-shadow:0 12px 40px #3a1f5c55}.gmbdl p{margin:0 0 14px;font-size:15.5px;line-height:1.55}.gmbdl>div>div{display:flex;gap:10px}.gmbdl .bsmore{margin:0;flex:1}.gmbdl .gmbgo{flex:1}
 .gmbok.er{background:#fdecef;border-color:#eab0bd;color:#8c1f3c}
+.gmbnt{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:14px;background:#f6effc;color:#4a2d66;font-size:14px;line-height:1.5}.gmbnt svg{flex:none;width:20px;height:20px}div.gmbc{cursor:default}
+.rlhc{border:1px solid #e9c987;background:#fff8ea}.rlhc h3{margin:0 0 4px}.rlhc .ms{margin:4px 0 10px;color:#8c1f3c}
 
 </style>
 <style>
@@ -6797,8 +6799,10 @@ function k2Side(k,y1,e){let s='',y=49;const n=Math.max(3,Math.round((y1-49)/3));
 const k2Sh=(k,n=5.2,ny=45.2)=>`M${Q(50-k*n)} ${ny}Q${Q(50-k*k2Hw(49)*.66)} 45.5 ${Q(50-k*(k2Hw(49)+.6))} 48.4`;
 // one front panel: neck → shoulder → side → hem → the points of the inner edge (distances from the centre line)
 const k2Panel=(k,y1,e,inn,n,ny)=>k2Sh(k,n,ny)+k2Side(k,y1,e)+inn.map(p=>p.length==4?`Q${Q(50-k*p[0])} ${Q(p[1])} ${Q(50-k*p[2])} ${Q(p[3])}`:`L${Q(50-k*p[0])} ${Q(p[1])}`).join('')+'Z';
-const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${x}/>`;
-const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${x}/>`;
+// an attribute written twice is an error in an SVG picture file (the whole picture stays empty), so x never repeats one
+const k2X=(x,...K)=>{if(!x)return'';K.forEach(k=>{if(x.includes(k+'='))x=x.replace(new RegExp('(^|\\s)'+k+'="[^"]*"','g'),' ')});return x};
+const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${l?k2X(x,'fill','stroke','stroke-width','stroke-linejoin'):k2X(x,'fill')}/>`;
+const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${k2X(x,'fill','stroke','stroke-width')}/>`;
 const k2Btn=(x,y,r,c)=>`<circle cx="${Q(x)}" cy="${Q(y)}" r="${r}" fill="${c}" stroke="${czLine(c)}" stroke-width=".2"/><circle cx="${Q(x-r*.3)}" cy="${Q(y-r*.3)}" r="${Q(r*.32)}" fill="#fff" opacity=".75"/>`;
 const k2G=(x,y,s,g,r=0)=>`<g transform="translate(${Q(x)} ${Q(y)}) rotate(${Q(r)}) scale(${Q(s)})">${g}</g>`;
 // limb frame: at(t,u) = point at t along the limb, u across (-1..1, + = screen right when it hangs down)
@@ -22033,7 +22037,9 @@ window.addEventListener('error',e=>{const t=e.target;if(!t||!t.tagName||!/^image
 //  · Finished pictures are kept on the device (IndexedDB "idolverse48-pics"), so opening the game again, or a game update that
 //    does not change the character art, does not draw them again. ART_V (index.html, written by tools/build.js) = art version.
 let PT_BURST=0;const PT_BY=new Map(),PT_STEP=[1,1.5,2,3];
-const ptU=svg=>URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+// HTML forgives an attribute written twice or a control character, a picture file does not: one such piece would empty the whole picture
+function svgFix(s){return String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/<[a-zA-Z][^<>]*>/g,t=>{const A=t.match(/\s[\w:-]+="/g);if(!A||A.length<2||new Set(A.map(x=>x.trim())).size==A.length)return t;const H=new Set();return t.replace(/\s([\w:-]+)="[^"]*"/g,(m,k)=>H.has(k)?'':(H.add(k),m))})}
+const ptU=svg=>URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));
 const ptImgTag=(url,vb)=>`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`;
 // the plain placeholder: one tiny bitmap per shape, shared by all pictures (an SVG file for each of the 300 pictures of a
 // hairstyle page kept a phone busy for many seconds before the first picture could appear). The address stays its own.
@@ -26137,7 +26143,7 @@ const geT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const GX_URL=new Map();
 function gxHashS(s){let h=5381;for(let i=0;i<s.length;i+=7)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+':'+h}
 function gxAsImg(svg,cls,alt){try{if(typeof Blob=='undefined'||!URL.createObjectURL)return svg;if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
- const k=gxHashS(svg);let u=GX_URL.get(k);if(!u){u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));GX_URL.set(k,u);if(GX_URL.size>14){const[k0,u0]=GX_URL.entries().next().value;GX_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},4000)}}
+ const k=gxHashS(svg);let u=GX_URL.get(k);if(!u){u=URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));GX_URL.set(k,u);if(GX_URL.size>14){const[k0,u0]=GX_URL.entries().next().value;GX_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},4000)}}
  return`<img class="${cls||'gxwimg'}" src="${u}" alt="${esc(alt||'')}" decoding="async">`}catch(e){console.error(e);return svg}}
 {const f=gxWide;gxWide=function(){const s=f.apply(this,arguments);return GX_RAW?s:gxAsImg(s,'gxwimg','')}}
 let GX_RAW=0;
@@ -27233,7 +27239,7 @@ function cvGrStop(i,v,del){snap();const l=SEL();if(!l)return;l.gr=l.gr||{on:1,c:
 function cvBg(k,v){snap();const b=ui.cd.bg;if(k=='loc'){b.type='loc';b.loc=v;b.lv=b.lv|0;if(b.lv>2)b.lv=0;b.tod=b.tod||'a';b.bz=1;b.bx=0;b.by=0}else if(k=='graphic'){b.type=v;}else b[k]=v;cvBgClamp(b);ui.sel='bg';ui.cvMulti=null;render()}
 function cvBgReset(){snap();const b=ui.cd.bg;b.bx=0;b.by=0;b.bz=1;toast('Background framing reset.');render()}
 // cached <img> previews for heavy art (location thumbnails)
-function cvImg(key,mk,w,h){let u=CVX.img[key];if(!u){try{u=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${mk()}</svg>`],{type:'image/svg+xml'}));CVX.img[key]=u}catch(e){return''}}return`<img src="${u}" alt="" loading="lazy" draggable="false">`}
+function cvImg(key,mk,w,h){let u=CVX.img[key];if(!u){try{u=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${svgFix(mk())}</svg>`],{type:'image/svg+xml'}));CVX.img[key]=u}catch(e){return''}}return`<img src="${u}" alt="" loading="lazy" draggable="false">`}
 const cvLocThumb=(k,v,t)=>cvImg(`loc:${k}:${v}:${t}`,()=>CVLOC.svg(k,v,t,'th'+k+v+t),512,683);
 // ---------------------------------------------------------------- layers panel drag & drop
 function cvLyDown(e,id){e.preventDefault();e.stopPropagation();const row=e.currentTarget.closest('.cvly'),list=row&&row.parentElement;if(!list)return;const rows=[...list.querySelectorAll('.cvly[data-lid]')],start=rows.indexOf(row),y0=e.clientY,hgt=row.getBoundingClientRect().height;
@@ -33748,7 +33754,7 @@ function dcCreate(cat,arg){const D=dcS();if(!D)return;let r;try{r=cat=='group'?d
  if(!r||r.err){toast(r?r.err:'?','err');return}const d=r.doc;d.dur=d.scenes.reduce((a,s)=>a+(DC_DUR[s.t]||7),0);D.list.push(d);ui.docNew=null;toast(DC_T(`Documentary ready: “${d.title.en}”.`,`สารคดีพร้อมแล้ว: “${d.title.th||d.title.en}”`));render()}
 // ---- 7. pictures ------------------------------------------------------------------------------------------------------------------------
 const DC_IMG=new Map();
-function dcUrl(key,mk){let u=DC_IMG.get(key);if(u)return u;let svg='';PT_RAW++;try{svg=mk()}catch(e){console.error(e)}finally{PT_RAW--}if(!svg)return'';if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));DC_IMG.set(key,u);if(DC_IMG.size>90){const[k0,u0]=DC_IMG.entries().next().value;DC_IMG.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},3000)}return u}
+function dcUrl(key,mk){let u=DC_IMG.get(key);if(u)return u;let svg='';PT_RAW++;try{svg=mk()}catch(e){console.error(e)}finally{PT_RAW--}if(!svg)return'';if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u=URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));DC_IMG.set(key,u);if(DC_IMG.size>90){const[k0,u0]=DC_IMG.entries().next().value;DC_IMG.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},3000)}return u}
 const dcImgTag=(u,cls='')=>u?`<img class="${cls}" src="${u}" alt="" decoding="async">`:'';
 function dcCzCur(doc,mid){const x=doc&&doc.ivRid&&dcSingle(doc.ivRid);if(x){const o=S.songs[x.mainId];const p=o&&typeof czFor=='function'?czFor(o,mid):null;if(p)return p}return null}
 function dcFig(m,o){const a=ap(m);return fig(m,{pose:o.pose||0,of:a.of,oh:a.oh,ac:a.ac,ex:o.ex??2,...(o.cd?{cd:o.cd}:{})})}
@@ -44996,7 +45002,7 @@ function cvpScan(){let next=null;document.querySelectorAll('img[data-cvp]:not([s
 function cvpMake(k){const j=CVP_JOB.get(k);CVP_BUSY=1;let src='',ended=false;
  const end=u=>{if(ended)return;ended=true;CVP_BUSY=0;CVP_URL.set(k,u);cvpFill(k,u);if(u!=src&&src)setTimeout(()=>URL.revokeObjectURL(src),3000);cvpTrim();setTimeout(cvpScan,PT_WK?20:0)};
  try{let svg;PT_RAW++;try{svg=coverSvg(j.d,{only:j.L,nobg:j.nobg,size:j.px})}finally{PT_RAW--}svg=svg.replace(/style="display:block[^"]*"/,'');
-  src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>end(src),6000);
+  src=URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>end(src),6000);
   im.onerror=()=>{clearTimeout(t);end(src)};
   im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=j.px;c.height=Math.round(j.px*j.H/512);c.getContext('2d',{willReadFrequently:PT_AND}).drawImage(im,0,0,c.width,c.height);c.toBlob(b=>end(b?URL.createObjectURL(b):src),'image/png')}catch(e){end(src)}};im.src=src}catch(e){console.error(e);end(src)}}
 function cvpTrim(){if(CVP_URL.size<=500)return;const used=new Set([...document.querySelectorAll('img[data-cvp]')].map(e=>e.dataset.cvp));let n=100;for(const[k,u]of CVP_URL){if(n<=0)break;if(used.has(k))continue;CVP_URL.delete(k);n--;setTimeout(()=>URL.revokeObjectURL(u),1000);
@@ -54833,13 +54839,13 @@ function saDraw(){const o=SAO;if(!o){SA_Q.length=0;SA_BZ=0;return}const up=saSee
  // nothing is prepared while somebody walks in, and the pauses between two pictures keep the animations smooth
  if(!up&&o.st&&o.i>=0&&(o.st[o.i]||{}).k=='walk'&&Date.now()-(o.t0||0)<1600)return void setTimeout(saDraw,150);const T0=performance.now();const at=SA_Q.indexOf(y);if(at>=0)SA_Q.splice(at,1);let src='',done=0;
  const fin=u=>{if(done)return;done=1;if(SA_IM.get(y.k)===y){y.url=u||src||y.ph;if(SAO&&SAO.el)SAO.el.querySelectorAll('img[data-sk]').forEach(e=>{if(e.dataset.sk==y.k)e.src=y.url})}else if(u)URL.revokeObjectURL(u);if(u&&src)setTimeout(()=>URL.revokeObjectURL(src),2000);else if(src)y.src=src;SA_BZ=0;if(SA_Q.length)setTimeout(saPump,!SAO||!SAO.st||SAO.rec||saSeenPic()?12:Math.max(40,Math.min(400,(performance.now()-T0)*1.2)))};
- const slow=g=>{try{src=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),8000);im.onerror=()=>{clearTimeout(t);fin('')};
+ const slow=g=>{try{src=URL.createObjectURL(new Blob([svgFix(g)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),8000);im.onerror=()=>{clearTimeout(t);fin('')};
   im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d',{willReadFrequently:PT_AND}).drawImage(im,0,0,y.w,y.h);c.toBlob(b=>{c.width=c.height=0;fin(b?URL.createObjectURL(b):'')},y.op?'image/jpeg':'image/png',.9)}catch(e){console.error(e);fin('')}};im.src=src}catch(e){console.error(e);fin('')}};
  let g='';try{g=saSvg(y.mk)}catch(e){console.error(e)}if(!g)return fin('');
  // members are drawn on a background thread (pt-worker.js); places are drawn by the browser
  if(y.op||typeof PTW=='undefined'||!PTW.ok)return slow(g);ptRaster(g,y.w,y.h).then(b=>b?fin(URL.createObjectURL(b)):slow(g))}
 // places and LED pictures: needed at once, so the svg is shown until its bitmap is ready
-function saNow(k,mk,vb,w){let y=SA_IM.get(k);if(y)return y;const g=saSvg(mk);y=saRec(k,()=>g,vb,w,'f');y.op=1;if(!y.url)y.ph=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));return y}
+function saNow(k,mk,vb,w){let y=SA_IM.get(k);if(y)return y;const g=saSvg(mk);y=saRec(k,()=>g,vb,w,'f');y.op=1;if(!y.url)y.ph=URL.createObjectURL(new Blob([svgFix(g)],{type:'image/svg+xml'}));return y}
 const saMem=id=>{const m=ctMem(id);return m||null},saNm=(id,a)=>{const m=saMem(id);return m?relNm(m):((a&&a.re&&a.re[id]&&a.re[id].n)||'—')};
 // everybody wears the costume shown on the profile (the latest single); a replay shows the one worn on that day
 const saWear=(m,fn)=>{const d=SAO&&SAO.a&&SAO.a.day,z=m.profCz;return d!=null&&z&&z.day!=null&&z.day>d&&typeof hxRun=='function'?hxRun({day:d},fn,null,[]):fn()};
@@ -58737,7 +58743,7 @@ const GKI=new Map(),GKQ=[];let GKB=0,GKO=null;
 function gkcPic(k,mk,w,h,cb,first){let y=GKI.get(k);if(y){GKI.delete(k);GKI.set(k,y);if(y.url)return cb(y.url);y.cb.push(cb);if(first){const i=GKQ.indexOf(y);if(i>0){GKQ.splice(i,1);GKQ.unshift(y)}}return}
  y={k,mk,w:Math.round(w),h:Math.round(h),url:'',cb:[cb]};GKI.set(k,y);first?GKQ.unshift(y):GKQ.push(y);if(GKI.size>170)for(const[a,b]of GKI){if(GKI.size<=150)break;if(b.url&&!document.querySelector(`img[src="${b.url}"]`)){URL.revokeObjectURL(b.url);GKI.delete(a)}}gkcPump()}
 function gkcPump(){if(GKB||!GKQ.length)return;GKB=1;setTimeout(()=>{const y=GKQ.shift();if(!y){GKB=0;return}let src='',dn=0;const fin=u=>{if(dn)return;dn=1;y.url=u||src;y.cb.splice(0).forEach(f=>{try{f(y.url)}catch(e){}});if(u&&src)setTimeout(()=>URL.revokeObjectURL(src),1500);if(!y.url)GKI.delete(y.k);GKB=0;if(GKQ.length)setTimeout(gkcPump,20)};
-  try{const g=saSvg(y.mk);if(!g)return fin('');src=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),12000);im.onerror=()=>{clearTimeout(t);console.error('campaign picture',y.k);fin('')};im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d').drawImage(im,0,0,y.w,y.h);c.toBlob(b=>{c.width=c.height=0;fin(b?URL.createObjectURL(b):'')},'image/jpeg',.9)}catch(e){fin('')}};im.src=src}catch(e){console.error(e);fin('')}},0)}
+  try{const g=saSvg(y.mk);if(!g)return fin('');src=URL.createObjectURL(new Blob([svgFix(g)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),12000);im.onerror=()=>{clearTimeout(t);console.error('campaign picture',y.k);fin('')};im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d').drawImage(im,0,0,y.w,y.h);c.toBlob(b=>{c.width=c.height=0;fin(b?URL.createObjectURL(b):'')},'image/jpeg',.9)}catch(e){fin('')}};im.src=src}catch(e){console.error(e);fin('')}},0)}
 const gkcKey=(e,id)=>`${gsAg()}|${e.id}|${id}`;
 const gkcArt=(e,id,w,cb,first)=>{const z=e.cm.c[id];gkcPic(`p${w}|${gkcKey(e,id)}|${z.p.sd}`,()=>gkpArt({m:gkcM(id),ap:z.a,cd:gkcOpen(z.o),c:z.p}),w,w*GKPH/GKPW,cb,first)};
 const gkcNm=(z)=>{const big=gkcFirst(z.nm);return{team:z.tm,full:big==z.nm?'':z.nm,big}};
@@ -59265,7 +59271,7 @@ let GLS_RE=null;
 const GLB={m:new Map(),q:[],b:0};
 function glsBmp(k,mk,w,h,cb,first){let y=GLB.m.get(k);if(y){if(y.c)return cb(y.c);y.cb.push(cb);if(first){const i=GLB.q.indexOf(y);if(i>0){GLB.q.splice(i,1);GLB.q.unshift(y)}}return}y={k,mk,w:Math.round(w),h:Math.round(h),cb:[cb]};GLB.m.set(k,y);first?GLB.q.unshift(y):GLB.q.push(y);if(GLB.m.size>520)for(const[a,b]of GLB.m){if(GLB.m.size<=440)break;if(b.c&&!b.c._u){b.c.width=b.c.height=0;GLB.m.delete(a)}}glsPump()}
 function glsPump(){if(GLB.b||!GLB.q.length)return;GLB.b=1;setTimeout(()=>{const y=GLB.q.shift();if(!y){GLB.b=0;return}let u='',dn=0;const fin=c=>{if(dn)return;dn=1;if(u)URL.revokeObjectURL(u);if(c){y.c=c;y.cb.splice(0).forEach(f=>{try{f(c)}catch(x){console.error(x)}})}else GLB.m.delete(y.k);GLB.b=0;if(GLB.q.length)setTimeout(glsPump,8)};
-  try{u=URL.createObjectURL(new Blob([saSvg(y.mk)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(null),12000);im.onerror=()=>{clearTimeout(t);console.error('ceremony picture',y.k);fin(null)};im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d').drawImage(im,0,0,y.w,y.h);fin(c)}catch(x){fin(null)}};im.src=u}catch(x){console.error(x);fin(null)}},0)}
+  try{u=URL.createObjectURL(new Blob([svgFix(saSvg(y.mk))],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(null),12000);im.onerror=()=>{clearTimeout(t);console.error('ceremony picture',y.k);fin(null)};im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d').drawImage(im,0,0,y.w,y.h);fin(c)}catch(x){fin(null)}};im.src=u}catch(x){console.error(x);fin(null)}},0)}
 // a whole figure: sit · full (standing / walking, leg = step) with the trophy and, for the champion, cape and crown
 function glsFig(e,id,o){const s=e.snap[id]||glsM(e,id),z=e.lv0.m[id]||{},ex=o.ex=='shut'?gkvEx(2,'',1):o.ex??2,cd=geCzOf(e,id),a=s.ap||{},k=o.pose||'clasp',sp={...gkvSpec(k,o.mi,id),l:o.sit?4:o.leg||0,t:o.tilt||0};
  const inner=fig(s,{pose:gkpPose(sp),of:GE_OUT[0],oh:GE_OUT[1],ac:a.ac,ex,...(cd?{cd}:{})}),cp=o.cape?glvCape(0):null,v=o.sit?[2,-10,96,152]:cp?[2,-10,96,216]:[2,-10,96,202];
@@ -63400,15 +63406,13 @@ function geChOf(e){const M=geMob(e),x=geSingleOf(e),F=e.final;if(F&&F.ch)return 
  R.rows.forEach(r=>{const mv=geMobV(e,r.id),C=(M.c||{})[r.id]||{};if(!mv)return;let uv=0,hv=0;for(const ft in C){const q=C[ft],a=q.T?q.Aw/q.T:1,U=Math.min(Math.max(q.E,q.Ed),q.T/a)*cf,k=ft=='oshi'?'regular':ft;uv+=U*(1-(q.T?q.O/q.T:0));hv+=q.H*cf;r.mv[k]=Math.round((r.mv[k]||0)+q.T*cf);r.mu[k]=Math.round((r.mu[k]||0)+U*(1-(q.T?q.O/q.T:0)))}
   const cv=r.votes;r.heavy=Math.round(Math.min(100,(r.heavy*cv+hv*100)/(cv+mv))*10)/10;r.votes=cv+mv;r.mob=mv;r.uv=Math.max(1,Math.min(r.votes,r.uv+Math.round(uv)));r.avg=Math.round(r.votes/r.uv*100)/100});
  const G=R.grp;G.votes+=M.cast;G.uv=Math.min(G.votes,G.uv+Math.round(Object.values(M.sv||{}).reduce((a,v)=>a+v,0)*cf));G.unused+=M.rights-M.cast;return R}}
-// ---- the player's own Bloom Social account -----------------------------------------------------------------------------------------
+// Only fans buy voting rights and vote. The player (the company) can neither buy nor cast votes.
 const gmbOpen=e=>!!(e&&e.mob&&e.st=='voting'&&!e.final&&S.day<e.vEnd);
-const gmbTx=(e,o)=>{const A=e.mob.me;A.tx.unshift({id:'BV-'+String(e.ed||1).padStart(2,'0')+'-'+String(++A.sq).padStart(4,'0'),d:S.day,...o});return A.tx[0]};
-// returns an error text or null; the whole transaction succeeds or nothing changes
-function gmbMeBuy(e,n){n=Math.floor(+n);if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!(n>=1))return gpT('Choose how many voting rights to buy.','เลือกจำนวนสิทธิ์ที่จะซื้อก่อน');
- const A=e.mob.me;if(A.b+n>GMB.MAX)return gpT(`One account can buy up to ${GMB.MAX} rights in an election. You can still buy ${GMB.MAX-A.b}.`,`หนึ่งบัญชีซื้อได้สูงสุด ${GMB.MAX} สิทธิ์ต่อการเลือกตั้ง ซื้อเพิ่มได้อีก ${GMB.MAX-A.b} สิทธิ์`);
- const y=n*GMB.YEN;if(!spend(y,`Bloom Social voting rights: ${e.name}`))return gpT('Not enough money.','เงินไม่พอ');A.b+=n;A.r+=n;e.mob.rights+=n;e.tokens+=n;e.mob.tr++;gmbIncome(e,n);gmbTx(e,{k:'buy',n,y});return null}
-function gmbMeVote(e,id,n){n=Math.floor(+n);id=+id;if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!geLive(e).includes(id))return gpT('This member is not a candidate.','เมมเบอร์คนนี้ไม่ได้ลงสมัคร');
- const A=e.mob.me;if(!(n>=1)||n>A.r)return gpT('You do not have that many voting rights.','สิทธิ์โหวตที่เหลืออยู่ไม่พอ');A.r-=n;A.u+=n;gmbCast(e,id,n);e.cast+=n;gmbTx(e,{k:'vote',n,m:id});return null}
+// the first version let the player buy rights: what was not used yet is refunded; votes already cast stay valid
+function gmbRefund(){(S.groups||[]).forEach(g=>{const G=gsCtx(g.id,'ge');((G&&G.list)||[]).forEach(e=>{const A=e&&e.mob&&e.mob.me;if(!A)return;const r=e.st=='voting'&&!e.final?Math.max(0,A.r||0):0;if(r){e.mob.rights-=r;e.tokens-=r;e.mob.rev-=r*GMB.NET;earn(r*(GMB.YEN-GMB.NET),`Refund of voting rights: ${e.name}`)}delete e.mob.me})})}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)gmbRefund()}catch(e){console.error(e)}return r}}
+// what fans did each day (the last 14 days): [day, rights bought, votes cast]
+{const f=geDay;geDay=function(e){const r=f.apply(this,arguments);try{const M=e&&e.mob;if(M){const L=M.lg=M.lg||[],a=L.reduce((x,z)=>x+z[1],M.l0?M.l0[0]:0),b=L.reduce((x,z)=>x+z[2],M.l0?M.l0[1]:0);if(!L.length||L.at(-1)[0]<S.day)L.push([S.day,Math.max(0,M.rights-a),Math.max(0,M.cast-b)]);while(L.length>14){const z=L.shift();M.l0=[(M.l0?M.l0[0]:0)+z[1],(M.l0?M.l0[1]:0)+z[2]]}}}catch(x){console.error(x)}return r}}
 // ---- finance ---------------------------------------------------------------------------------------------------------------------------------
 try{FX_KIND.mvote='Mobile voting'}catch(x){}
 
@@ -63421,44 +63425,24 @@ try{FX_KIND.mvote='Mobile voting'}catch(x){}
 // every election that has a mobile channel: [{g, e}] — open ones first, then the latest finished one
 function gmbList(){const L=[];(S.groups||[]).forEach(g=>{if(!g||g.dis)return;const G=gsCtx(g.id,'ge');((G&&G.list)||[]).forEach(e=>{if(e.mob)L.push({g,e})})});
  const on=L.filter(z=>z.e.st=='voting'),off=L.filter(z=>z.e.st!='voting').sort((a,b)=>(b.e.vEnd||0)-(a.e.vEnd||0));return on.concat(off.slice(0,on.length?0:1))}
-const gmbUI=()=>{const U=BSU();return U.v=U.v||{gid:null,eid:null,buy:10,sel:null,n:1,q:'',all:0}};
+const gmbUI=()=>{const U=BSU();return U.v=U.v||{eid:null,q:''}};
 function gmbCur(){const L=gmbList(),u=gmbUI();return L.find(z=>z.e.id==u.eid)||L[0]||null}
-function gmbPick(id){const u=gmbUI();u.eid=id;u.sel=null;u.n=1;u.q='';render()}
-const gmbYen=n=>'¥'+(n*GMB.YEN).toLocaleString();
-function gmbSetBuy(n){const u=gmbUI();u.buy=Math.max(1,Math.min(GMB.MAX,Math.floor(+n)||1));render()}
-function gmbSel(id){const u=gmbUI();u.sel=u.sel==id?null:id;const c=gmbCur();u.n=Math.max(1,Math.min(u.n||1,c?c.e.mob.me.r:1));render()}
-function gmbSetN(n){const u=gmbUI(),c=gmbCur();u.n=Math.max(1,Math.min(Math.max(1,c?c.e.mob.me.r:1),Math.floor(+n)||1));render()}
-// the confirmation is part of the app (the app lies over the game's own dialogs). Each one belongs to one order:
-// pressing it twice does nothing, and leaving the page or advancing the day cancels it.
-let GMB_ORD=null;
-function gmbAsk(msg,ok,go){GMB_ORD={msg,ok,go,d:S.day,s:S};render();try{document.querySelector('.gmbdl .gmbgo').focus()}catch(e){}}
-function gmbYes(){const o=GMB_ORD;GMB_ORD=null;if(o&&o.s===S&&o.d===S.day)o.go();else render()}
-function gmbNo(){GMB_ORD=null;render()}
-const gmbDlg=()=>{const o=GMB_ORD;if(!o||o.s!==S||o.d!==S.day)return'';return`<div class="gmbdl" onclick="if(event.target===this)gmbNo()"><div role="dialog" aria-modal="true" aria-label="${o.ok}"><p>${o.msg}</p><div><button class="bsmore" onclick="gmbNo()">${gpT('Cancel','ยกเลิก')}</button><button class="gmbgo" onclick="gmbYes()">${o.ok}</button></div></div></div>`};
+function gmbPick(id){const u=gmbUI();u.eid=id;u.q='';render()}
 const gmbNm=e=>{const m=String(e.name||'').match(/^(\d+)(?:st|nd|rd|th) General Election$/);return m&&gxTh()?'การเลือกตั้งทั่วไปครั้งที่ '+m[1]:e.name};
 const gmbDt=d=>dayDate(d).toLocaleDateString(gxTh()?'th-TH-u-ca-gregory':'en-US',{year:'numeric',month:'short',day:'numeric'});
-function gmbBuyAsk(){const c=gmbCur();if(!c)return;const{g,e}=c,n=gmbUI().buy;gmbAsk(gpT(`Buy ${n} voting rights for ${gmbYen(n)}? They can be used only in “${esc(gmbNm(e))}” and expire when voting closes.`,`ซื้อสิทธิ์โหวต ${n} สิทธิ์ ราคา ${gmbYen(n)} ใช่ไหม? ใช้ได้เฉพาะ “${esc(gmbNm(e))}” และหมดอายุเมื่อปิดโหวต`),gpT('Buy','ซื้อ'),()=>{const r=gsWith(g.id,()=>gmbMeBuy(e,n));gmbUI().done=r?{err:r}:{b:n,id:e.mob.me.tx[0].id};render();gmbTop()})}
-function gmbVoteAsk(){const c=gmbCur();if(!c)return;const{g,e}=c,u=gmbUI(),m=get(u.sel);if(!m)return;const n=u.n,nm=m.stage||m.name;gmbAsk(gpT(`Cast ${n} vote${n>1?'s':''} for ${esc(nm)}? A vote cannot be changed or taken back.`,`โหวตให้ ${esc(nm)} จำนวน ${n} คะแนน ใช่ไหม? โหวตแล้วเปลี่ยนหรือถอนคืนไม่ได้`),gpT('Vote','โหวต'),()=>{const r=gsWith(g.id,()=>gmbMeVote(e,m.id,n));if(r)u.done={err:r};else{u.done={m:m.id,n,id:e.mob.me.tx[0].id};u.n=1;u.sel=null}render();gmbTop()})}
-// results are shown at the top of the page (the game's own toast lies under the app)
-function gmbTop(){try{document.querySelector('.gmbok').scrollIntoView({block:'center'})}catch(e){}}
 function gmbFind(el){const q=el.value.trim().toLowerCase();gmbUI().q=el.value;document.querySelectorAll('.gmbc').forEach(b=>b.hidden=!!q&&!b.dataset.q.includes(q))}
 function gmbPage(){const T=gpT,c=gmbCur();if(!c)return`<div class="bssplash"><h2>${T('General Election','การเลือกตั้ง')}</h2><p>${T('There is no election with mobile voting right now. This page opens on the day an Election Single is released.','ตอนนี้ยังไม่มีการเลือกตั้งที่เปิดโหวตผ่านมือถือ หน้านี้จะเปิดในวันวางขายซิงเกิลเลือกตั้ง')}</p></div>`;
- const{g,e}=c,u=gmbUI(),M=e.mob,A=M.me,on=gmbOpen(e),left=Math.max(0,e.vEnd-S.day),T0=Math.max(1,e.vEnd-e.vStart),L=gmbList(),N=x=>Math.round(x||0).toLocaleString();
+ const{g,e}=c,u=gmbUI(),M=e.mob,on=gmbOpen(e),left=Math.max(0,e.vEnd-S.day),T0=Math.max(1,e.vEnd-e.vStart),L=gmbList(),N=x=>Math.round(x||0).toLocaleString();
  const chips=L.length>1?`<div class="gmbch">${L.map(z=>`<button class="${z.e===e?'on':''}" onclick="gmbPick('${z.e.id}')">${esc(z.g.name)}</button>`).join('')}</div>`:'';
  const hero=`<section class="gmbh"><div class="gmbk">${T('OFFICIAL MOBILE VOTING','โหวตผ่านมือถืออย่างเป็นทางการ')}</div><h2>${esc(gmbNm(e))}</h2><p>${esc(g.name)}${e.title?' · '+esc(e.title):''}</p>
   ${on?`<div class="gmbcd"><b>${left}</b><span>${T(left==1?'day until voting closes':'days until voting closes','วันก่อนปิดโหวต')}</span></div>`:`<div class="gmbcd off"><span>${T('Voting has closed','ปิดโหวตแล้ว')}</span></div>`}
   <div class="gmbpr"><i style="width:${Math.min(100,Math.round(100*(Math.min(S.day,e.vEnd)-e.vStart)/T0))}%"></i></div><div class="gmbdt"><span>${gmbDt(M.from)}</span><span>${gmbDt(e.vEnd)}</span></div></section>`;
- const o=u.done,dn=o&&o.m!=null?esc((get(o.m)||{}).stage||(get(o.m)||{}).name||''):'',d=o?`<div class="gmbok ${o.err?'er':''}" role="status">${bsI(o.err?'close':'vote')}<div><b>${o.err?esc(o.err):o.b?T(`${N(o.b)} voting rights added to your account`,`เพิ่มสิทธิ์โหวต ${N(o.b)} สิทธิ์ในบัญชีแล้ว`):T(`${N(o.n)} vote${o.n>1?'s':''} for ${dn}`,`โหวตให้ ${dn} ${N(o.n)} คะแนนแล้ว`)}</b>${o.id?`<small>${T('Receipt','เลขที่รายการ')} ${o.id}</small>`:''}</div><button class="bsx" aria-label="${T('Close','ปิด')}" onclick="delete ui.bs.v.done;render()">${bsI('close')}</button></div>`:'';
- const acc=`<section class="bscard gmba"><div><small>${T('Your voting rights','สิทธิ์โหวตของคุณ')}</small><b>${N(A.r)}</b></div><div><small>${T('Used','ใช้ไปแล้ว')}</small><b>${N(A.u)}</b></div><div><small>${T('Bought','ซื้อแล้ว')}</small><b>${N(A.b)} / ${GMB.MAX}</b></div></section>`;
- const roomB=GMB.MAX-A.b,buy=on?`<section class="bscard"><h4>${T('Buy voting rights','ซื้อสิทธิ์โหวต')}</h4>${roomB>0?`<div class="gmbpk">${GMB.PACKS.map(n=>`<button class="${u.buy==n?'on':''}" ${n>roomB?'disabled':''} onclick="gmbSetBuy(${n})"><b>${n}</b><small>${T('rights','สิทธิ์')}</small><span>${gmbYen(n)}</span></button>`).join('')}</div>
-  <div class="gmbrow"><label>${T('Other amount','จำนวนอื่น')} <input type="number" inputmode="numeric" min="1" max="${roomB}" value="${u.buy}" onchange="gmbSetBuy(this.value)"></label><button class="gmbgo" ${u.buy>roomB?'disabled':''} onclick="gmbBuyAsk()">${T('Buy','ซื้อ')} ${u.buy} · ${gmbYen(u.buy)}</button></div>
-  <p class="st">${T(`1 right = 1 vote · ${gmbYen(1)} each, paid from the company's cash. No CD is needed. Rights expire when voting closes.`,`1 สิทธิ์ = 1 คะแนน · สิทธิ์ละ ${gmbYen(1)} จ่ายจากเงินบริษัท ไม่ต้องมี CD สิทธิ์หมดอายุเมื่อปิดโหวต`)}</p>`:`<p class="st">${T(`You have bought the maximum of ${GMB.MAX} rights for this election.`,`ซื้อครบ ${GMB.MAX} สิทธิ์ ซึ่งเป็นจำนวนสูงสุดของการเลือกตั้งนี้แล้ว`)}</p>`}</section>`:'';
+ const how=on?`<p class="gmbnt">${bsI('vote')}<span>${T(`Only fans can buy and use voting rights (¥${GMB.YEN} each, 1 right = 1 vote). The company cannot buy votes.`,`เฉพาะแฟนคลับเท่านั้นที่ซื้อและใช้สิทธิ์โหวตได้ (สิทธิ์ละ ¥${GMB.YEN} · 1 สิทธิ์ = 1 คะแนน) บริษัทซื้อโหวตเองไม่ได้`)}</span></p>`:'';
  const C=on?geLive(e).map(get).filter(Boolean).sort((a,b)=>(a.stage||a.name).localeCompare(b.stage||b.name)):[],q=(u.q||'').trim().toLowerCase();
- const can=on?`<section class="bscard"><h4>${T('Choose a candidate','เลือกผู้สมัคร')} <small>${C.length}</small></h4><input class="gmbs" type="search" placeholder="${T('Search by name','ค้นหาชื่อ')}" value="${esc(u.q||'')}" oninput="gmbFind(this)"><div class="gmbg">${C.map(m=>{const nm=m.stage||m.name,k=(nm+' '+m.name).toLowerCase(),t=teamOf(m);return`<button class="gmbc ${u.sel==m.id?'on':''}" data-q="${esc(k)}" ${q&&!k.includes(q)?'hidden':''} aria-pressed="${u.sel==m.id}" onclick="gmbSel(${m.id})">${ptc(m,58)}<b>${esc(nm)}</b><small>${esc(m.status=='trainee'?TL():t?t.name:'')}</small></button>`}).join('')}</div></section>`:'';
- const sm=on&&u.sel!=null?get(u.sel):null,bar=sm?`<div class="gmbbar"><div class="gmbbm">${ptc(sm,40)}<div><b>${esc(sm.stage||sm.name)}</b><small>${T('Rights left','สิทธิ์คงเหลือ')} ${N(A.r)}</small></div></div>${A.r?`<div class="gmbst"><button aria-label="−" onclick="gmbSetN(${u.n-1})">−</button><input type="number" inputmode="numeric" min="1" max="${A.r}" value="${u.n}" aria-label="${T('Votes','จำนวนโหวต')}" onchange="gmbSetN(this.value)"><button aria-label="+" onclick="gmbSetN(${u.n+1})">+</button><button onclick="gmbSetN(${A.r})">${T('All','ทั้งหมด')}</button></div><button class="gmbgo" onclick="gmbVoteAsk()">${T('Vote','โหวต')}</button>`:`<span class="st">${T('Buy voting rights first.','ซื้อสิทธิ์โหวตก่อน')}</span>`}</div>`:'';
- const H=u.all?A.tx:A.tx.slice(0,8),his=`<section class="bscard"><h4>${T('Your history','ประวัติของคุณ')}</h4>${A.tx.length?`<ul class="gmbhi">${H.map(t=>{const m=t.m!=null?get(t.m)||(S.alumni||[]).find(x=>x.id==t.m):null;return`<li>${m?ptc(m,34):`<i>${bsI('vote')}</i>`}<div><b>${t.k=='buy'?T('Bought voting rights','ซื้อสิทธิ์โหวต'):T('Voted for ','โหวตให้ ')+esc(m?m.stage||m.name:'#'+t.m)}</b><small>${t.id} · ${gmbDt(t.d)}</small></div><span>${t.k=='buy'?`+${N(t.n)}<small>¥${N(t.y)}</small>`:`−${N(t.n)}`}</span></li>`}).join('')}</ul>${A.tx.length>8&&!u.all?`<button class="bsmore" onclick="ui.bs.v.all=1;render()">${T('Show all','ดูทั้งหมด')}</button>`:''}`:`<p class="st">${T('Purchases and votes made with this account appear here.','รายการซื้อและโหวตของบัญชีนี้จะแสดงที่นี่')}</p>`}${A.x?`<p class="st">${T(`${A.x} unused rights expired when voting closed.`,`สิทธิ์ที่ไม่ได้ใช้ ${A.x} สิทธิ์ หมดอายุเมื่อปิดโหวต`)}</p>`:''}</section>`;
+ const can=on?`<section class="bscard"><h4>${T('Candidates','ผู้สมัคร')} <small>${C.length}</small></h4><input class="gmbs" type="search" placeholder="${T('Search by name','ค้นหาชื่อ')}" value="${esc(u.q||'')}" oninput="gmbFind(this)"><div class="gmbg">${C.map(m=>{const nm=m.stage||m.name,k=(nm+' '+m.name).toLowerCase(),t=teamOf(m);return`<div class="gmbc" data-q="${esc(k)}" ${q&&!k.includes(q)?'hidden':''}>${ptc(m,58)}<b>${esc(nm)}</b><small>${esc(m.status=='trainee'?TL():t?t.name:'')}</small></div>`}).join('')}</div></section>`:'';
+ const LG=(M.lg||[]).filter(z=>z[1]||z[2]).slice(-7).reverse(),his=LG.length?`<section class="bscard"><h4>${T('Fan voting by day','การโหวตของแฟนรายวัน')}</h4><ul class="gmbhi">${LG.map(z=>`<li><i>${bsI('vote')}</i><div><b>${gmbDt(z[0])}</b><small>${T('Rights bought','ซื้อสิทธิ์')} ${N(z[1])}</small></div><span>${N(z[2])} <small>${T('votes','คะแนน')}</small></span></li>`).join('')}</ul></section>`:'';
  const svc=`<section class="bscard"><h4>${T('Service report','ภาพรวมของบริการ')}</h4><div class="gmba"><div><small>${T('Rights bought','สิทธิ์ที่ขายได้')}</small><b>${N(M.rights)}</b></div><div><small>${T('Votes cast','คะแนนที่โหวตแล้ว')}</small><b>${N(M.cast)}</b></div><div><small>${T('Income','รายได้')}</small><b>${yen(M.rev)}</b></div></div><p class="st">${T('All fans together. Votes from mobile and CD codes are one total in the official ranking; how members stand is announced only in the preliminary results and at the ceremony.','รวมแฟนทุกคน คะแนนจากมือถือและรหัสใน CD รวมเป็นยอดเดียวในอันดับทางการ อันดับของเมมเบอร์จะประกาศในผลเบื้องต้นและในพิธีเท่านั้น')}</p><button class="bsmore" onclick="gmbToGe()">${T('Open the election page','เปิดหน้าการเลือกตั้ง')}</button></section>`;
- return`<div class="gmb" data-notr>${chips}${hero}${d}${acc}${buy}${can}${his}${svc}${bar}${gmbDlg()}</div>`}
+ return`<div class="gmb" data-notr>${chips}${hero}${how}${svc}${his}${can}</div>`}
 function gmbToGe(){const c=gmbCur();if(c&&c.g.id!=S.ag)gsSwitch(c.g.id);bsClose('ge')}
 // ---- channel figures on the election pages ------------------------------------------------------------------------------------------------
 function geChHtml(e){const M=geMob(e);if(!M&&!(e.final&&e.final.ch)){return''}const C=geChOf(e),T=gpT,N=x=>Math.round(x||0).toLocaleString(),tot=Math.max(1,C.cdV+C.mV),pc=Math.round(100*C.cdV/tot),k=(a,b,c)=>`<div><small>${a}</small><b>${b}</b>${c?`<span>${c}</span>`:''}</div>`;
@@ -63471,6 +63455,60 @@ function geChHtml(e){const M=geMob(e);if(!M&&!(e.final&&e.final.ch)){return''}co
   h+=geChHtml(e)+`<details class="c gechm" data-notr><summary><b>${gpT('CD and mobile votes of each member','คะแนนจาก CD และมือถือของแต่ละคน')}</b></summary><table class="gevt"><thead><tr><th>${gpT('Rank','อันดับ')}</th><th>${gpT('Member','เมมเบอร์')}</th><th>CD</th><th>${gpT('Mobile','มือถือ')}</th><th>${gpT('Total','รวม')}</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.stage||r.name)}</td><td>${N(r.votes-(r.mb||0))}</td><td>${N(r.mb)}</td><td><b>${N(r.votes)}</b></td></tr>`).join('')}</tbody></table></details>`}}catch(x){console.error(x)}return h}}
 // Fan spending page: Thai names of the new kind of purchase
 try{Object.assign(I18N_TH,{'Mobile voting':'โหวตผ่านมือถือ','Voting rights':'สิทธิ์โหวต','Used rights':'สิทธิ์ที่ใช้แล้ว','CD codes + mobile rights':'รหัส CD + สิทธิ์ผ่านมือถือ','CD serial votes':'คะแนนจากรหัส CD','Mobile votes':'คะแนนจากมือถือ','Total valid votes':'คะแนนที่นับได้ทั้งหมด'})}catch(x){}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — a release can no longer get stuck
+// -------------------------------------------------------------------------------------
+//  1. doRelease() is all or nothing. When something fails halfway, the single used to stay "released" without existing: it was
+//     in no list, its MV waited forever and a Request Hour / election linked to it never started. Now everything is rolled back
+//     and the single stays in production. Old saves with such a single get it back (rlhFix).
+//  2. A single whose Release Day has passed is shown on the home page and in the MV department with what is missing.
+//  3. rlhAuto() completes what can be completed (random covers, empty places) and releases at once.
+//  Works for every group and for Special Releases.
+// =====================================================================================
+const RLH_T=(en,th)=>gpT(en,th);
+const rlhHas=p=>(S.singles||[]).some(x=>p.id!=null?x.pid==p.id:x.title==p.title&&x.relDay>=(p.startDay||0))||(S.albums||[]).some(x=>p.id!=null&&x.pid==p.id);
+// ---- 1. all or nothing --------------------------------------------------------------------------------------------------------
+{const f=doRelease;doRelease=function(){const p=S.pj;if(!p||p.status!='producing')return f.apply(this,arguments);
+ const ids=[...new Set(usedSongs(p))],C=JSON.stringify,B={n:(S.singles||[]).length,a:(S.albums||[]).length,cov:C(S.cov||{}),sg:ids.map(i=>[i,C(S.songs[i])]),prod:C(S.prod||null),money:S.money,mOk:S.mOk,inc:S.inc,exp:S.exp,fans:S.fans,led:(S.led||[]).slice()};
+ const r=f.apply(this,arguments);
+ try{if(S.pj===p&&p.status=='released'&&(S.singles||[]).length==B.n&&(S.albums||[]).length==B.a&&!rlhHas(p)){p.status='producing';S.cov=JSON.parse(B.cov);S.prod=JSON.parse(B.prod);B.sg.forEach(([i,j])=>{const o=S.songs[i];if(!o)return;Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(j))});['money','mOk','inc','exp','fans','led'].forEach(k=>S[k]=B[k])}}catch(e){console.error('release rollback',e)}
+ return r}}
+// ---- old saves ------------------------------------------------------------------------------------------------------------------
+function rlhFix1(){const p=S.pj;if(!p||p.status!='released'||!p.mainId||!S.songs[p.mainId]||rlhHas(p))return 0;p.status='producing';if(p.releaseDay==null)p.releaseDay=S.day;if(p.startDay==null)p.startDay=p.releaseDay-(CFG.prodDays||28);S.prod={title:p.title,left:Math.max(0,p.releaseDay-S.day)};
+ [...new Set(usedSongs(p))].forEach(i=>{const o=S.songs[i];if(o&&o.rel===p.title&&!(p.reu||[]).includes(i)){delete o.rel;delete o.relDay;delete o.videoPub}});return 1}
+const rlhEach=fn=>(S.groups||[]).forEach(g=>{if(!g||g.dis)return;try{gsWith(g.id,()=>{const on=S.srx&&S.srx.on;if(on)srxLeave();try{fn(g,null);const X=S.srx;((X&&X.list)||[]).forEach(sp=>{if(sp.st!='released'&&sp.pj&&sp.pj.status!='draft')srxWith(sp,()=>fn(g,sp))})}finally{if(on&&srxGet(on)&&srxGet(on).st!='released')srxEnter(on)}})}catch(e){console.error('rel-help',e)}});
+function rlhFix(){let n=0;rlhEach(()=>{n+=rlhFix1()});return n}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S&&S.groups)rlhFix()}catch(e){console.error(e)}return r}}
+// ---- 2. overdue releases ----------------------------------------------------------------------------------------------------------
+function rlhList(){const L=[];rlhEach((g,sp)=>{const p=S.pj;if(!p||p.status!='producing'||p.releaseDay==null||S.day<p.releaseDay)return;let pr=[];try{pr=readiness(p)}catch(e){}L.push({g:g.id,gn:g.name,sx:sp?sp.id:null,title:p.title||S.songs[p.mainId].title,d:p.releaseDay,pr})});return L}
+let RLH_C={};const rlhCur=()=>{const k=S.day+'|'+(Date.now()>>10);if(RLH_C.k!=k||RLH_C.s!==S)RLH_C={k,s:S,L:rlhList()};return RLH_C.L};
+const rlhBtn=(g,sx)=>`<button class="b p" onclick="rlhAuto('${g}',${sx?`'${sx}'`:'null'})">${RLH_T('Complete automatically and release today','เติมส่วนที่ขาดให้อัตโนมัติ แล้ววางขายวันนี้')}</button>`;
+function rlhCard(){const L=rlhCur();return L.map(z=>`<div class="c rlhc" data-notr role="status"><h3>${RLH_T(`“${esc(z.title)}” has not been released yet`,`ซิงเกิล “${esc(z.title)}” ยังไม่ได้วางขาย`)}</h3><p>${esc(z.gn)} · ${RLH_T('planned for','กำหนดวางขาย')} ${gmbDt(z.d)}. ${z.pr.length?RLH_T('These items are missing:','ยังขาดรายการต่อไปนี้'):RLH_T('Everything is ready.','ทุกอย่างพร้อมแล้ว')}</p>${z.pr.length?`<ul class="ms">${z.pr.slice(0,6).map(x=>`<li>${esc(typeof tr=='function'?tr(x):x)}</li>`).join('')}</ul>`:''}<div class="row">${rlhBtn(z.g,z.sx)}<button class="b" onclick="rlhOpen('${z.g}',${z.sx?`'${z.sx}'`:'null'})">${RLH_T('Open the production','เปิดหน้าผลิตซิงเกิล')}</button></div></div>`).join('')}
+function rlhOpen(g,sx){ui.mod=null;if(String(g)!=String(S.ag))gsSwitch((S.groups.find(x=>String(x.id)==g)||{}).id);if(sx)return srxOpen(sx);srxLeave();goView('music')}
+['dash','mvdept'].forEach(k=>{const f=V[k];if(f)V[k]=function(){const h=f.apply(this,arguments);try{return rlhCard()+h}catch(e){console.error(e);return h}}});
+// the message of the Release Day: which release it is about, and the button
+{const f=plAutoRelease;plAutoRelease=function(){const r=f.apply(this,arguments);try{const M=ui.plRel,p=S.pj;if(M&&M.t=='rel'&&M.g==null&&p){M.g=S.ag;M.sx=p.srx||null;M.ttl=p.title}}catch(e){}return r}}
+{const f=relHtml;relHtml=function(M){const p=S.pj,g=M.g??S.ag,sx=M.g!=null?M.sx:(p&&p.srx)||null,here=p&&g==S.ag&&(p.srx||null)==sx;let h='';
+ if(here||p&&M.g==null)h=f.apply(this,arguments);else h=`<h2 class="ht">Not ready for release</h2><ul class="ms">${M.pr.map(x=>`<li style="color:var(--err)">✗ ${esc(x)}</li>`).join('')}</ul><div class="row"></div>`;
+ const t=M.ttl||(p&&p.title);if(t)h=h.replace('</h2>',`</h2><p data-notr><b>“${esc(t)}”</b></p>`);const due=M.g!=null||(p&&p.releaseDay!=null&&S.day>=p.releaseDay);
+ return h+`<div class="row" data-notr>${due?rlhBtn(g,sx):''}${here?'':`<button class="b" onclick="rlhOpen('${g}',${sx?`'${sx}'`:'null'})">${RLH_T('Open the production','เปิดหน้าผลิตซิงเกิล')}</button>`}</div>`}}
+// ---- 3. complete and release --------------------------------------------------------------------------------------------------------
+function rlhCover(k,src){const c=S.cov[k],ok=c&&(c.layers||[]).some(l=>l.t=='m'&&get(l.mid));if(ok){c.status='confirmed';return}
+ if(src&&S.cov[src]){S.cov[k]=JSON.parse(JSON.stringify(S.cov[src]));S.cov[k].status='confirmed';return}
+ delete S.cov[k];ui.cvCtx=null;syncSaved();syncEds();const d=cgMake(newDesign(k),k,'all',cgUsed(k));if(d&&(d.layers||[]).some(l=>l.t=='m')){d.status='confirmed';S.cov[k]=JSON.parse(JSON.stringify(d))}}
+function rlhFill(p){const r0=render,t0=toast,v0=view,K=['cd','ed','cvCtx','es'],U=K.map(k=>ui[k]);render=toast=function(){};
+ try{usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||plReused(p,o))return;if(!o.ssv&&(!o.fm.saved||fmCheck(o).length)){if(fmCheck(o).length)fillTop(o);if(!fmCheck(o).length)o.fm.saved=true}else if(o.ssv&&!fmCheck(o).length)o.fm.saved=true;
+   if(o.video&&o.video!='none'&&!o.videoDone&&p.startDay!=null&&S.day-p.startDay>=21)o.videoDone=S.day});
+  p.types.forEach(t=>{const c=S.cov[t.name];if(!c||c.status!='confirmed'||!(c.layers||[]).some(l=>l.t=='m'))rlhCover(t.name)});
+  ((p.sale&&p.sale.eds)||[]).forEach(e=>{if(e.off||e.kind!='lim')return;const k=seEdKey(p,e);if(!S.cov[k]||S.cov[k].status!='confirmed')rlhCover(k,p.types[e.ti]&&p.types[e.ti].name)})
+ }finally{render=r0;toast=t0;view=v0;K.forEach((k,i)=>ui[k]=U[i])}}
+function rlhAuto(gid,sx){const g=(S.groups||[]).find(x=>String(x.id)==String(gid));if(!g)return;ui.mod=null;let left=null,done=0;
+ gsWith(g.id,()=>{const go=()=>{const p=S.pj;if(!p||p.status!='producing')return;if(!coverLock())rlhFill(p);left=readiness(p);if(!left.length){ui.cd=null;ui.ed=null;doRelease();done=rlhHas(p)||!S.pj||S.pj!==p}};
+  if(sx){const sp=srxGet(sx);if(sp)srxWith(sp,go)}else{srxLeave();go()}});
+ RLH_C={};if(!done&&left&&left.length)ui.mod={t:'rel',pr:left,g:g.id,sx:sx||null};render()}
 
 </script>
 <script>
@@ -63618,7 +63656,7 @@ function glyImport(c,v,d,o={}){const by=mcolTxt(c.by&&c.by.n,24),name=mcolTxt(c.
 //  device are not accepted, so the Gallery shows creations of the game only.
 // =====================================================================================
 const glyImEl=u=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';i.onload=()=>ok(i);i.onerror=()=>no(new Error('picture'));i.src=u});
-async function glySvgEl(s){const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));try{const i=await glyImEl(u);try{await i.decode()}catch(e){}return i}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}}
+async function glySvgEl(s){const u=URL.createObjectURL(new Blob([svgFix(s)],{type:'image/svg+xml'}));try{const i=await glyImEl(u);try{await i.decode()}catch(e){}return i}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}}
 const glyCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // JPEG as base64, small enough for the server (the quality goes down, then the size)
 function glyJpg(c,max=270000){let q=.88,b='';for(let i=0;i<24;i++){b=c.toDataURL('image/jpeg',q).split(',')[1]||'';if(b.length>200&&b.length<=max)return b;if(q>.58)q-=.1;else{const d=glyCv(Math.round(c.width*.8),Math.round(c.height*.8));d.getContext('2d').drawImage(c,0,0,d.width,d.height);c=d;q=.8}}if(!b||b.length>max)throw new Error('picture');return b}

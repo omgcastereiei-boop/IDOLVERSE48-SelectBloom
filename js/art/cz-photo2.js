@@ -16,8 +16,10 @@ function k2Side(k,y1,e){let s='',y=49;const n=Math.max(3,Math.round((y1-49)/3));
 const k2Sh=(k,n=5.2,ny=45.2)=>`M${Q(50-k*n)} ${ny}Q${Q(50-k*k2Hw(49)*.66)} 45.5 ${Q(50-k*(k2Hw(49)+.6))} 48.4`;
 // one front panel: neck → shoulder → side → hem → the points of the inner edge (distances from the centre line)
 const k2Panel=(k,y1,e,inn,n,ny)=>k2Sh(k,n,ny)+k2Side(k,y1,e)+inn.map(p=>p.length==4?`Q${Q(50-k*p[0])} ${Q(p[1])} ${Q(50-k*p[2])} ${Q(p[3])}`:`L${Q(50-k*p[0])} ${Q(p[1])}`).join('')+'Z';
-const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${x}/>`;
-const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${x}/>`;
+// an attribute written twice is an error in an SVG picture file (the whole picture stays empty), so x never repeats one
+const k2X=(x,...K)=>{if(!x)return'';K.forEach(k=>{if(x.includes(k+'='))x=x.replace(new RegExp('(^|\\s)'+k+'="[^"]*"','g'),' ')});return x};
+const k2P=(d,f,l,w=.36,x='')=>`<path d="${d}" fill="${f}"${l?` stroke="${l}" stroke-width="${w}" stroke-linejoin="round"`:''} ${l?k2X(x,'fill','stroke','stroke-width','stroke-linejoin'):k2X(x,'fill')}/>`;
+const k2S=(d,c,w=.4,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x.includes('stroke-linecap')?'':'stroke-linecap="round" '}${x.includes('stroke-linejoin')?'':'stroke-linejoin="round" '}${k2X(x,'fill','stroke','stroke-width')}/>`;
 const k2Btn=(x,y,r,c)=>`<circle cx="${Q(x)}" cy="${Q(y)}" r="${r}" fill="${c}" stroke="${czLine(c)}" stroke-width=".2"/><circle cx="${Q(x-r*.3)}" cy="${Q(y-r*.3)}" r="${Q(r*.32)}" fill="#fff" opacity=".75"/>`;
 const k2G=(x,y,s,g,r=0)=>`<g transform="translate(${Q(x)} ${Q(y)}) rotate(${Q(r)}) scale(${Q(s)})">${g}</g>`;
 // limb frame: at(t,u) = point at t along the limb, u across (-1..1, + = screen right when it hangs down)

@@ -12,7 +12,7 @@ const geT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const GX_URL=new Map();
 function gxHashS(s){let h=5381;for(let i=0;i<s.length;i+=7)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+':'+h}
 function gxAsImg(svg,cls,alt){try{if(typeof Blob=='undefined'||!URL.createObjectURL)return svg;if(!/xmlns=/.test(svg.slice(0,300)))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
- const k=gxHashS(svg);let u=GX_URL.get(k);if(!u){u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));GX_URL.set(k,u);if(GX_URL.size>14){const[k0,u0]=GX_URL.entries().next().value;GX_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},4000)}}
+ const k=gxHashS(svg);let u=GX_URL.get(k);if(!u){u=URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));GX_URL.set(k,u);if(GX_URL.size>14){const[k0,u0]=GX_URL.entries().next().value;GX_URL.delete(k0);setTimeout(()=>{try{URL.revokeObjectURL(u0)}catch(e){}},4000)}}
  return`<img class="${cls||'gxwimg'}" src="${u}" alt="${esc(alt||'')}" decoding="async">`}catch(e){console.error(e);return svg}}
 {const f=gxWide;gxWide=function(){const s=f.apply(this,arguments);return GX_RAW?s:gxAsImg(s,'gxwimg','')}}
 let GX_RAW=0;

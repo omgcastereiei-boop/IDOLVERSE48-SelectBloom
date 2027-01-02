@@ -258,7 +258,7 @@ function cvGrStop(i,v,del){snap();const l=SEL();if(!l)return;l.gr=l.gr||{on:1,c:
 function cvBg(k,v){snap();const b=ui.cd.bg;if(k=='loc'){b.type='loc';b.loc=v;b.lv=b.lv|0;if(b.lv>2)b.lv=0;b.tod=b.tod||'a';b.bz=1;b.bx=0;b.by=0}else if(k=='graphic'){b.type=v;}else b[k]=v;cvBgClamp(b);ui.sel='bg';ui.cvMulti=null;render()}
 function cvBgReset(){snap();const b=ui.cd.bg;b.bx=0;b.by=0;b.bz=1;toast('Background framing reset.');render()}
 // cached <img> previews for heavy art (location thumbnails)
-function cvImg(key,mk,w,h){let u=CVX.img[key];if(!u){try{u=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${mk()}</svg>`],{type:'image/svg+xml'}));CVX.img[key]=u}catch(e){return''}}return`<img src="${u}" alt="" loading="lazy" draggable="false">`}
+function cvImg(key,mk,w,h){let u=CVX.img[key];if(!u){try{u=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${svgFix(mk())}</svg>`],{type:'image/svg+xml'}));CVX.img[key]=u}catch(e){return''}}return`<img src="${u}" alt="" loading="lazy" draggable="false">`}
 const cvLocThumb=(k,v,t)=>cvImg(`loc:${k}:${v}:${t}`,()=>CVLOC.svg(k,v,t,'th'+k+v+t),512,683);
 // ---------------------------------------------------------------- layers panel drag & drop
 function cvLyDown(e,id){e.preventDefault();e.stopPropagation();const row=e.currentTarget.closest('.cvly'),list=row&&row.parentElement;if(!list)return;const rows=[...list.querySelectorAll('.cvly[data-lid]')],start=rows.indexOf(row),y0=e.clientY,hgt=row.getBoundingClientRect().height;

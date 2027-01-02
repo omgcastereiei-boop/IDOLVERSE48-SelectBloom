@@ -25,13 +25,13 @@ function saDraw(){const o=SAO;if(!o){SA_Q.length=0;SA_BZ=0;return}const up=saSee
  // nothing is prepared while somebody walks in, and the pauses between two pictures keep the animations smooth
  if(!up&&o.st&&o.i>=0&&(o.st[o.i]||{}).k=='walk'&&Date.now()-(o.t0||0)<1600)return void setTimeout(saDraw,150);const T0=performance.now();const at=SA_Q.indexOf(y);if(at>=0)SA_Q.splice(at,1);let src='',done=0;
  const fin=u=>{if(done)return;done=1;if(SA_IM.get(y.k)===y){y.url=u||src||y.ph;if(SAO&&SAO.el)SAO.el.querySelectorAll('img[data-sk]').forEach(e=>{if(e.dataset.sk==y.k)e.src=y.url})}else if(u)URL.revokeObjectURL(u);if(u&&src)setTimeout(()=>URL.revokeObjectURL(src),2000);else if(src)y.src=src;SA_BZ=0;if(SA_Q.length)setTimeout(saPump,!SAO||!SAO.st||SAO.rec||saSeenPic()?12:Math.max(40,Math.min(400,(performance.now()-T0)*1.2)))};
- const slow=g=>{try{src=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),8000);im.onerror=()=>{clearTimeout(t);fin('')};
+ const slow=g=>{try{src=URL.createObjectURL(new Blob([svgFix(g)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>fin(''),8000);im.onerror=()=>{clearTimeout(t);fin('')};
   im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=y.w;c.height=y.h;c.getContext('2d',{willReadFrequently:PT_AND}).drawImage(im,0,0,y.w,y.h);c.toBlob(b=>{c.width=c.height=0;fin(b?URL.createObjectURL(b):'')},y.op?'image/jpeg':'image/png',.9)}catch(e){console.error(e);fin('')}};im.src=src}catch(e){console.error(e);fin('')}};
  let g='';try{g=saSvg(y.mk)}catch(e){console.error(e)}if(!g)return fin('');
  // members are drawn on a background thread (pt-worker.js); places are drawn by the browser
  if(y.op||typeof PTW=='undefined'||!PTW.ok)return slow(g);ptRaster(g,y.w,y.h).then(b=>b?fin(URL.createObjectURL(b)):slow(g))}
 // places and LED pictures: needed at once, so the svg is shown until its bitmap is ready
-function saNow(k,mk,vb,w){let y=SA_IM.get(k);if(y)return y;const g=saSvg(mk);y=saRec(k,()=>g,vb,w,'f');y.op=1;if(!y.url)y.ph=URL.createObjectURL(new Blob([g],{type:'image/svg+xml'}));return y}
+function saNow(k,mk,vb,w){let y=SA_IM.get(k);if(y)return y;const g=saSvg(mk);y=saRec(k,()=>g,vb,w,'f');y.op=1;if(!y.url)y.ph=URL.createObjectURL(new Blob([svgFix(g)],{type:'image/svg+xml'}));return y}
 const saMem=id=>{const m=ctMem(id);return m||null},saNm=(id,a)=>{const m=saMem(id);return m?relNm(m):((a&&a.re&&a.re[id]&&a.re[id].n)||'—')};
 // everybody wears the costume shown on the profile (the latest single); a replay shows the one worn on that day
 const saWear=(m,fn)=>{const d=SAO&&SAO.a&&SAO.a.day,z=m.profCz;return d!=null&&z&&z.day!=null&&z.day>d&&typeof hxRun=='function'?hxRun({day:d},fn,null,[]):fn()};

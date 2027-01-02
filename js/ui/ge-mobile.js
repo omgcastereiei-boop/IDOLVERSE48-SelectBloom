@@ -78,14 +78,12 @@ function geChOf(e){const M=geMob(e),x=geSingleOf(e),F=e.final;if(F&&F.ch)return 
  R.rows.forEach(r=>{const mv=geMobV(e,r.id),C=(M.c||{})[r.id]||{};if(!mv)return;let uv=0,hv=0;for(const ft in C){const q=C[ft],a=q.T?q.Aw/q.T:1,U=Math.min(Math.max(q.E,q.Ed),q.T/a)*cf,k=ft=='oshi'?'regular':ft;uv+=U*(1-(q.T?q.O/q.T:0));hv+=q.H*cf;r.mv[k]=Math.round((r.mv[k]||0)+q.T*cf);r.mu[k]=Math.round((r.mu[k]||0)+U*(1-(q.T?q.O/q.T:0)))}
   const cv=r.votes;r.heavy=Math.round(Math.min(100,(r.heavy*cv+hv*100)/(cv+mv))*10)/10;r.votes=cv+mv;r.mob=mv;r.uv=Math.max(1,Math.min(r.votes,r.uv+Math.round(uv)));r.avg=Math.round(r.votes/r.uv*100)/100});
  const G=R.grp;G.votes+=M.cast;G.uv=Math.min(G.votes,G.uv+Math.round(Object.values(M.sv||{}).reduce((a,v)=>a+v,0)*cf));G.unused+=M.rights-M.cast;return R}}
-// ---- the player's own Bloom Social account -----------------------------------------------------------------------------------------
+// Only fans buy voting rights and vote. The player (the company) can neither buy nor cast votes.
 const gmbOpen=e=>!!(e&&e.mob&&e.st=='voting'&&!e.final&&S.day<e.vEnd);
-const gmbTx=(e,o)=>{const A=e.mob.me;A.tx.unshift({id:'BV-'+String(e.ed||1).padStart(2,'0')+'-'+String(++A.sq).padStart(4,'0'),d:S.day,...o});return A.tx[0]};
-// returns an error text or null; the whole transaction succeeds or nothing changes
-function gmbMeBuy(e,n){n=Math.floor(+n);if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!(n>=1))return gpT('Choose how many voting rights to buy.','เลือกจำนวนสิทธิ์ที่จะซื้อก่อน');
- const A=e.mob.me;if(A.b+n>GMB.MAX)return gpT(`One account can buy up to ${GMB.MAX} rights in an election. You can still buy ${GMB.MAX-A.b}.`,`หนึ่งบัญชีซื้อได้สูงสุด ${GMB.MAX} สิทธิ์ต่อการเลือกตั้ง ซื้อเพิ่มได้อีก ${GMB.MAX-A.b} สิทธิ์`);
- const y=n*GMB.YEN;if(!spend(y,`Bloom Social voting rights: ${e.name}`))return gpT('Not enough money.','เงินไม่พอ');A.b+=n;A.r+=n;e.mob.rights+=n;e.tokens+=n;e.mob.tr++;gmbIncome(e,n);gmbTx(e,{k:'buy',n,y});return null}
-function gmbMeVote(e,id,n){n=Math.floor(+n);id=+id;if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!geLive(e).includes(id))return gpT('This member is not a candidate.','เมมเบอร์คนนี้ไม่ได้ลงสมัคร');
- const A=e.mob.me;if(!(n>=1)||n>A.r)return gpT('You do not have that many voting rights.','สิทธิ์โหวตที่เหลืออยู่ไม่พอ');A.r-=n;A.u+=n;gmbCast(e,id,n);e.cast+=n;gmbTx(e,{k:'vote',n,m:id});return null}
+// the first version let the player buy rights: what was not used yet is refunded; votes already cast stay valid
+function gmbRefund(){(S.groups||[]).forEach(g=>{const G=gsCtx(g.id,'ge');((G&&G.list)||[]).forEach(e=>{const A=e&&e.mob&&e.mob.me;if(!A)return;const r=e.st=='voting'&&!e.final?Math.max(0,A.r||0):0;if(r){e.mob.rights-=r;e.tokens-=r;e.mob.rev-=r*GMB.NET;earn(r*(GMB.YEN-GMB.NET),`Refund of voting rights: ${e.name}`)}delete e.mob.me})})}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)gmbRefund()}catch(e){console.error(e)}return r}}
+// what fans did each day (the last 14 days): [day, rights bought, votes cast]
+{const f=geDay;geDay=function(e){const r=f.apply(this,arguments);try{const M=e&&e.mob;if(M){const L=M.lg=M.lg||[],a=L.reduce((x,z)=>x+z[1],M.l0?M.l0[0]:0),b=L.reduce((x,z)=>x+z[2],M.l0?M.l0[1]:0);if(!L.length||L.at(-1)[0]<S.day)L.push([S.day,Math.max(0,M.rights-a),Math.max(0,M.cast-b)]);while(L.length>14){const z=L.shift();M.l0=[(M.l0?M.l0[0]:0)+z[1],(M.l0?M.l0[1]:0)+z[2]]}}}catch(x){console.error(x)}return r}}
 // ---- finance ---------------------------------------------------------------------------------------------------------------------------------
 try{FX_KIND.mvote='Mobile voting'}catch(x){}

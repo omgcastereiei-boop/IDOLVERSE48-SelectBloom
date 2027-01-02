@@ -49,7 +49,9 @@ window.addEventListener('error',e=>{const t=e.target;if(!t||!t.tagName||!/^image
 //  · Finished pictures are kept on the device (IndexedDB "idolverse48-pics"), so opening the game again, or a game update that
 //    does not change the character art, does not draw them again. ART_V (index.html, written by tools/build.js) = art version.
 let PT_BURST=0;const PT_BY=new Map(),PT_STEP=[1,1.5,2,3];
-const ptU=svg=>URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+// HTML forgives an attribute written twice or a control character, a picture file does not: one such piece would empty the whole picture
+function svgFix(s){return String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/<[a-zA-Z][^<>]*>/g,t=>{const A=t.match(/\s[\w:-]+="/g);if(!A||A.length<2||new Set(A.map(x=>x.trim())).size==A.length)return t;const H=new Set();return t.replace(/\s([\w:-]+)="[^"]*"/g,(m,k)=>H.has(k)?'':(H.add(k),m))})}
+const ptU=svg=>URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));
 const ptImgTag=(url,vb)=>`<image href="${url}" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid meet"/>`;
 // the plain placeholder: one tiny bitmap per shape, shared by all pictures (an SVG file for each of the 300 pictures of a
 // hairstyle page kept a phone busy for many seconds before the first picture could appear). The address stays its own.

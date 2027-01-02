@@ -7,7 +7,7 @@
 //  device are not accepted, so the Gallery shows creations of the game only.
 // =====================================================================================
 const glyImEl=u=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';i.onload=()=>ok(i);i.onerror=()=>no(new Error('picture'));i.src=u});
-async function glySvgEl(s){const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));try{const i=await glyImEl(u);try{await i.decode()}catch(e){}return i}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}}
+async function glySvgEl(s){const u=URL.createObjectURL(new Blob([svgFix(s)],{type:'image/svg+xml'}));try{const i=await glyImEl(u);try{await i.decode()}catch(e){}return i}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}}
 const glyCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // JPEG as base64, small enough for the server (the quality goes down, then the size)
 function glyJpg(c,max=270000){let q=.88,b='';for(let i=0;i<24;i++){b=c.toDataURL('image/jpeg',q).split(',')[1]||'';if(b.length>200&&b.length<=max)return b;if(q>.58)q-=.1;else{const d=glyCv(Math.round(c.width*.8),Math.round(c.height*.8));d.getContext('2d').drawImage(c,0,0,d.width,d.height);c=d;q=.8}}if(!b||b.length>max)throw new Error('picture');return b}

@@ -21,7 +21,7 @@ function cvpScan(){let next=null;document.querySelectorAll('img[data-cvp]:not([s
 function cvpMake(k){const j=CVP_JOB.get(k);CVP_BUSY=1;let src='',ended=false;
  const end=u=>{if(ended)return;ended=true;CVP_BUSY=0;CVP_URL.set(k,u);cvpFill(k,u);if(u!=src&&src)setTimeout(()=>URL.revokeObjectURL(src),3000);cvpTrim();setTimeout(cvpScan,PT_WK?20:0)};
  try{let svg;PT_RAW++;try{svg=coverSvg(j.d,{only:j.L,nobg:j.nobg,size:j.px})}finally{PT_RAW--}svg=svg.replace(/style="display:block[^"]*"/,'');
-  src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>end(src),6000);
+  src=URL.createObjectURL(new Blob([svgFix(svg)],{type:'image/svg+xml'}));const im=new Image(),t=setTimeout(()=>end(src),6000);
   im.onerror=()=>{clearTimeout(t);end(src)};
   im.onload=()=>{clearTimeout(t);try{const c=document.createElement('canvas');c.width=j.px;c.height=Math.round(j.px*j.H/512);c.getContext('2d',{willReadFrequently:PT_AND}).drawImage(im,0,0,c.width,c.height);c.toBlob(b=>end(b?URL.createObjectURL(b):src),'image/png')}catch(e){end(src)}};im.src=src}catch(e){console.error(e);end(src)}}
 function cvpTrim(){if(CVP_URL.size<=500)return;const used=new Set([...document.querySelectorAll('img[data-cvp]')].map(e=>e.dataset.cvp));let n=100;for(const[k,u]of CVP_URL){if(n<=0)break;if(used.has(k))continue;CVP_URL.delete(k);n--;setTimeout(()=>URL.revokeObjectURL(u),1000);
