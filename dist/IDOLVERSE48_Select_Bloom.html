@@ -23221,7 +23221,8 @@ function xmTT(gid){let L=[];try{gsWith(gid,()=>{const x=(S.singles||[]).slice(-1
  r.subs=subs;return out}}
 {const f=xmApply;xmApply=function(r,size){try{if(r&&r.status=='open'&&r.ch!='mp'&&(r.acts||[]).includes('live')&&!(typeof bkOpen=='function'&&bkOpen(r))){const B=xmTT(xmGid(r));if(B.length)size=B.length;
   const cur=r.mode=='org'?(r.req||[]).map(q=>q.mid):((r.draft&&r.draft.sel)||[]);if(cur.length&&cur.length==B.length&&cur.every(id=>{const m=get(id);return m&&isPlay(m)&&(+m.en||0)>=0&&xeFree(id,r.day,r.id)})&&B.every(id=>cur.includes(id)||(r.subs&&Object.values(r.subs).includes(id))))return true;
-  if(r.draft&&r.draft.songs)r.draft.songs=[]}}catch(e){}return f.call(this,r,size)}}
+  // another lineup: the chosen songs stay (they used to be emptied on every redraw when the lineup could not be completed); only positions follow the new members
+  const D=r.draft,was=D&&(D.sel||[]).join(),out=f.call(this,r,size);if(D&&D.songs&&(D.sel||[]).join()!=was)D.songs.forEach(z=>{if(z.center!=null&&D.sel.includes(z.center))return;const X=xeOrigOrder(z.gid,z.song,D.sel);z.center=X.cen[0]??null;z.c2=X.cen[1]??null;z.o=X.O});return out}}catch(e){console.error(e)}return f.call(this,r,size)}}
 // positions: a replacement stands where the member she replaces stood
 let XM_SUBS=null;
 {const f=xeOrigOrder;xeOrigOrder=function(gid,song,ids){let subs=XM_SUBS;if(!subs){try{const r=xeGet(ui.xe);subs=r&&r.subs}catch(e){}}if(!subs||!Object.keys(subs).length)return f.apply(this,arguments);
