@@ -9,7 +9,7 @@ body.gls-on{overflow:hidden}
 .gls-sc{width:1600px;height:900px}.gls-sc>*{position:absolute}
 .gls-sc .bg,.gls-sc .se,.gls-sc .st,.gls-sc .sg,.gls-sc .sp{left:0;top:0;width:1600px;height:900px}.gls-sc .led{left:446px;top:34px;width:708px;height:226px}
 .gls-sc canvas.fa{left:0;width:1600px;height:132px;animation:glsB 1.1s ease-in-out infinite}
-.gls-sc .mv{left:0;top:0;width:0;height:0}.wk{position:absolute;left:0;top:0;width:96px;height:202px;transform-origin:50% 95%}.wk canvas{position:absolute;inset:0;width:96px;height:202px}.wk canvas+canvas{opacity:0}
+.gls-sc .mv{left:0;top:0;width:0;height:0}.gls-wk{position:absolute;left:0;top:0;width:96px;height:202px;transform-origin:50% 95%}.gls-wk canvas{position:absolute;inset:0;width:96px;height:202px}.gls-wk canvas+canvas{opacity:0}
 .gls-sc .sg.dn{animation:glsD .62s ease-in-out infinite;transform-origin:50% 84%}
 .gls-set{width:960px;height:540px;transition:opacity .35s}.gls-set>.bg{position:absolute;inset:0;width:960px;height:540px}.gls-set.stage>.bg,.gls-set.desk>.bg{filter:blur(2.500px) brightness(.82)}.gls-set .bk{position:absolute;inset:0;filter:blur(1.500px) brightness(.86)}
 .gls-set .fg{position:absolute;inset:0;pointer-events:none}.gls-ac{position:absolute;transform-origin:50% 90%}.gls-ac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
