@@ -1892,3 +1892,12 @@ Management › Display, **off by default** (stored with the display options, not
 - `sw.js`: versioned game files (`?v=<hash>`) come from the device's own copy first, so opening the game again asks the server for the page only. A copy is kept only if its SHA-1 matches the version. The page itself is still network first, so updates arrive at once.
 - `_headers`: the browser may reuse js/css for 4 hours (also in browsers without a service worker).
 - Guide screenshots (`<script data-later>` in index.html, 2.8 MB) are downloaded when the Guide opens; the single-file build still contains them. Web fonts no longer block the start.
+
+## Concert Creation Studio
+
+Ordinary concerts and tour stops (`ksOn(C)`) are planned in eight steps, all by the player. Request Hour, election and Matsuri concerts keep their own editor. The records are the existing `S.cc.list`; the new fields are listed at the top of `js/ui/ks-core.js`. Old concerts have none of them and are read as before.
+
+- `js/ui/ks-core.js`: overseas halls, limits of each kind of building, stage plan → measurements (`ksD`), costs (`ksProdRows` inside `ccCost`), quality, demand, venue booking with deposit (`C.bk`), checks (`ccErrs`, `ksFmCheck`), status (`ksStat`), confirmation, results. Concerts with `C.v3` are never filled in by the game (positions, tickets, costumes, setlists).
+- `js/ui/ks-prod.js`: one song: clock (`KS_CK`), dance, light, screens, walking routes, the picture box `ksBox` (mounted after every render by `ksMount`). Light and screens may follow the parts of a song; a dance never does.
+- `js/ui/ks-ui.js`: the eight steps, panel of a song, formation board (metres, free positions), results. `js/ui/ks-home.js`: overview, projects, calendar, venues, history, library. `css/ks.css`.
+- `js/art/cst-rig.js`: turns a member and the costume into a jointed figure; the dance loops are `DNC_LOOPS`. `js/art/cst-gl.js`: WebGL stage (venue, audience, lights, LED); `CST.open(el, show)`. Without WebGL the still picture `ccStageSvg` is shown.
