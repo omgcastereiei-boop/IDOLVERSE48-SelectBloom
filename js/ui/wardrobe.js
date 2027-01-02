@@ -33,7 +33,7 @@ function wdHarm(a,b){const A=wdHsl(a),B=wdHsl(b),n=(k,H)=>WD_NEUT.has(k)||H.c<.1
 // ---- random numbers: the first wardrobe of a member is always the same -----------------------------------------------------------------------------
 const wdRng=s=>{let a=(s>>>0)||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
 const wdP=(a,r)=>a[Math.floor(r()*a.length)],wdWt=(L,r)=>{const T=L.reduce((a,x)=>a+x[1],0);let z=r()*T;for(const x of L){z-=x[1];if(z<=0)return x[0]}return L.length?L[L.length-1][0]:null};
-const wdMale=m=>{try{return mlIs(ap(m))}catch(e){return m.gender=='m'}},wdTc=t=>t>=25?0:t>=18?1:t>=10?2:3;
+const wdMale=m=>{try{return mlIs(ap(m&&m._pd&&typeof prdLive=='function'?prdLive(m):m))}catch(e){return m.gender=='m'}},wdTc=t=>t>=25?0:t>=18?1:t>=10?2:3;
 const WD_PF={Genki:[['cute',4],['sporty',3],['trendsetter',2]],Cool:[['cool',5],['trendsetter',2],['elegant',2]],Shy:[['feminine',3],['cute',3],['elegant',1]],Elegant:[['elegant',5],['feminine',3],['cool',1]],Airhead:[['cute',3],['feminine',2],['trendsetter',2],['sporty',1]],Serious:[['elegant',2],['cool',3],['sporty',2]]};
 function wdFams(m,r){const mal=wdMale(m),L=Object.keys(WD_FAM).filter(k=>!(mal&&k=='feminine')).map(k=>[k,.7+(((WD_PF[m.pers]||[]).find(x=>x[0]==k)||[])[1]||0)]),n=r()<.3?3:2,o=[];while(o.length<n){const k=wdWt(L.filter(x=>!o.includes(x[0])),r);o.push(k)}return o}
 const wdStyles=fam=>Object.keys(WD_ST).map(k=>{const f=WD_ST[k][2].split(' '),i=fam.findIndex(x=>f.includes(x));return[k,i<0?.12:i==0?3:2]});

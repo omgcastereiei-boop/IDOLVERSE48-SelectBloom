@@ -2449,13 +2449,9 @@ img.ptth{pointer-events:none;user-select:none}
 @media (max-width:560px){.cvladder{grid-template-columns:repeat(3,1fr)}}
 .ccpicv img.ccart{display:block;width:100%;height:auto}
 /* ---- gender expansion: producer character, audition gender, profile ---- */
-.gdprd{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px;border:1px dashed var(--line,#e5d6e6);border-radius:14px;margin:8px 0;background:#fff8}
-.gdprdv svg{width:100%;height:auto}
-.gdprdf{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
-.gdprdf>b,.gdprdf>.row{grid-column:1/-1}
-.gdprdf label{display:flex;flex-direction:column;gap:2px;font-size:11px;min-width:0}
-.gdprdf select{width:100%;min-width:0}
-@media(max-width:520px){.gdprd{grid-template-columns:84px 1fr}.gdprdf{grid-template-columns:1fr}}
+.gdprd{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:center;padding:10px;border:1px dashed var(--line,#e5d6e6);border-radius:14px;margin:8px 0;background:#fff8}
+.gdprdv{border:0;padding:0;background:none;cursor:pointer}.gdprdv svg{width:100%;height:auto;display:block}
+.gdprdf{display:grid;gap:8px;justify-items:start}.gdprdf .row{gap:6px}
 .gdprdc{display:flex;align-items:center;gap:10px}.gdprdc>div:nth-child(2){flex:1;display:flex;flex-direction:column}
 .gdprdcv svg{width:56px;height:auto;border-radius:12px}
 .gdprof{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
@@ -3127,6 +3123,7 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 .fgh{margin-top:8px}.fgnum{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.fgnear{display:flex;gap:10px;margin:6px 0}.fgnear svg,.fgnear img{width:84px;height:auto;border-radius:10px}
 
 .rmset{justify-content:space-between;flex-wrap:nowrap;gap:10px;min-height:48px}.rmset .lbl{flex:1;min-width:0}.rmset .lbl small{display:block;font-weight:400}.rmset .b{min-width:64px;min-height:44px}
+.ttnew .ttl>b,.ttnew .ttl>small{display:block}
 
 </style>
 <style>
@@ -3772,6 +3769,13 @@ body.nomo .casl1{transition:none}
 .casbar .cascn{border-color:#dcc3e6;color:#6a3f86}.casrx{position:absolute;right:8px;top:6px;width:36px;min-height:36px!important;padding:0!important;display:grid;place-items:center;border-radius:50%!important}.casrx svg{width:18px;height:18px}.casrmb{position:fixed;inset:0;z-index:2;border:0;background:rgba(60,40,80,.18);cursor:default}.casst:has(.casrm.on) .casact{z-index:3}
 @media(max-width:899px){.casbar .cascn svg{display:none}.casbar .cascn{padding:0 9px;font-size:12px}.casbar.ed .casfs{display:none}}
 .casrm>b:first-of-type{min-height:34px;display:flex;align-items:center;padding-right:44px}
+/* producer (prd-look.js) */
+.prdgd{display:flex;align-items:center;gap:6px;padding:2px 2px 10px;margin-bottom:8px;border-bottom:1px solid var(--ln)}.prdgd b{font-size:13px;margin-right:4px}
+.prdmb{grid-column:1/-1;flex-direction:row!important;gap:10px!important;padding:5px 12px!important;border-color:var(--ln)!important}.prdmb.on{border-color:var(--pk)!important}
+.prdol svg{width:100%;height:auto}
+.casapp.prdnew .casl1{display:none}.casapp.prdnew .caswho{pointer-events:none}.casapp.prdnew .caswho>svg:last-child{display:none}
+@media(min-width:900px){.casapp.prdnew:not(.imm){grid-template-columns:minmax(0,1fr) min(44vw,620px)}}
+.casapp.prdnew .caswho svg:last-child:not(:first-child){display:none}
 
 </style>
 <style>
@@ -43576,14 +43580,11 @@ const GDR_PRD_OUT=[['suit','Business suit','สูทธุรกิจ'],['smar
 function gdrPrdCd(g,o){const P=czPiece,b=GDR_PRD_CD[g=='m'?'m':'f']();if(o=='smart'){b.outer=P('cardigan','#d9c7a8');b.nck={};b.bottom=g=='m'?P('pants','#3a4256'):P('flared','#3a4256')}if(o=='casual'){b.outer={t:'none'};b.top=P('ptee','#f2f2f2');b.collar={t:'none'};b.sleeve=P('short','#f2f2f2');b.nck={};b.bottom=P('pants','#4a5a7a');b.shoes=P('sneakers','#ffffff');b.legs={t:'none'}}return b}
 function gdrPrdDef(g){const a=g=='m'?{...gdrMaleAp({hc:0,ec:0,sk:1}),bk:gdrPick(MH_ALL.slice(0,10)),hc:0,bt:2}:{bk:1,ft:1,hc:1,ec:0,ey:1,br:1,bc:-1,mo:0,sk:1};a.cd=gdrPrdCd(g,'suit');a.out='suit';return{gender:g,ap:a}}
 function gdrPrd(){const f=ui.ng=ui.ng||{};if(!f.prd)f.prd=gdrPrdDef('m');return f.prd}
-function gdrPrdSet(k,v){const P=S&&!ui.t&&ui.mod&&ui.mod.prd?S.prdc:gdrPrd();if(!P)return;if(!P.ap)P.ap=gdrPrdDef(P.gender=='m'?'m':'f').ap;if(k=='gender'){const n=gdrPrdDef(v);P.gender=v;P.ap=n.ap}else if(k=='out'){P.ap.out=v;P.ap.cd=gdrPrdCd(P.gender,v)}else P.ap[k]=+v;if(S&&ui.mod&&ui.mod.prd)ui.mod.h=gdrPrdEdit(S.prdc,1);render()}
-function gdrPrdEdit(P,inGame){if(!P)P={};if(!P.ap||typeof P.ap!="object"){const n=gdrPrdDef(P.gender=="m"?"m":"f");P.gender=P.gender||n.gender||"f";P.ap=n.ap}const a=P.ap,sel=(k,L,lab)=>`<label class="st">${lab}<select onchange="gdrPrdSet('${k}',this.value)">${L.map((n,i)=>`<option value="${i}" ${a[k]==i?'selected':''}>${esc(typeof n=='string'?n:n[0])}</option>`).join('')}</select></label>`;
- const m={id:770001,hue:210,name:'Producer',ap:a,_x:1};
- return`<div class="gdprd ${inGame?'':'ttfld'}"><div class="gdprdv">${chFull(m,2,3)}</div><div class="gdprdf"><b>${GDR_T('Producer character','ตัวละครโปรดิวเซอร์')}</b>
- <label class="st">${GDR_T('Gender','เพศ')}<select onchange="gdrPrdSet('gender',this.value)"><option value="m" ${P.gender=='m'?'selected':''}>${gdrName('m')}</option><option value="f" ${P.gender!='m'?'selected':''}>${gdrName('f')}</option></select></label>
- ${P.gender=='m'?gdrBtSel(a.bt,"gdrPrdSet('bt',this.value)",{...m,age:30},'prd'):''}${sel('fc',AP_FCN,GDR_T('Face shape','รูปหน้า'))}${sel('bk',BKN,GDR_T('Hairstyle','ทรงผม'))}${sel('ft',FTN,GDR_T('Fringe','หน้าม้า'))}${sel('hc',HC,GDR_T('Hair color','สีผม'))}${sel('ey',EYN,GDR_T('Eye shape','รูปตา'))}${sel('ec',EC,GDR_T('Eye color','สีตา'))}${sel('br',BRN,GDR_T('Eyebrows','คิ้ว'))}${sel('sk',['Fair','Light','Medium','Tan','Deep'],GDR_T('Skin tone','สีผิว'))}${sel('mo',['Gentle smile','Happy (eyes closed)','Calm','Pout','Sparkle'],GDR_T('Expression','สีหน้า'))}
- <label class="st">${GDR_T('Outfit','ชุด')}<select onchange="gdrPrdSet('out',this.value)">${GDR_PRD_OUT.map(([k,en,th])=>`<option value="${k}" ${a.out==k?'selected':''}>${GDR_T(en,th)}</option>`).join('')}</select></label>
- ${inGame?`<div class="row"><button class="b p" onclick="ui.mod=null;render()">${GDR_T('Done','เสร็จ')}</button></div>`:''}</div></div>`}
+// the look and the clothes are edited in the Appearance page, like a member (prd-look.js)
+function gdrPrdG(v){const f=ui.ng=ui.ng||{};if(gdrPrd().gender!=v)f.prd=gdrPrdDef(v);render()}
+function gdrPrdEdit(P){if(!P.ap||typeof P.ap!='object')Object.assign(P,gdrPrdDef(P.gender=='f'?'f':'m'));
+ return`<div class="gdprd ttfld"><button class="gdprdv" onclick="prdNew()" aria-label="${GDR_T('Edit appearance','แก้ไขรูปลักษณ์')}">${chFull({id:770001,hue:210,name:'Producer',ap:P.ap,_x:1},2,3)}</button><div class="gdprdf"><b>${GDR_T('Producer character','ตัวละครโปรดิวเซอร์')}</b><small class="st">${GDR_T('Choose the gender, then set the hair, face, eyes, body and clothes the same way as a member. It can be changed again at any time in the game.','เลือกเพศ แล้วแต่งผม หน้า ตา รูปร่าง และเสื้อผ้าได้แบบเดียวกับเมมเบอร์ เปลี่ยนใหม่ในเกมได้ตลอด')}</small>
+ <div class="row gdprdg" role="group" aria-label="${GDR_T('Gender','เพศ')}">${['m','f'].map(k=>`<button class="b ${P.gender==k?'p':''}" aria-pressed="${P.gender==k}" onclick="gdrPrdG('${k}')">${gdrName(k)}</button>`).join('')}</div><button class="b p" onclick="prdNew()">${GDR_T('Edit appearance','แก้ไขรูปลักษณ์')}</button></div></div>`}
 if(typeof ttNewHtml=='function'){const f=ttNewHtml;ttNewHtml=function(pg){let h=f.apply(this,arguments);try{const ng=ui.ng=ui.ng||{};
   if(pg=='new'){const grpRow=`<label class="ttfld"><span class="ttn">4</span><span class="ttl"><b>${GDR_T('First group type','ประเภทของวงแรก')}</b><small>${GDR_T('Female, male or mixed-gender idol group. It sets the default audition gender. More groups of any type can be added later.','วงไอดอลหญิง ชาย หรือวงผสม ใช้เป็นค่าเริ่มต้นของเพศผู้สมัครออดิชัน เพิ่มวงประเภทอื่นได้ภายหลัง')}</small>${gdrSel(ng.gg||'f',"ui.ng.gg=this.value")}</span></label>`;
    h=h.replace(/(<p class="st">[^<]*¥50,000,000|<p class="st">ทุนเริ่มต้น)/,grpRow+gdrPrdEdit(gdrPrd(),0)+'$1')}
@@ -43596,7 +43597,7 @@ if(typeof ttNewHtml=='function'){const f=ttNewHtml;ttNewHtml=function(pg){let h=
    if(P&&P.ap){if(!S.prdc)S.prdc={gender:P.gender=='m'?'m':'f',ap:P.ap};c.prod=real?{title:p.title,left:Math.max(0,(p.releaseDay??S.day)-S.day)}:null}
    if(p&&p.status=='producing'&&!real){const o=(c.songs||{})[p.mainId];if(o&&!o.rel&&!(o.slots||[]).some(x=>x!=null))delete c.songs[p.mainId];c.cal=(c.cal||[]).filter(e=>!(e.pid==p.id&&!e.done&&(e.type=='release'||e.type=='concert')));c.pj=null;c.prod=null}})}catch(e){console.error('producer',e)}return f.apply(this,arguments)}}
 function gdrPrdCard(){if(!S)return'';if(!S.prdc)S.prdc=gdrPrdDef('m');const P=S.prdc,m={id:770001,hue:210,name:S.producer||'Producer',ap:P.ap,_x:1};
- return`<div class="c gdprdc"><div class="gdprdcv">${pt(m,64)}</div><div><small class="st">${GDR_T('Producer','โปรดิวเซอร์')}</small><b>${esc(S.producer||'')}</b><small class="st">${gdrName(P.gender)} · ${esc(S.co||'')}</small></div><button class="b s" onclick="if(!S.prdc||!S.prdc.ap)S.prdc=gdrPrdDef('m');ui.mod={t:'html',prd:1,h:gdrPrdEdit(S.prdc,1)};render()">${GDR_T('Edit','แก้ไข')}</button></div>`}
+ return`<div class="c gdprdc"><div class="gdprdcv">${pt(m,64)}</div><div><small class="st">${GDR_T('Producer','โปรดิวเซอร์')}</small><b>${esc(S.producer||'')}</b><small class="st">${gdrName(P.gender)} · ${esc(S.co||'')}</small></div><button class="b s" onclick="prdOpen()">${GDR_T('Edit','แก้ไข')}</button></div>`}
 if(typeof V.dash=='function'){const f=V.dash;V.dash=function(){const h=f.apply(this,arguments);try{return gdrPrdCard()+h}catch(e){return h}}}
 
 // ---- male outfit collection (presets in the costume library; same mix-and-match pieces) -------------------------------------------
@@ -51817,7 +51818,7 @@ const bpkBig=(m,a)=>`<div class="bpkbig" data-notr><span class="bpkf">${bpkPic(m
 {const f=apBody;apBody=function(cat){if(cat!='body')return f.apply(this,arguments);const d=ui.draft,m=get(ui.cm);if(!d||!m||!mlIs(d))return'';
  return`<div class="c">${bpkBig(m,d)}<p class="st" data-notr>${bpkAdult(m)?GDR_T('The body shape changes every outfit. Muscle lines show where the clothes leave the skin open. To take the shirt off: Costume Studio › Tops.','รูปร่างมีผลกับทุกชุด ส่วนเส้นกล้ามเนื้อจะเห็นตรงที่ชุดเปิดผิว ถ้าอยากถอดเสื้อ ไปที่สตูดิโอชุด › เสื้อ'):GDR_T('The body shape changes every outfit. Members under 18 are shown in a tank top.','รูปร่างมีผลกับทุกชุด สมาชิกอายุต่ำกว่า 18 จะแสดงในเสื้อกล้าม')}</p>${bpkAdult(m)&&typeof pczOpen=='function'?`<button class="b s" data-notr onclick="pczOpen(${m.id});ui.czUC='u_top';render()">${GDR_T('Open Tops in the Costume Studio','เปิดหมวดเสื้อในสตูดิโอชุด')}</button>`:''}</div><div class="c">${bpkCards(m,d,i=>`apPick('bt',${i})`)}</div>`}}
 // ---- profile and producer: a picture button that opens the cards ----------------------------------------------------------------------
-function bpkToggle(k){ui.bpkO=ui.bpkO==k?null:k;if(ui.mod&&ui.mod.prd&&S&&S.prdc)ui.mod.h=gdrPrdEdit(S.prdc,1);render()}
+function bpkToggle(k){ui.bpkO=ui.bpkO==k?null:k;render()}
 gdrBtSel=function(v,on,m,k){const a=m.ap,open=ui.bpkO==k;return`<div class="bpkrow" data-notr><button class="bpkbtn" aria-expanded="${open}" onclick="bpkToggle('${k}')"><span class="bpkf">${bpkPic(mbBt(a),m,a,'f')}</span><span class="bpkt">${bpkPic(mbBt(a),m,a,'t')}</span><span class="bpkn"><small>${GDR_T('Body type','รูปร่าง')}</small><b>${esc(bpkName(mbBt(a)))}</b><i>${open?GDR_T('Close','ปิด'):GDR_T('Change','เปลี่ยน')}</i></span></button>${open?`<div class="bpkpan">${bpkCards(m,a,i=>on.replace('this.value',i))}</div>`:''}</div>`};
 // ---- Costume Studio › Tops --------------------------------------------------------------------------------------------------------------
 const bpkMan=()=>{try{const m=czPrevMember();return!!(m&&mlIs(ap(m))&&bpkAdult(m))}catch(e){return false}};
@@ -67429,7 +67430,7 @@ function wdHarm(a,b){const A=wdHsl(a),B=wdHsl(b),n=(k,H)=>WD_NEUT.has(k)||H.c<.1
 // ---- random numbers: the first wardrobe of a member is always the same -----------------------------------------------------------------------------
 const wdRng=s=>{let a=(s>>>0)||1;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
 const wdP=(a,r)=>a[Math.floor(r()*a.length)],wdWt=(L,r)=>{const T=L.reduce((a,x)=>a+x[1],0);let z=r()*T;for(const x of L){z-=x[1];if(z<=0)return x[0]}return L.length?L[L.length-1][0]:null};
-const wdMale=m=>{try{return mlIs(ap(m))}catch(e){return m.gender=='m'}},wdTc=t=>t>=25?0:t>=18?1:t>=10?2:3;
+const wdMale=m=>{try{return mlIs(ap(m&&m._pd&&typeof prdLive=='function'?prdLive(m):m))}catch(e){return m.gender=='m'}},wdTc=t=>t>=25?0:t>=18?1:t>=10?2:3;
 const WD_PF={Genki:[['cute',4],['sporty',3],['trendsetter',2]],Cool:[['cool',5],['trendsetter',2],['elegant',2]],Shy:[['feminine',3],['cute',3],['elegant',1]],Elegant:[['elegant',5],['feminine',3],['cool',1]],Airhead:[['cute',3],['feminine',2],['trendsetter',2],['sporty',1]],Serious:[['elegant',2],['cool',3],['sporty',2]]};
 function wdFams(m,r){const mal=wdMale(m),L=Object.keys(WD_FAM).filter(k=>!(mal&&k=='feminine')).map(k=>[k,.7+(((WD_PF[m.pers]||[]).find(x=>x[0]==k)||[])[1]||0)]),n=r()<.3?3:2,o=[];while(o.length<n){const k=wdWt(L.filter(x=>!o.includes(x[0])),r);o.push(k)}return o}
 const wdStyles=fam=>Object.keys(WD_ST).map(k=>{const f=WD_ST[k][2].split(' '),i=fam.findIndex(x=>f.includes(x));return[k,i<0?.12:i==0?3:2]});
@@ -67533,20 +67534,20 @@ const CAS={u:[],r:[],last:null,prev:'members',ask:null,imm:0},CAS_CAM={z:1,x:50,
 const casM=()=>get(ui.cm),casC=()=>ui.cas;
 function casLoad(m,c){const W=wdOf(m),U=ui.cas=Object.assign(ui.cas||{g:'ward',f:'',q:''},{m:m.id});U.oc=c||U.oc||{spring:'d',summer:'s',autumn:'d',winter:'w'}[seaOf(S.day)];casOutfit((W.o.find(o=>o.c==U.oc)||{}).i);CAS.u=[];CAS.r=[];CAS.last=null}
 function casOutfit(i){const U=casC(),W=wdOf(casM()),o=W.o.find(x=>x.i==i);U.oi=o?o.i:null;U.op=o?wdToks(W,o.p):[];U.o0=U.op.slice();if(o)U.oc=o.c;U.sel=null}
-const casOd=()=>{const U=casC();return JSON.stringify(U.op)!=JSON.stringify(U.o0)},casAd=()=>{const m=casM();return!!m&&JSON.stringify(ui.draft)!=JSON.stringify(ap(m))},casDirty=()=>!!ui.cas&&!!casM()&&(casAd()||casOd());
+const casOd=()=>{const U=casC();return JSON.stringify(U.op)!=JSON.stringify(U.o0)},casAd=()=>{const m=casM();return!!m&&JSON.stringify(ui.draft)!=JSON.stringify(ap(m))},casDirty=()=>!!ui.cas&&!!casM()&&(casAd()||casOd()||prdOn()&&prdCurOd());
 const casSnap=()=>JSON.stringify({d:ui.draft,o:casC().op,i:casC().oi,c:casC().oc,z:casC().o0});
-function casMark(){const s=casSnap(),l=CAS.last;if(l==null){CAS.last=s;return}if(l!=s){const a=JSON.parse(l),b=JSON.parse(s);if(a.i===b.i&&JSON.stringify([a.d,a.o])!=JSON.stringify([b.d,b.o])){CAS.u.push(l);if(CAS.u.length>60)CAS.u.shift();CAS.r=[]}CAS.last=s}}
+function casMark(){const s=casSnap(),l=CAS.last;if(l==null){CAS.last=s;return}if(l!=s){const a=JSON.parse(l),b=JSON.parse(s);if((a.i===b.i||prdOn())&&JSON.stringify([a.d,a.o])!=JSON.stringify([b.d,b.o])){CAS.u.push(l);if(CAS.u.length>60)CAS.u.shift();CAS.r=[]}CAS.last=s}}
 function casBack1(from,to){if(!from.length)return;const s=from.pop();to.push(casSnap());const q=JSON.parse(s),U=casC();ui.draft=q.d;U.op=q.o;U.oi=q.i;U.oc=q.c;U.o0=q.z;CAS.last=s;ui.apPk=null;render()}
 const casUndo=()=>casBack1(CAS.u,CAS.r),casRedo=()=>casBack1(CAS.r,CAS.u);
 // leaving something unsaved: ask first, then go on with what was asked
-function casGo(f){if(casDirty()){CAS.ask=f;render()}else f()}
+function casGo(f,all){if(prdOn()&&!all?casOd():casDirty()){CAS.ask=f;render()}else f()}
 function casAsk(v){const f=CAS.ask;CAS.ask=null;if(v=='save')casSave(1);else if(v=='drop'){ui.draft={...ap(casM())};casC().op=casC().o0.slice()}if(v!='stay'&&f)f();else render()}
 // "Cancel": back to what was saved. One press, and Undo brings the changes back.
 const casCan=()=>casDirty()||casC().oi==null&&casC().op.length>0;
 function casBackO(){const U=casC(),W=wdOf(casM());if(U.oi!=null){U.op=U.o0.slice();U.sel=null;return}const c=U.oc,o=W.o.find(x=>x.i==U.bo&&x.c==c)||W.o.find(x=>x.c==c);casOutfit(o&&o.i);U.oc=c}
 function casCancel(){const s=casSnap(),U=casC();ui.draft={...ap(casM())};casBackO();CAS.u.push(s);if(CAS.u.length>60)CAS.u.shift();CAS.r=[];CAS.last=casSnap();CAS.rm=0;U.sel=null;U.pre=0;U.del=U.ren=null;ui.apPk=null;toast(wdT('Changes cancelled.','ยกเลิกการแก้ไขแล้ว'));render()}
-const casMem=id=>casGo(()=>{ui.cm=+id;ui.draft={...ap(get(+id))};const U=casC();casLoad(get(+id),U.oc);if(innerWidth<900)U.pn=null;render()});
-const casLeave=()=>casGo(()=>{const v=CAS.prev&&CAS.prev!='creator'?CAS.prev:'members';casFsOff();view=v;render()});
+const casMem=id=>casGo(()=>{ui.cm=+id;ui.draft={...ap(get(+id))};const U=casC();casLoad(get(+id),U.oc);if(innerWidth<900)U.pn=null;render()},1);
+let casLeave=()=>casGo(()=>{const v=CAS.prev&&CAS.prev!='creator'?CAS.prev:'members';casFsOff();view=v;render()},1);
 function casSave(quiet){const m=casM(),U=casC(),W=wdOf(m),oc=casOd();if(casAd()){saveAp();CAS.lk=(CAS.lk||0)+1}if(oc||(U.oi==null&&U.op.length)){let o=W.o.find(x=>x.i==U.oi);const p=U.op.map(t=>wdPut(W,t));if(!o){o={i:++W.q,y:casSty(U.op),c:U.oc,p};if(U.oc=='l')o.ls=lvCasSt();W.o.push(o);U.oi=o.i}else{o.p=p;if(!o.n)o.y=casSty(U.op)||o.y}U.o0=U.op.slice()}CAS.last=casSnap();if(!quiet){toast(wdT(`${relNm(m)}: saved.`,`บันทึกของ ${relNm(m)} แล้ว`));render()}}
 const casSty=L=>{const T={};L.forEach(t=>((wdIt(wdTk(t).k)||{}).st||[]).forEach(k=>T[k]=(T[k]||0)+1));return(Object.entries(T).sort((a,b)=>b[1]-a[1])[0]||['mi'])[0]};
 // ---- clothes -----------------------------------------------------------------------------------------------------------------------------------------------
@@ -67565,7 +67566,7 @@ const casUse=p=>{const U=casC();U.op=p.slice();U.sel=null;render()};
 // ---- parts of the page --------------------------------------------------------------------------------------------------------------------------------------
 const casChip=(on,js,tx,c='')=>`<button class="cch ${on?'on':''} ${c}" ${on?'aria-pressed="true"':''} onclick="${js}">${tx}</button>`;
 function casMembers(){const U=casC(),q=(U.q||'').toLowerCase(),gs=[...new Set(S.members.map(m=>m.group))],L=S.members.filter(m=>(!U.f||(U.f=='t'?m.status=='trainee':U.f[0]=='g'?String(m.group)==U.f.slice(1):String(m.tid)==U.f.slice(1)))&&(!q||(m.name+' '+(m.stage||'')).toLowerCase().includes(q)));const tm=[];gs.forEach(g=>{const G=grp(g);(G&&G.teams||[]).forEach(t=>{if(t&&t.id!=null&&S.members.some(m=>m.tid==t.id))tm.push([t.id,(gs.length>1?G.name+' ':'')+t.name])})});
- return`<div class="casmh"><input type="search" value="${esc(U.q||'')}" placeholder="${wdT('Search members','ค้นหาสมาชิก')}" aria-label="${wdT('Search members','ค้นหาสมาชิก')}" oninput="casC().q=this.value;casFilter()"><select aria-label="${wdT('Filter','ตัวกรอง')}" onchange="casC().f=this.value;render()"><option value="">${wdT('All members','ทุกคน')}</option>${gs.length>1?gs.map(g=>`<option value="g${g}" ${U.f=='g'+g?'selected':''}>${esc((grp(g)||{}).name||'')}</option>`).join(''):''}${tm.map(([i,n])=>`<option value="m${i}" ${U.f=='m'+i?'selected':''}>${esc(n)}</option>`).join('')}<option value="t" ${U.f=='t'?'selected':''}>${wdT('Trainees','เด็กฝึก')}</option></select></div><div class="casml" data-sc="ml">${L.map(m=>`<button class="casmb ${m.id==ui.cm?'on':''}" data-n="${esc((m.name+' '+(m.stage||'')).toLowerCase())}" ${m.id==ui.cm?'aria-current="true"':''} onclick="casMem(${m.id})">${ptc(m,52)}<span>${esc(relNm(m))}</span></button>`).join('')||`<p>${wdT('No member matches.','ไม่พบสมาชิก')}</p>`}</div>`}
+ return`<div class="casmh"><input type="search" value="${esc(U.q||'')}" placeholder="${wdT('Search members','ค้นหาสมาชิก')}" aria-label="${wdT('Search members','ค้นหาสมาชิก')}" oninput="casC().q=this.value;casFilter()"><select aria-label="${wdT('Filter','ตัวกรอง')}" onchange="casC().f=this.value;render()"><option value="">${wdT('All members','ทุกคน')}</option>${gs.length>1?gs.map(g=>`<option value="g${g}" ${U.f=='g'+g?'selected':''}>${esc((grp(g)||{}).name||'')}</option>`).join(''):''}${tm.map(([i,n])=>`<option value="m${i}" ${U.f=='m'+i?'selected':''}>${esc(n)}</option>`).join('')}<option value="t" ${U.f=='t'?'selected':''}>${wdT('Trainees','เด็กฝึก')}</option></select></div><div class="casml" data-sc="ml">${S.prdc&&S.prdc.ap&&!q&&!U.f?`<button class="casmb prdmb ${ui.cm==PRD_ID?'on':''}" data-n="producer โปรดิวเซอร์ ${esc(prdMem().name.toLowerCase())}" onclick="casMem(${PRD_ID})">${ptc(prdMem(),52)}<span>${wdT('Producer','โปรดิวเซอร์')}</span></button>`:''}${L.map(m=>`<button class="casmb ${m.id==ui.cm?'on':''}" data-n="${esc((m.name+' '+(m.stage||'')).toLowerCase())}" ${m.id==ui.cm?'aria-current="true"':''} onclick="casMem(${m.id})">${ptc(m,52)}<span>${esc(relNm(m))}</span></button>`).join('')||`<p>${wdT('No member matches.','ไม่พบสมาชิก')}</p>`}</div>`}
 function casFilter(){const q=(casC().q||'').toLowerCase();document.querySelectorAll('.casapp .casmb').forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}
 const casBox=I=>WD_SB[I.sub]||WD_BOX[I.gr]||WD_BOX.full;
 const casPrv=m=>({...m,ap:{...ui.draft}});
@@ -67589,9 +67590,9 @@ function casEditor({q,I,t}){const U=casC(),K=Object.keys(WD_PAL),cs=U.cs&&U.cs<=
  <div class="caspal">${K.map(c=>`<button class="${val==c?'on':''}" style="background:${WD_PAL[c][0]}" title="${wdT(WD_PAL[c][1],WD_PAL[c][2])}" aria-label="${wdT(WD_PAL[c][1],WD_PAL[c][2])}" onclick="casEd('${f}','${c}')"></button>`).join('')}<label class="cascc" title="${wdT('Your own colour','เลือกสีเอง')}"><input type="color" value="${wdCol(val||'wh')}" aria-label="${wdT('Your own colour','เลือกสีเอง')}" oninput="casEd('${f}',this.value,1)" onchange="casEd('${f}',this.value)"></label></div>
  ${/^(tops|bottoms|full|outer)$/.test(I.gr)?`<h5>${wdT('Pattern','ลายผ้า')}</h5><div class="casrow">${casChip(!q.pat,"casEd('pat','')",wdT('Plain','สีพื้น'))}${Object.keys(WD_PAT).map(p=>casChip(q.pat==p,`casEd('pat','${p}')`,wdT(WD_PAT[p][3],WD_PAT[p][4]))).join('')}</div>`:''}</section>`}
 function casWard(){const U=casC(),m=casM(),W=wdOf(m),g=wdMale(m)?'m':'f',L=W.o.filter(o=>o.c==U.oc);if(U.pre)return casPre();if(U.oc=='l')return lvCasPage();
- return`<div class="castabs cats">${Object.keys(WD_CAT).map(c=>`<button class="${U.oc==c?'on':''}" onclick="casCat('${c}')"><span>${wdT(...WD_CAT[c])}</span><small>${W.o.filter(o=>o.c==c).length}</small></button>`).join('')}</div>
+ return`<div class="castabs cats">${Object.keys(WD_CAT).filter(c=>!(m._pd&&c=='l')).map(c=>`<button class="${U.oc==c?'on':''}" onclick="casCat('${c}')"><span>${wdT(...WD_CAT[c])}</span><small>${W.o.filter(o=>o.c==c).length}</small></button>`).join('')}</div>
  <div class="casnw"><button onclick="casNew()">${casI('rnd')}<span>${wdT('New outfit','ชุดใหม่')}</span></button><button onclick="casC().pre=1;render()">${casI('ward')}<span>${wdT('Ready-made outfits','ชุดสำเร็จรูป')}</span></button></div>
- <div class="casol">${U.oi==null?`<div class="casoc on"><button class="casop">${wdPic(m,U.op,WD_BOX.fig)}</button><b>${wdT('New, not saved yet','ชุดใหม่ ยังไม่บันทึก')}</b></div>`:''}${L.map(o=>{const on=o.i==U.oi,T=on?U.op:wdToks(W,o.p);return`<div class="casoc ${on?'on':''} ${o.x?'off':''}"><button class="casop" ${on?'aria-pressed="true"':''} onclick="casGo(()=>{casOutfit(${o.i});CAS.last=null;render()})">${wdPic(m,T,WD_BOX.fig)}</button>${U.ren==o.i?`<input class="casren" value="${esc(wdONm(o,W))}" maxlength="40" aria-label="${wdT('Name','ชื่อ')}" onkeydown="if(event.key=='Enter')this.blur()" onblur="casRen(this.value)">`:`<b>${esc(wdONm(o,W))}</b>`}<div class="casoa"><button class="${o.f?'on':''}" title="${wdT('Favourite: worn more often','ชุดโปรด: ใส่บ่อยขึ้น')}" aria-label="${wdT('Favourite','ชุดโปรด')}" aria-pressed="${!!o.f}" onclick="casO('fav',${o.i})">${casI('star')}</button><button class="${o.x?'':'on'}" title="${o.x?wdT('Not in the random rotation','ไม่อยู่ในการสุ่มชุด'):wdT('In the random rotation','อยู่ในการสุ่มชุด')}" aria-label="${wdT('Random rotation','การสุ่มชุด')}" aria-pressed="${!o.x}" onclick="casO('rot',${o.i})">${casI('loop')}</button><button title="${wdT('Rename','เปลี่ยนชื่อ')}" aria-label="${wdT('Rename','เปลี่ยนชื่อ')}" onclick="casO('ren',${o.i})">${casI('pen')}</button><button title="${wdT('Duplicate','ทำสำเนา')}" aria-label="${wdT('Duplicate','ทำสำเนา')}" onclick="casO('dup',${o.i})">${casI('copy')}</button><button class="del ${U.del==o.i?'sure':''}" title="${wdT('Delete','ลบ')}" aria-label="${wdT('Delete','ลบ')}" onclick="casO('del',${o.i})">${U.del==o.i?wdT('Delete?','ลบเลย?'):casI('bin')}</button></div></div>`}).join('')}</div>
+ <div class="casol">${U.oi==null&&(U.op.length||!m._pd)?`<div class="casoc on"><button class="casop">${wdPic(m,U.op,WD_BOX.fig)}</button><b>${wdT('New, not saved yet','ชุดใหม่ ยังไม่บันทึก')}</b></div>`:''}${L.map(o=>{const on=o.i==U.oi,T=on?U.op:wdToks(W,o.p);return`<div class="casoc ${on?'on':''} ${o.x?'off':''}"><button class="casop" ${on?'aria-pressed="true"':''} onclick="casGo(()=>{casOutfit(${o.i});CAS.last=null;render()})">${wdPic(m,T,WD_BOX.fig)}</button>${U.ren==o.i?`<input class="casren" value="${esc(wdONm(o,W))}" maxlength="40" aria-label="${wdT('Name','ชื่อ')}" onkeydown="if(event.key=='Enter')this.blur()" onblur="casRen(this.value)">`:`<b>${esc(wdONm(o,W))}</b>`}<div class="casoa"><button class="${o.f?'on':''}" title="${wdT('Favourite: worn more often','ชุดโปรด: ใส่บ่อยขึ้น')}" aria-label="${wdT('Favourite','ชุดโปรด')}" aria-pressed="${!!o.f}" onclick="casO('fav',${o.i})">${casI('star')}</button><button class="${o.x?'':'on'}" title="${o.x?wdT('Not in the random rotation','ไม่อยู่ในการสุ่มชุด'):wdT('In the random rotation','อยู่ในการสุ่มชุด')}" aria-label="${wdT('Random rotation','การสุ่มชุด')}" aria-pressed="${!o.x}" onclick="casO('rot',${o.i})">${casI('loop')}</button><button title="${wdT('Rename','เปลี่ยนชื่อ')}" aria-label="${wdT('Rename','เปลี่ยนชื่อ')}" onclick="casO('ren',${o.i})">${casI('pen')}</button><button title="${wdT('Duplicate','ทำสำเนา')}" aria-label="${wdT('Duplicate','ทำสำเนา')}" onclick="casO('dup',${o.i})">${casI('copy')}</button><button class="del ${U.del==o.i?'sure':''}" title="${wdT('Delete','ลบ')}" aria-label="${wdT('Delete','ลบ')}" onclick="casO('del',${o.i})">${U.del==o.i?wdT('Delete?','ลบเลย?'):casI('bin')}</button></div></div>`}).join('')}</div>
  <h5>${wdT('Her styles','สไตล์ของเธอ')}</h5><p class="casem">${wdT('The randomizer and Bloom Social choose clothes of these styles more often (up to three).','การสุ่มชุดและ Bloom Social จะเลือกเสื้อผ้าสไตล์เหล่านี้บ่อยขึ้น (ไม่เกินสามแบบ)')}</p><div class="casrow">${Object.keys(WD_FAM).map(k=>casChip(W.s.includes(k),`casFam('${k}')`,wdT(...WD_FAM[k]))).join('')}</div>`}
 const casCat=c=>casGo(()=>{const U=casC(),W=wdOf(casM());U.oc=c;U.li=0;U.del=U.ren=null;casOutfit((W.o.find(o=>o.c==c)||{}).i);U.oc=c;CAS.last=null;render()});
 function casPre(){const U=casC(),m=casM(),g=wdMale(m)?'m':'f',D=wdS(),st=U.ps||'all',mine=Array.isArray(D.mine)?D.mine:[],L=st=='mine'?mine.map(x=>({n:x.n,th:x.n,p:x.p})):WD_PRE.filter(x=>(x.g=='u'||x.g==g)&&(st=='all'||x.s==st));
@@ -67600,7 +67601,7 @@ function casPre(){const U=casC(),m=casM(),g=wdMale(m)?'m':'f',D=wdS(),st=U.ps||'
  <div class="casol">${L.map((x,i)=>`<div class="casoc"><button class="casop" onclick='casUse(${JSON.stringify(x.p)})'>${wdPic(m,x.p,WD_BOX.fig)}</button><b>${esc(wdT(x.n,x.th))}</b>${st=='mine'?`<div class="casoa"><button class="del" aria-label="${wdT('Delete','ลบ')}" onclick="wdS().mine.splice(${i},1);render()">${casI('bin')}</button></div>`:''}</div>`).join('')||`<p class="casem">${wdT('No presets yet. Dress a member, then keep the outfit here.','ยังไม่มีพรีเซ็ต แต่งตัวสมาชิกแล้วเก็บชุดไว้ที่นี่ได้')}</p>`}</div>`}
 // ---- preview ------------------------------------------------------------------------------------------------------------------------------------------------
 const CAS_BARE=/^(hair|hcol|face|eyes|brows|nose|mouth|makeup)$/;
-function casFig(){const m=casPrv(casM()),G=casC().g;if(G=='more'&&ui.apCat=='outfit')return CHAR_ASSETS.full(m);const r0=PT_RAW;PT_RAW=1;try{const h=fig(m,{pose:0,cd:casC().op.length?wdCd(CAS_BARE.test(G)?casC().op.filter(t=>!/^(glass|hat)$/.test((wdIt(wdTk(t).k)||{}).sub)):casC().op):wdCd(['pvTnk.0.wh','pvBks.0.gy'])});return h}finally{PT_RAW=r0}}
+function casFig(){const m=casPrv(casM()),G=casC().g;if(G=='more'&&ui.apCat=='outfit')return CHAR_ASSETS.full(m);const r0=PT_RAW;PT_RAW=1;try{const h=fig(m,{pose:0,cd:casC().op.length?wdCd(CAS_BARE.test(G)?casC().op.filter(t=>!/^(glass|hat)$/.test((wdIt(wdTk(t).k)||{}).sub)):casC().op):prdOn()&&ui.draft.cd?ui.draft.cd:wdCd(['pvTnk.0.wh','pvBks.0.gy'])});return h}finally{PT_RAW=r0}}
 const casVB=()=>{const w=120/CAS_CAM.z,h=212/CAS_CAM.z;return`${N2(CAS_CAM.x-w/2)} ${N2(CAS_CAM.y-h/2)} ${N2(w)} ${N2(h)}`};
 const casPrev=()=>`<svg class="casfig" viewBox="${casVB()}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(relNm(casM()))}"><ellipse cx="50" cy="181" rx="34" ry="5" fill="#8a5f9a" opacity=".16"/>${casFig()}</svg>`;
 function casDraw(){const e=document.getElementById('apprev');if(e)e.innerHTML=apPrevHtml()}
@@ -67616,7 +67617,7 @@ function casFs(){const d=document.documentElement;if(CAS.imm){CAS.imm=0;if(casFs
 function casFsOff(){CAS.imm=0;if(CAS.fs&&casFsEl())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}CAS.fs=0}
 function casSetG(k){const U=casC();U.g=k;U.pn='r';U.pre=0;U.del=U.ren=null;const G=CAS_G.find(x=>x[0]==k);if(G[3]=='a'){const L=G[4].filter(x=>AP_CATS.some(c=>c[0]==x));if(!L.includes(ui.apCat))ui.apCat=L[0]}CAS.ac=ui.apCat;if(/^(hair|hcol|face|eyes|brows|nose|mouth|makeup|head)$/.test(k)&&CAS_CAM.z<1.6){CAS_CAM.z=k=='hair'?1.9:2.5;CAS_CAM.x=50;CAS_CAM.y=k=='hair'?36:24}else if(/^(ward|cloth|shoes)$/.test(k)&&CAS_CAM.z>1.5)casCam('full');render();const b=document.querySelector('.casapp .casbd');if(b)b.scrollTop=0}
 function casBody(){const U=casC(),G=CAS_G.find(x=>x[0]==U.g)||CAS_G[0];if(G[0]=='ward')return casWard();if(G[3]=='w')return casItems(G[4]);
- const L=G[4].filter(k=>AP_CATS.some(c=>c[0]==k)),cat=L.includes(ui.apCat)?ui.apCat:(ui.apCat=L[0]);return`${L.length>1?`<div class="castabs">${L.map(k=>`<button class="${k==cat?'on':''}" onclick="ui.apCat='${k}';CAS.ac='${k}';render()">${AT_IC[k]?atIc(k):''}<span>${AP_CATS.find(c=>c[0]==k)[1]}</span></button>`).join('')}</div>`:''}<div class="atl casl"><div class="atbody" data-cat="${cat}">${casLz(()=>apBody(cat))}</div></div>`}
+ const L=G[4].filter(k=>AP_CATS.some(c=>c[0]==k)&&!(prdOn()&&/^(outfit|glk)$/.test(k))),cat=L.includes(ui.apCat)?ui.apCat:(ui.apCat=L[0]);return`${L.length>1?`<div class="castabs">${L.map(k=>`<button class="${k==cat?'on':''}" onclick="ui.apCat='${k}';CAS.ac='${k}';render()">${AT_IC[k]?atIc(k):''}<span>${AP_CATS.find(c=>c[0]==k)[1]}</span></button>`).join('')}</div>`:''}<div class="atl casl"><div class="atbody" data-cat="${cat}">${casLz(()=>apBody(cat))}</div></div>`}
 // a page of styles has hundreds of pictures: the ones on the screen are drawn at once, the others when the player scrolls to them
 const CAS_LZ=new Map();let CAS_LN=0;
 const casIo=typeof IntersectionObserver=='undefined'?null:new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;casIo.unobserve(e.target);const j=CAS_LZ.get(e.target.dataset.cz);if(!j)return;try{const t=document.createElement('template');t.innerHTML=pt(...j);const n=t.content.firstElementChild;if(n){n.dataset.cn=e.target.dataset.cn;e.target.replaceWith(n)}}catch(x){console.error('style picture',x)}}),{rootMargin:'350px 0px'});
@@ -67625,7 +67626,7 @@ function casLz(f){if(!casIo||typeof PT_WK!='undefined'&&PT_WK)return f();const o
 // categories added by other files that are in no group go to the last one
 function casGroups(){const all=new Set(CAS_G.flatMap(g=>g[3]=='a'?g[4]:[])),G=CAS_G.find(g=>g[0]=='more');AP_CATS.forEach(c=>{if(!all.has(c[0]))G[4].push(c[0])});return CAS_G.filter(g=>g[3]=='w'||g[4].some(k=>AP_CATS.some(c=>c[0]==k)))}
 // the member list is drawn once and kept while it is the same list
-const casLk=()=>[casC().f,S.members.length,S.members.reduce((a,m)=>(a*31+m.id)|0,7),UIP.lang,CAS.lk||0].join('|'),casOld=()=>{const e=document.querySelector('body>.casapp>.casl1');return e&&e.dataset.k==casLk()&&e.firstChild?e:null};
+const casLk=()=>[S.prdc?S.producer+(S.prdc.gender||''):'',casC().f,S.members.length,S.members.reduce((a,m)=>(a*31+m.id)|0,7),UIP.lang,CAS.lk||0].join('|'),casOld=()=>{const e=document.querySelector('body>.casapp>.casl1');return e&&e.dataset.k==casLk()&&e.firstChild?e:null};
 function casHtml(){const m=casM(),U=casC(),W=wdOf(m),o=W.o.find(x=>x.i==U.oi),Gs=casGroups(),d=casDirty(),s=seaOf(S.day),bt=(k,js,en,th,key,dis)=>`<button onclick="${js}" ${dis?'disabled':''} title="${wdT(en,th)}${key?' ('+key+')':''}" aria-label="${wdT(en,th)}">${casI(k)}</button>`;
  return`<div class="casapp ${CAS.imm?'imm':''} ${U.pn=='l'?'pl':U.pn=='r'||U.pn==null?'pr':'p0'}" data-k="${m.id}|${U.g}|${U.sub||''}|${U.s2||''}|${ui.apCat}|${U.pre?1:0}|${U.oc}" data-sea="${s}"><header class="casbar ${casCan()?'ed':''}"><button class="casbk" onclick="casLeave()">${casI('back')}<span>${wdT('Back','กลับ')}</span></button><button class="caswho" onclick="casC().pn=casC().pn=='l'?'r':'l';render()" aria-expanded="${U.pn=='l'}">${ptc(m,36)}<b>${esc(relNm(m))}</b>${casI('down')}</button><h2>${wdT('Appearance','แต่งตัวสมาชิก')}</h2><i></i>${bt('undo','casUndo()','Undo','ย้อนกลับ','Ctrl+Z',!CAS.u.length)}${bt('redo','casRedo()','Redo','ทำซ้ำ','Ctrl+Y',!CAS.r.length)}<button class="casfs" onclick="casFs()" title="${wdT('Full screen','เต็มจอ')}">${casI('full2')}<span>${wdT('Full screen','เต็มจอ')}</span></button>${casCan()?`<button class="cascn" onclick="casCancel()">${casI('x')}<span>${wdT('Cancel','ยกเลิก')}</span></button>`:''}<button class="cassv ${d?'on':''}" onclick="casSave()">${casI('sav')}<span>${wdT('Confirm & Save','ยืนยันและบันทึก')}</span></button></header>
  <aside class="casl1" data-k="${casLk()}" aria-label="${wdT('Members','สมาชิก')}">${casOld()?'':casMembers()}</aside>
@@ -67636,7 +67637,7 @@ function casHtml(){const m=casM(),U=casC(),W=wdOf(m),o=W.o.find(x=>x.i==U.oi),Gs
  <div class="casnm"><em>${esc(relNm(m))}</em><b>${o?esc(wdONm(o,W)):wdT('New outfit','ชุดใหม่')}</b><small>${wdT(...WD_CAT[U.oc])}${d?' · '+wdT('not saved yet','ยังไม่บันทึก'):''}</small></div></section>
  <aside class="casr" aria-label="${wdT('Categories','หมวด')}"><button class="cashd" onclick="casC().pn=casC().pn=='0'?'r':'0';render()" aria-label="${wdT('Show or hide the panel','แสดงหรือซ่อนแผง')}"><i></i></button><nav class="casnav" data-sc="nv">${Gs.map(g=>`<button class="${U.g==g[0]?'on':''}" ${U.g==g[0]?'aria-current="true"':''} onclick="casSetG('${g[0]}')">${casI(g[0])}<span>${wdT(g[1],g[2])}</span></button>`).join('')}</nav><div class="casbd" data-sc="bd">${casBody()}</div></aside>
  ${CAS.ask?`<div class="casask" role="dialog" aria-modal="true"><div><b>${wdT(`${relNm(m)} has changes that are not saved.`,`${relNm(m)} มีการแก้ไขที่ยังไม่บันทึก`)}</b><button class="p" onclick="casAsk('save')">${wdT('Save and continue','บันทึกแล้วไปต่อ')}</button><button onclick="casAsk('drop')">${wdT('Discard changes','ทิ้งการแก้ไข')}</button><button onclick="casAsk('stay')">${wdT('Keep editing','แก้ไขต่อ')}</button></div></div>`:''}</div>`}
-{const f=V.creator;V.creator=function(){if(!S.members.length)return f.apply(this,arguments);if(!get(ui.cm)||!ui.draft){ui.cm=get(ui.cm)?ui.cm:S.members[0].id;ui.draft={...ap(get(ui.cm))}}
+{const f=V.creator;V.creator=function(){if(!S.members.length&&!prdOn())return f.apply(this,arguments);if(!get(ui.cm)||!ui.draft){ui.cm=get(ui.cm)?ui.cm:S.members[0].id;ui.draft={...ap(get(ui.cm))}}
  try{const on=mlIs(ui.draft),i=AP_CATS.findIndex(c=>c[0]=='body');if(on&&i<0){const j=AP_CATS.findIndex(c=>c[0]=='skin');AP_CATS.splice(j<0?AP_CATS.length:j,0,['body','Body & muscles'])}else if(!on&&i>=0)AP_CATS.splice(i,1)}catch(e){console.error(e)}
  const first=!ui.cas||ui.cas.g==null;if(!ui.cas||ui.cas.m!=ui.cm)casLoad(get(ui.cm));
  // another page opened a category of the old editor
@@ -67646,7 +67647,7 @@ function casHtml(){const m=casM(),U=casC(),W=wdOf(m),o=W.o.find(x=>x.i==U.oi),Gs
 {const f=render;render=function(){if(typeof view!='undefined'&&view!='creator'&&!/^(profcz|title)$/.test(view))CAS.prev=view;const r=f.apply(this,arguments);try{const old=document.body.querySelector(':scope>.casapp'),nw=document.querySelector('#app .casapp');if(view=='creator'&&nw){const P={},k=old&&old.dataset.k;if(old)old.querySelectorAll('[data-sc]').forEach(e=>P[e.dataset.sc]=[e.scrollTop,e.scrollLeft]);if(old){const l0=old.querySelector('.casl1'),l1=nw.querySelector('.casl1');if(!l1.firstChild&&l0){l1.replaceWith(l0);l0.querySelectorAll('.casmb').forEach(b=>{const on=b.getAttribute('onclick')==`casMem(${ui.cm})`;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}old.querySelectorAll('.casren').forEach(e=>e.onblur=null);old.remove()}document.body.appendChild(nw);document.body.classList.add('casopen');nw.querySelectorAll('[data-sc]').forEach(e=>{const q=P[e.dataset.sc];if(q&&(e.dataset.sc!='bd'||k==nw.dataset.k)){e.scrollTop=q[0];e.scrollLeft=q[1]}});if(!old){const b=nw.querySelector('.casnav .on');if(b)b.scrollIntoView({block:'nearest',inline:'center'})}casFilter();if(casIo)nw.querySelectorAll('svg[data-cz]').forEach(e=>casIo.observe(e))}else if(old&&(view!='creator'||!S||!S.members.length)){old.remove();document.body.classList.remove('casopen');casPt.clear();if(view!='profcz')ui.cas=view=='creator'?ui.cas:null}}catch(e){console.error(e)}return r}}
 {const f=mlDecorate;mlDecorate=function(){if(view=='creator')return;return f.apply(this,arguments)}}
 window.addEventListener('keydown',e=>{if(typeof view=='undefined'||view!='creator'||!ui.cas||ui.mod)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!='range')return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;let f=null;
- if(c&&k=='z')f=e.shiftKey?casRedo:casUndo;else if(c&&k=='y')f=casRedo;else if(c&&k=='s')f=()=>casSave();else if(c||e.altKey)return;else if(k=='+'||k=='=')f=()=>casCam('in');else if(k=='-')f=()=>casCam('out');else if(k=='f')f=()=>casCam('face');else if(k=='b'||k=='0')f=()=>casCam('full');else if(k=='r')f=()=>casRnd('');else if(k=='['||k==']')f=()=>{const L=S.members,i=L.findIndex(m=>m.id==ui.cm);casMem(L[(i+(k==']'?1:-1)+L.length)%L.length].id)};else if(k=='escape')f=()=>{if(CAS.ask)casAsk('stay');else if(CAS.rm){CAS.rm=0;render()}else if(CAS.imm)casFs();else if(ui.cas.pn=='l'){ui.cas.pn='r';render()}else casLeave()};if(f){e.preventDefault();e.stopPropagation();f()}},true);
+ if(c&&k=='z')f=e.shiftKey?casRedo:casUndo;else if(c&&k=='y')f=casRedo;else if(c&&k=='s')f=()=>casSave();else if(c||e.altKey)return;else if(k=='+'||k=='=')f=()=>casCam('in');else if(k=='-')f=()=>casCam('out');else if(k=='f')f=()=>casCam('face');else if(k=='b'||k=='0')f=()=>casCam('full');else if(k=='r')f=()=>casRnd('');else if(k=='['||k==']')f=()=>{const L=S.members,i=L.findIndex(m=>m.id==ui.cm);if(L.length)casMem(L[(i+(k==']'?1:-1)+L.length)%L.length].id)};else if(k=='escape')f=()=>{if(CAS.ask)casAsk('stay');else if(CAS.rm){CAS.rm=0;render()}else if(CAS.imm)casFs();else if(ui.cas.pn=='l'){ui.cas.pn='r';render()}else casLeave()};if(f){e.preventDefault();e.stopPropagation();f()}},true);
 
 </script>
 <script>
@@ -69310,6 +69311,288 @@ function ksHist(){const H=ksHm(),f=H.hf||'',q=(H.hq||'').toLowerCase(),L=ccS().l
 function ksLib(){const L=ccS().lib,R=ccS().fmr||[];return`<div class="ksp"><h3>${CV_T('Saved setlists','เซ็ตลิสต์ที่บันทึกไว้')}</h3>${L.map(x=>`<div class="ksli"><input value="${esc(x.name)}" maxlength="40" aria-label="${CV_T('Name','ชื่อ')}" onchange="ksLibName('${x.id}',this.value)"><small>${x.items.filter(i=>i.k=='song').length} ${CV_T('songs','เพลง')} · ${x.items.filter(i=>i.k=='mc').length} MC · ${esc(x.from||'')} · ${jd(x.day)}</small><details><summary>${CV_T('Songs','ดูเพลง')}</summary><ol>${x.items.map(i=>`<li>${esc(i.title||i.name||'')}</li>`).join('')}</ol></details><button class="b s" onclick="ccLibDel('${x.id}')">${CV_T('Delete','ลบ')}</button></div>`).join('')||`<p class="st">${CV_T('Save a setlist from a concert to see it here.','บันทึกเซ็ตลิสต์จากคอนเสิร์ตแล้วจะแสดงที่นี่')}</p>`}</div><div class="ksp"><h3>${CV_T('Saved formations','ตำแหน่งที่บันทึกไว้')}</h3>${R.map(x=>`<div class="ksli"><b>${esc(x.n)}</b><small>${x.P.length} ${CV_T('places','ตำแหน่ง')}</small><button class="b s" onclick="ksRefDel('${x.id}')">${CV_T('Delete','ลบ')}</button></div>`).join('')||`<p class="st">${CV_T('None yet.','ยังไม่มี')}</p>`}</div>`}
 function ksLibName(id,v){const x=ccS().lib.find(z=>z.id==id);v=String(v||'').replace(/[<>]/g,'').trim().slice(0,40);if(x&&v)x.name=v;render()}
 function ksRefDel(id){const X=ccS();ask(CV_T('Delete this formation reference?','ลบต้นแบบตำแหน่งนี้ไหม?'),()=>{X.fmr=(X.fmr||[]).filter(f=>f.id!=id);render()},CV_T('Delete','ลบ'))}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Organic discovery: what fans say (text for the existing Fan Community generator)
+//  {m} the member · {m2} another member · {we}/{wt} what people noticed (English / Thai) · {pe}/{pt} where it happened
+// =====================================================================================
+const OG_PL={theater:['the theater','เธียเตอร์'],special:['the special stage','สเตจพิเศษ'],concert:['the concert','คอนเสิร์ต'],road:['the roadshow','โรดโชว์'],hs:['the handshake event','งานจับมือ'],matsuri:['the matsuri','งานมัตสึริ'],mp:['the music show','รายการเพลง'],xe:['that event','งานอีเวนต์'],gv:['the variety show','รายการวาไรตี้'],gr:['the radio show','รายการวิทยุ'],mv:['the MV','MV'],drama:['the drama','ละคร'],award:['the award show','งานประกาศรางวัล'],doc:['the documentary','สารคดี'],post:['Bloom Social','Bloom Social'],live:['a live','ไลฟ์'],cont:['Bloom Social','Bloom Social'],fan:['old clips','คลิปเก่าๆ']};
+const OG_WH={
+ fancam:[['the dance break','ท่าเต้นช่วงเบรก'],['how clean the footwork is','สเต็ปเท้าที่คมมาก'],['the last chorus','ท่อนฮุกสุดท้าย'],['one full fancam','แฟนแคมตัวเต็ม']],
+ face:[['that one look at the camera','จังหวะที่หันมามองกล้อง'],['the expression in the bridge','สีหน้าตอนท่อนบริดจ์'],['the way the face changes with the song','สีหน้าที่เปลี่ยนตามเพลง'],['half a second of eye contact','การสบตาแค่ครึ่งวินาที']],
+ vocal:[['the live vocal','เสียงร้องสด'],['one solo line','ท่อนโซโล่ท่อนเดียว'],['the high note','เสียงสูงท่อนนั้น'],['the a cappella part','ตอนร้องสดแบบไม่มีดนตรี']],
+ emotion:[['the tears in the ballad','น้ำตาในเพลงช้า'],['how much feeling was in that song','อารมณ์ที่ใส่ลงไปในเพลงนั้น'],['the quiet moment before the last song','ช่วงเงียบก่อนเพลงสุดท้าย']],
+ improve:[['how much better the dancing got','พัฒนาการเต้นที่ก้าวกระโดด'],['the before and after comparison','คลิปเทียบก่อนกับหลัง'],['the new level on stage','ฝีมือบนเวทีที่เปลี่ยนไปเลย']],
+ aura:[['the presence from the third row','ออร่าจากแถวสาม'],['how the eye goes straight to the edge of the stage','ความเด่นทั้งที่ยืนริมเวที'],['the walk to the front','ตอนเดินออกมาด้านหน้า']],
+ joke:[['that one joke','มุกนั้น'],['the deadpan answer','คำตอบหน้านิ่ง'],['the talk corner','ช่วงพูดคุย'],['the chaotic story','เรื่องเล่าสุดวุ่นวาย']],
+ react:[['that reaction','รีแอ็กชันนั้น'],['the surprised face','หน้าตอนตกใจ'],['the little mistake and the recovery','จังหวะพลาดเล็กๆ แล้วแก้ได้น่ารัก'],['the laugh in the background','เสียงหัวเราะข้างหลัง']],
+ talent:[['a talent nobody knew about','ความสามารถที่ไม่มีใครเคยรู้'],['the sudden impression','ตอนเลียนแบบเสียงแบบไม่มีใครตั้งตัว'],['the hidden skill','สกิลลับ']],
+ talk:[['the honest answer','คำตอบตรงๆ'],['the interview','บทสัมภาษณ์'],['one sentence about why to keep going','ประโยคเดียวเรื่องที่ยังสู้ต่อ']],
+ bstage:[['the backstage clip','คลิปหลังเวที'],['ten seconds behind the curtain','สิบวินาทีหลังม่าน'],['the snack incident backstage','เหตุการณ์แย่งขนมหลังเวที']],
+ work:[['the practice footage','คลิปซ้อม'],['staying last in the practice room','การอยู่ซ้อมเป็นคนสุดท้าย'],['the years of quiet effort','ความพยายามเงียบๆ มาตลอด']],
+ livem:[['a moment from the live','ช่วงหนึ่งในไลฟ์'],['the way the comments get answered','วิธีตอบคอมเมนต์'],['the unplanned song','เพลงที่ร้องแบบไม่ได้เตรียม']],
+ photo:[['that photo','รูปนั้น'],['the new selfie','เซลฟี่ใหม่'],['one picture with no filter','รูปหนึ่งที่ไม่ใส่ฟิลเตอร์']],
+ shortv:[['the fifteen-second video','คลิปสิบห้าวินาที'],['the dance challenge','คลิปเต้นชาเลนจ์'],['the short video','คลิปสั้น']],
+ warm:[['how kindly every fan was treated','ความใจดีกับแฟนทุกคน'],['remembering a fan from last year','การจำแฟนคนเดิมจากปีก่อนได้'],['the way of saying goodbye to fans','ตอนบอกลาแฟนๆ']],
+ duo:[['the little moment between the two','โมเมนต์เล็กๆ ของสองคนนี้'],['helping each other on stage','ตอนช่วยกันบนเวที'],['two completely different characters side by side','ความต่างสุดขั้วที่อยู่ด้วยกันแล้วลงตัว']],
+ edit:[['a fan edit','คลิปตัดต่อของแฟน'],['a fan-made video','วิดีโอที่แฟนทำเอง']],
+ comp:[['a compilation','คลิปรวมโมเมนต์'],['ten minutes of best moments','คลิปรวมช็อตเด็ดสิบนาที']],
+ thread:[['an introduction thread','เธรดแนะนำตัว'],['a long thread by one fan','เธรดยาวของแฟนคนหนึ่ง']],
+ invite:[['friends being dragged to the theater','การลากเพื่อนไปเธียเตอร์'],['a first visit with a friend','การพาเพื่อนไปดูครั้งแรก']],
+ art:[['the fan art','แฟนอาร์ต'],['a hashtag started by fans','แฮชแท็กที่แฟนๆ ตั้งกันเอง']]};
+{const A=(k,tone,who,en,th)=>{CM_I[k]={tone,who,en,th}};
+A('ogClip','p','any',["I have watched {we} from {pe} nine times. {m} what was that","Went to {pe} for someone else, came home thinking about {m}","Someone recorded {we} and now I can't stop replaying {m}","Nobody warned me about {m}. {we}, {pe}, last night","Small thing, but {we} by {m} made my whole evening"],
+ ["วน{wt}จาก{pt}มาเก้ารอบแล้ว {m} ทำอะไรกับเรา","ไปดู{pt}เพราะคนอื่น แต่กลับบ้านมาคิดถึงแต่ {m}","มีคนถ่าย{wt}ไว้ แล้วเราก็กดดู {m} ซ้ำไม่หยุดเลย","ไม่มีใครเตือนเราเรื่อง {m} มาก่อน {wt}คือโดนตรงๆ","เรื่องเล็กๆ นะ แต่{wt}ของ {m} ทำให้วันนี้ดีขึ้นทั้งวัน","เมื่อคืนที่{pt} สายตาเราไปหยุดที่ {m} คนเดียว"]);
+A('ogWho','u','any',["Who is the member in the clip from {pe}? Asking for myself","Name please. {we}. I need a name","So that was {m}? I've been following this group for a year and never noticed","Just learned the name {m} today. Where do I start","My friend who doesn't like idols asked me who {m} is"],
+ ["คนในคลิปจาก{pt}ชื่ออะไรคะ ถามให้ตัวเองนี่แหละ","ขอชื่อหน่อย {wt}ในคลิปนั้นคือใคร","อ๋อ นี่คือ {m} เหรอ ตามวงนี้มาเป็นปีเพิ่งเคยสังเกต","วันนี้เพิ่งรู้จักชื่อ {m} ควรเริ่มดูจากอะไรดี","เพื่อนที่ไม่ดูไอดอลเลยยังทักมาถามว่า {m} คือใคร","ช่วยบอกที คนในคลิปจาก{pt}อยู่ทีมไหน"]);
+A('ogOver','p','vet',["I've said {m} was good for ages and you only see it now. Fine. Welcome","{m} has done this at every show. Today there just happened to be a camera","If you only watch the front row you miss people like {m}","Still wondering how {m} stays this quiet on the popularity side"],
+ ["บอกมาตั้งนานแล้วว่า {m} ดี เพิ่งจะเห็นกันวันนี้ ก็ได้ ยินดีต้อนรับ","{m} ทำแบบนี้ทุกรอบ แค่วันนี้มีกล้องพอดี","ถ้ามองแต่แถวหน้าก็จะพลาดคนอย่าง {m} ไปเรื่อยๆ","ยังสงสัยอยู่เลยว่าทำไมคนพูดถึง {m} น้อยขนาดนี้","ฝากมองคนริมเวทีบ้างนะ {m} ยืนอยู่ตรงนั้นมาตลอด"]);
+A('ogRec','p','oshi',["Made a list of five videos to start with {m}. Number three is {we}","You have ten minutes? Use them on {m}","Recommending {m} to everyone who likes honest performers","If you're new: theater first, then {m}'s posts, then there's no way back"],
+ ["ทำลิสต์ห้าคลิปสำหรับคนเริ่มตาม {m} ไว้ให้แล้ว คลิปที่สามคือ{wt}","มีเวลาสิบนาทีไหม เอามาให้ {m} เถอะ","ใครชอบคนที่จริงใจเวลาอยู่บนเวที แนะนำ {m} เลย","มือใหม่เริ่มจากเธียเตอร์ก่อน แล้วไปดูโพสต์ของ {m} หลังจากนั้นไม่มีทางกลับแล้ว","ขายตรงอีกรอบ {m} ค่ะ ไม่ต้องขอบคุณ"]);
+A('ogDoubt','u','ana',["Nice clip, but one clip isn't a career. Let's see {m} next month","Everyone is suddenly a fan of {m}. Call me when the theater seats say the same","I like {m}, I just don't get why this one blew up and not the other ten","Views are views. I'd wait before calling {m} the next big thing"],
+ ["คลิปดีนะ แต่คลิปเดียวไม่ได้แปลว่าไปได้ไกล รอดู {m} เดือนหน้าก่อน","อยู่ๆ ทุกคนก็เป็นแฟน {m} กันหมด ไว้ที่นั่งเธียเตอร์เต็มเพราะน้องเมื่อไหร่ค่อยว่ากัน","เราก็ชอบ {m} นะ แค่ไม่เข้าใจว่าทำไมคลิปนี้ดัง อีกสิบคลิปก่อนหน้าไม่มีใครดู","ยอดวิวก็คือยอดวิว อย่าเพิ่งรีบเรียก {m} ว่าดาวดวงใหม่เลย","เห็นกระแส {m} แล้วขอดูเฉยๆ ก่อน เคยตื่นเต้นเก้อมาหลายรอบ"]);
+A('ogMeh','n','salty',["Am I the only one who doesn't see it? {m} is fine. Just fine","My feed is all {m} now and I'd like my feed back","A week of {m} clips and not one word about the people who carried that stage"],
+ ["มีเราคนเดียวไหมที่ดูแล้วเฉยๆ {m} ก็ดีนะ แต่ก็แค่ดี","ฟีดเรามีแต่ {m} ทั้งวัน ขอฟีดเดิมคืนได้ไหม","คลิป {m} มาเป็นอาทิตย์ แต่ไม่มีใครพูดถึงคนอื่นที่แบกเวทีวันนั้นเลย","กระแสแบบนี้เดี๋ยวก็ไป ไม่ได้ว่า {m} นะ แค่เคยเห็นมาเยอะ"]);
+A('ogDance','p','perf',["Slowed {m}'s dancing down to half speed. Still no mistakes","{m} isn't hitting the moves, {m} is talking with them","Put {m} next to anyone in the front row and look at the arms. Just the arms"],
+ ["ลองดู {m} เต้นแบบสโลว์ครึ่งสปีด ยังหาที่ผิดไม่เจอ","{m} ไม่ได้เต้นตามจังหวะนะ เหมือนคุยกับเพลงมากกว่า","เอา {m} ไปเทียบกับใครในแถวหน้าก็ได้ ดูแค่แขนก็พอ","ใครว่าคนเต้นเก่งต้องอยู่กลาง ไปดู{wt}ของ {m} ก่อน"]);
+A('ogSing','p','perf',["Close your eyes and listen to {m}. That's the post","Everyone talks about {we}. I keep thinking about the breath before it. {m} knows","The hall went quiet for {m}. You can hear it in the recording"],
+ ["หลับตาแล้วฟัง {m} ร้อง แค่นั้นเลย","ทุกคนพูดถึง{wt} แต่เราติดใจเสียงหายใจก่อนร้องของ {m} มากกว่า","ตอน {m} ร้องทั้งห้องเงียบเลย ในคลิปยังได้ยินความเงียบนั้น","ขอเพลงช้าให้ {m} ร้องเต็มๆ สักเพลงได้ไหม"]);
+A('ogFun','p','any',["I came for the songs and stayed because {m} can't tell a normal story","That clip with {we}. I had to pause. {m} has no idea how funny that was","Quoting {m} at work all day, nobody understands me"],
+ ["มาดูเพราะเพลง แต่อยู่ต่อเพราะ {m} เล่าเรื่องปกติไม่เป็น","{wt}คือต้องกดหยุดก่อน {m} ไม่รู้ตัวเลยว่าตัวเองตลก","พูดตาม {m} ทั้งวันที่ทำงาน ไม่มีใครเข้าใจเราเลย","ขอรายการให้ {m} นั่งพูดคนเดียวสักชั่วโมงเถอะ"]);
+A('ogFace2','p','any',["{m}'s expressions tell you the lyrics even on mute","There's a photo of {m} going around and it deserves it","Screenshot of {m} at the exact second. New wallpaper"],
+ ["ปิดเสียงดูก็ยังรู้เนื้อเพลง เพราะสีหน้าของ {m}","รูป {m} ที่แชร์กันอยู่ตอนนี้ สมควรถูกแชร์แล้ว","แคปหน้า {m} ตรงวินาทีนั้นได้พอดี ตั้งเป็นภาพพื้นหลังเรียบร้อย","คนเรามองกล้องแบบ {m} ได้ยังไง สอนหน่อย"]);
+A('ogWarm','p','any',["My turn with {m} took ten seconds and I'm still smiling on the train","{m} remembered what I said last time. I'm done, that's my oshi now","You can teach dancing. You can't teach how {m} treats people"],
+ ["ได้คุยกับ {m} แค่สิบวินาที ยิ้มยันบนรถไฟ","{m} จำเรื่องที่เราเล่าครั้งก่อนได้ จบ ย้ายมาแล้ว","ท่าเต้นสอนกันได้ แต่วิธีที่ {m} ดูแลคนอื่นสอนกันไม่ได้","วันแย่ๆ เปิดดู {m} คุยกับแฟนแล้วหายเหนื่อย"]);
+A('ogWork','p','any',["Compare {m} now with last year. Nobody gave that away for free","Watched {we}. I respect {m} a lot more today","{m} doesn't say it, but you can see the hours in every move"],
+ ["เทียบ {m} ตอนนี้กับปีที่แล้ว ไม่มีใครให้มาฟรีๆ เลยนะแบบนี้","ดู{wt}แล้วนับถือ {m} ขึ้นอีกเยอะ","{m} ไม่เคยพูดว่าเหนื่อย แต่เห็นชั่วโมงซ้อมอยู่ในทุกท่า","คนที่ค่อยๆ เก่งขึ้นแบบ {m} นี่แหละที่อยากตามไปนานๆ"]);
+A('ogDuo','p','any',["{m} and {m2} in one frame and suddenly I care about both","Didn't expect {m} and {m2} to get along like that. Please give us more","{m2} looking after {m} without making it a big thing. That's it, that's the post"],
+ ["{m} กับ {m2} อยู่ในเฟรมเดียวกันแล้วอยากตามทั้งคู่เลย","ไม่คิดว่า {m} กับ {m2} จะเข้ากันขนาดนี้ ขออีกได้ไหม","ดู {m2} คอยดูแล {m} เงียบๆ แล้วใจฟู","คนละขั้วกันแท้ๆ แต่ {m} กับ {m2} คุยกันแล้วเพลินมาก"]);
+A('ogFanMade','p','oshi',["Spent the weekend on a video for {m}. If ten people watch it I'm happy","Our {m} corner is small but loud. New clip is up","We started a hashtag for {m} with six people. Please be the seventh","Brought two friends who knew nothing. One of them bought a {m} photo on the way out"],
+ ["นั่งตัดคลิปให้ {m} ทั้งเสาร์อาทิตย์ มีคนดูสิบคนก็ดีใจแล้ว","บ้าน {m} คนน้อยแต่เสียงดังนะ คลิปใหม่มาแล้ว","ตั้งแท็กให้ {m} กันเองหกคน มาเป็นคนที่เจ็ดกันเถอะ","พาเพื่อนที่ไม่รู้จักใครเลยไปดูสองคน ขากลับคนหนึ่งซื้อรูป {m} กลับบ้าน","วาด {m} เสร็จแล้ว ฝีมือไม่เท่าไหร่แต่ตั้งใจมาก"]);
+A('ogOut','u','any',["My coworker sent me the {m} clip. My coworker. Who likes baseball","I don't follow idols but {we} is everywhere today, who is {m}","Heard two strangers talking about {m} on the train"],
+ ["พี่ที่ทำงานส่งคลิป {m} มาให้ พี่คนนั้นที่ดูแต่บอลอะ","ไม่ได้ตามไอดอลเลยแต่วันนี้เจอ{wt}ทุกที่ {m} นี่ใคร","ได้ยินคนบนรถไฟคุยเรื่อง {m} กัน ไม่รู้จักกันด้วยนะ","แม่ถามว่าเด็กในคลิปที่ชื่อ {m} อยู่วงเดียวกับที่ลูกชอบใช่ไหม"]);
+A('ogBig','p','any',["Woke up and {m} is all over the internet. I went to sleep for SIX hours","The view counter on that {m} clip isn't a counter anymore, it's a clock","People who never heard of our group are saying {m}'s name today. I feel strange and proud"],
+ ["ตื่นมา {m} อยู่ทั่วอินเทอร์เน็ตแล้ว หลับไปแค่หกชั่วโมงเองนะ","ยอดวิวคลิป {m} วิ่งเหมือนนาฬิกาเลยตอนนี้","คนที่ไม่เคยรู้จักวงเราพูดชื่อ {m} กันทั้งวัน รู้สึกแปลกๆ แต่ภูมิใจ","เมื่อวานต้องอธิบายว่า {m} คือใคร วันนี้ไม่ต้องแล้ว"]);
+A('ogStay','p','any',["Came for the clip, stayed for {m}. Two months in, no regrets","The new people in {m}'s comments are still here. That's the part that matters","Started with {we}. Now I know {m}'s theater schedule by heart"],
+ ["มาเพราะคลิป แต่อยู่ต่อเพราะ {m} ไม่เสียใจเลย","คนใหม่ๆ ในคอมเมนต์ของ {m} ยังอยู่กันครบ อันนี้แหละที่สำคัญ","เริ่มจาก{wt} ตอนนี้จำตารางเธียเตอร์ของ {m} ได้หมดแล้ว","กระแสหมดแล้ว แต่เรายังนั่งดู {m} อยู่ตรงนี้"]);
+A('ogGone','u','ana',["Remember the {m} clip? Me neither, until it came up in my memories","Big numbers, then quiet. Hope {m} gets a second moment","The clip had a great week. {m} deserves more than a week"],
+ ["จำคลิป {m} กันได้ไหม เงียบไปแล้วเนอะ","วิวเยอะมาก แล้วก็เงียบ หวังว่า {m} จะมีจังหวะอีกครั้ง","คลิปนั้นดังอยู่อาทิตย์เดียว ทั้งที่ {m} ควรได้มากกว่านั้น","คนดูเป็นแสนแต่คนที่อยู่ต่อมีนิดเดียว สงสาร {m} เหมือนกัน"]);
+A('ogRise','p','any',["When did {m} become this big? I looked away for three months","Nobody put {m} there. People just kept choosing {m}, one by one","The line for {m} was short last year. Today I didn't even get close","{m} without any special push. Explain that to your spreadsheet"],
+ ["{m} ดังขนาดนี้ตั้งแต่เมื่อไหร่ หันไปแค่สามเดือนเอง","ไม่มีใครเอา {m} ไปวางตรงนั้นนะ คนค่อยๆ เลือกกันเองทีละคน","ปีที่แล้วแถวของ {m} ยังสั้นอยู่เลย วันนี้เข้าไม่ถึงแล้ว","{m} มาถึงตรงนี้โดยไม่มีใครดัน อธิบายให้หน่อย","ขอเก็บวันนี้ไว้ วันที่คนทั้งวงเริ่มพูดชื่อ {m}"]);
+A('ogRiseU','u','ana',["{m} is the real thing or a good season? I honestly can't tell yet","Happy for {m}, a little worried too. Fast is not always good","Now the pressure starts. I hope people stay as kind to {m} as they are today"],
+ ["{m} ของจริงหรือแค่ช่วงขาขึ้น ตอบไม่ได้จริงๆ ตอนนี้","ดีใจกับ {m} นะ แต่ก็แอบห่วง มาเร็วไม่ได้แปลว่าดีเสมอไป","ต่อจากนี้แรงกดดันจะเริ่มแล้ว ขอให้ทุกคนใจดีกับ {m} เหมือนวันนี้ต่อไปนะ"]);
+A('ogPass','u','any',["If you'd told me last year that {m} would be talked about more than {m2}, I'd have laughed","{m} and {m2}, and the order isn't what I grew up with. Time flies","I love {m2} and I still think {m} earned every bit of this","Not ready to see {m} ahead of {m2}. Give me a week"],
+ ["ถ้าปีที่แล้วมีคนบอกว่า {m} จะถูกพูดถึงมากกว่า {m2} เราคงหัวเราะ","{m} กับ {m2} ตอนนี้ลำดับไม่เหมือนที่เราคุ้นแล้ว เวลาผ่านไปเร็วจริง","เรารัก {m2} นะ แต่ก็ยอมรับว่า {m} ได้มาด้วยตัวเองทั้งหมด","ยังทำใจไม่ได้ที่ {m} มาแรงกว่า {m2} ขอเวลาสักอาทิตย์"]);
+A('ogBack','p','vet',["{m} is back. Not that {m} ever left, you did","I kept the old {m} towel. Today I took it out again","People counted {m} out. Look at the room now"],
+ ["{m} กลับมาแล้ว จริงๆ น้องไม่เคยไปไหน พวกเธอต่างหากที่ไป","ผ้าเชียร์ {m} ผืนเก่ายังเก็บไว้ วันนี้ได้หยิบออกมาอีกครั้ง","เคยมีคนบอกว่า {m} หมดช่วงแล้ว มาดูวันนี้สิ","ดีใจที่ยังรอ {m} อยู่ ไม่ได้รอเก้อ"]);
+A('ogQuiet','u','any',["Feels like people talk about {m} less these days. I still do","{m} is doing the same good work, the noise just moved somewhere else","New faces everywhere and I'm happy, but don't forget {m}"],
+ ["ช่วงนี้คนพูดถึง {m} น้อยลงเนอะ แต่เรายังพูดอยู่นะ","{m} ยังตั้งใจเหมือนเดิม แค่เสียงเชียร์ย้ายไปที่อื่น","หน้าใหม่เยอะก็ดีใจ แต่อย่าเพิ่งลืม {m} กันนะ"]);
+Object.assign(CM_R,{
+ ogYes:{en:["Took you long enough","Finally more of us","I'm sending this to everyone I know","Okay I'm convinced, where's the fan club"],th:["ช้าไปนะแต่ยินดีต้อนรับ","ในที่สุดก็มีเพื่อนแล้ว","ส่งต่อให้ทุกคนที่รู้จักแล้ว","โอเค ยอมแล้ว สมัครแฟนคลับตรงไหน"]},
+ ogNo:{en:["I watched it twice, still not for me","Let's talk again in a month","There were better performances that night, sorry","Cute, but don't oversell it"],th:["ดูสองรอบแล้วก็ยังไม่ใช่ทางเรา","อีกเดือนค่อยมาคุยกันใหม่","วันนั้นมีคนทำได้ดีกว่านี้นะ ขอโทษที","น่ารักดี แต่อย่าอวยเกินไป"]},
+ ogAsk:{en:["Is there a longer version?","Which show was it?","First time here, what should I watch next?","Any old posts I should see?"],th:["มีคลิปเต็มไหม","รอบไหนคะเนี่ย","เพิ่งเข้ามา ควรดูอะไรต่อดี","น้องโพสต์บ่อยไหม"]},
+ ogWow:{en:["Wait, that's the same person??","I had to check the name twice","How did I miss this for so long"],th:["เดี๋ยวนะ คนเดียวกันเหรอ","ต้องกลับไปเช็กชื่อสองรอบ","เราพลาดไปได้ยังไงตั้งนาน"]},
+ ogOld:{en:["I was there when the room was half empty. Proud day","Be nice to the new ones, we were new once"],th:["เราอยู่ตั้งแต่วันที่คนดูยังครึ่งห้อง วันนี้ภูมิใจมาก","ใจดีกับคนใหม่ๆ หน่อยนะ เราก็เคยใหม่"]},
+ ogShare:{en:["Saved, clipped, shared","Already in my edit folder","Making subtitles tonight"],th:["เซฟ ตัดคลิป แชร์ ครบแล้ว","เข้าโฟลเดอร์ตัดต่อเรียบร้อย","คืนนี้จะนั่งทำซับให้"]}})}
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Organic popularity & discovery
+// -------------------------------------------------------------------------------------
+//  People can find a member by themselves. No second popularity, no second fan economy: everything ends in the systems that exist —
+//  new fans through fbAcquire, interest of present fans through bsGrow (fan3 cohorts, Fan IDs, categories), attention through pdyHeat
+//  (Current Popularity, pop-dyn.js), online followers in Bloom Social, posts through the Fan Community generator.
+//  1. What members really do (theater, concerts, events, shows, posts, lives, documentaries, moments between two members) is collected
+//     in S.og.q. At the end of the day a few appearances may produce a MOMENT somebody notices. How likely: her skill for that kind of
+//     moment, personality, how well the day went, improvement, how her own fans share, and chance. Position, generation, seniority and
+//     player choices are not in the formula. Fans also make moments themselves (clips, threads, art, bringing friends).
+//  2. A moment reaches 1 fans of the group · 2 the whole fan community · 3 idol fans · 4 the general public · 5 a major viral hit, and may
+//     travel further while people share it.
+//  3. Funnel per moment: views → curiosity → interest → new fans. Interest only becomes fans while she keeps giving them something to see;
+//     otherwise it evaporates, so many views can leave almost nobody. New fans are mostly Casual; the fan lifecycle does the rest.
+//  4. Reputation: good shows and lives week after week slowly bring people too (long-term growth without any viral moment).
+//  5. The public does not accept every push: what releases and media work do for a member depends on her appeal too (average effect unchanged).
+//  State: S.og = {q appearances waiting, ms moments (last 60), m:{id:{rep,gq,la,lm,of,xa,xo,sk,pk,tr,ev}}}. Old saves start empty.
+// =====================================================================================
+const ogCl=(x,a,b)=>Math.max(a,Math.min(b,x)),ogP=x=>Math.random()<x,ogJ=(a,b)=>a+Math.random()*(b-a),ogR=a=>a[Math.floor(Math.random()*a.length)];
+const ogT=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
+function ogS(){if(!S)return null;let O=S.og;if(!O||typeof O!='object')O=S.og={v:1,seq:0,q:[],ms:[],m:{},ev:[]};['q','ms','ev'].forEach(k=>{if(!Array.isArray(O[k]))O[k]=[]});if(!O.m||typeof O.m!='object')O.m={};return O}
+function ogM(id){const O=ogS();return O.m[id]=O.m[id]||{rep:0,gq:0,la:-99,lm:-99,of:0,xa:0,xo:0}}
+// kinds of moment: [what counts (skills, 0–1 each), personalities it suits]
+const OG_K={fancam:[{dance:1},['Cool','Serious']],face:[{cha:.8,dance:.2},['Cool','Elegant','Airhead']],vocal:[{sing:1},['Elegant','Serious','Shy']],emotion:[{cha:.5,sing:.3,pas:.2},['Shy','Serious','Elegant']],
+ improve:[{pas:1},['Serious','Shy']],aura:[{cha:1},['Cool','Elegant']],joke:[{variety:1},['Airhead','Genki']],react:[{variety:.5},['Airhead','Shy','Genki']],talent:[{variety:.4},['Airhead','Shy','Serious']],
+ talk:[{variety:.5,pas:.4},['Serious','Elegant','Shy']],bstage:[{variety:.4},['Genki','Airhead','Shy']],work:[{pas:1},['Serious','Genki']],livem:[{variety:.7,cha:.3},['Genki','Airhead']],
+ photo:[{cha:.7},['Elegant','Cool']],shortv:[{dance:.5,variety:.5},['Genki','Airhead']],warm:[{pas:.5,cha:.3},['Genki','Elegant','Shy']],duo:[{variety:.4,cha:.3},['Genki','Airhead','Cool']]};
+// what an appearance can turn into: [weight of one appearance, kinds]
+const OG_SRC={theater:[1,['fancam','face','vocal','emotion','aura','improve','joke','react','duo']],special:[1.2,['emotion','vocal','face','warm','duo']],concert:[1.6,['fancam','face','vocal','emotion','aura','improve','duo']],
+ road:[.7,['fancam','vocal','warm','aura']],hs:[.5,['warm','react','bstage']],matsuri:[.9,['fancam','warm','photo','react','duo']],mp:[1.8,['fancam','face','vocal','aura']],xe:[1,['react','joke','talk','talent','photo']],
+ gv:[1.7,['joke','react','talent','talk','duo']],gr:[.9,['joke','talk','vocal','duo']],mv:[.8,['face','aura','photo']],drama:[1.2,['emotion','talk','face']],award:[.8,['emotion','face','talk']],doc:[1.5,['work','emotion','bstage','talk']],
+ post:[.35,['photo','shortv','bstage','work']],live:[.9,['livem','talent','vocal','react','joke']],cont:[.4,['bstage','work','shortv']]};
+const OG_AG=/^(mv|mp|xe|drama|award)$/;// work the company gives her
+const ogSk=(m,k)=>ogCl((+m[k]||0)/((+m[k]||0)>100?1000:100),0,1);
+function ogTal(m,k){const W=OG_K[k][0];let a=0,t=0;for(const x in W){a+=W[x]*ogSk(m,x);t+=W[x]}return a/t}
+// the taste of the public: nothing is stored and nobody can see it. Some people fit a moment of their time, and it changes after some months
+function ogTaste(id,ch){const e=Math.floor((S.day+(id|0)*53)/300);let x=Math.imul((id|0)+11,2654435761)^Math.imul(e+3,40503)^Math.imul(ch+7,73856093);x=Math.imul(x^(x>>>15),2246822519);x=Math.imul(x^(x>>>13),3266489917);return((x^(x>>>16))>>>0)/4294967296}
+const OG_CHN=Object.fromEntries(Object.keys(OG_K).map((k,i)=>[k,Math.floor(i/2)]));
+const ogCharm=(m,k)=>Math.pow(ogTaste(m.id,OG_CHN[k]),3);
+// how likeable people find her when they look closer
+function ogAppeal(m){return ogCl(.2+.3*Math.max(ogSk(m,'cha'),ogSk(m,'variety'),ogSk(m,'sing'),ogSk(m,'dance'))+.12*ogSk(m,'pas')+.45*ogTaste(m.id,91)+((m.mor??60)-60)/500,.12,1)}
+const ogDeb=m=>{try{return typeof dbcGrpDeb=='function'?!!dbcGrpDeb(gsGid(m)):true}catch(e){return true}};
+const ogAct=()=>fdAct().filter(ogDeb);
+// ---- 1. appearances ------------------------------------------------------------------------------------------------------------------
+function ogPut(src,ids,q,o){try{const O=ogS();if(!O||!OG_SRC[src])return;ids=[...new Set((ids||[]).map(Number))].filter(id=>get(id));if(!ids.length)return;O.q.push([S.day,src,ids.slice(0,60),q==null?null:+(+q).toFixed(2),o||0]);if(O.q.length>120)O.q.splice(0,O.q.length-120)}catch(e){console.error('organic',e)}}
+{const f=finJob;finJob=function(ids,kind,o){const r=f.apply(this,arguments);try{if(r>0&&OG_SRC[kind]){let q=null;if((kind=='theater'||kind=='special')&&o&&/^th:/.test(o.key||'')){const p=(thS().pf||[]).find(x=>'th:'+x.id==o.key);if(p)q=(p.aud&&p.aud.mfQ?.2+.2*p.aud.mfQ.i:(p.sat||50)/100)}ogPut(kind,ids,q)}}catch(e){}return r}}
+{const f=bsPost;bsPost=function(m){const p=f.apply(this,arguments);if(p&&m)ogPut('post',[m.id],p.q,p.tag=='viral'?2:0);return p}}
+{const f=bsLive;bsLive=function(m,t,w){const r=f.apply(this,arguments);if(r&&m)ogPut('live',[m.id,...(w||[]).filter(Boolean).map(x=>x.id)],r.q);return r}}
+{const f=bsContent;bsContent=function(m){const v=f.apply(this,arguments);if(v&&m&&v.view!=null)ogPut('cont',[m.id],v.q);return v}}
+if(typeof gmdAir=='function'){const f=gmdAir;gmdAir=function(p,e){const r=f.apply(this,arguments);if(e&&e.res)ogPut(p.type=='radio'?'gr':p.type=='mus'?'mp':'gv',e.res.cast,e.res.q/100);return r}}
+if(typeof dcCreate=='function'){const f=dcCreate;dcCreate=function(){const L=dcS()&&dcS().list,n=L?L.length:0;const r=f.apply(this,arguments);try{if(L&&L.length>n){const ids=(L[L.length-1].scenes||[]).filter(x=>x.t=='iv').map(x=>x.mid).filter(x=>x!=null);if(ids.length)ogPut('doc',ids,.65)}}catch(e){}return r}}
+if(typeof prSpark=='function'){const f=prSpark;prSpark=function(a,b,kind){const r=f.apply(this,arguments);try{const O=ogS();if(a!=null&&b!=null&&a!=b&&['variety','social','backstage','concert','duet'].includes(kind)){O.pr=(O.pr||[]).filter(x=>x[0]==S.day).slice(-40);O.pr.push([S.day,+a,+b])}}catch(e){}return r}}
+// ---- how her own fans share: small but active beats large and asleep ------------------------------------------------------------------
+const OG_FW={casual:.15,oshi:.7,dedicated:2.2,hardcore:5};
+function ogFans(){const M={};((S.fb&&S.fb.segs)||[]).forEach(s=>{const w=OG_FW[s.ft];if(!w||s.k==null)return;const x=M[s.k]=M[s.k]||{n:0,e:0};x.n+=s.n;x.e+=s.n*w*(s.eng||40)/100*(.4+(s.loy||50)/100)});for(const k in M){const x=M[k];x.i=x.n?x.e/x.n:0;x.p=Math.sqrt(x.e)*Math.sqrt(x.i)}return M}
+// ---- 2. a moment ----------------------------------------------------------------------------------------------------------------------
+const OG_LV=[0,1,.45,.1,.019,.0038];
+function ogLevel(b){const r=Math.random()/ogCl(b,.45,2.4);return r<OG_LV[5]?5:r<OG_LV[4]?4:r<OG_LV[3]?3:r<OG_LV[2]?2:1}
+function ogViews(lv,F){F=Math.max(300,F);return Math.round(lv==1?F*ogJ(.05,.2):lv==2?F*ogJ(.3,.9)+ogJ(200,1500):lv==3?Math.max(6000,Math.pow(F,.9)*ogJ(3,8)):lv==4?Math.max(6e4,Math.pow(F,.8)*ogJ(25,80)):Math.max(5e5,Math.pow(F,.7)*ogJ(450,1500)))}
+function ogNew(m,k,src,lv,o={}){const O=ogS(),g=fdGrpOf(m.id);let F=0;try{F=fdGroupFans(g)}catch(e){F=S.fans||0}
+ const x={id:'og'+(++O.seq),m:m.id,k,s:src,lv,d:S.day,V:ogViews(lv,F),v:0,c:0,i:0,cv:0,wi:Math.floor(Math.random()*((OG_WH[k]||[0]).length)),p0:m.pop|0};if(o.w!=null)x.w=o.w;if(o.fan)x.fan=1;if(o.b)x.b=+o.b.toFixed(2);
+ O.ms.push(x);if(O.ms.length>60){const i=O.ms.findIndex(z=>z.end);O.ms.splice(i<0?0:i,1)}const R=ogM(m.id);R.lm=S.day;R.n=(R.n||0)+1;if(lv>=3){R.big=(R.big||0)+1;R.lb=S.day}if(k=='improve')R.sk=ogSum(m);
+ ogSay(x,'new');if(lv>=3)try{bsTL(m.id,'viral',`มีคนพูดถึง${(OG_WH[k][x.wi]||['','โมเมนต์'])[1]}จาก${OG_PL[src][1]}กันมาก`,`People are talking about ${(OG_WH[k][x.wi]||['a moment'])[0]} from ${OG_PL[src][0]}`)}catch(e){}return x}
+const ogSum=m=>ogSk(m,'sing')+ogSk(m,'dance')+ogSk(m,'cha')+ogSk(m,'variety');
+function ogPick(L,w){let T=0;const W=L.map(x=>{const v=Math.max(0,w(x));T+=v;return v});if(!(T>0))return null;let r=Math.random()*T;for(let i=0;i<L.length;i++){r-=W[i];if(r<0)return L[i]}return L[L.length-1]}
+const ogPoi=l=>{let k=0,p=Math.exp(-l),s=p;const u=Math.random();while(u>s&&k<6){k++;p*=l/k;s+=p}return k};
+function ogMake(){const O=ogS(),act=ogAct();if(!act.length){O.q=[];return}const ids=new Set(act.map(m=>m.id)),C=[],FE=ogFans();let sw=0;
+ // people who found her look for more: a member who was just noticed by many is noticed again more easily; small talk needs a rest
+ const fresh=m=>{const R=ogM(m.id),d=S.day-R.lm,b=S.day-(R.lb??-999);return(d<8?.2:d<30?.7:1)*(b>7&&b<120?1+1.6*ogAppeal(m):1)};
+ O.q.forEach(([d,src,L,q0,fl])=>{const[w0,K]=OG_SRC[src];L.forEach(id=>{if(!ids.has(id))return;const m=get(id),R=ogM(id);R.la=S.day;sw+=w0;
+   const perf=.35*ogSk(m,'dance')+.35*ogSk(m,'sing')+.3*ogSk(m,'cha'),q=q0!=null?q0:ogCl(.25+.5*perf+ogJ(-.15,.2),.1,1);
+   if(/^(theater|special|concert|live|matsuri|gr)$/.test(src))R.rep=ogCl(R.rep+(src=='live'?.5:1)*(.25+1.6*q*(src=='live'||src=='gr'?ogSk(m,'variety'):perf)+.5*(ogTaste(id,92)-.4))*(1-R.rep/115),0,100);
+   if(OG_AG.test(src))R.xa+=w0;
+   const k=fl==2?ogR(['photo','shortv']):ogPick(K,k=>{if(k=='duo'&&L.length<2)return 0;if(k=='improve'&&!(R.sk!=null&&ogSum(m)-R.sk>.12))return 0;return .1+ogTal(m,k)+.3*OG_K[k][1].includes(m.pers)+.9*ogCharm(m,k)});if(!k)return;
+   const st=.1+1.1*Math.pow(ogTal(m,k),1.5)+.22*(OG_K[k][1].includes(m.pers)?1:0)+.75*ogCharm(m,k)+(k=='improve'?.25:0);C.push({m,k,src,q,st,w:w0*st*(.4+q)*fresh(m)*(1.25-.35*(m.pop||0)/100)*(fl==2?25:1)*(1/Math.sqrt(Math.sqrt(L.length))),L})})});O.q=[];
+ const N=act.length,Ng=Math.pow(N,.8)*.27;let n=C.length?ogPoi(.032*Ng*Math.min(1.5,Math.sqrt(sw/(N*.35)))):0;if(C.some(c=>c.w>12)&&!n&&ogP(.5))n=1;
+ for(let i=0;i<n;i++){const c=ogPick(C,x=>x.w);if(!c)break;C.forEach(x=>{if(x.m==c.m)x.w=0});let w=null;if(c.k=='duo'){const P=(O.pr||[]).filter(x=>x[0]==S.day&&(x[1]==c.m.id||x[2]==c.m.id)).map(x=>x[1]==c.m.id?x[2]:x[1]),Z=(P.length?P:c.L).filter(j=>j!=c.m.id&&ids.has(j));if(Z.length)w=ogR(Z);else c.k='react'}
+  const fe=FE[c.m.id]||{p:0},b=.3+c.st*.75+c.q*.45+Math.min(.5,fe.p/90);ogNew(c.m,c.k,c.src,ogLevel(b),{w,b})}
+ // fans by themselves: clips of old shows, threads, art, friends brought to the theater. Needs people who care, not the company
+ const nf=ogPoi(.011*Ng);for(let i=0;i<nf;i++){const m=ogPick(act,m=>{const f=FE[m.id];return f?f.p*fresh(m)*(.5+ogAppeal(m)):0});if(!m)break;const u=ogTaste(m.id,95),k=ogPick(['edit','comp','thread','invite','art'],z=>({edit:u,comp:.5,thread:1-u,invite:ogM(m.id).rep/60+.1,art:.35}[z]));
+  const f=FE[m.id];ogNew(m,k,'fan',Math.min(4,ogLevel(.35+Math.min(.9,f.p/60)+.5*ogAppeal(m))),{fan:1,b:.5+f.p/90})}}
+// ---- 3. the funnel: views → curiosity → interest → fans ----------------------------------------------------------------------------------
+const OG_CU=[0,.1,.08,.05,.03,.02],OG_EX=[0,.9,.8,.5,.3,.22],OG_HT=[0,1,2.5,9,22,40],OG_BZ=[0,0,1.5,6,14,26];
+function ogFlow(){const O=ogS();O.ms.forEach(x=>{if(x.end)return;const m=get(x.m);if(!m||m.status=='graduated'){x.end=S.day;return}const t=S.day-x.d,R=ogM(m.id),ap=ogAppeal(m),W=x.w!=null?get(x.w):null;
+  // still being shared: it may travel further
+  if(t>0&&t<7&&x.lv<5&&ogP([0,.03,.012,.006,.003][x.lv]*(x.b||1))){x.lv++;let F=S.fans||0;try{F=fdGroupFans(fdGrpOf(m.id))}catch(e){}x.V+=ogViews(x.lv,F);x.up=S.day;if(x.lv>=3){R.big=(R.big||0)+1;R.lb=S.day}ogSay(x,'up')}
+  const r=x.lv>=4?.24:x.lv==3?.33:.45,dv=Math.max(0,(x.V-x.v)*r*ogJ(.7,1.3)),sh=dv/Math.max(1,x.V);x.v=Math.min(x.V,Math.round(x.v+dv));x.c+=dv*OG_CU[x.lv];
+  const mv=x.c*.35;x.c-=mv;x.i+=mv*(.12+.5*ap);
+  // did she give the curious something to come back for? Recent work and posts, and how good it usually is
+  const act=S.day-R.la<=6?1:S.day-R.la<=14?.5:0,cv=x.i*(.004+act*(.012+.05*ap*ap+.012*R.rep/100)),ev=x.i*(act==1?.06:.1);x.i=Math.max(0,x.i-cv-ev);x.cv+=cv;
+  const ex=cv*OG_EX[x.lv],nw=cv-ex,a=W?.65:1;R.gq+=(ex+nw*.5)*a;R.nq=(R.nq||0)+nw*a*(x.lv>=4?.4:.22);R.mq=(R.mq||0)+(ex*.25+nw*.5)*a*ap;if(W){const Q=ogM(W.id);Q.gq+=ex*.5;Q.nq=(Q.nq||0)+nw*.15}
+  const h=sh*OG_HT[x.lv]*(.7+.5*ap);pdyHeat(m.id,h*a);if(W)pdyHeat(W.id,h*.4);R.bz=(R.bz||0)+sh*OG_BZ[x.lv];if(R.bz>=1){const b=Math.floor(R.bz);R.bz-=b;m.buzz=cl(Math.round((m.buzz||0)+b))}R.xo+=sh*x.lv*x.lv*1.2;
+  if(typeof bsOn=='function'&&bsOn()){const B=bsS();if(B.r)B.r[m.id]=bsReach(m)+Math.round(ev*.22)}
+  if((t>12&&x.i<2&&x.c<2)||t>70){x.end=S.day;ogSay(x,'end')}})}
+// what has been collected becomes real fans in the one fan database, every third day per member
+function ogFans3(){const O=ogS(),act=ogAct();if(!S.fb||!Array.isArray(S.fb.segs)||!S.fb.segs.length)return;let n=0,FE=null,S0=null;const rm=act.reduce((a,m)=>a+ogM(m.id).rep,0)/Math.max(1,act.length);act.forEach(m=>{if((S.day+m.id)%3)return;const R=ogM(m.id);
+  if(!FE){FE=ogFans();let k=0;act.forEach(z=>k+=(FE[z.id]||{n:0}).n);S0=k/act.length}
+  // reputation and word of mouth: regular visitors tell others; nothing happens for somebody nobody sees
+  const f=FE[m.id]||{n:0,e:0},ap=ogAppeal(m),wm=3*(S.day-R.la>21?0:1)*(Math.pow(Math.max(0,R.rep-rm*.75)/100,1.3)*(.3+ap)*Math.min(S0,4000)*.0022+Math.sqrt(f.e)*.01*ap*R.rep/60);R.gq+=wm;R.nq=(R.nq||0)+wm*.04;R.mq=(R.mq||0)+wm*.12;R.xo+=wm/Math.max(20,S0)*2;
+  const x=Math.floor(R.gq*10)/10,w=fbRound(R.nq||0);if(x<1.5&&w<2)return;if(x>=1.5){R.gq=0;bsGrow(m,x*.65);n++}
+  // some who already follow her make her their favourite (nfFrom: Casual fans easily, Hardcore fans almost never; the old favourite usually stays an Oshi)
+  if(R.mq>=1){const q=Math.floor(R.mq);R.mq-=q;try{if(nfFrom(m,q))n++}catch(e){}}
+  if(w>=2){R.nq=0;const T=S.fb.segs.reduce((a,s)=>a+s.n,0);fbAcquire(w,{via:'member',mid:m.id,gid:fdGrpOf(m.id),org:'Found her by themselves'});R.of+=Math.max(0,S.fb.segs.reduce((a,s)=>a+s.n,0)-T);n++}});if(n)bsFanDone()}
+// ---- 4. the public does not accept every push --------------------------------------------------------------------------------------------
+// compared with the others of the company, so a push works better for some and worse for others, and on average as well as before
+let OG_AM=null;function ogAccept(m){if(!OG_AM||OG_AM.d!=S.day||OG_AM.s!==S){const A=ogAct();OG_AM={d:S.day,s:S,v:A.reduce((a,z)=>a+ogAppeal(z),0)/Math.max(1,A.length)}}return ogCl(1+2*(ogAppeal(m)-OG_AM.v)-.05*Math.max(0,ogCen(m.id)-2),.35,1.5)}
+function ogCen(id){let k=0;const L=S.singles||[];for(let i=L.length-1;i>=0&&k<8;i--){const o=S.songs[L[i].mainId];if(o&&((o.centers||[]).includes(id)||o.center==id))k++;else break}return k}
+{const f=fdInterest;fdInterest=function(m,d,org){if(d>0&&/single|album|release|media|mv|youtube|center|senbatsu|promot|program/i.test(org||''))try{d=Math.max(1,Math.round(d*ogAccept(m)));ogM(m.id).xa+=Math.min(3,d/400)}catch(e){}return f.call(this,m,d,org)}}
+{const f=fbAppeal;fbAppeal=function(m,c){const r=f.apply(this,arguments);try{if(c&&(c.cen.has(m.id)||c.sen.has(m.id)))return r*ogAccept(m)}catch(e){}return r}}
+// ---- 5. the month: who rose, who passed whom, who came back (read from the popularity history that exists) -------------------------------------
+function ogMonth(){const O=ogS(),H=(S.fb&&S.fb.popH)||{},act=ogAct(),G={};act.forEach(m=>{const g=fdGrpOf(m.id);(G[g]=G[g]||[]).push(m)});const day=S.day;
+ const say=(t,m,o)=>O.ev.push({t,m:m.id,d:S.day,...o});
+ const dd=act.map(m=>{const L=H[m.id]||[];return L.length>3?(m.pop|0)-L[L.length-4]:null}).filter(x=>x!=null).sort((a,b)=>a-b),md=dd.length?dd[dd.length>>1]:0;
+ act.forEach(m=>{const L=H[m.id]||[],R=ogM(m.id),p=m.pop|0;R.xa*=.82;R.xo*=.82;if(R.sk==null)R.sk=ogSum(m);else if(ogP(.06))R.sk=ogSum(m);
+  if(R.pk==null||p>=R.pk){if(R.pk!=null&&R.tr!=null&&R.pk-R.tr>=9&&p-R.tr>=8){say('ogBack',m);R.cb=S.day}R.pk=p;R.tr=p}else{R.tr=Math.min(R.tr??p,p);if(R.pk-R.tr>=12&&p-R.tr>=9&&!(S.day-(R.cb??-999)<240)){R.cb=S.day;say('ogBack',m);R.pk=p;R.tr=p}}
+  if(L.length<4)return;const d3=p-L[L.length-4];
+  if(d3-Math.max(0,md)>=10&&p>=25&&R.xo>=R.xa*.8&&S.day-(R.bt??-999)>240){R.bt=S.day;R.bp=p;say('ogRise',m);try{bsTL(m.id,'viral','คนเริ่มพูดถึงกันเองมากขึ้นเรื่อยๆ','More and more people are finding her by themselves')}catch(e){}}
+  else if(d3<=-7&&(R.pk||0)>=45&&ogP(.25))say('ogQuiet',m)});
+ for(const g in G){const L=G[g].slice().sort((a,b)=>b.pop-a.pop),pv=(O.rk&&O.rk[g])||[],now=L.slice(0,30).map(m=>m.id);if(pv.length){const c=[];now.slice(0,Math.max(5,Math.ceil(L.length*.35))).forEach((id,i)=>{const a=get(id),i0=pv.indexOf(id);now.slice(i+1,i+4).forEach(j=>{const b=get(j),j0=pv.indexOf(j);if(b&&j0>=0&&(i0<0||i0>j0)&&(a.joined??0)-(b.joined??0)>200&&a.pop-b.pop>=2)c.push([a,b])})});if(c.length&&ogP(.6)){const[a,b]=ogR(c);if(!O.ev.some(e=>e.t=='ogPass'&&e.m==a.id))say('ogPass',a,{w:b.id})}}(O.rk=O.rk||{})[g]=now}}
+{const f=fbMonthly;fbMonthly=function(){const r=f.apply(this,arguments);try{ogMonth()}catch(e){console.error('organic month',e)}return r}}
+// ---- the day ---------------------------------------------------------------------------------------------------------------------------
+function ogDaily(){const O=ogS();if(!O||O.dd===S.day)return;O.dd=S.day;for(const id in O.m){O.m[id].rep*=.994;if(!get(+id))delete O.m[id]}ogMake();ogFlow();ogFans3();O.ms=O.ms.filter(x=>!x.end||S.day-x.end<200);O.ev=O.ev.filter(e=>S.day-e.d<5)}
+{const f=tick;tick=function(){const r=f.apply(this,arguments);try{ogDaily()}catch(e){console.error('organic',e)}return r}}
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{ogS()}catch(e){}return r}}
+// ---- 6. what people say: posts through the Fan Community generator, never a list of numbers ------------------------------------------------------
+function ogSay(x,at){const O=ogS();O.say=(O.say||[]).filter(s=>S.day-s[2]<4).slice(-20);O.say.push([x.id,at,S.day])}
+const OG_KI={fancam:'ogDance',vocal:'ogSing',emotion:'ogSing',joke:'ogFun',react:'ogFun',talent:'ogFun',livem:'ogFun',face:'ogFace2',aura:'ogFace2',photo:'ogFace2',warm:'ogWarm',talk:'ogWarm',improve:'ogWork',work:'ogWork',duo:'ogDuo'};
+function ogEvents(){const O=ogS(),E=[],lb={en:'Talk of the fans',th:'แฟนๆ พูดถึง'};const L=O.say||[];O.say=[];
+ L.forEach(([id,at])=>{const x=O.ms.find(z=>z.id==id),m=x&&get(x.m);if(!m||!ogDeb(m))return;const wh=(OG_WH[x.k]||[])[x.wi]||['that moment','โมเมนต์นั้น'],pl=OG_PL[x.s]||OG_PL.fan,gid=gsGid(m),v={m:m.id,we:wh[0],wt:wh[1],pe:pl[0],pt:pl[1]};if(x.w!=null)v.m2=x.w;
+  const same=S.members.filter(y=>isAct(y)&&gsGid(y)==gid),low=(m.pop||0)<avg(same.map(y=>y.pop||0))*.9,i=(k,w)=>({i:k,sub:m.id,v,w});let its=[],imp=1;
+  if(at=='end'){if(x.lv<3)return;its=[x.cv>x.V*(x.lv>=4?.002:.004)?i('ogStay',3):i('ogGone',3)]}
+  else if(at=='up'){imp=x.lv>=4?3:2;its=x.lv>=4?[i('ogBig',4),i('ogOut',3),i('ogWho',2),i('ogMeh',1.5),i('ogDoubt',2),i('ogRec',1)]:[i('ogOut',2),i('ogWho',2),i('ogDoubt',1.5),i('ogRec',1)]}
+  else{if(x.fan)its=[i('ogFanMade',4)];else{its=[i('ogClip',2.5)];if(OG_KI[x.k]&&(x.k!='duo'||x.w!=null))its.push(i(OG_KI[x.k],3))}if(low)its.push(i('ogOver',1.6),i('ogWho',1.4));if(x.lv>=2)its.push(i('ogRec',1),i('ogDoubt',1.2));if(x.lv>=3){its.push(i('ogOut',2),i('ogMeh',1));imp=2}if(x.lv>=4){its.push(i('ogBig',4));imp=3}if(x.lv==1&&ogP(.35))return}
+  E.push({key:`og:${x.id}:${at}${at=='up'?x.lv:''}`,cat:'og',gid,gids:[gid],imp,v,its,lb,top:'og:'+m.id})});
+ O.ev.forEach(e=>{const m=get(e.m);if(!m||!ogDeb(m)||S.day-e.d>2)return;const gid=gsGid(m),v={m:m.id};if(e.w!=null)v.m2=e.w;const i=(k,w)=>({i:k,sub:m.id,v,w});E.push({key:`oge:${e.t}:${m.id}:${e.d}`,cat:'og',gid,gids:[gid],imp:e.t=='ogQuiet'?1:2,v,its:e.t=='ogRise'?[i('ogRise',3),i('ogRiseU',2),i('ogOver',1)]:[i(e.t,3)],lb,top:'og:'+m.id})});return E}
+{const f=cmCollect;cmCollect=function(){const E=f.apply(this,arguments)||[];try{E.push(...ogEvents())}catch(e){console.error('organic posts',e)}return E}}
+{const f=cmReplies;cmReplies=function(p,ev,n){if(!ev||ev.cat!='og')return f.apply(this,arguments);const C=cmS(),used=new Set([p.a]),got=new Set(),W=p.tone=='n'?{ogYes:1,ogNo:2,ogAsk:1,ogOld:1}:p.i=='ogWho'||p.i=='ogOut'?{ogAsk:2,ogShare:1,ogYes:2,ogWow:1,ogOld:1}:{ogYes:2,ogNo:1.3,ogAsk:1.2,ogWow:1.3,ogOld:.8,ogShare:1.2};
+  for(let k=0;k<n+(p.imp>=2?1:0);k++){const r=ogPick(Object.keys(W).filter(z=>!got.has(z)),z=>W[z]);if(!r)break;got.add(r);const a=cmPickAcc(ev,{i:'_r',sub:p.rel&&p.rel.m},used);if(!a)break;used.add(a.id);const R=CM_R[r],ve=cmVar('re:'+r,R.en,8),vt=cmVar('rt:'+r,R.th,8);if(!ve||!vt)continue;C.vc['re:'+r+':'+ve.i]=S.day;C.vc['rt:'+r+':'+vt.i]=S.day;a.last=S.day;
+   p.rp.push({a:a.id,h:a.h,gid:a.gid,en:cmFill(ve.s,{},'en',a),th:cmTh(cmFill(vt.s,{},'th',a)),lk:Math.round(cmLikes(a,1,.6)*.4),d:S.day,hr:Math.min(23,p.hr+1+Math.floor(Math.random()*4))})}}}
+// ---- 7. profile → supporters: one paragraph under Current popularity ---------------------------------------------------------------------------
+const OG_LN=['',['Small talk among fans','พูดถึงในกลุ่มแฟนเล็กๆ'],['The fan community','ทั้งด้อมพูดถึง'],['Idol fans everywhere','แฟนไอดอลวงอื่นก็เห็น'],['The general public','คนทั่วไปเห็น'],['A major viral hit','ไวรัลใหญ่']];
+function ogStage(m){const R=(ogS().m||{})[m.id];if(!R)return null;const p=m.pop|0,bt=R.bt!=null?S.day-R.bt:null;if(R.cb!=null&&S.day-R.cb<150)return['Comeback','กลับมาเป็นที่พูดถึงอีกครั้ง'];if(bt!=null&&bt<150)return['Breakthrough','แจ้งเกิด'];if(bt!=null&&p>=(R.bp||0)*.92)return['Sustained popularity','ความนิยมยืนระยะ'];if(ogS().ms.some(x=>x.m==m.id&&S.day-x.d<45&&x.lv>=2))return['Being discovered','เริ่มมีคนค้นพบ'];return null}
+function ogHtml(m){const O=ogS(),R=O.m[m.id];if(!R)return'';const st=ogStage(m),L=O.ms.filter(x=>x.m==m.id||x.w==m.id).slice(-3).reverse(),T=R.xa+R.xo,sh=T>1?R.xo/T:null;if(!st&&!L.length&&sh==null)return'';
+ return`<div class="st pdy ogp"><b>${ogT('How people find her','คนรู้จักจากไหน')}</b>${st?` · ${ogT(st[0],st[1])}`:''}${sh!=null?`<br>${sh>.66?ogT('Mostly by themselves and through other fans','ส่วนใหญ่เจอเองหรือแฟนด้วยกันแนะนำ'):sh>.36?ogT('Both through company work and by themselves','ทั้งจากงานที่บริษัทให้และจากการเจอเอง'):ogT('Mostly through work the company gives','ส่วนใหญ่มาจากงานที่บริษัทให้')}`:''}${L.map(x=>{const w=(OG_WH[x.k]||[])[x.wi]||['a moment','โมเมนต์'],p=OG_PL[x.s]||OG_PL.fan;return`<br><small>${jd(x.d)} · ${ogT(`${w[0]} (${p[0]})`,`${w[1]} (${p[1]})`)} · ${ogT(OG_LN[x.lv][0],OG_LN[x.lv][1])} · ${ogT('views','ยอดดู')} ${Math.round(x.v).toLocaleString()}</small>`}).join('')}</div>`}
+{const f=fdSupHtml;fdSupHtml=function(m){const h=f.apply(this,arguments);try{return h?h+ogHtml(m):h}catch(e){return h}}}
+
+</script>
+<script>
+// =====================================================================================
+//  Producer character in the Appearance page (cas.js): same hair, face, eyes, make-up, body and clothes as a member
+// -------------------------------------------------------------------------------------
+//  The producer stays in S.prdc {gender, ap}; get(PRD_ID) gives a member-like object for it, only while the Appearance page is open.
+//  Clothes: wardrobe S.wd.m[PRD_ID + 1 (men) / + 2 (women)]; W.cur = the outfit worn now (null = one of the producer's basic outfits, in ap.cd).
+//  New game: there is no game yet, so the page runs on a temporary one (PRD.on). It is never saved and ends when the page closes; the
+//  look goes to ui.ng.prd and the clothes to ui.ng.prdW until the company is founded.
+// =====================================================================================
+const PRD_ID=770001,PRD={on:0,S0:null,t0:null,m:new WeakMap()};
+const prdIn=()=>typeof view!='undefined'&&view=='creator'&&!!S&&!!S.prdc,prdOn=()=>prdIn()&&ui.cm==PRD_ID;
+function prdMem(){const P=S.prdc;let m=PRD.m.get(P);if(!m){m={id:PRD_ID,_pd:1,hue:210,age:30,pers:'Cool',status:'active',group:null,name:''};Object.defineProperty(m,'ap',{enumerable:true,get:()=>P.ap,set:v=>{P.ap=v}});Object.defineProperty(m,'gender',{enumerable:true,get:()=>P.gender});PRD.m.set(P,m)}m.name=String(S.producer||'').trim()||wdT('Producer','โปรดิวเซอร์');return m}
+{const f=get;get=function(id){return id==PRD_ID&&prdIn()?prdMem():f.apply(this,arguments)}}
+// the wardrobe follows the body being edited
+const prdLive=m=>m&&m._pd&&ui.draft&&prdOn()?{...m,ap:ui.draft}:m;
+{const f=wdOf;wdOf=function(m){if(!m||!m._pd)return f.apply(this,arguments);const a=prdOn()&&ui.draft||m.ap,W=f({...m,id:PRD_ID+(mlIs(a)?1:2),ap:a});if(W.cur!=null&&!W.o.some(o=>o.i==W.cur))W.cur=null;return W}}
+{const f=wdPic;wdPic=function(m,...a){return f.call(this,prdLive(m),...a)}}
+const prdCurOd=()=>{const U=casC(),W=wdOf(casM());return(U.oi??null)!==(W.cur??null)};
+// the basic outfits of the producer
+function prdOut(k){const U=casC(),d=ui.draft;ui.draft={...d,out:k,cd:gdrPrdCd(d.gd=='m'?'m':'f',k)};U.oi=null;U.op=[];U.o0=[];U.sel=null;render()}
+function prdGender(g){const d=ui.draft;if(!d||(d.gd=='m'?'m':'f')==g)return;const n=gdrPrdDef(g).ap;if(d.hx)n.hx={...d.hx};['hc','ec','sk'].forEach(k=>{if(d[k]!=null)n[k]=d[k]});ui.draft=n;const U=casC();U.oi=null;U.op=[];U.o0=[];U.sel=null;U.pre=0;ui.apPk=null;render()}
+const prdPic=(ap,cd)=>`<svg viewBox="8 0 84 196" aria-hidden="true">${fig({id:PRD_ID,hue:210,_x:1,ap:{...ap,cd}},{pose:0,cd})}</svg>`;
+function prdBar(){const g=ui.draft.gd=='m'?'m':'f';return`<div class="prdgd" role="group" aria-label="${wdT('Gender','เพศ')}"><b>${wdT('Gender','เพศ')}</b>${[['m','Male','ชาย'],['f','Female','หญิง']].map(([k,a,b])=>casChip(g==k,`prdGender('${k}')`,wdT(a,b))).join('')}</div>`}
+function prdOuts(){const d=ui.draft,U=casC(),g=d.gd=='m'?'m':'f';return`<h5>${wdT('Producer outfits','ชุดโปรดิวเซอร์')}</h5><div class="casol prdol">${GDR_PRD_OUT.map(([k,a,b])=>{const on=U.oi==null&&!U.op.length&&(d.out||'suit')==k;return`<div class="casoc ${on?'on':''}"><button class="casop" ${on?'aria-pressed="true"':''} onclick="prdOut('${k}')">${prdPic(d,gdrPrdCd(g,k))}</button><b>${wdT(a,b)}</b></div>`}).join('')}</div><h5>${wdT('Wardrobe','ตู้เสื้อผ้า')}</h5>`}
+{const f=casBody;casBody=function(){const h=f.apply(this,arguments);return prdOn()?prdBar()+h:h}}
+{const f=casWard;casWard=function(){const U=casC();if(prdOn()&&U.oc=='l')U.oc='d';const h=f.apply(this,arguments);return prdOn()&&!U.pre?prdOuts()+h:h}}
+// saving: what the producer wears in the page is what the producer wears in the game
+{const f=casSave;casSave=function(quiet){if(!prdOn())return f.apply(this,arguments);const U=casC(),P=S.prdc;if(U.op.length){ui.draft={...ui.draft,cd:wdCd(U.op)};delete ui.draft.out}else if(!ui.draft.cd)ui.draft={...ui.draft,cd:gdrPrdCd(ui.draft.gd=='m'?'m':'f','suit'),out:'suit'};
+ f.call(this,1);const W=wdOf(casM());W.cur=U.oi??null;P.gender=P.ap.gd=='m'?'m':'f';CAS.last=casSnap();if(!quiet){toast(wdT('Producer saved.','บันทึกตัวละครโปรดิวเซอร์แล้ว'));render()}}}
+{const f=casLoad;casLoad=function(m,c){const r=f.apply(this,arguments);if(m&&m._pd){const U=casC(),o=wdOf(m).cur;casOutfit(o??undefined);if(U.oc=='l'||o==null)U.oc='d'}return r}}
+{const f=casBackO;casBackO=function(){if(!prdOn())return f.apply(this,arguments);const c=casC().oc;casOutfit(wdOf(casM()).cur??undefined);if(casC().oi==null)casC().oc=c}}
+// the words "member", "her" do not fit here
+const PRD_TX=[['ในตู้ของเธอ','ในตู้'],['กลับไปที่ชุดของเธอ','กลับไปที่ตู้เสื้อผ้า'],['ตู้เสื้อผ้าของเธอ','ตู้เสื้อผ้า'],['สไตล์ของเธอ','สไตล์'],['แต่งตัวสมาชิก','ตัวละครโปรดิวเซอร์'],['Her wardrobe','Wardrobe'],['her wardrobe','the wardrobe'],['her outfits','the outfits'],['Her styles','Styles'],['the outfit she is wearing','the outfit worn now'],['Dress a member','Dress the producer'],['<h2>Appearance</h2>','<h2>Producer</h2>'],['แต่งตัวสมาชิกแล้ว','แต่งตัวแล้ว'],['การสุ่มชุดและ Bloom Social','การสุ่มชุด'],['The randomizer and Bloom Social choose','The randomizer chooses']];
+{const f=casHtml;casHtml=function(){let h=f.apply(this,arguments);if(!prdOn())return h;PRD_TX.forEach(([a,b])=>{h=h.split(a).join(b)});const U=casC();if(U.oi==null&&!U.op.length){const o=GDR_PRD_OUT.find(x=>x[0]==(ui.draft.out||''));h=h.replace(/(<div class="casnm"><em>[^<]*<\/em><b>)[^<]*(<\/b><small>)[^<·]*/,`$1${o?wdT(o[1],o[2]):wdT('Outfit worn now','ชุดที่ใส่อยู่')}$2${wdT('Producer outfit','ชุดโปรดิวเซอร์')} `)}
+ return PRD.on?h.replace('class="casapp','class="casapp prdnew'):h}}
+// ---- open and close -----------------------------------------------------------------------------------------------------------------------------------------
+function prdOpen(){if(!S)return;if(!S.prdc||!S.prdc.ap)S.prdc=gdrPrdDef('m');const go=()=>{CAS.prev=view=='creator'?CAS.prev:view;ui.mod=null;view='creator';ui.cm=PRD_ID;ui.draft={...ap(prdMem())};ui.cas=null;ui.apCat='back';CAS.ac=undefined;casLoad(prdMem());ui.cas.g='hair';CAS.ac=ui.apCat;casCam('full');render()};go()}
+// new game: a company that exists only while the page is open
+function prdNew(){if(PRD.on)return;const g=ui.ng=ui.ng||{},keep=ui.ng,P=gdrPrd(),W=g.prdW;PRD.S0=S;PRD.v0=view;PRD.on=2;try{ui.ng={};newGame({pn:cleanName(keep.pn)||'',cn:'-',gn:'-'});S.prdc=P;S.wd={v:1,m:W||{}};ui.ng=keep;ui.t=false;prdOpen();PRD.on=1}catch(e){console.error('producer page',e);ui.ng=keep;prdEnd();render()}}
+function prdEnd(){if(!PRD.on)return;const g=ui.ng=ui.ng||{};if(S&&S.prdc){g.prd=S.prdc;g.prdW=S.wd&&S.wd.m}PRD.on=0;S=PRD.S0;PRD.S0=null;view=PRD.v0||'office';ui.cas=null;ui.cm=null;ui.draft=null;ui.mod=null;ui.t=true;ui.tpg='new'}
+{const f=casLeave;casLeave=function(){casGo(()=>{if(PRD.on){casFsOff();prdEnd();render();try{const e=document.querySelector('.gdprd');if(e)e.scrollIntoView({block:'center'})}catch(x){}return}const p=ui.cm==PRD_ID,v=CAS.prev&&CAS.prev!='creator'?CAS.prev:'members';casFsOff();view=v;if(p){ui.cm=null;ui.draft=null;ui.cas=null}render()},1)}}
+// the temporary company is never written anywhere, and never stays when another page opens
+{const f=save;save=function(){if(PRD.on)return;return f.apply(this,arguments)}}
+{const f=svFlush;svFlush=function(){if(PRD.on)return Promise.resolve();return f.apply(this,arguments)}}
+if(typeof oclUp=='function'){const f=oclUp;oclUp=async function(){if(PRD.on)return false;return f.apply(this,arguments)}}
+{const f=render;render=function(){if(PRD.on==1&&(view!='creator'||ui.t))prdEnd();else if(!PRD.on&&ui.cm==PRD_ID&&view!='creator'){ui.cm=null;ui.draft=null;ui.cas=null}return f.apply(this,arguments)}}
+{const f=newGame;newGame=function(){const g=ui.ng||{},W=PRD.on?null:g.prdW;const r=f.apply(this,arguments);if(W&&S&&typeof wdS=='function')[1,2].forEach(i=>{const w=W[PRD_ID+i];if(w)wdS().m[PRD_ID+i]=w});return r}}
 
 </script>
 <script>

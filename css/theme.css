@@ -2359,13 +2359,9 @@ img.ptth{pointer-events:none;user-select:none}
 @media (max-width:560px){.cvladder{grid-template-columns:repeat(3,1fr)}}
 .ccpicv img.ccart{display:block;width:100%;height:auto}
 /* ---- gender expansion: producer character, audition gender, profile ---- */
-.gdprd{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px;border:1px dashed var(--line,#e5d6e6);border-radius:14px;margin:8px 0;background:#fff8}
-.gdprdv svg{width:100%;height:auto}
-.gdprdf{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
-.gdprdf>b,.gdprdf>.row{grid-column:1/-1}
-.gdprdf label{display:flex;flex-direction:column;gap:2px;font-size:11px;min-width:0}
-.gdprdf select{width:100%;min-width:0}
-@media(max-width:520px){.gdprd{grid-template-columns:84px 1fr}.gdprdf{grid-template-columns:1fr}}
+.gdprd{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:center;padding:10px;border:1px dashed var(--line,#e5d6e6);border-radius:14px;margin:8px 0;background:#fff8}
+.gdprdv{border:0;padding:0;background:none;cursor:pointer}.gdprdv svg{width:100%;height:auto;display:block}
+.gdprdf{display:grid;gap:8px;justify-items:start}.gdprdf .row{gap:6px}
 .gdprdc{display:flex;align-items:center;gap:10px}.gdprdc>div:nth-child(2){flex:1;display:flex;flex-direction:column}
 .gdprdcv svg{width:56px;height:auto;border-radius:12px}
 .gdprof{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
@@ -3037,3 +3033,4 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 .fgh{margin-top:8px}.fgnum{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.fgnear{display:flex;gap:10px;margin:6px 0}.fgnear svg,.fgnear img{width:84px;height:auto;border-radius:10px}
 
 .rmset{justify-content:space-between;flex-wrap:nowrap;gap:10px;min-height:48px}.rmset .lbl{flex:1;min-width:0}.rmset .lbl small{display:block;font-weight:400}.rmset .b{min-width:64px;min-height:44px}
+.ttnew .ttl>b,.ttnew .ttl>small{display:block}

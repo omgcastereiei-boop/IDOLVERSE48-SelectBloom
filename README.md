@@ -1866,6 +1866,8 @@ Management › Display, **off by default** (stored with the display options, not
 | File | What it does |
 | --- | --- |
 | `js/ui/cas.js`, `css/cas.css` | Full-screen Appearance page (members, live preview, categories). It uses the existing appearance editor (`apBody`, `setAp`, `saveAp`); every category of `AP_CATS` is in a group of `CAS_G`. Undo/redo, camera, shortcuts, phone drawers |
+| `js/ui/prd-look.js` | The producer character in the Appearance page (`prdOpen` in the game, `prdNew` from the New Game form on a temporary company that is never saved). Look and clothes stay in `S.prdc.ap`, wardrobes in `S.wd.m[PRD_ID+1/+2]` |
+| `js/ui/organic.js`, `js/ui/organic-text.js` | Organic popularity: moments out of existing activities (5 levels), discovery → interest → fans through the existing fan system (`bsGrow`, `nfFrom`, `fbAcquire`), word of mouth, acceptance of agency pushes (`ogAccept`), breakthroughs and comebacks from `S.fb.popH`, Bloom Social posts. State `S.og` (optional; old saves start empty) |
 | `js/art/face-makeup.js` | Nose shapes, blush, eye shadow, freckles, beauty mark (`ap.nz`, `mkb`, `mkc`, `mks`, `mkf`, `mkm`; nothing set = the face as before) |
 | `js/ui/wd-data.js`, `js/ui/wardrobe.js` | Personal Wardrobe: `S.wd.m[id] = {s styles, i pieces, o outfits, h history}`. Made automatically the first time a member's wardrobe is needed. Separate from the performance costumes. `wdMix` / `wdPick` choose clothes for a season, weather and occasion from owned pieces only. Never remove a piece from `i` (posts refer to its number), mark it with `-` |
 | `js/ui/season.js`, `css/season.css` | Japanese seasons, weather by region, seasonal events, the season chip and window |
