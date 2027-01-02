@@ -7,15 +7,26 @@
 const UPD_FB='https://www.facebook.com/share/1KJEF9VA81/';
 const updT=(en,th)=>UIP.lang=='th'?th:en;
 // id: a new id shows the announcement again to everyone, also to players who pressed "Don't show again" on an older one
-const UPD_NEWS={id:'2027-01-02',c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
- {im:'img/upd/election.jpg',t:['New General Election','ระบบเลือกตั้งใหม่'],l:[
-  ['Applications, campaign posters and appeal videos','รับสมัคร โปสเตอร์ และคลิปหาเสียง'],
-  ['Fans vote with CD codes and by mobile','แฟนคลับโหวตด้วยโค้ดจากซีดีและมือถือ'],
-  ['Live results on the new stage','ประกาศผลสดบนเวทีใหม่']]},
- {im:'img/upd/modes.jpg',t:['Plain background and Night mode','พื้นหลังเรียบและโหมดกลางคืน'],l:[
-  ['Turn them on in Management & Settings › Display','เปิดได้ที่ บริหารและตั้งค่า › การแสดงผล']]}]};
+// d: the details window lists every entry of this date
+const UPD_NEWS={id:'2027-01-02-looks',d:'2027-01-02',c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
+ {im:'img/upd/look-hero.jpg',t:['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],l:[
+  ['141 back hairstyles and 56 bangs','ผมด้านหลัง 141 แบบ และหน้าม้า 56 แบบ'],
+  ['72 eye shapes and 152 mouths','ตา 72 แบบ และปาก 152 แบบ'],
+  ['Choose them in Members › Appearance','เลือกได้ที่ สมาชิก › รูปลักษณ์']]}]};
 // an entry: date, title, lines; or with pictures: date, title, [], [[heading, picture, lines], …]
 const UPD_LOG=[
+ ['2027-01-02',['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],[
+  ['Open Members › Appearance, choose a member, then tap a group marked “Catalogue”.','เปิด สมาชิก › รูปลักษณ์ เลือกเมมเบอร์ แล้วแตะหมวดที่มีคำว่า “แคตตาล็อก”'],
+  ['Members you already have keep their looks until you change them.','เมมเบอร์เดิมหน้าตาเหมือนเดิม จนกว่าจะเปลี่ยนเอง']],[
+  [['Back hair: 141 styles','ผมด้านหลัง 141 แบบ'],'img/upd/look-hair.jpg',[
+   ['Short, medium, long straight, waves, ponytails, twin tails, braids, buns, and men’s styles.','มีผมสั้น ประบ่า ยาวตรง ลอน หางม้า แกละ เปีย มวย และทรงผู้ชาย'],
+   ['One button picks the matching bangs. Hair accessories can change colour.','มีปุ่มเลือกหน้าม้าที่เข้าชุดกัน และเปลี่ยนสีเครื่องประดับผมได้']]],
+  [['Bangs: 56 styles','หน้าม้า 56 แบบ'],'img/upd/look-bangs.jpg',[
+   ['Mix any bangs with any back hair.','จับคู่กับผมด้านหลังทรงไหนก็ได้']]],
+  [['Eyes: 72 shapes','ตา 72 แบบ'],'img/upd/look-eyes.jpg',[
+   ['Classic shapes, decorated irises and cartoon eyes. Eye colour is still yours to choose.','มีทรงคลาสสิก ม่านตาลวดลาย และแบบการ์ตูน เลือกสีตาเองได้เหมือนเดิม']]],
+  [['Mouths: 152 shapes','ปาก 152 แบบ'],'img/upd/look-mouth.jpg',[
+   ['From simple lines to full lips, smiles and fangs.','มีตั้งแต่แบบลายเส้น ริมฝีปากมีมิติ ยิ้ม ไปจนถึงมีเขี้ยว']]]]],
  ['2027-01-02',['New General Election','ระบบเลือกตั้งใหม่'],[],[
   [['Before the vote','ก่อนเปิดโหวต'],'img/upd/election-posters.jpg',[
    ['The election is announced officially and members apply to stand.','มีประกาศเลือกตั้งอย่างเป็นทางการ และเปิดให้เมมเบอร์ลงสมัคร'],
@@ -64,7 +75,7 @@ V.updates=function(){return`<div data-notr><h2 class="ht">${updT('Updates','อ�
 // the announcement: one picture per system and a short summary; the details open in the same window on the title screen
 const UPD_KEY='iv48upd',updOff=()=>{try{return localStorage.getItem(UPD_KEY)==UPD_NEWS.id}catch(e){return false}};
 const updNews=()=>`<div data-notr class="updn"><h2 class="ht">${updT('Game update','ประกาศอัปเดต')}</h2>${UPD_NEWS.L.map(x=>`<div class="updc">${updImg(x.im,updT(...x.t)).replace(' loading="lazy"','')}<h3>${updT(...x.t)}</h3>${updUl(x.l)}</div>`).join('')}<div class="row"><button class="b p" onclick="updMore()">${updT('See details','ดูรายละเอียด')}</button><button class="b" onclick="updNever()">${updT("Don't show again",'ไม่แสดงอีก')}</button></div><p class="st">${updT('Found a bug?','พบบัค?')} <a href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Message the Facebook page','แจ้งทางเพจ Facebook')}</a></p></div>`;
-function updMore(){if(!ui.t)return updGo();ui.mod={t:'html',h:`<div data-notr class="updd"><h2 class="ht">${updT('Update details','รายละเอียดอัปเดต')}</h2>${updLog(UPD_LOG.filter(x=>x[0]==UPD_NEWS.id))}<div class="row"><button class="b" onclick="updBack()">${updT('Back','ย้อนกลับ')}</button></div></div>`};render()}
+function updMore(){if(!ui.t)return updGo();ui.mod={t:'html',h:`<div data-notr class="updd"><h2 class="ht">${updT('Update details','รายละเอียดอัปเดต')}</h2>${updLog(UPD_LOG.filter(x=>x[0]==(UPD_NEWS.d||UPD_NEWS.id)))}<div class="row"><button class="b" onclick="updBack()">${updT('Back','ย้อนกลับ')}</button></div></div>`};render()}
 function updBack(){ui.mod={t:'html',upd:1,h:updNews()};render()}
 function updNever(){try{localStorage.setItem(UPD_KEY,UPD_NEWS.id)}catch(e){}ui.mod=null;render();toast(updT('This announcement will not be shown again. Read it any time in Settings › Updates.','จะไม่แสดงประกาศนี้อีก อ่านย้อนหลังได้ที่ ตั้งค่า › อัปเดต'))}
 {const s=SECS.find(x=>x.k=='manage');if(s&&!s.v.some(x=>x[0]=='updates'))s.v.push(['updates','Updates']);I18N_TH['Updates']='อัปเดต'}
