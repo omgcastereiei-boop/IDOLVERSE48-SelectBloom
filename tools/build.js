@@ -11,7 +11,9 @@ const artV=require('crypto').createHash('sha1').update(artF.map(f=>fs.readFileSy
 html=html.replace(/<meta name="art-v" content="\w*">/,`<meta name="art-v" content="${artV}">`);
 if(html!=src)fs.writeFileSync(idx,html);
 html=html.replace(/<link rel="stylesheet" href="([^"?]+)(?:\?v=\w+)?">/g,(_,f)=>`<style>\n${fs.readFileSync(path.join(root,f),'utf8')}\n</style>`);
-html=html.replace(/<script src="([^"?]+)(?:\?v=\w+)?"><\/script>/g,(_,f)=>`<script>\n${fs.readFileSync(path.join(root,f),'utf8').replace(/<\/script/gi,'<\\/script')}\n</script>`);
+// pictures used by scripts go into the single file as data
+const pics=s=>s.replace(/img\/upd\/[\w-]+\.jpg/g,f=>'data:image/jpeg;base64,'+fs.readFileSync(path.join(root,f)).toString('base64'));
+html=html.replace(/<script src="([^"?]+)(?:\?v=\w+)?"><\/script>/g,(_,f)=>`<script>\n${pics(fs.readFileSync(path.join(root,f),'utf8')).replace(/<\/script/gi,'<\\/script')}\n</script>`);
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 const out=path.join(root,'dist','IDOLVERSE48_Select_Bloom.html');fs.writeFileSync(out,html);
 console.log('Built',path.relative(root,out),(html.length/1024).toFixed(0)+' KB');

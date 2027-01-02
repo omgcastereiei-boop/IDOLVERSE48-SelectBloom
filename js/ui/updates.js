@@ -6,8 +6,39 @@
 // =====================================================================================
 const UPD_FB='https://www.facebook.com/share/1KJEF9VA81/';
 const updT=(en,th)=>UIP.lang=='th'?th:en;
-const UPD_NEWS={t:['The game now has a Facebook page!','เกมมีเพจ Facebook แล้ว!'],d:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย']};
+// id: a new id shows the announcement again to everyone, also to players who pressed "Don't show again" on an older one
+const UPD_NEWS={id:'2027-01-02',c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
+ {im:'img/upd/election.jpg',t:['New General Election','ระบบเลือกตั้งใหม่'],l:[
+  ['Applications, campaign posters and appeal videos','รับสมัคร โปสเตอร์ และคลิปหาเสียง'],
+  ['Fans vote with CD codes and by mobile','แฟนคลับโหวตด้วยโค้ดจากซีดีและมือถือ'],
+  ['Live results on the new stage','ประกาศผลสดบนเวทีใหม่']]},
+ {im:'img/upd/modes.jpg',t:['Plain background and Night mode','พื้นหลังเรียบและโหมดกลางคืน'],l:[
+  ['Turn them on in Management & Settings › Display','เปิดได้ที่ บริหารและตั้งค่า › การแสดงผล']]}]};
+// an entry: date, title, lines; or with pictures: date, title, [], [[heading, picture, lines], …]
 const UPD_LOG=[
+ ['2027-01-02',['New General Election','ระบบเลือกตั้งใหม่'],[],[
+  [['Before the vote','ก่อนเปิดโหวต'],'img/upd/election-posters.jpg',[
+   ['The election is announced officially and members apply to stand.','มีประกาศเลือกตั้งอย่างเป็นทางการ และเปิดให้เมมเบอร์ลงสมัคร'],
+   ['Every candidate gets a poster and an appeal video. How they are received affects fans and votes.','ผู้สมัครทุกคนมีโปสเตอร์และคลิปหาเสียงของตัวเอง กระแสตอบรับมีผลต่อแฟนคลับและคะแนนโหวต']]],
+  [['Voting','การโหวต'],'img/upd/election.jpg',[
+   ['Two ways to vote: codes from CDs, and official mobile voting in Bloom Social.','โหวตได้ 2 ทาง คือโค้ดจากซีดี และโหวตมือถือทางการใน Bloom Social'],
+   ['Only fans buy and cast votes. The player cannot buy votes.','แฟนคลับเป็นคนซื้อและโหวตเท่านั้น ผู้เล่นซื้อโหวตไม่ได้'],
+   ['CD demand follows the fans, their budgets and the market.','ยอดซื้อซีดีขึ้นกับแฟนคลับ งบของแฟน และตลาด'],
+   ['After each early result members react, fans talk, and the next round of votes can change.','หลังผลด่วนแต่ละรอบ เมมเบอร์มีปฏิกิริยา แฟนคลับพูดคุยกัน และคะแนนรอบต่อไปเปลี่ยนได้'],
+   ['Members post on Bloom Social throughout the election.','เมมเบอร์โพสต์ใน Bloom Social ตลอดช่วงเลือกตั้ง']]],
+  [['Live results','ประกาศผลสด'],'img/upd/election-live.jpg',[
+   ['A live broadcast with two hosts, member speeches and live comments from fans.','ถ่ายทอดสดพร้อมพิธีกรสองคน สุนทรพจน์ของเมมเบอร์ และคอมเมนต์สดจากแฟนคลับ'],
+   ['The name plate uses the group colour and shows rank, votes, rank change, generation, and every group and team.','กรอบชื่อใช้สีประจำวง บอกอันดับ คะแนน การเปลี่ยนแปลงอันดับ รุ่น วงและทีมทั้งหมดที่สังกัด'],
+   ['Trophies carry the rank. Ranks 1 to 3 wear royal capes and tiaras.','โล่รางวัลมีเลขอันดับ อันดับ 1–3 สวมผ้าคลุมและมงกุฎ']]],
+  [['New stage','เวทีใหม่'],'img/upd/election-stage.jpg',[
+   ['Every ranked member has a seat. Rank 1 sits in the centre with the rest of the Kami 7 on both sides.','ทุกคนที่ติดอันดับมีที่นั่งของตัวเอง อันดับ 1 อยู่ตรงกลาง มีคามิ 7 อยู่ข้าง ๆ'],
+   ['Ranks 2 and 3, Kami 7 and Senbatsu each have their own chairs.','เก้าอี้อันดับ 2–3 คามิ 7 และเซ็มบัตสึ ออกแบบแยกกัน']]]]],
+ ['2027-01-02',['Plain background and Night mode','พื้นหลังเรียบและโหมดกลางคืน'],[],[
+  [['How to turn them on','วิธีเปิด'],'img/upd/modes.jpg',[
+   ['Go to Management & Settings › Display.','ไปที่ บริหารและตั้งค่า › การแสดงผล'],
+   ['Night mode turns pages, cards and buttons dark. Characters and pictures keep their colours.','โหมดกลางคืนเปลี่ยนหน้าเกม การ์ด และปุ่มเป็นสีเข้ม ตัวละครและรูปภาพสีเหมือนเดิม'],
+   ['Plain background removes the scenery behind the game.','พื้นหลังเรียบเอาภาพฉากด้านหลังเกมออก'],
+   ['Use both together if you like. The choice is kept on this device and does not change your save.','ใช้พร้อมกันได้ เกมจำค่าไว้ในเครื่องนี้ และไม่กระทบเซฟ']]]]],
  ['2027-01-01',['Facebook page opened','เปิดเพจ Facebook'],[
   ['Contact us there about bugs and ideas for the game.','ติดต่อเรื่องบัคและข้อเสนอระบบเกมได้ที่เพจ'],
   ['Updates are now listed on this page.','ดูรายการอัปเดตได้ที่หน้านี้']]],
@@ -27,9 +58,19 @@ const updPage=()=>`<a class="updpg" href="${UPD_FB}" target="_blank" rel="noopen
 const updFb=c=>`<a class="b p updfb ${c||''}" href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Open the Facebook page','ไปที่เพจ Facebook')}</a>`;
 const updDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString(UIP.lang=='th'?'th-TH-u-ca-gregory':'en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}};
 function updGo(){ui.mod=null;goView('updates')}
-V.updates=function(){return`<div data-notr><h2 class="ht">${updT('Updates','อัปเดต')}</h2><div class="c"><h3>${updT('Contact us','ติดต่อเรา')}</h3>${updPage()}<p>${updT(...UPD_NEWS.d)}</p><div class="row">${updFb()}</div></div>${UPD_LOG.map(([d,t,L])=>`<div class="c"><h3>${updT(...t)}</h3><p class="st">${updDate(d)}</p><ul class="updl">${L.map(x=>`<li>${updT(...x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+const updImg=(f,a)=>`<img class="updim" src="${f}" alt="${esc(a)}" loading="lazy" decoding="async">`,updUl=L=>`<ul class="updl">${L.map(x=>`<li>${updT(...x)}</li>`).join('')}</ul>`;
+const updLog=L=>L.map(([d,t,l,P])=>`<div class="c"><h3>${updT(...t)}</h3><p class="st">${updDate(d)}</p>${l.length?updUl(l):''}${(P||[]).map(([h,f,x])=>`<div class="updp"><h4>${updT(...h)}</h4>${updImg(f,updT(...h))}${updUl(x)}</div>`).join('')}</div>`).join('');
+V.updates=function(){return`<div data-notr><h2 class="ht">${updT('Updates','อัปเดต')}</h2>${updLog(UPD_LOG)}<div class="c"><h3>${updT('Contact us','ติดต่อเรา')}</h3>${updPage()}<p>${updT(...UPD_NEWS.c)}</p><div class="row">${updFb()}</div></div></div>`};
+// the announcement: one picture per system and a short summary; the details open in the same window on the title screen
+const UPD_KEY='iv48upd',updOff=()=>{try{return localStorage.getItem(UPD_KEY)==UPD_NEWS.id}catch(e){return false}};
+const updNews=()=>`<div data-notr class="updn"><h2 class="ht">${updT('Game update','ประกาศอัปเดต')}</h2>${UPD_NEWS.L.map(x=>`<div class="updc">${updImg(x.im,updT(...x.t)).replace(' loading="lazy"','')}<h3>${updT(...x.t)}</h3>${updUl(x.l)}</div>`).join('')}<div class="row"><button class="b p" onclick="updMore()">${updT('See details','ดูรายละเอียด')}</button><button class="b" onclick="updNever()">${updT("Don't show again",'ไม่แสดงอีก')}</button></div><p class="st">${updT('Found a bug?','พบบัค?')} <a href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Message the Facebook page','แจ้งทางเพจ Facebook')}</a></p></div>`;
+function updMore(){if(!ui.t)return updGo();ui.mod={t:'html',h:`<div data-notr class="updd"><h2 class="ht">${updT('Update details','รายละเอียดอัปเดต')}</h2>${updLog(UPD_LOG.filter(x=>x[0]==UPD_NEWS.id))}<div class="row"><button class="b" onclick="updBack()">${updT('Back','ย้อนกลับ')}</button></div></div>`};render()}
+function updBack(){ui.mod={t:'html',upd:1,h:updNews()};render()}
+function updNever(){try{localStorage.setItem(UPD_KEY,UPD_NEWS.id)}catch(e){}ui.mod=null;render();toast(updT('This announcement will not be shown again. Read it any time in Settings › Updates.','จะไม่แสดงประกาศนี้อีก อ่านย้อนหลังได้ที่ ตั้งค่า › อัปเดต'))}
 {const s=SECS.find(x=>x.k=='manage');if(s&&!s.v.some(x=>x[0]=='updates'))s.v.push(['updates','Updates']);I18N_TH['Updates']='อัปเดต'}
-{const f=V.manage;V.manage=function(){return`<div class="c" data-notr><h3>${updT('Updates and contact','อัปเดตและติดต่อ')}</h3><p class="st">${updT(...UPD_NEWS.d)}</p><div class="row"><button class="b" onclick="updGo()">${updT('See updates','ดูอัปเดต')}</button>${updFb()}</div></div>`+f.apply(this,arguments)}}
+{const f=V.manage;V.manage=function(){return`<div class="c" data-notr><h3>${updT('Updates and contact','อัปเดตและติดต่อ')}</h3><p class="st">${updT(...UPD_NEWS.c)}</p><div class="row"><button class="b" onclick="updGo()">${updT('See updates','ดูอัปเดต')}</button>${updFb()}</div></div>`+f.apply(this,arguments)}}
 // once per entry: shown over the title screen as soon as it is up
 let UPD_SHOWN=0;
-{const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;ui.mod={t:'html',upd:1,h:`<div data-notr class="updn"><h2 class="ht">ประกาศอัปเดต · Update</h2>${updPage()}<p><b>${UPD_NEWS.t[1]}</b></p><p>${UPD_NEWS.d[1]}</p><p class="st">${UPD_NEWS.t[0]} ${UPD_NEWS.d[0]}</p><div class="row"><a class="b p updfb" href="${UPD_FB}" target="_blank" rel="noopener noreferrer">ไปที่เพจ Facebook</a></div></div>`}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
+{const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;if(!updOff())ui.mod={t:'html',upd:1,h:updNews()}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
+// the title screen is not always drawn again when the saves are ready, so wait for them here
+(function w(){if(!UPD_SHOWN&&(!SV.ready||ui.t)){if(SV.ready&&!ui.mod)render();if(!UPD_SHOWN)setTimeout(w,300)}})();

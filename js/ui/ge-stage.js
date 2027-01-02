@@ -16,16 +16,19 @@
 const GX_W=1600,GX_CX=800,GX_GC=[['#f6d27a','#a87b22'],['#ff9ec4','#b8406e'],['#b9a6ff','#6a54c8'],['#8fe0d0','#2f9a86'],['#9cc8ff','#3d6fc0'],['#ffc49a','#c06a2f'],['#d6f08a','#7c9a22']];
 const gxGC=gi=>GX_GC[gi%GX_GC.length];
 const gxH=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h};
+// size of the top row (Kami 7): the champion and her chair have the same size as ranks 2-7, who sit beside her a little lower
+const GX_K7=1.08;
 const gxR=n=>Math.round(n*10)/10;
 // cached member drawings (the ceremony re-renders on every click)
 const GX_FC=new Map();
 function gxFig(e,id,rank,pose,w,ex){const k=[e.id,id,rank|0,pose|0,gxR(w),ex|0,(e.czS&&e.czS.name)||''].join('|');let v=GX_FC.get(k);if(v==null){v=geFig(e.snap[id],rank,{pose,w:gxR(w),e,ex});if(GX_FC.size>600)GX_FC.clear();GX_FC.set(k,v)}return v}
 // ---- layout of the tiered seating --------------------------------------------------------------------------------------
-function gxLayout(e){const R=e.final.rows.filter(r=>r.rank&&!r.withdrawn),win=R.find(r=>r.rank==1),G=e.groups.length,rows=[];
- for(let gi=0;gi<G;gi++){const ids=R.filter(r=>r.gi==gi&&r.rank!=1).sort((a,b)=>a.rank-b.rank);const nr=Math.ceil(ids.length/20),per=Math.ceil(ids.length/Math.max(1,nr));for(let k=0;k<ids.length;k+=per)rows.push({gi,first:k==0,L:ids.slice(k,k+per)})}
+function gxLayout(e){const R=e.final.rows.filter(r=>r.rank&&!r.withdrawn),win=R.find(r=>r.rank==1),G=e.groups.length,rows=[],K7=R.filter(r=>r.gi==0&&r.rank>1&&r.rank<=7).sort((a,b)=>a.rank-b.rank);
+ for(let gi=0;gi<G;gi++){const ids=R.filter(r=>r.gi==gi&&r.rank!=1&&!K7.includes(r)).sort((a,b)=>a.rank-b.rank);const nr=Math.ceil(ids.length/20),per=Math.ceil(ids.length/Math.max(1,nr));for(let k=0;k<ids.length;k+=per)rows.push({gi,first:k==0,L:ids.slice(k,k+per)})}
  const n=rows.length,T=392;rows.forEach((row,k)=>{row.sc=Math.max(.72,1-.045*(n-1-k));row.h=88*row.sc});let y=T+118;rows.forEach((row,k)=>{row.y=y;if(k+1<n)y+=rows[k+1].h});
- const floorY=(rows.length?rows[n-1].y:T+60)+64,stair=y0=>{const t=Math.max(0,Math.min(1,(y0-T)/Math.max(1,floorY-T)));return 96+t*58};
- rows.forEach((row,k)=>{const st=row.sc*48,hw=stair(row.y),off=k%2?st*.5:0;if(row.gi==0){const X=[0,0],wd=r=>(r.rank<=3?66:r.rank<=7?55:48)*row.sc;row.seats=row.L.map((r,i)=>{const k=i%2,w=wd(r),x=hw+36*row.sc+X[k]+w/2+off;X[k]+=w;return{id:r.id,rank:r.rank,x:GX_CX+(k?x:-x)}});return}
+ if(K7.length)rows.unshift({gi:0,k7:1,first:!rows.some(r=>r.gi==0),L:K7,sc:GX_K7,h:88,y:T+26});
+ const floorY=(rows.length?rows.at(-1).y:T+60)+64,stair=y0=>{const t=Math.max(0,Math.min(1,(y0-T)/Math.max(1,floorY-T)));return 96+t*58};
+ rows.forEach((row,k)=>{const st=row.sc*48,hw=stair(row.y),off=!row.k7&&k%2?st*.5:0;if(row.gi==0){const X=[0,0],wd=r=>(r.rank<=3?66:r.rank<=7?55:48)*row.sc;row.seats=row.L.map((r,i)=>{const k=i%2,w=wd(r),x=hw+36*row.sc+X[k]+w/2+off;X[k]+=w;return{id:r.id,rank:r.rank,x:GX_CX+(k?x:-x)}});return}
   row.seats=row.L.map((r,i)=>{const side=i%2==0?-1:1,j=Math.floor(i/2);return{id:r.id,rank:r.rank,x:GX_CX+side*(hw+30*row.sc+j*st+st/2+off)}})});
  return{rows,T,floorY,H:floorY+322,win,stair}}
 // ---- pieces -----------------------------------------------------------------------------------------------------------
@@ -73,18 +76,18 @@ function gxWide(e,o){const id='gx'+(++PTC[0]),Lo=gxLayout(e),{rows,T,floorY,H,wi
  // columns
  [[60,62],[176,52]].forEach(([x,w])=>{s+=gxColumn(id,x,40,floorY,w)+gxColumn(id,GX_W-x,40,floorY,w)});
  // tiers: one stepped platform per row, drawn back to front
- const outer=640;rows.forEach(row=>{const c=gxGC(row.gi),hw=Lo.stair(row.y),yt=row.y+26*row.sc;[[-1],[1]].forEach(([sd])=>{const x0=sd<0?GX_CX-outer:GX_CX+hw,x1=sd<0?GX_CX-hw:GX_CX+outer;
+ rows.forEach(row=>{const c=gxGC(row.gi),outer=row.k7?Math.max(...row.seats.map(z=>Math.abs(z.x-GX_CX)))+46:640,hw=Lo.stair(row.y),yt=row.y+26*row.sc;[[-1],[1]].forEach(([sd])=>{const x0=sd<0?GX_CX-outer:GX_CX+hw,x1=sd<0?GX_CX-hw:GX_CX+outer;
   s+=`<rect x="${gxR(x0)}" y="${gxR(yt)}" width="${gxR(x1-x0)}" height="${gxR(floorY-yt)}" fill="#24143e"/><rect x="${gxR(x0)}" y="${gxR(yt)}" width="${gxR(x1-x0)}" height="${gxR(6*row.sc)}" fill="${c[0]}" opacity=".9"/><rect x="${gxR(x0)}" y="${gxR(yt+6*row.sc)}" width="${gxR(x1-x0)}" height="${gxR(3*row.sc)}" fill="${c[1]}" opacity=".7"/>`})});
  // staircase to the throne
  const ty=T+46,sb=Lo.stair(floorY);s+=`<path d="M${GX_CX-96} ${ty}H${GX_CX+96}L${GX_CX+sb} ${floorY}H${GX_CX-sb}Z" fill="#f4ecf8"/>`;
  for(let y=ty+14;y<floorY;y+=16){const hw=Lo.stair(y);s+=`<line x1="${gxR(GX_CX-hw)}" y1="${y}" x2="${gxR(GX_CX+hw)}" y2="${y}" stroke="#bfb2cc" stroke-width="1.4"/>`}
  s+=`<path d="M${GX_CX-34} ${ty}H${GX_CX+34}L${GX_CX+52} ${floorY}H${GX_CX-52}Z" fill="url(#${id}carp)" opacity=".92"/><path d="M${GX_CX-96} ${ty}L${GX_CX-sb} ${floorY}M${GX_CX+96} ${ty}L${GX_CX+sb} ${floorY}" stroke="url(#${id}gold)" stroke-width="5"/>`;
  // throne platform + throne
- s+=`<rect x="${GX_CX-150}" y="${T+40}" width="300" height="14" rx="4" fill="url(#${id}gold)"/><rect x="${GX_CX-130}" y="${T+28}" width="260" height="14" rx="4" fill="url(#${id}gold)" opacity=".9"/>`+gxThrone(id,GX_CX,T-6,1);
- if(o.throne&&win){const fw=78;s+=`<ellipse cx="${GX_CX}" cy="${T-40}" rx="160" ry="120" fill="url(#${id}spot)"/><g transform="translate(${GX_CX-fw/2} ${gxR(T-6-84*fw/80-2)})">${gxFig(e,win.id,1,10,fw,3)}</g>`}
- else if(o.aud!==0)s+=`<text x="${GX_CX}" y="${T-60}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff2b8" font-family="serif">1</text>`;
+ s+=`<rect x="${GX_CX-106}" y="${T+35}" width="212" height="12" rx="4" fill="url(#${id}gold)"/><rect x="${GX_CX-94}" y="${T+24}" width="188" height="12" rx="4" fill="url(#${id}gold)" opacity=".9"/>`+gxThrone(id,GX_CX,T-6,GX_K7*.62);
+ if(o.throne&&win){const fw=46*GX_K7;s+=`<ellipse cx="${GX_CX}" cy="${T-30}" rx="110" ry="90" fill="url(#${id}spot)"/><g transform="translate(${GX_CX-fw/2} ${gxR(T-6-84*fw/80-2)})">${gxFig(e,win.id,1,10,fw,3)}</g>`}
+ else if(o.aud!==0)s+=`<text x="${GX_CX}" y="${T-34}" text-anchor="middle" font-size="20" font-weight="900" fill="#fff2b8" font-family="serif">1</text>`;
  // ranking-group LED labels on the stairs
- rows.filter(r=>r.first).forEach(row=>{const c=gxGC(row.gi),g=e.groups[row.gi],Rg=geRanges(e)[row.gi],w=176*row.sc,h=26*row.sc,yy=row.y-46*row.sc;
+ rows.filter(r=>r.first).forEach(row=>{const c=gxGC(row.gi),g=e.groups[row.gi],Rg=geRanges(e)[row.gi],w=176*row.sc,h=26*row.sc,yy=row.y+(row.k7?44:-46*row.sc);
   s+=`<rect x="${gxR(GX_CX-w/2)}" y="${gxR(yy)}" width="${gxR(w)}" height="${gxR(h)}" rx="${4*row.sc}" fill="#0d0a18" stroke="${c[0]}" stroke-width="${2*row.sc}"/>${gxTxt(GX_CX,gxR(yy+h*.48),gxR(11.5*row.sc),String(g?g.name:'').toUpperCase().slice(0,22),{f:c[0],ls:1})}${gxTxt(GX_CX,gxR(yy+h*.88),gxR(8.5*row.sc),`TOP ${Rg[0]} – ${Rg[1]}`,{f:'#fff',w:700})}`});
  // seats (back rows first)
  rows.forEach(row=>{const c=gxGC(row.gi);if(!row.gi)s+=GLV_SD(id);row.seats.forEach(st=>{s+=row.gi==0?glvLux(id,st.x,row.y,row.sc,st.rank):gxChair(gxR(st.x),gxR(row.y),row.sc,c[1])});

@@ -1850,3 +1850,4 @@ Management › Display, **off by default** (stored with the display options, not
 - `css/desktop.css` — computers only (1000 px and wider): one centred page frame for every screen, equal gaps, full-width rows of figures, home page layout. Loaded last.
 - `js/ui/rel-lost.js` — singles that vanished during production (a coupling song without a costume design stopped the start halfway): a failed start returns to the plan with the money, a missing timeline is repaired on loading, and singles that are already gone can be brought back from the home, Music and MV pages.
 - `js/ui/night.js` — Settings > Display: Night mode (reads the style sheets and turns their colours dark, pictures unchanged) and Plain background (no scenery).
+- `js/ui/updates.js`, `img/upd/` — the announcement on entering the game (one picture per system, details, Don't show again kept in `iv48upd` per announcement id) and the Updates page. The build puts the pictures into the single file.
