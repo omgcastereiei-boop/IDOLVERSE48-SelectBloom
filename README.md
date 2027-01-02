@@ -1750,6 +1750,9 @@ Music → Dance Formation (also a button in the Senbatsu page, the song details,
 - Under Girls wear the Senbatsu's Title Track costumes by default (random, never a Center's); a design per member or one for everybody is possible.
 - `csPlan`: "wear this set" gives members of that song their own costume back before anything is dealt out by position.
 
+## Skirts and trousers (`js/ui/cz-bottoms.js`)
+The bottoms of the Costume Studio are shown in two categories, Skirts and Trousers & shorts. Display only: designs still save `bottom`.
+
 ## Costume parts (`js/art/cz-split.js`, `js/art/cz-parts.js`, `js/ui/cz-split-ui.js`)
 Garments (tops, dresses, skirts / trousers, outerwear, collars, sleeves) are divided into their parts, and every part is listed in the category of what it is: collars, waist, trims, bows & ribbons, buttons & studs, inner shirts & front panels, pockets & tabs, sleeves, skirt layers … (`cz-split-ui.js`, map `TO`). Choosing a garment in the studio gives the **plain** garment (`piece.pt = {k: garment, all: 1}`); its matching details are also shown under the editor to put on or take off with one tap. `cz-parts.js` is the measured list of which shapes belong to which part; `CZSP_KEEP` names the parts that are the cloth itself and always stay. Saved as `piece.pt` (parts left out) and `design.pz…` (separate pieces). Saved costumes, presets and random outfits keep their full look.
 
