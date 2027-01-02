@@ -1869,3 +1869,9 @@ Management › Display, **off by default** (stored with the display options, not
 | `js/ui/season.js`, `css/season.css` | Japanese seasons, weather by region, seasonal events, the season chip and window |
 | `js/art/poses-life.js`, `js/art/soc-bgs.js` | 40 everyday poses (220–259) and 81 places (`sb:*`) |
 | `js/ui/bsp-data.js`, `js/ui/bsp-gen.js` | Bloom Social posts: activities, places, captions, company, camera, fan comments (`p.x`). `bsoc.js` still decides the reactions. To add an activity, add an entry to `BSP_ACT` |
+
+## BLOOM LIVE
+- `js/ui/lv-data.js` settings (kinds of lives, occasions, live styles, cameras, personalities on camera) · `js/ui/lv-talk.js` everything that is said (topics, questions and answers, talk between members, incidents, comments; keys are saved with lives, never reuse one) · `js/ui/lv-gen.js` who goes live, clothes, place, company, results and the script · `js/ui/lv-ui.js` + `css/live.css` cards, the live itself, the "Live Outfit" page of the wardrobe · `js/art/live-bgs.js` 21 room groups (`lv:*`) filled from the seed of the live, light, decoration, table in front · `js/art/poses-live.js` poses 260–287.
+- `bsDaily` calls `lvDaily`; `bsLive` keeps its old fields and adds `l.x` (see the head of `lv-gen.js`). Lives without `l.x` are shown as before. Words are not saved: `lvScript(l)` makes the same ones from `l.x.sd`. Long history: `S.bsoc.lh[member]` (30 rows).
+- Live outfits are wardrobe outfits of category `l` with a style `ls`; an outfit of another category with `l:1` is used in lives by reference (`l:2` = brought in but out of the rotation, `lf` = favourite in lives). Everybody gets a first set once (`W.lv`). Pajama items (`pj`) are worn only at home in lives.
+- Followers, fans and money go through `bsEffect`, `bsPay`, `bsCm` as before; lives never change the group's total fans.

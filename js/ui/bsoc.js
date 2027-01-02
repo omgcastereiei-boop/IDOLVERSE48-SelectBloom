@@ -174,11 +174,7 @@ function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.
  for(let i=0;i<budget-bspLeft()&&W.length;i++){const T=W.reduce((a,x)=>a+x[1],0);let r=Math.random()*T,j=0;for(;j<W.length;j++){r-=W[j][1];if(r<=0)break}const [m]=W.splice(Math.min(j,W.length-1),1)[0];if(bsP(.85)&&bsStat(m.id).last!=S.day)try{bsPost(m)}catch(e){console.error(e)}}
  // livestreams: not every day; personality, energy, birthdays, theater nights, producer requests
  const Q=B.q.filter(q=>q.d<=S.day);B.q=B.q.filter(q=>q.d>S.day);Q.forEach(q=>{const m=bsMem(q.m);if(m&&act.includes(m))try{bsLive(m,q.t||'special',(q.w||[]).map(bsMem).filter(Boolean))}catch(e){console.error(e)}});
- let nl=0;const lcap=Math.max(1,Math.min(5,Math.round(act.length*.06+bsJ(0,1))));
- act.slice().sort(()=>Math.random()-.5).forEach(m=>{if(nl>=lcap)return;const St=bsStat(m.id);if(St.lastLv==S.day||(m.en??80)<25)return;const th=bsRecent(m.id,1).some(a=>a[0]>=S.day-1&&(a[1]=='theater'||a[1]=='special')),bd=bsBday(m);
-  const pr=bd?.8:th?.18:.025*(BS_PW[m.pers]||1)*(S.day-St.lastLv>10?1.6:1);if(!bsP(pr))return;nl++;let type=bd?'bday':th?'after':bsP(.25)?'duo':bsP(.08)?'group':bsP(.06)?'special':'solo',w=[];
-  if(type=='duo'||type=='group'){const mates=act.filter(x=>x!=m&&(x.team==m.team||bsP(.3)));w=mates.sort(()=>Math.random()-.5).slice(0,type=='duo'?1:Math.min(3,mates.length));if(!w.length)type='solo'}
-  try{bsLive(m,type,w)}catch(e){console.error(e)}});
+ lvDaily(act); // lv-gen.js: who goes live today, with whom and why
  // exclusive content
  const nc=Math.max(1,Math.round(act.length*.05+bsJ(0,1.2)));act.slice().sort(()=>Math.random()-.5).slice(0,nc).forEach(m=>{try{bsContent(m)}catch(e){console.error(e)}});
  // inactivity: casual followers drift away; her Kami Oshi fans get less active
