@@ -2,17 +2,23 @@
 //  Updates & contact
 //  · One announcement each time the player enters the game (once per page load, on the title screen).
 //  · Management & Settings › Updates: contact link and the list of recent updates.
-//  To post a new announcement: change UPD_NEWS. To add to the list: put an entry first in UPD_LOG.
+//  To post a new announcement: put it first in UPD_NEWS.L. To add to the list: put an entry first in UPD_LOG.
 // =====================================================================================
 const UPD_FB='https://www.facebook.com/share/1KJEF9VA81/';
 const updT=(en,th)=>UIP.lang=='th'?th:en;
-// id: a new id shows the announcement again to everyone, also to players who pressed "Don't show again" on an older one
-// d: the details window lists every entry of this date
-const UPD_NEWS={id:'2027-01-02-looks',d:'2027-01-02',c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
- {im:'img/upd/look-hero.jpg',t:['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],l:[
+// Every announcement in L is shown until the player presses "Don't show again" on that one. Never reuse an id.
+// t must be the title of its UPD_LOG entry: the details window opens that entry
+const UPD_NEWS={c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
+ {id:'2027-01-02-looks',im:'img/upd/look-hero.jpg',t:['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],l:[
   ['141 back hairstyles and 56 bangs','ผมด้านหลัง 141 แบบ และหน้าม้า 56 แบบ'],
   ['72 eye shapes and 152 mouths','ตา 72 แบบ และปาก 152 แบบ'],
-  ['Choose them in Members › Appearance','เลือกได้ที่ สมาชิก › รูปลักษณ์']]}]};
+  ['Choose them in Members › Appearance','เลือกได้ที่ สมาชิก › รูปลักษณ์']]},
+ {id:'2027-01-02-election',im:'img/upd/election.jpg',t:['New General Election','ระบบเลือกตั้งใหม่'],l:[
+  ['Applications, campaign posters and appeal videos','รับสมัคร โปสเตอร์ และคลิปหาเสียง'],
+  ['Fans vote with CD codes and by mobile','แฟนคลับโหวตด้วยโค้ดจากซีดีและมือถือ'],
+  ['Live results on the new stage','ประกาศผลสดบนเวทีใหม่']]},
+ {id:'2027-01-02-modes',im:'img/upd/modes.jpg',t:['Plain background and Night mode','พื้นหลังเรียบและโหมดกลางคืน'],l:[
+  ['Turn them on in Management & Settings › Display','เปิดได้ที่ บริหารและตั้งค่า › การแสดงผล']]}]};
 // an entry: date, title, lines; or with pictures: date, title, [], [[heading, picture, lines], …]
 const UPD_LOG=[
  ['2027-01-02',['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],[
@@ -72,16 +78,18 @@ function updGo(){ui.mod=null;goView('updates')}
 const updImg=(f,a)=>`<img class="updim" src="${f}" alt="${esc(a)}" loading="lazy" decoding="async">`,updUl=L=>`<ul class="updl">${L.map(x=>`<li>${updT(...x)}</li>`).join('')}</ul>`;
 const updLog=L=>L.map(([d,t,l,P])=>`<div class="c"><h3>${updT(...t)}</h3><p class="st">${updDate(d)}</p>${l.length?updUl(l):''}${(P||[]).map(([h,f,x])=>`<div class="updp"><h4>${updT(...h)}</h4>${updImg(f,updT(...h))}${updUl(x)}</div>`).join('')}</div>`).join('');
 V.updates=function(){return`<div data-notr><h2 class="ht">${updT('Updates','อัปเดต')}</h2>${updLog(UPD_LOG)}<div class="c"><h3>${updT('Contact us','ติดต่อเรา')}</h3>${updPage()}<p>${updT(...UPD_NEWS.c)}</p><div class="row">${updFb()}</div></div></div>`};
-// the announcement: one picture per system and a short summary; the details open in the same window on the title screen
-const UPD_KEY='iv48upd',updOff=()=>{try{return localStorage.getItem(UPD_KEY)==UPD_NEWS.id}catch(e){return false}};
-const updNews=()=>`<div data-notr class="updn"><h2 class="ht">${updT('Game update','ประกาศอัปเดต')}</h2>${UPD_NEWS.L.map(x=>`<div class="updc">${updImg(x.im,updT(...x.t)).replace(' loading="lazy"','')}<h3>${updT(...x.t)}</h3>${updUl(x.l)}</div>`).join('')}<div class="row"><button class="b p" onclick="updMore()">${updT('See details','ดูรายละเอียด')}</button><button class="b" onclick="updNever()">${updT("Don't show again",'ไม่แสดงอีก')}</button></div><p class="st">${updT('Found a bug?','พบบัค?')} <a href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Message the Facebook page','แจ้งทางเพจ Facebook')}</a></p></div>`;
-function updMore(){if(!ui.t)return updGo();ui.mod={t:'html',h:`<div data-notr class="updd"><h2 class="ht">${updT('Update details','รายละเอียดอัปเดต')}</h2>${updLog(UPD_LOG.filter(x=>x[0]==(UPD_NEWS.d||UPD_NEWS.id)))}<div class="row"><button class="b" onclick="updBack()">${updT('Back','ย้อนกลับ')}</button></div></div>`};render()}
+// the announcement: every one not yet put away, newest first, each with its own buttons; the details open in the same window on the title screen
+// saved as a list of ids. Before, one id was saved: '2027-01-02' was the election and the display modes together
+const UPD_KEY='iv48upd',UPD_OFF=(()=>{let v='';try{v=localStorage.getItem(UPD_KEY)||''}catch(e){}return new Set(v=='2027-01-02'?['2027-01-02-election','2027-01-02-modes']:v.split('|').filter(Boolean))})();
+const updLeft=()=>UPD_NEWS.L.filter(x=>!UPD_OFF.has(x.id));
+const updNews=()=>`<div data-notr class="updn"><h2 class="ht">${updT('Game update','ประกาศอัปเดต')}</h2>${updLeft().map(x=>`<div class="updc">${updImg(x.im,updT(...x.t)).replace(' loading="lazy"','')}<h3>${updT(...x.t)}</h3>${updUl(x.l)}<div class="row"><button class="b p" onclick="updMore('${x.id}')">${updT('See details','ดูรายละเอียด')}</button><button class="b" onclick="updNever('${x.id}')">${updT("Don't show again",'ไม่แสดงอีก')}</button></div></div>`).join('')}<p class="st">${updT('Found a bug?','พบบัค?')} <a href="${UPD_FB}" target="_blank" rel="noopener noreferrer">${updT('Message the Facebook page','แจ้งทางเพจ Facebook')}</a></p></div>`;
+function updMore(id){if(!ui.t)return updGo();const n=UPD_NEWS.L.find(x=>x.id==id);ui.mod={t:'html',h:`<div data-notr class="updd"><h2 class="ht">${updT('Update details','รายละเอียดอัปเดต')}</h2>${updLog(UPD_LOG.filter(x=>x[1][0]==n.t[0]))}<div class="row"><button class="b" onclick="updBack()">${updT('Back','ย้อนกลับ')}</button></div></div>`};render()}
 function updBack(){ui.mod={t:'html',upd:1,h:updNews()};render()}
-function updNever(){try{localStorage.setItem(UPD_KEY,UPD_NEWS.id)}catch(e){}ui.mod=null;render();toast(updT('This announcement will not be shown again. Read it any time in Settings › Updates.','จะไม่แสดงประกาศนี้อีก อ่านย้อนหลังได้ที่ ตั้งค่า › อัปเดต'))}
+function updNever(id){UPD_OFF.add(id);try{localStorage.setItem(UPD_KEY,[...UPD_OFF].join('|'))}catch(e){}if(updLeft().length)updBack();else{ui.mod=null;render()}toast(updT('This announcement will not be shown again. Read it any time in Settings › Updates.','จะไม่แสดงประกาศนี้อีก อ่านย้อนหลังได้ที่ ตั้งค่า › อัปเดต'))}
 {const s=SECS.find(x=>x.k=='manage');if(s&&!s.v.some(x=>x[0]=='updates'))s.v.push(['updates','Updates']);I18N_TH['Updates']='อัปเดต'}
 {const f=V.manage;V.manage=function(){return`<div class="c" data-notr><h3>${updT('Updates and contact','อัปเดตและติดต่อ')}</h3><p class="st">${updT(...UPD_NEWS.c)}</p><div class="row"><button class="b" onclick="updGo()">${updT('See updates','ดูอัปเดต')}</button>${updFb()}</div></div>`+f.apply(this,arguments)}}
 // once per entry: shown over the title screen as soon as it is up
 let UPD_SHOWN=0;
-{const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;if(!updOff())ui.mod={t:'html',upd:1,h:updNews()}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
+{const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;if(updLeft().length)ui.mod={t:'html',upd:1,h:updNews()}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
 // the title screen is not always drawn again when the saves are ready, so wait for them here
 (function w(){if(!UPD_SHOWN&&(!SV.ready||ui.t)){if(SV.ready&&!ui.mod)render();if(!UPD_SHOWN)setTimeout(w,300)}})();
