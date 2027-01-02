@@ -25,7 +25,8 @@ function gxLayout(e){const R=e.final.rows.filter(r=>r.rank&&!r.withdrawn),win=R.
  for(let gi=0;gi<G;gi++){const ids=R.filter(r=>r.gi==gi&&r.rank!=1).sort((a,b)=>a.rank-b.rank);const nr=Math.ceil(ids.length/20),per=Math.ceil(ids.length/Math.max(1,nr));for(let k=0;k<ids.length;k+=per)rows.push({gi,first:k==0,L:ids.slice(k,k+per)})}
  const n=rows.length,T=392;rows.forEach((row,k)=>{row.sc=Math.max(.72,1-.045*(n-1-k));row.h=88*row.sc});let y=T+118;rows.forEach((row,k)=>{row.y=y;if(k+1<n)y+=rows[k+1].h});
  const floorY=(rows.length?rows[n-1].y:T+60)+64,stair=y0=>{const t=Math.max(0,Math.min(1,(y0-T)/Math.max(1,floorY-T)));return 96+t*58};
- rows.forEach((row,k)=>{const st=row.sc*48,hw=stair(row.y),off=k%2?st*.5:0;row.seats=row.L.map((r,i)=>{const side=i%2==0?-1:1,j=Math.floor(i/2);return{id:r.id,rank:r.rank,x:GX_CX+side*(hw+30*row.sc+j*st+st/2+off)}})});
+ rows.forEach((row,k)=>{const st=row.sc*48,hw=stair(row.y),off=k%2?st*.5:0;if(row.gi==0){const X=[0,0],wd=r=>(r.rank<=3?66:r.rank<=7?55:48)*row.sc;row.seats=row.L.map((r,i)=>{const k=i%2,w=wd(r),x=hw+36*row.sc+X[k]+w/2+off;X[k]+=w;return{id:r.id,rank:r.rank,x:GX_CX+(k?x:-x)}});return}
+  row.seats=row.L.map((r,i)=>{const side=i%2==0?-1:1,j=Math.floor(i/2);return{id:r.id,rank:r.rank,x:GX_CX+side*(hw+30*row.sc+j*st+st/2+off)}})});
  return{rows,T,floorY,H:floorY+322,win,stair}}
 // ---- pieces -----------------------------------------------------------------------------------------------------------
 function gxDefs(id){return`<defs><linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07051a"/><stop offset=".45" stop-color="#1b0f3c"/><stop offset="1" stop-color="#2c0f33"/></linearGradient>
@@ -86,7 +87,7 @@ function gxWide(e,o){const id='gx'+(++PTC[0]),Lo=gxLayout(e),{rows,T,floorY,H,wi
  rows.filter(r=>r.first).forEach(row=>{const c=gxGC(row.gi),g=e.groups[row.gi],Rg=geRanges(e)[row.gi],w=176*row.sc,h=26*row.sc,yy=row.y-46*row.sc;
   s+=`<rect x="${gxR(GX_CX-w/2)}" y="${gxR(yy)}" width="${gxR(w)}" height="${gxR(h)}" rx="${4*row.sc}" fill="#0d0a18" stroke="${c[0]}" stroke-width="${2*row.sc}"/>${gxTxt(GX_CX,gxR(yy+h*.48),gxR(11.5*row.sc),String(g?g.name:'').toUpperCase().slice(0,22),{f:c[0],ls:1})}${gxTxt(GX_CX,gxR(yy+h*.88),gxR(8.5*row.sc),`TOP ${Rg[0]} – ${Rg[1]}`,{f:'#fff',w:700})}`});
  // seats (back rows first)
- rows.forEach(row=>{const c=gxGC(row.gi);row.seats.forEach(st=>{s+=gxChair(gxR(st.x),gxR(row.y),row.sc,c[1])});
+ rows.forEach(row=>{const c=gxGC(row.gi);if(!row.gi)s+=GLV_SD(id);row.seats.forEach(st=>{s+=row.gi==0?glvLux(id,st.x,row.y,row.sc,st.rank):gxChair(gxR(st.x),gxR(row.y),row.sc,c[1])});
   row.seats.forEach(st=>{if(seated.has(st.id)){const fw=46*row.sc,top=e.final.rows.find(r=>r.id==st.id);s+=`<g transform="translate(${gxR(st.x-fw/2)} ${gxR(row.y-84*fw/80-2*row.sc)})">${gxFig(e,st.id,top&&top.top,10,fw,2)}</g>`}s+=gxPlate(gxR(st.x),gxR(row.y),row.sc,st.rank,c[0])})});
  // front stage
  const fy=floorY;s+=`<rect x="0" y="${fy}" width="${GX_W}" height="190" fill="url(#${id}floor)"/><rect x="0" y="${fy}" width="${GX_W}" height="5" fill="url(#${id}gold)"/><ellipse cx="${GX_CX}" cy="${fy+100}" rx="520" ry="50" fill="#fff" opacity=".04"/>${Array.from({length:40},(_,i)=>`<circle cx="${20+i*40}" cy="${fy+184}" r="3" fill="${['#ff7eb6','#ffe066','#7ee8ff'][i%3]}" opacity=".85"/>`).join('')}`;
