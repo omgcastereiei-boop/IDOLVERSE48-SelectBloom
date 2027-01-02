@@ -170,8 +170,8 @@ function bsSwitch(v){const B=bsS();if(!B||v==bsOn())return;if(!v)B.off=S.day;els
 function bsDaily(){const B=bsS();if(!B||B.off!=null||B.dd===S.day)return;B.dd=S.day;const act=bsAct();if(!act.length)return;
  act.forEach(m=>{if(B.open[m.id]==null){B.open[m.id]=S.day;bsReach(m);bsTL(m.id,'open','เปิดบัญชี Bloom Social','Joined Bloom Social')}});
  // posts: a sensible daily budget, chosen by personality, mood, and how long since her last post
- const budget=Math.max(2,Math.min(14,Math.round(act.length*.2+bsJ(0,2))));const W=act.map(m=>{const St=bsStat(m.id),gap=S.day-St.last,busy=bsRecent(m.id,0).length;let w=(BS_PW[m.pers]||1)*(.6+(m.mor??60)/120)*(1+Math.min(3,gap/4))*(busy?1.3:1);if(bsBday(m)||bsMile(m))w*=6;if(m.status=='leave')w*=.15;return[m,w]});
- for(let i=0;i<budget&&W.length;i++){const T=W.reduce((a,x)=>a+x[1],0);let r=Math.random()*T,j=0;for(;j<W.length;j++){r-=W[j][1];if(r<=0)break}const [m]=W.splice(Math.min(j,W.length-1),1)[0];if(bsP(.85))try{bsPost(m)}catch(e){console.error(e)}}
+ const budget=Math.max(2,Math.min(14,Math.round(act.length*.2+bsJ(0,2))));const W=act.map(m=>{const St=bsStat(m.id),gap=S.day-St.last,busy=bsRecent(m.id,0).length;let w=(BS_PW[m.pers]||1)*bspFreq(m)*(.6+(m.mor??60)/120)*(1+Math.min(3,gap/4))*(busy?1.3:1);if(bsBday(m)||bsMile(m))w*=6;if(m.status=='leave')w*=.15;return[m,w]});
+ for(let i=0;i<budget-bspLeft()&&W.length;i++){const T=W.reduce((a,x)=>a+x[1],0);let r=Math.random()*T,j=0;for(;j<W.length;j++){r-=W[j][1];if(r<=0)break}const [m]=W.splice(Math.min(j,W.length-1),1)[0];if(bsP(.85)&&bsStat(m.id).last!=S.day)try{bsPost(m)}catch(e){console.error(e)}}
  // livestreams: not every day; personality, energy, birthdays, theater nights, producer requests
  const Q=B.q.filter(q=>q.d<=S.day);B.q=B.q.filter(q=>q.d>S.day);Q.forEach(q=>{const m=bsMem(q.m);if(m&&act.includes(m))try{bsLive(m,q.t||'special',(q.w||[]).map(bsMem).filter(Boolean))}catch(e){console.error(e)}});
  let nl=0;const lcap=Math.max(1,Math.min(5,Math.round(act.length*.06+bsJ(0,1))));

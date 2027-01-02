@@ -214,9 +214,10 @@ function headParts(m,ex,id,opt={}){const a=opt.a||apEff(m),D=dz(m),X=EXS[exOf(m,
  
  const bx=28-D.sp*.5,bx2=72+D.sp*.5,bop=X.bl==2?1:X.bl?D.blush+.15:D.blush*.7,bl=`<ellipse cx="${bx}" cy="70.5" rx="7" ry="3.6" fill="url(#${id}bl)" opacity="${N2(bop)}"/><ellipse cx="${bx2}" cy="70.5" rx="7" ry="3.6" fill="url(#${id}bl)" opacity="${N2(bop)}"/>`+((X.bl==2||(X.bl&&D.bl))?`<path d="M${bx-3} 69.4l-1.2 2.4M${bx} 69.4l-1.2 2.4M${bx+3} 69.4l-1.2 2.4M${bx2-3} 69.4l-1.2 2.4M${bx2} 69.4l-1.2 2.4M${bx2+3} 69.4l-1.2 2.4" stroke="#ef8aa2" stroke-width=".55" stroke-linecap="round" opacity=".8"/>`:'');
  const nose=[`<path d="M50.4 69.4l-.7 1.4" stroke="${sk[2]}" stroke-width=".6" stroke-linecap="round" opacity=".7"/>`,`<ellipse cx="50.2" cy="70.4" rx=".6" ry=".4" fill="${sk[2]}" opacity=".55"/>`][D.nose];
+ const FM=typeof fmkOf=='function'?fmkOf(a,D,sk,X,bl,nose):null;
  const mole=D.mole==1?`<circle cx="${45.4+D.sp}" cy="79.6" r=".5" fill="${sk[2]}"/>`:D.mole==2?`<circle cx="${72+D.sp}" cy="66" r=".5" fill="${sk[2]}"/>`:'';
  const fr=D.fr?[[26,68],[29,69.6],[31.4,67.6],[68.6,67.6],[71,69.6],[74,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".38" fill="${sk[2]}" opacity=".55"/>`).join(''):'';
- let feat=bl+fr+eyes(a,D,X,ec,id,hb)+nose+((ex==null||ex==='')&&a.mt!=null&&APMT[a.mt]?APMT[a.mt][1](D):mouthX(X,D))+mole;
+ let feat=(FM?FM.bl:bl)+(FM&&FM.fr!=null?FM.fr:fr)+eyes(a,D,X,ec,id,hb)+(FM?FM.ns:nose)+((ex==null||ex==='')&&a.mt!=null&&APMT[a.mt]?APMT[a.mt][1](D):mouthX(X,D))+(FM&&FM.mo!=null?FM.mo:mole);
  if(X.x=='sweat')feat+=`<path d="M80 40q-2.4 4 0 5.6q2.4 -1.6 0 -5.6z" fill="#d6edff" stroke="#8cc8ef" stroke-width=".5"/>`;
  if(X.x=='spark')feat+=`<path d="M90 26l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z M10 34l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#ffd96a"/>`;
  if(X.x=='fire')feat+=`<path d="M88 44l4 -3M89 48l5 0M88 52l4 3" stroke="#ff8a8a" stroke-width="1.2" stroke-linecap="round"/>`;

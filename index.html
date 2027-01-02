@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="c752c1174d">
+<meta name="art-v" content="e60b6aecfc">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -20,6 +20,8 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <link rel="stylesheet" href="css/bloom-ui.css?v=33e6f554">
 <link rel="stylesheet" href="css/bloom-pastel.css?v=c2708c20">
 <link rel="stylesheet" href="css/gallery.css?v=bbfe5b80">
+<link rel="stylesheet" href="css/season.css?v=1bc30e42">
+<link rel="stylesheet" href="css/cas.css?v=1b060b58">
 <link rel="stylesheet" href="css/ge-apply.css?v=e79f1bd0">
 <link rel="stylesheet" href="css/ge-camp.css?v=f34d56a7">
 <link rel="stylesheet" href="css/ge-pre.css?v=891995c3">
@@ -34,7 +36,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/i18n/th.js?v=2fca5ab9"></script>
 <script src="js/core/game-base.js?v=ddaaa867"></script>
 <script src="js/core/finance.js?v=e0337797"></script>
-<script src="js/art/characters.js?v=33ded422"></script>
+<script src="js/art/characters.js?v=741f51b9"></script>
 <script src="js/art/appearance.js?v=ac46274a"></script>
 <script src="js/art/bangs2.js?v=bb4b6782"></script>
 <script src="js/art/backhair2.js?v=93108d4f"></script>
@@ -81,7 +83,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/cd-demand.js?v=1768ebd0"></script>
 <script src="js/scenes/environments.js?v=8e7b400e"></script>
 <script src="js/scenes/bloom-env.js?v=6788ff59"></script>
-<script src="js/ui/ui.js?v=f0ffe3d7"></script>
+<script src="js/ui/ui.js?v=7a9ad73b"></script>
 <script src="js/ui/costume-designer.js?v=d9639317"></script>
 <script src="js/ui/costume-designer2.js?v=d1842d4d"></script>
 <script src="js/ui/event-visuals.js?v=35871f3d"></script>
@@ -355,8 +357,8 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/cz-stylist.js?v=b9ef8c8f"></script>
 <script src="js/ui/cz-photo-ui.js?v=68394d6b"></script>
 <script src="js/ui/bsoc-text.js?v=a25ee263"></script>
-<script src="js/ui/bsoc.js?v=088e0250"></script>
-<script src="js/ui/bsoc-ui.js?v=38f58a90"></script>
+<script src="js/ui/bsoc.js?v=83f40174"></script>
+<script src="js/ui/bsoc-ui.js?v=d4b1fc9a"></script>
 <script src="js/ui/ge-soc-lines.js?v=4150e3ee"></script>
 <script src="js/ui/hof.js?v=e5711da4"></script>
 <script src="js/ui/cover-pic.js?v=deb73ce9"></script>
@@ -500,6 +502,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/ge-chat.js?v=00d49819"></script>
 <script src="js/art/ge-live-art.js?v=2eea57b8"></script>
 <script src="js/art/poses-jacket.js?v=49c950c5"></script>
+<script src="js/art/poses-life.js?v=df0e2247"></script>
 <script src="js/ui/cover-cutout.js?v=1331cafc"></script>
 <script src="js/ui/atelier-ui.js?v=0d1f4c00"></script>
 <script src="js/ui/face-gen.js?v=20cde049"></script>
@@ -517,11 +520,19 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/rel-help.js?v=6f70041f"></script>
 <script src="js/ui/rel-lost.js?v=e8fc4e48"></script>
 <script src="js/ui/gallery-core.js?v=88329c3e"></script>
+<script src="js/art/face-makeup.js?v=441c7c0c"></script>
 <script src="js/ui/gallery-pics.js?v=e42a7b81"></script>
 <script src="js/ui/gallery-group.js?v=f5addc4b"></script>
 <script src="js/ui/gallery-ui.js?v=3745a240"></script>
 <script src="js/ui/gallery-site.js?v=a6b95103"></script>
 <script src="js/ui/play-stat.js?v=346af1a2"></script>
+<script src="js/art/soc-bgs.js?v=c8320cb3"></script>
+<script src="js/ui/season.js?v=ce7000c6"></script>
+<script src="js/ui/wd-data.js?v=6ea3f8f2"></script>
+<script src="js/ui/wardrobe.js?v=314b73d6"></script>
+<script src="js/ui/cas.js?v=0f16048d"></script>
+<script src="js/ui/bsp-data.js?v=cc4c63aa"></script>
+<script src="js/ui/bsp-gen.js?v=7a8574b6"></script>
 <script src="js/ui/updates.js?v=185b343f"></script>
 <script src="js/ui/bloom-skin.js?v=c4511818"></script>
 <script src="js/ui/night.js?v=d3a9cb32"></script>

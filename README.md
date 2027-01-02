@@ -1858,3 +1858,14 @@ Management › Display, **off by default** (stored with the display options, not
 - `js/ui/rel-lost.js` — singles that vanished during production (a coupling song without a costume design stopped the start halfway): a failed start returns to the plan with the money, a missing timeline is repaired on loading, and singles that are already gone can be brought back from the home, Music and MV pages.
 - `js/ui/night.js` — Settings > Display: Night mode (reads the style sheets and turns their colours dark, pictures unchanged) and Plain background (no scenery).
 - `js/ui/updates.js`, `img/upd/` — the announcement on entering the game (one picture per system, details, Don't show again kept in `iv48upd` per announcement id) and the Updates page. The build puts the pictures into the single file.
+
+## Appearance page, Personal Wardrobe, seasons and everyday posts
+
+| File | What it does |
+| --- | --- |
+| `js/ui/cas.js`, `css/cas.css` | Full-screen Appearance page (members, live preview, categories). It uses the existing appearance editor (`apBody`, `setAp`, `saveAp`); every category of `AP_CATS` is in a group of `CAS_G`. Undo/redo, camera, shortcuts, phone drawers |
+| `js/art/face-makeup.js` | Nose shapes, blush, eye shadow, freckles, beauty mark (`ap.nz`, `mkb`, `mkc`, `mks`, `mkf`, `mkm`; nothing set = the face as before) |
+| `js/ui/wd-data.js`, `js/ui/wardrobe.js` | Personal Wardrobe: `S.wd.m[id] = {s styles, i pieces, o outfits, h history}`. Made automatically the first time a member's wardrobe is needed. Separate from the performance costumes. `wdMix` / `wdPick` choose clothes for a season, weather and occasion from owned pieces only. Never remove a piece from `i` (posts refer to its number), mark it with `-` |
+| `js/ui/season.js`, `css/season.css` | Japanese seasons, weather by region, seasonal events, the season chip and window |
+| `js/art/poses-life.js`, `js/art/soc-bgs.js` | 40 everyday poses (220–259) and 81 places (`sb:*`) |
+| `js/ui/bsp-data.js`, `js/ui/bsp-gen.js` | Bloom Social posts: activities, places, captions, company, camera, fan comments (`p.x`). `bsoc.js` still decides the reactions. To add an activity, add an entry to `BSP_ACT` |
