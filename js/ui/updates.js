@@ -9,6 +9,18 @@ const updT=(en,th)=>UIP.lang=='th'?th:en;
 // Every announcement in L is shown until the player presses "Don't show again" on that one. Never reuse an id.
 // t must be the title of its UPD_LOG entry: the details window opens that entry
 const UPD_NEWS={c:['Report a bug or suggest a game system by messaging the page.','พบบัค หรืออยากเสนอระบบเกมใหม่ ๆ ติดต่อได้ทางเพจเลย'],L:[
+ {id:'2027-01-02-cas',im:'img/upd/cas-hero.jpg',t:['Appearance: all new','หมวดรูปลักษณ์โฉมใหม่'],l:[
+  ['Full-screen page with a large live preview','หน้าแต่งตัวเต็มจอ เห็นตัวเมมเบอร์ใหญ่ชัด'],
+  ['Hair, face, make-up and clothes in one place','ผม หน้า เมคอัพ และเสื้อผ้า อยู่ในหน้าเดียว'],
+  ['Open it in Members › Appearance','เปิดได้ที่ สมาชิก › รูปลักษณ์']]},
+ {id:'2027-01-02-ward',im:'img/upd/ward-hero.jpg',t:['Everyday outfits','ระบบชุดไปรเวท'],l:[
+  ['Every member has a wardrobe of her own','เมมเบอร์ทุกคนมีตู้เสื้อผ้าของตัวเอง'],
+  ['Everyday, practice, summer, winter and live outfits','มีชุดทุกวัน ชุดซ้อม หน้าร้อน หน้าหนาว และชุดไลฟ์'],
+  ['They are worn in Bloom Social posts and lives','เมมเบอร์ใส่จริงในโพสต์และไลฟ์ของ Bloom Social']]},
+ {id:'2027-01-02-social',im:'img/upd/social-live.jpg',t:['Bloom Social update','อัปเดต Bloom Social'],l:[
+  ['New lives: members move, talk and answer fans','ไลฟ์แบบใหม่ เมมเบอร์ขยับ พูด และตอบแฟน ๆ ได้'],
+  ['Collab lives with up to four members','ไลฟ์คอลแลบได้สูงสุด 4 คน'],
+  ['New photo posts that follow the season and weather','โพสต์รูปแบบใหม่ เปลี่ยนตามฤดูและอากาศ']]},
  {id:'2027-01-02-looks',im:'img/upd/look-hero.jpg',t:['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],l:[
   ['141 back hairstyles and 56 bangs','ผมด้านหลัง 141 แบบ และหน้าม้า 56 แบบ'],
   ['72 eye shapes and 152 mouths','ตา 72 แบบ และปาก 152 แบบ'],
@@ -21,6 +33,32 @@ const UPD_NEWS={c:['Report a bug or suggest a game system by messaging the page.
   ['Turn them on in Management & Settings › Display','เปิดได้ที่ บริหารและตั้งค่า › การแสดงผล']]}]};
 // an entry: date, title, lines; or with pictures: date, title, [], [[heading, picture, lines], …]
 const UPD_LOG=[
+ ['2027-01-02',['Appearance: all new','หมวดรูปลักษณ์โฉมใหม่'],[],[
+  [['New page','หน้าใหม่'],'img/upd/cas-hero.jpg',[
+   ['Members on one side, a large preview in the middle, categories on the other side.','เลือกเมมเบอร์ ดูตัวอย่างขนาดใหญ่ และเลือกหมวดได้ในหน้าเดียว'],
+   ['Zoom in on the face, see the whole body, undo and redo.','ซูมดูหน้า ดูเต็มตัว ย้อนกลับและทำซ้ำได้'],
+   ['Press “Confirm & Save” when you are happy. The game asks before leaving unsaved changes.','ถูกใจแล้วกด “ยืนยันและบันทึก” ถ้าออกโดยยังไม่บันทึก เกมจะถามก่อน']]],
+  [['Clothes','เสื้อผ้า'],'img/upd/cas-cloth.jpg',[
+   ['More than 250 pieces, 44 colours and 13 patterns.','มีเสื้อผ้าและเครื่องประดับกว่า 250 ชิ้น สี 44 สี และลายผ้า 13 แบบ'],
+   ['The game suggests colours that go together.','มีชุดสีที่เข้ากันแนะนำให้']]]]],
+ ['2027-01-02',['Everyday outfits','ระบบชุดไปรเวท'],[],[
+  [['A wardrobe for everybody','ตู้เสื้อผ้าของทุกคน'],'img/upd/cas-ward.jpg',[
+   ['Go to Members › Appearance › Wardrobe.','ไปที่ สมาชิก › รูปลักษณ์ › ตู้เสื้อผ้า'],
+   ['Create, rename, copy and delete outfits, or pick one of 68 ready-made ones.','สร้าง ตั้งชื่อ ทำสำเนา ลบ หรือเลือกจากชุดสำเร็จรูป 68 ชุด'],
+   ['Mark favourites and choose which outfits are in the random rotation.','ตั้งชุดโปรด และเลือกได้ว่าชุดไหนอยู่ในการสุ่ม']]],
+  [['Outfits for every occasion','ชุดสำหรับทุกโอกาส'],'img/upd/ward-cats.jpg',[
+   ['Members choose clothes by their own style, the season and the weather.','เมมเบอร์เลือกชุดเองตามสไตล์ ฤดู และอากาศ'],
+   ['Live outfits include homewear and pajamas.','ชุดไลฟ์มีทั้งชุดอยู่บ้านและชุดนอน'],
+   ['Stage costumes are not changed.','ชุดเวทีไม่เปลี่ยนแปลง']]]]],
+ ['2027-01-02',['Bloom Social update','อัปเดต Bloom Social'],[],[
+  [['New lives','ไลฟ์แบบใหม่'],'img/upd/social-live.jpg',[
+   ['Seven kinds: chat, mukbang, gaming, GRWM, practice, night and special.','มี 7 แบบ คือ คุยเล่น กินโชว์ เล่นเกม แต่งตัว ห้องซ้อม ก่อนนอน และไลฟ์พิเศษ'],
+   ['Each member has her own habits on live, and fans comment on what happens.','แต่ละคนมีนิสัยในไลฟ์ของตัวเอง แฟน ๆ คอมเมนต์ตามสิ่งที่เกิดขึ้นจริง'],
+   ['Play, speed up, or jump to the moments worth remembering.','กดเล่น เร่งความเร็ว หรือข้ามไปช่วงที่น่าจดจำได้'],
+   ['Special themes on birthdays, Christmas, New Year and more.','มีธีมพิเศษในวันเกิด คริสต์มาส ปีใหม่ และโอกาสอื่น ๆ']]],
+  [['New photo posts','โพสต์รูปแบบใหม่'],'img/upd/social-posts.jpg',[
+   ['Trips, food, shopping, selfies and group photos, in the clothes they are wearing that day.','มีทั้งไปเที่ยว กินข้าว ช็อปปิ้ง เซลฟี และรูปหมู่ ในชุดที่ใส่วันนั้น'],
+   ['Places and light follow the season, the weather and the time of day.','สถานที่และแสงเปลี่ยนตามฤดู อากาศ และเวลา']]]]],
  ['2027-01-02',['New hairstyles, eyes and mouths','ทรงผม ตา ปาก ใหม่'],[
   ['Open Members › Appearance, choose a member, then tap a group marked “Catalogue”.','เปิด สมาชิก › รูปลักษณ์ เลือกเมมเบอร์ แล้วแตะหมวดที่มีคำว่า “แคตตาล็อก”'],
   ['Members you already have keep their looks until you change them.','เมมเบอร์เดิมหน้าตาเหมือนเดิม จนกว่าจะเปลี่ยนเอง']],[
