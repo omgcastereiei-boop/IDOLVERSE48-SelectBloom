@@ -59,8 +59,8 @@ function ccDrMemMode(X){const z=X.it.cz=X.it.cz||{mode:'orig'};if(z.mode!='mem')
 function ccDrSet(X,id,p){const z=ccDrMemMode(X);z.memP=z.memP||{};z.memP[id]=czClone(p);if(z.mem)delete z.mem[id];z.done=z.done||{};z.done[id]=1}
 function ccDrSave(){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const m=get(X.D.mid);ccDrSet(X,m.id,ui.czE.p);ui.czE.dirty=0;toast(`Costume for ${m.name} in “${X.it.title}” saved.`);render()}
 function ccDrRevert(){ccDrLoad();render()}
-function ccDrRandom(){if(!ui.czE)return;ui.czE.p=czRandom();ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
-function ccDrRandAll(diff){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const one=czRandom();X.M.forEach(id=>ccDrSet(X,id,diff?czRandom():one));ccDrLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s).`);render()}
+function ccDrRandom(){if(!ui.czE)return;const X=ccDrCtx();ui.czE.p=czRandom(X&&X.D&&X.D.mid);ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
+function ccDrRandAll(diff){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const one=diff?null:czRandom(X.M[0]),each=diff?czRandomSet(X.M):null;X.M.forEach(id=>ccDrSet(X,id,diff?each[id]:one));ccDrLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s).`);render()}
 function ccDrCopyRest(){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const z=ccDrMemMode(X),D=X.M.filter(id=>id!=X.D.mid&&!(z.done&&z.done[id]));if(!D.length)return toast('Every member already has her own costume.','err');D.forEach(id=>ccDrSet(X,id,ui.czE.p));toast(`Current design copied to ${D.length} member(s).`);render()}
 function ccDrLib(did){const d=czD(did);if(!d||!ui.czE)return;ui.czE.p=czClone(d.p);ui.czE.dirty=1;render()}
 function ccDrBack(){czConfirmLeave(()=>{ui.czE=null;view='concert';render();const y=ui.ccSetY;ui.ccSetY=null;if(y!=null)requestAnimationFrame(()=>{try{window.scrollTo(0,y)}catch(e){}})})}

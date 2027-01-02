@@ -87,7 +87,7 @@ function ccCzPickHtml(){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid),m=P&&g
 function ccCzMemSet(i){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid);if(!ccEdit(C)||!r)return;const it=r.it,z=it.cz=it.cz||{mode:'orig'};
  if(z.mode!='mem'){const S2=r.s,idx=S2.items.indexOf(it),cur={};ccPerf(it).forEach(id=>{const p=ccCzFor(C,S2,idx,id);if(p)cur[id]=czClone(p)});z.mode='mem';z.mem={};z.memP=cur}
  z.mem=z.mem||{};z.memP=z.memP||{};delete z.mem[P.mid];
- if(i==-2)delete z.memP[P.mid];else if(i==-1)z.memP[P.mid]=czRandom();else{const m=get(P.mid);const e=(P.list||[])[i];if(!e)return;z.memP[P.mid]=czClone(e.p)}
+ if(i==-2)delete z.memP[P.mid];else if(i==-1)z.memP[P.mid]=czRandom(P.mid);else{const m=get(P.mid);const e=(P.list||[])[i];if(!e)return;z.memP[P.mid]=czClone(e.p)}
  ui.mod=null;toast('Costume updated for this member.');render()}
 function ccCzMemAll(iid,mid){const C=ccCur(),r=C&&ccItem(C,iid);if(!ccEdit(C)||!r)return;const z=r.it.cz;if(!z||z.mode!='mem')return;const s=r.s,idx=s.items.indexOf(r.it),p=ccCzFor(C,s,idx,mid);if(!p)return;z.memP=z.memP||{};ccPerf(r.it).forEach(id=>{z.memP[id]=czClone(p);if(z.mem)delete z.mem[id]});toast('Copied to every performer of this song.');render()}
 ccCzHtml=function(C,s,it,i){const z=it.cz||{mode:'orig'},L=czLib().ds,P=ccPerf(it).map(get).filter(Boolean),first=s.items.findIndex(x=>x.k=='song')==i,ed=ccEdit(C);

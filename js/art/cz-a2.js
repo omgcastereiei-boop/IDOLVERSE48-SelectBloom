@@ -899,7 +899,7 @@ const nBtn=(k,names,vb)=>i=>`<button class="tb ${ui.draft[k]===i?'on':''}" oncli
   const k=h.indexOf('<h4 class="bhg">');return k<0?h+s:h.slice(0,k)+s+h.slice(k)}catch(e){console.error(e);return h}}}
 // ---- random looks keep the shared library -------------------------------------------------------------------------------
 const nFold=(a,fix)=>{if(a){const no=k=>!(fix&&fix[k]!=null);if(nhOf(a.bk)&&no('bk'))a.bk%=ML_BK0;if(a.ft>=NB0&&a.ft<NB0+nB.length&&no('ft'))a.ft%=ML_FT0;if(a.ey>=NE0&&no('ey'))a.ey%=6;if(a.mt>=NM0&&no('mt'))delete a.mt}return a};
-{const f=rapp;rapp=function(){return nFold(f.apply(this,arguments))}}
+{const f=rapp;rapp=function(){const a=f.apply(this,arguments);return typeof FG_MADE!='undefined'&&FG_MADE.has(a)?a:nFold(a)}}
 {const f=newAp;newAp=function(m,k,fix){return nFold(f.apply(this,arguments),fix)}}
 {const f=rvAp;rvAp=function(){const r=f.apply(this,arguments);nFold(r&&r.ap);return r}}
 // ---- saves remember where this catalogue started, so looks stay the same when the game itself gets more styles ------------

@@ -28,14 +28,18 @@ const FG_ST=[
  ['fresh','Fresh and Innocent','สดใสไร้เดียงสา',{J:[21,1.4],C:[84.3,.9],H:[14.6,1.7],T:[1.2,1.3],br:[19,12,5,18,0],mt:[1,3,2,0],S:[-1,3],P:[0,3],Y:[0,3],k:['short','medium','pony','braid']}],
  ['chic','Chic and Sophisticated','ชิคมีระดับ',{J:[18,2.2],C:[86.7,.8],H:[11.8,1.2],T:[-2.7,.9],br:[24,3,28,22,4],mt:[13,5,12,8],S:[-2,2],P:[-2,1],Y:[-3,0],k:['short','long','bun']}],
  ['unique','Unique Idol','ไอดอลมีเอกลักษณ์',{J:[19,5],C:[86,3],H:[13,5],T:[0,4],br:[13,9,26,25,18,10,21],mt:[7,13,8,11,1],S:[-5,5],P:[-4,5],Y:[-3,3],k:['short','twin','braid','bun'],u:1}]];
+// no style chosen: the idol looks come up more often than the sharp, grown-up ones
+const FG_STW={classic:3,kawaii:3,girly:3,doll:2.4,fresh:2.6,natural:2.2,elegant:1.3,cool:.9,mature:.6,chic:.7,unique:.5};
 const fgSt=k=>FG_ST.find(x=>x[0]==k);
 // ---- hair colours the player can ask for --------------------------------------------------------------------------------
 const FG_HC=[['n','Natural Colors','สีธรรมชาติ',[['black','Black','ดำ','#26242e'],['dbrown','Dark Brown','น้ำตาลเข้ม','#4a3026'],['brown','Brown','น้ำตาล','#6e4630'],['lbrown','Light Brown','น้ำตาลอ่อน','#a87650'],['abrown','Ash Brown','น้ำตาลหม่น','#857568'],['chest','Chestnut','เกาลัด','#8a4a34'],['nblonde','Natural Blonde','บลอนด์ธรรมชาติ','#e3c27c']]],
  ['p','Pastel Colors','สีพาสเทล',[['ppink','Pastel Pink','ชมพูพาสเทล','#f6a9c6'],['bpink','Baby Pink','เบบี้พิงก์','#fbcddc'],['lav','Lavender','ลาเวนเดอร์','#cdb9f0'],['ppurple','Pastel Purple','ม่วงพาสเทล','#b79ae6'],['mint','Mint Green','เขียวมิ้นต์','#a5e3c8'],['pblue','Pastel Blue','ฟ้าพาสเทล','#9cc4f2'],['bblue','Baby Blue','เบบี้บลู','#c3e2f8'],['peach','Peach','พีช','#fbc3a2'],['coral','Pastel Coral','คอรัลพาสเทล','#f8a598'],['pyellow','Pastel Yellow','เหลืองพาสเทล','#f6e59c'],['silver','Silver','เงิน','#cfd3de']]],
  ['f','Fantasy Colors','สีแฟนตาซี',[['hpink','Bright Pink','ชมพูสด','#f0529a'],['red','Red','แดง','#d23a46'],['blue','Blue','น้ำเงิน','#3a78dc'],['purple','Purple','ม่วง','#8148cc'],['green','Green','เขียว','#37a869'],['orange','Orange','ส้ม','#f0853a'],['plat','Platinum Blonde','แพลตินัมบลอนด์','#f1e6c4'],['wsilver','White Silver','ขาวเงิน','#eef0f6']]]];
 const FG_RC=[['rn','Random Natural Color','สุ่มสีธรรมชาติ'],['rp','Random Pastel Color','สุ่มสีพาสเทล'],['rf','Random Fantasy Color','สุ่มสีแฟนตาซี'],['any','Any Color','สีไหนก็ได้']];
+// how often each colour is drawn inside its group: idols are mostly dark and brown haired, strong colours are the exception
+const FG_HCW={black:3.2,dbrown:3,brown:2.4,lbrown:1.5,abrown:1,chest:1.3,nblonde:.6,ppink:1.6,bpink:1.3,lav:1.2,mint:.5,pyellow:.5,coral:.7,peach:.9,hpink:1.3,red:1,plat:1.3,wsilver:.8,green:.3,orange:.5};
 function fgHairCol(sel){const G=k=>FG_HC.find(g=>g[0]==k)[3],L=[];(sel||[]).forEach(k=>{if(k=='rn')L.push(G('n'));else if(k=='rp')L.push(G('p'));else if(k=='rf')L.push(G('f'));else FG_HC.forEach(g=>g[3].forEach(c=>{if(c[0]==k)L.push([c])}))});
- const g=L.length?L[Math.floor(Math.random()*L.length)]:G(fgPickW(['n','p','f'],k=>({n:.55,p:.25,f:.2})[k])),c=g[Math.floor(Math.random()*g.length)];
+ const g=L.length?L[Math.floor(Math.random()*L.length)]:G(fgPickW(['n','p','f'],k=>({n:.76,p:.16,f:.08})[k])),c=fgPickW(g,c=>FG_HCW[c[0]]||1);
  // a small personal shade inside the chosen colour
  const t=Math.random();return mixc(c[3],t<.5?'#ffffff':'#2a1420',Math.abs(t-.5)*.16)}
 // ---- what is drawn ------------------------------------------------------------------------------------------------------
@@ -48,6 +52,9 @@ const FG_D0={face:0,es:1.01,sp:0,mw:1.01,lash:1,nose:0,mole:0,fr:false};
 const fgDz=(m,a)=>{if(!m||m.id==null)return FG_D0;try{return dz({id:m.id,hue:m.hue,ap:a})}catch(e){return FG_D0}};
 // mouths that look alike share a family
 const FG_MF=[0,1,1,2,3,4,5,6,7,8,2,3,1,9];
+Object.assign(FG_MF,{15:0,16:1,50:4,53:1,54:1,62:3,78:0,84:1,93:4,97:2,99:1,103:0});
+// the newer mouths and the looks they belong to
+[[['classic','girly','fresh','natural'],[15,16,53,78,84,103]],[['kawaii','doll'],[15,54,62,78,97,103]],[['elegant','mature','chic','cool'],[50,53,93,99,62]],[['unique'],[54,62,97]]].forEach(([k,m])=>FG_ST.forEach(x=>{if(k.includes(x[0]))x[3].mt=x[3].mt.concat(m)}));
 function fgVec(a,D){const O=fgOutline(apFaceD(a,D)),g=EYG[a.ey]||EYG[0],es=D.es*(1+faV(a,'feS')*.03),B=APBR[a.br]||APBR[0],bs=1+faV(a,'fbS')*.035,ln=(FB_LN[a.bln==null?1:a.bln]||1)*bs,mt=a.mt!=null?a.mt:-1,ms=1+faV(a,'fmS')*.04;
  return{w:O.w,c:O.c,W:g[0]*es,H:g[1]*es*(g[8]||1),T:g[2],pk:g[4]||0,lo:g[5]||1,ls:g[6]!=null?g[6]:D.lash,ir:g[3],dr:g[7]||0,sp:D.sp+faV(a,'feSp')*.32,y:faV(a,'feY')*.3,
   ba:B.arch*bs,bh:B.th*(FB_TH[a.bth==null?2:a.bth]||1)*bs,bt:B.tilt-(a.bag||0)*.55-faV(a,'fbA')*.2,bl:(B.li+B.lo)*ln,by:45.6-g[1]*.08-(a.bhy||0)*.7+faV(a,'fbY')*.3,bs:(a.bsp||0)*.6+faV(a,'fbSp')*.3,
@@ -91,14 +98,14 @@ function fgAll(skip){const L=[],seen=new Set();if(typeof S=='undefined'||!S)retu
  FG_NEW.forEach(x=>add(x.m||{},x.a));return L}
 const fgNear=(v,L)=>{let b=null,d=1e9;for(const x of L){const k=fgDist(v,x.v);if(k<d){d=k;b=x}}return{d,x:b}};
 // ---- one face -----------------------------------------------------------------------------------------------------------------
-const FG_FCF=[0,1,2,3,5,6,7,8,9,11,12,13,14,17,21,23,25,26,27,28,29,30,31,32],FG_EYF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,26,27],FG_BRF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28],FG_MTF=[0,1,2,3,4,5,6,7,8,11,12,13];
+const FG_FCF=[0,1,2,3,5,6,7,8,9,11,12,13,14,17,21,23,25,26,27,28,29,30,31,32],FG_EYF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,26,27,28,29,30,31,33,34,35,36,37,38,41,50,52,54,57,77],FG_BRF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28],FG_MTF=[0,1,2,3,4,5,6,7,8,11,12,13,15,16,50,53,54,62,78,84,93,97,99,103];
 const fgG=(x,[t,s])=>Math.exp(-((x-t)*(x-t))/(2*s*s));
-function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),pool=male?(()=>{const P=gdrMalePools();return{fc:[...new Set(FB_POOL_M)],ey:[...new Set(P.ey)],br:[FB_B0,FB_B0+1,FB_B0+2,FB_B0+5,FB_B0+7,FB_B0+9,FB_B0+11,14,15,16].filter(i=>APBR[i]),mt:[0,2,5,5,12,13,1,8]}})():{fc:FG_FCF,ey:FG_EYF,br:FG_BRF,mt:FG_MTF};
+function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),pool=male?(()=>{const P=gdrMalePools();return{fc:[...new Set(FB_POOL_M)],ey:[...new Set(P.ey),30,31,33,36,43,50,54,77],br:[FB_B0,FB_B0+1,FB_B0+2,FB_B0+5,FB_B0+7,FB_B0+9,FB_B0+11,14,15,16].filter(i=>APBR[i]),mt:[0,2,5,5,12,13,1,15,50,53,93,99]}})():{fc:FG_FCF,ey:FG_EYF,br:FG_BRF,mt:FG_MTF};
  // used less often = drawn more often
  const use=k=>{const n={};L.forEach(x=>{const q=x.a[k];n[q]=(n[q]||0)+1});const e=Math.max(1,L.length/pool[k].length);return i=>1/(.35+(n[i]||0)/e)},U={fc:use('fc'),ey:use('ey'),br:use('br'),mt:use('mt')};
  const chosen=(o.st||[]).map(fgSt).filter(Boolean);let best=null;
  for(let round=0;round<4;round++){for(let i=0;i<70;i++){
-   const sts=chosen.length?chosen:[FG_ST[Math.floor(Math.random()*FG_ST.length)]],P=sts.map(x=>x[3]),one=()=>P[Math.floor(Math.random()*P.length)];
+   const sts=chosen.length?chosen:[fgPickW(FG_ST,x=>FG_STW[x[0]]||1)],P=sts.map(x=>x[3]),one=()=>P[Math.floor(Math.random()*P.length)];
    // several styles: what suits all of them first, then what suits one of them
    const mixw=f=>{const w=P.map(f);return .02+fgSum(w)/w.length+1.5*Math.pow(w.reduce((x,y)=>x*y,1),1/w.length)},a={...a0};
    FG_FK.forEach(k=>delete a[k]);
@@ -114,24 +121,49 @@ function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),po
   if(best&&best.d>=FG_MIN)break}
  return best}
 // ---- hairstyles ------------------------------------------------------------------------------------------------------------------
+// ---- hairstyles: which back hair, and which fringe suits it ----------------------------------------------------------------------------
 let FG_HL=null;
-function fgHairs(){if(FG_HL)return FG_HL;const L=[];BH_GROUPS.forEach(([g,ids])=>{if(/^Men/.test(g))return;const fan=/^(Fantasy|Fairy)/.test(g),base=/short/i.test(g)?'short':/medium/i.test(g)?'medium':'long';
-  ids.forEach(i=>{const n=BKN[i]||'';if(i==13||/spiky/i.test(n))return;const k=/twin|pigtail/i.test(n)?'twin':/\bbuns?\b|chignon|updo|odango/i.test(n)?'bun':/half-up|half-down/i.test(n)?'half':/braid/i.test(n)?'braid':/ponytail/i.test(n)?'pony':/^Straight/.test(g)&&/bob|shoulder/i.test(n)?(/bob/i.test(n)?'short':'medium'):base;L.push({i,k,fan})})});return FG_HL=L}
-const FG_FTX=new Set([30,32,33,34,35,47,85]);
+const FG_NB=328,FG_NBM=431;   // first newer women's style / first newer men's style
+// loud or very special styles are only drawn now and then
+const FG_RARE=/afro|crimped|copper|natural curls|two colours|streaks|spiky|palm|rollers|beehive|pompadour|box braids|ringlets|baroque|cloud of|cornrow|dread|dense narrow|extra-long|top knot|braid ring|chains|drill|empress|swan|zigzag|four-strand/i;
+function fgHairs(){if(FG_HL)return FG_HL;const L=[],seen=new Set(),kind=(n,base)=>/twin|pigtail/i.test(n)?'twin':/\bbuns?\b|chignon|updo|odango|top knot|loose knot/i.test(n)?'bun':/half-up|half-down|half twin|puffed half/i.test(n)?'half':/braid/i.test(n)?'braid':/ponytail/i.test(n)?'pony':base,
+  add=(i,base,fan)=>{const n=BKN[i]||'';if(seen.has(i)||!n||i==13||MH_IDX[i]||/bald|buzz/i.test(n))return;seen.add(i);L.push({i,k:kind(n,base),fan,rare:FG_RARE.test(n),curl:/curl|wav|perm|ringlet|ripple/i.test(n)})};
+ BH_GROUPS.forEach(([g,ids])=>{if(/^Men/.test(g))return;const fan=/^(Fantasy|Fairy)/.test(g),base=/short/i.test(g)?'short':/medium/i.test(g)?'medium':'long';ids.forEach(i=>{const n=BKN[i]||'';add(i,/^Straight/.test(g)&&/bob|shoulder/i.test(n)?(/bob/i.test(n)?'short':'medium'):base,fan)})});
+ for(let i=FG_NB;i<FG_NBM&&i<BKN.length;i++){const n=BKN[i];add(i,/bob|short/i.test(n)&&!/long/i.test(n)?'short':/shoulder|lob\b|lob,|hush cut, flip|asymmetric/i.test(n)?'medium':'long',false)}
+ return FG_HL=L}
+// fringes by how much of the forehead they show
+const FG_FR={full:[1,2,3,4,6,7,8,11,12,15,16,17,18,19,20,22,24,25,27,28,29,54,64,66,67,70,72,82,193,194,197,199,200,216],part:[14,51,55,58,59,63,65,71,73,196,198],side:[13,38,50,57,60,62,68,74,201,202,203,215],curt:[41,42,187,188,189,209,213],open:[36,37,43,53,75,81,191,192,207],curl:[190,210,211,212]};
+const FG_FK2=Object.keys(FG_FR),FG_HIME=195;
+function fgFringe(h,P,nf){const has=q=>P.some(p=>q.includes((FG_ST.find(x=>x[3]===p)||[])[0])),n=BKN[h.i]||'';
+ if(/hime/i.test(n)&&Math.random()<.6)return FG_HIME;
+ const w={full:4.4,part:2.6,side:2.2,curt:3.2,open:.7,curl:h.curl?1.6:0};
+ if(has(['elegant','mature','chic','cool'])){w.open*=3;w.curt*=1.5;w.side*=1.8;w.full*=.6}if(has(['kawaii','doll','fresh','classic'])){w.full*=1.7;w.open*=.3}
+ if(/full fringe|blunt/i.test(n)){w.full*=6}else if(/centre part|center part|sleek|slick|parted|updo|chignon|crown braid|ballerina/i.test(n)){w.open*=3;w.curt*=2;w.full*=.5}
+ if(/one side|one shoulder|side part|side-part|swept/i.test(n))w.side*=3;
+ const k=fgPickW(FG_FK2,q=>w[q]);return fgPickW(FG_FR[k].filter(i=>FTN[i]!=null),i=>1/(1+2*(nf[i]||0)))}
+// the men's newer cuts come as a back + the fringe drawn for it
+const FG_MPAIR={431:217,432:218,433:219,434:220,435:221,437:223,438:224,439:225,441:227,442:228,443:230,444:231,445:232,447:235,448:237,449:236,450:234,452:228,453:217,454:231,455:229,456:217,457:234,458:229,459:218,461:217,468:242};
+const FG_MRARE=new Set([437,439,441,445,450,454,457,458,459,461,468,179,186,187,189,214,215,220,224,227,228,229]),FG_MOLD=new Set([74,75,77,78,80,81,82,83]);
 function fgHair(a,o){const L=o.all||fgAll(o.skip),cnt=(k)=>{const n={};L.forEach(x=>{const q=x.a[k];n[q]=(n[q]||0)+1});return n},nb=cnt('bk'),nf=cnt('ft');delete a.bkx;
- if(o.male){const P=gdrMalePools();a.bk=fgPickW([...new Set(P.bk)],i=>1/(1+4*(nb[i]||0)));a.ft=fgPickW([...new Set(P.ft)],i=>1/(1+(nf[i]||0)));return a}
+ if(o.male){const P=gdrMalePools(),pool=[...new Set(P.bk)].filter(i=>!MH_IDX[i]||i>=170||FG_MOLD.has(i)).concat(Object.keys(FG_MPAIR).map(Number).filter(i=>BKN[i]!=null));
+  a.bk=fgPickW(pool,i=>(FG_MRARE.has(i)?.25:FG_MOLD.has(i)?.5:1)/(1+4*(nb[i]||0)));a.ft=FG_MPAIR[a.bk]!=null?FG_MPAIR[a.bk]:fgPickW([...new Set(P.ft)],i=>1/(1+(nf[i]||0)));a.sx=0;a.ah=Math.random()<.9?0:1;return a}
  const H=fgHairs(),P=(o.st||[]).map(fgSt).filter(Boolean).map(x=>x[3]),kind={};H.forEach(h=>kind[h.i]=h.k);
- const nk={};L.forEach(x=>{const k=kind[x.a.bk];if(k)nk[k]=(nk[k]||0)+1});const KS=['short','medium','long','pony','twin','half','braid','bun'],W={short:1.3,medium:1.4,long:1.6,pony:1,twin:.9,half:1,braid:.7,bun:.6},tot=Math.max(1,fgSum(Object.values(nk)));
+ const nk={};L.forEach(x=>{const k=kind[x.a.bk];if(k)nk[k]=(nk[k]||0)+1});const KS=['short','medium','long','pony','twin','half','braid','bun'],W={short:1.3,medium:1.7,long:2.2,pony:.9,twin:.8,half:.9,braid:.5,bun:.45},tot=Math.max(1,fgSum(Object.values(nk)));
  const k=fgPickW(KS,q=>W[q]/(.3+(nk[q]||0)/tot*8)*(P.length?(P.some(p=>p.k.includes(q))?3:.5):1)),fan=P.some(p=>p.u||p===fgSt('doll')[3]),C=H.filter(h=>h.k==k&&(!h.fan||fan));
- a.bk=fgPickW(C,h=>1/(1+5*(nb[h.i]||0))).i;const fh=fhOf(a.bk);
- a.ft=fh>=0&&Math.random()<.65?FH_FT+fh:fgPickW([...Array(FH_FT).keys()].filter(i=>!FG_FTX.has(i)),i=>(i?/open|swept.back|slick|tucked|full forehead|deep side|center part|centre part|elegant middle/i.test(FTN[i])?.25:1:.15)/(1+3*(nf[i]||0)));
- a.sx=Math.random()<.7||fh>=0?0:fgPickW([1,2,3,4,5,6,7,9,10,11,12,13,14,16,17],()=>1);a.ah=Math.random()<.66?0:fgRi(1,AP_AHN.length-1);return a}
-// ---- eye colour group -------------------------------------------------------------------------------------------------------------
+ const h=fgPickW(C,h=>(h.rare?.12:1)*(h.fan?.5:1)/(1+5*(nb[h.i]||0)));a.bk=h.i;const fh=fhOf(a.bk);
+ // a collection style keeps the fringe drawn with it about half of the time
+ a.ft=fh>=0&&Math.random()<.5?FH_FT+fh:fgFringe(h,P,nf);
+ a.sx=Math.random()<.86||fh>=0||h.i>=FG_NB||a.ft>=187?0:fgPickW([1,2,3,4,5,6,7,9,10,11,12,13,14,16,17],()=>1);a.ah=Math.random()<.9?0:fgRi(1,AP_AHN.length-1);return a}
 const FG_EK=['ec','ecx','lens','lensB','lensI','lensS','lensP','lensD','lensPu','lensE'];
-function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=acEye(Math.random,a.hcx||(HC[a.hc]||HC[0])[1]);if(Math.random()<.2)a.lensD=Math.floor(Math.random()*9);return a}
+// natural brown and hazel eyes first; then a soft coloured contact lens; then a tone taken from the hair
+function fgEyeTone(h){const J=(a,b)=>a+Math.random()*(b-a),n=parseInt((h||'#333333').slice(1),16),r=n>>16,g=n>>8&255,b=n&255,X=Math.max(r,g,b),N=Math.min(r,g,b),sat=X?(X-N)/X:0,hu=X==N?0:(X==r?(g-b)/(X-N)*60+360:X==g?(b-r)/(X-N)*60+120:(r-g)/(X-N)*60+240)%360,nat=sat<.2||(hu<48||hu>350)&&X<215;
+ const v=Math.random();if(!nat&&v<.4)return AC_HSL(hu+J(-12,12),J(38,58),J(40,52));
+ if(v<.76)return fgPickW([0,1,2],k=>[3,2.4,1][k])==0?AC_HSL(J(18,28),J(38,55),J(22,30)):Math.random()<.7?AC_HSL(J(20,32),J(42,58),J(30,40)):AC_HSL(J(32,42),J(48,62),J(38,46));
+ const c=fgPickW([[208,40,48],[222,30,50],[190,32,44],[150,28,40],[268,32,50],[334,40,54],[215,12,40],[30,60,48]],x=>x[0]==334||x[0]==150?.6:1);return AC_HSL(c[0]+J(-8,8),c[1]+J(-6,8),c[2]+J(-4,4))}
+function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=fgEyeTone(a.hcx||(HC[a.hc]||HC[0])[1]);if(Math.random()<.08)a.lensD=Math.floor(Math.random()*9);return a}
 // what: all · face · hair · hc · eyes ; lk = locks {face,hair,hc,ec}. Returns the changed appearance (a is not modified)
 function fgMake(a0,what,o={}){const lk=o.lk||{},male=(o.male!=null?o.male:a0.gd=='m'),all=fgAll(o.skip),q={...o,male,all};let a={...a0},r=null;
- if((what=='all'||what=='face')&&!lk.face){r=fgFace(a,q);if(r)a=r.a;a.mo=fgPickW([0,2,3,4],k=>[5,0,3,1,1.5][k]);if(what=='all'&&o.skin){a.sk=rnd(0,4);delete a.skx}}
+ if((what=='all'||what=='face')&&!lk.face){r=fgFace(a,q);if(r)a=r.a;a.mo=fgPickW([0,2,3,4],k=>[5,0,3,1,1.5][k]);if(what=='all'&&o.skin){a.sk=fgPickW([0,1,2,3,4],k=>[3,3.4,2,.8,.5][k]);delete a.skx}}
  FG_MALE=male?1:0;if(what=='eyes'&&!lk.face){const fk=FG_FK.filter(k=>!['ey','feS','feSp','feY'].includes(k));let best=null;for(let i=0;i<4;i++){const c=fgFace(a,q);if(!c)continue;const t={...a,ey:c.a.ey};['feS','feSp','feY'].forEach(k=>{if(c.a[k])t[k]=c.a[k];else delete t[k]});const v=fgVec(t,fgDz(o.m,t)),b=fgBeauty(v),s=Math.min(3,fgNear(v,all).d)+b*.05+(t.ey!=a.ey?1:0);if(!best||s>best.s)best={s,a:t}}if(best)a=best.a}
  if((what=='all'||what=='hair')&&!lk.hair)fgHair(a,q);
  if((what=='all'||what=='hc')&&!lk.hc){a.hcx=fgHairCol(o.hc);delete a.hc2x}
@@ -140,14 +172,16 @@ function fgMake(a0,what,o={}){const lk=o.lk||{},male=(o.male!=null?o.male:a0.gd=
 const fgKeep=(m,a)=>{FG_NEW.push({m,a});if(FG_NEW.length>400)FG_NEW.shift()};
 // ---- new characters -----------------------------------------------------------------------------------------------------------------
 const fgPref=()=>{const p=S&&S.fgp;return p&&p.aud?{st:p.st||[],hc:p.hc||[]}:null};
+// looks made here are complete: the later catalogues must not fold their hair, eyes and mouth back to the old ones
+const FG_MADE=new WeakSet();
 let FG_OFF=0,FG_MK=null;
 {const f=mk;mk=function(){return FG_MK=f.apply(this,arguments)}}
-function fgNewAp(a,m){const P=fgPref(),r=fgMake(a,'all',{m,male:false,st:P?P.st:[],hc:P?P.hc:[],lk:{ec:1}});return r}
+function fgNewAp(a,m){const P=fgPref(),r=fgMake(a,'all',{m,male:false,st:P?P.st:[],hc:P?P.hc:[]});FG_MADE.add(r);return r}
 {const f=rapp;rapp=function(){const a=f.apply(this,arguments);if(FG_OFF||typeof S=='undefined'||!S)return a;try{const m=FG_MK&&FG_MK.id===S.nid&&!FG_MK.ap?FG_MK:null,r=fgNewAp(a,m);fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
 if(typeof blMkNpc=='function'){const f=blMkNpc;blMkNpc=function(){FG_OFF++;let n;try{n=f.apply(this,arguments)}finally{FG_OFF--}try{n.ap=fgNewAp(n.ap,n);fgKeep(n,n.ap)}catch(e){console.error('face gen',e)}return n}}
 if(typeof rvMem=='function'){const f=rvMem;rvMem=function(a){const r=f.apply(this,arguments);try{const m={id:r.pid,hue:(RV_HUE[a.id]??a.hue??330)|0,name:r.nm},male=indSexOf(a)=='m';r.ap=fgMake(r.ap,'face',{m,male});fgKeep(m,r.ap)}catch(e){console.error('face gen',e)}return r}}
 {const f=gdrMaleAp;gdrMaleAp=function(a0){const a=f.apply(this,arguments);if(FG_OFF||typeof S=='undefined'||!S)return a;try{FG_NEW=FG_NEW.filter(x=>x.a!==a0);let m=null;if(a0)(S.auds||[]).forEach(z=>(z.cands||[]).forEach(c=>{if(c.m&&c.m.ap===a0)m=c.m}));
-  let r=fgMake(a,'face',{m,male:true,skip:m?m.id:null});r=fgHair(r,{male:true});r.mo=a.mo;fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
+  let r=fgMake(a,'face',{m,male:true,skip:m?m.id:null});r=fgHair(r,{male:true});r.mo=a.mo;if(a0&&!FG_OFF){r.hcx=fgHairCol([]);delete r.hc2x;fgEyeCol(r)}fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
 // the model of the costume pages is not a new character
 if(typeof pdcModel=='function'){const f=pdcModel;pdcModel=function(){FG_OFF++;try{return f.apply(this,arguments)}finally{FG_OFF--}}}
 

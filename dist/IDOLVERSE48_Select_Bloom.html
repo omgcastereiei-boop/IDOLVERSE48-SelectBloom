@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="eba1d87495">
+<meta name="art-v" content="dd1e05db27">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -14340,8 +14340,8 @@ const thCzG=X=>X&&thGuardEdit(X.s);
 const thCzNoTr=X=>{if(X.tr){toast('Trainee Theater cannot produce new costumes. Choose an existing costume.','err');return false}return true};
 function thCzSave(){const X=thCzCtx();if(!thCzG(X)||!thCzNoTr(X))return;const m=get(X.c.mid);thSetOwn(X.it,m.id,ui.czE.p);ui.czE.dirty=0;toast(`Costume for ${m.name} in “${(S.songs[X.it.song]||{}).title||''}” saved.`);render()}
 function thCzRevert(){thCzLoad();render()}
-function thCzRandom(){const X=thCzCtx();if(!thCzG(X)||!thCzNoTr(X)||!ui.czE)return;ui.czE.p=czRandom();ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
-function thCzRandAll(diff){const X=thCzCtx();if(!thCzG(X)||!thCzNoTr(X))return;const one=czRandom();X.M.forEach(id=>thSetOwn(X.it,id,diff?czRandom():one));thCzLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s) of this song.`);render()}
+function thCzRandom(){const X=thCzCtx();if(!thCzG(X)||!thCzNoTr(X)||!ui.czE)return;ui.czE.p=czRandom(X.c&&X.c.mid);ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
+function thCzRandAll(diff){const X=thCzCtx();if(!thCzG(X)||!thCzNoTr(X))return;const one=diff?null:czRandom(X.M[0]),each=diff?czRandomSet(X.M):null;X.M.forEach(id=>thSetOwn(X.it,id,diff?each[id]:one));thCzLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s) of this song.`);render()}
 function thCzLibRand(all){const X=thCzCtx();if(!thCzG(X))return;const L=czLib().ds.filter(d=>d.p);if(!L.length)return toast('The costume library is empty.','err');const r=()=>L[Math.floor(Math.random()*L.length)];
  if(all){const d=r();X.M.forEach(id=>thSetOwn(X.it,id,d.p));toast(`Existing costume “${d.name}” for every member.`)}else{const d=r();thSetOwn(X.it,X.c.mid,d.p);toast(`${get(X.c.mid).name}: existing costume “${d.name}”.`)}thCzLoad();render()}
 function thCzLib(did,all){const X=thCzCtx(),d=czD(did);if(!thCzG(X)||!d)return;if(all||X.tr){(all?X.M:[X.c.mid]).forEach(id=>thSetOwn(X.it,id,d.p));thCzLoad();toast(all?`“${d.name}” given to every member of this song.`:`${get(X.c.mid).name} wears “${d.name}”.`);return render()}ui.czE.p=czClone(d.p);ui.czE.dirty=1;render()}
@@ -21073,7 +21073,7 @@ function ccCzPickHtml(){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid),m=P&&g
 function ccCzMemSet(i){const C=ccCur(),P=ui.cczp,r=C&&P&&ccItem(C,P.iid);if(!ccEdit(C)||!r)return;const it=r.it,z=it.cz=it.cz||{mode:'orig'};
  if(z.mode!='mem'){const S2=r.s,idx=S2.items.indexOf(it),cur={};ccPerf(it).forEach(id=>{const p=ccCzFor(C,S2,idx,id);if(p)cur[id]=czClone(p)});z.mode='mem';z.mem={};z.memP=cur}
  z.mem=z.mem||{};z.memP=z.memP||{};delete z.mem[P.mid];
- if(i==-2)delete z.memP[P.mid];else if(i==-1)z.memP[P.mid]=czRandom();else{const m=get(P.mid);const e=(P.list||[])[i];if(!e)return;z.memP[P.mid]=czClone(e.p)}
+ if(i==-2)delete z.memP[P.mid];else if(i==-1)z.memP[P.mid]=czRandom(P.mid);else{const m=get(P.mid);const e=(P.list||[])[i];if(!e)return;z.memP[P.mid]=czClone(e.p)}
  ui.mod=null;toast('Costume updated for this member.');render()}
 function ccCzMemAll(iid,mid){const C=ccCur(),r=C&&ccItem(C,iid);if(!ccEdit(C)||!r)return;const z=r.it.cz;if(!z||z.mode!='mem')return;const s=r.s,idx=s.items.indexOf(r.it),p=ccCzFor(C,s,idx,mid);if(!p)return;z.memP=z.memP||{};ccPerf(r.it).forEach(id=>{z.memP[id]=czClone(p);if(z.mem)delete z.mem[id]});toast('Copied to every performer of this song.');render()}
 ccCzHtml=function(C,s,it,i){const z=it.cz||{mode:'orig'},L=czLib().ds,P=ccPerf(it).map(get).filter(Boolean),first=s.items.findIndex(x=>x.k=='song')==i,ed=ccEdit(C);
@@ -22102,8 +22102,8 @@ function ccDrMemMode(X){const z=X.it.cz=X.it.cz||{mode:'orig'};if(z.mode!='mem')
 function ccDrSet(X,id,p){const z=ccDrMemMode(X);z.memP=z.memP||{};z.memP[id]=czClone(p);if(z.mem)delete z.mem[id];z.done=z.done||{};z.done[id]=1}
 function ccDrSave(){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const m=get(X.D.mid);ccDrSet(X,m.id,ui.czE.p);ui.czE.dirty=0;toast(`Costume for ${m.name} in “${X.it.title}” saved.`);render()}
 function ccDrRevert(){ccDrLoad();render()}
-function ccDrRandom(){if(!ui.czE)return;ui.czE.p=czRandom();ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
-function ccDrRandAll(diff){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const one=czRandom();X.M.forEach(id=>ccDrSet(X,id,diff?czRandom():one));ccDrLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s).`);render()}
+function ccDrRandom(){if(!ui.czE)return;const X=ccDrCtx();ui.czE.p=czRandom(X&&X.D&&X.D.mid);ui.czE.dirty=1;toast('Random costume generated. Edit any piece, then save (nothing is saved until you press Save).');render()}
+function ccDrRandAll(diff){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const one=diff?null:czRandom(X.M[0]),each=diff?czRandomSet(X.M):null;X.M.forEach(id=>ccDrSet(X,id,diff?each[id]:one));ccDrLoad();toast(diff?`Every member (${X.M.length}) got her own random costume.`:`One random costume for all ${X.M.length} member(s).`);render()}
 function ccDrCopyRest(){const X=ccDrCtx();if(!X||!ccEdit(X.C))return;const z=ccDrMemMode(X),D=X.M.filter(id=>id!=X.D.mid&&!(z.done&&z.done[id]));if(!D.length)return toast('Every member already has her own costume.','err');D.forEach(id=>ccDrSet(X,id,ui.czE.p));toast(`Current design copied to ${D.length} member(s).`);render()}
 function ccDrLib(did){const d=czD(did);if(!d||!ui.czE)return;ui.czE.p=czClone(d.p);ui.czE.dirty=1;render()}
 function ccDrBack(){czConfirmLeave(()=>{ui.czE=null;view='concert';render();const y=ui.ccSetY;ui.ccSetY=null;if(y!=null)requestAnimationFrame(()=>{try{window.scrollTo(0,y)}catch(e){}})})}
@@ -60759,14 +60759,18 @@ const FG_ST=[
  ['fresh','Fresh and Innocent','สดใสไร้เดียงสา',{J:[21,1.4],C:[84.3,.9],H:[14.6,1.7],T:[1.2,1.3],br:[19,12,5,18,0],mt:[1,3,2,0],S:[-1,3],P:[0,3],Y:[0,3],k:['short','medium','pony','braid']}],
  ['chic','Chic and Sophisticated','ชิคมีระดับ',{J:[18,2.2],C:[86.7,.8],H:[11.8,1.2],T:[-2.7,.9],br:[24,3,28,22,4],mt:[13,5,12,8],S:[-2,2],P:[-2,1],Y:[-3,0],k:['short','long','bun']}],
  ['unique','Unique Idol','ไอดอลมีเอกลักษณ์',{J:[19,5],C:[86,3],H:[13,5],T:[0,4],br:[13,9,26,25,18,10,21],mt:[7,13,8,11,1],S:[-5,5],P:[-4,5],Y:[-3,3],k:['short','twin','braid','bun'],u:1}]];
+// no style chosen: the idol looks come up more often than the sharp, grown-up ones
+const FG_STW={classic:3,kawaii:3,girly:3,doll:2.4,fresh:2.6,natural:2.2,elegant:1.3,cool:.9,mature:.6,chic:.7,unique:.5};
 const fgSt=k=>FG_ST.find(x=>x[0]==k);
 // ---- hair colours the player can ask for --------------------------------------------------------------------------------
 const FG_HC=[['n','Natural Colors','สีธรรมชาติ',[['black','Black','ดำ','#26242e'],['dbrown','Dark Brown','น้ำตาลเข้ม','#4a3026'],['brown','Brown','น้ำตาล','#6e4630'],['lbrown','Light Brown','น้ำตาลอ่อน','#a87650'],['abrown','Ash Brown','น้ำตาลหม่น','#857568'],['chest','Chestnut','เกาลัด','#8a4a34'],['nblonde','Natural Blonde','บลอนด์ธรรมชาติ','#e3c27c']]],
  ['p','Pastel Colors','สีพาสเทล',[['ppink','Pastel Pink','ชมพูพาสเทล','#f6a9c6'],['bpink','Baby Pink','เบบี้พิงก์','#fbcddc'],['lav','Lavender','ลาเวนเดอร์','#cdb9f0'],['ppurple','Pastel Purple','ม่วงพาสเทล','#b79ae6'],['mint','Mint Green','เขียวมิ้นต์','#a5e3c8'],['pblue','Pastel Blue','ฟ้าพาสเทล','#9cc4f2'],['bblue','Baby Blue','เบบี้บลู','#c3e2f8'],['peach','Peach','พีช','#fbc3a2'],['coral','Pastel Coral','คอรัลพาสเทล','#f8a598'],['pyellow','Pastel Yellow','เหลืองพาสเทล','#f6e59c'],['silver','Silver','เงิน','#cfd3de']]],
  ['f','Fantasy Colors','สีแฟนตาซี',[['hpink','Bright Pink','ชมพูสด','#f0529a'],['red','Red','แดง','#d23a46'],['blue','Blue','น้ำเงิน','#3a78dc'],['purple','Purple','ม่วง','#8148cc'],['green','Green','เขียว','#37a869'],['orange','Orange','ส้ม','#f0853a'],['plat','Platinum Blonde','แพลตินัมบลอนด์','#f1e6c4'],['wsilver','White Silver','ขาวเงิน','#eef0f6']]]];
 const FG_RC=[['rn','Random Natural Color','สุ่มสีธรรมชาติ'],['rp','Random Pastel Color','สุ่มสีพาสเทล'],['rf','Random Fantasy Color','สุ่มสีแฟนตาซี'],['any','Any Color','สีไหนก็ได้']];
+// how often each colour is drawn inside its group: idols are mostly dark and brown haired, strong colours are the exception
+const FG_HCW={black:3.2,dbrown:3,brown:2.4,lbrown:1.5,abrown:1,chest:1.3,nblonde:.6,ppink:1.6,bpink:1.3,lav:1.2,mint:.5,pyellow:.5,coral:.7,peach:.9,hpink:1.3,red:1,plat:1.3,wsilver:.8,green:.3,orange:.5};
 function fgHairCol(sel){const G=k=>FG_HC.find(g=>g[0]==k)[3],L=[];(sel||[]).forEach(k=>{if(k=='rn')L.push(G('n'));else if(k=='rp')L.push(G('p'));else if(k=='rf')L.push(G('f'));else FG_HC.forEach(g=>g[3].forEach(c=>{if(c[0]==k)L.push([c])}))});
- const g=L.length?L[Math.floor(Math.random()*L.length)]:G(fgPickW(['n','p','f'],k=>({n:.55,p:.25,f:.2})[k])),c=g[Math.floor(Math.random()*g.length)];
+ const g=L.length?L[Math.floor(Math.random()*L.length)]:G(fgPickW(['n','p','f'],k=>({n:.76,p:.16,f:.08})[k])),c=fgPickW(g,c=>FG_HCW[c[0]]||1);
  // a small personal shade inside the chosen colour
  const t=Math.random();return mixc(c[3],t<.5?'#ffffff':'#2a1420',Math.abs(t-.5)*.16)}
 // ---- what is drawn ------------------------------------------------------------------------------------------------------
@@ -60779,6 +60783,9 @@ const FG_D0={face:0,es:1.01,sp:0,mw:1.01,lash:1,nose:0,mole:0,fr:false};
 const fgDz=(m,a)=>{if(!m||m.id==null)return FG_D0;try{return dz({id:m.id,hue:m.hue,ap:a})}catch(e){return FG_D0}};
 // mouths that look alike share a family
 const FG_MF=[0,1,1,2,3,4,5,6,7,8,2,3,1,9];
+Object.assign(FG_MF,{15:0,16:1,50:4,53:1,54:1,62:3,78:0,84:1,93:4,97:2,99:1,103:0});
+// the newer mouths and the looks they belong to
+[[['classic','girly','fresh','natural'],[15,16,53,78,84,103]],[['kawaii','doll'],[15,54,62,78,97,103]],[['elegant','mature','chic','cool'],[50,53,93,99,62]],[['unique'],[54,62,97]]].forEach(([k,m])=>FG_ST.forEach(x=>{if(k.includes(x[0]))x[3].mt=x[3].mt.concat(m)}));
 function fgVec(a,D){const O=fgOutline(apFaceD(a,D)),g=EYG[a.ey]||EYG[0],es=D.es*(1+faV(a,'feS')*.03),B=APBR[a.br]||APBR[0],bs=1+faV(a,'fbS')*.035,ln=(FB_LN[a.bln==null?1:a.bln]||1)*bs,mt=a.mt!=null?a.mt:-1,ms=1+faV(a,'fmS')*.04;
  return{w:O.w,c:O.c,W:g[0]*es,H:g[1]*es*(g[8]||1),T:g[2],pk:g[4]||0,lo:g[5]||1,ls:g[6]!=null?g[6]:D.lash,ir:g[3],dr:g[7]||0,sp:D.sp+faV(a,'feSp')*.32,y:faV(a,'feY')*.3,
   ba:B.arch*bs,bh:B.th*(FB_TH[a.bth==null?2:a.bth]||1)*bs,bt:B.tilt-(a.bag||0)*.55-faV(a,'fbA')*.2,bl:(B.li+B.lo)*ln,by:45.6-g[1]*.08-(a.bhy||0)*.7+faV(a,'fbY')*.3,bs:(a.bsp||0)*.6+faV(a,'fbSp')*.3,
@@ -60822,14 +60829,14 @@ function fgAll(skip){const L=[],seen=new Set();if(typeof S=='undefined'||!S)retu
  FG_NEW.forEach(x=>add(x.m||{},x.a));return L}
 const fgNear=(v,L)=>{let b=null,d=1e9;for(const x of L){const k=fgDist(v,x.v);if(k<d){d=k;b=x}}return{d,x:b}};
 // ---- one face -----------------------------------------------------------------------------------------------------------------
-const FG_FCF=[0,1,2,3,5,6,7,8,9,11,12,13,14,17,21,23,25,26,27,28,29,30,31,32],FG_EYF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,26,27],FG_BRF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28],FG_MTF=[0,1,2,3,4,5,6,7,8,11,12,13];
+const FG_FCF=[0,1,2,3,5,6,7,8,9,11,12,13,14,17,21,23,25,26,27,28,29,30,31,32],FG_EYF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,22,23,24,26,27,28,29,30,31,33,34,35,36,37,38,41,50,52,54,57,77],FG_BRF=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28],FG_MTF=[0,1,2,3,4,5,6,7,8,11,12,13,15,16,50,53,54,62,78,84,93,97,99,103];
 const fgG=(x,[t,s])=>Math.exp(-((x-t)*(x-t))/(2*s*s));
-function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),pool=male?(()=>{const P=gdrMalePools();return{fc:[...new Set(FB_POOL_M)],ey:[...new Set(P.ey)],br:[FB_B0,FB_B0+1,FB_B0+2,FB_B0+5,FB_B0+7,FB_B0+9,FB_B0+11,14,15,16].filter(i=>APBR[i]),mt:[0,2,5,5,12,13,1,8]}})():{fc:FG_FCF,ey:FG_EYF,br:FG_BRF,mt:FG_MTF};
+function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),pool=male?(()=>{const P=gdrMalePools();return{fc:[...new Set(FB_POOL_M)],ey:[...new Set(P.ey),30,31,33,36,43,50,54,77],br:[FB_B0,FB_B0+1,FB_B0+2,FB_B0+5,FB_B0+7,FB_B0+9,FB_B0+11,14,15,16].filter(i=>APBR[i]),mt:[0,2,5,5,12,13,1,15,50,53,93,99]}})():{fc:FG_FCF,ey:FG_EYF,br:FG_BRF,mt:FG_MTF};
  // used less often = drawn more often
  const use=k=>{const n={};L.forEach(x=>{const q=x.a[k];n[q]=(n[q]||0)+1});const e=Math.max(1,L.length/pool[k].length);return i=>1/(.35+(n[i]||0)/e)},U={fc:use('fc'),ey:use('ey'),br:use('br'),mt:use('mt')};
  const chosen=(o.st||[]).map(fgSt).filter(Boolean);let best=null;
  for(let round=0;round<4;round++){for(let i=0;i<70;i++){
-   const sts=chosen.length?chosen:[FG_ST[Math.floor(Math.random()*FG_ST.length)]],P=sts.map(x=>x[3]),one=()=>P[Math.floor(Math.random()*P.length)];
+   const sts=chosen.length?chosen:[fgPickW(FG_ST,x=>FG_STW[x[0]]||1)],P=sts.map(x=>x[3]),one=()=>P[Math.floor(Math.random()*P.length)];
    // several styles: what suits all of them first, then what suits one of them
    const mixw=f=>{const w=P.map(f);return .02+fgSum(w)/w.length+1.5*Math.pow(w.reduce((x,y)=>x*y,1),1/w.length)},a={...a0};
    FG_FK.forEach(k=>delete a[k]);
@@ -60845,24 +60852,49 @@ function fgFace(a0,o){const male=o.male,L=o.all||fgAll(o.skip),D=fgDz(o.m,a0),po
   if(best&&best.d>=FG_MIN)break}
  return best}
 // ---- hairstyles ------------------------------------------------------------------------------------------------------------------
+// ---- hairstyles: which back hair, and which fringe suits it ----------------------------------------------------------------------------
 let FG_HL=null;
-function fgHairs(){if(FG_HL)return FG_HL;const L=[];BH_GROUPS.forEach(([g,ids])=>{if(/^Men/.test(g))return;const fan=/^(Fantasy|Fairy)/.test(g),base=/short/i.test(g)?'short':/medium/i.test(g)?'medium':'long';
-  ids.forEach(i=>{const n=BKN[i]||'';if(i==13||/spiky/i.test(n))return;const k=/twin|pigtail/i.test(n)?'twin':/\bbuns?\b|chignon|updo|odango/i.test(n)?'bun':/half-up|half-down/i.test(n)?'half':/braid/i.test(n)?'braid':/ponytail/i.test(n)?'pony':/^Straight/.test(g)&&/bob|shoulder/i.test(n)?(/bob/i.test(n)?'short':'medium'):base;L.push({i,k,fan})})});return FG_HL=L}
-const FG_FTX=new Set([30,32,33,34,35,47,85]);
+const FG_NB=328,FG_NBM=431;   // first newer women's style / first newer men's style
+// loud or very special styles are only drawn now and then
+const FG_RARE=/afro|crimped|copper|natural curls|two colours|streaks|spiky|palm|rollers|beehive|pompadour|box braids|ringlets|baroque|cloud of|cornrow|dread|dense narrow|extra-long|top knot|braid ring|chains|drill|empress|swan|zigzag|four-strand/i;
+function fgHairs(){if(FG_HL)return FG_HL;const L=[],seen=new Set(),kind=(n,base)=>/twin|pigtail/i.test(n)?'twin':/\bbuns?\b|chignon|updo|odango|top knot|loose knot/i.test(n)?'bun':/half-up|half-down|half twin|puffed half/i.test(n)?'half':/braid/i.test(n)?'braid':/ponytail/i.test(n)?'pony':base,
+  add=(i,base,fan)=>{const n=BKN[i]||'';if(seen.has(i)||!n||i==13||MH_IDX[i]||/bald|buzz/i.test(n))return;seen.add(i);L.push({i,k:kind(n,base),fan,rare:FG_RARE.test(n),curl:/curl|wav|perm|ringlet|ripple/i.test(n)})};
+ BH_GROUPS.forEach(([g,ids])=>{if(/^Men/.test(g))return;const fan=/^(Fantasy|Fairy)/.test(g),base=/short/i.test(g)?'short':/medium/i.test(g)?'medium':'long';ids.forEach(i=>{const n=BKN[i]||'';add(i,/^Straight/.test(g)&&/bob|shoulder/i.test(n)?(/bob/i.test(n)?'short':'medium'):base,fan)})});
+ for(let i=FG_NB;i<FG_NBM&&i<BKN.length;i++){const n=BKN[i];add(i,/bob|short/i.test(n)&&!/long/i.test(n)?'short':/shoulder|lob\b|lob,|hush cut, flip|asymmetric/i.test(n)?'medium':'long',false)}
+ return FG_HL=L}
+// fringes by how much of the forehead they show
+const FG_FR={full:[1,2,3,4,6,7,8,11,12,15,16,17,18,19,20,22,24,25,27,28,29,54,64,66,67,70,72,82,193,194,197,199,200,216],part:[14,51,55,58,59,63,65,71,73,196,198],side:[13,38,50,57,60,62,68,74,201,202,203,215],curt:[41,42,187,188,189,209,213],open:[36,37,43,53,75,81,191,192,207],curl:[190,210,211,212]};
+const FG_FK2=Object.keys(FG_FR),FG_HIME=195;
+function fgFringe(h,P,nf){const has=q=>P.some(p=>q.includes((FG_ST.find(x=>x[3]===p)||[])[0])),n=BKN[h.i]||'';
+ if(/hime/i.test(n)&&Math.random()<.6)return FG_HIME;
+ const w={full:4.4,part:2.6,side:2.2,curt:3.2,open:.7,curl:h.curl?1.6:0};
+ if(has(['elegant','mature','chic','cool'])){w.open*=3;w.curt*=1.5;w.side*=1.8;w.full*=.6}if(has(['kawaii','doll','fresh','classic'])){w.full*=1.7;w.open*=.3}
+ if(/full fringe|blunt/i.test(n)){w.full*=6}else if(/centre part|center part|sleek|slick|parted|updo|chignon|crown braid|ballerina/i.test(n)){w.open*=3;w.curt*=2;w.full*=.5}
+ if(/one side|one shoulder|side part|side-part|swept/i.test(n))w.side*=3;
+ const k=fgPickW(FG_FK2,q=>w[q]);return fgPickW(FG_FR[k].filter(i=>FTN[i]!=null),i=>1/(1+2*(nf[i]||0)))}
+// the men's newer cuts come as a back + the fringe drawn for it
+const FG_MPAIR={431:217,432:218,433:219,434:220,435:221,437:223,438:224,439:225,441:227,442:228,443:230,444:231,445:232,447:235,448:237,449:236,450:234,452:228,453:217,454:231,455:229,456:217,457:234,458:229,459:218,461:217,468:242};
+const FG_MRARE=new Set([437,439,441,445,450,454,457,458,459,461,468,179,186,187,189,214,215,220,224,227,228,229]),FG_MOLD=new Set([74,75,77,78,80,81,82,83]);
 function fgHair(a,o){const L=o.all||fgAll(o.skip),cnt=(k)=>{const n={};L.forEach(x=>{const q=x.a[k];n[q]=(n[q]||0)+1});return n},nb=cnt('bk'),nf=cnt('ft');delete a.bkx;
- if(o.male){const P=gdrMalePools();a.bk=fgPickW([...new Set(P.bk)],i=>1/(1+4*(nb[i]||0)));a.ft=fgPickW([...new Set(P.ft)],i=>1/(1+(nf[i]||0)));return a}
+ if(o.male){const P=gdrMalePools(),pool=[...new Set(P.bk)].filter(i=>!MH_IDX[i]||i>=170||FG_MOLD.has(i)).concat(Object.keys(FG_MPAIR).map(Number).filter(i=>BKN[i]!=null));
+  a.bk=fgPickW(pool,i=>(FG_MRARE.has(i)?.25:FG_MOLD.has(i)?.5:1)/(1+4*(nb[i]||0)));a.ft=FG_MPAIR[a.bk]!=null?FG_MPAIR[a.bk]:fgPickW([...new Set(P.ft)],i=>1/(1+(nf[i]||0)));a.sx=0;a.ah=Math.random()<.9?0:1;return a}
  const H=fgHairs(),P=(o.st||[]).map(fgSt).filter(Boolean).map(x=>x[3]),kind={};H.forEach(h=>kind[h.i]=h.k);
- const nk={};L.forEach(x=>{const k=kind[x.a.bk];if(k)nk[k]=(nk[k]||0)+1});const KS=['short','medium','long','pony','twin','half','braid','bun'],W={short:1.3,medium:1.4,long:1.6,pony:1,twin:.9,half:1,braid:.7,bun:.6},tot=Math.max(1,fgSum(Object.values(nk)));
+ const nk={};L.forEach(x=>{const k=kind[x.a.bk];if(k)nk[k]=(nk[k]||0)+1});const KS=['short','medium','long','pony','twin','half','braid','bun'],W={short:1.3,medium:1.7,long:2.2,pony:.9,twin:.8,half:.9,braid:.5,bun:.45},tot=Math.max(1,fgSum(Object.values(nk)));
  const k=fgPickW(KS,q=>W[q]/(.3+(nk[q]||0)/tot*8)*(P.length?(P.some(p=>p.k.includes(q))?3:.5):1)),fan=P.some(p=>p.u||p===fgSt('doll')[3]),C=H.filter(h=>h.k==k&&(!h.fan||fan));
- a.bk=fgPickW(C,h=>1/(1+5*(nb[h.i]||0))).i;const fh=fhOf(a.bk);
- a.ft=fh>=0&&Math.random()<.65?FH_FT+fh:fgPickW([...Array(FH_FT).keys()].filter(i=>!FG_FTX.has(i)),i=>(i?/open|swept.back|slick|tucked|full forehead|deep side|center part|centre part|elegant middle/i.test(FTN[i])?.25:1:.15)/(1+3*(nf[i]||0)));
- a.sx=Math.random()<.7||fh>=0?0:fgPickW([1,2,3,4,5,6,7,9,10,11,12,13,14,16,17],()=>1);a.ah=Math.random()<.66?0:fgRi(1,AP_AHN.length-1);return a}
-// ---- eye colour group -------------------------------------------------------------------------------------------------------------
+ const h=fgPickW(C,h=>(h.rare?.12:1)*(h.fan?.5:1)/(1+5*(nb[h.i]||0)));a.bk=h.i;const fh=fhOf(a.bk);
+ // a collection style keeps the fringe drawn with it about half of the time
+ a.ft=fh>=0&&Math.random()<.5?FH_FT+fh:fgFringe(h,P,nf);
+ a.sx=Math.random()<.86||fh>=0||h.i>=FG_NB||a.ft>=187?0:fgPickW([1,2,3,4,5,6,7,9,10,11,12,13,14,16,17],()=>1);a.ah=Math.random()<.9?0:fgRi(1,AP_AHN.length-1);return a}
 const FG_EK=['ec','ecx','lens','lensB','lensI','lensS','lensP','lensD','lensPu','lensE'];
-function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=acEye(Math.random,a.hcx||(HC[a.hc]||HC[0])[1]);if(Math.random()<.2)a.lensD=Math.floor(Math.random()*9);return a}
+// natural brown and hazel eyes first; then a soft coloured contact lens; then a tone taken from the hair
+function fgEyeTone(h){const J=(a,b)=>a+Math.random()*(b-a),n=parseInt((h||'#333333').slice(1),16),r=n>>16,g=n>>8&255,b=n&255,X=Math.max(r,g,b),N=Math.min(r,g,b),sat=X?(X-N)/X:0,hu=X==N?0:(X==r?(g-b)/(X-N)*60+360:X==g?(b-r)/(X-N)*60+120:(r-g)/(X-N)*60+240)%360,nat=sat<.2||(hu<48||hu>350)&&X<215;
+ const v=Math.random();if(!nat&&v<.4)return AC_HSL(hu+J(-12,12),J(38,58),J(40,52));
+ if(v<.76)return fgPickW([0,1,2],k=>[3,2.4,1][k])==0?AC_HSL(J(18,28),J(38,55),J(22,30)):Math.random()<.7?AC_HSL(J(20,32),J(42,58),J(30,40)):AC_HSL(J(32,42),J(48,62),J(38,46));
+ const c=fgPickW([[208,40,48],[222,30,50],[190,32,44],[150,28,40],[268,32,50],[334,40,54],[215,12,40],[30,60,48]],x=>x[0]==334||x[0]==150?.6:1);return AC_HSL(c[0]+J(-8,8),c[1]+J(-6,8),c[2]+J(-4,4))}
+function fgEyeCol(a){FG_EK.forEach(k=>delete a[k]);a.ec=rnd(0,EC.length-1);a.ecx=fgEyeTone(a.hcx||(HC[a.hc]||HC[0])[1]);if(Math.random()<.08)a.lensD=Math.floor(Math.random()*9);return a}
 // what: all · face · hair · hc · eyes ; lk = locks {face,hair,hc,ec}. Returns the changed appearance (a is not modified)
 function fgMake(a0,what,o={}){const lk=o.lk||{},male=(o.male!=null?o.male:a0.gd=='m'),all=fgAll(o.skip),q={...o,male,all};let a={...a0},r=null;
- if((what=='all'||what=='face')&&!lk.face){r=fgFace(a,q);if(r)a=r.a;a.mo=fgPickW([0,2,3,4],k=>[5,0,3,1,1.5][k]);if(what=='all'&&o.skin){a.sk=rnd(0,4);delete a.skx}}
+ if((what=='all'||what=='face')&&!lk.face){r=fgFace(a,q);if(r)a=r.a;a.mo=fgPickW([0,2,3,4],k=>[5,0,3,1,1.5][k]);if(what=='all'&&o.skin){a.sk=fgPickW([0,1,2,3,4],k=>[3,3.4,2,.8,.5][k]);delete a.skx}}
  FG_MALE=male?1:0;if(what=='eyes'&&!lk.face){const fk=FG_FK.filter(k=>!['ey','feS','feSp','feY'].includes(k));let best=null;for(let i=0;i<4;i++){const c=fgFace(a,q);if(!c)continue;const t={...a,ey:c.a.ey};['feS','feSp','feY'].forEach(k=>{if(c.a[k])t[k]=c.a[k];else delete t[k]});const v=fgVec(t,fgDz(o.m,t)),b=fgBeauty(v),s=Math.min(3,fgNear(v,all).d)+b*.05+(t.ey!=a.ey?1:0);if(!best||s>best.s)best={s,a:t}}if(best)a=best.a}
  if((what=='all'||what=='hair')&&!lk.hair)fgHair(a,q);
  if((what=='all'||what=='hc')&&!lk.hc){a.hcx=fgHairCol(o.hc);delete a.hc2x}
@@ -60871,14 +60903,16 @@ function fgMake(a0,what,o={}){const lk=o.lk||{},male=(o.male!=null?o.male:a0.gd=
 const fgKeep=(m,a)=>{FG_NEW.push({m,a});if(FG_NEW.length>400)FG_NEW.shift()};
 // ---- new characters -----------------------------------------------------------------------------------------------------------------
 const fgPref=()=>{const p=S&&S.fgp;return p&&p.aud?{st:p.st||[],hc:p.hc||[]}:null};
+// looks made here are complete: the later catalogues must not fold their hair, eyes and mouth back to the old ones
+const FG_MADE=new WeakSet();
 let FG_OFF=0,FG_MK=null;
 {const f=mk;mk=function(){return FG_MK=f.apply(this,arguments)}}
-function fgNewAp(a,m){const P=fgPref(),r=fgMake(a,'all',{m,male:false,st:P?P.st:[],hc:P?P.hc:[],lk:{ec:1}});return r}
+function fgNewAp(a,m){const P=fgPref(),r=fgMake(a,'all',{m,male:false,st:P?P.st:[],hc:P?P.hc:[]});FG_MADE.add(r);return r}
 {const f=rapp;rapp=function(){const a=f.apply(this,arguments);if(FG_OFF||typeof S=='undefined'||!S)return a;try{const m=FG_MK&&FG_MK.id===S.nid&&!FG_MK.ap?FG_MK:null,r=fgNewAp(a,m);fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
 if(typeof blMkNpc=='function'){const f=blMkNpc;blMkNpc=function(){FG_OFF++;let n;try{n=f.apply(this,arguments)}finally{FG_OFF--}try{n.ap=fgNewAp(n.ap,n);fgKeep(n,n.ap)}catch(e){console.error('face gen',e)}return n}}
 if(typeof rvMem=='function'){const f=rvMem;rvMem=function(a){const r=f.apply(this,arguments);try{const m={id:r.pid,hue:(RV_HUE[a.id]??a.hue??330)|0,name:r.nm},male=indSexOf(a)=='m';r.ap=fgMake(r.ap,'face',{m,male});fgKeep(m,r.ap)}catch(e){console.error('face gen',e)}return r}}
 {const f=gdrMaleAp;gdrMaleAp=function(a0){const a=f.apply(this,arguments);if(FG_OFF||typeof S=='undefined'||!S)return a;try{FG_NEW=FG_NEW.filter(x=>x.a!==a0);let m=null;if(a0)(S.auds||[]).forEach(z=>(z.cands||[]).forEach(c=>{if(c.m&&c.m.ap===a0)m=c.m}));
-  let r=fgMake(a,'face',{m,male:true,skip:m?m.id:null});r=fgHair(r,{male:true});r.mo=a.mo;fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
+  let r=fgMake(a,'face',{m,male:true,skip:m?m.id:null});r=fgHair(r,{male:true});r.mo=a.mo;if(a0&&!FG_OFF){r.hcx=fgHairCol([]);delete r.hc2x;fgEyeCol(r)}fgKeep(m,r);return r}catch(e){console.error('face gen',e);return a}}}
 // the model of the costume pages is not a new character
 if(typeof pdcModel=='function'){const f=pdcModel;pdcModel=function(){FG_OFF++;try{return f.apply(this,arguments)}finally{FG_OFF--}}}
 
@@ -65018,7 +65052,7 @@ const nBtn=(k,names,vb)=>i=>`<button class="tb ${ui.draft[k]===i?'on':''}" oncli
   const k=h.indexOf('<h4 class="bhg">');return k<0?h+s:h.slice(0,k)+s+h.slice(k)}catch(e){console.error(e);return h}}}
 // ---- random looks keep the shared library -------------------------------------------------------------------------------
 const nFold=(a,fix)=>{if(a){const no=k=>!(fix&&fix[k]!=null);if(nhOf(a.bk)&&no('bk'))a.bk%=ML_BK0;if(a.ft>=NB0&&a.ft<NB0+nB.length&&no('ft'))a.ft%=ML_FT0;if(a.ey>=NE0&&no('ey'))a.ey%=6;if(a.mt>=NM0&&no('mt'))delete a.mt}return a};
-{const f=rapp;rapp=function(){return nFold(f.apply(this,arguments))}}
+{const f=rapp;rapp=function(){const a=f.apply(this,arguments);return typeof FG_MADE!='undefined'&&FG_MADE.has(a)?a:nFold(a)}}
 {const f=newAp;newAp=function(m,k,fix){return nFold(f.apply(this,arguments),fix)}}
 {const f=rvAp;rvAp=function(){const r=f.apply(this,arguments);nFold(r&&r.ap);return r}}
 // ---- saves remember where this catalogue started, so looks stay the same when the game itself gets more styles ------------
@@ -69412,6 +69446,76 @@ let UPD_SHOWN=0;
 {const f=render;render=function(){try{if(!UPD_SHOWN&&ui.t&&!ui.mod&&SV.ready){UPD_SHOWN=1;if(updLeft().length)ui.mod={t:'html',upd:1,h:updNews()}}}catch(e){console.error(e)}return f.apply(this,arguments)}}
 // the title screen is not always drawn again when the saves are ready, so wait for them here
 (function w(){if(!UPD_SHOWN&&(!SV.ready||ui.t)){if(SV.ready&&!ui.mod)render();if(!UPD_SHOWN)setTimeout(w,300)}})();
+
+</script>
+<script>
+// =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Random Outfit v3: knows the whole costume library
+// -------------------------------------------------------------------------------------
+//  The library grew far beyond the pieces the stylist (cz-stylist.js) was written for, and newer pieces are drawn as sets. So:
+//  1. most of the time it starts from a finished designer look (CZ_PRESETS) — whole collections are equally likely, however many
+//     versions they have — may swap one or two pieces with a sister look of the same collection, and may turn all its colours
+//     together (every colour relation the designer made stays; white, black, skin, metal and denim stay);
+//  2. otherwise the stylist builds one from its templates, with calmer colours and without oversized hats;
+//  3. male members get the men's looks. "Random for every member" gives one theme and one palette, a different outfit each.
+//  Nothing is saved by randomising; every Random button goes through czRandom().
+// =====================================================================================
+const czr3P=x=>Math.random()<x,czr3R=a=>a[Math.floor(Math.random()*a.length)];
+// not for a random stage outfit: practice and ceremony wear, swimwear, national dress, costumes with a prop in the hand, joke costumes, private clothes
+const CZR3_NO=/^(Practice|Graduation|Honorary|Thai —|China —|Japan —|Dress —|Casual|Wedding|Toy box|Skeleton|Gothic roses|Musketeer|Summer · (One-piece|Sporty Swim|Kimono|Tropical|Resort|Beach)|Sexy|Traditional|Guitarist|Acoustic|Bassist|Drummer|Keyboardist|Lead vocal|Business|Tuxedo|White fur coat|Nageki|Vinyl Guitar|Painted leather)|Piano|Swimsuit|bunny/i;
+const CZR3_MALE=/^(Shirt & trousers|Sweater & cardigan|Denim jacket|Matching group uniform|Military stage|School blazer idol|Prince costume|Prince ·|Waistcoat stage|Black & silver|White & gold elegance|Rock stage|Dance performance|Colourful pop|Three-piece|Cable-knit|Grey sweats|Tweed jacket|Blue uniform|Racer jacket|Black long coat|Crochet denim|Star denim|White stage, sheer|Red tailcoat|Pink track suit|Monochrome band [12359])/;
+let CZR3_F=null;
+function czr3Fams(){if(CZR3_F&&CZR3_F.n==CZ_PRESETS.length)return CZR3_F;const F={f:new Map(),m:new Map(),n:CZ_PRESETS.length};
+ CZ_PRESETS.forEach((x,i)=>{const n=String(x[0]||''),d=x[1];if(!d||!d.shoes||CZR3_NO.test(n)||JSON.stringify(d).includes('"t":"mm'))return;
+  const boys=/^Boys/.test((typeof CZ_PRESET_STYLE!='undefined'&&CZ_PRESET_STYLE[i])||''),male=boys||CZR3_MALE.test(n),k=n.split(' · ')[0].replace(/\s*\(.*\)$/,'').replace(/ \d+$/,'').replace(/ (AKB48|BNK48|CGM48|Single|Stage) Ver\.$/,'').replace(/ (Pink|Yellow|Blue|Purple|Dancer)$/,''),M=male?F.m:F.f;
+  if(!M.has(k))M.set(k,[]);M.get(k).push(i)});return CZR3_F=F}
+// ---- colour: turn the whole look ------------------------------------------------------------------------------------------------
+function czr3Hsl(h){const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,X=Math.max(r,g,b),N=Math.min(r,g,b),d=X-N,l=(X+N)/2;return[d?(X==r?((g-b)/d+6)%6:X==g?(b-r)/d+2:(r-g)/d+4)*60:0,d?d/(1-Math.abs(2*l-1))*100:0,l*100]}
+const CZR3_C=['c1','c2','c3','pc','dc','tc'],czr3Hex=c=>typeof c=='string'&&/^#[0-9a-f]{6}$/i.test(c);
+function czr3Each(p,fn){const one=(k,o)=>{if(o&&typeof o=='object'&&o.t&&o.t!='none')fn(k,o)};Object.entries(p).forEach(([k,v])=>{if(!v||typeof v!='object'||Array.isArray(v))return;if('t'in v)one(k,v);else Object.values(v).forEach(o=>one(k,o))})}
+const czr3Neutral=([h,s,l])=>s<14||l>95||l<9||(h>=12&&h<=52&&(l>78||s<48||(h>32&&l>45&&l<80&&s<85)));   // greys, skin, leather, gold
+function czr3Turn(p){const W=[];czr3Each(p,(k,o)=>{const big=/^(top|bottom|dr|outer)$/.test(k)?4:1;if(czr3Hex(o.c1)){const c=czr3Hsl(o.c1);if(!czr3Neutral(c))W.push([c,big*3])}if(czr3Hex(o.c2)){const c=czr3Hsl(o.c2);if(!czr3Neutral(c))W.push([c,big])}});
+ if(!W.length)return 0;const B=new Array(12).fill(0);let T=0;W.forEach(([c,w])=>{B[Math.round(c[0]/30)%12]+=w;T+=w});
+ // rainbow looks keep the colours they are made of
+ if(B.filter(x=>x/T>.15).length>2)return 0;const main=W.reduce((a,b)=>b[1]*b[0][1]>a[1]*a[0][1]?b:a)[0],to=(main[2]>62?[340,350,18,48,160,192,212,255,278,320]:main[2]>34?[342,354,10,172,205,222,262,285,325]:[345,355,160,215,228,265,290]).filter(h=>Math.abs(((h-main[0]+540)%360)-180)>24),d=czr3R(to)-main[0],seen={};
+ czr3Each(p,(k,o)=>CZR3_C.forEach(q=>{const c=o[q];if(!czr3Hex(c))return;if(!seen[c]){const x=czr3Hsl(c);if(czr3Neutral(x))seen[c]=c;else{const h=((x[0]+d)%360+360)%360,ol=h>42&&h<105;seen[c]=czoHex(h,Math.min(x[1],ol?62:88),ol&&x[2]<50?Math.min(62,x[2]+14):x[2])}}o[q]=seen[c]}));return 1}
+// ---- one look --------------------------------------------------------------------------------------------------------------------
+const CZR3_H=[];
+const czr3On=(p,k)=>!!(p&&p[k]&&p[k].t&&p[k].t!='none');
+function czr3Swap(p,L,self){const S0=L.filter(i=>i!=self).map(i=>CZ_PRESETS[i][1]).filter(d=>czr3On(d,'dr')==czr3On(p,'dr')&&(d.top&&d.top.c1)==(p.top&&p.top.c1));if(!S0.length)return;
+ let n=0;['bottom','sleeve','shoes','legs','outer','collar'].sort(()=>Math.random()-.5).forEach(k=>{if(n>=2||czr3P(.55))return;const d=czr3R(S0);if(!d[k]||!p[k]||czr3On(d,k)!=czr3On(p,k)||d[k].t==p[k].t)return;if(k=='bottom'&&CZ3_PANTS.has(d[k].t)!=CZ3_PANTS.has(p[k].t))return;p[k]=czClone(d[k]);n++})}
+function czr3Look(male,o={}){const F=czr3Fams()[male?'m':'f'],K=[...F.keys()];let k=o.fam;if(!k){const C=K.filter(x=>!CZR3_H.includes(x)),L=C.length?C:K,w=L.map(x=>Math.sqrt(F.get(x).length)+.6);let v=Math.random()*w.reduce((a,b)=>a+b,0);k=L.find((x,i)=>(v-=w[i])<=0)||L[0]}
+ CZR3_H.push(k);while(CZR3_H.length>Math.min(14,K.length>>1))CZR3_H.shift();
+ const L=F.get(k),i=o.i!=null?L[o.i%L.length]:czr3R(L),p=czClone(CZ_PRESETS[i][1]);['x','a'].forEach(q=>{if(!p[q])p[q]={}});if(!o.keep){czr3Swap(p,L,i);if(czr3P(.42))czr3Turn(p)}return p}
+// ---- the stylist's templates, calmer ----------------------------------------------------------------------------------------------
+const CZR3_HUE=[340,350,8,45,165,192,210,222,264,322],czr3Hue=()=>czr3R(CZR3_HUE)+czoJ(-7,7);
+Object.assign(CZO_PAL,{
+ pastel:()=>{const h=czr3Hue();return{m:czoHex(h,czoJ(50,76),czoJ(83,88)),s:CZO_R(['#ffffff','#fff6ee',czoHex(h,czoJ(40,60),93)]),a:czoHex(h+CZO_R([0,0,18,-18]),czoJ(48,64),czoJ(64,71)),n:CZO_R(['#ffffff','#fff8f0']),t:CZO_R(['#f3d38a','#ffffff'])}},
+ bright:()=>{const h=czr3Hue();return{m:czoHex(h,czoJ(60,76),czoJ(56,64)),s:CZO_R(['#ffffff','#ffffff',czoHex(h,55,92)]),a:CZO_R([czoHex(h,60,40),czoHex(h+22,66,72),'#2b2f4c','#f3c35c']),n:'#ffffff',t:CZO_R(['#f3c35c','#ffffff'])}},
+ bold:()=>{const h=CZO_R([345,355,215,228,262,285,172,330])+czoJ(-6,6);return{m:czoHex(h,czoJ(56,74),czoJ(36,46)),s:CZO_R(['#1e1a28','#ffffff',czoHex(h,34,20)]),a:CZO_R(['#ffffff','#f3c35c',czoHex(h,60,70)]),n:CZO_R(['#1e1a28','#ffffff']),t:CZO_R(['#f3c35c','#e8eaf2'])}},
+ dark:()=>{const h=czr3Hue();return{m:CZO_R(['#1e1a28','#241c2c',czoHex(h,30,16)]),s:czoHex(h,24,28),a:CZO_R([czoHex(h,52,46),'#9c2340','#ffffff']),n:CZO_R(['#1e1a28','#ffffff']),t:CZO_R(['#d9dde6','#c9a24a'])}},
+ mono:()=>{const h=czr3Hue(),s=czoJ(34,56);return{m:czoHex(h,s,czoJ(48,60)),s:czoHex(h,s,czoJ(82,89)),a:czoHex(h,s,czoJ(26,34)),n:'#ffffff',t:CZO_R(['#ffffff','#f3c35c'])}},
+ elegant:()=>{const h=czr3Hue();return{m:czoHex(h,czoJ(28,44),czoJ(36,58)),s:CZO_R(['#efe3cf','#f6f0e6',czoHex(h,24,86)]),a:czoHex(h,czoJ(26,38),czoJ(24,32)),n:CZO_R(['#f6f0e6','#2b2436']),t:CZO_R(['#d8b468','#e8eaf2'])}},
+ winter:()=>{const h=czr3Hue();return{m:CZO_R([czoHex(h,czoJ(28,44),czoJ(28,38)),'#f4ece0','#ffffff']),s:czoHex(h,czoJ(26,40),czoJ(74,84)),a:CZO_R(['#a8283f','#2f5f4b','#ffffff',czoHex(h,44,42)]),n:CZO_R(['#2b2436','#ffffff']),t:'#e8eaf2'}}});
+// hats as wide as the shoulders, whole-head flowers and pool-party extras hide the face; wide trousers hide the shoes
+CZO_T.forEach(T=>{const no=new Set(['bucket','newsboy','beachhat','strawsun','floralcrown','rose','florband','royalplate','streamers','catears','asymcluster','lacehveil','lemonclip','corsage','boater','ftshade','ftfrill','ftstarc','fwhat','gthead1','gthead2','gthead3','mkwide']),odd=new Set(['ftstarb','ftheartb','ftbowb']);
+ T.x=(T.x||[]).map(([k,L,pr])=>[k,L.filter(t=>!no.has(t)),pr]).filter(x=>x[1].length);T.sh=(T.sh||[]).filter(t=>!odd.has(t));if(T.b)T.b=T.b.filter(t=>!['wide','baggy','flareleg'].includes(t));
+ T.w={idol:4,idold:3,cute:3,stage:3,school:2,street:1,casual:.5,summer:.7,winter:.8,mature:.6,gothic:.6,sporty:.5,cool:1,elegant:1,romantic:1.5,princess:.8}[T.k]??T.w});
+function czr3Tpl(T0,P0){const pick=()=>{const L=CZO_T.filter(T=>T.k!=czoLastT);let v=Math.random()*L.reduce((a,T)=>a+T.w,0);return L.find(T=>(v-=T.w)<=0)||L[0]};let best=null;
+ for(let i=0;i<30;i++){const T=T0||pick(),sv=T.pal;let p;if(P0){const nm='__set';CZO_PAL[nm]=()=>({...P0});T.pal=[nm]}try{p=cz3Resolve(czoBuild(T))}finally{T.pal=sv;delete CZO_PAL.__set}
+  const bad=czoQC(p,T);if(!best||!bad)best=[p,T];if(!bad)break}
+ const[p,T]=best,dr=czr3On(p,'dr');czoLastT=T.k;CZO_HIST.push([T.k,dr?p.dr.t:p.top.t,dr?'':p.bottom.t].join('|'));if(CZO_HIST.length>12)CZO_HIST.shift();delete p._sty;return p}
+// ---- who is it for? ----------------------------------------------------------------------------------------------------------------
+const czr3Male=m=>{try{return!!m&&(mlIs(ap(m))||m.gender=='m')}catch(e){return false}};
+function czr3Ctx(id){try{if(id!=null&&typeof id!='object')return czr3Male(get(id));const E=ui.czE||{};for(const q of[E.mid,E.m,E.id0])if(q!=null&&typeof q!='object'&&get(q))return czr3Male(get(q));const L=(S.members||[]).filter(m=>!m.grad);return L.length>0&&L.every(czr3Male)}catch(e){return false}}
+function czr3One(male){const p=male||czr3P(.68)?czr3Look(male):czr3Tpl();return cz3Resolve(p)}
+{const f=czRandom;czRandom=function(id){try{return czr3One(czr3Ctx(id))}catch(e){console.error('random costume',e);return f.apply(this,arguments)}}}
+// every member a different outfit, but one theme: sister looks of one collection, or one template in one palette
+function czRandomSet(ids){const M=ids.filter(i=>czr3Ctx(i)),F=ids.filter(i=>!M.includes(i)),out={};
+ const fam=(L,male)=>{const Q=czr3Fams()[male?'m':'f'],K=[...Q.keys()].filter(k=>Q.get(k).length>=Math.min(L.length,8)&&!CZR3_H.includes(k));if(!K.length)return 0;const k=czr3R(K),n=Q.get(k).length;if(n<L.length)return 0;const o=[...Array(n).keys()].sort(()=>Math.random()-.5);L.forEach((id,i)=>out[id]=cz3Resolve(czr3Look(male,{fam:k,i:o[i],keep:1})));return 1};
+ if(M.length&&!fam(M,1))M.forEach(id=>out[id]=czr3One(true));
+ if(F.length&&!(czr3P(.5)&&fam(F,0))){const T=czr3R(CZO_T.filter(t=>['idol','idold','cute','stage','romantic','school'].includes(t.k))),P=CZO_PAL[CZO_R(T.pal)]();F.forEach(id=>out[id]=czr3Tpl(T,P))}
+ return out}
 
 </script>
 <script>
