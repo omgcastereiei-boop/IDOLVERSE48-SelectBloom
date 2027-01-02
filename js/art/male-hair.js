@@ -90,8 +90,10 @@ function mhBack(x,seed){const S=mhSil(x),X=x[4]||{},cv=X.wave?3.2:2,tp=(a,b,y,n,
  if(kind==9)return lk([[20.8,40],[21.4,49],[22.4,56]],4.6,.8);
  if(kind==10)return lk([[21.4,42],[19.8,(42+len)/2],[21.6,len]],5,.8);
  return lk([[18.4,48],[15.8,60],[16.4,len-8]],3.6,.6)+lk([[21.2,42],[18.8,58],[20.2,len]],5.6,.8)}}
+// ap.fo=1: the player chose bangs for a men's style, so they replace the fringe the style brings
+const mhOwnFt=a=>!!(a&&a.fo&&typeof a.ft=='number'&&BANGS[a.ft]);
 {const f=bangD;bangD=F=>F&&F.d?F.d:f(F)}
-{const f=headParts;headParts=function(m,ex,id,opt={}){const a=opt.a||apEff(m),x=MH_IDX[a&&a.bk];if(!x)return f.apply(this,arguments);BANGS.mx=mhFront(x);return f.call(this,m,ex,id,{...opt,a:{...a,ft:'mx'}})}}
+{const f=headParts;headParts=function(m,ex,id,opt={}){const a=opt.a||apEff(m),x=MH_IDX[a&&a.bk];if(!x||mhOwnFt(a))return f.apply(this,arguments);BANGS.mx=mhFront(x);return f.call(this,m,ex,id,{...opt,a:{...a,ft:'mx'}})}}
 // ---- picker: men's hairstyles get their own categories (first on male characters, last otherwise) ------------------------
 const MH_GRP=[["Men's hairstyles · Short",['short','block','fluffy']],["Men's hairstyles · Medium",['medium','wolf','mwolf','mullet','volume']],["Men's hairstyles · Long",['shoulder','long']]];
 const MH_GROUPS=MH_GRP.map(([g,sil])=>[g,MH_ALL.filter(i=>sil.includes(MH_IDX[i][2]))]).filter(g=>g[1].length);

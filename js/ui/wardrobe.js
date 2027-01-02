@@ -108,8 +108,9 @@ function wdPutOn(list,t){const I=wdIt(wdTk(t).k);if(!I)return list;const rm=x=>{
 // ---- pictures ------------------------------------------------------------------------------------------------------------------------------------------
 const WD_BOX={tops:[20,38,60,54],bottoms:[22,68,56,64],full:[16,38,68,112],outer:[12,38,76,76],shoes:[32,140,36,42],socks:[28,104,44,78],acc:[10,-16,80,88],fig:[2,-16,96,200],half:[10,-16,80,106]},WD_SB={jeans:[16,68,68,112],trouser:[16,68,68,112],long:[16,68,68,112],midi:[20,68,60,88],coat:[12,38,76,112],bag:[6,40,88,92],brace:[2,76,44,40],ring:[2,80,40,36],neck:[24,32,52,42],earr:[18,14,64,42],glass:[20,16,60,40],hat:[10,-18,80,62],hairacc:[10,-14,80,64],belt:[16,44,68,62],scarf:[18,28,64,64],boot:[28,112,44,70]};
 const WD_URL=new Map();let WD_Q=[],WD_B=0;
-function wdRaw(m,toks,o={}){const r0=PT_RAW;PT_RAW=1;try{return fig(m,{pose:o.pose||0,ex:o.ex==null?2:o.ex,cd:wdCd(toks)})}finally{PT_RAW=r0}}
-const wdKey=(m,t,b)=>m.id+'|'+b.join()+'|'+t.join('~')+'|'+(m.hue||0)+JSON.stringify(ap(m)).length+(ap(m).skx||'')+(ap(m).hcx||'')+ap(m).bk+'.'+ap(m).ft;
+function wdRaw(m,toks,o={}){const r0=PT_RAW;PT_RAW=1;try{return fig(m,{pose:o.pose||0,ex:o.ex,cd:wdCd(toks)})}finally{PT_RAW=r0}}
+const wdHs=s=>{let h=5381;for(let i=0;i<s.length;i++)h=h*33+s.charCodeAt(i)|0;return h+'.'+s.length};
+const wdKey=(m,t,b)=>m.id+'|'+b.join()+'|'+t.join('~')+'|'+(m.hue||0)+wdHs(JSON.stringify(ap(m)));
 function wdPic(m,toks,box,cls='',bare){const k=wdKey(m,toks,box)+(bare?'b':''),u=WD_URL.get(k);if(u){WD_URL.delete(k);WD_URL.set(k,u);return`<img class="wdp ${cls}" alt="" src="${u}">`}const id='w'+(++WD_B);WD_Q.push({id,k,m,toks,box});if(!wdPump.t)wdPump.t=setTimeout(wdPump,16);return`<img class="wdp wait ${cls}" alt="" data-wdp="${id}">`}
 // pictures are made a few at a time, those in view first; a picture that left the page is not made
 function wdPump(){wdPump.t=0;const t0=performance.now(),E={};document.querySelectorAll('img[data-wdp]').forEach(e=>E[e.dataset.wdp]=e);WD_Q=WD_Q.filter(j=>E[j.id]);if(!WD_Q.length)return;const H=innerHeight;WD_Q.forEach(j=>{const b=E[j.id].getBoundingClientRect();j.v=b.bottom>-200&&b.top<H+300&&b.width>0?0:1});WD_Q.sort((a,b)=>a.v-b.v);

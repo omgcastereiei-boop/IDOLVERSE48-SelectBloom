@@ -1875,3 +1875,8 @@ Management › Display, **off by default** (stored with the display options, not
 - `bsDaily` calls `lvDaily`; `bsLive` keeps its old fields and adds `l.x` (see the head of `lv-gen.js`). Lives without `l.x` are shown as before. Words are not saved: `lvScript(l)` makes the same ones from `l.x.sd`. Long history: `S.bsoc.lh[member]` (30 rows).
 - Live outfits are wardrobe outfits of category `l` with a style `ls`; an outfit of another category with `l:1` is used in lives by reference (`l:2` = brought in but out of the rotation, `lf` = favourite in lives). Everybody gets a first set once (`W.lv`). Pajama items (`pj`) are worn only at home in lives.
 - Followers, fans and money go through `bsEffect`, `bsPay`, `bsCm` as before; lives never change the group's total fans.
+
+## Appearance page: what you choose is what you see
+- The preview uses the member's own resting face (no fixed expression), so every mouth and resting expression shows.
+- `ap.fo=1`: bangs chosen by the player replace the fringe that comes with a men's hairstyle; choosing a back hair clears it.
+- Cancel (`casCancel`) goes back to what was saved; Undo brings the changes back. The random menu and the piece editor can be closed.

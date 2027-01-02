@@ -27,9 +27,18 @@ function m6Front(i,a,D,id,hb){const L=m6Get(i),hl=mixc(hb[2],'#22121e',.4),HF=`u
 {const f=bgSoftBangs;bgSoftBangs=function(F,a,D,id,hb){if(!F||F.m6==null)return f.apply(this,arguments);const h=`url(#${id}hf)`;
  return sxSoft(a,id,hb)+m6Front(F.m6,a,D,id,hb)+(a.ah?bgAhogeSvg(a.ah,F,{HU:h,HD:h,hl:mixc(hb[2],'#22121e',.4),hlite:mixc(hb[1],'#ffffff',.6)},id):'')}}
 // the style brings its own fringe
-{const f=headParts;headParts=function(m,ex,id,opt={}){const a=opt.a||apEff(m),i=a?m6Of(a.bk):-1;if(i<0)return f.apply(this,arguments);BANGS.m6={m6:i,e:[]};const r=f.call(this,m,ex,id,{...opt,a:{...a,ft:'m6'}});
+{const f=headParts;headParts=function(m,ex,id,opt={}){const a=opt.a||apEff(m),i=a?m6Of(a.bk):-1;if(i<0)return f.apply(this,arguments);BANGS.m6={m6:i,e:[]};const r=mhOwnFt(a)?f.apply(this,arguments):f.call(this,m,ex,id,{...opt,a:{...a,ft:'m6'}});
  // one plain back shape (the generic tuck line and long-hair lines are for the shared silhouettes)
  if(r&&!(Array.isArray(a.bkx)&&a.bkx.length))r.back=`<path d="${m6Get(i).b}" fill="url(#${id}hb)"/>`;return r}}
 // ---- random looks: women keep the shared library ------------------------------------------------------------------
 {const f=rapp;rapp=function(){const a=f.apply(this,arguments);if(m6Of(a.bk)>=0)a.bk=rnd(0,ML_BK0-1);return a}}
 {const f=newAp;newAp=function(m,k,fix){const a=f.apply(this,arguments);if(m6Of(a.bk)>=0&&!(fix&&fix.bk!=null))a.bk=a.bk%ML_BK0;return a}}
+// ---- picker: bangs can be chosen for these styles too; a new back hair comes with its own fringe again -------------------
+const mhFull=bk=>!!MH_IDX[bk]||m6Of(bk)>=0;
+{const f=apPick;apPick=function(k,v){const d=ui.draft;if(d){if(k=='ft'){if(v!=null&&mhFull(d.bk))d.fo=1;else delete d.fo}else if(k=='bk')delete d.fo;else if(k=='of')delete d.cd}return f.apply(this,arguments)}}
+{const f=apPM;apPM=function(o){const m=f.apply(this,arguments);if(o&&typeof o.ft=='number'&&o.ft>0&&mhFull(m.ap.bk))m.ap.fo=1;else if(o&&o.bk!=null)delete m.ap.fo;if(o&&o.of!=null)delete m.ap.cd;return m}}
+// an outfit or outfit colour chosen from the basic list is shown, even if a designed costume was on
+{const f=setAp;setAp=function(k,v){if((k=='of'||k=='oh')&&ui.draft)delete ui.draft.cd;return f.apply(this,arguments)}}
+function mhOwnBack(){if(!ui.draft)return;delete ui.draft.fo;render()}
+{const f=apBody;apBody=function(cat){const h=f.apply(this,arguments);if(cat!='bangs'||!ui.draft||!mhFull(ui.draft.bk))return h;const T=(a,b)=>UIP.lang=='th'?b:a;
+ return`<div class="c hxopt" data-notr><p class="st">${ui.draft.fo?T('These bangs replace the ones that come with the hairstyle.','กำลังใช้หน้าม้าที่เลือกเอง แทนหน้าม้าของทรงผม'):T('This hairstyle is showing its own bangs. Choose below to replace them.','ตอนนี้ใช้หน้าม้าที่มากับทรงผม เลือกแบบด้านล่างเพื่อเปลี่ยนได้')}</p>${ui.draft.fo?`<button class="b s p" onclick="mhOwnBack()">${T('Use the bangs of the hairstyle','กลับไปใช้หน้าม้าของทรงผม')}</button>`:''}</div>${h}`}}

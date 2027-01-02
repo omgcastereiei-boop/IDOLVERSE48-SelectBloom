@@ -53,3 +53,7 @@ body.nomo .casl1{transition:none}
 @media(max-width:899px){.casbar .cassv svg{display:none}.casbar .cassv span{max-width:none;font-size:12px}.casbar .cassv{padding:0 10px}.caswho{flex:1 1 60px!important;max-width:none}.casbar>i{display:none}}
 .casnm em{display:none;font-style:normal;font-weight:800;font-size:16px;color:#b0346c}
 @media(max-width:899px){.caswho b{display:none}.caswho{flex:none!important}.casbar>i{display:block}.casnm em{display:block}.casnm b{font-size:13px}#apprev .casfig,.casfig{overflow:hidden}}
+/* cancel what is not saved; close the random menu with its X, its last button or by pressing beside it */
+.casbar .cascn{border-color:#dcc3e6;color:#6a3f86}.casrx{position:absolute;right:8px;top:6px;width:36px;min-height:36px!important;padding:0!important;display:grid;place-items:center;border-radius:50%!important}.casrx svg{width:18px;height:18px}.casrmb{position:fixed;inset:0;z-index:2;border:0;background:rgba(60,40,80,.18);cursor:default}.casst:has(.casrm.on) .casact{z-index:3}
+@media(max-width:899px){.casbar .cascn svg{display:none}.casbar .cascn{padding:0 9px;font-size:12px}.casbar.ed .casfs{display:none}}
+.casrm>b:first-of-type{min-height:34px;display:flex;align-items:center;padding-right:44px}
