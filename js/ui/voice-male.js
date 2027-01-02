@@ -15,7 +15,7 @@ function vmNames(){const M=new Map();let any=false;const add=(n,g)=>{n=typeof n=
  [...(S.members||[]),...(S.alumni||[])].forEach(m=>{const g=m.gender=='m'?1:0;if(g)any=true;add(m.stage,g);add(m.name,g)});
  (S.auds||[]).forEach(a=>(a.cands||[]).forEach(c=>{const g=c.gender=='m'?1:0;if(g)any=true;add(c.name,g)}));
  const A=S.ind&&S.ind.A;if(A)Object.values(A).forEach(a=>{if(!a)return;const g=a.sex=='m'?1:0;(a.mx||[]).forEach(x=>add(x&&x.nm,x&&x.sex?(x.sex=='m'?1:0):g))});
- ['Mixmusa','มิกซ์มิวซ่า','Lucia','ลูเซีย'].forEach(n=>add(n,0));
+ try{const E=[null,...(((S.ge||{}).list)||[])];E.forEach(e=>{add(gehSpec(e,'f').n,0);add(gehSpec(e,'m').n,1)})}catch(x){}
  // documentaries and radio talk use the given name alone
  const F=new Map();[...(S.members||[]),...(S.alumni||[])].forEach(m=>[m.stage,m.name].forEach(n=>{const w=String(n||'').trim().split(/\s+/)[0],g=m.gender=='m'?1:0;if(w.length>1)F.set(w,F.has(w)&&F.get(w)!=g?-1:g)}));F.forEach((g,n)=>{if(g>=0)add(n,g)});
  const k=[...M].map(x=>x[0]+x[1]).join('|');if(k===VM_N.k)return VM_N;const E=[...M.keys()].sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
@@ -23,7 +23,7 @@ function vmNames(){const M=new Map();let any=false;const add=(n,g)=>{n=typeof n=
 const vmLast=(t,N)=>{let r=null,x;N.re.lastIndex=0;while((x=N.re.exec(t)))r=x[1];return r};
 const vmFirst=(t,N)=>{N.re.lastIndex=0;const x=N.re.exec(t);return x?x[1]:null};
 // fans' posts and comments, the interviewer's questions and BLOOM SOCIAL (it has its own male voice) stay as they are
-const VM_SKIP='svg,script,style,textarea,input,select,.orgfan,.cmt,.cmx,.cmrp,.cmreps,.cmtopic,.cmpop,.svtalk,.dcq,[class^="bs"],#guide,[data-fan]';
+const VM_SKIP='.gls,.gehcards,svg,script,style,textarea,input,select,.orgfan,.cmt,.cmx,.cmrp,.cmreps,.cmtopic,.cmpop,.svtalk,.dcq,[class^="bs"],#guide,[data-fan]';
 function vmSpeaker(n,N,root){const own=/^\s*([^:“”]{2,40}):\s/.exec(n.nodeValue);if(own){const w=vmFirst(own[1],N);if(w)return w}
  let c=n,e=n.parentElement;for(let i=0;e&&i<9;i++,c=e,e=e.parentElement){let b='',a='',seen=false;for(const z of e.childNodes){if(z===c){seen=true;continue}if(z.nodeName=='svg'||z.nodeName=='SCRIPT')continue;if(seen)a+=' '+z.textContent;else b+=' '+z.textContent}
   const w=vmLast(b,N)||vmFirst(a,N);if(w)return w;if(e===root)break}

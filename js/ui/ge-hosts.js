@@ -1,37 +1,67 @@
 // =====================================================================================
-//  IDOLVERSE48: Select Bloom! — the two permanent hosts of the General Election ceremony
+//  IDOLVERSE48: Select Bloom! — the two hosts of the General Election: a male host and Lucia
 // -------------------------------------------------------------------------------------
-//  Mixmusa — CEO of Kisekiz Music (manages OMG4ki, WINÉR4 and SUMÉR4). Cute, warm, professional; green hair.
-//  Lucia   — former Idol Queen of the legendary Midnight Musume. Glamorous, confident, experienced.
-//  They are fixed characters (same face, hair and gown every election). They are NOT members: they are never
-//  added to S.members, any group, any ranking, Senbatsu or performance. Nothing about them is saved.
+//  Every election has its own pair, saved in e.hosts = {m:{…}, f:{…}} (name and look). The player can design or generate each
+//  of them until the ceremony starts; afterwards the record stays with the election, so the archive and the replay show
+//  the hosts of that year. Without a record (older elections, or nothing chosen) the two defaults below are used.
+//  They are presenters, not members: never in S.members, a ranking, a lineup or a performance.
+//  Role keys used by the ceremony: 'mix' = male host (main announcer), 'lucia' = female co-host.
+//  Spec: n name · fc face · bk hair · ft fringe (women) · hc hair colour · sk skin · ag age look · mk make-up · o outfit · oc outfit colours
 // =====================================================================================
-const GEH_ROLE={mix:['CEO, Kisekiz Music','ซีอีโอ Kisekiz Music'],lucia:['Former Idol Queen · Midnight Musume','อดีตราชินีไอดอลแห่ง Midnight Musume']};
-const GEH_BIO={mix:['The CEO of Kisekiz Music, the agency behind OMG4ki, WINÉR4 and SUMÉR4. Cute and warm on stage, sharp and decisive in the boardroom — one of the most influential executives in the industry.','ซีอีโอของ Kisekiz Music ต้นสังกัดของ OMG4ki, WINÉR4 และ SUMÉR4 บนเวทีน่ารักและอบอุ่น แต่ในห้องประชุมเฉียบขาด หนึ่งในผู้บริหารที่ทรงอิทธิพลที่สุดในวงการ'],
- lucia:['Once the most celebrated Idol Queen of the legendary Midnight Musume. Years at the very top taught her the weight of the crown — tonight she welcomes a new generation to it.','อดีตราชินีไอดอลผู้โด่งดังที่สุดแห่งวงในตำนาน Midnight Musume หลายปีบนจุดสูงสุดสอนให้เธอรู้ว่ามงกุฎหนักเพียงใด คืนนี้เธอมาต้อนรับคนรุ่นใหม่สู่บัลลังก์นั้น']};
-const GEH_P=(t,c1,c2,c3,o)=>czPiece(t,c1,c2,c3,{pat:'solid',fab:'satin',ps:1,...(o||{})});
-function gehMk(k){
- if(k=='mix'){const s={id:990001,name:'Mixmusa',hue:150,pers:'Genki',_x:1,bgc:'hsl(150,55%,88%)'};
-  s.ap={...newAp({id:990001,hue:150,pers:'Genki'},3),hcx:'#5fd39b',hc2x:'#2c9566',skx:'#fff3ee',ecx:'#2fa877',bk:2,ft:1,ah:2,mo:1,fs:0,of:2,oh:20,ac:0};
-  const G='#3fbf8a',W='#fffdf6',A='#e8c46a';
-  s.cd={x:{},a:{},top:GEH_P('blouse',G,W,A),bottom:GEH_P('flared',G,W,A),dr:GEH_P('highlow',G,W,A,{fab:'satin',pat:'solid'}),sleeve:GEH_P('lace',W,G,A,{fab:'organza'}),collar:GEH_P('frill',W,G,A),outer:{t:'none'},over:{t:'none'},
-   shoes:GEH_P('heels',W,A,G),legs:GEH_P('stockings','#fff7f2','#fff7f2',G),trim:{pearltrim:GEH_P('pearltrim',W,A,G)},orn:{brooch:GEH_P('brooch',A,G,W)},hd:{pearlhp:GEH_P('pearlhp',W,A,G)}};
-  s.cd.a={earrings:GEH_P('earrings',A,W,G),necklace:GEH_P('necklace',W,A,G),gloves:GEH_P('gloves',W,W,A)};return s}
- const s={id:990002,name:'Lucia',hue:340,pers:'Elegant',_x:1,bgc:'hsl(340,45%,86%)'};
- s.ap={...newAp({id:990002,hue:340,pers:'Elegant'},5),hcx:'#3b2140',hc2x:'#1d0f22',skx:'#fbefe9',ecx:'#b8336a',bk:3,ft:6,ah:0,mo:0,fs:1,of:2,oh:20,ac:0};
- const R='#9e1838',D='#5c0a1f',A='#f0cf74';
- s.cd={x:{},a:{},top:GEH_P('tube',R,D,A),bottom:GEH_P('flared',R,D,A),dr:GEH_P('mermaid',R,A,D,{fab:'sequin',pat:'sparkle',pc:'#ffd9a8'}),sleeve:{t:'none'},collar:{t:'none'},outer:{t:'none'},over:{t:'none'},
-  shoes:GEH_P('heels',A,R,D),legs:{t:'none'},trim:{},orn:{},hd:{}};
- s.cd.a={earrings:GEH_P('earrings',A,'#ffffff',R),necklace:GEH_P('necklace',A,'#ffffff',R),gloves:GEH_P('gloves',D,D,A)};return s}
-const GEH={};const geHost=k=>GEH[k]||(GEH[k]=gehMk(k));
-const gehName=k=>geHost(k).name,gehRole=k=>gpT(...GEH_ROLE[k]),gehBio=k=>gpT(...GEH_BIO[k]);
-// full figure (pose 13 holds a handheld microphone); Lucia is mirrored so the two face each other
+const GEH_FACE={f:[{fc:5,ey:11,br:21,mt:2,bth:0,bln:0,bhy:-1,bag:-1,bsp:0,feS:1,feY:-2,feSp:-1,fbS:-1,fmS:-1,fmY:-2,fmW:2},{fc:25,ey:11,br:18,mt:13,bth:3,bln:0,bhy:0,bag:1,bsp:0,feS:-1,feY:-2,feSp:-1,fbS:-2,fbY:-1,fbA:1,fmS:2,fmY:-2,fmW:-1},{fc:5,ey:11,br:11,mt:0,bth:3,bln:1,bhy:1,bag:-1,bsp:1,feS:-1,feY:-1,feSp:1,fbS:2,fmS:1,fmW:-1},{fc:14,ey:11,br:11,mt:2,bth:2,bln:2,bhy:1,bag:-1,bsp:-1,feS:-3,feY:-2,feSp:-2,fbY:-1,fmS:1,fmW:1},{fc:30,ey:5,br:8,mt:7,bth:1,bln:0,bhy:-1,bag:-1,bsp:0,feSp:1,fbS:-1,fbY:-1,fbA:-1,fmS:-2,fmY:2,fmW:-4},{fc:25,ey:11,br:11,mt:0,bth:1,bln:1,bhy:0,bag:0,bsp:0,feS:-1,feY:-1,feSp:-1,fbS:2,fbY:-2,fmY:1},{fc:26,ey:13,br:10,mt:2,bth:3,bln:2,bhy:0,bag:-1,bsp:1,feS:3,feSp:2,fbS:-2,fbY:-1,fmS:-1,fmY:2,fmW:-5},{fc:30,ey:0,br:0,mt:0,bth:3,bln:1,bhy:1,bag:0,bsp:1,feY:1,feSp:1,fbA:-1,fmY:-1,fmW:-2},{fc:30,ey:1,br:19,mt:12,bth:3,bln:1,bhy:1,bag:0,bsp:0,feS:1,feSp:1,fbS:-1,fbY:1,fbA:1,fmS:-3,fmY:-2,fmW:-1},{fc:21,ey:11,br:28,mt:8,bth:0,bln:1,bhy:0,bag:-1,bsp:0,feS:-1,feY:-1,fbY:-2,fbA:-1,fmY:1}],
+ m:[{fc:21,ey:1,br:16,mt:13,bth:2,bln:0,bhy:-1,bag:-1,bsp:0,feS:-1,feY:1,feSp:-2,fbS:-1,fbY:1,fmS:1,fmY:2,fmW:3},{fc:19,ey:26,br:14,mt:1,bth:1,bln:1,bhy:0,bag:-1,bsp:1,feS:1,feY:-2,feSp:3,fbS:-1,fbY:-1,fmS:1,fmY:-1,fmW:3},{fc:12,ey:12,br:26,mt:5,bth:2,bln:2,bhy:0,bag:-1,bsp:1,feS:3,feY:-2,fbS:2,fmS:2,fmW:2},{fc:4,ey:1,br:22,mt:5,bth:3,bln:1,bhy:-1,bag:0,bsp:0,feS:-1,feY:-1,fbS:1,fbA:-1,fmS:1,fmW:1},{fc:18,ey:1,br:16,mt:8,bth:2,bln:2,bhy:1,bag:-1,bsp:0,feS:-3,feY:-2,fbS:1,fbY:-2,fbA:-1,fmS:2,fmY:-1,fmW:3},{fc:22,ey:2,br:26,mt:13,bth:3,bln:1,bhy:0,bag:1,bsp:-1,feY:1,feSp:3,fbS:-1,fbA:1,fmS:-3,fmW:1},{fc:19,ey:1,br:22,mt:12,bth:3,bln:0,bhy:0,bag:-1,bsp:-1,feS:-1,feY:-2,fbS:1,fbY:1,fbA:-1,fmS:-2,fmW:-2},{fc:4,ey:26,br:18,mt:13,bth:3,bln:2,bhy:0,bag:0,bsp:0,feS:3,feSp:-2,fbA:-1,fmS:-2,fmW:1},{fc:20,ey:21,br:18,mt:13,bth:2,bln:1,bhy:0,bag:1,bsp:0,feS:2,feY:1,feSp:-1,fbY:-1,fmS:-3,fmW:-2},{fc:24,ey:1,br:28,mt:8,bth:3,bln:2,bhy:1,bag:1,bsp:1,feS:2,feSp:5,fbS:1,fbY:-2,fmS:3,fmY:1,fmW:-2}]};
+const GEH_HC=[['#1f1719','#0f0a0c'],['#33231f','#1b110f'],['#4d3226','#2c1b14'],['#6e4631','#432919'],['#8f6242','#5b3b26'],['#b98d5e','#7d5a38'],['#55293a','#311420'],['#3a2f4d','#211a30'],['#5f6068','#3a3b42'],['#b9b7bf','#7d7b86']];
+const GEH_SK=['#fff4ee','#fbe9de','#f4dac8','#e2bd9f'];
+const GEH_BK={m:[81,85,104,84,106,92,101,97,87,74,80,91],f:[111,108,109,116,110,12,42,141,148,149,54,10,138,124]};
+const GEH_FT=[60,40,23,100,120,140,2,5];
+// formal wear: [main, lapel / overlay, accent]
+const GEH_OC={m:[['#17151c','#2f2a36','#e8c66a'],['#1b2340','#0f1428','#d9dfee'],['#f3efe6','#17151c','#c9a95a'],['#561326','#25080f','#e8c66a'],['#3a3c47','#1d1e26','#cfd4de'],['#123a34','#081d1a','#e8c66a'],['#4a3a6b','#211737','#e6d3f5'],['#e6d6c6','#8a6a52','#8a5a2b']],
+ f:[['#b8375a','#f0a8bb','#f1d28a'],['#f3e6d2','#fff8ee','#d9b36a'],['#7fa9d8','#dfeefb','#eef3fb'],['#7a1a36','#c65a74','#efcf86'],['#bfa4e0','#efe6fa','#f1e3b6'],['#1e2950','#5b74b5','#dfe6f5'],['#12604f','#6fb9a4','#f0d48c'],['#26222c','#6b5f78','#e8c66a']]};
+const GEH_O={m:[['tuxs','Shawl tuxedo','ทักซิโด้ปกชอว์ล'],['tuxp','Peak lapel tuxedo','ทักซิโด้ปกแหลม'],['dbl','Double-breasted suit','สูทกระดุมสองแถว'],['tail','Tailcoat with vest','เทลโค้ตกับเสื้อกั๊ก'],['suit','Formal suit with tie','สูททางการผูกไท']],
+ f:[['gw1','Mermaid gown','เดรสหางปลา'],['gw2','Tulle evening gown','เดรสราตรีผ้าทูล'],['gw3','Satin column gown','เดรสซาตินทรงตรง'],['gw4','Princess gown','เดรสเจ้าหญิง'],['gw1l','Lace sleeve gown','เดรสแขนลูกไม้']]};
+const GEH_DEF={m:{n:'Reiji Amakawa',fc:0,bk:0,hc:0,sk:1,ag:1,o:0,oc:0},f:{n:'Lucia',fc:0,bk:0,ft:0,hc:0,sk:0,mk:2,o:0,oc:0}};
+const GEH_RN={m:['Reiji Amakawa','Shun Kirishima','Takumi Hoshizaki','Kei Asagiri','Leon Hayase','Haruki Minamoto','Yuma Shirogane','Ren Kagurazaka','Julian Tachibana','Ryoichi Sakaki','Akihito Onodera','Noah Fujimura'],f:['Lucia']};
+const GEH_ROLE={mix:['Main host','พิธีกรหลัก'],lucia:['Co-host · former Idol Queen of Midnight Musume','พิธีกรร่วม · อดีตราชินีไอดอลแห่ง Midnight Musume']};
+const GEH_BIO={mix:['The voice that opens every envelope of the night: calm, polished, and a master of the long pause.','เสียงที่เปิดซองทุกใบของค่ำคืนนี้ สุขุม มืออาชีพ และรู้จังหวะเว้นลมหายใจเป็นที่สุด'],lucia:['Once an Idol Queen herself, she knows the seats, the silence and the tears. She speaks to the members before she speaks to the camera.','อดีตราชินีไอดอลที่รู้จักทั้งเก้าอี้ ความเงียบ และน้ำตาของคืนนี้ เธอพูดกับเมมเบอร์ก่อนพูดกับกล้องเสมอ']};
+const gehK=k=>k=='lucia'||k=='f'?'f':'m';
+// the election whose hosts are on screen
+const gehE=()=>{try{if(typeof GE_CTX!='undefined'&&GE_CTX)return GE_CTX;return geCur()}catch(x){return null}};
+const gehMod=(v,n)=>((Math.round(+v)||0)%n+n)%n;
+function gehSpec(e,k){k=gehK(k);const s=e&&e.hosts&&e.hosts[k];return{...GEH_DEF[k],...(s&&typeof s=='object'?s:{})}}
+function gehAp(k,s){const h=GEH_HC[gehMod(s.hc,GEH_HC.length)],a={bk:GEH_BK[k][gehMod(s.bk,GEH_BK[k].length)],ft:k=='f'?GEH_FT[gehMod(s.ft,GEH_FT.length)]:0,hc:0,ec:0,ey:0,br:0,bc:-1,mo:0,of:0,oh:20,ac:0,ah:0,sk:1,...GEH_FACE[k][gehMod(s.fc,GEH_FACE[k].length)],hcx:h[0],hc2x:h[1],skx:GEH_SK[gehMod(s.sk,GEH_SK.length)],ecx:k=='m'?'#5a3420':'#5a2d1c',geAg:s.ag|0};
+ if(k=='m'){a.gd='m';a.bt=[1,2,3][gehMod(s.ag,3)]}else a.geMk=s.mk|0;return a}
+function gehCd(k,s){const P=(t,c,o)=>czPiece(t,c[0],c[1],c[2],{pat:'solid',ps:1,...(o||{})}),N={t:'none'},c=GEH_OC[k][gehMod(s.oc,GEH_OC[k].length)],o=GEH_O[k][gehMod(s.o,GEH_O[k].length)][0];
+ if(k=='m'){const light=czoLum(c[0])>.6,bow=['#17151c','#17151c','#fff'],cd={x:{},a:{},top:P('shirt',['#ffffff','#eeeaf4','#c9c3d4']),sleeve:P('long',c),collar:P('shirtc',['#ffffff','#eeeaf4','#c9c3d4']),outer:P('gehTux',c,{v:{tuxs:0,tuxp:1,dbl:2,tail:3,suit:1}[o],pc:o=='suit'?c[2]:'#fff'}),bottom:P('trousers',light?['#17151c','#2f2a36','#17151c']:c),over:N,shoes:P('loafers',['#17141a','#2b2630','#17141a']),legs:N,nck:{}};
+  if(o=='suit')cd.nck.necktie=P('necktie',[c[2],gehL(c[2],.25),'#ffffff']);else cd.nck.bowtie=P('bowtie',light?bow:[czoLum(c[1])<.25?'#0f0d13':c[1],'#000000',c[2]]);return cd}
+ const d={gw1:'gehGw1',gw2:'gehGw2',gw3:'gehGw3',gw4:'gehGw4',gw1l:'gehGw1'}[o];return{x:{},a:{earrings:P('earrings',[c[2],'#ffffff',c[0]]),necklace:P('necklace',[c[2],'#ffffff',c[0]])},top:P('tube',c),bottom:P('flared',c),dr:P(d,c),sleeve:o=='gw1l'?P('lace',[c[1],c[0],c[2]],{fab:'organza'}):N,collar:N,outer:N,over:N,shoes:P('heels',[c[2],c[0],c[1]]),legs:N,hd:o=='gw4'?{minicrown:P('minicrown',[c[2],'#ffffff',c[0]])}:{}}}
+// the character (same fields as a member, but not a member)
+const GEH=new Map();
+function geHost(k,e){const g=gehK(k),s=gehSpec(e===undefined?gehE():e,g),key=g+JSON.stringify(s);let h=GEH.get(key);if(!h){h={id:g=='m'?990001:990002,name:String(s.n||GEH_DEF[g].n).slice(0,28),stage:String(s.n||GEH_DEF[g].n).slice(0,28),hue:g=='m'?20:340,pers:g=='m'?'Serious':'Elegant',gender:g=='m'?'m':'f',_x:1,key,bgc:g=='m'?'hsl(215,32%,86%)':'hsl(340,45%,90%)'};h.ap=gehAp(g,s);h.cd=gehCd(g,s);if(GEH.size>60)GEH.clear();GEH.set(key,h)}return h}
+const gehName=(k,e)=>geHost(k,e).name,gehRole=k=>gpT(...GEH_ROLE[gehK(k)=='m'?'mix':'lucia']),gehBio=k=>gpT(...GEH_BIO[gehK(k)=='m'?'mix':'lucia']);
+// full figure (pose 13 holds a handheld microphone); the female host is mirrored so the two face each other
 const GEH_FC=new Map();
-function gehFig(k,w,ex){const key=k+'|'+w+'|'+(ex|0);if(GEH_FC.has(key))return GEH_FC.get(key);const s=geHost(k),a=s.ap,id='gh'+k+(++PTC[0]);
- const inner=fig(s,{pose:13,of:a.of,oh:a.oh,ac:a.ac,ex:ex==null?(k=='mix'?2:0):ex,cd:s.cd});const h=(w*202/80).toFixed(1);
- const out=`<svg class="gehfig" viewBox="10 -4 80 202" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${k=='lucia'?`<g transform="translate(100 0) scale(-1 1)">${inner}</g>`:inner}</svg>`;GEH_FC.set(key,out);return out}
-function gehPor(k,sz){const s=geHost(k),a=s.ap;return`<svg class="gehpor" viewBox="24 -3 52 52" width="${sz}" height="${sz}" xmlns="http://www.w3.org/2000/svg">${fig(s,{pose:0,of:a.of,oh:a.oh,ac:a.ac,ex:k=='mix'?2:0,cd:s.cd})}</svg>`}
+function gehFig(k,w,ex,e,pose){const s=geHost(k,e),key=s.key+'|'+w+'|'+ex+'|'+pose;if(GEH_FC.has(key))return GEH_FC.get(key);if(GEH_FC.size>40)GEH_FC.clear();const m=gehK(k)=='m';
+ const inner=fig(s,{pose:pose==null?13:pose,of:0,oh:20,ac:0,ex:ex==null?2:ex,cd:s.cd}),h=(w*202/96).toFixed(1);
+ const out=`<svg class="gehfig" viewBox="2 -4 96 202" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${m?inner:`<g transform="translate(100 0) scale(-1 1)">${inner}</g>`}</svg>`;GEH_FC.set(key,out);return out}
+function gehPor(k,sz,e){const s=geHost(k,e);return`<svg class="gehpor" viewBox="24 -3 52 52" width="${sz}" height="${sz}" xmlns="http://www.w3.org/2000/svg">${fig(s,{pose:0,of:0,oh:20,ac:0,ex:2,cd:s.cd})}</svg>`}
 // a dialogue box: one or two host lines
-function gehSay(L){if(!L||!L.length)return'';return`<div class="gxmcs">${L.map(x=>`<div class="gxmc ${x.h}"><span class="gxmcp">${gehPor(x.h,46)}</span><div><b>${esc(gehName(x.h))}</b><small>${esc(gehRole(x.h))}</small><p>${esc(x.t)}</p></div></div>`).join('')}</div>`}
-// host profile cards (General Election page)
-function gehCards(){return`<div class="c gehcards"><h3>🎙 ${gpT('Ceremony hosts','พิธีกรงานประกาศผล')}</h3><div class="gehcl">${['mix','lucia'].map(k=>`<div class="gehc ${k}"><span>${gehPor(k,64)}</span><div><b>${esc(gehName(k))}</b><small>${esc(gehRole(k))}</small><p class="st">${esc(gehBio(k))}</p></div></div>`).join('')}</div></div>`}
+function gehSay(L){if(!L||!L.length)return'';return`<div class="gxmcs">${L.map(x=>`<div class="gxmc ${x.h}"><span class="gxmcp">${gehPor(x.h,46)}</span><div><b>${esc(gehName(x.h))}</b><small>${esc(gehRole(x.h))}</small><p>${esc(x.h=='mix'&&gxTh()?vmConv(String(x.t)):x.t)}</p></div></div>`).join('')}</div>`}
+// ---- designing the hosts -----------------------------------------------------------------------------------------------------------
+const gehOpen=e=>!!e&&e.st!='done'&&!(e.lv&&e.lv.on);
+function gehEdit(k){const e=geCur();if(!gehOpen(e)){toast(gpT('The hosts of this election are already on stage.','พิธีกรของการเลือกตั้งนี้ขึ้นเวทีแล้ว'),'err');return null}e.hosts=e.hosts||{};return e.hosts[k]=gehSpec(e,k)}
+const gehN=(k,f)=>({fc:GEH_FACE[k].length,bk:GEH_BK[k].length,ft:GEH_FT.length,hc:GEH_HC.length,sk:GEH_SK.length,ag:3,mk:GEH_MK.length,o:GEH_O[k].length,oc:GEH_OC[k].length})[f];
+function gehStep(k,f,d){const s=gehEdit(k);if(!s)return;s[f]=gehMod((s[f]|0)+d,gehN(k,f));render()}
+function gehSet(k,f,v){const s=gehEdit(k);if(!s)return;if(f=='n'){const n=String(v||'').replace(/[<>\n\r]/g,'').trim().slice(0,28);if(!n)return render();s.n=n}else s[f]=gehMod(v,gehN(k,f));render()}
+function gehRnd(k){const s=gehEdit(k);if(!s)return;const was=JSON.stringify(s),nm=s.n;let t=0;do{['fc','bk','ft','hc','sk','ag','mk','o','oc'].forEach(f=>{if(f in GEH_DEF[k]||f=='ft'&&k=='f')s[f]=Math.floor(Math.random()*gehN(k,f))});s.sk=Math.min(s.sk,2);if(k=='f'&&!s.mk)s.mk=1}while(JSON.stringify(s)==was&&t++<5);s.n=nm;render()}
+function gehRndN(){const s=gehEdit('m');if(!s)return;const L=GEH_RN.m.filter(n=>n!=s.n);s.n=L[Math.floor(Math.random()*L.length)];render()}
+function gehReset(k){const e=geCur();if(!gehEdit(k))return;delete e.hosts[k];render()}
+const gehArr=d=>`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function gehCards(e){e=e||geCur();if(!e)return'';const ed=gehOpen(e),T=gpT;
+ const one=k=>{const s=gehSpec(e,k),st=(f,l,v)=>`<div class="gehr"><span>${l}</span><button type="button" aria-label="${l}: ${T('previous','ก่อนหน้า')}" onclick="gehStep('${k}','${f}',-1)">${gehArr(-1)}</button><b>${v!=null?v:`${gehMod(s[f],gehN(k,f))+1} / ${gehN(k,f)}`}</b><button type="button" aria-label="${l}: ${T('next','ถัดไป')}" onclick="gehStep('${k}','${f}',1)">${gehArr(1)}</button></div>`,
+  sw=(f,l,L)=>`<div class="gehr swr"><span>${l}</span><div>${L.map((c,i)=>`<button type="button" class="gehsw ${gehMod(s[f],L.length)==i?'on':''}" aria-label="${l} ${i+1}" aria-pressed="${gehMod(s[f],L.length)==i}" style="background:${Array.isArray(c)?`linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`:c}" onclick="gehSet('${k}','${f}',${i})"></button>`).join('')}</div></div>`;
+  return`<div class="gehd h${k}"><div class="gehv">${gehPor(k,116,e)}${gehFig(k,150,2,e)}</div><div class="gehf"><b class="gehnm">${esc(s.n)}</b><small>${esc(gehRole(k))}</small>${ed?`<label class="gehr n"><span>${T('Name','ชื่อ')}</span><input value="${esc(s.n)}" maxlength="28" onchange="gehSet('${k}','n',this.value)"></label>
+  ${st('fc',T('Face','ใบหน้า'))}${st('bk',T('Hairstyle','ทรงผม'))}${k=='f'?st('ft',T('Fringe','หน้าม้า')):''}${sw('hc',T('Hair colour','สีผม'),GEH_HC)}${sw('sk',T('Skin','สีผิว'),GEH_SK)}${k=='m'?st('ag',T('Age look','วัย'),[T('Young','หนุ่ม'),T('Adult','ผู้ใหญ่'),T('Mature','ภูมิฐาน')][gehMod(s.ag,3)]):st('mk',T('Make-up','แต่งหน้า'),[T('Bare','ธรรมชาติล้วน'),T('Natural','เนเชอรัล'),T('Rose','กุหลาบ'),T('Gold','ทอง'),T('Smoky','สโมกกี้'),T('Coral','คอรัล')][s.mk|0])}${st('o',T('Formal wear','ชุด'),T(...GEH_O[k][gehMod(s.o,GEH_O[k].length)].slice(1)))}${sw('oc',T('Outfit colour','สีชุด'),GEH_OC[k])}
+  <div class="row gehb"><button class="b p s" onclick="gehRnd('${k}')">${T('Generate a look','สุ่มลุคใหม่')}</button>${k=='m'?`<button class="b s" onclick="gehRndN()">${T('Random name','สุ่มชื่อ')}</button>`:''}<button class="b s" onclick="gehReset('${k}')">${T('Default','ค่าเริ่มต้น')}</button></div>`:`<p class="st">${esc(gehBio(k))}</p>`}</div></div>`};
+ return`<div class="c gehcards"><h3>${T('Ceremony hosts','พิธีกรงานประกาศผล')}</h3><p class="st">${ed?T('Two hosts lead the Final Results ceremony together. Design them for this election: the looks and names are kept in its history.','พิธีกรสองคนดำเนินงานประกาศผลร่วมกัน ออกแบบเฉพาะสำหรับการเลือกตั้งครั้งนี้ได้ ลุคและชื่อจะถูกเก็บในประวัติของครั้งนั้น'):T('The hosts of this election.','พิธีกรของการเลือกตั้งครั้งนี้')}</p><div class="gehds">${one('m')}${one('f')}</div></div>`}
+// the hosts of a past election, in its archive page
+{const f=V.gearch;V.gearch=function(){let h=f.apply(this,arguments);try{const D=geS().list.filter(z=>z.st=='done'),e=D.find(z=>z.id==ui.gea)||D.at(-1);if(e&&e.hosts)h+=gehCards(e)}catch(x){console.error(x)}return h}}

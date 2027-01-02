@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>IDOLVERSE48: Select Bloom!</title>
-<meta name="art-v" content="c67ad50c77">
+<meta name="art-v" content="8c2419dea4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#e05a8a"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IDOLVERSE48"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* game files that fail to download (weak mobile signal) would leave the game half-loaded: reload once, then ask */
@@ -22,6 +22,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <link rel="stylesheet" href="css/ge-apply.css?v=e79f1bd0">
 <link rel="stylesheet" href="css/ge-camp.css?v=f34d56a7">
 <link rel="stylesheet" href="css/ge-pre.css?v=891995c3">
+<link rel="stylesheet" href="css/ge-live.css?v=eb1ba3a6">
 </head><body>
 <div id="scene" aria-hidden="true"></div><div id="splash" aria-hidden="true"><div><svg class="fl" viewBox="-30 -30 60 60"><ellipse rx="9" ry="15" cy="-14" transform="rotate(0)" fill="#f7bcd2"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(72)" fill="#c9b6ef"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(144)" fill="#a9d8f5"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(216)" fill="#f1dcae"/><ellipse rx="9" ry="15" cy="-14" transform="rotate(288)" fill="#fbd3e2"/><circle r="7" fill="#fff"/></svg><div class="s1">IDOLVERSE48</div><div class="s2">Select Bloom!</div><div class="s3">กำลังโหลดเกม… · Loading…</div></div></div><script>document.body.classList.add("ldg")</script><div id="app"></div><div id="toast"></div>
 <!-- load order mirrors the original single-file script: base → art → systems → scenes → UI -->
@@ -89,7 +90,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/member-extras.js?v=3872fb79"></script>
 <script src="js/ui/debut.js?v=022faf7d"></script>
 <script src="js/ui/wellness.js?v=50600e94"></script>
-<script src="js/ui/election.js?v=49d7b4d2"></script>
+<script src="js/ui/election.js?v=d401f34a"></script>
 <script src="js/ui/election2.js?v=d17ed9af"></script>
 <script src="js/ui/theater.js?v=c1c43e10"></script>
 <script src="js/ui/mv.js?v=1b3d8430"></script>
@@ -209,8 +210,8 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/grad4.js?v=8da3bd7c"></script>
 <script src="js/ui/th-compact.js?v=e7b4d3a7"></script>
 <script src="js/ui/ge-plan.js?v=2a9b7047"></script>
-<script src="js/ui/ge-hosts.js?v=4d52ff08"></script>
-<script src="js/ui/ge-stage.js?v=0b64dd59"></script>
+<script src="js/ui/ge-hosts.js?v=49068a54"></script>
+<script src="js/ui/ge-stage.js?v=d279b7ff"></script>
 <script src="js/ui/ge-vote3.js?v=8935f17a"></script>
 <script src="js/ui/ge-plan2.js?v=dfcfe8be"></script>
 <script src="js/ui/scz-one.js?v=3584bd53"></script>
@@ -409,7 +410,7 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/pose-ui.js?v=349adf56"></script>
 <script src="js/ui/grad-life.js?v=d9c40f2c"></script>
 <script src="js/art/male-bare.js?v=1764b2cd"></script>
-<script src="js/ui/voice-male.js?v=87685482"></script>
+<script src="js/ui/voice-male.js?v=d2d78a5e"></script>
 <script src="js/ui/acting.js?v=8e87755e"></script>
 <script src="js/ui/acting-book.js?v=ec013a52"></script>
 <script src="js/ui/drama-plus.js?v=cddd9778"></script>
@@ -482,16 +483,21 @@ addEventListener("load",function(){if(!window.__ivMiss.length){try{sessionStorag
 <script src="js/ui/ge-apply.js?v=0f021dbd"></script>
 <script src="js/ui/ge-apply-ui.js?v=6d82c9a9"></script>
 <script src="js/art/ge-poster-art.js?v=5746da85"></script>
-<script src="js/art/ge-video-art.js?v=4a1267dc"></script>
+<script src="js/art/ge-video-art.js?v=1a7d1456"></script>
 <script src="js/ui/ge-camp-lines.js?v=83c3609b"></script>
 <script src="js/ui/ge-camp.js?v=09b9cc22"></script>
-<script src="js/ui/ge-camp-ui.js?v=e0165a0e"></script>
+<script src="js/ui/ge-camp-ui.js?v=987d71de"></script>
+<script src="js/ui/ge-live-lines.js?v=0ba1e569"></script>
+<script src="js/ui/ge-live.js?v=fb834314"></script>
+<script src="js/ui/ge-live-run.js?v=5a25e5fd"></script>
+<script src="js/art/ge-live-art.js?v=156df700"></script>
 <script src="js/art/poses-jacket.js?v=49c950c5"></script>
 <script src="js/ui/cover-cutout.js?v=1331cafc"></script>
 <script src="js/ui/atelier-ui.js?v=0d1f4c00"></script>
 <script src="js/ui/face-gen.js?v=20cde049"></script>
 <script src="js/art/cz-pinac.js?v=9479d142"></script>
 <script src="js/art/cz-k5a1.js?v=a684b23c"></script>
+<script src="js/art/ge-host-wear.js?v=efa402d4"></script>
 <script src="js/art/cz-parts.js?v=26ca8c95"></script>
 <script src="js/art/cz-split.js?v=4408cb79"></script>
 <script src="js/ui/cz-split-ui.js?v=fef76844"></script>

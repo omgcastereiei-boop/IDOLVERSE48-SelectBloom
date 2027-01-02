@@ -1829,6 +1829,10 @@ Management › Display, **off by default** (stored with the display options, not
 `js/ui/ge-camp.js`, `ge-camp-lines.js`, `ge-camp-ui.js`, `js/art/ge-poster-art.js`, `ge-video-art.js`, `css/ge-camp.css` — General Election phase 2: one unique poster and one appeal video per candidate (same outfit), made when applications close, saved in `e.cm`, view only
 `js/ui/ge-camp-fx.js` — General Election phase 3: reception of posters/videos, attention, fan growth, voting motivation through `geProf` (loaded before `ge-vote4.js`), fan posts, campaign response page; saved in `e.cf`
 `js/ui/ge-pre.js`, `ge-pre-lines.js`, `css/ge-pre.css` — General Election: member reactions, statements, fan talk and the change of each fandom's voting after every Preliminary Result (loaded before `ge-vote4.js`)  
+
+`js/ui/ge-live.js`, `ge-live-run.js`, `ge-live-lines.js`, `js/art/ge-live-art.js`, `css/ge-live.css` — General Election: the final results as a live broadcast (hall with the candidates seated left and right of the stage, tier by tier reveals, trophies, speeches, Kami 7, champion, closing). The plan of the show is decided once and kept in `e.lv`; the official result is only read.
+
+`js/ui/ge-hosts.js`, `js/art/ge-host-wear.js` — the two hosts of the ceremony (male host and female co-host), their per-election look and name editor, kept in `e.hosts`.
 - The plan (`e.ap`) names a Voting Ticket Single (the single with `p.ge`); the Election Single is always the next number (the single with `p.geNext`) and stays reserved until the results.
 - `saCommit()` opens the applications; `saSteps()` gets the election scenes after the last Senbatsu position (official VTR with 3 templates, or the Producer).
 - Candidates: automatic (first three elections of a member), voluntary (`geaWill()`), mandatory (designated). No withdrawal. `e.parts` always follows `e.ap.c`.

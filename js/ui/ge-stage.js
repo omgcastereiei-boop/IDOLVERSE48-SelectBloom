@@ -224,4 +224,4 @@ function gxCer(e,h){const St=geSteps(e),i=Math.min(e.cp.i,St.length-1),s=St[i],r
  return head.replace('<div class="gecer"',`<div class="gecer gxcer"`)+`<div class="gebody gxbody ${cls}" data-step="${i}">${body}</div>${strip}`+act}
 {const f=geCerHtml;geCerHtml=function(e){const h=f.apply(this,arguments);try{GE_CTX=e;return gxCer(e,h)}catch(x){console.error(x);return h}}}
 // General Election page: the hosts
-{const f=V.ge;V.ge=function(){let h=f.apply(this,arguments);try{const e=geCur();if(e&&['scheduled','ceremony'].includes(e.st))h+=gehCards()}catch(x){console.error(x)}return h}}
+{const f=V.ge;V.ge=function(){let h=f.apply(this,arguments);try{const e=geCur();if(e&&e.st!='done')h+=gehCards(e)}catch(x){console.error(x)}return h}}

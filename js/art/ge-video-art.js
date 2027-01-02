@@ -79,7 +79,7 @@ const gkvDoodle=(h,sd)=>{const r=mulb(sd|0),c=gkpH(h,62,58),f=(x,k)=>`<circle cx
 let GKV_M=0,GKV_H0=null;
 {const f=headParts;headParts=function(){if(!GKV_M)return f.apply(this,arguments);const r=GKV_M==2&&GKV_H0||f.apply(this,arguments);GKV_H0=r;const s=v=>v||'';return{...r,back:'\u0001'+s(r.back)+'\u0002',face:'\u0003'+s(r.face),feat:'\u0007'+s(r.feat),brow:s(r.brow)+'\u0008',ties:s(r.ties)+'\u0004',sl:'\u0005'+s(r.sl),top:s(r.top)+'\u0006'}}}
 // m, ap, cd, P: pose definition, ex: face; keep: the head has not changed since the last call
-function gkvFig(m,ap,cd,P,ex,u,keep){GKV_M=keep?2:1;let s='';try{s=figBuild({...m,ap:{...ap}},{pose:gkpPoseId(P),of:0,oh:0,ac:0,cd,ex,prop:0},u)}finally{GKV_M=0}
+function gkvFig(m,ap,cd,P,ex,u,keep){GKV_M=keep?2:1;let s='';try{s=figBuild({...m,ap:{...ap}},{pose:gkpPoseId(P),of:m._go?m._go[0]:0,oh:m._go?m._go[1]:0,ac:m._go?m._go[2]:0,cd,ex,prop:0},u)}finally{GKV_M=0}
  const i1=s.indexOf('\u0001'),i2=s.indexOf('\u0002'),i3=s.indexOf('\u0003'),i4=s.indexOf('\u0004'),i5=s.indexOf('\u0005'),i6=s.indexOf('\u0006');if(i1<0||i6<0)return null;const op=i=>s.lastIndexOf('<g transform="rotate(',i),a1=op(i1),a3=op(i3),a5=op(i5),E='</g></g>',G=s.slice(a1,i1),d=s.indexOf('</defs>')+7;
  const face=s.slice(i3+1,i4),f1=face.indexOf('\u0007'),f2=face.indexOf('\u0008');
  return{defs:s.slice(0,d),back:G+s.slice(i1+1,i2)+E,body:s.slice(d,a1)+s.slice(i2+1+E.length,a3),G,E,f0:face.slice(0,f1),feat:face.slice(f1+1,f2),f9:face.slice(f2+1),arms:s.slice(i4+1+E.length,a5),top:G+s.slice(i5+1,i6)+E,hand:s.slice(i6+1+E.length)}}

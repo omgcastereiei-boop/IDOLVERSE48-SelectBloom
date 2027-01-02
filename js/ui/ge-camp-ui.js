@@ -86,7 +86,7 @@ function gkvPlay(id){const e=gkcE();if(!e||!e.cm.c[id])return;const ids=GKL?GKL.
  try{gkvBeat(P,0);P.raf=requestAnimationFrame(gkvTick)}catch(x){console.error(x);gkvStop()}const pb=q('.pl');pb&&pb.focus({preventScroll:true})}
 const gkvSet=(el,s)=>{if(el._s!==s){el._s=s;el.innerHTML=s}};
 // draws pose Q (and the face when it changed)
-function gkvDraw(P,Q,ex){const keep=P.ex===ex,t0=performance.now(),R=gkvFig(P.m,P.ap,P.cd,Q,ex,P.u,keep);if(!R)return;gkvSet(P.L.back,R.defs+R.back);gkvSet(P.L.body,R.body);gkvSet(P.L.arms,(P.prop||'')+R.arms);gkvSet(P.L.hand,R.hand);gkvSet(P.L.top,R.top);
+function gkvDraw(P,Q,ex){const keep=P.ex===ex&&!!P.H0,t0=performance.now();if(keep)GKV_H0=P.H0;const R=gkvFig(P.m,P.ap,P.cd,Q,ex,P.u,keep);if(!R)return;P.H0=GKV_H0;gkvSet(P.L.back,R.defs+R.back);gkvSet(P.L.body,R.body);gkvSet(P.L.arms,(P.prop||'')+R.arms);gkvSet(P.L.hand,R.hand);gkvSet(P.L.top,R.top);
  if(!keep){P.ex=ex;const f=(k,mo,sh)=>{const key=ex+mo+sh;let s=P.ft.get(key);if(s==null){s=gkvFeat(P.m,P.ap,mo||sh?gkvEx(ex,mo,sh):ex,P.u);P.ft.set(key,s)}return`<g data-m="${k}" style="display:none">${s}</g>`};const cl=['flat','smile','soft','shy','firm','smirk','sad','frown','wavy','pout'].includes(EXS[ex].mo)?'':({h:'smile',half:'soft'}[EXS[ex].e]||'soft');
   P.L.face.innerHTML=R.G+R.f0+f('x',cl,0)+f('xb',cl,1)+f('i','part',0)+f('ib','part',1)+f('e','open',0)+f('a',EXS[ex].mo=='big'?'big':'sing',0)+f('o','o',0)+R.f9+R.E;P.L.face._s=null;P.mg={};P.L.face.querySelectorAll('[data-m]').forEach(g=>P.mg[g.dataset.m]=g);P.mk=''}
  P.ms=P.ms*.6+(performance.now()-t0)*.4}
