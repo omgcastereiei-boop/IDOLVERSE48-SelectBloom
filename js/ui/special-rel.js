@@ -69,7 +69,7 @@ function srxTick(sp){srxWith(sp,()=>{const p=S.pj;if(!p||p.status!='producing')r
 // ---- start of production: only participants react; the Senbatsu record stays as it was -----------------------------------
 {const f=startSingle;startSingle=function(){const p=S.pj;if(!p||!p.srx)return f.apply(this,arguments);const was=p.status;p.num=null;p.hs={...(p.hs||hsNew()),on:false};
  const r=f.apply(this,arguments);try{const sp=srxGet(p.srx);if(sp&&was=='draft'&&p.status=='producing'){sp.st='producing';sp.prod=S.prod;p.num=null;
-  if(ui.mod&&ui.mod.t=='html')ui.mod.h=ui.mod.h.replace(/Single #null|Album #null|#null/g,srxKindN(sp)).replace(/New single announced/,SRX_T(`New ${srxKindN(sp)} announced`,`ประกาศ${srxKindN(sp)}`))}}catch(e){console.error(e)}return r}}
+  if(ui.mod&&ui.mod.t=='html')ui.mod.h=ui.mod.h.replace(/Single #null|Album #null|#null/g,srxKindN(sp)).replace(/New single announced/,SRX_T(`New ${srxKindN(sp)} announced`,`ประกาศ${srxKindN(sp)}`));if(ui.mod)render()}}catch(e){console.error(e)}return r}}
 {const f=wlReact;wlReact=function(p){if(!p||!p.srx)return f.apply(this,arguments);
  const part=new Set([p.mainId,...(p.coup||[]),...(p.types||[]).flatMap(t=>t.songs)].flatMap(i=>((S.songs[i]||{}).slots||[]).filter(Boolean)));
  const snap=new Map(),mh=new Map();S.members.forEach(m=>{snap.set(m,m.senRec===undefined?undefined:JSON.stringify(m.senRec));mh.set(m,(m.mh||[]).length)});

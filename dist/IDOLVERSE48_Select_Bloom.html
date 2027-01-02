@@ -15345,7 +15345,7 @@ function gsProdPlan(p){const L=[],gid=gsAg(),rd=(p&&p.status=='producing'&&p.rel
  usedSongs(p).forEach(i=>{const o=S.songs[i];if(!o||!o.mv||!o.mv.on)return;const n=Math.max(1,(o.mv.cost&&o.mv.cost.trip?o.mv.cost.trip.total:(MV_STY[o.mv.style]||{}).days)||1),t=o.mv.cost&&o.mv.cost.trip&&o.mv.cost.trip.away?[0,1440]:gsMvT(o),ids=(o.slots||[]).filter(Boolean);// filming goes on the first days (from day 14 of production, before the release) when every performer is free
   let d0=S.day+14;if(p.status=='draft'){const last=Math.max(S.day+7,rd-n-2);for(let dd=S.day+14,tries=0;tries<40;tries++){const cand=dd+(tries%2?-Math.ceil(tries/2):Math.ceil(tries/2));if(cand<S.day+7||cand>last)continue;let free=true;for(let k=0;k<n&&free;k++){try{if(gsConf(ids,cand+k,t[0],t[1],gid).length)free=false}catch(e){}}if(free){d0=cand;break}}o.mv.fd=d0}else if(o.mv.fd!=null)d0=o.mv.fd;
   for(let k=0;k<n;k++)L.push({ids,day:d0+k,s:t[0],e:t[1],label:`MV filming — ${o.title}`,song:i})});return L}
-{const f=startSingle;startSingle=function(){const p=S.pj;if(S.groups.length>1&&p&&p.status=='draft'){try{const C=[];gsProdPlan(p).forEach(a=>C.push(...gsConf(a.ids,a.day,a.s,a.e,gsAg())));if(C.length)return gsConfShow(C,`“${p.title}” (${gsName()})`)}catch(e){console.error(e)}}
+{const f=startSingle;startSingle=function(){const p=S.pj;if(S.groups.length>1&&p&&p.status=='draft'&&!(typeof CFH_GO!='undefined'&&CFH_GO)){try{const C=[];gsProdPlan(p).forEach(a=>C.push(...gsConf(a.ids,a.day,a.s,a.e,gsAg())));if(C.length)return gsConfShow(C,`“${p.title}” (${gsName()})`)}catch(e){console.error(e)}}
  const was=p&&p.status;const r=f.apply(this,arguments);try{if(p&&was=='draft'&&p.status=='producing'){const R=gsSched(),gid=gsAg();gsProdPlan(p).filter(a=>a.song).forEach(a=>a.ids.forEach(mid=>{if(R.res.some(x=>x.act==p.id+':'+a.song&&x.mid==mid&&x.day==a.day))return;R.res.push({id:'R'+(++R.seq),mid,gid,act:p.id+':'+a.song,type:'mv',label:a.label,day:a.day,s:a.s,e:a.e,st:'ok',pid:p.id})}))}}catch(e){console.error(e)}return r}}
 // reservations of a single are released when its MV is cancelled or the single is released
 function gsResSync(){const R=gsSched();R.res.forEach(r=>{if(r.st!='ok'||r.type!='mv')return;if(r.day<S.day-1)r.st='done'})}
@@ -33295,7 +33295,7 @@ function srxTick(sp){srxWith(sp,()=>{const p=S.pj;if(!p||p.status!='producing')r
 // ---- start of production: only participants react; the Senbatsu record stays as it was -----------------------------------
 {const f=startSingle;startSingle=function(){const p=S.pj;if(!p||!p.srx)return f.apply(this,arguments);const was=p.status;p.num=null;p.hs={...(p.hs||hsNew()),on:false};
  const r=f.apply(this,arguments);try{const sp=srxGet(p.srx);if(sp&&was=='draft'&&p.status=='producing'){sp.st='producing';sp.prod=S.prod;p.num=null;
-  if(ui.mod&&ui.mod.t=='html')ui.mod.h=ui.mod.h.replace(/Single #null|Album #null|#null/g,srxKindN(sp)).replace(/New single announced/,SRX_T(`New ${srxKindN(sp)} announced`,`ประกาศ${srxKindN(sp)}`))}}catch(e){console.error(e)}return r}}
+  if(ui.mod&&ui.mod.t=='html')ui.mod.h=ui.mod.h.replace(/Single #null|Album #null|#null/g,srxKindN(sp)).replace(/New single announced/,SRX_T(`New ${srxKindN(sp)} announced`,`ประกาศ${srxKindN(sp)}`));if(ui.mod)render()}}catch(e){console.error(e)}return r}}
 {const f=wlReact;wlReact=function(p){if(!p||!p.srx)return f.apply(this,arguments);
  const part=new Set([p.mainId,...(p.coup||[]),...(p.types||[]).flatMap(t=>t.songs)].flatMap(i=>((S.songs[i]||{}).slots||[]).filter(Boolean)));
  const snap=new Map(),mh=new Map();S.members.forEach(m=>{snap.set(m,m.senRec===undefined?undefined:JSON.stringify(m.senRec));mh.set(m,(m.mh||[]).length)});
@@ -57223,6 +57223,7 @@ async function dpxUse(){const s=S,P=DPX.plan;if(!P||DPX.busy)return;DPX.busy=1;t
 //  The conflict window of “Start production” offers what can solve it:
 //   · move the MV filming of the other group to its nearest free days (the release day, or premiere concert, is kept)
 //   · use the nearest release day on which every member is free (a concert premiere becomes a normal release)
+//   · start anyway (voted lineups, or no free day at all)
 // =====================================================================================
 const CFH_T=(en,th)=>(typeof UIP!='undefined'&&UIP.lang=='th')?th:en;
 const cfhClash=p=>gsProdPlan(p).flatMap(a=>gsConf(a.ids,a.day,a.s,a.e,gsAg()));
@@ -57239,9 +57240,14 @@ function cfhMv(){const p=S.pj,L=p&&p.status=='draft'?cfhMvPlan(p):null;if(!L||!L
  L.forEach(z=>{z.rows.forEach(r=>{r.day+=z.dd});if(z.v.fd!=null)z.v.fd+=z.dd;if(z.v.tl){['film','end','ready'].forEach(k=>{z.v.tl[k]+=z.dd})}});ui.mod=null;
  toast(CFH_T(`MV filming moved: ${L.map(z=>`“${z.t}” → ${jd(z.from+z.dd)}`).join(', ')}. Press Start production again.`,`ย้ายวันถ่าย MV แล้ว: ${L.map(z=>`“${z.t}” → ${jd(z.from+z.dd)}`).join(', ')} กดเริ่มผลิตอีกครั้งได้เลย`));render()}
 function cfhRel(d){const p=S.pj;if(!p||p.status!='draft'||!(d>=seRelMin()))return;if(p.ccPrem){const P=cpPremOf(p);if(P&&!P.bad)p.ccShow=p.ccPrem;delete p.ccPrem}p.relPick=d;ui.mod=null;toast(CFH_T(`Release day: ${jd(d)}. Press Start production again.`,`วันวางขาย: ${jd(d)} กดเริ่มผลิตอีกครั้งได้เลย`));render()}
+// Start although somebody is busy: offered when the lineup is fixed by a vote (nobody can be swapped) or when no free day exists within 90 days,
+// so that a release can never get stuck. Her other activity stays as it is; theater shows find a substitute on the day.
+let CFH_GO=0;
+function cfhGo(){const p=S.pj;if(!p||p.status!='draft')return;ui.mod=null;CFH_GO=1;try{confirmProd()}finally{CFH_GO=0}}
 {const f=startSingle;startSingle=function(){const p=S.pj,r=f.apply(this,arguments);try{if(p&&p.status=='draft'&&ui.mod&&ui.mod.t=='html'&&/class="gscfl"/.test(ui.mod.h)&&!/class="c cfh"/.test(ui.mod.h)){const L=cfhMvPlan(p),d=cfhDay(p);let h='';
   if(L&&L.length)h+=`<button class="b p" onclick="cfhMv()">${CFH_T('Move the MV filming','ย้ายวันถ่าย MV')}</button><p class="st">${L.map(z=>`${esc((grp(z.gid)||{}).name||'')} · “${esc(z.t)}”: ${mvpJd(z.from)} → <b>${mvpJd(z.from+z.dd)}</b>`).join('<br>')}<br>${CFH_T('The release day stays','วันวางขายคงเดิม')} (${mvpJd(seRel(p))})</p>`;
   if(d!=null)h+=`<button class="b ${h?'':'p'}" onclick="cfhRel(${d})">${CFH_T('Release on','วางขายวันที่')} ${mvpJd(d)}</button><p class="st">${CFH_T('The nearest day on which every member is free.','วันใกล้ที่สุดที่ทุกคนว่าง')}${p.ccPrem&&d>seRel(p)?' '+CFH_T('The songs can still be performed at the concert before the release.','ยังแสดงเพลงในคอนก่อนวางขายได้'):''}</p>`;
+  if(p.ssv||d==null&&!(L&&L.length))h+=`<button class="b ${h?'':'p'}" onclick="cfhGo()">${CFH_T('Start anyway','เริ่มผลิตเลย')}</button><p class="st">${p.ssv?CFH_T('The lineup comes from the vote and cannot be changed, so the busy members take part in both.','ไลน์อัปมาจากผลโหวตและเปลี่ยนไม่ได้ เมมเบอร์ที่ติดงานจะทำทั้งสองงาน'):CFH_T('No day within 90 days suits everyone, so the busy members take part in both.','ไม่มีวันที่ทุกคนว่างภายใน 90 วัน เมมเบอร์ที่ติดงานจะทำทั้งสองงาน')}</p>`;
   if(h){ui.mod.h+=`<div class="c cfh" data-notr><h3>${CFH_T('Solve it','วิธีแก้')}</h3>${h}</div>`;render()}}}catch(e){console.error('conflict help',e)}return r}}
 
 </script>
