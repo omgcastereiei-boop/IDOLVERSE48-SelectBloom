@@ -1907,3 +1907,13 @@ Ordinary concerts and tour stops (`ksOn(C)`) are planned in eight steps, all by 
 - `js/art/cst-rig.js`: turns a member and the costume into a jointed figure; the dance loops are `DNC_LOOPS`. `js/art/cst-gl.js`: WebGL stage (venue, audience, lights, LED); `CST.open(el, show)`. Without WebGL the still picture `ccStageSvg` is shown.
 - **2D / 3D** (`ksDimSet`, kept on the device as `cs_dim`): `js/art/cst-2d.js` paints the same show (positions, costumes, dances, lamps, screens, sold seats) as a flat illustration; the dancing members come from `pic2` in `js/art/cst-gl.js`. 2D has three views: front, audience, close-up.
 - Dances follow Japanese idol choreography: feet under the body, knees together, small side steps, hands and head do the talking. Limbs bend along a curve and long skirts limit the steps (`A.hem`), so costumes keep their shape.
+
+## OUT OF 48 (second game mode)
+
+NEW GAME asks for a mode: **48 MODE** (the original game, unchanged) or **OUT OF 48**, a music company simulation with its own world, economy and saves.
+
+- `js/ui/o48-gate.js` – the mode page on the title; loads the mode only when it is opened (`<script data-o48>` / `<link data-o48>` tags in `index.html` stay inert until then).
+- `js/o48/core.js` – dates, clock, ledger, calendar with clash checks, saves (IndexedDB `out48`, three slots with a backup each; ids start at 48,000,000). State is `O48.Z`; nothing reads or writes the 48 Mode state `S`.
+- `data.js` tables · `people.js` auditions, trainees, staff, facilities, acts, positions, contracts · `music.js` songs, releases, charts, rivals, music shows, awards · `company.js` new company, loans, branches, decisions, media, brands, acting · `fandom.js` news, Bloom Social, fan events, goods, virals, crises · `concert.js` formations, stage picture, concerts and tours.
+- `ui.js` frame and dialogs · `ui-co.js`, `ui-mu.js`, `ui-fa.js` pages · `css/o48.css` look (everything inside `.o48`).
+- No centre, team, election, janken or theatre systems: who stands where is decided by formations only.
