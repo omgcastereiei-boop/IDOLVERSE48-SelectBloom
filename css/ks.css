@@ -60,3 +60,5 @@
 .ccsh .ccshpic.ksbig .ksbar .ksib{color:#43265f;min-width:0}.ccsh .ccshpic.ksbig .ksbar svg{width:20px;height:20px;color:#43265f}.ksnow{color:#75618c}
 @media(max-width:620px){.ksks.six{grid-template-columns:repeat(2,1fr)}}.kssr.r .ccpos,.kssr.r .ccneg{flex:none;border:0;background:none;padding:0;width:auto;min-width:0}.ksk .ccpos,.ksk .ccneg{border:0;background:none;padding:0;display:inline;font-size:inherit}
 .ksp .mlbar{display:none!important}
+.ksdim{display:flex;gap:2px;background:#f1e6f6;padding:3px;border-radius:11px;flex:none}.ks .ksdim button,.ccsh .ksdim button{border:0;background:none;box-shadow:none;color:#6b5488;font-size:12.5px;font-weight:700;line-height:1;min-width:34px;width:auto;min-height:32px;padding:0 6px;margin:0;border-radius:8px;cursor:pointer}.ks .ksdim button.on,.ccsh .ksdim button.on{background:#e7669a;color:#fff}
+@media(max-width:620px){.ksbar{gap:5px}.ksbar .ksib{width:34px;flex:none}.ksnow{min-width:0;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
