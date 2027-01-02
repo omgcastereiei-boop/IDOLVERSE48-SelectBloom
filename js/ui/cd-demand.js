@@ -37,13 +37,14 @@ function cdmFatigue(gid,concept,hsNow){let gap=999,same=0,hsRun=0;try{gsWith(gid
 function cddDemand(gid,sen,ctx){const fb=S&&S.fb;if(!fb||!Array.isArray(fb.segs)||!fb.segs.length)return null;ctx=ctx||{};const senS=new Set(sen||[]),cen=ctx.center;
  const q=cdmCl(ctx.q??.55,0,1.3),base=(q-.55)*.6+((ctx.comp??1)-1)*.6+(ctx.cpop!=null?(ctx.cpop-50)/400:0)+(ctx.promo||0)+(ctx.prevQ!=null?(ctx.prevQ-.55)*.3:0),fat=ctx.fat||0;
  let buyers=0,copies=0,casual=0,fans=0;const by={casual:{buyers:0,copies:0,fans:0},oshi:{buyers:0,copies:0,fans:0},dedicated:{buyers:0,copies:0,fans:0},hardcore:{buyers:0,copies:0,fans:0}},R=ctx.rnd||Math.random;
- fb.segs.forEach(s=>{const N=typeof fdSegGroupN=='function'?fdSegGroupN(s,gid):s.n;if(!N)return;fans+=N;if(s.ft=='casual')casual+=N;if(s.ft=='dormant'||!CDM_P0[s.ft])return;
+ const NN=fb.segs.map(s=>typeof fdSegGroupN=='function'?fdSegGroupN(s,gid):s.n),cnt={},CE=ceCtx(NN.reduce((a,n,i)=>{const t=fb.segs[i].ft;cnt[t]=(cnt[t]||0)+(n||0);return a+(n||0)},0),cnt);let act=0,cN=0; // who is still a buyer in a fanbase of this size (cd-economy.js)
+ fb.segs.forEach((s,si)=>{const N=NN[si];if(!N)return;fans+=N;if(s.ft=='casual')casual+=N;if(s.ft=='dormant'||!CDM_P0[s.ft])return;
   let I=base;if(s.k!=null){I+=senS.has(s.k)?.2:-.15;if(cen!=null&&s.k==cen)I+=.15}let on=0;for(const j in s.o)if(senS.has(+j))on++;I+=Math.min(.12,on*.04);
-  const p=cdmProb(s.ft,I-fat*.6,s.loy),b=Math.min(N*.95,N*p*(ctx.pf?ctx.pf(s.ft,s.sp,s.loy):1)),c=b*cdmCopies(s.ft,I,{types:ctx.types,hs:ctx.hs,sp:s.sp,fat});buyers+=b;copies+=c;const z=by[s.ft];z.buyers+=b;z.copies+=c;z.fans+=N;
+  const p=cdmProb(s.ft,I-fat*.6,s.loy),w=ceBuy(s,CE),b=Math.min(N*.95,N*p*w*(ctx.pf?ctx.pf(s.ft,s.sp,s.loy):1)),c=b*cdmCopies(s.ft,I,{types:ctx.types,hs:ctx.hs,sp:s.sp,fat});buyers+=b;copies+=c;act+=c;cN+=w>0?c/w*ceHabit(s)*CE.riv[s.ft]:0;const z=by[s.ft];z.buyers+=b;z.copies+=c;z.fans+=N;
   if(ctx.commit&&b>=.5){s.h=s.h||{};s.h.cdb=Math.round((s.h.cdb||0)+b);s.h.cdc=Math.round((s.h.cdc||0)+c);s.cdl=S.day}});
  const pub=cdmPublic(fans*.5+(ctx.buzz||0)*400,q,1+(ctx.promo||0))*(ctx.pf?ctx.pf('pub',50,50):1),noise=cdmCl(1+((R()+R()+R())/3-.5)*.16,.88,1.12);
  Object.values(by).forEach(z=>{z.buyers=Math.round(z.buyers);z.copies=Math.round(z.copies)});
- return{units:Math.round((copies+pub)*noise),fanCopies:Math.round(copies*noise),buyers:Math.round(buyers),pub:Math.round(pub*noise),casual,fans,fat:+fat.toFixed(2),by}}
+ return{units:Math.round((copies+pub)*noise),fanCopies:Math.round(copies*noise),buyers:Math.round(buyers),pub:Math.round(pub*noise),casual,fans,reach:+(cN>0?Math.min(1,act/cN):1).toFixed(3),fat:+fat.toFixed(2),by}}
 function cddCtx(p,mn){const gid=typeof gsAg=='function'?gsAg():0,L=(mn.slots||[]).filter(Boolean),ctx={types:(p.types||[]).length||1};
  try{const RC=seRecep(mn),E=RC.E||{};ctx.q=((+E.comp||60)/100)*.5+((E.abil&&+E.abil.all)||50)/100*.5;ctx.comp=RC.comp||1}catch(e){ctx.q=.55}
  const c=get(mn.center);ctx.center=mn.center;ctx.cpop=c?c.pop:null;try{ctx.hs=!!(typeof hsOn=='function'&&hsOn(p))}catch(e){}
@@ -54,4 +55,4 @@ function cddCtx(p,mn){const gid=typeof gsAg=='function'?gsAg():0,L=(mn.slots||[]
 {const f=doRelease;doRelease=function(){const p=S&&S.pj;let D=null,mn=null,C=null;try{if(p&&p.status=='producing'){mn=S.songs[p.mainId];if(mn){C=cddCtx(p,mn);D=cddDemand(C.gid,C.L,{...C.ctx,commit:1})}}}catch(e){console.error(e);D=null}
  const n=S.singles.length,r=f.apply(this,arguments);
  try{const x=S.singles[n];if(x&&D&&D.fans>0){const u=Math.max(0,D.units);x.sales=u;if(x.cd){const r0=x.cd.units||1;x.cd.units=u;x.cd.orders=Math.max(1,Math.round(D.buyers+D.pub));if(x.cd.tickets)x.cd.tickets=Math.round(x.cd.tickets*u/r0)}
-  x.cdd={units:u,buyers:D.buyers,pub:D.pub,casual:D.casual,fans:D.fans,fat:D.fat,by:D.by};S.fb.relQ[C.gid]=+C.ctx.q.toFixed(3)}}catch(e){console.error(e)}return r}}
+  x.cdd={units:u,buyers:D.buyers,pub:D.pub,casual:D.casual,fans:D.fans,fat:D.fat,by:D.by,reach:D.reach};S.fb.relQ[C.gid]=+C.ctx.q.toFixed(3)}}catch(e){console.error(e)}return r}}

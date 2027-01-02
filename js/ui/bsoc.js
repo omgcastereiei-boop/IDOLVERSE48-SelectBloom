@@ -147,14 +147,14 @@ function bsCampDaily(){const B=bsS(),act=bsAct();
  if(act.length&&bsP(.03)){const m=bsR(act);bsCampOpen(bsP(.5)?'center':'proj',m.id,14,Math.max(25000,(m.fans||0)*50))}
  B.camp.filter(c=>c.st=='open').forEach(c=>{const m=c.m!=null?bsMem(c.m):null;
   if(c.k=='rank'){c.part+=Math.round(act.reduce((a,x)=>a+(x.fans||0),0)*bsJ(.004,.012));c.score=c.score||{};act.forEach(x=>{c.score[x.id]=(c.score[x.id]||0)+Math.round(((x.fans||0)*.02+bsReach(x)*.01)*bsJ(.5,1.6))})}
-  else if(m){const segs=bsKamiSegs(m.id),k=segs.reduce((a,s)=>a+s.n*(s.loy||50)/100,0);const n=Math.round(k*bsJ(.01,.04)+bsReach(m)*bsJ(.0005,.002));c.part+=n;
+  else if(m){const segs=bsKamiSegs(m.id),k=segs.reduce((a,s)=>a+s.n*(s.loy||50)/100,0);const n=Math.round((k*bsJ(.01,.04)+bsReach(m)*bsJ(.0005,.002))*(c.k=='ge'?gmbAct('dedicated',m.id):1));c.part+=n;
    let paid=0;try{paid=Math.round(fxPayNow('other',n*bsJ(150,400),1,{mids:[m.id],gid:m.group}))||0}catch(e){}c.raised+=paid}
   if(S.day>=c.c)bsCampClose(c)})}
 function bsCampClose(c){c.st='done';const m=c.m!=null?bsMem(c.m):null;
  if(c.k=='rank'){const top=Object.entries(c.score||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);c.res=top.map(x=>+x[0]);top.forEach(([id],i)=>{const x=bsMem(+id);if(x){bsEffect(x,.7-i*.08,1.2,'');bsTL(x.id,'camp',`อันดับ ${i+1} แคมเปญจัดอันดับประจำเดือน`,`#${i+1} in the monthly ranking campaign`)}});return}
  if(!m)return;const ok=c.raised>=c.goal;c.ok=ok?1:0;const pct=c.goal?c.raised/c.goal:0;
  bsEffect(m,ok?.72:.42,ok?1.5:.6,'');try{m.mor=Math.max(0,Math.min(100,(m.mor??60)+(ok?bsJ(4,8):-bsJ(1,3))))}catch(e){}
- if(c.k=='ge'){try{const e=geGet(c.ge);if(e&&e.st!='done'&&e.votes){const v=Math.round(c.raised/800);if(v>0){e.votes[m.id]=(e.votes[m.id]||0)+v;e.last=e.last||{};e.last[m.id]=++e.ts;c.votes=v}}}catch(er){}}
+ if(c.k=='ge'){try{const v=gmbFund(geGet(c.ge),m.id,c.raised);if(v>0)c.votes=v}catch(er){}} // the fan club buys official mobile voting rights (ge-mobile.js)
  bsTL(m.id,'camp',`${BS_CK[c.k][1]} ${ok?'สำเร็จ':'ปิดแล้ว'} (${Math.round(pct*100)}%)`,`${BS_CK[c.k][0]} ${ok?'succeeded':'closed'} (${Math.round(pct*100)}%)`);if(ok)bsCm(m,'camp',c)}
 // ---- fan community bridge: big moments are discussed in the existing Fan Community feed ---------------------------------------------
 function bsCm(m,why,o){try{if(typeof cmS!='function'||!bsDeb(m))return;const C=cmS(),gid=m.group,A=cmAccs(gid);if(!A||!A.length)return;const fans=A.filter(a=>a.oshi==m.id),a=fans.length&&why!='bad'?bsR(fans):bsR(A),n=bsNick(m);

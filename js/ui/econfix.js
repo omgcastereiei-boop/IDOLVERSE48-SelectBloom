@@ -1,8 +1,7 @@
 // =====================================================================================
-//  Economy & fanbase safety — CD cap, diminishing fan growth, Kami Oshi / Oshi balance, NaN repair
+//  Economy & fanbase safety — diminishing fan growth, Kami Oshi / Oshi balance, NaN repair
 // -------------------------------------------------------------------------------------
-//  · CD_MAX (5,000,000) per single / album / election single: release day, daily edition sales,
-//    album sales and election CD buying never go above it (game-systems.js, sales.js, here).
+//  · CD sales have no ceiling: how many CDs a very large fanbase buys is decided in cd-economy.js.
 //  · Fan growth slows down as the fanbase gets very large (every fan gain goes through fbSync):
 //    gain × 1 / (1 + (fans / 2.5M)^1.3) — about 77% at 1M fans, 50% at 2.5M, 29% at 5M.
 //  · Kami Oshi adoption: each month some fans who only have Oshi choose their favourite Oshi as
@@ -12,11 +11,9 @@
 //    invalid numbers, so averages never show NaN.
 // =====================================================================================
 const FAN_SOFT=2500000;
-// ---- 1. election CDs: the election single obeys the same 5M cap -----------------------------------------------------------
+// ---- 1. release-day purchases of an election single are being given to the candidates (flag used by ge-vote4.js) --------------
 let GE_REL=0;
 {const f=geRelAttr;geRelAttr=function(){GE_REL++;try{return f.apply(this,arguments)}finally{GE_REL--}}}
-{const f=geGive;geGive=function(e,P,u,FW){if(GE_REL||!e||!(u>0))return f.apply(this,arguments);try{const x=geSingleOf(e),base=x&&x.cd?x.cd.units|0:0,key=S.day+':'+base;if(e._cd!=key){e._cd=key;e._cu=0}const room=Math.max(0,CD_MAX-base-(e._cu|0));if(u>room)u=room;e._cu=(e._cu|0)+u;if(u<=0)return 0}catch(x){}return f.call(this,e,P,u,FW)}}
-{const f=geDemand;geDemand=function(e,x){const u=f.apply(this,arguments);try{return Math.max(0,Math.min(u,CD_MAX-((x&&x.cd&&x.cd.units)|0)))}catch(z){return u}}}
 // ---- 2. diminishing fan growth for very large fanbases ------------------------------------------------------------------
 {const f=fbSync;fbSync=function(){try{const fb=S&&S.fb;if(fb&&!FBW&&Number.isFinite(S.fans)&&Number.isFinite(fb.lastS)){const d=S.fans-fb.lastS;if(d>0){const damp=1/(1+Math.pow(Math.max(0,fb.lastS)/FAN_SOFT,1.3));S.fans=fb.lastS+Math.round(d*damp)}}}catch(e){}return f.apply(this,arguments)}}
 // ---- 3. repair invalid numbers in fan segments --------------------------------------------------------------------------

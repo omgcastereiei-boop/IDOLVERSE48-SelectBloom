@@ -25,13 +25,14 @@ const SE_MAXPRE=90,SE_LONG=31,SE_PRICE=300;
 const seDayOf=(y,m)=>dateDay(new Date(y,m,1)),seMk=d=>{const t=dayDate(d);return t.getFullYear()*12+t.getMonth()},seMkName=mk=>new Date(Math.floor(mk/12),mk%12,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const seMkRange=mk=>[seDayOf(Math.floor(mk/12),mk%12),seDayOf(Math.floor(mk/12),mk%12+1)-1];
 // ---- editions of a single plan ---------------------------------------------------------------------------------------
+const SE_NOLIM=999999999; // longest stock number that can be typed (not a sales limit)
 const seEdKey=(p,e)=>{const t=p.types[e.ti];return t?(e.kind=='lim'?t.name+' Limited':t.name):'?'};
 const seEdName=(p,e)=>{const t=p.types[e.ti];return`${t?t.name:'?'} — ${e.kind=='lim'?'Limited Edition':'Regular Edition'}`};
 function seEst(p){try{const mn=S.songs[p.mainId],L=(mn.slots||[]).filter(Boolean).map(get).filter(Boolean),pop=L.length?avg(L.map(m=>m.pop)):30;return Math.max(1000,Math.round((pop*90+S.fans*.12)*(L.length/16+.5)*(1+.15*(p.types.length-1))))}catch(e){return 5000}}
 function seSale(p){if(!p||plAlb&&plAlb(p))return null;if(!p.sale)p.sale={eds:[],hsDay:null};const SL=p.sale;SL.eds=SL.eds.filter(e=>p.types[e.ti]);p.types.forEach((t,i)=>{if(!SL.eds.some(e=>e.ti==i&&e.kind=='reg'))SL.eds.push({id:'ed'+(++S.sid),ti:i,kind:'reg',m:'qty',cap:Math.max(10000,Math.round(seEst(p)*3/1000)*1000),od:0,len:30})});SL.eds.sort((a,b)=>a.ti-b.ti||(a.kind=='reg'?-1:1));return SL}
 const seRel=p=>{const mn=S.day+(CFG.prodDays||28);return p.releaseDay!=null?p.releaseDay:(p.relPick!=null&&p.relPick>=mn?p.relPick:mn)};
 function seEdSet(id,k,v){const p=S.pj,SL=seSale(p);if(!SL)return;if(p.status=='released')return;const e=SL.eds.find(z=>z.id==id);if(!e)return;const R=seRel(p);
- if(k=='m')e.m=v=='pre'?'pre':'qty';else if(k=='cap'){const n=Math.round(+v);if(!(n>=1))return toast('The stock must be at least 1 CD.','err');e.cap=Math.min(5000000,n)}
+ if(k=='m')e.m=v=='pre'?'pre':'qty';else if(k=='cap'){const n=Math.round(+v);if(!(n>=1))return toast('The stock must be at least 1 CD.','err');e.cap=Math.min(SE_NOLIM,n)}
  else if(k=='open'){const d=dateDay(new Date(v+'T00:00:00'));if(!Number.isFinite(d))return;if(d<R)return toast(`Pre-orders open on Release Day (${jd(R)}) at the earliest.`,'err');const close=R+e.od+e.len-1;e.od=d-R;e.len=Math.max(1,Math.min(SE_MAXPRE,close-d+1))}
  else if(k=='close'){const d=dateDay(new Date(v+'T00:00:00'));if(!Number.isFinite(d))return;const o=R+e.od,n=d-o+1;if(n<1)return toast('The closing date must be after the opening date.','err');if(n>SE_MAXPRE)return toast(`A pre-order can last at most ${SE_MAXPRE} days (until ${jd(o+SE_MAXPRE-1)}).`,'err');e.len=n}
  render()}
@@ -60,7 +61,7 @@ let SE_HS=null;
   const nT=p.types.length,both=ti=>SL.eds.some(e=>e.ti==ti&&e.kind=='lim');
   x.sale={eds:SL.eds.map(e=>{const key=seEdKey(p,e),sh=(1/nT)*(both(e.ti)?(e.kind=='lim'?.42:.58):1),F=x.dem*sh,o=R+(e.m=='pre'?e.od:0),c=e.m=='pre'?o+e.len-1:null;
    if(e.kind=='lim'&&S.cov[key]){x.covers[key]=JSON.parse(JSON.stringify(S.cov[key]));delete S.cov[key]}
-   return{id:e.id,type:p.types[e.ti].name,kind:e.kind,name:seEdName(p,e),cover:e.kind=='lim'?key:p.types[e.ti].name,m:e.m,cap:e.m=='qty'?e.cap:null,open:o,close:c,F:Math.round(F),P:e.m=='pre'?Math.round(F*(1+.45*Math.log(1+e.len/7))):null,sold:0,fr:0,st:e.m=='pre'?(o>R?'upcoming':'open'):'selling'}}),last:null,fc:0};
+   return{id:e.id,type:p.types[e.ti].name,kind:e.kind,name:seEdName(p,e),cover:e.kind=='lim'?key:p.types[e.ti].name,m:e.m,cap:e.m=='qty'?e.cap:null,open:o,close:c,F:Math.round(F),P:e.m=='pre'?Math.round(F*cePre(e.len,(x.cdd||{}).reach)):null,sold:0,fr:0,st:e.m=='pre'?(o>R?'upcoming':'open'):'selling'}}),last:null,fc:0};
   seDay(x,R);
   if(ui.mod&&ui.mod.t=='html'){ui.mod.h=ui.mod.h.replace(/Sales <b>[\d,]+<\/b><br>Revenue <b>[^<]*<\/b> · Fans <b>[^<]*<\/b>/,`Release-day sales <b>${x.cd.units.toLocaleString()}</b> CDs <span class="st">(sales continue edition by edition)</span>`)+seSaleBox(x)}
  }catch(e){console.error(e)}return r}}
@@ -70,7 +71,6 @@ function seDay(x,d){const SL=x&&x.sale;if(!SL||SL.last!=null&&SL.last>=d)return 
  SL.eds.forEach(e=>{let n=0;if(e.m=='qty'){if(e.st!='selling')return;const t=d-x.relDay;const dm=e.F*seCurve(t)*(t>0?.85+Math.random()*.3:1)+e.fr;n=Math.floor(dm);e.fr=dm-n;n=Math.min(n,e.cap-e.sold);e.sold+=n;if(e.sold>=e.cap){e.st='soldout';e.soldDay=d;SE_Q.push({k:'sold',rid:x.rid,id:e.id,gid:gsAg()})}else if(t>210){e.st='ended';e.endDay=d}}
   else{if(e.st=='closed')return;if(d<e.open){e.st='upcoming';return}e.st='open';const T=e.close-e.open+1,i=d-e.open,w=T==1?1:i==0?.25:i==T-1?.12:(T>2?.63/(T-2):.75);const dm=e.P*w*(T>1?.85+Math.random()*.3:1)+e.fr;n=Math.floor(dm);e.fr=dm-n;e.sold+=n;if(d>=e.close){e.st='closed';e.closedDay=d;SE_Q.push({k:'pre',rid:x.rid,id:e.id,gid:gsAg()})}}
   e.dl=e.dl||{};if(n)e.dl[d]=(e.dl[d]||0)+n;tot+=n});
- {const room=Math.max(0,CD_MAX-(x.sales||0));if(tot>room){let cut=tot-room;SL.eds.slice().reverse().forEach(e=>{const t=(e.dl&&e.dl[d])||0;if(!t||cut<=0)return;const c=Math.min(t,cut);e.dl[d]-=c;e.sold-=c;cut-=c});tot=room}if((x.sales||0)+tot>=CD_MAX)SL.eds.forEach(e=>{if(e.m=='pre'){if(e.st=='open'){e.st='closed';e.closedDay=d;e.close=Math.min(e.close,d);SE_Q.push({k:'pre',rid:x.rid,id:e.id,gid:gsAg()})}else if(e.st=='upcoming'){e.st='closed';e.closedDay=d}}else if(e.st=='selling'){e.st='ended';e.endDay=d}})}
  if(tot){x.dsl[d]=(x.dsl[d]||0)+tot;x.sales+=tot;x.cd.units+=tot;x.cd.orders+=Math.max(1,Math.round(tot/1.05));if(x.seHs)x.cd.tickets+=tot;const rev=tot*crNetX(x);x.rev+=rev;SL.pr=(SL.pr||0)+rev;if(x.price)SL.pg=(SL.pg||0)+tot*x.price;const fr=tot*.2+SL.fc,nf=Math.floor(fr);SL.fc=fr-nf;x.fans+=nf;S.fans+=nf}
  // revenue is booked once a week (and when the last edition stops selling) to keep the ledger short
  const live=SL.eds.some(e=>e.st=='selling'||e.st=='open'||e.st=='upcoming');if(SL.pr&&((d-x.relDay)%7==0||!live)){FIN_GROSS=SL.pg||null;try{earn(SL.pr,`CD sales: ${x.title}`)}finally{FIN_GROSS=null}SL.pr=0;SL.pg=0}return tot}

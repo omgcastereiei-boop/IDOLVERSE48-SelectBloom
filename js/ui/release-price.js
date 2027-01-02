@@ -30,8 +30,8 @@ let CR_C=null;
 function crCtx(p){const mn=S.songs[p.mainId];if(!mn||!S.fb)return null;const C=cddCtx(p,mn);C.M=C.L.map(get).filter(Boolean);C.V=crValue(p,C.ctx,C.M);return C}
 // CDs over the whole sales period, from the release demand and the planned editions
 function crUnits(p,C,P){if(!C)return 0;const k=crKind(p),pf=P==CRP[k].ref?null:(ft,sp,loy)=>crFactor(k,P,C.V,ft,sp,loy);const D=cddDemand(C.gid,C.L,{...C.ctx,pf,rnd:()=>.5});if(!D)return 0;let u=D.units;
- if(k=='single'&&!p.ge&&!p.srx){const SL=p.sale||seSale(p),nT=p.types.length;let t=0;if(SL&&SL.eds.length){SL.eds.forEach(e=>{const both=SL.eds.some(z=>z.ti==e.ti&&z.kind=='lim'),F=u/nT*(both?(e.kind=='lim'?.42:.58):1);t+=e.m=='pre'?F*(1+.45*Math.log(1+e.len/7)):Math.min(e.cap,F*1.3)});u=t}try{u*=fxDem('cd')}catch(e){}}
- return Math.min(CD_MAX,Math.round(u))}
+ if(k=='single'&&!p.ge&&!p.srx){const SL=p.sale||seSale(p),nT=p.types.length;let t=0;if(SL&&SL.eds.length){SL.eds.forEach(e=>{const both=SL.eds.some(z=>z.ti==e.ti&&z.kind=='lim'),F=u/nT*(both?(e.kind=='lim'?.42:.58):1);t+=e.m=='pre'?F*cePre(e.len,D.reach):Math.min(e.cap,F*1.3)});u=t}try{u*=fxDem('cd')}catch(e){}}
+ return Math.round(u)}
 function crTix(p){try{if(!p||p.srx)return 0;const C=crCtx(p);return crUnits(p,C,crPrice(p))}catch(e){console.error(e);return 0}}
 const crBooking=p=>hsCostL(p,null).reduce((a,x)=>a+x[1],0);
 function crEventCost(p,u){if(!hsOn(p)||!p.hs.fmt||p.srx||!hsElig(p).length)return 0;try{return Math.max(crBooking(p),hsExpect(p,Math.max(1,u)).cost)}catch(e){return crBooking(p)}}

@@ -24,11 +24,12 @@
 const GV4={BASE:{oshi:.09,dedicated:.28,hardcore:.52,collector:.52},MED:{oshi:1.1,dedicated:1.9,hardcore:3.3,collector:3.3},SIG:{oshi:.5,dedicated:.72,hardcore:.95,collector:.95},
  CAP:{oshi:12,dedicated:60,hardcore:250,collector:250},Q:[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200,250],HEAVY:10,MAXMED:{oshi:2,dedicated:4,hardcore:6.5,collector:6.5}};
 const gv4Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
-const GV4_D={};
+const GV4_D=new Map();
 // codes per participating voter: discrete heavy-tailed distribution, truncated at what she can afford
-function gv4Dist(ft,med,cap){med=Math.max(.6,Math.min(med,cap*.6));const k=ft+'|'+med.toFixed(2)+'|'+Math.round(cap);if(GV4_D[k])return GV4_D[k];const s=GV4.SIG[ft]||.6,Q=GV4.Q.filter(q=>q<=cap);if(!Q.length)Q.push(1);
- const P=Q.map((q,i)=>{const lo=i?Math.sqrt(Q[i-1]*q):0,hi=i<Q.length-1?Math.sqrt(q*Q[i+1]):Infinity;const a=lo>0?gv4Phi((Math.log(lo)-Math.log(med))/s):0,b=hi==Infinity?1:gv4Phi((Math.log(hi)-Math.log(med))/s);return Math.max(0,b-a)});
- const t=P.reduce((x,y)=>x+y,0)||1;for(let i=0;i<P.length;i++)P[i]/=t;const mean=Q.reduce((a,q,i)=>a+q*P[i],0);if(Object.keys(GV4_D).length>4000)for(const z in GV4_D)delete GV4_D[z];return GV4_D[k]={Q,P,mean}}
+const GV4_LN=GV4.Q.slice(0,-1).map((q,i)=>Math.log(Math.sqrt(q*GV4.Q[i+1]))); // boundaries between the quantity steps
+function gv4Dist(ft,med,cap){med=Math.max(.6,Math.min(med,cap*.6));let nq=0;while(nq<GV4.Q.length&&GV4.Q[nq]<=cap)nq++;nq=nq||1;med=Math.round(med*50)/50;const k=ft+'|'+med+'|'+nq;const c=GV4_D.get(k);if(c)return c; // same median and steps = same distribution
+ const s=GV4.SIG[ft]||.6,Q=GV4.Q.slice(0,nq),P=[],lm=Math.log(med);let lo=0;for(let i=0;i<nq;i++){const hi=i<nq-1?gv4Phi((GV4_LN[i]-lm)/s):1;P.push(Math.max(0,hi-lo));lo=hi}
+ const t=P.reduce((x,y)=>x+y,0)||1;let mean=0;for(let i=0;i<nq;i++){P[i]/=t;mean+=Q[i]*P[i]}if(GV4_D.size>12000)GV4_D.clear();const D={Q,P,mean};GV4_D.set(k,D);return D}
 // share of voters giving at least one code to a member they give `a` of each code to, and codes from heavy givers
 const gv4Give=(D,a)=>D.Q.reduce((x,q,i)=>x+D.P[i]*Math.min(1,q*a),0);
 const gv4Heavy=(D,a)=>{let h=0;D.Q.forEach((q,i)=>{if(q*a>=GV4.HEAVY)h+=D.P[i]*q*a});const t=D.mean*a;return t>0?h/t:0};
@@ -94,10 +95,10 @@ const gv4Sup=e=>{const live=new Set(geLive(e)),M={};let all=0,el=0;geSegs().forE
    cells[4]=cells[4].replace(/<\/td>$/,'')+avgD+'</td>';cells.splice(1,0,N(r.sup),turn);return`<tr class="${cls}"><td class="gevm">${cells.join('</td><td>')}</tr>`});
   h=h.replace('Unique Voters count each fan once per member (a fan who supported several members counts once for each).','Supporters are the unique fans who support a member (Kami Oshi or Oshi); only Regular, Dedicated and Hardcore fans buy voting CDs. Unique Voters count each fan once per member (a fan who voted for several members counts once for each; the group total counts her once). Turnout = Unique Voters ÷ eligible supporters.');
  }catch(x){console.error(x)}return h}}
-// ---- CDs sold out (5,000,000 limit or Limited stock): no more CD sales, but fans still use the codes of CDs already sold ------
+// ---- CDs sold out (Limited stock): no more CD sales, but fans still use the codes of CDs already sold ------
 let GE_FREE=null;
 {const f=geStockLeft;geStockLeft=function(x){return GE_FREE!=null?GE_FREE:f.apply(this,arguments)}}
-{const f=geBuyDay;geBuyDay=function(e,x,d){const left=e&&e.v4&&x&&x.cd?Math.min(CD_MAX-(x.cd.units||0),geStockLeft(x)):1;if(left>0||!(e.unused>0))return f.apply(this,arguments);
+{const f=geBuyDay;geBuyDay=function(e,x,d){const left=e&&e.v4&&x&&x.cd?geStockLeft(x):1;if(left>0||!(e.unused>0))return f.apply(this,arguments);
  GE_FREE=e.unused;GE_REL++;try{e.unused=Math.max(0,e.unused-(f.apply(this,arguments)||0))}finally{GE_FREE=null;GE_REL--}return 0}}
 // A running election whose single reached the limit on release day got no vote at all (older versions): count it again from day 1.
 function gv4Heal(e){if(!e||e.st!='voting'||!e.v2||!e.v4||e.final||!(e.salesDay>=e.vStart))return false;const x=geSingleOf(e);if(!x||!x.cd||!(x.cd.units>0)||Object.values(e.buy||{}).some(v=>v>0)||Object.values(e.votes||{}).some(v=>v>0)||!geLive(e).length||!geSegs().some(s=>s.n>0))return false;

@@ -15,7 +15,7 @@ function sfxDem(x){if(x.dem>0)return x.dem;if(x.cdd&&x.cdd.units>0)return x.cdd.
 // sales start today, with the planned length
 function sfxOpen(x,all){const bad=sfxBad(x);if(!bad&&!(all&&x.sale.eds.some(e=>e.st=='upcoming')))return 0;
  if(bad){const dem=x.dem=sfxDem(x),T=(x.types||[]).length?x.types:[{name:'Type A'}],old=x.sale&&Array.isArray(x.sale.eds)?x.sale.eds:[],eds=old.length?old:T.map(t=>({id:'ed'+(++S.sid),type:t.name,kind:'reg',name:`${t.name} — Regular Edition`,cover:t.name,m:'pre',cap:null,sold:0,fr:0}));
-  eds.forEach(e=>{const both=eds.some(z=>z.type==e.type&&z.kind=='lim'),F=Math.max(1,dem/T.length*(both?(e.kind=='lim'?.42:.58):1)),len=e.close-e.open+1,n=len>=1&&len<=SE_MAXPRE?len:30;e.F=Math.round(F);e.sold=+e.sold||0;e.fr=0;if(e.m=='pre'){e.P=Math.round(F*(1+.45*Math.log(1+n/7)));e.open=S.day;e.close=S.day+n-1;e.st='open'}else{if(!(e.cap>=1))e.cap=Math.max(1000,Math.round(F));e.st='selling'}});
+  eds.forEach(e=>{const both=eds.some(z=>z.type==e.type&&z.kind=='lim'),F=Math.max(1,dem/T.length*(both?(e.kind=='lim'?.42:.58):1)),len=e.close-e.open+1,n=len>=1&&len<=SE_MAXPRE?len:30;e.F=Math.round(F);e.sold=+e.sold||0;e.fr=0;if(e.m=='pre'){e.P=Math.round(F*cePre(n,(x.cdd||{}).reach));e.open=S.day;e.close=S.day+n-1;e.st='open'}else{if(!(e.cap>=1))e.cap=Math.max(1000,Math.round(F));e.st='selling'}});
   x.sale={eds,last:null,fc:0}}
  else x.sale.eds.forEach(e=>{if(e.m!='pre'||e.st!='upcoming')return;const n=Math.max(1,e.close-e.open+1);e.open=S.day;e.close=S.day+n-1;e.st='open'});
  x.sales=+x.sales||0;x.rev=+x.rev||0;x.fans=+x.fans||0;x.dsl=x.dsl||{};x.cd=x.cd||{units:0,orders:0,tickets:0};['units','orders','tickets'].forEach(k=>x.cd[k]=+x.cd[k]||0);x.sale.last=null;return seDay(x,S.day)}

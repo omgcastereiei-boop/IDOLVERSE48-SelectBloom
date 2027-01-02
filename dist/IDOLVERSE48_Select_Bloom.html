@@ -3128,6 +3128,35 @@ body.swsm :is([onclick^="plCzRandom"],[onclick^="cz3Rand"],[onclick^="czRand"],[
 
 </style>
 <style>
+/* General Election — official mobile voting in Bloom Social (ge-mobile-ui.js) and the channel figures on the election pages */
+.gmb{max-width:760px;margin:0 auto;padding-bottom:12px;color:#43265f}
+.gmbch{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.gmbch button{flex:none;min-height:40px;border:1px solid #e6cfe2;border-radius:999px;background:#fff;color:#6a4b86;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.gmbch button.on{background:#7a4fa8;border-color:#7a4fa8;color:#fff}
+.gmbh{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 14px;margin-bottom:12px;background:radial-gradient(120% 160% at 100% 0,#fff3d6 0,#ffdbe8 42%,#e7d8fa 100%);border:1px solid #e9c987;text-align:left}
+.gmbh:after{content:'';position:absolute;right:-34px;bottom:-42px;width:170px;height:170px;border:2px solid #d9a93f55;border-radius:50%;box-shadow:0 0 0 14px #fff4,0 0 0 16px #d9a93f40}
+.gmbk{font-size:12px;font-weight:800;color:#9a6a12}.gmbh h2{margin:4px 0 2px;font-size:22px;line-height:1.3;color:#4a2670}.gmbh p{margin:0;font-size:13.5px;color:#6a4b86}
+.gmbcd{display:flex;align-items:baseline;gap:8px;margin:12px 0 8px}.gmbcd b{font-size:40px;line-height:1;color:#c23c78;font-variant-numeric:tabular-nums}.gmbcd span{font-weight:700;font-size:14px}.gmbcd.off span{font-size:17px}
+.gmbpr{position:relative;z-index:1;height:8px;border-radius:9px;background:#fffb;overflow:hidden}.gmbpr i{display:block;height:100%;background:linear-gradient(90deg,#f08ab0,#c9952e)}.gmbdt{position:relative;z-index:1;display:flex;justify-content:space-between;font-size:12px;margin-top:5px;color:#6a4b86}
+.gmbok{display:flex;align-items:center;gap:10px;background:#e9f7ee;border:1px solid #a8d8b8;color:#1f5a38;border-radius:14px;padding:10px 12px;margin-bottom:12px}.gmbok div{flex:1}.gmbok b,.gmbok small{display:block}.gmbok small{font-size:12px}
+.gmba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.gmba small{display:block;font-size:12px;color:#75608a}.gmba b{font-size:19px;color:#4a2670;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.gmba>div+div{border-left:1px solid #f0e2ee}
+.gmb .bscard h4{font-size:15.5px;color:#4a2670}.gmb .bscard h4 small{font-weight:600;color:#75608a}
+.gmbpk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gmbpk button{min-height:76px;border:1.5px solid #ead5e6;border-radius:14px;background:#fff;color:#43265f;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px}.gmbpk b{font-size:21px;line-height:1.1}.gmbpk small{font-size:11.5px;color:#75608a}.gmbpk span{font-size:12.5px;font-weight:700;color:#a5336a}.gmbpk button.on{border-color:#c23c78;background:#fff0f6}.gmbpk button:disabled{opacity:.45;cursor:default}
+.gmbrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0 6px;font-size:13.5px}.gmbrow input{width:86px}.gmb input{min-height:42px;border:1px solid #dcc3dc;border-radius:12px;padding:0 10px;font-size:16px;background:#fff;color:#43265f;box-sizing:border-box}
+.gmbgo{min-height:44px;border:0;border-radius:999px;background:#c23c78;color:#fff;font:inherit;font-weight:800;padding:0 20px;cursor:pointer}.gmbgo:disabled{opacity:.45}
+.gmbs{width:100%;margin-bottom:10px}.gmbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.gmbc{border:1.5px solid #f0e2ee;border-radius:14px;background:#fff;color:#43265f;padding:8px 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.gmbc[hidden]{display:none}.gmbc b{font-size:12.5px;line-height:1.3;text-align:center;overflow-wrap:anywhere}.gmbc small{font-size:11.5px;color:#75608a}.gmbc.on{border-color:#c23c78;background:#fff0f6;box-shadow:0 0 0 2px #c23c7833}
+.gmbbar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:#fff;border:1px solid #e6c0d6;border-radius:16px;padding:10px 12px;box-shadow:0 -2px 18px #7a4fa833}.gmbbm{display:flex;align-items:center;gap:8px;min-width:0}.gmbbm b,.gmbbm small{display:block}.gmbbm small{font-size:12px;color:#75608a}
+.gmbst{display:flex;gap:6px;align-items:center}.gmbst button{min-width:42px;min-height:42px;border:1px solid #dcc3dc;border-radius:12px;background:#fbf4fa;color:#43265f;font:inherit;font-weight:800;cursor:pointer}.gmbst input{width:64px;text-align:center}
+.gmbhi{list-style:none;margin:0;padding:0}.gmbhi li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4e9f2}.gmbhi li>div{flex:1;min-width:0}.gmbhi b{display:block;font-size:13.5px}.gmbhi small{display:block;font-size:12px;color:#75608a}.gmbhi li>span{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.gmbhi li>i{width:34px;height:34px;border-radius:50%;background:#fdeaf2;color:#c23c78;display:grid;place-items:center;flex:none}.gmbhi .bsi{width:18px;height:18px}
+.gmb button:focus-visible,.gmb input:focus-visible{outline:3px solid #c9952e;outline-offset:2px}
+.gech .row{align-items:center;justify-content:space-between;gap:8px}.gechb{height:14px;border-radius:9px;background:#8a63bd;overflow:hidden;margin:10px 0 4px}.gechb i{display:block;height:100%;background:#d65a8d;border-right:2px solid #fff}.gechl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}.gechl span:first-child{color:#b03a6d}.gechl span:last-child{color:#6d479f}
+.gechg{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px 14px;margin-top:10px}.gechg small{display:block;font-size:12px;color:#6d5a80}.gechg b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.gechg span{font-size:12px;color:#6d5a80}
+.gechm summary{cursor:pointer;min-height:32px}.gechm table{width:100%}
+@media(max-width:420px){.gmbpk{gap:6px}.gmbh h2{font-size:20px}.gmbbar{justify-content:center}.gmbbm{width:100%}}
+.gmbdl{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#3a1f5c80}.gmbdl>div{width:min(400px,100%);box-sizing:border-box;background:#fff;border:1px solid #e9c987;border-radius:18px;padding:20px 18px 14px;box-shadow:0 12px 40px #3a1f5c55}.gmbdl p{margin:0 0 14px;font-size:15.5px;line-height:1.55}.gmbdl>div>div{display:flex;gap:10px}.gmbdl .bsmore{margin:0;flex:1}.gmbdl .gmbgo{flex:1}
+.gmbok.er{background:#fdecef;border-color:#eab0bd;color:#8c1f3c}
+
+</style>
+<style>
 /* =====================================================================================
    IDOLVERSE48: Select Bloom! — the frame of the game in the main menu's look (visual only)
    background pictures · top bar · navigation · page banner · titles · pop-ups · motion
@@ -4008,13 +4037,14 @@ const FIN_START=50000000;           // starting capital for a new company (Norma
 const FIN_LEGACY_START=3000000;     // starting capital of saves made before the overhaul
 const FIN_TAX=.30;                  // simplified corporate tax on taxable profit of the fiscal year (April–March)
 // categories ------------------------------------------------------------------------------------------------------
-const FIN_INC={cd:'CD & album sales',digital:'Digital & streaming',concert:'Concert tickets',online:'Online tickets & memberships',theater:'Theater tickets',dvd:'DVD & video',merch:'Merchandise',fanev:'Fan events',deals:'Sponsorship, commercial & appearances',license:'Licensing & drama',other:'Other income',refund:'Refunds received'};
+const FIN_INC={cd:'CD & album sales',mvote:'Mobile voting (Bloom Social)',digital:'Digital & streaming',concert:'Concert tickets',online:'Online tickets & memberships',theater:'Theater tickets',dvd:'DVD & video',merch:'Merchandise',fanev:'Fan events',deals:'Sponsorship, commercial & appearances',license:'Licensing & drama',other:'Other income',refund:'Refunds received'};
 const FIN_EXP={prod:'Production costs',ops:'Operating expenses',msal:'Member salaries',mjob:'Member job payments',mshare:'Member revenue sharing',staff:'Staff salaries',mkt:'Marketing',tax:'Taxes',debt:'Debt repayments',int:'Loan interest'};
 const FIN_FIN={loan:'Loan proceeds',adj:'Economy rebalance adjustment'}; // financing / adjustments: not revenue, not expense
 // label → category; for sales: gross receipts and the deduction taken before the company receives its share
 //  k: gross per allocated yen (CD: retail ¥1,600 per CD, company allocation ¥300 per CD)
 //  d: share of the gross kept by the channel (ticketing / platform / manufacturing) — the company receives the rest
 const FIN_RULES=[
+ [/^Bloom Social mobile voting/,'mvote',{k:600/330,dl:'App store & payment fees, service operation'}],
  [/^(Election )?CD sales|^Sales: |^Album sales/,'cd',{k:1600/300,dl:'Retail, distribution, manufacturing & royalties'}],
  [/^Merch & streaming/,'digital',{d:.50,dl:'Platform fees, merchandise manufacturing & online shop'}],
  [/merchandise/i,'merch',{d:.50,dl:'Merchandise manufacturing, stock & venue sales'}],
@@ -4040,6 +4070,7 @@ function finProjOf(l){l=String(l||'');let m;
  if((m=l.match(/^Road ?[Ss]how[^:]*: (.+?)(?: day \d| \(.*\))?$/))||(m=l.match(/^Job payment · roadshow: (.+?)(?: day \d)?$/)))return'road:'+m[1];
  if((m=l.match(/^(?:External event|Music program): (.+)$/))||(m=l.match(/^(?:Transportation|Accommodation|Staff \/ Crew|Equipment|Other operational expenses): (.+)$/))||(m=l.match(/^Job payment · (?:external event|music program): (.+)$/)))return'event:'+m[1];
  if((m=l.match(/^(?:Drama [^:]*|Screening tickets & goods|TV ads & sponsors \(ep \d+\)|Streaming[^:]*|Job payment · drama): (.+)$/)))return'drama:'+m[1];
+ if((m=l.match(/^Bloom Social (?:mobile voting|voting rights): (.+)$/)))return'election:'+m[1];
  if((m=l.match(/^Theater (?:tickets|operating cost): ([^(]+?)(?: \(.*)?$/)))return'theater:'+m[1].trim();
  return null}
 // store ---------------------------------------------------------------------------------------------------------------
@@ -9782,10 +9813,9 @@ function rmType(i){if(guard())return;const p=S.pj;if(p.types.length<2)return toa
 function tAdd(i,id){if(!id||guard())return;const t=S.pj.types[i];if(t.songs.length>=CFG.maxPerType)return toast('A Type holds at most 3 songs.','err');t.songs.push(id);render()}
 function tRm(i,j){if(guard())return;S.pj.types[i].songs.splice(j,1);render()}
 function tMv(i,j,d){if(guard())return;const a=S.pj.types[i].songs,k=j+d;if(k<1||k>=a.length)return;[a[j],a[k]]=[a[k],a[j]];render()}
-const CD_MAX=5000000; // no single, album or election single sells more than 5 million CDs
 function doRelease(){const p=S.pj;if(!p||p.status!='producing')return;p.status='released';const mn=S.songs[p.mainId],L=mn.slots.filter(x=>x).map(get).filter(x=>x),c=get(mn.center)||L[0];
  const RC=seRecep(mn),comp=RC.comp,sk=RC.sk;let cm=comp; // Concept Compatibility factor and Senbatsu Ability (song-eval.js)if(CMATCH[mn.concept]==mn.costume||(mn.genre=='Rock'&&mn.costume=='Sporty'))cm*=1.08;
- const rhm=p.rh&&p.rh.total?.9+.2*p.rh.present/p.rh.total:1,u=cost(p).u,wpop=(()=>{const P=posShares(mn.fm.sl);let w=0,t=0;mn.fm.sl.forEach((x,k)=>{const m=x.m&&get(x.m);if(m&&P.sh.has(k)){w+=P.sh.get(k)*m.pop;t+=P.sh.get(k)}});return t?w/t:avg(L.map(m=>m.pop))})(),score=avg(L.map(m=>m.pop))*.3+wpop*.3+sk*.4,sales=Math.min(CD_MAX,Math.round((score*90+S.fans*.12)*cm*rnd(90,115)/100*(L.length/16+.5)*(1+.15*(p.types.length-1)+.03*u.size)*rhm*(hsOn(p)?(HSF[p.hs.fmt]||HSF.ind).cd:1))),rev=sales*300,fans=Math.round(sales*.2);
+ const rhm=p.rh&&p.rh.total?.9+.2*p.rh.present/p.rh.total:1,u=cost(p).u,wpop=(()=>{const P=posShares(mn.fm.sl);let w=0,t=0;mn.fm.sl.forEach((x,k)=>{const m=x.m&&get(x.m);if(m&&P.sh.has(k)){w+=P.sh.get(k)*m.pop;t+=P.sh.get(k)}});return t?w/t:avg(L.map(m=>m.pop))})(),score=avg(L.map(m=>m.pop))*.3+wpop*.3+sk*.4,sales=Math.round((score*90+S.fans*.12*ceReach(S.fans))*cm*rnd(90,115)/100*(L.length/16+.5)*(1+.15*(p.types.length-1)+.03*u.size)*rhm*(hsOn(p)?(HSF[p.hs.fmt]||HSF.ind).cd:1)),rev=sales*300,fans=Math.round(sales*.2);
  earn(rev,`Sales: ${p.title}`);S.fans+=fans;const repLog=[mn,...[...u].map(i=>S.songs[i])].flatMap(o=>grantRep(o,2+sales/3000));
  const covers={};p.types.forEach(t=>{covers[t.name]=JSON.parse(JSON.stringify(S.cov[t.name]));delete S.cov[t.name]});[p.mainId,...u].forEach(i=>{S.songs[i].rel=p.title;S.songs[i].relDay=S.day;const o=S.songs[i];if(o.video&&o.video!='none')o.videoPub={kind:o.video,day:S.day}});
  const x={rid:'r'+(++S.sid),ann:p.ann||null,repLog,title:p.title,num:p.num,genre:mn.genre,concept:mn.concept,color:Object.values(covers)[0].bg.c1,mainId:p.mainId,types:JSON.parse(JSON.stringify(p.types)),cost:p.paid,covers,sales,rev,fans,day:S.day,comp};
@@ -9799,7 +9829,7 @@ function alRm(i){const a=S.al.tracks,id=a.splice(i,1)[0],o=S.songs[id];if(o&&o.a
 const alCost=a=>{const n=a.tracks.filter(i=>S.songs[i].alb&&!S.songs[i].rel).length,r=a.tracks.length-n;return{L:[['Album production',CFG.albBase],[`New songs ×${n}`,n*CFG.albNew],[`Reused songs ×${r} (license/remaster)`,r*CFG.albReuse],['Cover artwork',CFG.albCover]],t:CFG.albBase+n*CFG.albNew+r*CFG.albReuse+CFG.albCover}};
 function openAlbCov(){ui.cvCtx='album';EDS.length=0;EDS.push('Album Cover');ui.cd=null;view='cover';render()}
 function alRelease(){const a=S.al;if(!String(a.title||"").trim())return toast('Enter an album title.','err');if(a.tracks.length<3)return toast('Add at least 3 tracks.','err');if(S.cov['Album Cover']?.status!='confirmed')return toast('Confirm the album cover first.','err');const c=alCost(a);if(!spend(c.t,'Album: '+a.title))return;
- const ps=a.tracks.map(i=>avg(S.songs[i].slots.filter(x=>x).map(j=>get(j)?.pop||0)));const sales=Math.min(CD_MAX,Math.round((avg(ps)*80+S.fans*.1)*(.8+.05*a.tracks.length)*rnd(90,115)/100)),rev=sales*250,fans=Math.round(sales*.15);earn(rev,'Album sales: '+a.title);S.fans+=fans;const rl=[],nw=[];a.tracks.forEach(i=>{const o=S.songs[i];if(!o.rel){nw.push(i);rl.push(...grantRep(o,2+sales/3000));o.rel='Album: '+a.title}});
+ const ps=a.tracks.map(i=>avg(S.songs[i].slots.filter(x=>x).map(j=>get(j)?.pop||0)));const sales=Math.round((avg(ps)*80+S.fans*.1*ceReach(S.fans))*(.8+.05*a.tracks.length)*rnd(90,115)/100),rev=sales*250,fans=Math.round(sales*.15);earn(rev,'Album sales: '+a.title);S.fans+=fans;const rl=[],nw=[];a.tracks.forEach(i=>{const o=S.songs[i];if(!o.rel){nw.push(i);rl.push(...grantRep(o,2+sales/3000));o.rel='Album: '+a.title}});
  const r={...a,id:'a'+(++S.sid),covers:{'Album Cover':S.cov['Album Cover']},cost:c.t,sales,rev,fans,day:S.day};delete S.cov['Album Cover'];S.albums.push(r);recordHistAlbum(r,nw);S.al=null;ui.cd=null;ui.mod={t:'html',h:`<h2 class="ht">✦ "${r.title}" released! ✦</h2>${coverSvg(r.covers['Album Cover'],{size:240})}<p>${r.tracks.length} tracks · Sales <b>${sales.toLocaleString()}</b> · Revenue <b>${yen(rev)}</b> · Fans +${fans.toLocaleString()}</p>${repTable(rl)}`};render()}
 function setCos(id,v){const d=ui.cd;if(d.cmode=='shared')return toast('Switch to Individual Costumes to change one member.','err');snap();const l=d.layers.find(x=>x.id==id),c=COS[+v];l.cid=+v;l.of=c[1];l.oh=c[2];render()}
 CFG.maxSen=999; // no fixed Senbatsu size limit: a single or album song can use every eligible member (eligible members are the only limit)
@@ -10521,6 +10551,47 @@ finances(){const mo=S.members.length*25000;return`<h2 class="ht">Office</h2><div
 </script>
 <script>
 // =====================================================================================
+//  IDOLVERSE48: Select Bloom! — Who really buys CDs (purchase demand of a growing fanbase)
+// -------------------------------------------------------------------------------------
+//  A supporter is not automatically a customer. This file only answers one question for the fan segments that
+//  already exist (S.fb.segs: Casual · Regular(Light) · Dedicated(Core) · Hardcore): what part of them buys.
+//   1. ceAct(type, N): a small group is carried by fans who found it themselves and buy. The larger a fanbase grows,
+//      the more of its new supporters came through TV, streaming and social media and never buy a CD. Casual fans
+//      thin out first, Hardcore fans last. Nothing changes for small groups (20,000 fans: 99.7%), and there is no
+//      ceiling: a bigger fanbase always sells more, just not in proportion.
+//   2. ceHabit(segment): purchase frequency, willingness to spend, CD collecting and how long ago
+//      the segment last bought one.
+//   3. ceRivals(): big releases of other acts in the same weeks take a little of the money of lighter fans.
+//  Interest in the release, Kami Oshi / Oshi, loyalty, concept and music reception, promotion, fatigue and price are
+//  decided in cd-demand.js / release-price.js; the monthly fan budget in faneco.js. Rival acts use ceReach too.
+//  Loaded before cd-demand.js. No save data of its own: past sales are never recalculated.
+// =====================================================================================
+const CE={N0:3000000,A:{casual:.62,oshi:.54,dedicated:.45,hardcore:.38,collector:.38,dormant:.62},
+ RIV:{casual:.16,oshi:.12,dedicated:.05,hardcore:.02},H:{casual:.4,oshi:.6,dedicated:.8,hardcore:1,collector:1}};
+const ceCl=(v,a,b)=>Math.max(a,Math.min(b,v));
+// share of a fan type that is an active purchasing supporter in a fanbase of N people
+const ceAct=(ft,N)=>Math.pow(1+Math.max(0,N||0)/CE.N0,-(CE.A[ft]??.5));
+// the same for a whole fanbase (formulas that only know the number of fans)
+const ceReach=N=>Math.pow(1+Math.max(0,N||0)/CE.N0,-.45);
+// a long pre-order reaches extra buyers; a group whose fans already hear about every release has few left to reach
+const cePre=(len,reach)=>1+.45*Math.log(1+(len||0)/7)*Math.pow(ceCl(reach??1,.05,1),1.3);
+// buying habits of one segment (1 = a normal fan of her type)
+function ceHabit(s){const h=CE.H[s.ft]??.5;let f=1+.5*((s.pq??(25+45*h))-(25+45*h))/100+.35*((s.ws??(35+35*h))-(35+35*h))/100+(s.pa=='cd'?.14:s.pa?-.07:0);
+ if(s.h&&s.h.cdb>0&&s.cdl!=null&&S.day-s.cdl>400)f-=.12;return ceCl(f,.55,1.5)}
+// other acts' singles around today: 0 (quiet weeks) … 1 (several million-sellers at once)
+function ceRivals(){try{const R=S.ind&&S.ind.R;if(!R)return 0;let t=0;for(const k in R){const r=R[k];if(r&&r.k=='s'&&r.F>0&&Math.abs(r.day-S.day)<=10&&!(S.ind.A[r.aid]&&S.ind.A[r.aid].cat=='player'))t+=r.F}return t/(t+900000)}catch(e){return 0}}
+// all types at once; cnt = fans of each type. When an unusually large part of millions of fans counts as Core or Hardcore, they
+// are no longer the few who buy everything: the type behaves like the one of a larger fanbase. No effect on small groups.
+const CE_TYPES=['casual','oshi','dedicated','hardcore','collector','dormant'],CE_SH={oshi:.5,dedicated:.24,hardcore:.14,collector:.14};
+const ceActs=(N,cnt)=>Object.fromEntries(CE_TYPES.map(t=>[t,ceAct(t,N*Math.pow(Math.max(1,CE_SH[t]&&cnt&&N>0?(cnt[t]||0)/N/CE_SH[t]:1),2))]));
+function ceCtx(N,cnt){const c=ceRivals(),riv={};CE_TYPES.forEach(t=>riv[t]=1-(CE.RIV[t]||.02)*c);return{N,act:ceActs(N,cnt),riv}}
+const ceBuy=(s,C)=>(C.act[s.ft]??.5)*(C.riv[s.ft]??1)*ceHabit(s);
+// digital singles of older saves were given a "stock" of 5,000,000 as if it were a limit
+{const f=migrate;migrate=function(){const r=f.apply(this,arguments);try{if(S)(S.groups||[{id:0}]).forEach(g=>{const go=()=>(S.singles||[]).forEach(x=>{if(x.sale&&(x.fmt=='digital'||x.spFmt=='digital'))x.sale.eds.forEach(e=>{if(e.cap==5000000)e.cap=999999999})});typeof gsWith=='function'?gsWith(g.id,go):go()})}catch(e){console.error(e)}return r}}
+
+</script>
+<script>
+// =====================================================================================
 //  IDOLVERSE48: Select Bloom! — Fan purchase behaviour & CD sales (one model for every group)
 // -------------------------------------------------------------------------------------
 //  CD sales come from fans who really buy, never from the total fanbase:
@@ -10559,13 +10630,14 @@ function cdmFatigue(gid,concept,hsNow){let gap=999,same=0,hsRun=0;try{gsWith(gid
 function cddDemand(gid,sen,ctx){const fb=S&&S.fb;if(!fb||!Array.isArray(fb.segs)||!fb.segs.length)return null;ctx=ctx||{};const senS=new Set(sen||[]),cen=ctx.center;
  const q=cdmCl(ctx.q??.55,0,1.3),base=(q-.55)*.6+((ctx.comp??1)-1)*.6+(ctx.cpop!=null?(ctx.cpop-50)/400:0)+(ctx.promo||0)+(ctx.prevQ!=null?(ctx.prevQ-.55)*.3:0),fat=ctx.fat||0;
  let buyers=0,copies=0,casual=0,fans=0;const by={casual:{buyers:0,copies:0,fans:0},oshi:{buyers:0,copies:0,fans:0},dedicated:{buyers:0,copies:0,fans:0},hardcore:{buyers:0,copies:0,fans:0}},R=ctx.rnd||Math.random;
- fb.segs.forEach(s=>{const N=typeof fdSegGroupN=='function'?fdSegGroupN(s,gid):s.n;if(!N)return;fans+=N;if(s.ft=='casual')casual+=N;if(s.ft=='dormant'||!CDM_P0[s.ft])return;
+ const NN=fb.segs.map(s=>typeof fdSegGroupN=='function'?fdSegGroupN(s,gid):s.n),cnt={},CE=ceCtx(NN.reduce((a,n,i)=>{const t=fb.segs[i].ft;cnt[t]=(cnt[t]||0)+(n||0);return a+(n||0)},0),cnt);let act=0,cN=0; // who is still a buyer in a fanbase of this size (cd-economy.js)
+ fb.segs.forEach((s,si)=>{const N=NN[si];if(!N)return;fans+=N;if(s.ft=='casual')casual+=N;if(s.ft=='dormant'||!CDM_P0[s.ft])return;
   let I=base;if(s.k!=null){I+=senS.has(s.k)?.2:-.15;if(cen!=null&&s.k==cen)I+=.15}let on=0;for(const j in s.o)if(senS.has(+j))on++;I+=Math.min(.12,on*.04);
-  const p=cdmProb(s.ft,I-fat*.6,s.loy),b=Math.min(N*.95,N*p*(ctx.pf?ctx.pf(s.ft,s.sp,s.loy):1)),c=b*cdmCopies(s.ft,I,{types:ctx.types,hs:ctx.hs,sp:s.sp,fat});buyers+=b;copies+=c;const z=by[s.ft];z.buyers+=b;z.copies+=c;z.fans+=N;
+  const p=cdmProb(s.ft,I-fat*.6,s.loy),w=ceBuy(s,CE),b=Math.min(N*.95,N*p*w*(ctx.pf?ctx.pf(s.ft,s.sp,s.loy):1)),c=b*cdmCopies(s.ft,I,{types:ctx.types,hs:ctx.hs,sp:s.sp,fat});buyers+=b;copies+=c;act+=c;cN+=w>0?c/w*ceHabit(s)*CE.riv[s.ft]:0;const z=by[s.ft];z.buyers+=b;z.copies+=c;z.fans+=N;
   if(ctx.commit&&b>=.5){s.h=s.h||{};s.h.cdb=Math.round((s.h.cdb||0)+b);s.h.cdc=Math.round((s.h.cdc||0)+c);s.cdl=S.day}});
  const pub=cdmPublic(fans*.5+(ctx.buzz||0)*400,q,1+(ctx.promo||0))*(ctx.pf?ctx.pf('pub',50,50):1),noise=cdmCl(1+((R()+R()+R())/3-.5)*.16,.88,1.12);
  Object.values(by).forEach(z=>{z.buyers=Math.round(z.buyers);z.copies=Math.round(z.copies)});
- return{units:Math.round((copies+pub)*noise),fanCopies:Math.round(copies*noise),buyers:Math.round(buyers),pub:Math.round(pub*noise),casual,fans,fat:+fat.toFixed(2),by}}
+ return{units:Math.round((copies+pub)*noise),fanCopies:Math.round(copies*noise),buyers:Math.round(buyers),pub:Math.round(pub*noise),casual,fans,reach:+(cN>0?Math.min(1,act/cN):1).toFixed(3),fat:+fat.toFixed(2),by}}
 function cddCtx(p,mn){const gid=typeof gsAg=='function'?gsAg():0,L=(mn.slots||[]).filter(Boolean),ctx={types:(p.types||[]).length||1};
  try{const RC=seRecep(mn),E=RC.E||{};ctx.q=((+E.comp||60)/100)*.5+((E.abil&&+E.abil.all)||50)/100*.5;ctx.comp=RC.comp||1}catch(e){ctx.q=.55}
  const c=get(mn.center);ctx.center=mn.center;ctx.cpop=c?c.pop:null;try{ctx.hs=!!(typeof hsOn=='function'&&hsOn(p))}catch(e){}
@@ -10576,7 +10648,7 @@ function cddCtx(p,mn){const gid=typeof gsAg=='function'?gsAg():0,L=(mn.slots||[]
 {const f=doRelease;doRelease=function(){const p=S&&S.pj;let D=null,mn=null,C=null;try{if(p&&p.status=='producing'){mn=S.songs[p.mainId];if(mn){C=cddCtx(p,mn);D=cddDemand(C.gid,C.L,{...C.ctx,commit:1})}}}catch(e){console.error(e);D=null}
  const n=S.singles.length,r=f.apply(this,arguments);
  try{const x=S.singles[n];if(x&&D&&D.fans>0){const u=Math.max(0,D.units);x.sales=u;if(x.cd){const r0=x.cd.units||1;x.cd.units=u;x.cd.orders=Math.max(1,Math.round(D.buyers+D.pub));if(x.cd.tickets)x.cd.tickets=Math.round(x.cd.tickets*u/r0)}
-  x.cdd={units:u,buyers:D.buyers,pub:D.pub,casual:D.casual,fans:D.fans,fat:D.fat,by:D.by};S.fb.relQ[C.gid]=+C.ctx.q.toFixed(3)}}catch(e){console.error(e)}return r}}
+  x.cdd={units:u,buyers:D.buyers,pub:D.pub,casual:D.casual,fans:D.fans,fat:D.fat,by:D.by,reach:D.reach};S.fb.relQ[C.gid]=+C.ctx.q.toFixed(3)}}catch(e){console.error(e)}return r}}
 
 </script>
 <script>
@@ -11991,7 +12063,7 @@ const _rpSched=scheduleSingle;scheduleSingle=function(p){const r=_rpSched.apply(
 // ---- album release --------------------------------------------------------------------------
 function plAlbumRelease(){const p=S.pj;if(!p||p.status!='producing'||!plAlb(p))return;const ids=plTracks(p),reu=new Set(ids.filter(i=>S.songs[i].rel)),nw=ids.filter(i=>!reu.has(i));p.status='released';
  const ps=ids.map(i=>avg((S.songs[i].slots||[]).filter(x=>x).map(j=>get(j)?.pop||0))||0);let sales=0;
- const calc=()=>{sales=Math.min(CD_MAX,Math.round((avg(ps)*80+S.fans*.1)*(.8+.05*ids.length)*rnd(90,115)/100*seAlbumF(ids)))};if(typeof fbWith=='function')fbWith('album',calc);else calc();if(!Number.isFinite(sales))sales=0;
+ const calc=()=>{sales=Math.round((avg(ps)*80+S.fans*.1*ceReach(S.fans))*(.8+.05*ids.length)*rnd(90,115)/100*seAlbumF(ids))};if(typeof fbWith=='function')fbWith('album',calc);else calc();if(!Number.isFinite(sales))sales=0;
  const rev=sales*250,fans=Math.round(sales*.15);earn(rev,'Album sales: '+p.title);S.fans+=fans;const rl=[];
  nw.forEach(i=>{const o=S.songs[i];rl.push(...grantRep(o,2+sales/3000));o.rel='Album: '+p.title;o.relDay=S.day});
  const covers={};p.types.forEach(t=>{covers[t.name]=JSON.parse(JSON.stringify(S.cov[t.name]));delete S.cov[t.name]});covers['Album Cover']=covers['Album Cover']||covers[p.types[0].name];
@@ -12960,7 +13032,7 @@ function geCerHtml(e){GE_CTX=e;const St=geSteps(e),i=Math.min(e.cp.i,St.length-1
  const shown=St.slice(0,i+(s.k=='r'&&e.cp.rv?1:0)).filter(z=>z.k=='r').map(z=>geRow(e,z.id));
  if(s.k=='open'){body=`<div class="gestage op"><div class="gekicker">IDOLVERSE48 · ${esc(S.co)}</div><h1 class="getitle">${esc(e.name)}</h1><div class="gesub">Ranking Announcement Ceremony</div><div class="geven">${esc(ven)} · ${longDate(e.cer.day)}</div><div class="gecap">👗 ${esc((e.czS&&e.czS.name)||geCosName(e))}</div><div class="gecrowd">${e.final.rows.filter(r=>!r.withdrawn).map(r=>`<span>${gePor(snap(r.id),0,46)}</span>`).join('')}</div><p class="gecap">${e.final.rows.filter(r=>!r.withdrawn).length} candidates · ${nR} ranked positions · ${e.groups.length} ranking group${e.groups.length>1?'s':''}</p></div>`;act=btn('CONTINUE','geCerGo()')}
  else if(s.k=='host'){body=`<div class="gestage"><div class="gekicker">Host</div><h2 class="geh">“Good evening, everyone!”</h2><p class="gemc">Welcome to the ${esc(e.name)} of ${esc(S.co)}! Tonight, the votes of our fans decide who stands where. Every CD bought for “${esc(e.title||'')}” was a voice — and tonight those voices will be heard, from the last ranked position to the very top.</p><p class="gemc">Members, are you ready? Fans, please give them your loudest cheer!</p></div>`;act=btn('CONTINUE','geCerGo()')}
- else if(s.k=='ann'){const R=geRanges(e);body=`<div class="gestage"><div class="gekicker">Election Announcement</div><h2 class="geh">The votes have been counted</h2><div class="gekpi">${[['Total CD sales',e.final.sales],['Voting tokens',e.final.tokens],['Votes cast',e.final.cast],['Expired tokens',e.final.expired]].map(([a,b])=>`<div><small>${a}</small><b>${(b||0).toLocaleString()}</b></div>`).join('')}</div><div class="gegrps">${e.groups.map((g,k)=>`<div><b>${esc(g.name)}</b><span>${ordN(R[k][0])} – ${ordN(R[k][1])}</span></div>`).join('')}</div><p class="gemc">We will now announce the rankings, starting from ${ordN(nR)} place.</p></div>`;act=btn('BEGIN THE RANKING','geCerGo()')}
+ else if(s.k=='ann'){const R=geRanges(e);body=`<div class="gestage"><div class="gekicker">Election Announcement</div><h2 class="geh">The votes have been counted</h2><div class="gekpi">${(e.final.ch?[['Total CD sales',e.final.sales],['CD serial votes',e.final.ch.cdV],['Mobile votes',e.final.ch.mV],['Total valid votes',e.final.cast]]:[['Total CD sales',e.final.sales],['Voting tokens',e.final.tokens],['Votes cast',e.final.cast],['Expired tokens',e.final.expired]]).map(([a,b])=>`<div><small>${a}</small><b>${(b||0).toLocaleString()}</b></div>`).join('')}</div><div class="gegrps">${e.groups.map((g,k)=>`<div><b>${esc(g.name)}</b><span>${ordN(R[k][0])} – ${ordN(R[k][1])}</span></div>`).join('')}</div><p class="gemc">We will now announce the rankings, starting from ${ordN(nR)} place.</p></div>`;act=btn('BEGIN THE RANKING','geCerGo()')}
  else if(s.k=='r'){const r=geRow(e,s.id),g=e.groups[r.gi];if(!e.cp.rv){body=`<div class="gestage pre"><div class="gerkg">${esc(g?g.name:'')}</div><div class="gernum">${ordN(r.rank).replace(/(\d+)/,'<b>$1</b>')}</div><div class="gerl">PLACE</div><p class="gemc">${r.rank==1?'And now… the winner of the '+esc(e.name)+'…':r.rank<=3?'The top three… '+ordN(r.rank)+' place goes to…':r.center?'The Center of '+esc(g.name)+'… '+ordN(r.rank)+' place goes to…':ordN(r.rank)+' place goes to…'}</p><div class="gedrum"><i></i><i></i><i></i></div></div>`;act=btn('REVEAL RANKING','geCerGo()','p gold')}
   else{const fx=(e.fx||{})[r.id]||{};body=`<div class="gestage rv top${r.top}"><div class="gelight"></div><div class="gecard"><div class="gefigw">${geFig(snap(r.id),r.top,{ex:r.top?3:2})}${r.top?`<div class="gecape">${GE_CAPE[r.top].n}</div>`:''}</div><div class="geinfo"><div class="gerkg">${esc(g.name)}${r.center?` · <span class="gecen">Center</span>`:''}</div><div class="gernum sm">${ordN(r.rank).replace(/(\d+)/,'<b>$1</b>')} <span>PLACE</span></div><div class="gename">${esc(r.stage)}</div><div class="gemeta">${geMeta(r)}</div><div class="gevotes"><b>${r.votes.toLocaleString()}</b> votes</div><div>${geChg(r)} <span class="st">${gePrevTxt(r)}</span></div>${fx.speech?`<blockquote class="gesp" data-vm="${r.id}">${esc(fx.speech)}</blockquote><div class="gemood">${WL.mood[fx.mood][0]} ${esc(fx.mood)} · ${esc(fx.sitTxt||'')}</div>`:''}</div></div></div>`;act=btn(i+1<St.length&&St[i+1].k=='r'?'NEXT MEMBER':'CONTINUE','geCerGo()')}}
  else if(s.k=='centers'){body=`<div class="gestage"><div class="gekicker">Group Center Announcement</div><h2 class="geh">The Centers of ${esc(e.name)}</h2><div class="gecens">${geLineups(e).map(L=>{const r=geRow(e,L.ids[0]);return`<div class="gecenc top${r.top}">${geFig(snap(r.id),r.top,{w:120})}<b>${esc(L.name)}</b><span>${esc(r.stage)} · ${ordN(r.rank)}</span><small>${L.gi==0?'Main song Center of the next single':'Center of a coupling song of the next single'}</small></div>`}).join('')}</div></div>`;act=btn('CONTINUE','geCerGo()')}
@@ -13003,7 +13075,7 @@ function gePrelimHtml(e){const PL=e.prelim||[];if(!PL.length)return'';const k=Ma
  ${P.inn&&P.inn.length?`<p class="st">Newly in the ranking: ${P.inn.map(id=>esc((get(id)||{}).name||'')).join(', ')}</p>`:''}${P.out&&P.out.length?`<p class="st">Left the ranking: ${P.out.map(id=>esc((get(id)||{}).name||'')).join(', ')}</p>`:''}
  <div class="geprg">${grp}</div>${un.length?`<details><summary class="st">Outside the ranked positions (${un.length})</summary>${un.map(row).join('')}</details>`:''}<p class="st">Preliminary rankings can change until voting closes. Final results are revealed only at the ceremony.</p></div>`}
 function geDashHtml(e){const x=geSingleOf(e),T=e.tokens||0,C=e.cast||0,last=(e.daily||[]).at(-1)||{sales:0,votes:0},closed=e.st!='voting',left=Math.max(0,e.vEnd-S.day),pr=Math.min(100,Math.round(100*(Math.min(S.day,e.vEnd)-e.vStart+1)/(e.vEnd-e.vStart+1)));
- return`<div class="gekg">${geKpi('Total CD sales',(x?x.cd.units:0).toLocaleString(),x?'“'+esc(x.title)+'”':'')}${geKpi('Voting tokens generated',T.toLocaleString(),'1 CD = 1 token')}${geKpi('Votes cast',C.toLocaleString(),T?Math.round(100*C/T)+'% of tokens':'')}${geKpi(closed?'Expired tokens':'Unused tokens',(closed?e.expired:T-C).toLocaleString(),closed?'unused at close':'held by fans')}${geKpi('Remaining voting time',closed?'Closed':left+' day'+(left!=1?'s':''),(closed?'closed ':'closes ')+longDate(e.vEnd))}${geKpi('Latest daily CD sales','+'+(+last.sales||0).toLocaleString(),last.day!=null?jd(last.day):'')}${geKpi('Latest daily votes','+'+last.votes.toLocaleString(),'voting activity')}</div>
+ return`<div class="gekg">${geKpi('Total CD sales',(x?x.cd.units:0).toLocaleString(),x?'“'+esc(x.title)+'”':'')}${geKpi('Voting tokens generated',T.toLocaleString(),e.mob?'CD codes + mobile rights':'1 CD = 1 token')}${geKpi('Votes cast',C.toLocaleString(),T?Math.round(100*C/T)+'% of tokens':'')}${geKpi(closed?'Expired tokens':'Unused tokens',(closed?e.expired:T-C).toLocaleString(),closed?'unused at close':'held by fans')}${geKpi('Remaining voting time',closed?'Closed':left+' day'+(left!=1?'s':''),(closed?'closed ':'closes ')+longDate(e.vEnd))}${geKpi('Latest daily CD sales','+'+(+last.sales||0).toLocaleString(),last.day!=null?jd(last.day):'')}${geKpi('Latest daily votes','+'+last.votes.toLocaleString(),'voting activity')}</div>
  <div class="c"><div class="row"><b>Voting period</b><span class="st">${longDate(e.vStart)} → ${longDate(e.vEnd)}</span><span style="flex:1"></span><span class="st">Votes cast ${C.toLocaleString()} + ${closed?'expired':'unused'} ${(T-C).toLocaleString()} = ${T.toLocaleString()} tokens</span></div><div class="gepb"><i style="width:${pr}%"></i></div>${geChart(e)}${(e.news||[]).length?`<ul class="ms genews">${e.news.slice(-4).reverse().map(n=>`<li>📈 ${jd(n.day)} — ${esc(n.txt)}</li>`).join('')}</ul>`:''}</div>
  ${closed?`<div class="c gesealed"><span class="gefinb">FINAL RESULTS</span><h3>Sealed until the announcement ceremony</h3><p class="st">The final ranking was locked when voting closed on ${longDate(e.vEnd)} and cannot change. It will be revealed place by place at the ceremony.</p></div>`:''}${gePrelimHtml(e)}`}
 function geSchedHtml(e){const D=geDates(e);if(ui.gecd==null||!D.includes(+ui.gecd))ui.gecd=D[0];ui.gecv=ui.gecv||GE_VEN[1].id;const v=GE_VEN.find(z=>z.id==ui.gecv);
@@ -13175,7 +13247,7 @@ function geSupHtml(e){const live=geLive(e),PS=new Set(live),T=Math.max(1,e.vEnd-
  const mx=Math.max(1,...rows.map(r=>r.k+r.o)),row=r=>{const L=geLvl(avgA?r.a/avgA:1),mot=r.mn?r.mk/r.mn:1,cpb=r.qn?r.q/r.qn:0;return`<div class="gesr"><span class="geprk">${RK.get(r.id)?ordN(RK.get(r.id)):'—'}</span>${ptc(r.m,32)}<b>${esc(r.m.stage||r.m.name)}</b>
   <span class="gesfan" title="Unique supporters (people), not votes"><i style="width:${Math.round(100*(r.k+r.o)/mx)}%"></i><em><span class="gek2">♥ ${(r.k+r.o).toLocaleString()}</span><span> · Kami Oshi ${r.k.toLocaleString()}</span></em></span>
   <span class="gesbuy">${r.k?`~${Math.min(97,Math.round(100*r.b/Math.max(1,r.k)))}% buy · ≈${cpb<1.5?'1':cpb<10?cpb.toFixed(1):Math.round(cpb)} CDs each over the election`:'no Kami Oshi fans'}</span><span class="gelvl ${L[1]}">${L[0]}</span><span class="gemot">${mot>1.08?'🔥 Rallying':mot<.92?'😌 Confident':'Steady'}</span></div>`};
- return`<div class="c gesup"><h3>Fan support &amp; buying behaviour</h3><p class="st">♥ Fanbase = unique supporters (Kami Oshi and Oshi fans, each person counted once). It is not a vote count: votes come only from the CDs those fans actually buy. Activity and CDs per buyer are estimates from loyalty, engagement and spending power.</p>
+ return`<div class="c gesup"><h3>Fan support &amp; buying behaviour</h3><p class="st">♥ Fanbase = unique supporters (Kami Oshi and Oshi fans, each person counted once). It is not a vote count: votes come only from the CDs and mobile voting rights those fans actually buy. Activity and CDs per buyer are estimates from loyalty, engagement and spending power.</p>
   <div class="gesr gesh"><span>Rank</span><span></span><span>Member</span><span>♥ Fanbase · Kami Oshi</span><span>Kami Oshi fans buying</span><span>Activity</span><span>Fan mood</span></div>${rows.slice(0,24).map(row).join('')}${rows.length>24?`<details><summary class="st">More members (${rows.length-24})</summary>${rows.slice(24).map(row).join('')}</details>`:''}<p class="st">Rank = latest preliminary result. Exact vote totals stay hidden until the ceremony.</p></div>`}
 {const f=gePrelimHtml;gePrelimHtml=function(e){const PL=e.prelim||[];if(!e.v2||!PL.length)return f.apply(this,arguments);const k=Math.min(PL.length-1,ui.gep==null?PL.length-1:ui.gep),P=PL[k];if(!P.v2)return f.apply(this,arguments);
  const prev=gePre2(e).filter(z=>z.n2<P.n2).at(-1),P0=new Map(prev?prev.rows.map(r=>[r.id,r.rank]):[]),R=geRanges(e),rk=P.rows.filter(r=>r.rank),mo=P.mot||{};
@@ -16363,13 +16435,14 @@ const SE_MAXPRE=90,SE_LONG=31,SE_PRICE=300;
 const seDayOf=(y,m)=>dateDay(new Date(y,m,1)),seMk=d=>{const t=dayDate(d);return t.getFullYear()*12+t.getMonth()},seMkName=mk=>new Date(Math.floor(mk/12),mk%12,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const seMkRange=mk=>[seDayOf(Math.floor(mk/12),mk%12),seDayOf(Math.floor(mk/12),mk%12+1)-1];
 // ---- editions of a single plan ---------------------------------------------------------------------------------------
+const SE_NOLIM=999999999; // longest stock number that can be typed (not a sales limit)
 const seEdKey=(p,e)=>{const t=p.types[e.ti];return t?(e.kind=='lim'?t.name+' Limited':t.name):'?'};
 const seEdName=(p,e)=>{const t=p.types[e.ti];return`${t?t.name:'?'} — ${e.kind=='lim'?'Limited Edition':'Regular Edition'}`};
 function seEst(p){try{const mn=S.songs[p.mainId],L=(mn.slots||[]).filter(Boolean).map(get).filter(Boolean),pop=L.length?avg(L.map(m=>m.pop)):30;return Math.max(1000,Math.round((pop*90+S.fans*.12)*(L.length/16+.5)*(1+.15*(p.types.length-1))))}catch(e){return 5000}}
 function seSale(p){if(!p||plAlb&&plAlb(p))return null;if(!p.sale)p.sale={eds:[],hsDay:null};const SL=p.sale;SL.eds=SL.eds.filter(e=>p.types[e.ti]);p.types.forEach((t,i)=>{if(!SL.eds.some(e=>e.ti==i&&e.kind=='reg'))SL.eds.push({id:'ed'+(++S.sid),ti:i,kind:'reg',m:'qty',cap:Math.max(10000,Math.round(seEst(p)*3/1000)*1000),od:0,len:30})});SL.eds.sort((a,b)=>a.ti-b.ti||(a.kind=='reg'?-1:1));return SL}
 const seRel=p=>{const mn=S.day+(CFG.prodDays||28);return p.releaseDay!=null?p.releaseDay:(p.relPick!=null&&p.relPick>=mn?p.relPick:mn)};
 function seEdSet(id,k,v){const p=S.pj,SL=seSale(p);if(!SL)return;if(p.status=='released')return;const e=SL.eds.find(z=>z.id==id);if(!e)return;const R=seRel(p);
- if(k=='m')e.m=v=='pre'?'pre':'qty';else if(k=='cap'){const n=Math.round(+v);if(!(n>=1))return toast('The stock must be at least 1 CD.','err');e.cap=Math.min(5000000,n)}
+ if(k=='m')e.m=v=='pre'?'pre':'qty';else if(k=='cap'){const n=Math.round(+v);if(!(n>=1))return toast('The stock must be at least 1 CD.','err');e.cap=Math.min(SE_NOLIM,n)}
  else if(k=='open'){const d=dateDay(new Date(v+'T00:00:00'));if(!Number.isFinite(d))return;if(d<R)return toast(`Pre-orders open on Release Day (${jd(R)}) at the earliest.`,'err');const close=R+e.od+e.len-1;e.od=d-R;e.len=Math.max(1,Math.min(SE_MAXPRE,close-d+1))}
  else if(k=='close'){const d=dateDay(new Date(v+'T00:00:00'));if(!Number.isFinite(d))return;const o=R+e.od,n=d-o+1;if(n<1)return toast('The closing date must be after the opening date.','err');if(n>SE_MAXPRE)return toast(`A pre-order can last at most ${SE_MAXPRE} days (until ${jd(o+SE_MAXPRE-1)}).`,'err');e.len=n}
  render()}
@@ -16398,7 +16471,7 @@ let SE_HS=null;
   const nT=p.types.length,both=ti=>SL.eds.some(e=>e.ti==ti&&e.kind=='lim');
   x.sale={eds:SL.eds.map(e=>{const key=seEdKey(p,e),sh=(1/nT)*(both(e.ti)?(e.kind=='lim'?.42:.58):1),F=x.dem*sh,o=R+(e.m=='pre'?e.od:0),c=e.m=='pre'?o+e.len-1:null;
    if(e.kind=='lim'&&S.cov[key]){x.covers[key]=JSON.parse(JSON.stringify(S.cov[key]));delete S.cov[key]}
-   return{id:e.id,type:p.types[e.ti].name,kind:e.kind,name:seEdName(p,e),cover:e.kind=='lim'?key:p.types[e.ti].name,m:e.m,cap:e.m=='qty'?e.cap:null,open:o,close:c,F:Math.round(F),P:e.m=='pre'?Math.round(F*(1+.45*Math.log(1+e.len/7))):null,sold:0,fr:0,st:e.m=='pre'?(o>R?'upcoming':'open'):'selling'}}),last:null,fc:0};
+   return{id:e.id,type:p.types[e.ti].name,kind:e.kind,name:seEdName(p,e),cover:e.kind=='lim'?key:p.types[e.ti].name,m:e.m,cap:e.m=='qty'?e.cap:null,open:o,close:c,F:Math.round(F),P:e.m=='pre'?Math.round(F*cePre(e.len,(x.cdd||{}).reach)):null,sold:0,fr:0,st:e.m=='pre'?(o>R?'upcoming':'open'):'selling'}}),last:null,fc:0};
   seDay(x,R);
   if(ui.mod&&ui.mod.t=='html'){ui.mod.h=ui.mod.h.replace(/Sales <b>[\d,]+<\/b><br>Revenue <b>[^<]*<\/b> · Fans <b>[^<]*<\/b>/,`Release-day sales <b>${x.cd.units.toLocaleString()}</b> CDs <span class="st">(sales continue edition by edition)</span>`)+seSaleBox(x)}
  }catch(e){console.error(e)}return r}}
@@ -16408,7 +16481,6 @@ function seDay(x,d){const SL=x&&x.sale;if(!SL||SL.last!=null&&SL.last>=d)return 
  SL.eds.forEach(e=>{let n=0;if(e.m=='qty'){if(e.st!='selling')return;const t=d-x.relDay;const dm=e.F*seCurve(t)*(t>0?.85+Math.random()*.3:1)+e.fr;n=Math.floor(dm);e.fr=dm-n;n=Math.min(n,e.cap-e.sold);e.sold+=n;if(e.sold>=e.cap){e.st='soldout';e.soldDay=d;SE_Q.push({k:'sold',rid:x.rid,id:e.id,gid:gsAg()})}else if(t>210){e.st='ended';e.endDay=d}}
   else{if(e.st=='closed')return;if(d<e.open){e.st='upcoming';return}e.st='open';const T=e.close-e.open+1,i=d-e.open,w=T==1?1:i==0?.25:i==T-1?.12:(T>2?.63/(T-2):.75);const dm=e.P*w*(T>1?.85+Math.random()*.3:1)+e.fr;n=Math.floor(dm);e.fr=dm-n;e.sold+=n;if(d>=e.close){e.st='closed';e.closedDay=d;SE_Q.push({k:'pre',rid:x.rid,id:e.id,gid:gsAg()})}}
   e.dl=e.dl||{};if(n)e.dl[d]=(e.dl[d]||0)+n;tot+=n});
- {const room=Math.max(0,CD_MAX-(x.sales||0));if(tot>room){let cut=tot-room;SL.eds.slice().reverse().forEach(e=>{const t=(e.dl&&e.dl[d])||0;if(!t||cut<=0)return;const c=Math.min(t,cut);e.dl[d]-=c;e.sold-=c;cut-=c});tot=room}if((x.sales||0)+tot>=CD_MAX)SL.eds.forEach(e=>{if(e.m=='pre'){if(e.st=='open'){e.st='closed';e.closedDay=d;e.close=Math.min(e.close,d);SE_Q.push({k:'pre',rid:x.rid,id:e.id,gid:gsAg()})}else if(e.st=='upcoming'){e.st='closed';e.closedDay=d}}else if(e.st=='selling'){e.st='ended';e.endDay=d}})}
  if(tot){x.dsl[d]=(x.dsl[d]||0)+tot;x.sales+=tot;x.cd.units+=tot;x.cd.orders+=Math.max(1,Math.round(tot/1.05));if(x.seHs)x.cd.tickets+=tot;const rev=tot*crNetX(x);x.rev+=rev;SL.pr=(SL.pr||0)+rev;if(x.price)SL.pg=(SL.pg||0)+tot*x.price;const fr=tot*.2+SL.fc,nf=Math.floor(fr);SL.fc=fr-nf;x.fans+=nf;S.fans+=nf}
  // revenue is booked once a week (and when the last edition stops selling) to keep the ledger short
  const live=SL.eds.some(e=>e.st=='selling'||e.st=='open'||e.st=='upcoming');if(SL.pr&&((d-x.relDay)%7==0||!live)){FIN_GROSS=SL.pg||null;try{earn(SL.pr,`CD sales: ${x.title}`)}finally{FIN_GROSS=null}SL.pr=0;SL.pg=0}return tot}
@@ -19476,10 +19548,9 @@ function capHist(gid){const g=grp(gid);const L=(S.capH||[]).filter(r=>r.gid==gid
 </script>
 <script>
 // =====================================================================================
-//  Economy & fanbase safety — CD cap, diminishing fan growth, Kami Oshi / Oshi balance, NaN repair
+//  Economy & fanbase safety — diminishing fan growth, Kami Oshi / Oshi balance, NaN repair
 // -------------------------------------------------------------------------------------
-//  · CD_MAX (5,000,000) per single / album / election single: release day, daily edition sales,
-//    album sales and election CD buying never go above it (game-systems.js, sales.js, here).
+//  · CD sales have no ceiling: how many CDs a very large fanbase buys is decided in cd-economy.js.
 //  · Fan growth slows down as the fanbase gets very large (every fan gain goes through fbSync):
 //    gain × 1 / (1 + (fans / 2.5M)^1.3) — about 77% at 1M fans, 50% at 2.5M, 29% at 5M.
 //  · Kami Oshi adoption: each month some fans who only have Oshi choose their favourite Oshi as
@@ -19489,11 +19560,9 @@ function capHist(gid){const g=grp(gid);const L=(S.capH||[]).filter(r=>r.gid==gid
 //    invalid numbers, so averages never show NaN.
 // =====================================================================================
 const FAN_SOFT=2500000;
-// ---- 1. election CDs: the election single obeys the same 5M cap -----------------------------------------------------------
+// ---- 1. release-day purchases of an election single are being given to the candidates (flag used by ge-vote4.js) --------------
 let GE_REL=0;
 {const f=geRelAttr;geRelAttr=function(){GE_REL++;try{return f.apply(this,arguments)}finally{GE_REL--}}}
-{const f=geGive;geGive=function(e,P,u,FW){if(GE_REL||!e||!(u>0))return f.apply(this,arguments);try{const x=geSingleOf(e),base=x&&x.cd?x.cd.units|0:0,key=S.day+':'+base;if(e._cd!=key){e._cd=key;e._cu=0}const room=Math.max(0,CD_MAX-base-(e._cu|0));if(u>room)u=room;e._cu=(e._cu|0)+u;if(u<=0)return 0}catch(x){}return f.call(this,e,P,u,FW)}}
-{const f=geDemand;geDemand=function(e,x){const u=f.apply(this,arguments);try{return Math.max(0,Math.min(u,CD_MAX-((x&&x.cd&&x.cd.units)|0)))}catch(z){return u}}}
 // ---- 2. diminishing fan growth for very large fanbases ------------------------------------------------------------------
 {const f=fbSync;fbSync=function(){try{const fb=S&&S.fb;if(fb&&!FBW&&Number.isFinite(S.fans)&&Number.isFinite(fb.lastS)){const d=S.fans-fb.lastS;if(d>0){const damp=1/(1+Math.pow(Math.max(0,fb.lastS)/FAN_SOFT,1.3));S.fans=fb.lastS+Math.round(d*damp)}}}catch(e){}return f.apply(this,arguments)}}
 // ---- 3. repair invalid numbers in fan segments --------------------------------------------------------------------------
@@ -23758,9 +23827,9 @@ function rvCenter(a,r){const M=rvAct(a);if(!M.length)return null;const W=M.map(s
 // fans follow the results: buyers and listeners become fans, a soft market ceiling, one decay per artist and week
 // rival CD sales: the same fan purchase model as the player's singles (cd-demand.js) with the act's own fanbase,
 // fan mix, spending power, Types and incentives; release quality, momentum and the Center are the interest
-function rvCds(a,q,hype,cen,gap){const X=a.mix||RV_MIX[a.cat]||RV_MIX.fidol,N=a.fans||0,I=(q-1)*.8+(hype-1)*.5+(cen-1)*.5,fat=gap<45?.35:gap<70?.2:gap<95?.08:0,idol=['fidol','midol'].includes(a.cat);
+function rvCds(a,q,hype,cen,gap){const X=a.mix||RV_MIX[a.cat]||RV_MIX.fidol,N0=a.fans||0,N=N0*ceReach(N0),I=(q-1)*.8+(hype-1)*.5+(cen-1)*.5,fat=gap<45?.35:gap<70?.2:gap<95?.08:0,idol=['fidol','midol'].includes(a.cat);
  const M=cdModel({casual:N*Math.max(0,1-X.r-X.d-X.h),oshi:N*X.r,dedicated:N*X.d,hardcore:N*X.h},I,{types:a.types||(idol?3:a.cat=='kpop'?2:1),hs:a.hsk!=null?!!a.hsk:idol,sp:a.sp||(idol?55:45),loy:a.loy||55,fat});a.cpb=M.buyers?M.copies/M.buyers:1.5;
- return M.copies+cdmPublic(N*.5,.55+(q-1)*.6,hype)}
+ return M.copies+cdmPublic(N0*.5,.55+(q-1)*.6,hype)}
 indFansAfter=function(w,rows){const I=S.ind,G={};rows.forEach(x=>{const a=I.A[x.r.aid];if(!a||a.cat=='player')return;G[a.id]=(G[a.id]||0)+((x.cd/Math.max(1,a.cpb||1.5))*.06+x.st*.0004)*(x.r.q||1)});
  Object.values(I.A).forEach(a=>{if(a.cat=='player'||a.st=='disbanded')return;const sat=Math.max(.04,1-a.fans/RV_CEIL),g=(G[a.id]||0)*sat*(a.st=='hiatus'?.3:1);a.fans=Math.max(200,Math.round(a.fans*(1-(a.st=='hiatus'?.003:.0009))+g))});
  if(w%4==0){Object.values(I.A).forEach(indLife);try{rvMonth()}catch(e){console.error(e)}}
@@ -25667,7 +25736,7 @@ function gxCer(e,h){const St=geSteps(e),i=Math.min(e.cp.i,St.length-1),s=St[i],r
  const wide=o=>`<div class="gxshot">${gxWide(e,{seated,throne:onThrone,...o})}</div>`;
  if(s.k=='open'){const ven=e.cer?e.cer.vn:'';body=wide({hosts:'both'})+`<div class="gxpanel op"><div class="gekicker">IDOLVERSE48 · ${esc(S.co)}</div><h1 class="getitle"${String(e.name).length>36?' style="font-size:clamp(20px,3.6vw,38px)"':''}>${esc(e.name)}</h1><div class="gesub">Ranking Announcement Ceremony</div><div class="geven">${esc(ven)} · ${longDate(e.cer.day)}</div><div class="gecap">👗 ${esc((e.czS&&e.czS.name)||geCosName(e))}</div>${lines}<div class="gecrowd">${e.final.rows.filter(r=>!r.withdrawn).map(r=>`<span>${gePor(snap(r.id),0,46)}</span>`).join('')}</div><p class="gecap">${e.final.rows.filter(r=>!r.withdrawn).length} candidates · ${e.final.rows.filter(r=>r.rank).length} ranked positions · ${e.groups.length} ranking group${e.groups.length>1?'s':''}</p></div>`}
  else if(s.k=='host'){body=`<div class="gxshot">${gxHostShot(e,'both')}</div><div class="gxpanel"><div class="gekicker">${gpT('Your hosts','พิธีกร')}</div><h2 class="geh">“Good evening, everyone!”</h2>${lines}</div>`}
- else if(s.k=='ann'){const R=geRanges(e);body=wide({hosts:'both',screen:[gpT('THE VOTES ARE IN','ผลโหวตมาแล้ว'),`${(e.final.cast||0).toLocaleString()} VOTES`,e.name]})+`<div class="gxpanel"><div class="gekicker">Election Announcement</div><h2 class="geh">The votes have been counted</h2><div class="gekpi">${[['Total CD sales',e.final.sales],['Voting tokens',e.final.tokens],['Votes cast',e.final.cast],['Expired tokens',e.final.expired]].map(([a,b])=>`<div><small>${a}</small><b>${(b||0).toLocaleString()}</b></div>`).join('')}</div><div class="gegrps">${e.groups.map((g,k)=>`<div style="--gc:${gxGC(k)[0]}"><b>${esc(g.name)}</b><span>${ordN(R[k][0])} – ${ordN(R[k][1])}</span></div>`).join('')}</div>${lines}<p class="gemc">We will now announce the rankings, starting from ${ordN(e.final.rows.filter(r=>r.rank).length)} place.</p></div>`}
+ else if(s.k=='ann'){const R=geRanges(e);body=wide({hosts:'both',screen:[gpT('THE VOTES ARE IN','ผลโหวตมาแล้ว'),`${(e.final.cast||0).toLocaleString()} VOTES`,e.name]})+`<div class="gxpanel"><div class="gekicker">Election Announcement</div><h2 class="geh">The votes have been counted</h2><div class="gekpi">${(e.final.ch?[['Total CD sales',e.final.sales],['CD serial votes',e.final.ch.cdV],['Mobile votes',e.final.ch.mV],['Total valid votes',e.final.cast]]:[['Total CD sales',e.final.sales],['Voting tokens',e.final.tokens],['Votes cast',e.final.cast],['Expired tokens',e.final.expired]]).map(([a,b])=>`<div><small>${a}</small><b>${(b||0).toLocaleString()}</b></div>`).join('')}</div><div class="gegrps">${e.groups.map((g,k)=>`<div style="--gc:${gxGC(k)[0]}"><b>${esc(g.name)}</b><span>${ordN(R[k][0])} – ${ordN(R[k][1])}</span></div>`).join('')}</div>${lines}<p class="gemc">We will now announce the rankings, starting from ${ordN(e.final.rows.filter(r=>r.rank).length)} place.</p></div>`}
  else if(s.k=='r'){const r=geRow(e,s.id),g=e.groups[r.gi];
   if(!rv){cls='pre';body=wide({mic:'empty',hosts:i%2?'mix':'lucia',screen:['TOP '+r.rank,String(g?g.name:'').toUpperCase(),e.name],side:['TOP '+r.rank,g?g.name:'']})+`<div class="gxpanel pre"><div class="gerkg">${esc(g?g.name:'')}</div><div class="gernum">${geTopN(r.rank)}</div>${lines}<p class="gemc">${gxTh()?(r.rank==1?'และแล้ว… ผู้ชนะของ '+esc(e.name)+' คือ…':r.rank<=3?'สามอันดับแรก… อันดับที่ '+r.rank+' ได้แก่…':r.center?'เซ็นเตอร์ของ '+esc(g.name)+'… อันดับที่ '+r.rank+' ได้แก่…':'อันดับที่ '+r.rank+' ได้แก่…'):(r.rank==1?'And now… the winner of the '+esc(e.name)+'…':r.rank<=3?'The top three… '+ordN(r.rank)+' place goes to…':r.center?'The Center of '+esc(g.name)+'… '+ordN(r.rank)+' place goes to…':ordN(r.rank)+' place goes to…')}</p><div class="gedrum"><i></i><i></i><i></i></div></div>`}
   else{cls='rv top'+r.top;body=`<div class="gxshot gxcl">${gxClose(e,r)}</div><div class="gxpanel rv">${gxLower(e,r)}${lines}</div>`}}
@@ -28371,11 +28440,12 @@ function gqrHtml(e,P){const R=gqrR(e,P.n2);if(!R)return'';const n=P.n2,T=gqrT,id
 const GV4={BASE:{oshi:.09,dedicated:.28,hardcore:.52,collector:.52},MED:{oshi:1.1,dedicated:1.9,hardcore:3.3,collector:3.3},SIG:{oshi:.5,dedicated:.72,hardcore:.95,collector:.95},
  CAP:{oshi:12,dedicated:60,hardcore:250,collector:250},Q:[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200,250],HEAVY:10,MAXMED:{oshi:2,dedicated:4,hardcore:6.5,collector:6.5}};
 const gv4Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
-const GV4_D={};
+const GV4_D=new Map();
 // codes per participating voter: discrete heavy-tailed distribution, truncated at what she can afford
-function gv4Dist(ft,med,cap){med=Math.max(.6,Math.min(med,cap*.6));const k=ft+'|'+med.toFixed(2)+'|'+Math.round(cap);if(GV4_D[k])return GV4_D[k];const s=GV4.SIG[ft]||.6,Q=GV4.Q.filter(q=>q<=cap);if(!Q.length)Q.push(1);
- const P=Q.map((q,i)=>{const lo=i?Math.sqrt(Q[i-1]*q):0,hi=i<Q.length-1?Math.sqrt(q*Q[i+1]):Infinity;const a=lo>0?gv4Phi((Math.log(lo)-Math.log(med))/s):0,b=hi==Infinity?1:gv4Phi((Math.log(hi)-Math.log(med))/s);return Math.max(0,b-a)});
- const t=P.reduce((x,y)=>x+y,0)||1;for(let i=0;i<P.length;i++)P[i]/=t;const mean=Q.reduce((a,q,i)=>a+q*P[i],0);if(Object.keys(GV4_D).length>4000)for(const z in GV4_D)delete GV4_D[z];return GV4_D[k]={Q,P,mean}}
+const GV4_LN=GV4.Q.slice(0,-1).map((q,i)=>Math.log(Math.sqrt(q*GV4.Q[i+1]))); // boundaries between the quantity steps
+function gv4Dist(ft,med,cap){med=Math.max(.6,Math.min(med,cap*.6));let nq=0;while(nq<GV4.Q.length&&GV4.Q[nq]<=cap)nq++;nq=nq||1;med=Math.round(med*50)/50;const k=ft+'|'+med+'|'+nq;const c=GV4_D.get(k);if(c)return c; // same median and steps = same distribution
+ const s=GV4.SIG[ft]||.6,Q=GV4.Q.slice(0,nq),P=[],lm=Math.log(med);let lo=0;for(let i=0;i<nq;i++){const hi=i<nq-1?gv4Phi((GV4_LN[i]-lm)/s):1;P.push(Math.max(0,hi-lo));lo=hi}
+ const t=P.reduce((x,y)=>x+y,0)||1;let mean=0;for(let i=0;i<nq;i++){P[i]/=t;mean+=Q[i]*P[i]}if(GV4_D.size>12000)GV4_D.clear();const D={Q,P,mean};GV4_D.set(k,D);return D}
 // share of voters giving at least one code to a member they give `a` of each code to, and codes from heavy givers
 const gv4Give=(D,a)=>D.Q.reduce((x,q,i)=>x+D.P[i]*Math.min(1,q*a),0);
 const gv4Heavy=(D,a)=>{let h=0;D.Q.forEach((q,i)=>{if(q*a>=GV4.HEAVY)h+=D.P[i]*q*a});const t=D.mean*a;return t>0?h/t:0};
@@ -28441,10 +28511,10 @@ const gv4Sup=e=>{const live=new Set(geLive(e)),M={};let all=0,el=0;geSegs().forE
    cells[4]=cells[4].replace(/<\/td>$/,'')+avgD+'</td>';cells.splice(1,0,N(r.sup),turn);return`<tr class="${cls}"><td class="gevm">${cells.join('</td><td>')}</tr>`});
   h=h.replace('Unique Voters count each fan once per member (a fan who supported several members counts once for each).','Supporters are the unique fans who support a member (Kami Oshi or Oshi); only Regular, Dedicated and Hardcore fans buy voting CDs. Unique Voters count each fan once per member (a fan who voted for several members counts once for each; the group total counts her once). Turnout = Unique Voters ÷ eligible supporters.');
  }catch(x){console.error(x)}return h}}
-// ---- CDs sold out (5,000,000 limit or Limited stock): no more CD sales, but fans still use the codes of CDs already sold ------
+// ---- CDs sold out (Limited stock): no more CD sales, but fans still use the codes of CDs already sold ------
 let GE_FREE=null;
 {const f=geStockLeft;geStockLeft=function(x){return GE_FREE!=null?GE_FREE:f.apply(this,arguments)}}
-{const f=geBuyDay;geBuyDay=function(e,x,d){const left=e&&e.v4&&x&&x.cd?Math.min(CD_MAX-(x.cd.units||0),geStockLeft(x)):1;if(left>0||!(e.unused>0))return f.apply(this,arguments);
+{const f=geBuyDay;geBuyDay=function(e,x,d){const left=e&&e.v4&&x&&x.cd?geStockLeft(x):1;if(left>0||!(e.unused>0))return f.apply(this,arguments);
  GE_FREE=e.unused;GE_REL++;try{e.unused=Math.max(0,e.unused-(f.apply(this,arguments)||0))}finally{GE_FREE=null;GE_REL--}return 0}}
 // A running election whose single reached the limit on release day got no vote at all (older versions): count it again from day 1.
 function gv4Heal(e){if(!e||e.st!='voting'||!e.v2||!e.v4||e.final||!(e.salesDay>=e.vStart))return false;const x=geSingleOf(e);if(!x||!x.cd||!(x.cd.units>0)||Object.values(e.buy||{}).some(v=>v>0)||Object.values(e.votes||{}).some(v=>v>0)||!geLive(e).length||!geSegs().some(s=>s.n>0))return false;
@@ -33058,12 +33128,13 @@ function finScan(){if(!S)return;
  // awards ceremonies
  try{Object.values((S.aw&&S.aw.years)||{}).forEach(Y=>{if(!Y.done||Y.fj||!Array.isArray(Y.attH))return;Y.fj=1;finJob(Y.attH,'award',{key:'aw:'+Y.y,desc:`Awards ${Y.y}`,lbl:'awards ceremony'})})}catch(e){}}
 // ---- 3. Election Single: 1 CD = 1 vote, 70:30 per member -------------------------------------------------------------------
-function finGeSettle(e){e.fj=1;const V=e.votes||{},ids=Object.keys(V).filter(k=>(+V[k]||0)>0),tot=ids.reduce((a,k)=>a+(+V[k]||0),0),cds=+e.tokens||0;
+function finGeSettle(e){e.fj=1;const V=e.votes||{},ids=Object.keys(V).filter(k=>(+V[k]||0)>0),tot=ids.reduce((a,k)=>a+(+V[k]||0),0),cds=geCdTok(e),mb=id=>geMobV(e,id),totC=tot-ids.reduce((a,k)=>a+mb(k),0);
  // only votes that come from eligible CDs count; never more votes than CDs sold
- const k=cds&&tot>cds?cds/tot:1,rows=[];
- ids.forEach(id=>{const m=finMem(+id);const v=Math.floor((+V[id]||0)*k);if(!v)return;const rev=v*FIN_CD_ALLOC,mem=Math.round(rev*FIN_GE_SHARE),co=rev-mem;rows.push({id:+id,nm:m?m.name:'#'+id,v,rev,mem,co});
+ const k=cds&&totC>cds?cds/totC:1,rows=[];
+ ids.forEach(id=>{const m=finMem(+id);const vm=mb(id),vc=Math.floor(((+V[id]||0)-vm)*k),v=vc+vm;if(!v)return;const rev=vc*FIN_CD_ALLOC+vm*GMB.NET, // mobile votes: their own net income per right
+  mem=Math.round(rev*FIN_GE_SHARE),co=rev-mem;rows.push({id:+id,nm:m?m.name:'#'+id,v,vm,rev,mem,co});
   const tx=finPost({a:-mem,l:`Election revenue share: ${m?m.name:'#'+id} — ${v.toLocaleString()} votes (${e.name})`,cat:'mshare',key:`ge:${e.id}:${id}`,mid:+id,proj:'election:'+e.name});
-  if(tx&&m)finMemPay(m,'ge',mem,`${e.name}: ${v.toLocaleString()} votes × ${yen(FIN_CD_ALLOC)} × 30%`,{ge:e.id,v,rev})});
+  if(tx&&m)finMemPay(m,'ge',mem,`${e.name}: ${v.toLocaleString()} votes → ${yen(rev)} × 30%`,{ge:e.id,v,rev})});
  rows.sort((a,b)=>b.v-a.v);e.share={alloc:FIN_CD_ALLOC,pct:FIN_GE_SHARE,cds,votes:tot,rows,day:S.day};
  // ceremony attendance (ranked members)
  const att=((e.final&&e.final.rows)||[]).map(r=>r.id).filter(id=>finMem(id));if(att.length)finJob(att,'ge',{key:'gec:'+e.id,desc:e.name,lbl:'election ceremony'})}
@@ -33158,7 +33229,7 @@ function finProfHtml(m){const P=finSalaryOf(m),E=m.earn||{},H=(m.payH||[]);const
  <details><summary>${FT('Election revenue sharing','ส่วนแบ่งรายได้เลือกตั้ง')} (${ge.length})</summary>${ge.map(x=>`<div class="fnhr"><span>${jd(x.d)}</span><span>${esc(x.l)}</span><b>${finK(x.a)}</b></div>`).join('')||`<p class="st">—</p>`}</details></div>`}
 {const f=profHtml;profHtml=function(m,cand){let h=f.apply(this,arguments);try{if(!cand&&m&&(ui.ptab||'stats')=='stats')h+=finProfHtml(m)}catch(e){console.error(e)}return h}}
 // ---- 10. Thai -------------------------------------------------------------------------------------------------------------------
-const FIN_TH={'CD & album sales':'ยอดขาย CD และอัลบั้ม','Digital & streaming':'ดิจิทัลและสตรีมมิง','Concert tickets':'บัตรคอนเสิร์ต','Online tickets & memberships':'บัตรออนไลน์และสมาชิก','Theater tickets':'บัตรเธียเตอร์','DVD & video':'DVD และวิดีโอ','Merchandise':'สินค้า','Fan events':'งานแฟนมีต','Sponsorship, commercial & appearances':'สปอนเซอร์ โฆษณา และงานออกสื่อ','Licensing & drama':'ลิขสิทธิ์และละคร','Other income':'รายได้อื่น','Refunds received':'เงินคืน',
+const FIN_TH={'Mobile voting (Bloom Social)':'โหวตผ่านมือถือ (Bloom Social)','App store & payment fees, service operation':'ค่าธรรมเนียมแอป การชำระเงิน และค่าดำเนินงาน','CD & album sales':'ยอดขาย CD และอัลบั้ม','Digital & streaming':'ดิจิทัลและสตรีมมิง','Concert tickets':'บัตรคอนเสิร์ต','Online tickets & memberships':'บัตรออนไลน์และสมาชิก','Theater tickets':'บัตรเธียเตอร์','DVD & video':'DVD และวิดีโอ','Merchandise':'สินค้า','Fan events':'งานแฟนมีต','Sponsorship, commercial & appearances':'สปอนเซอร์ โฆษณา และงานออกสื่อ','Licensing & drama':'ลิขสิทธิ์และละคร','Other income':'รายได้อื่น','Refunds received':'เงินคืน',
  'Production costs':'ค่าผลิต','Operating expenses':'ค่าดำเนินงาน','Member salaries':'เงินเดือนเมมเบอร์','Member job payments':'ค่าจ้างงานเมมเบอร์','Member revenue sharing':'ส่วนแบ่งรายได้เมมเบอร์','Staff salaries':'เงินเดือนสตาฟ','Marketing':'การตลาด','Taxes':'ภาษี','Debt repayments':'ชำระหนี้','Loan interest':'ดอกเบี้ยเงินกู้','Loan proceeds':'เงินกู้ที่ได้รับ','Economy rebalance adjustment':'ปรับสมดุลเศรษฐกิจ',
  'Trainee':'เด็กฝึก','Active Member':'สมาชิก','Team Vice-Captain':'รองกัปตันทีม','Team Captain':'กัปตันทีม','Group Vice-Captain':'รองกัปตันวง','Group Captain':'กัปตันวง',
  'Office rent':'ค่าเช่าออฟฟิศ','Utilities & administration':'ค่าน้ำไฟและธุรการ','Training facilities & maintenance':'ห้องซ้อมและการดูแล','Coaches & instructors':'โค้ชและครูฝึก','Insurance & legal':'ประกันและกฎหมาย','Marketing & public relations':'การตลาดและประชาสัมพันธ์','Theater lease':'ค่าเช่าเธียเตอร์','Fan club & ticketing systems':'ระบบแฟนคลับและจำหน่ายบัตร','Staff salaries':'เงินเดือนสตาฟ',
@@ -33325,7 +33396,7 @@ function srxTick(sp){srxWith(sp,()=>{const p=S.pj;if(!p||p.status!='producing')r
 {const f=seDay;seDay=function(x,d){if(!x||!(x.fmt=='digital'||(SRX_DIGREL&&!x.fmt)))return f.apply(this,arguments);x.cd=x.cd||{units:0,orders:0,tickets:0};const u0=x.cd.units,o0=x.cd.orders,r0=x.rev||0,e0=earn;
  earn=function(a,l){const s=String(l);if(/^CD sales: /.test(s))return e0.call(this,Math.round(a*SRX_DIG),'Digital sales: '+s.slice(10));return e0.apply(this,arguments)};let t;try{t=f.apply(this,arguments)}finally{earn=e0}
  const du=x.cd.units-u0;if(x.fmt=='digital'){x.dig=x.dig||{units:0};x.dig.units+=du;x.cd.units=u0;x.cd.orders=o0}x.cd.tickets=0;x.rev=Math.round(r0+((x.rev||0)-r0)*SRX_DIG);return t}}
-{const f=seSale;seSale=function(p){const SL=f.apply(this,arguments);try{if(SL&&p&&p.spFmt=='digital'){SL.eds=SL.eds.filter(e=>e.kind=='reg'&&e.ti==0).slice(0,1);SL.eds.forEach(e=>{e.m='qty';e.cap=CD_MAX});SL.hsDay=null}}catch(e){}return SL}}
+{const f=seSale;seSale=function(p){const SL=f.apply(this,arguments);try{if(SL&&p&&p.spFmt=='digital'){SL.eds=SL.eds.filter(e=>e.kind=='reg'&&e.ti==0).slice(0,1);SL.eds.forEach(e=>{e.m='qty';e.cap=SE_NOLIM});SL.hsDay=null}}catch(e){}return SL}}
 {const f=seFind;seFind=function(gid,rid){const r=f.apply(this,arguments);if(r)return r;try{const X=gsCtx(gid,'srx');const sp=X&&(X.list||[]).find(z=>z.rid==rid);return sp?sp.rec:null}catch(e){return null}}}
 // ---- what a Special Release can never do --------------------------------------------------------------------------------------
 const srxNo=(en,th)=>(toast(SRX_T(en,th),'err'),render(),1);
@@ -36437,7 +36508,7 @@ I18N_TH_TPL.push(["{0} Place","อันดับ {0}"],["{0} votes","{0} คะ
 // fan-behaviour voting, two preliminary results, cooldown
 Object.assign(I18N_TH,{
 "Election timeline":"ไทม์ไลน์การเลือกตั้ง","🗳 Voting opens":"🗳 เปิดโหวต","Election Single released":"ซิงเกิ้ลเลือกตั้งวางขาย","📊 Preliminary Result 01":"📊 ผลเบื้องต้นครั้งที่ 01","ranking + vote totals":"อันดับ + คะแนนโหวต","📊 Preliminary Result 02":"📊 ผลเบื้องต้นครั้งที่ 02","ranking only · scores hidden":"เฉพาะอันดับ · ซ่อนคะแนน","🔒 Voting closes":"🔒 ปิดโหวต","unused tokens expire":"สิทธิ์โหวตที่ไม่ได้ใช้หมดอายุ","👑 Results ceremony":"👑 พิธีประกาศผล","a Saturday or Sunday after voting closes":"วันเสาร์หรืออาทิตย์หลังปิดโหวต","⏳ Next election possible":"⏳ จัดเลือกตั้งครั้งถัดไปได้","6 months after the ceremony ends":"6 เดือนหลังพิธีจบ","to be scheduled":"ยังไม่กำหนด",
-"Fan support & buying behaviour":"แรงสนับสนุนของแฟนและพฤติกรรมการซื้อ","♥ Fanbase = unique supporters (Kami Oshi and Oshi fans, each person counted once). It is not a vote count: votes come only from the CDs those fans actually buy. Activity and CDs per buyer are estimates from loyalty, engagement and spending power.":"♥ ฐานแฟน = ผู้สนับสนุนจริง (แฟนคามิโอชิและแฟนโอชิ นับคนละครั้ง) ไม่ใช่จำนวนคะแนน คะแนนมาจาก CD ที่แฟนซื้อจริงเท่านั้น ความคึกคักและจำนวน CD ต่อคนเป็นค่าประมาณจากความภักดี การมีส่วนร่วม และกำลังซื้อ",
+"Fan support & buying behaviour":"แรงสนับสนุนของแฟนและพฤติกรรมการซื้อ","♥ Fanbase = unique supporters (Kami Oshi and Oshi fans, each person counted once). It is not a vote count: votes come only from the CDs and mobile voting rights those fans actually buy. Activity and CDs per buyer are estimates from loyalty, engagement and spending power.":"♥ ฐานแฟน = ผู้สนับสนุนจริง (แฟนคามิโอชิและแฟนโอชิ นับคนละครั้ง) ไม่ใช่จำนวนคะแนน คะแนนมาจาก CD และสิทธิ์โหวตผ่านมือถือที่แฟนซื้อจริงเท่านั้น ความคึกคักและจำนวน CD ต่อคนเป็นค่าประมาณจากความภักดี การมีส่วนร่วม และกำลังซื้อ",
 "♥ Fanbase · Kami Oshi":"♥ ฐานแฟน · คามิโอชิ","Kami Oshi fans buying":"แฟนคามิโอชิที่ซื้อ","Activity":"ความคึกคัก","Fan mood":"อารมณ์แฟน","Very high":"สูงมาก","High":"สูง","🔥 Rallying":"🔥 ระดมโหวต","😌 Confident":"😌 มั่นใจ","Steady":"คงที่","no Kami Oshi fans":"ยังไม่มีแฟนคามิโอชิ",
 "Rank = latest preliminary result. Exact vote totals stay hidden until the ceremony.":"อันดับ = ผลเบื้องต้นล่าสุด คะแนนจริงจะถูกซ่อนไว้จนถึงวันพิธี","Preliminary Result 01":"ผลเบื้องต้นครั้งที่ 01","Preliminary Result 02":"ผลเบื้องต้นครั้งที่ 02",
 "🔒 Scores are hidden in Preliminary Result 02. Arrows compare with Preliminary Result 01.":"🔒 ผลเบื้องต้นครั้งที่ 02 ซ่อนคะแนน ลูกศรเทียบกับผลเบื้องต้นครั้งที่ 01","Hidden in Preliminary Result 02":"ซ่อนในผลเบื้องต้นครั้งที่ 02",
@@ -44469,14 +44540,14 @@ function bsCampDaily(){const B=bsS(),act=bsAct();
  if(act.length&&bsP(.03)){const m=bsR(act);bsCampOpen(bsP(.5)?'center':'proj',m.id,14,Math.max(25000,(m.fans||0)*50))}
  B.camp.filter(c=>c.st=='open').forEach(c=>{const m=c.m!=null?bsMem(c.m):null;
   if(c.k=='rank'){c.part+=Math.round(act.reduce((a,x)=>a+(x.fans||0),0)*bsJ(.004,.012));c.score=c.score||{};act.forEach(x=>{c.score[x.id]=(c.score[x.id]||0)+Math.round(((x.fans||0)*.02+bsReach(x)*.01)*bsJ(.5,1.6))})}
-  else if(m){const segs=bsKamiSegs(m.id),k=segs.reduce((a,s)=>a+s.n*(s.loy||50)/100,0);const n=Math.round(k*bsJ(.01,.04)+bsReach(m)*bsJ(.0005,.002));c.part+=n;
+  else if(m){const segs=bsKamiSegs(m.id),k=segs.reduce((a,s)=>a+s.n*(s.loy||50)/100,0);const n=Math.round((k*bsJ(.01,.04)+bsReach(m)*bsJ(.0005,.002))*(c.k=='ge'?gmbAct('dedicated',m.id):1));c.part+=n;
    let paid=0;try{paid=Math.round(fxPayNow('other',n*bsJ(150,400),1,{mids:[m.id],gid:m.group}))||0}catch(e){}c.raised+=paid}
   if(S.day>=c.c)bsCampClose(c)})}
 function bsCampClose(c){c.st='done';const m=c.m!=null?bsMem(c.m):null;
  if(c.k=='rank'){const top=Object.entries(c.score||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);c.res=top.map(x=>+x[0]);top.forEach(([id],i)=>{const x=bsMem(+id);if(x){bsEffect(x,.7-i*.08,1.2,'');bsTL(x.id,'camp',`อันดับ ${i+1} แคมเปญจัดอันดับประจำเดือน`,`#${i+1} in the monthly ranking campaign`)}});return}
  if(!m)return;const ok=c.raised>=c.goal;c.ok=ok?1:0;const pct=c.goal?c.raised/c.goal:0;
  bsEffect(m,ok?.72:.42,ok?1.5:.6,'');try{m.mor=Math.max(0,Math.min(100,(m.mor??60)+(ok?bsJ(4,8):-bsJ(1,3))))}catch(e){}
- if(c.k=='ge'){try{const e=geGet(c.ge);if(e&&e.st!='done'&&e.votes){const v=Math.round(c.raised/800);if(v>0){e.votes[m.id]=(e.votes[m.id]||0)+v;e.last=e.last||{};e.last[m.id]=++e.ts;c.votes=v}}}catch(er){}}
+ if(c.k=='ge'){try{const v=gmbFund(geGet(c.ge),m.id,c.raised);if(v>0)c.votes=v}catch(er){}} // the fan club buys official mobile voting rights (ge-mobile.js)
  bsTL(m.id,'camp',`${BS_CK[c.k][1]} ${ok?'สำเร็จ':'ปิดแล้ว'} (${Math.round(pct*100)}%)`,`${BS_CK[c.k][0]} ${ok?'succeeded':'closed'} (${Math.round(pct*100)}%)`);if(ok)bsCm(m,'camp',c)}
 // ---- fan community bridge: big moments are discussed in the existing Fan Community feed ---------------------------------------------
 function bsCm(m,why,o){try{if(typeof cmS!='function'||!bsDeb(m))return;const C=cmS(),gid=m.group,A=cmAccs(gid);if(!A||!A.length)return;const fans=A.filter(a=>a.oshi==m.id),a=fans.length&&why!='bad'?bsR(fans):bsR(A),n=bsNick(m);
@@ -44543,6 +44614,7 @@ const BS_ICO={
  comm:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  like:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
  cmt:'<path d="M4 5h16v11H9l-5 4z"/>',share:'<path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v1"/>',
+ vote:'<path d="M4 11h16v9H4z"/><path d="M8 11V4h8v7M10.5 7.5h3M8 15h8"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
  play:'<path d="M8 5v14l11-7z"/>',lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>'};
 const bsI=(k,c='')=>`<svg class="bsi ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BS_ICO[k]||''}</svg>`;
@@ -44657,13 +44729,14 @@ function bsOpen(id){BSU().open='p:'+id;render()}function bsOpenL(id){BSU().open=
 // opened from — the Fanbase when that is unknown — and the menu never reopens it by itself (a section remembers its last game page)
 function bsClose(to){const U=BSU(),pv=U.prev&&U.prev!='bsoc'&&V[U.prev]?U.prev:'fanbase';U.prev=null;goView(to||pv)}
 V.bsoc=function(){const U=BSU(),B=bsS();let main='';
- if(!(S.groups||[]).some(g=>{try{return dbcDeb(g)}catch(e){return true}}))main=`<div class="bssplash"><h2>Bloom Social</h2><p>${bsT('Member accounts open on the day your group officially debuts. Until then there is no public fan activity.','บัญชีสมาชิกจะเปิดในวันที่วงเดบิวต์อย่างเป็นทางการ ก่อนหน้านั้นจะยังไม่มีความเคลื่อนไหวจากแฟน')}</p></div>`;
+ if(U.tab=='vote'&&!U.open)main=gmbPage();
+ else if(!(S.groups||[]).some(g=>{try{return dbcDeb(g)}catch(e){return true}}))main=`<div class="bssplash"><h2>Bloom Social</h2><p>${bsT('Member accounts open on the day your group officially debuts. Until then there is no public fan activity.','บัญชีสมาชิกจะเปิดในวันที่วงเดบิวต์อย่างเป็นทางการ ก่อนหน้านั้นจะยังไม่มีความเคลื่อนไหวจากแฟน')}</p></div>`;
  else if(U.open&&U.open.startsWith('p:')){const id=U.open.slice(2),p=bsAllPosts(x=>x.id==id)[0];main=p?`<button class="bsback" onclick="ui.bs.open=null;render()">${bsI('back')}${bsT('Back','กลับ')}</button>${bsPostCard(p,1)}`:''}
  else if(U.open&&U.open.startsWith('l:')){const id=U.open.slice(2),l=bsAllLives().find(x=>x.id==id);main=l?bsLiveView(l):''}
- else main={home:bsHome,members:bsMembers,profile:bsProfile,live:bsLives,videos:bsVideos,voice:bsVoice,theater:bsTheater,gifts:bsGifts,camp:bsCamps,sched:bsSched,comm:bsComm}[U.tab||'home']();
- const ico={home:'home',members:'members',live:'live',videos:'videos',voice:'voice',theater:'theater',gifts:'gifts',camp:'camp',sched:'sched',comm:'comm'};
+ else main={home:bsHome,members:bsMembers,profile:bsProfile,live:bsLives,videos:bsVideos,voice:bsVoice,theater:bsTheater,gifts:bsGifts,camp:bsCamps,sched:bsSched,comm:bsComm,vote:gmbPage}[U.tab||'home']();
+ const ico={home:'home',members:'members',live:'live',videos:'videos',voice:'voice',theater:'theater',gifts:'gifts',camp:'camp',sched:'sched',comm:'comm',vote:'vote'};
  return`<div class="bsapp" data-k="${U.tab}|${U.mid}|${U.open}"><header class="bstop"><button class="bsx" onclick="bsClose()" title="${bsT('Back to the game','กลับเข้าเกม')}">${bsI('back')}</button><div class="bslogo"><span>Bloom</span> Social</div><small>${(()=>{try{return jd(S.day)}catch(e){return''}})()}</small>${bsSwBtn()}</header>
- <nav class="bsnav">${BS_TABS.map(([k,e,th])=>`<button class="${(U.tab==k||(U.tab=='profile'&&k=='members'))&&!U.open?'on':''}" onclick="bsGo('${k}')">${bsI(ico[k])}<span>${bsT(e,th)}</span></button>`).join('')}</nav><div class="bsmain">${bsOn()?'':`<div class="bsoffn">${bsT('Bloom Social is switched off. Nothing new is posted and it does not develop fans or bring income. Old posts stay here.','ปิดระบบ Bloom Social อยู่ จะไม่มีโพสต์หรือไลฟ์ใหม่ ไม่มีการพัฒนาแฟนคลับ และไม่มีรายได้จากระบบนี้ โพสต์เก่ายังดูได้')}</div>`}${main}</div></div>`};
+ <nav class="bsnav">${(gmbList().length?[BS_TABS[0],['vote','Election','เลือกตั้ง'],...BS_TABS.slice(1)]:BS_TABS).map(([k,e,th])=>`<button class="${(U.tab==k||(U.tab=='profile'&&k=='members'))&&!U.open?'on':''}" onclick="bsGo('${k}')">${bsI(ico[k])}<span>${bsT(e,th)}</span></button>`).join('')}</nav><div class="bsmain">${bsOn()?'':`<div class="bsoffn">${bsT('Bloom Social is switched off. Nothing new is posted and it does not develop fans or bring income. Old posts stay here.','ปิดระบบ Bloom Social อยู่ จะไม่มีโพสต์หรือไลฟ์ใหม่ ไม่มีการพัฒนาแฟนคลับ และไม่มีรายได้จากระบบนี้ โพสต์เก่ายังดูได้')}</div>`}${main}</div></div>`};
 function bsSwBtn(){const on=bsOn();return`<button class="bssw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="Bloom Social" onclick="bsSwitch(${!on})"><i></i>${on?bsT('On','เปิด'):bsT('Off','ปิด')}</button>`}
 // the same switch in Management › Game settings
 {const f=V.manage;V.manage=function(){const h=f.apply(this,arguments),k='<h3 style="margin-top:8px">Display</h3>',on=bsOn();return h.replace(k,()=>`<div data-notr><div class="row"><span class="lbl">Bloom Social</span><button class="b s ${on?'on':''}" aria-pressed="${on}" onclick="bsSwitch(true)">${bsT('On','เปิด')}</button><button class="b s ${on?'':'on'}" aria-pressed="${!on}" onclick="bsSwitch(false)">${bsT('Off','ปิด')}</button></div><p class="st">${bsT('Off: members stop posting and going live, days pass a little faster, and Bloom Social brings no gifts or income and no longer develops the members’ fans (new supporters, Oshi, Kami Oshi, fan types). The group’s total fans never come from here. Old posts and followers are kept. Saved with this game.','ปิดแล้วเมมเบอร์จะไม่โพสต์หรือไลฟ์ เดินวันเร็วขึ้นอีกนิด แต่จะไม่มีของขวัญหรือรายได้จาก Bloom Social และแฟนคลับของเมมเบอร์จะไม่พัฒนาจากระบบนี้ (แฟนใหม่ โอชิ คามิ ระดับแฟน) จำนวนแฟนรวมของวงไม่ได้มาจากระบบนี้อยู่แล้ว โพสต์เก่าและยอดผู้ติดตามยังอยู่ ค่านี้เก็บไว้กับเซฟนี้')}</p></div>`+k)}}
@@ -49677,8 +49750,8 @@ let CR_C=null;
 function crCtx(p){const mn=S.songs[p.mainId];if(!mn||!S.fb)return null;const C=cddCtx(p,mn);C.M=C.L.map(get).filter(Boolean);C.V=crValue(p,C.ctx,C.M);return C}
 // CDs over the whole sales period, from the release demand and the planned editions
 function crUnits(p,C,P){if(!C)return 0;const k=crKind(p),pf=P==CRP[k].ref?null:(ft,sp,loy)=>crFactor(k,P,C.V,ft,sp,loy);const D=cddDemand(C.gid,C.L,{...C.ctx,pf,rnd:()=>.5});if(!D)return 0;let u=D.units;
- if(k=='single'&&!p.ge&&!p.srx){const SL=p.sale||seSale(p),nT=p.types.length;let t=0;if(SL&&SL.eds.length){SL.eds.forEach(e=>{const both=SL.eds.some(z=>z.ti==e.ti&&z.kind=='lim'),F=u/nT*(both?(e.kind=='lim'?.42:.58):1);t+=e.m=='pre'?F*(1+.45*Math.log(1+e.len/7)):Math.min(e.cap,F*1.3)});u=t}try{u*=fxDem('cd')}catch(e){}}
- return Math.min(CD_MAX,Math.round(u))}
+ if(k=='single'&&!p.ge&&!p.srx){const SL=p.sale||seSale(p),nT=p.types.length;let t=0;if(SL&&SL.eds.length){SL.eds.forEach(e=>{const both=SL.eds.some(z=>z.ti==e.ti&&z.kind=='lim'),F=u/nT*(both?(e.kind=='lim'?.42:.58):1);t+=e.m=='pre'?F*cePre(e.len,D.reach):Math.min(e.cap,F*1.3)});u=t}try{u*=fxDem('cd')}catch(e){}}
+ return Math.round(u)}
 function crTix(p){try{if(!p||p.srx)return 0;const C=crCtx(p);return crUnits(p,C,crPrice(p))}catch(e){console.error(e);return 0}}
 const crBooking=p=>hsCostL(p,null).reduce((a,x)=>a+x[1],0);
 function crEventCost(p,u){if(!hsOn(p)||!p.hs.fmt||p.srx||!hsElig(p).length)return 0;try{return Math.max(crBooking(p),hsExpect(p,Math.max(1,u)).cost)}catch(e){return crBooking(p)}}
@@ -57269,7 +57342,7 @@ function sfxDem(x){if(x.dem>0)return x.dem;if(x.cdd&&x.cdd.units>0)return x.cdd.
 // sales start today, with the planned length
 function sfxOpen(x,all){const bad=sfxBad(x);if(!bad&&!(all&&x.sale.eds.some(e=>e.st=='upcoming')))return 0;
  if(bad){const dem=x.dem=sfxDem(x),T=(x.types||[]).length?x.types:[{name:'Type A'}],old=x.sale&&Array.isArray(x.sale.eds)?x.sale.eds:[],eds=old.length?old:T.map(t=>({id:'ed'+(++S.sid),type:t.name,kind:'reg',name:`${t.name} — Regular Edition`,cover:t.name,m:'pre',cap:null,sold:0,fr:0}));
-  eds.forEach(e=>{const both=eds.some(z=>z.type==e.type&&z.kind=='lim'),F=Math.max(1,dem/T.length*(both?(e.kind=='lim'?.42:.58):1)),len=e.close-e.open+1,n=len>=1&&len<=SE_MAXPRE?len:30;e.F=Math.round(F);e.sold=+e.sold||0;e.fr=0;if(e.m=='pre'){e.P=Math.round(F*(1+.45*Math.log(1+n/7)));e.open=S.day;e.close=S.day+n-1;e.st='open'}else{if(!(e.cap>=1))e.cap=Math.max(1000,Math.round(F));e.st='selling'}});
+  eds.forEach(e=>{const both=eds.some(z=>z.type==e.type&&z.kind=='lim'),F=Math.max(1,dem/T.length*(both?(e.kind=='lim'?.42:.58):1)),len=e.close-e.open+1,n=len>=1&&len<=SE_MAXPRE?len:30;e.F=Math.round(F);e.sold=+e.sold||0;e.fr=0;if(e.m=='pre'){e.P=Math.round(F*cePre(n,(x.cdd||{}).reach));e.open=S.day;e.close=S.day+n-1;e.st='open'}else{if(!(e.cap>=1))e.cap=Math.max(1000,Math.round(F));e.st='selling'}});
   x.sale={eds,last:null,fc:0}}
  else x.sale.eds.forEach(e=>{if(e.m!='pre'||e.st!='upcoming')return;const n=Math.max(1,e.close-e.open+1);e.open=S.day;e.close=S.day+n-1;e.st='open'});
  x.sales=+x.sales||0;x.rev=+x.rev||0;x.fans=+x.fans||0;x.dsl=x.dsl||{};x.cd=x.cd||{units:0,orders:0,tickets:0};['units','orders','tickets'].forEach(k=>x.cd[k]=+x.cd[k]||0);x.sale.last=null;return seDay(x,S.day)}
@@ -63244,6 +63317,160 @@ function czspHtml(){const x=czspSel();if(!x)return'';const ids=czspIds(x).filter
  <div class="row"><button class="b s" ${ed||all?'disabled':''} onclick="czspAll()">${CZL_T('Wear all','ใส่ครบทุกชิ้น')}</button><button class="b s" ${ed||none?'disabled':''} onclick="czspPlain()">${CZL_T('Take all off','ถอดทั้งหมด')}</button></div>
  <div class="czspg">${ids.map(id=>`<button class="czspi ${on(id)?'sep':''}" ${ed} onclick="czspTap('${id}')" aria-pressed="${on(id)}"><span class="czspt">${czspTh(x,id)}</span><b>${esc(czspNm(x,x.d.parts[id]))}${on(id)?' ✓':''}</b></button>`).join('')}</div></div>`}
 {const f=czGridHtml;czGridHtml=function(E){let h=f.apply(this,arguments);try{const s=E===ui.czE?czspHtml():'';if(s){const i=h.indexOf('<div class="czedit">'),j=i<0?-1:h.indexOf('</h3>',i);if(j>=0)h=h.slice(0,j+5)+s+h.slice(j+5)}}catch(e){console.error(e)}return h}}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election — Official Mobile Voting in Bloom Social (second and last voting channel)
+// -------------------------------------------------------------------------------------
+//  One election, two channels:  A. CD serial codes (1 CD = 1 vote, as before)  ·  B. paid digital voting rights.
+//   · A right is bought, held, cast once for one candidate of this election, and expires when voting closes.
+//     Nothing is free: a right exists only through a completed transaction.
+//   · The votes of both channels are one total (e.votes), so rankings, preliminary results, the ceremony, Senbatsu and
+//     history work as they always did. What came from this channel is recorded beside it:
+//       e.mob = { from, rights, cast, yen (paid by fans), rev (company income), tr (transactions),
+//                 v{id: votes}, pend{id: rights held}, c{id:{type: statistics}}, sv{segment: voters}, me (player's account) }
+//     e.tokens counts every right to vote (CD codes + mobile rights); geCdTok(e) is the CD part.
+//   · Mobile demand is its own decision of each existing fan segment: type, loyalty, engagement, life on social media,
+//     Kami Oshi / Oshi, motivation (ambitions, Early Results, campaign poster & video, graduation, fatigue — everything
+//     the election already knows), interest in voting, and whether she voted by phone before. CDs and rights are paid
+//     from the same monthly fan budget; CDs are bought first. Some lighter fans who only wanted the vote stop buying a CD.
+//   · Physical CD sales never change because of this channel; its income is posted as its own finance category.
+//  This file also decides how much of a large fanbase takes part in an election at all (gmbAct), for both channels.
+//   · A fan club's Election Support Campaign buys its rights here too (gmbFund), so no vote exists outside the two channels.
+//  Finished elections are never touched. An election that is already running opens the channel on the next day.
+// =====================================================================================
+const GMB={YEN:600,NET:330,BUD:112.5,MAX:300,PACKS:[10,30,50,100],
+ P:{casual:.005,oshi:.045,dedicated:.12,hardcore:.215},M:{casual:1,oshi:1.15,dedicated:1.9,hardcore:3.2},CAP:{casual:5,oshi:20,dedicated:60,hardcore:200},
+ SW:{oshi:.88,dedicated:.93,hardcore:.97},K0:30000,KA:{oshi:.58,dedicated:.53,hardcore:.48,casual:.62},start:0,pr:null};
+const geMob=e=>(e&&e.mob)||null,geMobV=(e,id)=>{const M=geMob(e);return M?M.v[id]||0:0};
+const geCdTok=e=>Math.max(0,(+e.tokens||0)-((geMob(e)||{}).rights||0)),geCdCast=e=>Math.max(0,(+e.cast||0)-((geMob(e)||{}).cast||0));
+const gmbNew=(e,d)=>e.mob={v1:1,from:d,rights:0,cast:0,yen:0,rev:0,tr:0,v:{},pend:{},c:{},sv:{},me:{r:0,b:0,u:0,sq:0,tx:[]}};
+// ---- how many of a member's supporters take part -----------------------------------------------------------------------------
+// the group's size (cd-economy.js) and the member's own: a community of hundreds of thousands cannot be organised like a small one
+let GMB_N={d:-1};
+function gmbSize(){if(GMB_N.d===S.day&&GMB_N.s===S&&GMB_N.v===(S.fb&&S.fb.ver))return GMB_N;let n=0;const k={},t={};geSegs().forEach(s=>{if(!(s.n>0))return;n+=s.n;t[s.ft]=(t[s.ft]||0)+s.n;if(s.k!=null)k[s.k]=(k[s.k]||0)+s.n});return GMB_N={d:S.day,s:S,v:S.fb&&S.fb.ver,n,k,act:ceActs(n,t)}}
+const gmbAct=(ft,kc)=>{const Z=gmbSize(),t=GMB.KA[ft]?ft:'hardcore';return(Z.act[t]??.5)*(kc!=null?Math.pow(1+(Z.k[kc]||0)/GMB.K0,-GMB.KA[t]):Math.pow(1+Z.n/GMB.K0/40,-GMB.KA[t]))};
+{const f=geProf;geProf=function(e,s,PS){const P=f.apply(this,arguments);try{if(GV4.busy||!P||!P.v4||!s||!(s.n>0))return P;const ft=gv4FtOf(s.ft),A=gmbAct(ft,P.kc),M=geMob(e);
+  const loy=(s.loy??40)/100,eng=(s.eng??50)/100,os=Object.keys(P.sh||{}).some(j=>j!='_f'&&+j!==P.kc),tie=P.kc!=null?1:os?.72:.35;
+  if(M&&GMB.P[ft]){ // motivation of this election, free of fan type: what every other system made of her wish to take part
+   const p0=(GV4.BASE[ft]||0)*(.6+.4*loy)*(.7+.6*eng)*tie,mo=p0>0?geCl2(P.p/p0,.25,2.6):1,so=.55+.9*(s.so??50)/100,hb=s.h&&s.h.mbd!=null?1.25:.9,pv=s.pa=='vote'?1.3:s.pa=='cd'?.85:1;
+   P.mp=Math.min(.9,GMB.P[ft]*(.55+.6*loy)*(.6+.7*eng)*tie*so*hb*pv*Math.pow(mo,.85)*A);
+   const b=Math.max(0,s.bl||0)+fxBud(s)*Math.max(0,(e.vEnd-Math.max(S.day,e.vStart))/30)*.5,cap=Math.max(1,Math.min(GMB.CAP[ft],Math.floor(b*.6/GMB.BUD)));
+   P.md=gv4Dist(ft=='casual'?'oshi':ft,Math.round(GMB.M[ft]*geCl2(.75+.35*mo,.7,1.7)*20)/20,cap)}
+  P.p*=A*(M&&GMB.SW[ft]||1)}catch(x){console.error(x)}return P}}
+// the profiles of today's CD purchases are used again for the phone (they are expensive to compute)
+{const f=geProfs;geProfs=function(e){const r=f.apply(this,arguments);if(e&&!GKR_OFFSW&&!GV4.busy)GMB.pr={e:e.id,d:S.day,t:(e.daily||[]).length,r};return r}}
+// ---- opening, daily purchases and votes ----------------------------------------------------------------------------------------
+{const f=geStartVoting;geStartVoting=function(e){const s=GMB.start;GMB.start=1;if(e&&e.st=='producing')delete e.mob;try{return f.apply(this,arguments)}finally{GMB.start=s}}}
+{const f=geRelAttr;geRelAttr=function(e){if(GMB.start&&e&&!e.mob&&!e.final)gmbNew(e,e.vStart);return f.apply(this,arguments)}}
+{const f=geDay;geDay=function(e){try{if(e&&e.v2&&e.st=='voting'&&!e.mob&&!e.final&&e.salesDay>=e.vStart&&Object.keys(e.votes||{}).length)gmbNew(e,Math.min(e.vEnd,e.salesDay+1))}catch(x){console.error(x)}return f.apply(this,arguments)}}
+// buying rhythm: opening day, a rise after each Early Result, the rush before the deadline
+const GMB_Z={};
+const gmbTw=(e,t,T)=>{let w=(t==0?2.4:.45+.7*Math.exp(-t/5))+2.6*Math.pow(t/T,7);[e.p1,e.p2].forEach(p=>{const k=e.vStart+t-p;if(p!=null&&k>=0&&k<5)w+=.9-.18*k});return w};
+function gmbZ(e,T){const k=[T,e.p1-e.vStart,e.p2-e.vStart].join();if(GMB_Z[k])return GMB_Z[k];let z=0;for(let t=0;t<=T;t++)z+=gmbTw(e,t,T);return GMB_Z[k]=z}
+function gmbBuy(e,d){const M=e.mob,T=Math.max(1,e.vEnd-e.vStart),t=d-e.vStart,w=gmbTw(e,t,T)/gmbZ(e,T),c=GMB.pr,PR=c&&c.e==e.id&&c.d==S.day&&c.t==(e.daily||[]).length?c.r:geProfs(e),FW=geFloatW(e),tx=fxTx(),K=tx.k.mvote=tx.k.mvote||{y:0,u:0,t:0,b:0};let U=0;
+ PR.forEach(P=>{const s=P.s;if(!(P.mp>0)||!P.md||!s||s.id=='g0')return;let u=fbRound(P.n*P.mp*P.md.mean*w*Math.exp(geRandN()*.25));if(u<=0)return;u=Math.min(u,Math.floor(Math.max(0,s.bl||0)*P.n/GMB.BUD));if(u<=0)return; // an empty wallet buys nothing
+  const g=geSplit(u,P.sh);let fl=g._f||0;delete g._f;if(fl>0){const x=geSplit(fl,FW);for(const k in x)g[k]=(g[k]||0)+x[k]}
+  const ft=gv4FtOf(s.ft),y=u*GMB.BUD,trn=Math.max(1,Math.round(u/Math.max(1,P.md.mean)));s.bl-=y/P.n;s.h=s.h||{};s.h.mbd=d;U+=u;M.tr+=trn;const ov=Math.min(.95,1.35*(P.p||0)),V=P.n*P.mp;M.sv[s.id]=Math.max(M.sv[s.id]||0,V*(1-ov));
+  s.bx=s.bx||{};s.bx.mvote=Math.min(s.n,(s.bx.mvote||0)+Math.min(s.n,trn)*(1-(s.bx.mvote||0)/s.n));
+  K.y+=y;K.u+=u;K.t+=trn;tx.tot+=y;tx.cat[s.ft]=(tx.cat[s.ft]||0)+y;tx.grp[gsAg()]=(tx.grp[gsAg()]||0)+y;
+  for(const k in g){const n=g[k];if(!n)continue;M.pend[k]=(M.pend[k]||0)+n;const mm=tx.mem[k]=tx.mem[k]||{};mm.mvote=(mm.mvote||0)+n*GMB.BUD;
+   // who these voters are (for the statistics after the ceremony)
+   const sh=(P.sh&&P.sh[k])||0,oj=+k===P.kc||!sh?P.n:Math.max(1,Math.min(P.n,(s.o||{})[k]||0)),a=sh?Math.min(1,sh*P.n/oj):Math.min(1,(P.sh._f||0)*.1),gv=gv4Give(P.md,a),C=M.c[k]=M.c[k]||{},q=C[ft]=C[ft]||{T:0,Aw:0,E:0,Ed:0,d,O:0,H:0};
+   if(q.d!=d){q.E=Math.max(q.E,q.Ed);q.Ed=0;q.d=d}q.Ed+=oj*P.mp*gv;q.T+=n;q.Aw+=n*Math.max(1,gv>0?P.md.mean*a/gv:1);q.O+=n*ov;q.H+=n*gv4Heavy(P.md,a)}});
+ if(U){M.rights+=U;e.tokens+=U;gmbIncome(e,U)}return U}
+function gmbIncome(e,n){const M=e.mob,g=n*GMB.YEN,r=n*GMB.NET;M.yen+=g;M.rev+=r;earn(r,`Bloom Social mobile voting: ${e.name}`)}
+// every right moves from "held" to "cast" exactly once
+function gmbCast(e,id,n){const M=e.mob;M.v[id]=(M.v[id]||0)+n;M.cast+=n;e.votes[id]=(e.votes[id]||0)+n;e.last[id]=++e.ts}
+function gmbCastDay(e,d){const M=e.mob,live=new Set(geLive(e));let V=0;Object.keys(M.pend).map(Number).sort(()=>Math.random()-.5).forEach(id=>{const h=M.pend[id]||0;if(!h||!live.has(id))return;const c=Math.min(h,fbRound(h*(d>=e.vEnd?.985:.82)));if(c>0){M.pend[id]=h-c;gmbCast(e,id,c);V+=c}});return V}
+{const f=geCast2;geCast2=function(e,d){let u=0,c=0;const on=e&&e.mob&&!e.final&&e.st=='voting'&&d>=e.mob.from&&!(e.mob.last>=d);try{if(on){e.mob.last=d;u=gmbBuy(e,d)}}catch(x){console.error('mobile voting',x)}
+ const v=f.apply(this,arguments);try{if(on){c=gmbCastDay(e,d);e.cast+=c;(e.mob.dl=e.mob.dl||[]).push([d,u,c])}}catch(x){console.error('mobile voting',x)}return v+c}}
+// Election Support Campaign of a fan club (bsoc.js): most of the money pays for advertising, a part buys voting rights in this
+// channel. The fans already paid into the campaign, so their budget is not charged again.
+function gmbFund(e,id,raised){if(!gmbOpen(e)||!geLive(e).includes(+id))return 0;const n=Math.floor((+raised||0)*.15/GMB.BUD);if(n<1)return 0;const M=e.mob;M.rights+=n;e.tokens+=n;M.tr++;M.fund=(M.fund||0)+n;gmbIncome(e,n);gmbCast(e,+id,n);e.cast+=n;return n}
+// ---- the close: one result, both channels on record ------------------------------------------------------------------------------
+function geChOf(e){const M=geMob(e),x=geSingleOf(e),F=e.final;if(F&&F.ch)return F.ch;const cds=x&&x.cd?x.cd.units:(F&&F.sales)||0;
+ return{cd:cds,cdTok:geCdTok(e),cdV:geCdCast(e),mR:M?M.rights:0,mV:M?M.cast:0,tot:e.cast||0,cdRev:x?Math.round(x.rev||0):0,mRev:M?M.rev:0,mYen:M?M.yen:0,tr:M?M.tr:0}}
+{const f=geClose;geClose=function(e){const was=e&&e.st,r=f.apply(this,arguments);try{if(was=='voting'&&e.final&&e.mob&&!e.final.ch){e.final.ch=geChOf(e);e.final.rows.forEach(z=>z.mb=geMobV(e,z.id));delete e.mob.c;delete e.mob.sv;delete e.mob.pend;e.mob.me.x=e.mob.me.r;e.mob.me.r=0}}catch(x){console.error(x)}return r}}
+// statistics: a fan who used both channels is one voter
+{const f=geVsBuild;geVsBuild=function(e){const F=e&&e.final,M=geMob(e);if(!F||F.vs||!M||!M.cast)return f.apply(this,arguments);const sv=F.rows.map(r=>r.votes),c0=e.cast,t0=e.tokens;let R;
+ F.rows.forEach(r=>r.votes-=geMobV(e,r.id));e.cast=geCdCast(e);e.tokens=t0-M.rights;try{R=f.apply(this,arguments)}finally{F.rows.forEach((r,i)=>r.votes=sv[i]);e.cast=c0;e.tokens=t0}
+ if(!R||!R.rows||!R.grp)return R;const cf=M.rights?Math.min(1,M.cast/M.rights):1;
+ R.rows.forEach(r=>{const mv=geMobV(e,r.id),C=(M.c||{})[r.id]||{};if(!mv)return;let uv=0,hv=0;for(const ft in C){const q=C[ft],a=q.T?q.Aw/q.T:1,U=Math.min(Math.max(q.E,q.Ed),q.T/a)*cf,k=ft=='oshi'?'regular':ft;uv+=U*(1-(q.T?q.O/q.T:0));hv+=q.H*cf;r.mv[k]=Math.round((r.mv[k]||0)+q.T*cf);r.mu[k]=Math.round((r.mu[k]||0)+U*(1-(q.T?q.O/q.T:0)))}
+  const cv=r.votes;r.heavy=Math.round(Math.min(100,(r.heavy*cv+hv*100)/(cv+mv))*10)/10;r.votes=cv+mv;r.mob=mv;r.uv=Math.max(1,Math.min(r.votes,r.uv+Math.round(uv)));r.avg=Math.round(r.votes/r.uv*100)/100});
+ const G=R.grp;G.votes+=M.cast;G.uv=Math.min(G.votes,G.uv+Math.round(Object.values(M.sv||{}).reduce((a,v)=>a+v,0)*cf));G.unused+=M.rights-M.cast;return R}}
+// ---- the player's own Bloom Social account -----------------------------------------------------------------------------------------
+const gmbOpen=e=>!!(e&&e.mob&&e.st=='voting'&&!e.final&&S.day<e.vEnd);
+const gmbTx=(e,o)=>{const A=e.mob.me;A.tx.unshift({id:'BV-'+String(e.ed||1).padStart(2,'0')+'-'+String(++A.sq).padStart(4,'0'),d:S.day,...o});return A.tx[0]};
+// returns an error text or null; the whole transaction succeeds or nothing changes
+function gmbMeBuy(e,n){n=Math.floor(+n);if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!(n>=1))return gpT('Choose how many voting rights to buy.','เลือกจำนวนสิทธิ์ที่จะซื้อก่อน');
+ const A=e.mob.me;if(A.b+n>GMB.MAX)return gpT(`One account can buy up to ${GMB.MAX} rights in an election. You can still buy ${GMB.MAX-A.b}.`,`หนึ่งบัญชีซื้อได้สูงสุด ${GMB.MAX} สิทธิ์ต่อการเลือกตั้ง ซื้อเพิ่มได้อีก ${GMB.MAX-A.b} สิทธิ์`);
+ const y=n*GMB.YEN;if(!spend(y,`Bloom Social voting rights: ${e.name}`))return gpT('Not enough money.','เงินไม่พอ');A.b+=n;A.r+=n;e.mob.rights+=n;e.tokens+=n;e.mob.tr++;gmbIncome(e,n);gmbTx(e,{k:'buy',n,y});return null}
+function gmbMeVote(e,id,n){n=Math.floor(+n);id=+id;if(!gmbOpen(e))return gpT('Mobile voting is not open.','ตอนนี้ไม่ได้เปิดให้โหวตผ่านมือถือ');if(!geLive(e).includes(id))return gpT('This member is not a candidate.','เมมเบอร์คนนี้ไม่ได้ลงสมัคร');
+ const A=e.mob.me;if(!(n>=1)||n>A.r)return gpT('You do not have that many voting rights.','สิทธิ์โหวตที่เหลืออยู่ไม่พอ');A.r-=n;A.u+=n;gmbCast(e,id,n);e.cast+=n;gmbTx(e,{k:'vote',n,m:id});return null}
+// ---- finance ---------------------------------------------------------------------------------------------------------------------------------
+try{FX_KIND.mvote='Mobile voting'}catch(x){}
+
+</script>
+<script>
+// =====================================================================================
+//  General Election — Official Mobile Voting: the voting section of Bloom Social, and the channel figures (CD / mobile)
+//  on the election pages. Data and rules: ge-mobile.js. Nothing here shows who is ahead while voting is open.
+// =====================================================================================
+// every election that has a mobile channel: [{g, e}] — open ones first, then the latest finished one
+function gmbList(){const L=[];(S.groups||[]).forEach(g=>{if(!g||g.dis)return;const G=gsCtx(g.id,'ge');((G&&G.list)||[]).forEach(e=>{if(e.mob)L.push({g,e})})});
+ const on=L.filter(z=>z.e.st=='voting'),off=L.filter(z=>z.e.st!='voting').sort((a,b)=>(b.e.vEnd||0)-(a.e.vEnd||0));return on.concat(off.slice(0,on.length?0:1))}
+const gmbUI=()=>{const U=BSU();return U.v=U.v||{gid:null,eid:null,buy:10,sel:null,n:1,q:'',all:0}};
+function gmbCur(){const L=gmbList(),u=gmbUI();return L.find(z=>z.e.id==u.eid)||L[0]||null}
+function gmbPick(id){const u=gmbUI();u.eid=id;u.sel=null;u.n=1;u.q='';render()}
+const gmbYen=n=>'¥'+(n*GMB.YEN).toLocaleString();
+function gmbSetBuy(n){const u=gmbUI();u.buy=Math.max(1,Math.min(GMB.MAX,Math.floor(+n)||1));render()}
+function gmbSel(id){const u=gmbUI();u.sel=u.sel==id?null:id;const c=gmbCur();u.n=Math.max(1,Math.min(u.n||1,c?c.e.mob.me.r:1));render()}
+function gmbSetN(n){const u=gmbUI(),c=gmbCur();u.n=Math.max(1,Math.min(Math.max(1,c?c.e.mob.me.r:1),Math.floor(+n)||1));render()}
+// the confirmation is part of the app (the app lies over the game's own dialogs). Each one belongs to one order:
+// pressing it twice does nothing, and leaving the page or advancing the day cancels it.
+let GMB_ORD=null;
+function gmbAsk(msg,ok,go){GMB_ORD={msg,ok,go,d:S.day,s:S};render();try{document.querySelector('.gmbdl .gmbgo').focus()}catch(e){}}
+function gmbYes(){const o=GMB_ORD;GMB_ORD=null;if(o&&o.s===S&&o.d===S.day)o.go();else render()}
+function gmbNo(){GMB_ORD=null;render()}
+const gmbDlg=()=>{const o=GMB_ORD;if(!o||o.s!==S||o.d!==S.day)return'';return`<div class="gmbdl" onclick="if(event.target===this)gmbNo()"><div role="dialog" aria-modal="true" aria-label="${o.ok}"><p>${o.msg}</p><div><button class="bsmore" onclick="gmbNo()">${gpT('Cancel','ยกเลิก')}</button><button class="gmbgo" onclick="gmbYes()">${o.ok}</button></div></div></div>`};
+const gmbNm=e=>{const m=String(e.name||'').match(/^(\d+)(?:st|nd|rd|th) General Election$/);return m&&gxTh()?'การเลือกตั้งทั่วไปครั้งที่ '+m[1]:e.name};
+const gmbDt=d=>dayDate(d).toLocaleDateString(gxTh()?'th-TH-u-ca-gregory':'en-US',{year:'numeric',month:'short',day:'numeric'});
+function gmbBuyAsk(){const c=gmbCur();if(!c)return;const{g,e}=c,n=gmbUI().buy;gmbAsk(gpT(`Buy ${n} voting rights for ${gmbYen(n)}? They can be used only in “${esc(gmbNm(e))}” and expire when voting closes.`,`ซื้อสิทธิ์โหวต ${n} สิทธิ์ ราคา ${gmbYen(n)} ใช่ไหม? ใช้ได้เฉพาะ “${esc(gmbNm(e))}” และหมดอายุเมื่อปิดโหวต`),gpT('Buy','ซื้อ'),()=>{const r=gsWith(g.id,()=>gmbMeBuy(e,n));gmbUI().done=r?{err:r}:{b:n,id:e.mob.me.tx[0].id};render();gmbTop()})}
+function gmbVoteAsk(){const c=gmbCur();if(!c)return;const{g,e}=c,u=gmbUI(),m=get(u.sel);if(!m)return;const n=u.n,nm=m.stage||m.name;gmbAsk(gpT(`Cast ${n} vote${n>1?'s':''} for ${esc(nm)}? A vote cannot be changed or taken back.`,`โหวตให้ ${esc(nm)} จำนวน ${n} คะแนน ใช่ไหม? โหวตแล้วเปลี่ยนหรือถอนคืนไม่ได้`),gpT('Vote','โหวต'),()=>{const r=gsWith(g.id,()=>gmbMeVote(e,m.id,n));if(r)u.done={err:r};else{u.done={m:m.id,n,id:e.mob.me.tx[0].id};u.n=1;u.sel=null}render();gmbTop()})}
+// results are shown at the top of the page (the game's own toast lies under the app)
+function gmbTop(){try{document.querySelector('.gmbok').scrollIntoView({block:'center'})}catch(e){}}
+function gmbFind(el){const q=el.value.trim().toLowerCase();gmbUI().q=el.value;document.querySelectorAll('.gmbc').forEach(b=>b.hidden=!!q&&!b.dataset.q.includes(q))}
+function gmbPage(){const T=gpT,c=gmbCur();if(!c)return`<div class="bssplash"><h2>${T('General Election','การเลือกตั้ง')}</h2><p>${T('There is no election with mobile voting right now. This page opens on the day an Election Single is released.','ตอนนี้ยังไม่มีการเลือกตั้งที่เปิดโหวตผ่านมือถือ หน้านี้จะเปิดในวันวางขายซิงเกิลเลือกตั้ง')}</p></div>`;
+ const{g,e}=c,u=gmbUI(),M=e.mob,A=M.me,on=gmbOpen(e),left=Math.max(0,e.vEnd-S.day),T0=Math.max(1,e.vEnd-e.vStart),L=gmbList(),N=x=>Math.round(x||0).toLocaleString();
+ const chips=L.length>1?`<div class="gmbch">${L.map(z=>`<button class="${z.e===e?'on':''}" onclick="gmbPick('${z.e.id}')">${esc(z.g.name)}</button>`).join('')}</div>`:'';
+ const hero=`<section class="gmbh"><div class="gmbk">${T('OFFICIAL MOBILE VOTING','โหวตผ่านมือถืออย่างเป็นทางการ')}</div><h2>${esc(gmbNm(e))}</h2><p>${esc(g.name)}${e.title?' · '+esc(e.title):''}</p>
+  ${on?`<div class="gmbcd"><b>${left}</b><span>${T(left==1?'day until voting closes':'days until voting closes','วันก่อนปิดโหวต')}</span></div>`:`<div class="gmbcd off"><span>${T('Voting has closed','ปิดโหวตแล้ว')}</span></div>`}
+  <div class="gmbpr"><i style="width:${Math.min(100,Math.round(100*(Math.min(S.day,e.vEnd)-e.vStart)/T0))}%"></i></div><div class="gmbdt"><span>${gmbDt(M.from)}</span><span>${gmbDt(e.vEnd)}</span></div></section>`;
+ const o=u.done,dn=o&&o.m!=null?esc((get(o.m)||{}).stage||(get(o.m)||{}).name||''):'',d=o?`<div class="gmbok ${o.err?'er':''}" role="status">${bsI(o.err?'close':'vote')}<div><b>${o.err?esc(o.err):o.b?T(`${N(o.b)} voting rights added to your account`,`เพิ่มสิทธิ์โหวต ${N(o.b)} สิทธิ์ในบัญชีแล้ว`):T(`${N(o.n)} vote${o.n>1?'s':''} for ${dn}`,`โหวตให้ ${dn} ${N(o.n)} คะแนนแล้ว`)}</b>${o.id?`<small>${T('Receipt','เลขที่รายการ')} ${o.id}</small>`:''}</div><button class="bsx" aria-label="${T('Close','ปิด')}" onclick="delete ui.bs.v.done;render()">${bsI('close')}</button></div>`:'';
+ const acc=`<section class="bscard gmba"><div><small>${T('Your voting rights','สิทธิ์โหวตของคุณ')}</small><b>${N(A.r)}</b></div><div><small>${T('Used','ใช้ไปแล้ว')}</small><b>${N(A.u)}</b></div><div><small>${T('Bought','ซื้อแล้ว')}</small><b>${N(A.b)} / ${GMB.MAX}</b></div></section>`;
+ const roomB=GMB.MAX-A.b,buy=on?`<section class="bscard"><h4>${T('Buy voting rights','ซื้อสิทธิ์โหวต')}</h4>${roomB>0?`<div class="gmbpk">${GMB.PACKS.map(n=>`<button class="${u.buy==n?'on':''}" ${n>roomB?'disabled':''} onclick="gmbSetBuy(${n})"><b>${n}</b><small>${T('rights','สิทธิ์')}</small><span>${gmbYen(n)}</span></button>`).join('')}</div>
+  <div class="gmbrow"><label>${T('Other amount','จำนวนอื่น')} <input type="number" inputmode="numeric" min="1" max="${roomB}" value="${u.buy}" onchange="gmbSetBuy(this.value)"></label><button class="gmbgo" ${u.buy>roomB?'disabled':''} onclick="gmbBuyAsk()">${T('Buy','ซื้อ')} ${u.buy} · ${gmbYen(u.buy)}</button></div>
+  <p class="st">${T(`1 right = 1 vote · ${gmbYen(1)} each, paid from the company's cash. No CD is needed. Rights expire when voting closes.`,`1 สิทธิ์ = 1 คะแนน · สิทธิ์ละ ${gmbYen(1)} จ่ายจากเงินบริษัท ไม่ต้องมี CD สิทธิ์หมดอายุเมื่อปิดโหวต`)}</p>`:`<p class="st">${T(`You have bought the maximum of ${GMB.MAX} rights for this election.`,`ซื้อครบ ${GMB.MAX} สิทธิ์ ซึ่งเป็นจำนวนสูงสุดของการเลือกตั้งนี้แล้ว`)}</p>`}</section>`:'';
+ const C=on?geLive(e).map(get).filter(Boolean).sort((a,b)=>(a.stage||a.name).localeCompare(b.stage||b.name)):[],q=(u.q||'').trim().toLowerCase();
+ const can=on?`<section class="bscard"><h4>${T('Choose a candidate','เลือกผู้สมัคร')} <small>${C.length}</small></h4><input class="gmbs" type="search" placeholder="${T('Search by name','ค้นหาชื่อ')}" value="${esc(u.q||'')}" oninput="gmbFind(this)"><div class="gmbg">${C.map(m=>{const nm=m.stage||m.name,k=(nm+' '+m.name).toLowerCase(),t=teamOf(m);return`<button class="gmbc ${u.sel==m.id?'on':''}" data-q="${esc(k)}" ${q&&!k.includes(q)?'hidden':''} aria-pressed="${u.sel==m.id}" onclick="gmbSel(${m.id})">${ptc(m,58)}<b>${esc(nm)}</b><small>${esc(m.status=='trainee'?TL():t?t.name:'')}</small></button>`}).join('')}</div></section>`:'';
+ const sm=on&&u.sel!=null?get(u.sel):null,bar=sm?`<div class="gmbbar"><div class="gmbbm">${ptc(sm,40)}<div><b>${esc(sm.stage||sm.name)}</b><small>${T('Rights left','สิทธิ์คงเหลือ')} ${N(A.r)}</small></div></div>${A.r?`<div class="gmbst"><button aria-label="−" onclick="gmbSetN(${u.n-1})">−</button><input type="number" inputmode="numeric" min="1" max="${A.r}" value="${u.n}" aria-label="${T('Votes','จำนวนโหวต')}" onchange="gmbSetN(this.value)"><button aria-label="+" onclick="gmbSetN(${u.n+1})">+</button><button onclick="gmbSetN(${A.r})">${T('All','ทั้งหมด')}</button></div><button class="gmbgo" onclick="gmbVoteAsk()">${T('Vote','โหวต')}</button>`:`<span class="st">${T('Buy voting rights first.','ซื้อสิทธิ์โหวตก่อน')}</span>`}</div>`:'';
+ const H=u.all?A.tx:A.tx.slice(0,8),his=`<section class="bscard"><h4>${T('Your history','ประวัติของคุณ')}</h4>${A.tx.length?`<ul class="gmbhi">${H.map(t=>{const m=t.m!=null?get(t.m)||(S.alumni||[]).find(x=>x.id==t.m):null;return`<li>${m?ptc(m,34):`<i>${bsI('vote')}</i>`}<div><b>${t.k=='buy'?T('Bought voting rights','ซื้อสิทธิ์โหวต'):T('Voted for ','โหวตให้ ')+esc(m?m.stage||m.name:'#'+t.m)}</b><small>${t.id} · ${gmbDt(t.d)}</small></div><span>${t.k=='buy'?`+${N(t.n)}<small>¥${N(t.y)}</small>`:`−${N(t.n)}`}</span></li>`}).join('')}</ul>${A.tx.length>8&&!u.all?`<button class="bsmore" onclick="ui.bs.v.all=1;render()">${T('Show all','ดูทั้งหมด')}</button>`:''}`:`<p class="st">${T('Purchases and votes made with this account appear here.','รายการซื้อและโหวตของบัญชีนี้จะแสดงที่นี่')}</p>`}${A.x?`<p class="st">${T(`${A.x} unused rights expired when voting closed.`,`สิทธิ์ที่ไม่ได้ใช้ ${A.x} สิทธิ์ หมดอายุเมื่อปิดโหวต`)}</p>`:''}</section>`;
+ const svc=`<section class="bscard"><h4>${T('Service report','ภาพรวมของบริการ')}</h4><div class="gmba"><div><small>${T('Rights bought','สิทธิ์ที่ขายได้')}</small><b>${N(M.rights)}</b></div><div><small>${T('Votes cast','คะแนนที่โหวตแล้ว')}</small><b>${N(M.cast)}</b></div><div><small>${T('Income','รายได้')}</small><b>${yen(M.rev)}</b></div></div><p class="st">${T('All fans together. Votes from mobile and CD codes are one total in the official ranking; how members stand is announced only in the preliminary results and at the ceremony.','รวมแฟนทุกคน คะแนนจากมือถือและรหัสใน CD รวมเป็นยอดเดียวในอันดับทางการ อันดับของเมมเบอร์จะประกาศในผลเบื้องต้นและในพิธีเท่านั้น')}</p><button class="bsmore" onclick="gmbToGe()">${T('Open the election page','เปิดหน้าการเลือกตั้ง')}</button></section>`;
+ return`<div class="gmb" data-notr>${chips}${hero}${d}${acc}${buy}${can}${his}${svc}${bar}${gmbDlg()}</div>`}
+function gmbToGe(){const c=gmbCur();if(c&&c.g.id!=S.ag)gsSwitch(c.g.id);bsClose('ge')}
+// ---- channel figures on the election pages ------------------------------------------------------------------------------------------------
+function geChHtml(e){const M=geMob(e);if(!M&&!(e.final&&e.final.ch)){return''}const C=geChOf(e),T=gpT,N=x=>Math.round(x||0).toLocaleString(),tot=Math.max(1,C.cdV+C.mV),pc=Math.round(100*C.cdV/tot),k=(a,b,c)=>`<div><small>${a}</small><b>${b}</b>${c?`<span>${c}</span>`:''}</div>`;
+ return`<div class="c gech" data-notr><div class="row"><h3 style="margin:0">${T('Voting channels','ช่องทางโหวต')}</h3>${e.st=='voting'?`<button class="b s p" onclick="gmbUI().eid='${e.id}';bsGo('vote')">${T('Open Bloom Social voting','เปิดหน้าโหวตใน Bloom Social')}</button>`:''}</div>
+ <div class="gechb" role="img" aria-label="${T('CD votes','คะแนนจาก CD')} ${pc}% · ${T('mobile votes','คะแนนจากมือถือ')} ${100-pc}%"><i style="width:${pc}%"></i></div><div class="gechl"><span>${T('CD','CD')} ${pc}%</span><span>${T('Mobile','มือถือ')} ${100-pc}%</span></div>
+ <div class="gechg">${k(T('Physical CD sales','ยอดขาย CD'),N(C.cd),T('discs only','นับเฉพาะแผ่นจริง'))}${k(T('CD serial votes','คะแนนจากรหัส CD'),N(C.cdV),T('of '+N(C.cdTok)+' codes','จาก '+N(C.cdTok)+' รหัส'))}${k(T('Mobile votes','คะแนนจากมือถือ'),N(C.mV),T('of '+N(C.mR)+' rights bought','จาก '+N(C.mR)+' สิทธิ์ที่ซื้อ'))}${k(T('Total valid votes','คะแนนที่นับได้ทั้งหมด'),N(C.tot))}${k(T('CD sales income','รายได้จาก CD'),yen(C.cdRev))}${k(T('Mobile voting income','รายได้จากโหวตมือถือ'),yen(C.mRev),T('fans paid ','แฟนจ่าย ')+yen(C.mYen))}${k(T('Total election income','รายได้รวมจากการเลือกตั้ง'),yen(C.cdRev+C.mRev))}</div></div>`}
+{const f=geDashHtml;geDashHtml=function(e){const h=f.apply(this,arguments);try{const i=h.indexOf('<div class="gekg">');const c=geChHtml(e);return i<0?c+h:h.slice(0,i)+c+h.slice(i)}catch(x){console.error(x);return h}}}
+// archive: figures of the finished election, and where each ranked member's votes came from
+{const f=V.gearch;V.gearch=function(){let h=f.apply(this,arguments);try{const e=geS().list.find(z=>z.id==ui.gea&&z.st=='done');if(e&&e.final&&e.final.ch){const N=x=>Math.round(x||0).toLocaleString(),R=e.final.rows.filter(r=>r.rank).sort((a,b)=>a.rank-b.rank);
+  h+=geChHtml(e)+`<details class="c gechm" data-notr><summary><b>${gpT('CD and mobile votes of each member','คะแนนจาก CD และมือถือของแต่ละคน')}</b></summary><table class="gevt"><thead><tr><th>${gpT('Rank','อันดับ')}</th><th>${gpT('Member','เมมเบอร์')}</th><th>CD</th><th>${gpT('Mobile','มือถือ')}</th><th>${gpT('Total','รวม')}</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.stage||r.name)}</td><td>${N(r.votes-(r.mb||0))}</td><td>${N(r.mb)}</td><td><b>${N(r.votes)}</b></td></tr>`).join('')}</tbody></table></details>`}}catch(x){console.error(x)}return h}}
+// Fan spending page: Thai names of the new kind of purchase
+try{Object.assign(I18N_TH,{'Mobile voting':'โหวตผ่านมือถือ','Voting rights':'สิทธิ์โหวต','Used rights':'สิทธิ์ที่ใช้แล้ว','CD codes + mobile rights':'รหัส CD + สิทธิ์ผ่านมือถือ','CD serial votes':'คะแนนจากรหัส CD','Mobile votes':'คะแนนจากมือถือ','Total valid votes':'คะแนนที่นับได้ทั้งหมด'})}catch(x){}
 
 </script>
 <script>

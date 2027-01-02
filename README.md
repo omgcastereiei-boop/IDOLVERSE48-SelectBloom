@@ -1029,7 +1029,7 @@ Extends the existing leadership fields: `g.cap` (Group Captain), the new `g.vcap
 - **Vacancy notice:** a single "Leadership" pop-up.
 
 ## Economy & fanbase safety (`js/ui/econfix.js`)
-- **CD cap.** `CD_MAX` = 5,000,000 CDs per single, album or election single. It applies to release-day sales, daily edition sales (editions stop selling when the cap is reached), album sales and election CD buying.
+- **No CD cap.** There is no sales ceiling. How much of a fanbase really buys is decided in `js/ui/cd-economy.js` (see "CD demand & mobile voting").
 - **Diminishing fan growth.** Fan gains shrink as the fanbase grows: × 1 / (1 + (fans / 2.5M)^1.3). That is about 77% at 1M fans, 50% at 2.5M and 29% at 5M, which stops the sales ↔ fans feedback loop from exploding.
 - **Kami Oshi adoption.** Each month some fans who only have Oshi choose one of them as Kami Oshi (existing rules; no fans are created or removed). Saves where Oshi-only fans outnumber Kami Oshi fans more than 2:1 are rebalanced once on load.
 - **Invalid values repaired.** Loyalty, engagement, spending and segment sizes are fixed on load and monthly, so averages no longer show NaN.
@@ -1837,3 +1837,10 @@ Management › Display, **off by default** (stored with the display options, not
 - `saCommit()` opens the applications; `saSteps()` gets the election scenes after the last Senbatsu position (official VTR with 3 templates, or the Producer).
 - Candidates: automatic (first three elections of a member), voluntary (`geaWill()`), mandatory (designated). No withdrawal. `e.parts` always follows `e.ap.c`.
 - Applications close on the release day (`tick`, and again in `geStartVoting`). Elections announced before this system keep the old flow.
+
+## CD demand & mobile voting
+
+- `js/ui/cd-economy.js` — who really buys. `ceAct(type, fans)` is the share of a fan type that is still an active purchasing supporter in a fanbase of that size (small groups ≈100 %, falls as a fanbase grows; Casual first, Hardcore last), `ceHabit` the buying habits of a segment, `ceRivals` the competition of other acts' releases, `cePre` the extra reach of a long pre-order. Used by `cd-demand.js` (singles), albums, the price forecast and rival acts. No maximum and no minimum.
+- `js/ui/ge-mobile.js` — Official Mobile Voting, the second and last voting channel of a General Election (channel A: CD serial codes). Rights are paid (¥600, company income ¥330), cast once, and expire at the close. Votes of both channels are one total in `e.votes`; `e.mob` records the mobile part, `e.tokens` counts CD codes + mobile rights (`geCdTok(e)` = CD codes). Physical CD units never include mobile purchases. Income is posted as finance category `mvote`. Mobile demand is computed per fan segment from its own probability and the shared monthly fan budget. Fan club Election Support Campaigns buy their votes through this channel. At the close the figures are kept in `e.final.ch`, each row's mobile votes in `row.mb`. Finished elections have neither and stay as they were; an election already running opens the channel on the next day.
+- `js/ui/ge-mobile-ui.js`, `css/ge-mobile.css` — the Election tab of Bloom Social (buy rights, vote, history; up to 300 rights per election for the player's account) and the channel figures on the election dashboard and archive.
+- Test results (80-member save, scaled fanbase, regular single incl. 30-day pre-order, weak–great release): 31,000 fans 4–9 thousand · 400,000 fans 48–97 thousand · 4 million 0.3–0.6 million · 12 million 0.6–1.3 million · 30 million 1.1–2.3 million CDs. Election with 12 million fans: three in a row gave 1.4–2.4 million CDs, 1.7–3.2 million votes, rank 1 230,000–400,000 (one dominant member).

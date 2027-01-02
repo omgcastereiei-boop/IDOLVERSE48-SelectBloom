@@ -15,13 +15,14 @@ const FIN_START=50000000;           // starting capital for a new company (Norma
 const FIN_LEGACY_START=3000000;     // starting capital of saves made before the overhaul
 const FIN_TAX=.30;                  // simplified corporate tax on taxable profit of the fiscal year (April–March)
 // categories ------------------------------------------------------------------------------------------------------
-const FIN_INC={cd:'CD & album sales',digital:'Digital & streaming',concert:'Concert tickets',online:'Online tickets & memberships',theater:'Theater tickets',dvd:'DVD & video',merch:'Merchandise',fanev:'Fan events',deals:'Sponsorship, commercial & appearances',license:'Licensing & drama',other:'Other income',refund:'Refunds received'};
+const FIN_INC={cd:'CD & album sales',mvote:'Mobile voting (Bloom Social)',digital:'Digital & streaming',concert:'Concert tickets',online:'Online tickets & memberships',theater:'Theater tickets',dvd:'DVD & video',merch:'Merchandise',fanev:'Fan events',deals:'Sponsorship, commercial & appearances',license:'Licensing & drama',other:'Other income',refund:'Refunds received'};
 const FIN_EXP={prod:'Production costs',ops:'Operating expenses',msal:'Member salaries',mjob:'Member job payments',mshare:'Member revenue sharing',staff:'Staff salaries',mkt:'Marketing',tax:'Taxes',debt:'Debt repayments',int:'Loan interest'};
 const FIN_FIN={loan:'Loan proceeds',adj:'Economy rebalance adjustment'}; // financing / adjustments: not revenue, not expense
 // label → category; for sales: gross receipts and the deduction taken before the company receives its share
 //  k: gross per allocated yen (CD: retail ¥1,600 per CD, company allocation ¥300 per CD)
 //  d: share of the gross kept by the channel (ticketing / platform / manufacturing) — the company receives the rest
 const FIN_RULES=[
+ [/^Bloom Social mobile voting/,'mvote',{k:600/330,dl:'App store & payment fees, service operation'}],
  [/^(Election )?CD sales|^Sales: |^Album sales/,'cd',{k:1600/300,dl:'Retail, distribution, manufacturing & royalties'}],
  [/^Merch & streaming/,'digital',{d:.50,dl:'Platform fees, merchandise manufacturing & online shop'}],
  [/merchandise/i,'merch',{d:.50,dl:'Merchandise manufacturing, stock & venue sales'}],
@@ -47,6 +48,7 @@ function finProjOf(l){l=String(l||'');let m;
  if((m=l.match(/^Road ?[Ss]how[^:]*: (.+?)(?: day \d| \(.*\))?$/))||(m=l.match(/^Job payment · roadshow: (.+?)(?: day \d)?$/)))return'road:'+m[1];
  if((m=l.match(/^(?:External event|Music program): (.+)$/))||(m=l.match(/^(?:Transportation|Accommodation|Staff \/ Crew|Equipment|Other operational expenses): (.+)$/))||(m=l.match(/^Job payment · (?:external event|music program): (.+)$/)))return'event:'+m[1];
  if((m=l.match(/^(?:Drama [^:]*|Screening tickets & goods|TV ads & sponsors \(ep \d+\)|Streaming[^:]*|Job payment · drama): (.+)$/)))return'drama:'+m[1];
+ if((m=l.match(/^Bloom Social (?:mobile voting|voting rights): (.+)$/)))return'election:'+m[1];
  if((m=l.match(/^Theater (?:tickets|operating cost): ([^(]+?)(?: \(.*)?$/)))return'theater:'+m[1].trim();
  return null}
 // store ---------------------------------------------------------------------------------------------------------------

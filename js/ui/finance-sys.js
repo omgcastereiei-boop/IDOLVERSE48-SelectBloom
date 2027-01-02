@@ -47,12 +47,13 @@ function finScan(){if(!S)return;
  // awards ceremonies
  try{Object.values((S.aw&&S.aw.years)||{}).forEach(Y=>{if(!Y.done||Y.fj||!Array.isArray(Y.attH))return;Y.fj=1;finJob(Y.attH,'award',{key:'aw:'+Y.y,desc:`Awards ${Y.y}`,lbl:'awards ceremony'})})}catch(e){}}
 // ---- 3. Election Single: 1 CD = 1 vote, 70:30 per member -------------------------------------------------------------------
-function finGeSettle(e){e.fj=1;const V=e.votes||{},ids=Object.keys(V).filter(k=>(+V[k]||0)>0),tot=ids.reduce((a,k)=>a+(+V[k]||0),0),cds=+e.tokens||0;
+function finGeSettle(e){e.fj=1;const V=e.votes||{},ids=Object.keys(V).filter(k=>(+V[k]||0)>0),tot=ids.reduce((a,k)=>a+(+V[k]||0),0),cds=geCdTok(e),mb=id=>geMobV(e,id),totC=tot-ids.reduce((a,k)=>a+mb(k),0);
  // only votes that come from eligible CDs count; never more votes than CDs sold
- const k=cds&&tot>cds?cds/tot:1,rows=[];
- ids.forEach(id=>{const m=finMem(+id);const v=Math.floor((+V[id]||0)*k);if(!v)return;const rev=v*FIN_CD_ALLOC,mem=Math.round(rev*FIN_GE_SHARE),co=rev-mem;rows.push({id:+id,nm:m?m.name:'#'+id,v,rev,mem,co});
+ const k=cds&&totC>cds?cds/totC:1,rows=[];
+ ids.forEach(id=>{const m=finMem(+id);const vm=mb(id),vc=Math.floor(((+V[id]||0)-vm)*k),v=vc+vm;if(!v)return;const rev=vc*FIN_CD_ALLOC+vm*GMB.NET, // mobile votes: their own net income per right
+  mem=Math.round(rev*FIN_GE_SHARE),co=rev-mem;rows.push({id:+id,nm:m?m.name:'#'+id,v,vm,rev,mem,co});
   const tx=finPost({a:-mem,l:`Election revenue share: ${m?m.name:'#'+id} — ${v.toLocaleString()} votes (${e.name})`,cat:'mshare',key:`ge:${e.id}:${id}`,mid:+id,proj:'election:'+e.name});
-  if(tx&&m)finMemPay(m,'ge',mem,`${e.name}: ${v.toLocaleString()} votes × ${yen(FIN_CD_ALLOC)} × 30%`,{ge:e.id,v,rev})});
+  if(tx&&m)finMemPay(m,'ge',mem,`${e.name}: ${v.toLocaleString()} votes → ${yen(rev)} × 30%`,{ge:e.id,v,rev})});
  rows.sort((a,b)=>b.v-a.v);e.share={alloc:FIN_CD_ALLOC,pct:FIN_GE_SHARE,cds,votes:tot,rows,day:S.day};
  // ceremony attendance (ranked members)
  const att=((e.final&&e.final.rows)||[]).map(r=>r.id).filter(id=>finMem(id));if(att.length)finJob(att,'ge',{key:'gec:'+e.id,desc:e.name,lbl:'election ceremony'})}
@@ -147,7 +148,7 @@ function finProfHtml(m){const P=finSalaryOf(m),E=m.earn||{},H=(m.payH||[]);const
  <details><summary>${FT('Election revenue sharing','ส่วนแบ่งรายได้เลือกตั้ง')} (${ge.length})</summary>${ge.map(x=>`<div class="fnhr"><span>${jd(x.d)}</span><span>${esc(x.l)}</span><b>${finK(x.a)}</b></div>`).join('')||`<p class="st">—</p>`}</details></div>`}
 {const f=profHtml;profHtml=function(m,cand){let h=f.apply(this,arguments);try{if(!cand&&m&&(ui.ptab||'stats')=='stats')h+=finProfHtml(m)}catch(e){console.error(e)}return h}}
 // ---- 10. Thai -------------------------------------------------------------------------------------------------------------------
-const FIN_TH={'CD & album sales':'ยอดขาย CD และอัลบั้ม','Digital & streaming':'ดิจิทัลและสตรีมมิง','Concert tickets':'บัตรคอนเสิร์ต','Online tickets & memberships':'บัตรออนไลน์และสมาชิก','Theater tickets':'บัตรเธียเตอร์','DVD & video':'DVD และวิดีโอ','Merchandise':'สินค้า','Fan events':'งานแฟนมีต','Sponsorship, commercial & appearances':'สปอนเซอร์ โฆษณา และงานออกสื่อ','Licensing & drama':'ลิขสิทธิ์และละคร','Other income':'รายได้อื่น','Refunds received':'เงินคืน',
+const FIN_TH={'Mobile voting (Bloom Social)':'โหวตผ่านมือถือ (Bloom Social)','App store & payment fees, service operation':'ค่าธรรมเนียมแอป การชำระเงิน และค่าดำเนินงาน','CD & album sales':'ยอดขาย CD และอัลบั้ม','Digital & streaming':'ดิจิทัลและสตรีมมิง','Concert tickets':'บัตรคอนเสิร์ต','Online tickets & memberships':'บัตรออนไลน์และสมาชิก','Theater tickets':'บัตรเธียเตอร์','DVD & video':'DVD และวิดีโอ','Merchandise':'สินค้า','Fan events':'งานแฟนมีต','Sponsorship, commercial & appearances':'สปอนเซอร์ โฆษณา และงานออกสื่อ','Licensing & drama':'ลิขสิทธิ์และละคร','Other income':'รายได้อื่น','Refunds received':'เงินคืน',
  'Production costs':'ค่าผลิต','Operating expenses':'ค่าดำเนินงาน','Member salaries':'เงินเดือนเมมเบอร์','Member job payments':'ค่าจ้างงานเมมเบอร์','Member revenue sharing':'ส่วนแบ่งรายได้เมมเบอร์','Staff salaries':'เงินเดือนสตาฟ','Marketing':'การตลาด','Taxes':'ภาษี','Debt repayments':'ชำระหนี้','Loan interest':'ดอกเบี้ยเงินกู้','Loan proceeds':'เงินกู้ที่ได้รับ','Economy rebalance adjustment':'ปรับสมดุลเศรษฐกิจ',
  'Trainee':'เด็กฝึก','Active Member':'สมาชิก','Team Vice-Captain':'รองกัปตันทีม','Team Captain':'กัปตันทีม','Group Vice-Captain':'รองกัปตันวง','Group Captain':'กัปตันวง',
  'Office rent':'ค่าเช่าออฟฟิศ','Utilities & administration':'ค่าน้ำไฟและธุรการ','Training facilities & maintenance':'ห้องซ้อมและการดูแล','Coaches & instructors':'โค้ชและครูฝึก','Insurance & legal':'ประกันและกฎหมาย','Marketing & public relations':'การตลาดและประชาสัมพันธ์','Theater lease':'ค่าเช่าเธียเตอร์','Fan club & ticketing systems':'ระบบแฟนคลับและจำหน่ายบัตร','Staff salaries':'เงินเดือนสตาฟ',

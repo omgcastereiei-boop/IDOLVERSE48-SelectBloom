@@ -99,7 +99,7 @@ function srxTick(sp){srxWith(sp,()=>{const p=S.pj;if(!p||p.status!='producing')r
 {const f=seDay;seDay=function(x,d){if(!x||!(x.fmt=='digital'||(SRX_DIGREL&&!x.fmt)))return f.apply(this,arguments);x.cd=x.cd||{units:0,orders:0,tickets:0};const u0=x.cd.units,o0=x.cd.orders,r0=x.rev||0,e0=earn;
  earn=function(a,l){const s=String(l);if(/^CD sales: /.test(s))return e0.call(this,Math.round(a*SRX_DIG),'Digital sales: '+s.slice(10));return e0.apply(this,arguments)};let t;try{t=f.apply(this,arguments)}finally{earn=e0}
  const du=x.cd.units-u0;if(x.fmt=='digital'){x.dig=x.dig||{units:0};x.dig.units+=du;x.cd.units=u0;x.cd.orders=o0}x.cd.tickets=0;x.rev=Math.round(r0+((x.rev||0)-r0)*SRX_DIG);return t}}
-{const f=seSale;seSale=function(p){const SL=f.apply(this,arguments);try{if(SL&&p&&p.spFmt=='digital'){SL.eds=SL.eds.filter(e=>e.kind=='reg'&&e.ti==0).slice(0,1);SL.eds.forEach(e=>{e.m='qty';e.cap=CD_MAX});SL.hsDay=null}}catch(e){}return SL}}
+{const f=seSale;seSale=function(p){const SL=f.apply(this,arguments);try{if(SL&&p&&p.spFmt=='digital'){SL.eds=SL.eds.filter(e=>e.kind=='reg'&&e.ti==0).slice(0,1);SL.eds.forEach(e=>{e.m='qty';e.cap=SE_NOLIM});SL.hsDay=null}}catch(e){}return SL}}
 {const f=seFind;seFind=function(gid,rid){const r=f.apply(this,arguments);if(r)return r;try{const X=gsCtx(gid,'srx');const sp=X&&(X.list||[]).find(z=>z.rid==rid);return sp?sp.rec:null}catch(e){return null}}}
 // ---- what a Special Release can never do --------------------------------------------------------------------------------------
 const srxNo=(en,th)=>(toast(SRX_T(en,th),'err'),render(),1);
