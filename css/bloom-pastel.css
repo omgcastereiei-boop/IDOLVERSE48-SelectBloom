@@ -16,6 +16,8 @@ html{background:#f6ece3}body{background:#f6ece3}
 #scene{background:#f8eaf2}#scene::after{background:linear-gradient(180deg,rgba(255,240,247,.28),transparent 30%,transparent 65%,rgba(240,226,250,.35))}
 body.soft #scene::after{background:rgba(255,246,249,.6)}body.soft.envdk #scene::after{background:rgba(252,242,250,.5)}
 body.lite{background:linear-gradient(180deg,#fdeaf1,#eee7fb)}
+/* plain background (js/ui/night.js) */
+body.plain{background:#f7eff6}body.plain #scene{display:none}
 /* top bar */
 header.hd,.hd{background:linear-gradient(180deg,#fffbf6,#fdeef5);color:var(--ink);box-shadow:0 4px 18px rgba(120,90,150,.16)}
 .hd::after{background:var(--bow)}
